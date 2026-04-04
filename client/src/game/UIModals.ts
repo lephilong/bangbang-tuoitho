@@ -1,0 +1,1408 @@
+import { UserData } from "./AuthScreen";
+import { ITEM_DATABASE, ItemDefinition } from "../shared/ItemDefinitions";
+import { TANK_LIST, TANK_DEFINITIONS, TankDefinition } from "./TankDefinitions";
+
+export class UIModals {
+  private static instance: UIModals;
+  private container: HTMLDivElement;
+
+  private constructor() {
+    this.container = document.createElement("div");
+    this.container.id = "ui-modals-layer";
+    this.container.style.display = "none";
+    document.body.appendChild(this.container);
+    this.applyStyles();
+  }
+
+  public static get(): UIModals {
+    if (!UIModals.instance) UIModals.instance = new UIModals();
+    return UIModals.instance;
+  }
+
+  public readonly ITEM_CATALOG = [
+    // Tab: do_cu
+    { id: "hop_truyen_tranh", tab: "do_cu", name: "Hộp Truyện Tranh", desc: "Mở nhận ngẫu nhiên 1 trong số vật phẩm", price: 399, currency: "xu", badge: "", timer: "Còn lại 02:14:52", icon: "📦", rarity: "blue" },
+    { id: "hop_sasuke", tab: "do_cu", name: "Hộp Sasuke", desc: "Mở cơ hội nhận Tank Sasuke Lv.3", price: 199, currency: "xu", badge: "GIỚI HẠN", timer: "Còn lại 3 Ngày", icon: "🎁", rarity: "purple" },
+    { id: "hop_truong_thanh", tab: "do_cu", name: "Mừng Nhận Trưởng Thành", desc: "Chỉ mua được 1 lần. Dùng 1 lần để mơ", price: 999, currency: "xu", badge: "CÓ HẠN", timer: "", icon: "🎀", rarity: "orange" },
+    { id: "hop_kiem_si", tab: "do_cu", name: "Hộp Kiếm Sĩ", desc: "Mở cơ hội nhận skin kiếm sĩ huyền thoại", price: 199, currency: "xu", badge: "SALE", timer: "Còn lại 3 Ngày", icon: "⚔️", rarity: "blue", salePrice: 399 },
+    { id: "hop_dieu_thuyen", tab: "do_cu", name: "Hộp Điêu Thuyền", desc: "Mở cơ hội nhận skin Điêu Thuyền rare", price: 99, currency: "xu", badge: "SALE", timer: "", icon: "🌸", rarity: "purple", salePrice: 199 },
+    { id: "hop_joker", tab: "do_cu", name: "Hộp Joker", desc: "Mở cơ hội nhận Tank Joker Lv.3, Quà", price: 99, currency: "xu", badge: "HOT", timer: "", icon: "🃏", rarity: "orange" },
+    // Tab: tank
+    { id: "tank_kurumi", tab: "tank", name: "Tank Kurumi", desc: "Thao túng thời gian, triệu hồi phân thân ảnh ảo", price: 3500, currency: "xu", badge: "HOT", timer: "", icon: "⏳", rarity: "orange" },
+    { id: "tank_warrior", tab: "tank", name: "Tank Chiến Binh", desc: "Tank bền bỉ giáp dày, kỹ năng phòng thủ", price: 1500, currency: "xu", badge: "", timer: "", icon: "🛡️", rarity: "blue" },
+    { id: "tank_assassin", tab: "tank", name: "Tank Sát Thủ", desc: "Nhanh nhẹn, combo lướt + ẩn thân", price: 2000, currency: "xu", badge: "HOT", timer: "", icon: "⚡", rarity: "purple" },
+    { id: "tank_sniper", tab: "tank", name: "Tank Xạ Thủ", desc: "Bắn xa, damage cực cao, 1 phát chí mạng", price: 2500, currency: "xu", badge: "NEW", timer: "", icon: "🎯", rarity: "purple" },
+    { id: "tank_bomber", tab: "tank", name: "Tank Oanh Tạc", desc: "Đạn to, tàn phá diện rộng, đặt mìn", price: 1800, currency: "xu", badge: "", timer: "", icon: "💣", rarity: "blue" },
+    { id: "tank_ninja", tab: "tank", name: "Tank Ninja", desc: "Bắn cực nhanh, teleport, phân thân", price: 3000, currency: "xu", badge: "HOT", timer: "", icon: "🥷", rarity: "orange" },
+    { id: "tank_support", tab: "tank", name: "Tank Hỗ Trợ", desc: "Hồi máu đồng đội, buff team, trụ cột", price: 1200, currency: "xu", badge: "", timer: "", icon: "💚", rarity: "green" },
+    // Tab: skin
+    { id: "skin_firehawk", tab: "skin", name: "Skin Rồng Lửa", desc: "Hiệu ứng lửa bùng cháy cực đỉnh", price: 499, currency: "xu", badge: "HOT", timer: "", icon: "🔥", rarity: "orange" },
+    { id: "skin_icewolf", tab: "skin", name: "Skin Sói Băng", desc: "Màu xanh lạnh toát, hiệu ứng tuyết rơi", price: 399, currency: "xu", badge: "NEW", timer: "", icon: "❄️", rarity: "purple" },
+    { id: "skin_thunder", tab: "skin", name: "Skin Sấm Sét", desc: "Hiệu ứng điện quanh thân tank", price: 299, currency: "xu", badge: "", timer: "", icon: "⚡", rarity: "blue" },
+    // Tab: nguyen_lieu
+    { id: "mat_lua", tab: "nguyen_lieu", name: "Mảnh Lửa", desc: "Nguyên liệu cơ bản để chế tạo", price: 50, currency: "xu", badge: "", timer: "", icon: "🔮", rarity: "white" },
+    { id: "mat_bac", tab: "nguyen_lieu", name: "Mảnh Bạc", desc: "Tăng chất lượng vật phẩm chế tạo", price: 80, currency: "xu", badge: "", timer: "", icon: "💠", rarity: "green" },
+    { id: "mat_vang", tab: "nguyen_lieu", name: "Mảnh Vàng", desc: "Nguyên liệu cao cấp, vật phẩm hiếm", price: 200, currency: "xu", badge: "", timer: "", icon: "🌟", rarity: "blue" },
+  ];
+
+  /**
+   * MỞ CỬA HÀNG — Giống hệt BangBang gốc
+   */
+  public openShop(userData: UserData | null, onBuy?: (itemId: string, type: string, quantity: number) => void) {
+    let activeTab = "do_cu";
+    let subTab = "all";
+    let currentPage = 1;
+    const ITEMS_PER_PAGE = 6;
+
+    const TABS = [
+      { id: "do_cu", label: "ĐỒ CŨ" },
+      { id: "tank", label: "TANK" },
+      { id: "skin", label: "SKIN" },
+      { id: "trang_tri", label: "TRANG TRỊ" },
+      { id: "trang_bi", label: "TRANG BỊ" },
+      { id: "yp", label: "YP" },
+      { id: "nguyen_lieu", label: "NGUYÊN LIỆU" },
+      { id: "tho_tua", label: "THỌ TỬA" },
+    ];
+
+    const render = () => {
+      let filtered = this.ITEM_CATALOG.filter(i => i.tab === activeTab);
+      if (subTab === "sale") filtered = filtered.filter(i => i.badge === "SALE");
+      if (subTab === "xu_khoa") filtered = filtered.filter(i => i.currency === "xu_khoa");
+
+      const totalPages = Math.max(1, Math.ceil(filtered.length / ITEMS_PER_PAGE));
+      if (currentPage > totalPages) currentPage = 1;
+      const pageItems = filtered.slice((currentPage - 1) * ITEMS_PER_PAGE, currentPage * ITEMS_PER_PAGE);
+
+      const ud = userData;
+      const coins = ud?.coins || 0;
+      const silver = ud?.silver || 0;
+      const diamonds = ud?.diamonds || 0;
+      const level = ud?.level || 1;
+      const displayName = ud?.displayName || "Khách";
+      const exp = ud?.exp || 0;
+
+      const tabsHTML = TABS.map(t => `
+        <div class="sp-tab ${t.id === activeTab ? 'active' : ''}" data-tab="${t.id}">${t.label}</div>
+      `).join("");
+
+      const badgeColor: Record<string, string> = {
+        "HOT": "#ff1744", "NEW": "#00c853", "SALE": "#ff6d00", "CÓ HẠN": "#aa00ff", "GIỚI HẠN": "#2962ff"
+      };
+
+      const itemsHTML = pageItems.map(item => {
+        let displayTimer = item.timer ? `<div class="sp-timer-v2">${item.timer}</div>` : '';
+        if (!displayTimer && item.badge) displayTimer = `<div class="sp-timer-v2">Còn lại 3Ngày</div>`;
+        return `
+            <div class="sp-item-card-v2 rarity-${item.rarity || 'white'}" data-id="${item.id}">
+              <div class="sp-item-top-v2" style="background: ${item.rarity === 'legendary' ? '#e74c3c' : item.rarity === 'epic' ? '#9b59b6' : item.rarity === 'rare' ? '#3498db' : '#e67e22'};">
+                <div class="sp-item-name-v2">${item.name}</div>
+                <button class="sp-os-btn">🔍 QUAN SÁT</button>
+                ${(item as any).salePrice || item.badge === 'SALE' || item.badge === 'HOT' ? `<div class="sp-ribbon-tl ${item.badge === 'HOT' ? 'red' : 'orange'}">${item.badge || 'SALE'}</div>` : ''}
+                ${item.badge === 'CÓ HẠN' || item.badge === 'GIỚI HẠN' || item.badge === 'NEW' ? `<div class="sp-ribbon-tr ${item.badge === 'NEW' ? 'green' : 'purple'}">${item.badge}</div>` : ''}
+              </div>
+              <div class="sp-item-body-v2">
+                ${displayTimer}
+                <div class="sp-item-content-v2">
+                  <div class="sp-icon-box-v2">${item.icon}</div>
+                  <div class="sp-desc-v2">${item.desc.replace(/\n/g, '<br>')}</div>
+                </div>
+                <div class="sp-price-row-v2">
+                  <div class="sp-price-col-v2">
+                    ${(item as any).salePrice ? `<div class="sp-old-price-v2"><span class="price-strike">${(item as any).salePrice}</span></div>` : '<div class="sp-old-price-v2" style="visibility:hidden"><span class="price-strike">0</span></div>'}
+                    <div class="sp-new-price-v2"><span class="gold-bar"></span> ${item.price}</div>
+                  </div>
+                  <div class="sp-btns-v2">
+                    <button class="sp-btn-buy-v2" data-id="${item.id}">🛒 MUA</button>
+                    <button class="sp-btn-gift-v2" data-id="${item.id}">🎁 TẶNG</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+        `
+      }).join("") || `<div class="sp-empty">Không có vật phẩm nào trong danh mục này.</div>`;
+
+      // Pagination matching Bang Bang
+      const pages = Array.from({length:totalPages}, (_,i) => `
+        <span class="sp-page-v2 ${i+1===currentPage?'active':''}" data-p="${i+1}">${i+1}</span>
+      `).join("");
+
+      this.container.innerHTML = `
+        <div class="modal-overlay">
+          <div class="sp-box-v2">
+            <button class="sp-close-v2">✖</button>
+            <div class="sp-header-tab">SHOP</div>
+            
+            <div class="sp-main-v2">
+              <!-- LEFT EXPERT PANEL -->
+              <div class="sp-left-v2" style="background: linear-gradient(180deg, #ffca28, #ff8f00);">
+                <div class="sp-l-top">
+                  <div class="sp-l-tag">FA.TIT-</div>
+                  <div class="sp-l-vip">VIP7</div>
+                </div>
+                
+                <div style="flex:1;"></div>
+                
+                <div class="sp-l-exp">EXP +10% Bạc +10%</div>
+                
+                <div class="sp-l-currencies">
+                  <div class="sp-curr-row"><span class="sp-c-icon">Xu</span><span class="sp-c-val">${coins.toLocaleString()}</span></div>
+                  <div class="sp-curr-row"><span class="sp-c-icon">Xu Khóa</span><span class="sp-c-val">${(diamonds*100||10145).toLocaleString()}</span></div>
+                  <div class="sp-curr-row"><span class="sp-c-icon">Bạc</span><span class="sp-c-val">${silver.toLocaleString()}</span></div>
+                </div>
+                
+                <button class="sp-btn-nap">TỚ MUỐN NẠP TIỀN</button>
+                <div class="sp-l-actions">
+                  <button class="sp-btn-kho">💠 KHO</button>
+                </div>
+              </div>
+
+              <!-- RIGHT PANEL -->
+              <div class="sp-right-v2">
+                <!-- Main Category Tabs -->
+                <div class="sp-rtabs-v2">${tabsHTML.replace(/sp-tab/g, 'sp-rtab-v2')}</div>
+                
+                <!-- Inner Blue Border Area -->
+                <div class="sp-inner-v2">
+                  <div class="sp-subtabs-v2">
+                    <div class="sp-subtab-v2 ${subTab==='all'?'active':''}" data-sub="all">Toàn bộ</div>
+                    <div class="sp-subtab-v2 ${subTab==='sale'?'active':''}" data-sub="sale">SALE</div>
+                    <div class="sp-subtab-v2 ${subTab==='xu_khoa'?'active':''}" data-sub="xu_khoa">Xu Khóa</div>
+                  </div>
+                  
+                  <div class="sp-grid-v2">${itemsHTML}</div>
+                  
+                  <div class="sp-pagination-v2">
+                    <button class="sp-arrow-v2" data-dir="prev">◀</button>
+                    ${pages}
+                    <button class="sp-arrow-v2" data-dir="next">▶</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+
+      this.container.style.display = "block";
+
+
+      // === BIND EVENTS ===
+      this.container.querySelector(".sp-close-v2")?.addEventListener("click", () => this.close());
+
+      this.container.querySelectorAll(".sp-rtab-v2").forEach(tab => {
+        tab.addEventListener("click", () => {
+          activeTab = tab.getAttribute("data-tab") || "do_cu";
+          currentPage = 1;
+          render();
+        });
+      });
+
+      this.container.querySelectorAll(".sp-subtab-v2").forEach(tab => {
+        tab.addEventListener("click", () => {
+          subTab = tab.getAttribute("data-sub") || "all";
+          currentPage = 1;
+          render();
+        });
+      });
+
+      this.container.querySelectorAll(".sp-page-v2").forEach(p => {
+        p.addEventListener("click", () => {
+          currentPage = parseInt(p.getAttribute("data-p") || "1");
+          render();
+        });
+      });
+
+      this.container.querySelectorAll(".sp-arrow-v2").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const dir = btn.getAttribute("data-dir");
+          if (dir === "prev" && currentPage > 1) { currentPage--; render(); }
+          if (dir === "next" && currentPage < totalPages) { currentPage++; render(); }
+        });
+      });
+
+      this.container.querySelectorAll(".sp-btn-buy-v2").forEach(btn => {
+        btn.addEventListener("click", (e) => {
+          const id = (e.currentTarget as HTMLElement).getAttribute("data-id")!;
+          const item = this.ITEM_CATALOG.find(i => i.id === id);
+          if (!item) return;
+
+          // Hiển thị Popup xác nhận mua có chọn số lượng
+          let quantity = 1;
+          const confirmOverlay = document.createElement("div");
+          confirmOverlay.className = "modal-overlay popup-top";
+          confirmOverlay.style.zIndex = "999";
+
+          const updateBox = () => {
+            const price = (item.price || 0) * quantity;
+            confirmOverlay.innerHTML = `
+              <div class="modal-box sp-confirm-box" style="width:300px; padding:0; border:2px solid #00a8ff; background:rgba(10,20,40,0.95); border-radius:12px; overflow:hidden; box-shadow:0 0 20px #00a8ff;">
+                <div style="background:#00a8ff; color:#fff; font-weight:bold; text-align:center; padding:8px;">MUA VẬT PHẨM</div>
+                <div style="padding:15px; display:flex; flex-direction:column; align-items:center; gap:10px;">
+                  <div style="font-size:30px;">${item.icon}</div>
+                  <div style="color:#fff; font-weight:bold;">${item.name}</div>
+                  <div style="color:#aaa; font-size:12px; text-align:center;">${item.desc}</div>
+                  
+                  <div style="display:flex; align-items:center; gap:10px; margin-top:10px;">
+                    <button class="qty-btn minus" style="background:#444; border:none; color:#fff; width:30px; height:30px; border-radius:50%; cursor:pointer;">-</button>
+                    <span style="color:#fff; font-size:16px; width:30px; text-align:center;">${quantity}</span>
+                    <button class="qty-btn plus" style="background:#444; border:none; color:#fff; width:30px; height:30px; border-radius:50%; cursor:pointer;">+</button>
+                  </div>
+                  
+                  <div style="color:#feca57; font-weight:bold; margin-top:10px; font-size:16px;">Tổng: 🟡 ${price.toLocaleString()} Xu</div>
+                  
+                  <div style="display:flex; gap:10px; margin-top:15px; width:100%;">
+                    <button class="btn-cancel" style="flex:1; padding:8px; background:#555; color:#fff; border:none; border-radius:6px; cursor:pointer;">HỦY</button>
+                    <button class="btn-confirm" style="flex:1; padding:8px; background:#1dd1a1; color:#fff; border:none; border-radius:6px; cursor:pointer; font-weight:bold;">XÁC NHẬN</button>
+                  </div>
+                </div>
+              </div>
+            `;
+
+            confirmOverlay.querySelector(".minus")?.addEventListener("click", () => {
+              if (quantity > 1) { quantity--; updateBox(); }
+            });
+            confirmOverlay.querySelector(".plus")?.addEventListener("click", () => {
+              if (quantity < 99) { quantity++; updateBox(); }
+            });
+            confirmOverlay.querySelector(".btn-cancel")?.addEventListener("click", () => {
+              confirmOverlay.remove();
+            });
+            confirmOverlay.querySelector(".btn-confirm")?.addEventListener("click", () => {
+              if (onBuy) onBuy(item.id, "buy", quantity);
+              else alert(`✅ Đã mua x${quantity} "${item.name}" với giá 🟡 ${price} xu!`);
+              confirmOverlay.remove();
+            });
+          };
+
+          updateBox();
+          this.container.appendChild(confirmOverlay);
+        });
+      });
+
+      this.container.querySelectorAll(".sp-btn-gift").forEach(btn => {
+        btn.addEventListener("click", (e) => {
+          const id = (e.currentTarget as HTMLElement).getAttribute("data-id")!;
+          const item = this.ITEM_CATALOG.find(i => i.id === id);
+          alert(`🎁 Tặng "${item?.name}" cho bạn bè đang phát triển!`);
+        });
+      });
+
+      this.container.querySelector(".sp-recharge-btn")?.addEventListener("click", () => {
+        alert("Liên hệ admin để nạp tiền!");
+      });
+
+      this.container.querySelector(".sp-kho-btn")?.addEventListener("click", () => {
+        this.close();
+        this.openInventory(userData);
+      });
+    };
+
+    render();
+  }
+
+  /**
+   * MỞ KHO ĐỒ (INVENTORY) — Giống hệt BangBang gốc
+   */
+  public openInventory(userData: UserData | null) {
+    if (!userData) {
+      alert("Khách không thể vào kho đồ!");
+      return;
+    }
+
+    let activeTab = "yp";
+    let currentPage = 1;
+    let selectedItemId: string | null = null;
+    let isOpeningBox = false;
+    const ITEMS_PER_PAGE = 20;
+
+    const INV_TABS = [
+      { id: "yp", label: "YP" },
+      { id: "nguyen_lieu", label: "NGUYÊN LIỆU" },
+      { id: "thoi_trang", label: "THỜI TRANG" },
+      { id: "trang_tri", label: "TRANG TRÍ" },
+      { id: "thanh_tich", label: "THÀNH TÍCH" },
+      { id: "phun", label: "PHUN" },
+    ];
+
+    const render = () => {
+      const realItems = Object.keys(userData.inventory || {}).map(key => {
+        const catalogItem = this.ITEM_CATALOG.find(i => i.id === key);
+        let icon = catalogItem ? catalogItem.icon : "📦";
+        let rarity = catalogItem ? catalogItem.rarity : "white";
+        // Map Shop tab "do_cu" -> "yp". Shop Tab "nguyen_lieu" -> "nguyen_lieu". Default "yp".
+        let tab = "yp";
+        if (catalogItem) {
+          if (catalogItem.tab === "nguyen_lieu") tab = "nguyen_lieu";
+        }
+        return { id: key, tab, icon, qty: userData.inventory[key], rarity, name: catalogItem?.name || "Vật Phẩm Lạ" };
+      }).filter(item => item.qty > 0);
+
+      const FULL_INV = [...realItems];
+      const filtered = FULL_INV.filter(i => i.tab === activeTab);
+      const totalPages = Math.max(1, Math.ceil(filtered.length / ITEMS_PER_PAGE));
+      if (currentPage > totalPages) currentPage = 1;
+      const pageItems = filtered.slice((currentPage - 1) * ITEMS_PER_PAGE, currentPage * ITEMS_PER_PAGE);
+
+      const ud = userData;
+      const coins = ud?.coins || 15561;
+      const silver = ud?.silver || 16383918;
+      const diamonds = ud?.diamonds || 0;
+      const level = ud?.level || 1;
+      const displayName = ud?.displayName || "Khách";
+      const exp = ud?.exp || 0;
+
+      const tabsHTML = INV_TABS.map(t => `
+        <div class="inv-tab ${t.id === activeTab ? 'active' : ''}" data-tab="${t.id}">${t.label}</div>
+      `).join("");
+
+      // Độn thêm ô trống cho đủ 20 slot mỗi trang
+      const gridCells = [];
+      for (let i = 0; i < ITEMS_PER_PAGE; i++) {
+        const it = pageItems[i];
+        if (it) {
+          const isSelected = it.id === selectedItemId ? "selected" : "";
+          gridCells.push(`
+            <div class="inv-cell rarity-${it.rarity} ${isSelected}" data-id="${it.id}">
+              <div class="inv-c-icon">${it.icon}</div>
+              <div class="inv-c-qty">${it.qty}</div>
+            </div>
+          `);
+        } else {
+          gridCells.push(`<div class="inv-cell empty"></div>`);
+        }
+      }
+
+      this.container.innerHTML = `
+        <div class="modal-overlay">
+          <div class="modal-box inv-box">
+            <button class="modal-close">✖</button>
+            <div class="inv-title-bar">🎒 KHO</div>
+
+            <div class="inv-main">
+              <!-- LEFT PANEL -->
+              <div class="inv-left">
+                <div class="inv-avatar-section">
+                  <div class="inv-avatar">
+                    <img src="https://ui-avatars.com/api/?name=${displayName.charAt(0)}&background=1565c0&color=fff&size=90" />
+                    <div class="inv-vip-badge">VIP 7</div>
+                  </div>
+                  <div class="inv-char-name">${displayName}</div>
+                  <div class="inv-char-lv">FA.TIL-${level}</div>
+                  <div class="inv-exp-bar">
+                    <div class="inv-exp-fill" style="width:${Math.min(100, (exp / (level * 100)) * 100)}%"></div>
+                    <span class="inv-exp-text">EXP +10% Bạc +10%</span>
+                  </div>
+                </div>
+
+                <div class="inv-stats">
+                  <div class="inv-stat-row"><label>EXP</label><span>0/0</span></div>
+                  <div class="inv-stat-row"><label>VÀO GUILD</label><span>Ares ⚡</span></div>
+                  <div class="inv-stat-row"><label>THẮNG</label><span>12580</span></div>
+                  <div class="inv-stat-row"><label>CHẠY</label><span>0%</span></div>
+                  <div class="inv-stat-row"><label>ƯU ĐÃI NGÀY</label><span>Giải Team: 3</span></div>
+                </div>
+              </div>
+
+              <!-- RIGHT PANEL -->
+              <div class="inv-right">
+                <div class="inv-tabs">${tabsHTML}</div>
+
+                <div class="inv-grid-container">
+                  <div class="inv-items-grid">
+                    ${gridCells.join("")}
+                  </div>
+                </div>
+
+                <div class="inv-bottom">
+                  <div class="inv-wallet">
+                    <div class="inv-w-row"><span class="i-icon">🟡</span> Xu: <span class="i-val">${coins.toLocaleString()}</span></div>
+                    <div class="inv-w-row"><span class="i-icon">🔑</span> Xu khóa: <span class="i-val">${(diamonds * 100 || 7889).toLocaleString()}</span></div>
+                    <div class="inv-w-row"><span class="i-icon">⚪</span> Bạc: <span class="i-val">${silver.toLocaleString()}</span></div>
+                  </div>
+
+                  <div class="inv-pagination-ctr">
+                    <button class="inv-p-btn" data-dir="prev">◀</button>
+                    <div class="inv-p-text">${currentPage}/${totalPages}</div>
+                    <button class="inv-p-btn" data-dir="next">▶</button>
+                  </div>
+
+                  <div class="inv-action-btns">
+                    <button class="inv-btn-sort">SẮP XẾP TÚI</button>
+                    <button class="inv-btn-sell">BÁN VP</button>
+                    <button class="inv-btn-open">MỞ HỘP</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        ${isOpeningBox ? `
+          <div class="bb-reward-popup active">
+            <div class="bb-rp-box shake">🎁</div>
+          </div>
+        ` : ''}
+      `;
+
+      this.container.style.display = "block";
+
+      // EVENTS
+      this.container.querySelector(".sp-close-v2")?.addEventListener("click", () => this.close());
+
+      this.container.querySelectorAll(".inv-tab").forEach(tab => {
+        tab.addEventListener("click", () => {
+          activeTab = tab.getAttribute("data-tab") || "yp";
+          currentPage = 1;
+          render();
+        });
+      });
+
+      this.container.querySelectorAll(".inv-p-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const dir = btn.getAttribute("data-dir");
+          if (dir === "prev" && currentPage > 1) { currentPage--; render(); }
+          if (dir === "next" && currentPage < totalPages) { currentPage++; render(); }
+        });
+      });
+
+      this.container.querySelector(".inv-btn-sort")?.addEventListener("click", () => alert("Đã sắp xếp túi đồ!"));
+      this.container.querySelector(".inv-btn-sell")?.addEventListener("click", () => alert("Tính năng Bán VP sắp ra mắt!"));
+
+      // Lắng nghe click chọn item
+      this.container.querySelectorAll(".inv-cell:not(.empty)").forEach(cell => {
+        cell.addEventListener("click", () => {
+          selectedItemId = cell.getAttribute("data-id");
+          render();
+        });
+      });
+
+      // Bấm nút Mở Hộp
+      this.container.querySelector(".inv-btn-open")?.addEventListener("click", async () => {
+        if (!selectedItemId || !selectedItemId.includes("hop")) {
+          return alert("Vui lòng chọn 1 Hộp Quà/Truyện Tranh để mở!");
+        }
+
+        isOpeningBox = true;
+        render(); // Kích hoạt UI hộp rung lắc
+
+        try {
+          const res = await fetch("http://localhost:2567/api/inventory/open", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ username: userData.username, boxId: selectedItemId })
+          });
+          const data = await res.json();
+
+          await new Promise(resolve => setTimeout(resolve, 1200)); // Đợi animation lắc 1.2s
+
+          isOpeningBox = false;
+          if (data.success) {
+            Object.assign(userData, data.updatedUser); // Update state local
+
+            if (data.isJackpot) {
+              console.log(`[Hệ Thống] Người chơi ${userData.displayName} vừa Mở Hộp trúng ${data.reward.name}!`);
+              alert(`🎉 JACKPOT! BẠN VỪA MỞ ĐƯỢC: ${data.reward.name.toUpperCase()}`);
+            } else {
+              alert(`Mở hộp thành công: Nhận được ${data.reward.name}`);
+            }
+
+            // Nếu hộp đã mở hết (qty = 0/bay khỏi map), bỏ chọn
+            if (!userData.inventory[selectedItemId]) selectedItemId = null;
+          } else {
+            alert(`❌ Lỗi: ${data.error}`);
+          }
+          render();
+        } catch (err) {
+          isOpeningBox = false;
+          render();
+          alert("Lỗi kết nối Server Gacha!");
+        }
+      });
+    };
+
+    render();
+  }
+
+  /**
+   * MỞ XƯỞNG CHẾ TẠO (FORGE) - Chỉ UI tĩnh trước
+   */
+  public openForge(userData: UserData | null) {
+    if (!userData) {
+      alert("Vui lòng đăng nhập để vào Xưởng!");
+      return;
+    }
+
+    // Tạo HTML tĩnh hình ảnh đập đồ giống BangBang
+    // 1 con Tank bự ở giữa, 6 lỗ trang bị chạy vòng quanh
+    const html = `
+      <div class="modal-overlay">
+        <div class="modal-box forge-box">
+          <button class="modal-close">✖</button>
+          <div class="modal-header">
+            <h2>⚒️ XƯỞNG CƠ KHÍ HIỆP HỘI</h2>
+            <div class="modal-wallet">
+              <span>⚪ ${(userData.silver || 0).toLocaleString()} (Bạc luyện đồ)</span>
+            </div>
+          </div>
+          
+          <div class="forge-layout">
+            <div class="forge-left-inventory">
+              <h3>TÚI ĐỒ (INVENTORY)</h3>
+              <div class="inv-grid">
+    `;
+
+    // In túi đồ thật 
+    if (userData.inventory && Object.keys(userData.inventory).length > 0) {
+      const htmlInv = Object.entries(userData.inventory).map(([id, qty]) => {
+        const item = ITEM_DATABASE[id];
+        return `
+           <div class="inv-slot rarity-${item?.rarity || 'white'}">
+             <span class="qty">x${qty}</span>
+             <div class="slot-name">${item?.name || id}</div>
+           </div>
+         `;
+      }).join('');
+      // Gắn htmlInv vào chuỗi
+      // Vì template lồng nhau bất tiện nên ta sẽ join luôn
+    }
+
+    // Kết thúc forge modal
+    const finalHtml = html + Object.entries(userData.inventory || {}).map(([id, qty]) => {
+      const item = ITEM_DATABASE[id];
+      return `<div class="inv-slot rarity-${item?.rarity || 'white'}"><span class="qty">x${qty}</span><div class="slot-name">${item?.name || id}</div></div>`;
+    }).join('') + `
+              </div>
+            </div>
+
+            <div class="forge-center-tank">
+               <div class="forge-tank-display">Đang chọn: ${userData.selectedTank.toUpperCase()}</div>
+               <div class="forge-slots">
+                  <div class="f-slot top">NÒNG</div>
+                  <div class="f-slot right">RA-ĐA</div>
+                  <div class="f-slot bottom-right">XÍCH</div>
+                  <div class="f-slot bottom-left">LÕI</div>
+                  <div class="f-slot left">GIÁP</div>
+                  <div class="f-slot center-btn">CƯỜNG HÓA</div>
+               </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    `;
+
+    this.container.innerHTML = finalHtml;
+    this.container.style.display = "block";
+    this.container.querySelector(".sp-close-v2")?.addEventListener("click", () => this.close());
+
+    // Fake nút cường hóa
+    this.container.querySelector(".center-btn")?.addEventListener("click", () => {
+      alert("Chưa chọn trang bị để Cường Hóa!");
+    });
+  }
+
+  /**
+   * MỞ KHO TANK — Giống hệt BangBang gốc
+   */
+  public openTankGarage(userData: UserData | null, onSelectTank?: (tankId: string) => void) {
+    const ownedTanks = userData?.ownedTanks || ["warrior", "blackpanther"];
+    let selectedTankId = ownedTanks[0] || "warrior";
+    let filterRole = "all";
+
+    // Map ảnh cho mỗi tank — BlackPanther dùng ảnh thực
+    const tankImageMap: Record<string, string> = {
+      blackpanther: "/assets/BlackPantherbg.png",
+      kurumi: "/assets/Kurumi.png",
+    };
+
+    const renderModal = () => {
+      const tank = TANK_DEFINITIONS[selectedTankId];
+      if (!tank) return;
+
+      const filteredTanks = filterRole === "all"
+        ? TANK_LIST
+        : TANK_LIST.filter(t => t.role === filterRole);
+
+      // Rarity map
+      // Rarity map
+      const rarityMap: Record<string, string> = {
+        warrior: "green", support: "green", assassin: "blue",
+        sniper: "blue", bomber: "purple", ninja: "purple", blackpanther: "orange",
+        kurumi: "orange"
+      };
+
+      // Tank grid items
+      const tankGridHTML = filteredTanks.map((t, index) => {
+        const owned = ownedTanks.includes(t.id);
+        const selected = t.id === selectedTankId;
+        const rarity = rarityMap[t.id] || "green";
+        const isFirst = index === 0; // Black Panther / chu chiến
+
+        return `
+          <div class="tg-hex-wrapper" data-tid="${t.id}">
+            <div class="tg-hex ${selected ? 'tg-selected' : ''} ${!owned ? 'tg-locked' : ''} rarity-${rarity}">
+              <div class="tg-hex-bg">
+                <img src="${tankImageMap[t.id] || '/assets/BlackPantherbg.png'}" class="tg-hex-img" onerror="this.style.display='none'" />
+              </div>
+            </div>
+            <div class="tg-hex-lvl badge-${rarity}">${owned ? (userData?.level || 1) : '🔒'}</div>
+            ${selected ? '<div class="tg-hx-chuchien">CHU CHIẾN</div>' : ''}
+          </div>
+        `;
+      }).join("");
+
+      // Stats — Đầy đủ 8 chỉ số chuẩn gốc Bang Bang
+      const statsHTML = `
+        <div class="tg-stat-row"><span class="tg-lbl">HP</span><span class="tg-cln">:</span><span class="tg-sv">${tank.hp}</span><span class="tg-bns">+168</span></div>
+        <div class="tg-stat-row"><span class="tg-lbl">CÔNG</span><span class="tg-cln">:</span><span class="tg-sv">${tank.damage}</span><span class="tg-bns">+7</span></div>
+        <div class="tg-stat-row"><span class="tg-lbl">XUYÊN</span><span class="tg-cln">:</span><span class="tg-sv">${tank.penetration}</span><span class="tg-bns"></span></div>
+        <div class="tg-stat-row"><span class="tg-lbl">GIÁP VL</span><span class="tg-cln">:</span><span class="tg-sv">${tank.physicalArmor}</span><span class="tg-bns"></span></div>
+        <div class="tg-stat-row"><span class="tg-lbl">KHIÊN NL</span><span class="tg-cln">:</span><span class="tg-sv">${tank.energyShield}</span><span class="tg-bns"></span></div>
+        <div class="tg-stat-row"><span class="tg-lbl">DI CHUYỂN</span><span class="tg-cln">:</span><span class="tg-sv">${tank.speed}</span><span class="tg-bns"></span></div>
+        <div class="tg-stat-row"><span class="tg-lbl">TỐC ĐỘ BẮN</span><span class="tg-cln">:</span><span class="tg-sv">${Math.round(1000 / tank.shootCooldown * 10) / 10}</span><span class="tg-bns"></span></div>
+        <div class="tg-stat-row"><span class="tg-lbl">TẦM BẮN</span><span class="tg-cln">:</span><span class="tg-sv">${tank.range}</span><span class="tg-bns"></span></div>
+      `;
+
+      // Skills
+      const skillColors: Record<string, string> = { Q: "#ff5252", E: "#448aff", SPACE: "#69f0ae", R: "#ffd740" };
+      const skills = [tank.skillQ, tank.skillE, tank.skillSpace, tank.skillR];
+      const skillsHTML = skills.map(s => `
+        <div class="tg-skill-icon" title="${s.name}: ${s.description}">
+          <div class="tg-skill-key" style="background:${skillColors[s.key] || '#888'}">${s.key}</div>
+          <div class="tg-skill-name">${s.name}</div>
+        </div>
+      `).join("");
+
+      this.container.innerHTML = `
+        <div class="modal-overlay">
+          <div class="modal-box tg-box tg-box-v2">
+            <button class="modal-close tg-close-btn-v2" title="Đóng">✖</button>
+            <div class="tg-title-badge">TANK</div>
+            
+            <div class="tg-body-v2">
+              <!-- TOP MENU -->
+              <div class="tg-topbar-v2">
+                <div class="tg-tabs">
+                  <div class="tg-tab ${filterRole === 'all' ? 'active' : ''}" data-role="all">ALL</div>
+                  <div class="tg-tab ${filterRole === 'dps' ? 'active' : ''}" data-role="dps">DPS</div>
+                  <div class="tg-tab ${filterRole === 'tank' ? 'active' : ''}" data-role="tank">TANK</div>
+                  <div class="tg-tab ${filterRole === 'support' ? 'active' : ''}" data-role="support">HỖ TRỢ</div>
+                </div>
+                
+                <div class="tg-center-title">
+                  <div class="tct-lvl">LV.${userData?.level || 1}</div>
+                  <div class="tct-name">${tank.name}</div>
+                </div>
+                
+                <div class="tg-rtabs">
+                  <div class="tg-rtab">MÔ TẢ</div>
+                  <div class="tg-rtab active">CHI TIẾT</div>
+                </div>
+              </div>
+              
+              <!-- 3 COLUMNS -->
+              <div class="tg-main-cols">
+                
+                <!-- LEFT -->
+                <div class="tg-col-left">
+                  <div class="tg-hexagon-grid">
+                    ${tankGridHTML}
+                  </div>
+                  <div class="tg-pagination">
+                    <span class="tg-pg active">1</span>
+                    <span class="tg-pg">2</span>
+                    <span class="tg-pg">3</span>
+                    <span class="tg-pg">4</span>
+                    <span class="tg-pg-next">➡</span>
+                  </div>
+                </div>
+                
+                <!-- CENTER -->
+                <div class="tg-col-center">
+                  <div class="tc-top-ammo"></div>
+                  
+                  <div class="tc-display-area">
+                    <img class="tc-main-tank" src="${tankImageMap[selectedTankId] || '/assets/BlackPantherbg.png'}" />
+                    <div class="tc-stage-base"></div>
+                    <button class="tg-btn-change tc-btn-vongtang">VÒNG<br/>TĂNG</button>
+                  </div>
+                  
+                  <div class="tc-gem-area">
+                    <div class="tc-gem-title">ĐÁ X. CHUYÊN</div>
+                    <div class="tc-gem-slots">
+                      <div class="tc-slot tc-slot-1"></div>
+                      <div class="tc-slot tc-slot-2"></div>
+                      <div class="tc-slot tc-slot-3"></div>
+                    </div>
+                  </div>
+                  
+                  <div class="tc-upgrade">
+                    <div class="tc-upg-text">Lv Tank đã có: LV.${userData?.level || 5}</div>
+                    <button class="tg-btn-get tc-btn-updlv">
+                      <span class="lock-icon">🔒</span> NÂNG LV TANK
+                      <span class="red-dot"></span>
+                    </button>
+                  </div>
+                </div>
+                
+                <!-- RIGHT -->
+                <div class="tg-col-right">
+                  <div class="tr-stats-box">
+                    ${statsHTML}
+                    <div class="ts-skin-attr">
+                      <div class="tsa-lbl">Thuộc tính skin</div>
+                      <div class="tsa-val">HP+6% TC+3%</div>
+                    </div>
+                  </div>
+                  
+                  <div class="tr-bottom-box">
+                    <div class="tr-hex-preview">
+                      <img src="/assets/BlackPantherbg.png" onerror="this.style.display='none'">
+                    </div>
+                    <div class="tr-rank-skin">
+                      <div class="tr-ranks-grid">
+                        <div class="tr-rank a">A</div>
+                        <div class="tr-rank s">S</div>
+                        <div class="tr-rank ss">SS</div>
+                      </div>
+                      <button class="tr-btn-skin">👕 SKIN</button>
+                    </div>
+                  </div>
+                  <div class="tr-footer-msg">Có 2 skin kích hoạt khung tím</div>
+                </div>
+                
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+
+      this.container.style.display = "block";
+      this.bindTankGarageEvents(userData, onSelectTank, renderModal);
+      this.drawTankPreview(selectedTankId);
+    };
+
+    // Store for re-render
+    const self = this;
+    const origRender = renderModal;
+
+    this.bindTankGarageEvents = (ud, onSelect, rerender) => {
+      // Close
+      this.container.querySelector(".tg-close-btn-v2")?.addEventListener("click", () => {
+        if (onSelect) onSelect(selectedTankId); // Lưu tank đã chọn ra lobby trước khi đóng
+        this.close();
+      });
+      // Also close via overlay click
+      this.container.querySelector(".modal-overlay")?.addEventListener("click", (e) => {
+        if ((e.target as HTMLElement).classList.contains("modal-overlay")) {
+          if (onSelect) onSelect(selectedTankId);
+          this.close();
+        }
+      });
+
+      // Tab filter
+      this.container.querySelectorAll(".tg-tab").forEach(tab => {
+        tab.addEventListener("click", () => {
+          filterRole = tab.getAttribute("data-role") || "all";
+          rerender();
+        });
+      });
+
+      // Tank selection
+      this.container.querySelectorAll(".tg-hex-wrapper").forEach(wrapper => {
+        wrapper.addEventListener("click", () => {
+          const tid = wrapper.getAttribute("data-tid");
+          // Chỉ chọn nếu đã sở hữu (hoặc cho test)
+          if (tid) {
+            selectedTankId = tid;
+            if (onSelect) onSelect(tid); // Cập nhật ngay ra Lobby ngoài
+            rerender();
+          }
+        });
+      });
+
+      // Change tank button
+      this.container.querySelector(".tg-btn-change")?.addEventListener("click", () => {
+        if (onSelect) onSelect(selectedTankId);
+        alert(`Đã chọn tank: ${TANK_DEFINITIONS[selectedTankId]?.name}!`);
+      });
+
+      // Get button
+      this.container.querySelector(".tg-btn-get")?.addEventListener("click", () => {
+        const owned = (ud?.ownedTanks || []).includes(selectedTankId);
+        if (owned) {
+          alert("Bạn đã sở hữu tank này!");
+        } else {
+          alert("Cần mua tank này trong SHOP!");
+        }
+      });
+    };
+
+    renderModal();
+  }
+
+  private bindTankGarageEvents: (ud: UserData | null, onSelect: ((id: string) => void) | undefined, rerender: () => void) => void = () => { };
+
+  private drawTankPreview(tankId: string) {
+    const canvas = document.getElementById("tg-tank-canvas") as HTMLCanvasElement;
+    if (!canvas) return;
+    const ctx = canvas.getContext("2d")!;
+    const tank = TANK_DEFINITIONS[tankId];
+    if (!tank) return;
+
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    const cx = canvas.width / 2, cy = canvas.height / 2;
+
+    if (tankId === "blackpanther") {
+      const bpBody = (window as any).bpBodyImg || new Image();
+      const bpTurret = (window as any).bpTurretImg || new Image();
+      if (!bpBody.src) { bpBody.src = "/assets/bp_body.png"; (window as any).bpBodyImg = bpBody; }
+      if (!bpTurret.src) { bpTurret.src = "/assets/bp_turret.png"; (window as any).bpTurretImg = bpTurret; }
+
+      if (bpBody.complete && bpTurret.complete && bpBody.naturalWidth > 0) {
+        ctx.save(); ctx.translate(cx, cy);
+        ctx.shadowColor = "#7c4dff"; ctx.shadowBlur = 20;
+        ctx.save(); ctx.scale(1.5, 1.5);
+        ctx.drawImage(bpBody, -50, -55, 100, 110);
+        ctx.restore();
+        ctx.save(); ctx.scale(1.5, 1.5);
+        ctx.drawImage(bpTurret, -25, -25, 50, 55);
+        ctx.restore();
+        ctx.restore();
+      }
+    } else {
+      ctx.save(); ctx.translate(cx, cy);
+      ctx.shadowColor = tank.accentColor; ctx.shadowBlur = 15;
+      ctx.fillStyle = tank.bodyColor;
+      ctx.fillRect(-35, -28, 70, 56);
+      ctx.strokeStyle = tank.accentColor; ctx.lineWidth = 2;
+      ctx.strokeRect(-35, -28, 70, 56);
+      ctx.fillStyle = tank.turretColor;
+      ctx.beginPath(); ctx.arc(0, 0, 14, 0, Math.PI * 2); ctx.fill();
+      ctx.fillRect(12, -3.5, 35, 7);
+      ctx.fillStyle = tank.accentColor;
+      ctx.fillRect(45, -3, 5, 6);
+      ctx.restore();
+    }
+  }
+
+  public close() {
+    this.container.style.display = "none";
+    this.container.innerHTML = "";
+  }
+
+  private getIcon(type: string) {
+    if (type === "material") return "🔮";
+    if (type === "equipment") return "🛡️";
+    if (type === "chest") return "🎁";
+    return "💰";
+  }
+
+  private applyStyles() {
+    const style = document.createElement("style");
+    style.textContent = `
+      #ui-modals-layer { position: fixed; inset: 0; z-index: 9999; }
+      .modal-overlay {
+        position: absolute; inset: 0; background: rgba(0,0,0,0.8);
+        display: flex; justify-content: center; align-items: center;
+        backdrop-filter: blur(5px);
+      }
+      .modal-box {
+        background: #0d1117; border: 2px solid #CCA142; border-radius: 10px;
+        box-shadow: 0 0 50px rgba(204,161,66,0.3);
+        width: 800px; height: 600px; display: flex; flex-direction: column;
+        position: relative; overflow: hidden;
+      }
+      
+      .modal-close {
+        position: absolute; top: 10px; right: 15px; background: transparent;
+        border: none; color: #ff5252; font-size: 24px; cursor: pointer; font-weight: bold;
+      }
+      .modal-close:hover { transform: scale(1.2); }
+
+      .modal-header {
+        background: linear-gradient(180deg, #1c2533, #0a0e15); border-bottom: 2px solid #2a3a50;
+        padding: 15px 20px; display: flex; justify-content: space-between; align-items: center;
+      }
+      .modal-header h2 { color: #CCA142; margin: 0; font-size: 22px; font-weight: 800; }
+      .modal-wallet { color: #fff; display: flex; gap: 15px; font-weight: bold; }
+
+      /* === SHOP V2 100% REPLICA === */
+      .sp-box-v2 {
+        width: 1050px; height: 580px; background: #fff;
+        border: 4px solid #f8f9fa; border-radius: 12px;
+        box-shadow: inset 0 0 0 2px #fff, 0 10px 40px rgba(0,0,0,0.5);
+        position: relative; display: flex; flex-direction: column; overflow: visible;
+        padding-top: 10px;
+      }
+      .sp-close-v2 {
+        position: absolute; right: 0px; top: 0px; z-index: 20;
+        width: 25px; height: 25px; border-radius: 50%; display: flex; justify-content: center; align-items: center;
+        background: radial-gradient(circle, #f44336 0%, #b71c1c 100%);
+        border: 2px solid #fff; box-shadow: 0 2px 4px rgba(0,0,0,0.5); font-family: Arial;
+        color: #fff; font-weight: 900; font-size: 14px; cursor: pointer; text-shadow: 1px 1px 1px rgba(0,0,0,0.5);
+      }
+      .sp-close-v2:hover { transform: scale(1.1); }
+      .sp-header-tab {
+        position: absolute; top: -14px; left: 50%; transform: translateX(-50%);
+        background: linear-gradient(180deg, #f8f9fa, #ced4da, #6c757d);
+        border: 2px solid #fff; border-radius: 10px 10px 6px 6px;
+        padding: 4px 60px; font-weight: 900; color: #fff; text-shadow: 1px 1px 2px #000;
+        font-size: 13px; box-shadow: inset 0 2px 5px #fff, 0 4px 8px rgba(0,0,0,0.3);
+        letter-spacing: 2px; z-index: 10;
+      }
+      .sp-main-v2 {
+        display: flex; flex: 1; padding: 6px; gap: 6px;
+        background: #fff; border-radius: 0 0 10px 10px;
+      }
+      /* LEFT */
+      .sp-left-v2 {
+        width: 240px; border: 2px solid #ecf0f1; border-radius: 12px;
+        display: flex; flex-direction: column; overflow: hidden;
+        box-shadow: inset 0 0 5px rgba(0,0,0,0.2); position: relative;
+        background-color: #ffd54f;
+      }
+      .sp-l-top { display: flex; justify-content: space-between; padding: 10px; align-items: flex-start; z-index: 2; position: absolute; width: 100%; box-sizing: border-box;}
+      .sp-l-tag { background: transparent; color: #3e2723; font-size: 13px; font-weight: 900; font-family: 'Times New Roman', serif; letter-spacing: 0.5px; opacity: 0.8;}
+      .sp-l-vip { font-size: 15px; font-weight: 900; color: #fff; text-shadow: -1px -1px 0 #d35400, 1px -1px 0 #d35400, -1px 1px 0 #d35400, 1px 1px 0 #d35400; font-style: italic; letter-spacing: 1px; }
+      
+      .sp-l-exp { color: #fff; text-align: center; font-size: 12px; font-weight: 900; text-shadow: 1px 1px 2px #000; margin-bottom: 6px; z-index: 2; background: rgba(0,0,0,0.4); padding: 4px; box-shadow: inset 0 0 5px rgba(0,0,0,0.8); }
+      
+      .sp-l-currencies {
+        background: #1fa3dc; border-top: 2px solid #000; border-bottom: 2px solid #000;
+        padding: 8px; display: flex; flex-direction: column; gap: 6px; z-index: 2;
+      }
+      .sp-curr-row { display: flex; justify-content: space-between; align-items: center; background: transparent; border-bottom: 1px solid rgba(255,255,255,0.2); padding-bottom: 2px;}
+      .sp-curr-row:last-child { border-bottom: none; }
+      .sp-c-icon { font-size: 12px; font-weight: 900; color: #1a252f; text-shadow: 1px 1px 0 rgba(255,255,255,0.7); display: flex; align-items: center; gap: 4px; }
+      .sp-c-icon::before { content: ''; display: inline-block; width: 16px; height: 16px; background: url('https://png.icons8.com/color/50/000000/coin.png') center/cover; }
+      .sp-curr-row:nth-child(2) .sp-c-icon::before { filter: hue-rotate(180deg); }
+      .sp-curr-row:nth-child(3) .sp-c-icon::before { filter: grayscale(1); }
+      .sp-c-val { color: #fff; font-weight: 900; font-family: 'Arial', sans-serif; text-shadow: 1px 1px 1px #000; }
+      
+      .sp-btn-nap {
+        background: linear-gradient(180deg, #ffeb3b, #fbc02d, #f57f17); border: none;
+        color: #b71c1c; font-weight: 900; font-size: 15px; padding: 12px 0; margin-top: 8px;
+        cursor: pointer; text-shadow: 1px 1px 0 #fff; box-shadow: 0 4px 6px rgba(0,0,0,0.4); 
+        width: 100%; border-radius: 4px; border: 2px solid #fff;
+        clip-path: polygon(0% 5%, 5% 0%, 95% 0%, 100% 5%, 100% 95%, 95% 100%, 5% 100%, 0% 95%);
+        font-family: inherit; z-index: 2;
+      }
+      .sp-btn-nap:hover { filter: brightness(1.1); transform: scale(1.02); }
+      
+      .sp-l-actions { padding: 4px 8px 8px; display: flex; flex-direction: column; z-index: 2; background: transparent; }
+      .sp-btn-kho {
+        background: linear-gradient(180deg, #3498db, #2980b9); color: #fff;
+        border: 2px solid #fff; font-weight: 900; font-size: 15px; padding: 10px;
+        border-radius: 30px; cursor: pointer; text-shadow: 1px 1px 2px #000;
+        box-shadow: 0 4px 8px rgba(0,0,0,0.3); transition: 0.2s;
+        display: flex; justify-content: center; align-items: center; gap: 6px;
+      }
+      .sp-btn-kho:hover { filter: brightness(1.2); }
+      
+      /* RIGHT */
+      .sp-right-v2 { flex: 1; display: flex; flex-direction: column; padding-left: 8px; }
+      .sp-rtabs-v2 { display: flex; flex-wrap: wrap; gap: 4px; padding: 0 4px; margin-bottom: -2px; z-index: 5; padding-right: 40px; }
+      .sp-rtab-v2 {
+        background: linear-gradient(180deg, #64b5f6, #29b6f6); color: #fff; font-size: 11px; font-weight: 900;
+        padding: 5px 12px 7px; border-radius: 6px 6px 0 0; cursor: pointer;
+        border: 2px solid #fff; border-bottom: none; transition: 0.2s;
+        box-shadow: 0 -2px 5px rgba(0,0,0,0.1); 
+      }
+      .sp-rtab-v2.active { background: #1fa3dc; padding-top: 6px; }
+      
+      .sp-inner-v2 {
+        flex: 1; background: #c9ebfb; border: 4px solid #fff; border-radius: 8px;
+        display: flex; flex-direction: column; box-shadow: 0 0 0 2px #1fa3dc inset, 0 4px 10px rgba(0,0,0,0.2); overflow: hidden;
+      }
+      .sp-subtabs-v2 { display: flex; gap: 4px; padding: 8px 16px; background: #1fa3dc; border-bottom: 2px solid #148f c1; align-items: center; }
+      .sp-subtab-v2 {
+        background: #fff; color: #1fa3dc; border: 1px solid #148fc1;
+        font-size: 11px; font-weight: 900; padding: 4px 18px; cursor: pointer;
+        border-radius: 4px; transition: 0.2s;
+      }
+      .sp-subtab-v2.active { background: #0288d1; color: #fff; border-color: #0288d1; box-shadow: inset 0 2px 4px rgba(0,0,0,0.3); }
+      
+      .sp-grid-v2 {
+        flex: 1; padding: 12px; display: grid;
+        grid-template-columns: repeat(3, 1fr); gap: 12px;
+        grid-auto-rows: max-content; overflow-y: auto; align-content: start;
+      }
+      
+      .sp-item-card-v2 {
+        background: #fff; border: 2px solid #81d4fa; border-radius: 8px;
+        display: flex; flex-direction: column; position: relative; overflow: hidden;
+        box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+      }
+      .sp-item-card-v2.rarity-orange { border-color: #ffb300; }
+      .sp-item-card-v2.rarity-purple { border-color: #ab47bc; }
+      .sp-item-card-v2.rarity-blue { border-color: #29b6f6; }
+      
+      .sp-item-top-v2 {
+        padding: 5px 10px; color: #fff; font-weight: 900; font-size: 13px;
+        display: flex; justify-content: flex-start; align-items: center; gap: 8px;
+        border-radius: 6px 6px 0 0; text-shadow: 1px 1px 2px rgba(0,0,0,0.5);
+      }
+      .sp-item-name-v2 { letter-spacing: 0.5px; z-index: 2;}
+      .sp-os-btn {
+        background: linear-gradient(180deg, #aed581, #7cb342); border: 1px solid #fff; color: #fff; text-shadow: 0 1px 1px #33691e;
+        border-radius: 4px; font-size: 9px; padding: 3px 8px; cursor: pointer; font-weight: 900; box-shadow: 0 2px 2px rgba(0,0,0,0.3); z-index:2;
+      }
+      
+      /* Ribbons */
+      .sp-ribbon-tl {
+        position: absolute; top: 6px; left: -28px; padding: 2px 28px;
+        color: #fff; font-size: 9px; font-weight: 900; transform: rotate(-45deg);
+        text-shadow: 1px 1px 1px rgba(0,0,0,0.5); box-shadow: 0 2px 4px rgba(0,0,0,0.4); text-align: center;
+        z-index: 10;
+      }
+      .sp-ribbon-tr {
+        position: absolute; top: 6px; right: -28px; padding: 2px 28px;
+        color: #fff; font-size: 9px; font-weight: 900; transform: rotate(45deg);
+        box-shadow: 0 2px 4px rgba(0,0,0,0.4); text-shadow: 1px 1px 1px rgba(0,0,0,0.5); text-align: center;
+        z-index: 10;
+      }
+      .sp-ribbon-tl.orange { background: #ff9800; }
+      .sp-ribbon-tl.red { background: #e53935; }
+      .sp-ribbon-tr.purple { background: #8e24aa; }
+      .sp-ribbon-tr.green { background: #4caf50; }
+      
+      .sp-item-body-v2 { padding: 8px; display: flex; flex-direction: column; flex: 1; }
+      .sp-timer-v2 { color: #d32f2f; font-size: 11px; font-weight: 900; margin-bottom: 4px; margin-left: 5px;}
+      .sp-item-content-v2 { display: flex; gap: 10px; flex: 1; margin-bottom: 8px; align-items: stretch;}
+      .sp-icon-box-v2 {
+        min-width: 80px; height: 80px; border: 2px dashed #ff9800; border-radius: 8px;
+        background: #fff8e1; display: flex; justify-content: center; align-items: center; font-size: 40px;
+      }
+      .sp-desc-v2 { flex: 1; font-size: 11px; color: #424242; font-weight: 600; line-height: 1.3; border-top: 1px solid #eee; padding-top: 4px; }
+      
+      .sp-price-row-v2 { display: flex; align-items: flex-end; justify-content: space-between; margin-bottom: 4px; border-top: 1px dashed #ccc; padding-top: 6px;}
+      .sp-price-col-v2 { display: flex; flex-direction: column; gap: 2px; }
+      .sp-old-price-v2 { color: #f44336; font-weight: bold; font-size: 11px; min-height: 14px; margin-left: 12px; }
+      .sp-old-price-v2 .price-strike { position: relative; display: inline-block; }
+      .sp-old-price-v2 .price-strike::after { content: ''; position: absolute; left: -2px; right: -2px; top: 50%; height: 2px; background: red; transform: rotate(-10deg); }
+      
+      .sp-new-price-v2 { background: #fff8e1; border: 1px solid #ffc107; padding: 2px 10px; border-radius: 4px; color: #3e2723; font-weight: 900; font-size: 13px; display: flex; align-items: center; gap: 4px;}
+      .gold-bar { display: inline-block; width: 14px; height: 10px; background: #ffb300; border: 1px solid #f57f17; transform: skewX(-15deg); }
+      
+      .sp-btns-v2 { display: flex; gap: 6px; }
+      .sp-btn-buy-v2 { background: linear-gradient(180deg, #ffca28, #f57f17); border: 2px solid #fff; border-radius: 6px; color: #fff; font-weight: 900; font-size: 12px; padding: 4px 18px; cursor: pointer; text-shadow: 1px 1px 1px #b45309; box-shadow: 0 2px 4px rgba(0,0,0,0.3); }
+      .sp-btn-gift-v2 { background: linear-gradient(180deg, #aed581, #558b2f); border: 2px solid #fff; border-radius: 6px; color: #fff; font-weight: 900; font-size: 12px; padding: 4px 18px; cursor: pointer; text-shadow: 1px 1px 1px #1b5e20; box-shadow: 0 2px 4px rgba(0,0,0,0.3); }
+      
+      .sp-pagination-v2 {
+        display: flex; justify-content: center; align-items: center; gap: 8px;
+        background: #1fa3dc; border-top: 2px solid #fff; padding: 8px;
+        box-shadow: 0 -2px 10px rgba(0,0,0,0.1);
+      }
+      .sp-page-v2 {
+        width: 22px; height: 22px; background: transparent; border: 2px solid transparent; border-radius: 50%;
+        color: #fff; font-size: 12px; font-weight: 900; display: flex;
+        justify-content: center; align-items: center; cursor: pointer; transition: 0.2s;
+      }
+      .sp-page-v2.active { background: #8bc34a; border-color: #fff; box-shadow: 0 2px 4px rgba(0,0,0,0.3); color: #fff; }
+      .sp-arrow-v2 { background: transparent; border: none; color: #fff; font-size: 16px; cursor: pointer; font-weight: 900; text-shadow: 1px 1px 2px rgba(0,0,0,0.5); }
+      
+      /* === INVENTORY (KHO) === */
+      .inv-box { width: 920px; height: 580px; padding: 0; overflow: hidden; background: #e0f2fe; }
+      .inv-title-bar {
+        background: linear-gradient(180deg, #f8f9fa, #e9ecef);
+        text-align: center; padding: 6px; color: #495057;
+        font-size: 14px; font-weight: 900; letter-spacing: 1px;
+        border-bottom: 2px solid #adb5bd; border-radius: 10px 10px 0 0;
+      }
+      .inv-main { display: flex; height: calc(100% - 32px); padding: 8px; gap: 8px; }
+
+      /* KHO - Left */
+      .inv-left {
+        width: 220px; background: linear-gradient(180deg, #4dabf7, #66d9e8);
+        border: 2px solid #3bc9db; border-radius: 12px; padding: 10px;
+        display: flex; flex-direction: column; gap: 10px; align-items: center;
+      }
+      .inv-avatar-section { display: flex; flex-direction: column; align-items: center; gap: 4px; width: 100%; }
+      .inv-avatar { position: relative; }
+      .inv-avatar img { width: 90px; height: 90px; border-radius: 50%; border: 3px solid #fcc419; box-shadow: 0 0 10px rgba(252,196,25,0.6); }
+      .inv-vip-badge {
+        position: absolute; bottom: 0; right: 0;
+        background: linear-gradient(135deg, #7b1fa2, #4a148c);
+        color: #e1bee7; font-size: 10px; font-weight: 900;
+        padding: 2px 6px; border-radius: 8px; border: 1.5px solid #ce93d8;
+      }
+      .inv-char-name { color: #212529; font-weight: 900; font-size: 14px; margin-top: 5px; }
+      .inv-char-lv { color: #495057; font-size: 11px; font-weight: 800; }
+      .inv-exp-bar {
+        width: 100%; height: 14px; background: rgba(0,0,0,0.5);
+        border-radius: 7px; border: 1px solid #343a40; position: relative; overflow: hidden; margin-top: 4px;
+      }
+      .inv-exp-fill { position: absolute; inset: 0 auto 0 0; background: linear-gradient(90deg, #fd7e14, #fcc419); }
+      .inv-exp-text { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; color: #fff; font-size: 8px; font-weight: 800; text-shadow: 0 1px 1px #000; }
+
+      .inv-stats { width: 100%; display: flex; flex-direction: column; gap: 4px; margin-top: auto; }
+      .inv-stat-row {
+        display: flex; justify-content: space-between; align-items: center;
+        background: rgba(255,255,255,0.2); border-radius: 12px; padding: 4px 10px;
+        font-size: 10px; font-weight: 800; color: #0b7285;
+      }
+      .inv-stat-row label { color: #fff; text-shadow: 0 1px 2px rgba(0,0,0,0.4); }
+      .inv-stat-row span { color: #212529; }
+
+      /* KHO - Right */
+      .inv-right { flex: 1; border: 2px solid #3bc9db; border-radius: 12px; display: flex; flex-direction: column; background: #38bdf8; overflow: hidden; }
+      .inv-tabs { display: flex; padding: 8px 8px 0; gap: 2px; }
+      .inv-tab {
+        padding: 8px 12px; color: #fff; font-size: 10px; font-weight: 900;
+        cursor: pointer; background: #0284c7; border-radius: 8px 8px 0 0;
+        transition: all 0.1s; border: 1px solid #0369a1; border-bottom: none;
+      }
+      .inv-tab.active { background: #bae6fd; color: #0c4a6e; border-color: #bae6fd; box-shadow: 0 -2px 5px rgba(0,0,0,0.1); }
+
+      .inv-grid-container { flex: 1; background: #bae6fd; padding: 12px; }
+      .inv-items-grid {
+        display: grid; grid-template-columns: repeat(5, 1fr); grid-template-rows: repeat(4, 1fr);
+        gap: 6px; height: 100%;
+      }
+      .inv-cell {
+        background: #f8fafc; border: 2px solid #cbd5e1; border-radius: 6px;
+        position: relative; cursor: pointer; display: flex; align-items: center; justify-content: center;
+        transition: transform 0.1s, box-shadow 0.1s;
+      }
+      .inv-cell:not(.empty):hover { transform: scale(1.05); box-shadow: 0 4px 10px rgba(0,0,0,0.15); z-index: 2; }
+      .inv-cell.selected { border-color: #ef4444 !important; box-shadow: 0 0 15px rgba(239,68,68,0.8); transform: scale(1.05); filter: brightness(1.1); z-index: 3; }
+      .inv-cell.empty { background: rgba(255,255,255,0.4); border-color: rgba(203,213,225,0.5); cursor: default; }
+
+      .inv-cell.rarity-orange { border-color: #f97316; box-shadow: inset 0 0 10px rgba(249,115,22,0.2); }
+      .inv-cell.rarity-purple { border-color: #a855f7; box-shadow: inset 0 0 10px rgba(168,85,247,0.2); }
+      .inv-cell.rarity-blue { border-color: #3b82f6; box-shadow: inset 0 0 10px rgba(59,130,246,0.2); }
+      .inv-cell.rarity-green { border-color: #22c55e; box-shadow: inset 0 0 10px rgba(34,197,94,0.2); }
+
+      .inv-c-icon { font-size: 32px; filter: drop-shadow(0 2px 3px rgba(0,0,0,0.2)); }
+      .inv-c-qty { position: absolute; bottom: 2px; right: 4px; font-size: 11px; font-weight: 900; color: #94a3b8; text-shadow: 0 1px 1px #fff; }
+
+      .inv-bottom {
+        background: #7dd3fc; border-top: 2px solid #38bdf8;
+        padding: 8px 12px; display: flex; justify-content: space-between; align-items: center;
+      }
+      .inv-wallet { display: flex; flex-direction: column; gap: 2px; font-size: 11px; font-weight: 800; color: #0c4a6e; }
+      .inv-w-row span.i-val { color: #0369a1; font-family: 'Consolas', monospace; font-size: 12px; }
+
+      .inv-pagination-ctr { display: flex; align-items: center; gap: 8px; }
+      .inv-p-btn { border: none; background: transparent; color: #fff; font-size: 24px; cursor: pointer; text-shadow: 0 2px 4px rgba(0,0,0,0.3); }
+      .inv-p-btn:hover { background: transparent; transform: scale(1.2); }
+      .inv-p-text { background: #bae6fd; color: #0284c7; padding: 4px 16px; border-radius: 12px; font-weight: 900; font-size: 12px; border: 1.5px solid #7dd3fc; }
+
+      .inv-action-btns { display: flex; flex-direction: column; gap: 4px; }
+      .inv-action-btns button {
+        padding: 5px 12px; border-radius: 12px; font-size: 9px; font-weight: 900; cursor: pointer;
+        border: 2px solid #fff; box-shadow: 0 2px 4px rgba(0,0,0,0.2); color: #fff; width: 90px;
+      }
+      .inv-btn-sort { background: linear-gradient(180deg, #9ca3af, #6b7280); }
+      .inv-btn-sell { background: linear-gradient(180deg, #f97316, #ea580c); }
+      .inv-btn-open { background: linear-gradient(180deg, #f97316, #ea580c); }
+      .inv-action-btns button:hover { filter: brightness(1.1); transform: translateY(-1px); }
+
+      /* === TANK GARAGE V2 EXACT === */
+      .tg-box-v2 {
+         width: 960px; height: 560px; padding: 0 !important;
+         background: linear-gradient(180deg, #42a5f5, #1e88e5);
+         border: 4px solid #fff; border-radius: 10px;
+         box-shadow: 0 0 0 2px #90caf9 inset, 0 10px 30px rgba(0,0,0,0.6);
+         position: relative; display: flex; flex-direction: column; overflow: visible;
+      }
+      .tg-title-badge {
+         position: absolute; top: -18px; left: 50%; transform: translateX(-50%); z-index: 10;
+         color: #fff; font-size: 22px; font-weight: 900; 
+         background: linear-gradient(180deg, #b3e5fc, #03a9f4, #0288d1);
+         border: 2px solid #fff; border-radius: 20px; padding: 2px 25px; 
+         box-shadow: 0 4px 6px rgba(0,0,0,0.5); font-family: sans-serif;
+         text-shadow: 1px 2px 0px #01579b, -1px -1px 0px #01579b; letter-spacing: 2px;
+      }
+      .tg-close-btn-v2 {
+         position: absolute; right: -12px; top: -12px; z-index: 10;
+         width: 28px; height: 28px; border-radius: 50%;
+         background: #f44336; color: #fff; font-weight: bold; font-size: 14px;
+         border: 2px solid #fff; cursor: pointer; box-shadow: 0 2px 4px rgba(0,0,0,0.4);
+      }
+      
+      .tg-body-v2 {
+         flex: 1; display: flex; flex-direction: column; padding: 8px 12px 12px 12px; gap: 8px;
+         background: url('/assets/bg_pattern.png') center / cover; border-radius: 8px;
+      }
+      
+      /* TOP BAR */
+      .tg-topbar-v2 { display: flex; justify-content: space-between; align-items: center; margin-top: 10px; }
+      
+      .tg-tabs { display: flex; gap: 4px; }
+      .tg-tab {
+         background: linear-gradient(180deg, #4fc3f7, #0288d1);
+         border: 1px solid #e1f5fe; border-radius: 6px; padding: 4px 12px;
+         color: #fff; font-weight: 800; font-size: 11px; cursor: pointer;
+         box-shadow: 0 2px 4px rgba(0,0,0,0.3); text-shadow: 0 1px 1px #000;
+         transition: all 0.2s;
+      }
+      .tg-tab.active { background: linear-gradient(180deg, #ffca28, #f57f17); border-color: #fff; }
+      
+      .tg-center-title { display: flex; flex-direction: column; align-items: center; justify-content: center; }
+      .tct-lvl { color: #ffeb3b; font-weight: 900; font-size: 14px; text-shadow: 1px 1px 2px #000; margin-bottom: 2px; }
+      .tct-name { color: #fff; font-weight: 900; font-size: 18px; text-shadow: 0 2px 4px rgba(0,0,0,0.8); letter-spacing: 1px; }
+      
+      .tg-rtabs { display: flex; gap: 4px; }
+      .tg-rtab {
+         background: transparent; color: #fff; font-weight: 800; font-size: 11px;
+         border: 2px solid transparent; cursor: pointer; padding: 4px 14px; border-radius: 12px;
+         text-shadow: 0 1px 1px #000;
+      }
+      .tg-rtab.active { background: linear-gradient(180deg, #ffca28, #f57f17); border: 2px solid #fff; box-shadow: 0 2px 4px rgba(0,0,0,0.3); }
+      
+      /* MAIN COLS */
+      .tg-main-cols { display: flex; flex: 1; gap: 12px; }
+      
+      /* LEFT */
+      .tg-col-left { width: 320px; display: flex; flex-direction: column; align-items: center; }
+      .tg-hexagon-grid {
+         display: flex; flex-wrap: wrap; justify-content: flex-start;
+         width: 300px; margin-top: 15px; padding: 0;
+      }
+      .tg-hex-wrapper { position: relative; width: 84px; height: 96px; margin-right: 10px; margin-bottom: -18px; }
+      .tg-hex-wrapper:nth-child(5n + 4) { margin-left: 47px; }
+      
+      .tg-hex {
+         width: 100%; height: 100%;
+         clip-path: polygon(50% 0%, 95% 25%, 95% 75%, 50% 100%, 5% 75%, 5% 25%);
+         background: #1e293b; display: flex; justify-content: center; align-items: center;
+         cursor: pointer; transition: all 0.2s;
+      }
+      .tg-hex.tg-selected { filter: drop-shadow(0 0 10px #00e5ff) brightness(1.2); }
+      .tg-hex.tg-locked { filter: grayscale(100%) opacity(0.7); }
+      .tg-hex:hover { transform: scale(1.05); }
+      
+      .tg-hex.rarity-green { background: linear-gradient(180deg, #4ade80, #16a34a); }
+      .tg-hex.rarity-blue { background: linear-gradient(180deg, #38bdf8, #0ea5e9); }
+      .tg-hex.rarity-purple { background: linear-gradient(180deg, #c084fc, #9333ea); }
+      .tg-hex.rarity-orange { background: linear-gradient(180deg, #fbbf24, #d97706); }
+      
+      .tg-hex-bg {
+         width: 90%; height: 90%; background: #0f172a;
+         clip-path: polygon(50% 0%, 95% 25%, 95% 75%, 50% 100%, 5% 75%, 5% 25%);
+         display: flex; justify-content: center; align-items: center;
+      }
+      .tg-hex-img { width: 130%; height: auto; transform: translateY(-5px); }
+      
+      .tg-hex-lvl {
+         position: absolute; bottom: -5px; left: 50%; transform: translateX(-50%);
+         color: #fff; font-size: 12px; font-weight: 900;
+         padding: 2px 14px; border-radius: 6px; box-shadow: 0 2px 2px rgba(0,0,0,0.5); z-index: 5;
+      }
+      .badge-green { background: linear-gradient(180deg, #4ade80, #16a34a); }
+      .badge-blue { background: linear-gradient(180deg, #38bdf8, #0ea5e9); }
+      .badge-purple { background: linear-gradient(180deg, #c084fc, #9333ea); }
+      .badge-orange { background: linear-gradient(180deg, #fbbf24, #d97706); }
+      
+      .tg-hx-chuchien {
+         position: absolute; top: -6px; left: -12px; 
+         background: linear-gradient(180deg, #ffca28, #f57f17); border: 2px solid #fff;
+         color: #fff; font-size: 11px; font-weight: 900; padding: 3px 10px; border-radius: 4px; 
+         transform: rotate(-15deg); z-index: 10; box-shadow: 0 3px 6px rgba(0,0,0,0.5); text-shadow: 1px 1px 2px #b45309;
+      }
+      
+      .tg-pagination { display: flex; gap: 12px; justify-content: center; margin-top: auto; padding-bottom: 5px; }
+      .tg-pg { color: #fff; font-weight: 900; cursor: pointer; text-shadow: 0 1px 2px #000; font-size: 14px; }
+      .tg-pg.active { color: #ffeb3b; transform: scale(1.3); }
+      .tg-pg-next { color: #fff; font-weight: bold; cursor: pointer; }
+      
+      /* CENTER */
+      .tg-col-center { flex: 1; display: flex; flex-direction: column; align-items: center; position: relative; }
+      .tc-top-ammo { position: absolute; top: 0; left: 15px; width: 40px; height: 34px; background: linear-gradient(180deg, #ffb74d, #f57c00); border: 2px solid #fff; border-radius: 6px; box-shadow: 0 2px 4px rgba(0,0,0,0.4); }
+      
+      .tc-display-area { position: relative; margin-top: 25px; width: 340px; height: 240px; display: flex; justify-content: center; align-items: center; }
+      .tc-main-tank { width: 270px; z-index: 10; filter: drop-shadow(0 15px 15px rgba(0,0,0,0.6)); transition: transform 0.3s; }
+      .tc-main-tank:hover { transform: scale(1.05); }
+      .tc-stage-base {
+         position: absolute; bottom: -5px; width: 310px; height: 100px;
+         background: radial-gradient(ellipse at center, #00e5ff 0%, #0091ea 70%, transparent 100%);
+         border-radius: 50%; border: 4px solid #b3e5fc; box-shadow: 0 0 30px #00e5ff, inset 0 0 30px #00e5ff;
+         z-index: 1;
+      }
+      .tc-btn-vongtang {
+         position: absolute; right: 0px; top: 50%; transform: translateY(-50%); z-index: 20;
+         width: 55px; height: 55px; border-radius: 50%;
+         background: linear-gradient(180deg, #ffca28, #f57f17); border: 2px solid #fff;
+         color: #fff; font-weight: 900; font-size: 11px; cursor: pointer; box-shadow: 0 4px 6px rgba(0,0,0,0.5);
+         display: flex; justify-content: center; align-items: center; text-align: center; line-height: 1.1;
+      }
+      
+      .tc-gem-area { display: flex; flex-direction: column; align-items: center; gap: 8px; z-index: 10; margin-top: 5px; }
+      .tc-gem-title { color: #ffca28; font-size: 12px; font-weight: 900; text-shadow: 0 1px 2px #000; letter-spacing: 1px; }
+      .tc-gem-slots { display: flex; gap: 18px; }
+      .tc-slot { width: 48px; height: 48px; border-radius: 8px; border: 2px solid #81d4fa; background: rgba(0,0,0,0.4); box-shadow: inset 0 0 10px rgba(0,0,0,0.5); position: relative; }
+      
+      .tc-upgrade { margin-top: auto; display: flex; flex-direction: column; align-items: center; background: rgba(13, 71, 161, 0.4); border-radius: 12px 12px 0 0; border: 2px solid #64b5f6; border-bottom: none; padding: 12px 45px; }
+      .tc-upg-text { color: #fff; font-size: 13px; font-weight: 900; text-shadow: 0 2px 2px #000; margin-bottom: 6px; }
+      .tc-btn-updlv {
+         background: linear-gradient(180deg, #ffb74d, #e65100); border: 2px solid #fff;
+         color: #fff; font-weight: 900; font-size: 15px; border-radius: 20px; padding: 8px 24px;
+         display: flex; align-items: center; gap: 8px; cursor: pointer; box-shadow: 0 4px 0 #b42c00;
+         text-shadow: 1px 1px 1px inset rgba(0,0,0,0.5); position: relative;
+      }
+      .lock-icon { font-size: 14px; filter: drop-shadow(0 1px 1px #000); }
+      .red-dot { width: 10px; height: 10px; background: #f44336; border-radius: 50%; position: absolute; right: -2px; top: -2px; border: 2px solid #fff; }
+      
+      /* RIGHT */
+      .tg-col-right { width: 230px; display: flex; flex-direction: column; gap: 8px; }
+      .tr-stats-box { 
+         background: rgba(13, 71, 161, 0.4); border: 2px solid #81d4fa; 
+         border-radius: 8px; padding: 14px 18px; display: flex; flex-direction: column; gap: 8px;
+         box-shadow: inset 0 0 15px rgba(0,0,0,0.4);
+      }
+      .tg-stat-row { display: flex; align-items: center; font-size: 14px; font-weight: 900; color: #fff; text-shadow: 1px 1px 2px #000; }
+      .tg-lbl { width: 95px; text-shadow: 0 2px 2px #000; }
+      .tg-cln { margin-right: 14px; }
+      .tg-sv { flex: 1; text-align: left; font-family: 'Consolas', monospace; text-shadow: 0 2px 2px #000; }
+      .tg-bns { color: #4ade80; text-align: right; width: 45px; font-family: 'Consolas', monospace; text-shadow: 0 2px 2px #000; }
+      
+      .ts-skin-attr { margin-top: 10px; }
+      .tsa-lbl { color: #ffca28; font-size: 12px; font-weight: 900; text-shadow: 0 1px 2px #000; }
+      .tsa-val { color: #fff; font-size: 12px; font-weight: 800; text-shadow: 0 1px 2px #000; margin-top: 3px; }
+      
+      .tr-bottom-box { display: flex; gap: 18px; align-items: stretch; margin-top: auto; }
+      .tr-hex-preview {
+         width: 90px; height: 100px; margin-top: 5px;
+         clip-path: polygon(50% 0%, 95% 25%, 95% 75%, 50% 100%, 5% 75%, 5% 25%);
+         background: linear-gradient(180deg, #0288d1, #01579b); padding: 4px; border: 2px solid #81d4fa; display: flex; justify-content: center; align-items: center;
+      }
+      .tr-hex-preview img { width: 140%; height: auto; object-fit: contain; transform: scale(1.1) translateY(-5px); filter: drop-shadow(0 4px 4px rgba(0,0,0,0.6)); }
+      
+      .tr-rank-skin { display: flex; flex-direction: column; justify-content: space-between; flex: 1; gap: 6px; }
+      .tr-ranks-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+      .tr-rank { height: 30px; display: flex; align-items: center; justify-content: center; font-weight: 900; color: #fff; border: 2px solid #fff; border-radius: 6px; transform: skewX(-10deg); box-shadow: 0 2px 4px rgba(0,0,0,0.5); text-shadow: 1px 1px 2px #000; font-size: 15px; }
+      .tr-rank.a { background: linear-gradient(180deg, #4caf50, #2e7d32); }
+      .tr-rank.s { background: linear-gradient(180deg, #ff9800, #e65100); }
+      .tr-rank.ss { background: linear-gradient(180deg, #ab47bc, #7b1fa2); grid-column: span 2; }
+      
+      .tr-btn-skin { 
+          background: linear-gradient(180deg, #ff80ab, #f50057); color: #fff; font-weight: 900; 
+          border: 2px solid #f8bbd0; border-radius: 20px; padding: 8px 12px; cursor: pointer; 
+          box-shadow: 0 4px 0 #880e4f; width: 100%; display: flex; align-items: center; justify-content: center; gap: 4px; font-size: 15px; margin-bottom: 2px;
+      }
+      
+      .tr-footer-msg { color: #fff; font-size: 12px; font-weight: 900; text-align: center; text-shadow: 0 2px 2px #000; margin-top: -5px; }
+
+      /* GACHA REWARD POPUP */
+      .bb-reward-popup {
+        position: absolute; inset: 0; background: rgba(0,0,0,0.85); z-index: 100;
+        display: flex; align-items: center; justify-content: center;
+        opacity: 0; pointer-events: none; transition: opacity 0.3s;
+      }
+      .bb-reward-popup.active { opacity: 1; pointer-events: auto; }
+      .bb-rp-box { font-size: 80px; filter: drop-shadow(0 0 20px #f57f17); }
+      .shake { animation: shake 0.3s infinite ease-in-out; }
+      
+      @keyframes shake {
+        0% { transform: rotate(0deg) scale(1); }
+        25% { transform: rotate(15deg) scale(1.2); filter: drop-shadow(0 0 30px #f57f17); }
+        50% { transform: rotate(0deg) scale(1.2); }
+        75% { transform: rotate(-15deg) scale(1.2); filter: drop-shadow(0 0 30px #f57f17); }
+        100% { transform: rotate(0deg) scale(1); }
+      }
+    `;
+    document.head.appendChild(style);
+  }
+}
