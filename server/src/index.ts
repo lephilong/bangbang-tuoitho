@@ -29,6 +29,9 @@ app.use("/api/shop", shopRouter);
 // Inventory API
 app.use("/api/inventory", inventoryRouter);
 
+import { leaderboardRouter } from "./routes/leaderboard";
+app.use("/api/leaderboard", leaderboardRouter);
+
 // Colyseus Monitor
 app.use("/monitor", monitor());
 
@@ -37,8 +40,10 @@ const server = http.createServer(app);
 const gameServer = new Server({
   transport: new WebSocketTransport({ server }),
 });
+import { LobbyRoom } from "./rooms/LobbyRoom";
 
 gameServer.define("battle", BattleRoom);
+gameServer.define("global_lobby", LobbyRoom);
 
 gameServer.listen(PORT).then(() => {
   console.log(`

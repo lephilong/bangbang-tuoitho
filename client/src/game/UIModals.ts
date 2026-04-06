@@ -25,9 +25,17 @@ export class UIModals {
     { id: "egg_kurumi", tab: "do_cu", name: "Trứng Kurumi", desc: "Mở nhận Mảnh Kurumi, Thủy Tinh, Thạch Anh. Thu thập 100 mảnh = nhận Tank!", price: 99, currency: "xu", badge: "HOT", timer: "Còn lại 3 Ngày", icon: "🥚", image: "/assets/Kurumi.png", rarity: "orange" },
     { id: "egg_naruto", tab: "do_cu", name: "Trứng Naruto", desc: "Mở nhận Mảnh Naruto, Thủy Tinh, Thạch Anh. Thu thập 100 mảnh = nhận Tank Cửu Vĩ!", price: 99, currency: "xu", badge: "NEW", timer: "Còn lại 3 Ngày", icon: "🥚", image: "/assets/Naruto.png", rarity: "orange" },
     // Tab: tank
-    { id: "tank_kurumi", tab: "tank", name: "Tank Kurumi", desc: "Thao túng thời gian, triệu hồi phân thân ảnh ảo", price: 3500, currency: "xu", badge: "HOT", timer: "", icon: "⏳", rarity: "orange" },
-    { id: "tank_naruto", tab: "tank", name: "Tank Cửu Vĩ Naruto", desc: "Ninja huyền thoại. Mượn sức mạnh Cửu Vĩ vĩ thú.", price: 4500, currency: "xu", badge: "HOT", timer: "", icon: "🦊", rarity: "orange" },
-    { id: "tank_blackpanther", tab: "tank", name: "Tank Black Panther", desc: "Xông vào xé nát kẻ địch. Sát thủ bóng đêm.", price: 2500, currency: "xu", badge: "SALE", timer: "", icon: "🐆", rarity: "purple" },
+    { id: "tank_kurumi", tab: "tank", name: "Tank Kurumi", desc: "Thao túng thời gian, triệu hồi phân thân ảnh ảo", price: 3500, currency: "xu", badge: "HOT", timer: "", icon: "⏳", rarity: "orange", image: "/assets/Kurumi.png" },
+    { id: "tank_naruto", tab: "tank", name: "Tank Cửu Vĩ Naruto", desc: "Ninja huyền thoại. Mượn sức mạnh Cửu Vĩ vĩ thú.", price: 4500, currency: "xu", badge: "HOT", timer: "", icon: "🦊", rarity: "orange", image: "/assets/Naruto.png" },
+    { id: "tank_blackpanther", tab: "tank", name: "Tank Black Panther", desc: "Xông vào xé nát kẻ địch. Sát thủ bóng đêm.", price: 2500, currency: "xu", badge: "SALE", timer: "", icon: "🐆", rarity: "purple", image: "/assets/BlackPantherbg.png" },
+    { id: "tank_ichigo", tab: "tank", name: "Tank Ichigo", desc: "Tử Thần Bankai, chém Nguyệt Nha Thiên Xung.", price: 4000, currency: "xu", badge: "HOT", timer: "", rarity: "orange", image: "/assets/Ichigo.png" },
+    { id: "tank_quancong", tab: "tank", name: "Tank Quan Công", desc: "Võ thần dũng mãnh, múa Thanh Long Yển Nguyệt.", price: 3800, currency: "xu", badge: "", timer: "", rarity: "orange", image: "/assets/Quancong.png" },
+    { id: "tank_zoro", tab: "tank", name: "Tank Zoro", desc: "Thợ săn hải tặc, Tam Kiếm Phái Vô Địch.", price: 4200, currency: "xu", badge: "", timer: "", rarity: "orange", image: "/assets/Zoro.png" },
+    { id: "tank_phuonghoanglua", tab: "tank", name: "Tank Phượng Hoàng Lửa", desc: "Tái sinh từ đống tro tàn, thiêu rụi kẻ thù.", price: 5000, currency: "xu", badge: "NEW", timer: "", rarity: "orange", image: "/assets/Phuonghoanglua.png" },
+    { id: "tank_lubo", tab: "tank", name: "Tank Lữ Bố", desc: "Chiến thần vô song, vô địch thiên hạ.", price: 5500, currency: "xu", badge: "HOT", timer: "", rarity: "orange", image: "/assets/Lubo.png" },
+    { id: "tank_thachsanh", tab: "tank", name: "Tank Thạch Sanh", desc: "Anh hùng thần thoại, giáng rìu chẻ đôi núi.", price: 3000, currency: "xu", badge: "SALE", timer: "", rarity: "purple", image: "/assets/Thachsanh.png" },
+    { id: "tank_gundam", tab: "tank", name: "Tank Gundam", desc: "Cỗ máy chiến đấu tối thượng, pháo laser dải ngân hà.", price: 6000, currency: "xu", badge: "NEW", timer: "", rarity: "orange", image: "/assets/Gundam.png" },
+    { id: "tank_trieuvan", tab: "tank", name: "Tank Triệu Vân", desc: "Thường Sơn Triệu Tử Long. Bạch Long Thương vạn người không địch nổi.", price: 5200, currency: "xu", badge: "HOT", timer: "", rarity: "orange", image: "/assets/tv.png" },
     // Tab: skin
     { id: "skin_firehawk", tab: "skin", name: "Skin Rồng Lửa", desc: "Hiệu ứng lửa bùng cháy cực đỉnh", price: 499, currency: "xu", badge: "HOT", timer: "", icon: "🔥", rarity: "orange" },
     { id: "skin_icewolf", tab: "skin", name: "Skin Sói Băng", desc: "Màu xanh lạnh toát, hiệu ứng tuyết rơi", price: 399, currency: "xu", badge: "NEW", timer: "", icon: "❄️", rarity: "purple" },
@@ -41,6 +49,9 @@ export class UIModals {
     { id: "manh_naruto", tab: "nguyen_lieu", name: "Mảnh Naruto", desc: "Thu thập đủ 100 mảnh để đổi Tank Naruto", price: 200, currency: "xu", badge: "", timer: "", icon: "🍃", image: "/assets/Naruto.png", rarity: "purple" },
     { id: "manh_kurumi", tab: "nguyen_lieu", name: "Mảnh Kurumi", desc: "Thu thập đủ 100 mảnh để đổi Tank Kurumi", price: 200, currency: "xu", badge: "", timer: "", icon: "🔮", image: "/assets/Kurumi.png", rarity: "purple" },
     { id: "manh_blackpanther", tab: "nguyen_lieu", name: "Mảnh Black Panther", desc: "Thu thập đủ 100 mảnh để đổi Tank Black Panther", price: 200, currency: "xu", badge: "", timer: "", icon: "🐆", image: "/assets/BlackPantherbg.png", rarity: "purple" },
+    { id: "manh_gundam", tab: "nguyen_lieu", name: "Mảnh Gundam", desc: "Thu thập đủ 100 mảnh để đổi Tank Gundam", price: 300, currency: "xu", badge: "HOT", timer: "", rarity: "orange", image: "/assets/Gundam.png" },
+    { id: "manh_lubo", tab: "nguyen_lieu", name: "Mảnh Lữ Bố", desc: "Thu thập đủ 100 mảnh để đổi Tank Lữ Bố", price: 250, currency: "xu", badge: "", timer: "", rarity: "orange", image: "/assets/Lubo.png" },
+    { id: "manh_phuonghoanglua", tab: "nguyen_lieu", name: "Mảnh Phượng Hoàng Lửa", desc: "Thu thập đủ 100 mảnh để đổi Tank Phượng Hoàng Lửa", price: 250, currency: "xu", badge: "", timer: "", rarity: "orange", image: "/assets/Phuonghoanglua.png" },
   ];
 
   /**
@@ -102,11 +113,15 @@ export class UIModals {
               <div class="sp-item-body-v2">
                 ${displayTimer}
                 <div class="sp-item-content-v2">
-                  <div class="sp-icon-box-v2">${(item as any).image
-                    ? `<div class="egg-shell">
-                         <img src="${(item as any).image}" class="egg-tank-img" onerror="this.style.display='none'" />
-                       </div>`
-                    : item.icon
+                  <div class="sp-icon-box-v2" style="display:flex; justify-content:center; align-items:center;">${(item as any).image
+                    ? (item.id.startsWith('egg_') 
+                        ? `<div class="egg-shell">
+                             <img src="${(item as any).image}" class="egg-tank-img" onerror="this.style.display='none'" />
+                           </div>`
+                        : `<div class="item-img-wrap" style="width: 100%; height: 100%; display: flex; align-items: center; justify-content: center;">
+                             <img src="${(item as any).image}" class="item-display-img" onerror="this.style.display='none'" style="max-width: 80px; max-height: 80px; object-fit: contain; filter: drop-shadow(0 5px 8px rgba(0,0,0,0.6));" />
+                           </div>`)
+                    : `<div style="font-size: 32px; filter: drop-shadow(0 2px 4px rgba(0,0,0,0.5));">${item.icon}</div>`
                   }</div>
                   <div class="sp-desc-v2">${item.desc.replace(/\n/g, '<br>')}</div>
                 </div>
@@ -257,7 +272,11 @@ export class UIModals {
                   
                   <div style="width: 100px; height: 100px; background: rgba(255,255,255,0.2); border-radius: 12px; display:flex; justify-content:center; align-items:center; box-shadow: inset 0 0 10px rgba(0,0,0,0.2), 0 4px 6px rgba(0,0,0,0.1); border: 2px solid #5dade2; margin-bottom: 10px;">
                     ${(item as any).image 
-                      ? `<div class="egg-shell" style="transform: scale(0.85);"><img src="${(item as any).image}" class="egg-tank-img" onerror="this.style.display='none'" /></div>`
+                      ? (item.id.startsWith("egg_") 
+                          ? `<div class="egg-shell" style="transform: scale(0.85);"><img src="${(item as any).image}" class="egg-tank-img" onerror="this.style.display='none'" /></div>`
+                          : `<div class="inv-img-wrap" style="width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; transform: scale(0.9);">
+                               <img src="${(item as any).image}" class="item-display-img" onerror="this.style.display='none'" style="max-width: 80%; max-height: 80%; object-fit: contain; filter: drop-shadow(0 4px 6px rgba(0,0,0,0.5));" />
+                             </div>`)
                       : `<div style="font-size:50px; filter: drop-shadow(0 4px 4px rgba(0,0,0,0.4));">${item.icon}</div>`}
                   </div>
                   
@@ -414,13 +433,19 @@ export class UIModals {
             <div class="inv-cell rarity-${it.rarity} ${isSelected}" data-id="${it.id}">
               <div class="inv-c-icon">
                 ${(it as any).image 
-                  ? `<div class="egg-shell" style="transform: scale(0.5);"><img src="${(it as any).image}" class="egg-tank-img" onerror="this.style.display='none'" /></div>` 
+                  ? (it.id.startsWith('egg_')
+                      ? `<div class="egg-shell" style="transform: scale(0.5);"><img src="${(it as any).image}" class="egg-tank-img" onerror="this.style.display='none'" /></div>`
+                      : `<div class="inv-img-wrap" style="width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; transform: scale(0.85);">
+                           <img src="${(it as any).image}" class="item-display-img" onerror="this.style.display='none'" style="max-width: 100%; max-height: 100%; object-fit: contain; filter: drop-shadow(0 4px 6px rgba(0,0,0,0.5));" />
+                         </div>`)
                   : `<div style="transform: scale(1); filter: drop-shadow(0 2px 2px rgba(0,0,0,0.4));">${it.icon}</div>`}
               </div>
               <div class="inv-c-qty">${it.qty}</div>
               ${isSelected ? `
                 <div class="inv-cell-actions-v2">
-                  <button class="inv-act-btn-v2 inv-act-use" data-id="${it.id}">Xài</button>
+                  <button class="inv-act-btn-v2 inv-act-use ${it.id.startsWith("manh_") && it.qty < 100 ? "btn-disabled" : ""}" data-id="${it.id}">
+                    ${it.id.startsWith("manh_") ? (it.qty >= 100 ? "Ghép" : "Thiếu") : "Xài"}
+                  </button>
                   <button class="inv-act-btn-v2 inv-act-sell" data-id="${it.id}">Bán</button>
                 </div>
               ` : ''}
@@ -551,12 +576,45 @@ export class UIModals {
         });
       });
 
-      // Nút "Xài" trên ô item → Mở popup DÙNG
+      // Nút "Xài" trên ô item → Mở popup DÙNG hoặc Ghép Mảnh
       this.container.querySelectorAll(".inv-act-use").forEach(btn => {
-        btn.addEventListener("click", (e) => {
+        btn.addEventListener("click", async (e) => {
           e.stopPropagation();
           const id = (e.currentTarget as HTMLElement).getAttribute("data-id")!;
-          this.showUseItemPopup(userData, id, render);
+          
+          if (id.startsWith("manh_")) {
+            const qty = userData.inventory?.[id] || 0;
+            if (qty < 100) return alert("Cần tối thiểu 100 mảnh để Ghép Tank!");
+
+            const confirmMerge = confirm("Bạn có chắc muốn dùng 100 mảnh để Ghép Tank Vĩnh Viễn?");
+            if (!confirmMerge) return;
+
+            try {
+              const res = await fetch("http://localhost:2567/api/inventory/merge", {
+                  method: "POST",
+                  headers: { "Content-Type": "application/json" },
+                  body: JSON.stringify({ username: userData.username, fragmentId: id })
+              });
+              const data = await res.json();
+              if (data.success) {
+                  Object.assign(userData, data.updatedUser); // Update local state
+
+                  const catalogItem = this.ITEM_CATALOG.find(i => i.id === data.tankId || i.id === `tank_${data.tankId}`);
+                  const tankName = catalogItem?.name || data.tankId;
+                  const tankImage = catalogItem?.image || `/assets/${data.tankId.charAt(0).toUpperCase() + data.tankId.slice(1)}.png`;
+                  
+                  await this.showTankUnlockPopup(tankName, tankImage);
+                  render(); // Re-render túi đồ
+              } else {
+                  alert("❌ " + data.error);
+              }
+            } catch (err) {
+               console.error(err);
+               alert("Lỗi kết nối Server ghép mảnh!");
+            }
+          } else {
+            this.showUseItemPopup(userData, id, render);
+          }
         });
       });
 
@@ -974,7 +1032,8 @@ export class UIModals {
   }
 
   /**
-   * MỞ XƯỞNG CHẾ TẠO (FORGE) - Chỉ UI tĩnh trước
+  /**
+   * MỞ XƯỞNG CHẾ TẠO (FORGE) - Bản nâng cấp
    */
   public openForge(userData: UserData | null) {
     if (!userData) {
@@ -982,73 +1041,149 @@ export class UIModals {
       return;
     }
 
-    // Tạo HTML tĩnh hình ảnh đập đồ giống BangBang
-    // 1 con Tank bự ở giữa, 6 lỗ trang bị chạy vòng quanh
-    const html = `
-      <div class="modal-overlay">
-        <div class="modal-box forge-box">
-          <button class="modal-close">✖</button>
-          <div class="modal-header">
-            <h2>⚒️ XƯỞNG CƠ KHÍ HIỆP HỘI</h2>
-            <div class="modal-wallet">
-              <span>⚪ ${(userData.silver || 0).toLocaleString()} (Bạc luyện đồ)</span>
-            </div>
+    // Default levels for slots
+    const equipmentLevel = userData.inventory?.['eq_level'] || { p1: 1, p2: 1, p3: 1, p4: 1, p5: 1 };
+    
+    // Nòng, Rada, Động Cơ, Xích, Giáp
+    const slots = [
+      { id: 'p1', name: 'NÒNG (CÔNG)', icon: '⚔️', bonus: '+Sát thương' },
+      { id: 'p2', name: 'RA-ĐA (BỎ QUA)', icon: '📡', bonus: '+Xuyên giáp' },
+      { id: 'p3', name: 'ĐỘNG CƠ (MÁU)', icon: '⚙️', bonus: '+HP' },
+      { id: 'p4', name: 'XÍCH (TỐC ĐỘ)', icon: '🛤️', bonus: '+Tốc chạy' },
+      { id: 'p5', name: 'GIÁP (THỦ)', icon: '🛡️', bonus: '+Giảm ST' }
+    ];
+
+    let selectedSlotId = 'p1';
+
+    const render = () => {
+      const activeSlot = slots.find(s => s.id === selectedSlotId)!;
+      const currentLvl = equipmentLevel[selectedSlotId] || 1;
+      const nextLvl = currentLvl + 1;
+      const costSilver = currentLvl * 500;
+      const costMat = currentLvl * 2;
+      
+      const hasEnoughSilver = (userData?.silver || 0) >= costSilver;
+      const matCount = userData?.inventory?.['mat_bac'] || 0;
+      const hasEnoughMat = matCount >= costMat;
+
+      let slotsHTML = "";
+      slots.forEach(s => {
+        const lvl = equipmentLevel[s.id] || 1;
+        const isActive = s.id === selectedSlotId;
+        slotsHTML += `
+          <div class="f-slot-item ${isActive ? 'active' : ''}" data-id="${s.id}" style="padding: 10px; background: ${isActive ? 'rgba(76, 175, 80, 0.4)' : 'rgba(255,255,255,0.1)'}; border: 2px solid ${isActive ? '#4caf50' : '#455a64'}; border-radius: 8px; cursor: pointer; display: flex; align-items: center; gap: 10px; transition: 0.2s;">
+             <div style="font-size: 24px;">${s.icon}</div>
+             <div style="flex: 1;">
+                <div style="color: #fff; font-weight: 900; font-size: 13px;">${s.name}</div>
+                <div style="color: #ff9800; font-weight: bold; font-size: 12px;">Lv. ${lvl}</div>
+             </div>
           </div>
-          
-          <div class="forge-layout">
-            <div class="forge-left-inventory">
-              <h3>TÚI ĐỒ (INVENTORY)</h3>
-              <div class="inv-grid">
-    `;
+        `;
+      });
 
-    // In túi đồ thật 
-    if (userData.inventory && Object.keys(userData.inventory).length > 0) {
-      const htmlInv = Object.entries(userData.inventory).map(([id, qty]) => {
-        const item = ITEM_DATABASE[id];
-        return `
-           <div class="inv-slot rarity-${item?.rarity || 'white'}">
-             <span class="qty">x${qty}</span>
-             <div class="slot-name">${item?.name || id}</div>
-           </div>
-         `;
-      }).join('');
-      // Gắn htmlInv vào chuỗi
-      // Vì template lồng nhau bất tiện nên ta sẽ join luôn
-    }
-
-    // Kết thúc forge modal
-    const finalHtml = html + Object.entries(userData.inventory || {}).map(([id, qty]) => {
-      const item = ITEM_DATABASE[id];
-      return `<div class="inv-slot rarity-${item?.rarity || 'white'}"><span class="qty">x${qty}</span><div class="slot-name">${item?.name || id}</div></div>`;
-    }).join('') + `
-              </div>
+      this.container.innerHTML = `
+        <div class="modal-overlay popup-top">
+          <div class="modal-box" style="width: 850px; height: 550px; border: 4px solid #b0bec5; background: radial-gradient(circle, #263238 0%, #102027 100%); flex-direction: row; display: flex;">
+            
+            <!-- LEFT PANEL: Danh sách Slot -->
+            <div style="width: 250px; border-right: 2px solid #455a64; padding: 15px; display: flex; flex-direction: column; gap: 10px;">
+               <div style="color: #4fc3f7; font-weight: 900; font-size: 18px; text-shadow: 1px 1px 2px #000; text-align: center; margin-bottom: 10px;">⚒️ TRANG BỊ</div>
+               ${slotsHTML}
             </div>
 
-            <div class="forge-center-tank">
-               <div class="forge-tank-display">Đang chọn: ${userData.selectedTank.toUpperCase()}</div>
-               <div class="forge-slots">
-                  <div class="f-slot top">NÒNG</div>
-                  <div class="f-slot right">RA-ĐA</div>
-                  <div class="f-slot bottom-right">XÍCH</div>
-                  <div class="f-slot bottom-left">LÕI</div>
-                  <div class="f-slot left">GIÁP</div>
-                  <div class="f-slot center-btn">CƯỜNG HÓA</div>
+            <!-- RIGHT PANEL: Chi tiết Cường hóa -->
+            <div style="flex: 1; padding: 20px; display: flex; flex-direction: column; align-items: center; justify-content: space-between; position: relative;">
+               <button class="sp-close-v2" onclick="document.getElementById('ui-modals-layer').style.display='none'" style="position: absolute; right: 10px; top: 10px;">✖</button>
+               
+               <div style="text-align: center;">
+                 <h2 style="color: #fff; text-shadow: 2px 2px 4px #000; margin: 0; font-size: 28px;">${activeSlot.name}</h2>
+                 <p style="color: #e0e0e0; font-style: italic; margin-top: 5px;">Tăng cường khả năng chiến đấu của Tank</p>
                </div>
+               
+               <!-- Visualization -->
+               <div style="display: flex; align-items: center; justify-content: center; gap: 30px;">
+                  <!-- Current -->
+                  <div style="background: rgba(0,0,0,0.5); border: 2px solid #546e7a; padding: 20px; border-radius: 12px; text-align: center; width: 140px;">
+                     <div style="font-size: 40px; margin-bottom: 10px; filter: drop-shadow(0 0 10px #78909c);">${activeSlot.icon}</div>
+                     <div style="color: #90caf9; font-weight: bold; font-size: 16px;">Cấp ${currentLvl}</div>
+                     <div style="color: #a5d6a7; font-size: 13px; margin-top: 5px;">${activeSlot.bonus} +${currentLvl * 5}%</div>
+                  </div>
+                  
+                  <div style="font-size: 40px; color: #ff9800; animation: pulse 1s infinite alternate;">➡</div>
+                  
+                  <!-- Upgrade -->
+                  <div style="background: rgba(0,0,0,0.5); border: 2px solid #ff9800; padding: 20px; border-radius: 12px; text-align: center; width: 140px; position: relative; overflow: hidden;">
+                     <div style="position: absolute; inset: 0; background: radial-gradient(circle, rgba(255,152,0,0.3) 0%, transparent 70%);"></div>
+                     <div style="font-size: 40px; margin-bottom: 10px; filter: drop-shadow(0 0 15px #ffb300);">${activeSlot.icon}</div>
+                     <div style="color: #ffcc80; font-weight: bold; font-size: 16px;">Cấp ${nextLvl}</div>
+                     <div style="color: #a5d6a7; font-size: 13px; margin-top: 5px;">${activeSlot.bonus} +${nextLvl * 5}%</div>
+                  </div>
+               </div>
+               
+               <!-- Requirement -->
+               <div style="background: #1c313a; width: 100%; border-radius: 10px; padding: 15px; border: 2px solid #37474f;">
+                  <div style="color: #81d4fa; font-weight: bold; margin-bottom: 10px;">Nguyên liệu yêu cầu:</div>
+                  <div style="display: flex; gap: 20px;">
+                     <div style="display: flex; align-items: center; gap: 8px;">
+                        <span style="font-size: 20px;">⚪</span>
+                        <span style="color: ${hasEnoughSilver ? '#fff' : '#f44336'}; font-weight: bold;">
+                           Bạc: ${(userData?.silver || 0).toLocaleString()} / ${costSilver.toLocaleString()}
+                        </span>
+                     </div>
+                     <div style="display: flex; align-items: center; gap: 8px;">
+                        <span style="font-size: 20px;">💠</span>
+                        <span style="color: ${hasEnoughMat ? '#fff' : '#f44336'}; font-weight: bold;">
+                           Mảnh Bạc: ${matCount} / ${costMat}
+                        </span>
+                     </div>
+                  </div>
+               </div>
+               
+               <button id="btn-do-upgrade" style="padding: 12px 60px; background: linear-gradient(180deg, #fbc02d, #f57f17); border: 2px solid #fff; border-radius: 30px; color: #fff; font-size: 20px; font-weight: 900; cursor: ${hasEnoughSilver && hasEnoughMat ? 'pointer' : 'not-allowed'}; opacity: ${hasEnoughSilver && hasEnoughMat ? '1' : '0.5'}; box-shadow: 0 4px 10px rgba(0,0,0,0.5); text-shadow: 1px 1px 2px #000;">
+                 CƯỜNG HÓA
+               </button>
             </div>
+
           </div>
-
         </div>
-      </div>
-    `;
+      `;
+      this.container.style.display = "block";
 
-    this.container.innerHTML = finalHtml;
-    this.container.style.display = "block";
-    this.container.querySelector(".sp-close-v2")?.addEventListener("click", () => this.close());
+      // Bind slot clicks
+      const slotItems = this.container.querySelectorAll(".f-slot-item");
+      slotItems.forEach(el => {
+         el.addEventListener("click", () => {
+            selectedSlotId = el.getAttribute("data-id") || 'p1';
+            render();
+         });
+      });
 
-    // Fake nút cường hóa
-    this.container.querySelector(".center-btn")?.addEventListener("click", () => {
-      alert("Chưa chọn trang bị để Cường Hóa!");
-    });
+      // Bind upgrade button
+      const btnUp = this.container.querySelector("#btn-do-upgrade");
+      btnUp?.addEventListener("click", () => {
+         if (!hasEnoughSilver || !hasEnoughMat) {
+            alert("Không đủ nguyên liệu hoặc bạc để Cường Hóa!");
+            return;
+         }
+         
+         // Mock update logic
+         if (userData) {
+            userData.silver = (userData.silver || 0) - costSilver;
+            if (!userData.inventory) userData.inventory = {};
+            userData.inventory['mat_bac'] = matCount - costMat;
+            
+            if (!userData.inventory['eq_level']) {
+               userData.inventory['eq_level'] = { p1:1, p2:1, p3:1, p4:1, p5:1 };
+            }
+            userData.inventory['eq_level'][selectedSlotId] = nextLvl;
+         }
+         
+         alert(`🎉 Đã nâng cấp ${activeSlot.name} lên Cấp ${nextLvl} thành công!`);
+         render();
+      });
+    };
+
+    render();
   }
 
   /**
@@ -1063,7 +1198,15 @@ export class UIModals {
     const tankImageMap: Record<string, string> = {
       blackpanther: "/assets/BlackPantherbg.png",
       kurumi: "/assets/Kurumi.png",
-      naruto: "/assets/Naruto.png"
+      naruto: "/assets/Naruto.png",
+      ichigo: "/assets/Ichigo.png",
+      quancong: "/assets/Quancong.png",
+      gundam: "/assets/Gundam.png",
+      zoro: "/assets/Zoro.png",
+      phuonghoanglua: "/assets/Phuonghoanglua.png",
+      lubo: "/assets/Lubo.png",
+      thachsanh: "/assets/Thachsanh.png",
+      trieuvan: "/assets/tv.png"
     };
 
     const renderModal = () => {
@@ -1075,11 +1218,10 @@ export class UIModals {
         : TANK_LIST.filter(t => t.role === filterRole);
 
       // Rarity map
-      // Rarity map
       const rarityMap: Record<string, string> = {
         warrior: "green", support: "green", assassin: "blue",
         sniper: "blue", bomber: "purple", ninja: "purple", blackpanther: "orange",
-        kurumi: "orange"
+        kurumi: "orange", naruto: "orange", ichigo: "orange", quancong: "orange", gundam: "orange", zoro: "orange", phuonghoanglua: "orange", lubo: "orange", thachsanh: "purple", trieuvan: "orange"
       };
 
       // Tank grid items
@@ -1340,6 +1482,189 @@ export class UIModals {
   public close() {
     this.container.style.display = "none";
     this.container.innerHTML = "";
+  }
+
+  /**
+   * 👑 BẢNG XẾP HẠNG (Leaderboard)
+   */
+  public async openLeaderboard() {
+    this.container.innerHTML = `<div class="modal-overlay popup-top"><div class="modal-box" style="padding:40px;text-align:center;color:#fff;">Đang tải dữ liệu Bảng Xếp Hạng...</div></div>`;
+    this.container.style.display = "block";
+
+    try {
+      const res = await fetch("http://localhost:2567/api/leaderboard");
+      const data = await res.json();
+      if (!data.success) throw new Error("Fetch failed");
+
+      const list = data.leaderboard as any[];
+
+      const rowsHTML = list.map((u, i) => `
+        <div style="display: flex; align-items: center; justify-content: space-between; padding: 10px; border-bottom: 1px solid rgba(255,255,255,0.1); background: ${i % 2 === 0 ? 'rgba(0,0,0,0.2)' : 'transparent'};">
+          <div style="width: 50px; font-weight: 900; font-size: 18px; color: ${i===0?'#ffd700':i===1?'#c0c0c0':i===2?'#cd7f32':'#fff'}; text-shadow: 1px 1px 2px #000;">#${i + 1}</div>
+          <div style="flex: 1; text-align: left; font-weight: bold; color: #4fc3f7; font-size: 16px;">
+            ${u.displayName}
+            <span style="font-size: 11px; color: #9e9e9e; margin-left: 5px;">(@${u.username})</span>
+          </div>
+          <div style="width: 100px; color: #ffeb3b; font-weight: bold;">Lv.${u.level}</div>
+          <div style="width: 120px; color: #e0e0e0; display: flex; align-items: center; gap: 4px;">⚪ ${u.silver.toLocaleString()}</div>
+          <div style="width: 80px; color: #a5d6a7; font-weight: bold;">${u.tanks} Tanks</div>
+        </div>
+      `).join("");
+
+      this.container.innerHTML = `
+        <div class="modal-overlay popup-top">
+          <div class="modal-box" style="width: 700px; height: 500px; padding: 0; background: linear-gradient(180deg, #102027 0%, #263238 100%); border: 3px solid #ffca28; display: flex; flex-direction: column;">
+            <button class="sp-close-v2" onclick="document.getElementById('ui-modals-layer').style.display='none'" style="position: absolute; right: 10px; top: 10px; z-index: 10;">✖</button>
+            <div style="background: linear-gradient(90deg, transparent, rgba(255, 202, 40, 0.5), transparent); padding: 15px; text-align: center;">
+              <h2 style="margin: 0; color: #fff; font-size: 24px; text-shadow: 0 2px 4px #000; letter-spacing: 2px;">👑 BẢNG XẾP HẠNG TOP SERVER 👑</h2>
+            </div>
+            
+            <!-- Thẻ Header của Bảng -->
+            <div style="display: flex; align-items: center; justify-content: space-between; padding: 10px 15px; background: rgba(0,0,0,0.5); font-weight: bold; color: #ffab00; border-bottom: 2px solid #546e7a;">
+              <div style="width: 50px;">HẠNG</div>
+              <div style="flex: 1; text-align: left;">TÊN CHỈ HUY</div>
+              <div style="width: 100px;">CẤP ĐỘ</div>
+              <div style="width: 120px;">TÀI SẢN (BẠC)</div>
+              <div style="width: 80px;">SỐ XE </div>
+            </div>
+
+            <div style="flex: 1; overflow-y: auto; padding: 5px 15px;">
+              ${rowsHTML || '<div style="color:#fff; text-align:center; padding:20px;">Chưa có dữ liệu</div>'}
+            </div>
+          </div>
+        </div>
+      `;
+
+    } catch (e) {
+      this.container.innerHTML = `<div class="modal-overlay popup-top"><div class="modal-box" style="padding:40px;text-align:center;color:#fff;">Lỗi khi tải Bảng Xếp Hạng. <button class="sp-close-v2" onclick="document.getElementById('ui-modals-layer').style.display='none'">Đóng</button></div></div>`;
+    }
+  }
+
+
+
+  /**
+   * 📅 ĐIỂM DANH (Attendance)
+   */
+  public openAttendance(userData: UserData | null) {
+    const today = new Date();
+    const currentMonth = today.getMonth() + 1;
+    const currentDay = today.getDate();
+    const daysInMonth = new Date(today.getFullYear(), currentMonth, 0).getDate();
+
+    // Giả lập dữ liệu điểm danh: mảng các ngày đã điểm danh
+    const attendedDatesStr = localStorage.getItem("bb_attended_dates");
+    let attendedDates: number[] = [];
+    try { if (attendedDatesStr) attendedDates = JSON.parse(attendedDatesStr); } catch(e){}
+
+    let daysHTML = "";
+    for (let i = 1; i <= daysInMonth; i++) {
+        const isToday = i === currentDay;
+        const isAttended = attendedDates.includes(i);
+        const isPast = i < currentDay && !isAttended;
+        const isFuture = i > currentDay;
+        
+        let statusClass = "att-day ";
+        if (isAttended) statusClass += "attended ";
+        else if (isPast) statusClass += "missed ";
+        else if (isToday) statusClass += "active-today ";
+        else if (isFuture) statusClass += "future ";
+
+        const reward = i % 7 === 0 ? "🎁" : "🪙"; // Quà xịn vào cuối tuần
+        
+        daysHTML += `
+            <div class="${statusClass}">
+              <div class="att-num">Ngày ${i}</div>
+              <div class="att-reward">${reward}</div>
+              ${isAttended ? '<div class="att-check">✔️</div>' : ''}
+              ${isPast ? '<div style="color:red; font-size:10px; font-weight:bold; margin-top:2px;">Bỏ lỡ</div>' : ''}
+              ${(isToday && !isAttended) ? `<button class="att-btn" id="btn-do-attend-${i}">Nhận</button>` : ''}
+            </div>
+        `;
+    }
+
+    this.container.innerHTML = `
+      <div class="modal-overlay popup-top">
+        <div class="modal-box sp-confirm-box" style="width:700px; height:500px; border: 4px solid #f0f0f0; background: radial-gradient(circle, #e3f2fd 0%, #bbdefb 100%);">
+          <button class="sp-close-v2" onclick="document.getElementById('ui-modals-layer').style.display='none'">✖</button>
+          
+          <div style="background: linear-gradient(90deg, #1976d2, #2196f3); padding: 15px; text-align: center; color: white; font-weight: 900; font-size: 20px; text-shadow: 1px 1px 2px #000; letter-spacing: 2px;">
+            ĐIỂM DANH THÁNG ${currentMonth}
+          </div>
+          
+          <div style="padding: 20px; overflow-y: auto; height: 100%;">
+            <div style="display: grid; grid-template-columns: repeat(7, 1fr); gap: 10px;">
+              ${daysHTML}
+            </div>
+          </div>
+        </div>
+      </div>
+    `;
+    this.container.style.display = "block";
+
+    // Bind event cho nút nhận hôm nay
+    const btnAttend = this.container.querySelector(`#btn-do-attend-${currentDay}`);
+    if (btnAttend) {
+      btnAttend.addEventListener("click", () => {
+          alert(`✅ Đã điểm danh thành công Ngày ${currentDay}! Nhận 100 Xu.`);
+          attendedDates.push(currentDay);
+          localStorage.setItem("bb_attended_dates", JSON.stringify(attendedDates));
+          this.openAttendance(userData); // Rerender
+      });
+    }
+  }
+
+  /**
+   * 🎡 VÒNG QUAY MAY MẮN (Lucky Wheel)
+   */
+  public openLuckyWheel(userData: UserData | null) {
+    this.container.innerHTML = `
+      <div class="modal-overlay popup-top">
+        <div class="modal-box sp-confirm-box" style="width:500px; height:550px; border: 4px solid #f0f0f0; background: radial-gradient(circle, #ffe082 0%, #ffca28 100%);">
+          <button class="sp-close-v2" onclick="document.getElementById('ui-modals-layer').style.display='none'">✖</button>
+          
+          <div style="background: linear-gradient(90deg, #ff8f00, #ff6f00); padding: 15px; text-align: center; color: white; font-weight: 900; font-size: 20px; text-shadow: 1px 1px 2px #000; letter-spacing: 2px;">
+            VÒNG QUAY MAY MẮN
+          </div>
+          
+          <div style="padding: 20px; display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100%; position: relative;">
+            
+            <!-- Vòng quay UI giả lập -->
+            <div id="lucky-wheel-spin" style="width: 250px; height: 250px; border-radius: 50%; background: conic-gradient(#ff5252 0% 16.6%, #4fc3f7 16.6% 33.3%, #ffb74d 33.3% 50%, #81c784 50% 66.6%, #ba68c8 66.6% 83.3%, #e0e0e0 83.3% 100%); border: 8px solid #fff; box-shadow: 0 10px 20px rgba(0,0,0,0.3); position: relative; transition: transform 3s cubic-bezier(0.25, 1, 0.5, 1);">
+              <!-- Center pin -->
+              <div style="position: absolute; top:50%; left:50%; transform:translate(-50%, -50%); width:30px; height:30px; background:#fff; border-radius:50%; box-shadow: 0 2px 5px rgba(0,0,0,0.5);"></div>
+            </div>
+            
+            <div style="position: absolute; top: 120px; left: 50%; transform: translateX(-50%); width: 0; height: 0; border-left: 20px solid transparent; border-right: 20px solid transparent; border-top: 30px solid #fff; z-index: 10; filter: drop-shadow(0 4px 4px rgba(0,0,0,0.5));"></div>
+            
+            <button id="btn-spin-wheel" style="margin-top: 40px; padding: 15px 40px; background: linear-gradient(180deg, #ff5252, #c62828); color: white; font-weight: 900; font-size: 18px; border: 3px solid #ff1744; border-radius: 30px; cursor: pointer; box-shadow: 0 5px 15px rgba(0,0,0,0.3); text-shadow: 1px 1px 2px #000; text-transform: uppercase;">
+              QUAY NGAY (100 Xu)
+            </button>
+            <div style="margin-top: 15px; color: #b71c1c; font-weight: 800;">Xu của bạn: ${userData?.coins || 0}🪙</div>
+          </div>
+        </div>
+      </div>
+    `;
+    this.container.style.display = "block";
+
+    const btnSpin = this.container.querySelector("#btn-spin-wheel") as HTMLButtonElement;
+    const wheel = this.container.querySelector("#lucky-wheel-spin") as HTMLDivElement;
+    let isSpinning = false;
+
+    btnSpin?.addEventListener("click", () => {
+      if (isSpinning) return;
+      isSpinning = true;
+      
+      const randomDeg = 360 * 5 + Math.floor(Math.random() * 360); // Quay 5 vòng + random góc
+      wheel.style.transform = `rotate(${randomDeg}deg)`;
+      
+      setTimeout(() => {
+        alert("🎉 Chúc mừng! Bạn nhận được Mảnh Tank hiếm!");
+        isSpinning = false;
+        wheel.style.transition = "none";
+        wheel.style.transform = `rotate(${randomDeg % 360}deg)`; // Reset góc để quay lần sau
+        setTimeout(() => wheel.style.transition = "transform 3s cubic-bezier(0.25, 1, 0.5, 1)", 50);
+      }, 3000);
+    });
   }
 
   private getIcon(type: string) {
@@ -1701,7 +2026,8 @@ export class UIModals {
         font-size:12px; padding:4px 18px; cursor:pointer; font-weight:900; border-radius: 6px; width: 60px;
         text-shadow: 1px 1px 1px rgba(0,0,0,0.5); font-family: sans-serif; box-shadow: 0 2px 2px rgba(0,0,0,0.2) inset;
       }
-      .inv-act-btn-v2:hover { filter: brightness(1.1); transform: scale(1.02); }
+      .inv-act-btn-v2:not(.btn-disabled):hover { filter: brightness(1.1); transform: scale(1.02); }
+      .inv-act-btn-v2.btn-disabled { opacity: 0.5; cursor: not-allowed; filter: grayscale(1); }
       
       /* Footer */
       .inv-footer-v2 { display: flex; align-items: flex-end; justify-content: space-between; padding-top: 6px; height: 50px; position:relative; }
@@ -1932,6 +2258,26 @@ export class UIModals {
         75% { transform: rotate(-15deg) scale(1.2); filter: drop-shadow(0 0 30px #f57f17); }
         100% { transform: rotate(0deg) scale(1); }
       }
+
+      /* ATTENDANCE CALENDAR */
+      .att-day {
+        background: #fff; border: 2px solid #90caf9; border-radius: 8px;
+        display: flex; flex-direction: column; align-items: center; justify-content: center;
+        height: 70px; position: relative; box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+      }
+      .att-num { font-size: 11px; font-weight: bold; color: #1565c0; margin-top: 5px; }
+      .att-reward { font-size: 24px; margin-top: 5px; }
+      .att-check { position: absolute; inset: 0; background: rgba(76, 175, 80, 0.4); display: flex; align-items: center; justify-content: center; font-size: 30px; border-radius: 6px; }
+      .att-day.attended { border-color: #4caf50; opacity: 0.8; }
+      .att-day.future { background: #e0e0e0; border-color: #bdbdbd; opacity: 0.6; }
+      .att-day.missed { background: #ffebee; border-color: #ef5350; opacity: 0.7; }
+      .att-day.active-today { border-color: #ff9800; background: #fff3e0; box-shadow: 0 0 10px rgba(255,152,0,0.5); transform: scale(1.05); z-index: 5; }
+      .att-btn {
+        position: absolute; bottom: -10px; background: linear-gradient(180deg, #ffb300, #ff8f00);
+        color: #fff; font-weight: bold; border: 2px solid #fff; border-radius: 12px;
+        padding: 2px 10px; font-size: 11px; cursor: pointer; box-shadow: 0 2px 4px rgba(0,0,0,0.3);
+      }
+      .att-btn:hover { filter: brightness(1.1); transform: scale(1.1); }
     `;
     document.head.appendChild(style);
   }

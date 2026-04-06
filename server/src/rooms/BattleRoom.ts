@@ -3,6 +3,14 @@ import { GameState, Player, Bullet, Obstacle, KillEvent, ChatMessage, PowerUp } 
 
 // Tank definitions with 4 skills — CHỈ SỐ GỐC BANG BANG (HỆ SỐ LỚN)
 const TANK_DEFINITIONS: Record<string, any> = {
+  trieuvan: {
+    hp: 2900, speed: 155, damage: 290, shootCooldown: 400, bulletSpeed: 800,
+    skillQ: { cd: 12000, type: "tv_q" },
+    skillSpace: { cd: 8000, type: "tv_space" },
+    skillE: { cd: 10000, type: "tv_e" },
+    skillR: { cd: 25000, type: "tv_r" },
+    skillECooldown: 10000, skillType: "tv_e"
+  },
   warrior: {
     hp: 3200, speed: 140, damage: 180, shootCooldown: 400, bulletSpeed: 500,
     skillQ: { cd: 6000, type: "shield_bash" },
@@ -78,6 +86,46 @@ const TANK_DEFINITIONS: Record<string, any> = {
     skillR: { cd: 8000, type: "naruto_rasen" },
     skillECooldown: 8000, skillType: "naruto_phan_than_dan"
   },
+  gundam: {
+    hp: 2500, speed: 160, damage: 320, shootCooldown: 300, bulletSpeed: 1100,
+    skillQ: { cd: 8000, type: "gundam_q" },
+    skillSpace: { cd: 25000, type: "gundam_space" },
+    skillE: { cd: 12000, type: "gundam_e" },
+    skillR: { cd: 15000, type: "gundam_r" },
+    skillECooldown: 12000, skillType: "gundam_e"
+  },
+  ichigo: {
+    hp: 2400, speed: 155, damage: 300, shootCooldown: 400, bulletSpeed: 800,
+    skillQ: { cd: 8000, type: "ichigo_thuan_bo" },
+    skillSpace: { cd: 35000, type: "ichigo_bankai" },
+    skillE: { cd: 12000, type: "ichigo_getsuga" },
+    skillR: { cd: 10000, type: "ichigo_tram_kich" },
+    skillECooldown: 12000, skillType: "ichigo_getsuga"
+  },
+  zoro: {
+    hp: 2300, speed: 165, damage: 320, shootCooldown: 320, bulletSpeed: 850,
+    skillQ: { cd: 12000, type: "zoro_q" },
+    skillSpace: { cd: 8000, type: "zoro_space" },
+    skillE: { cd: 12000, type: "zoro_e" },
+    skillR: { cd: 28000, type: "zoro_r" },
+    skillECooldown: 12000, skillType: "zoro_e"
+  },
+  phuonghoanglua: {
+    hp: 2100, speed: 160, damage: 240, shootCooldown: 500, bulletSpeed: 700,
+    skillQ: { cd: 10000, type: "phl_q" },
+    skillSpace: { cd: 30000, type: "phl_space" },
+    skillE: { cd: 8000, type: "phl_e" },
+    skillR: { cd: 15000, type: "phl_r" },
+    skillECooldown: 8000, skillType: "phl_e"
+  },
+  quancong: {
+    hp: 3100, speed: 145, damage: 280, shootCooldown: 500, bulletSpeed: 750,
+    skillQ: { cd: 12000, type: "quancong_vo_thanh" },
+    skillSpace: { cd: 28000, type: "quancong_space" },
+    skillE: { cd: 10000, type: "quancong_e" },
+    skillR: { cd: 15000, type: "quancong_r" },
+    skillECooldown: 10000, skillType: "quancong_e"
+  },
 };
 
 /** Input gửi từ client mỗi frame */
@@ -118,6 +166,10 @@ export class BattleRoom extends Room<GameState> {
     
     if (gameMode === "boss") {
       this.spawnBoss(); // Chế độ Boss Liên Xoay
+    } else if (gameMode === "pve") {
+      this.state.currentWave = 0;
+      this.state.totalWaves = 5;
+      this.startWave();
     } else {
       this.spawnBots(2); // 2 bot chiến đấu để test skill
     }
@@ -595,6 +647,56 @@ export class BattleRoom extends Room<GameState> {
         break;
       }
 
+      // ================== TRIỆU VÂN ==================
+      case "tv_q": {
+        player.speed *= 1.3;
+        player.shootCooldown = Math.max(100, player.shootCooldown - 150);
+        this.clock.setTimeout(() => {
+          if (player.alive) {
+            player.speed /= 1.3;
+            player.shootCooldown += 150;
+          }
+        }, 5000);
+        break;
+      }
+      case "tv_space": {
+        player.x += Math.cos(angle) * 200;
+        player.y += Math.sin(angle) * 200;
+        this.aoeDamage(ownerId, player, 100, player.damage * 3);
+        break;
+      }
+      case "tv_e": {
+        // Hất tung xung quanh
+        this.aoeDamage(ownerId, player, 150, player.damage * 1.8);
+        this.state.players.forEach((p) => {
+          if (p.teamId !== player.teamId && p.alive) {
+            const dist = Math.hypot(p.x - player.x, p.y - player.y);
+            if (dist <= 150) {
+               const pushAng = Math.atan2(p.y - player.y, p.x - player.x);
+               p.x += Math.cos(pushAng) * 60;
+               p.y += Math.sin(pushAng) * 60;
+            }
+          }
+        });
+        break;
+      }
+      case "tv_r": {
+        // Phóng Rồng (Giống laser xuyên qua nhưng to)
+        const bullet = new Bullet();
+        bullet.x = player.x + Math.cos(angle) * 40;
+        bullet.y = player.y + Math.sin(angle) * 40;
+        bullet.angle = angle;
+        bullet.ownerId = ownerId;
+        bullet.speed = 900;
+        bullet.teamId = player.teamId;
+        bullet.tankType = "trieuvan";
+        bullet.damage = player.damage * 4.0;
+        bullet.isLaser = true;
+        (bullet as any)._piercing = true;
+        this.state.bullets.set(`b_${bulletIdCounter++}`, bullet);
+        break;
+      }
+
       // === KURUMI ===
       // Q — Ngưng Đông (CD 8s): Bắn đạn thời gian, trúng đích gây 150% DMG + giảm tốc địch mạnh 3s
       case "kurumi_ngung_dong": {
@@ -830,6 +932,312 @@ export class BattleRoom extends Room<GameState> {
         break;
       }
 
+      // ================== ICHIGO ==================
+      case "ichigo_thuan_bo": {
+        // Dash 180px
+        const dashX = player.x + Math.cos(angle) * 180;
+        const dashY = player.y + Math.sin(angle) * 180;
+        if (!this.collidesWithObstacle(dashX, dashY, 18)) {
+          player.x = Math.max(20, Math.min(this.state.mapWidth - 20, dashX));
+          player.y = Math.max(20, Math.min(this.state.mapHeight - 20, dashY));
+        }
+        player.speed = player.speed * 1.3;
+        this.clock.setTimeout(() => { if (player.alive) player.speed /= 1.3; }, 2000);
+        break;
+      }
+      case "ichigo_bankai": {
+        (player as any)._bankaiActive = true;
+        const prevDmg = player.damage;
+        player.damage *= 1.5;
+        player.speed *= 1.2;
+        this.clock.setTimeout(() => {
+           if (player.alive) {
+             player.damage = prevDmg;
+             player.speed /= 1.2;
+             (player as any)._bankaiActive = false;
+           }
+        }, 10000);
+        break;
+      }
+      case "ichigo_getsuga": {
+        const bullet = new Bullet();
+        bullet.x = player.x + Math.cos(angle) * 40;
+        bullet.y = player.y + Math.sin(angle) * 40;
+        bullet.angle = angle;
+        bullet.ownerId = ownerId;
+        bullet.speed = 800; 
+        bullet.teamId = player.teamId;
+        bullet.tankType = player.tankType;
+        bullet.damage = player.damage * 2.8; 
+        bullet.isLaser = true; 
+        const bulletId = `b_${bulletIdCounter++}`;
+        this.state.bullets.set(bulletId, bullet);
+        break;
+      }
+      case "ichigo_tram_kich": {
+        player.x += Math.cos(angle) * 100;
+        player.y += Math.sin(angle) * 100;
+        this.aoeDamage(ownerId, player, 100, player.damage * 1.2);
+        this.clock.setTimeout(() => {
+          if(!player.alive) return;
+          player.x += Math.cos(angle) * 100;
+          player.y += Math.sin(angle) * 100;
+          this.aoeDamage(ownerId, player, 100, player.damage * 1.2);
+        }, 300);
+        this.clock.setTimeout(() => {
+          if(!player.alive) return;
+          player.x += Math.cos(angle) * 100;
+          player.y += Math.sin(angle) * 100;
+          this.aoeDamage(ownerId, player, 100, player.damage * 1.2);
+        }, 600);
+        break;
+      }
+      // ================== GUNDAM ==================
+      case "gundam_q": {
+        player.speed *= 1.5;
+        this.clock.setTimeout(() => { if (player.alive) player.speed /= 1.5; }, 4000);
+        break;
+      }
+      case "gundam_space": {
+        // Laser siêu bự (Hành lang laser khổng lồ 350% ST)
+        const bullet = new Bullet();
+        bullet.x = player.x + Math.cos(angle) * 40;
+        bullet.y = player.y + Math.sin(angle) * 40;
+        bullet.angle = angle;
+        bullet.ownerId = ownerId;
+        bullet.speed = 1200;
+        bullet.teamId = player.teamId;
+        bullet.tankType = player.tankType;
+        bullet.damage = player.damage * 3.5;
+        bullet.isLaser = true;
+        (bullet as any)._piercing = true;
+        this.state.bullets.set(`b_${bulletIdCounter++}`, bullet);
+        break;
+      }
+      case "gundam_e": {
+        // Tên lửa hướng đạo (6 quả) hướng về angle chuột
+        for (let i = 0; i < 6; i++) {
+          const spreadAngle = angle + (Math.random() - 0.5) * Math.PI; // Tỏa ra
+          const bId = `b_${bulletIdCounter++}`;
+          const bullet = new Bullet();
+          bullet.x = player.x + Math.cos(spreadAngle) * 30;
+          bullet.y = player.y + Math.sin(spreadAngle) * 30;
+          bullet.angle = spreadAngle;
+          bullet.ownerId = ownerId;
+          bullet.speed = 500; // Bay chậm ban đầu
+          bullet.teamId = player.teamId;
+          bullet.tankType = "gundam";
+          bullet.damage = player.damage * 0.8;
+          (bullet as any)._isHoming = true;
+          this.state.bullets.set(bId, bullet);
+        }
+        break;
+      }
+      case "gundam_r": {
+        // Phản lực: Tốc độ di chuyển tăng 50% trong 4s
+        player.speed *= 1.5;
+        this.clock.setTimeout(() => { if (player.alive) player.speed /= 1.5; }, 4000);
+        break;
+      }
+      // ================== QUAN CÔNG ==================
+      case "quancong_vo_thanh": {
+        (player as any)._dmgReduction = 0.6; // Giảm 60% sát thương nhận vào
+        player.speed *= 1.3;
+        (player as any)._qcVoThanh = true;
+        this.clock.setTimeout(() => {
+          if (player.alive) {
+            (player as any)._dmgReduction = 0;
+            player.speed /= 1.3;
+            (player as any)._qcVoThanh = false;
+          }
+        }, 5000);
+        break;
+      }
+      case "quancong_space": {
+        // Vung đao xoay tròn điên cuồng xung quanh bản thân (aoe liên tục)
+        player.speed *= 1.4;
+        let count = 0;
+        const spinInterval = this.clock.setInterval(() => {
+          if (!player.alive) { spinInterval.clear(); return; }
+          this.aoeDamage(ownerId, player, 160, player.damage * 1.5);
+          count++;
+          if (count >= 6) { // 3 seconds (6x 0.5s)
+             player.speed /= 1.4;
+             spinInterval.clear();
+          }
+        }, 500);
+        break;
+      }
+      case "quancong_e": {
+        // Lướt ngắn và chém choáng
+        player.x += Math.cos(angle) * 150;
+        player.y += Math.sin(angle) * 150;
+        this.aoeDamage(ownerId, player, 120, player.damage * 2.0);
+        this.state.players.forEach((p, id) => {
+          if (p.teamId !== player.teamId && p.alive) {
+            const dist = Math.hypot(p.x - player.x, p.y - player.y);
+            if (dist <= 120) {
+              const spd = p.speed;
+              p.speed = 0;
+              this.clock.setTimeout(() => { if (p.alive && p.speed === 0) p.speed = spd; }, 1500);
+            }
+          }
+        });
+        break;
+      }
+      case "quancong_r": {
+        // Phóng 3 tia đao khí xuyên thấu
+        for (let i = -1; i <= 1; i++) {
+          const spreadAngle = angle + i * 0.25;
+          this.spawnBullet(ownerId, player, 1.6, spreadAngle, true, false);
+        }
+        break;
+      }
+      // ================== ZORO ==================
+      case "zoro_q": {
+        player.speed *= 1.2;
+        player.damage *= 1.3;
+        this.clock.setTimeout(() => {
+          if (player.alive) {
+            player.speed /= 1.2;
+            player.damage /= 1.3;
+          }
+        }, 5000);
+        break;
+      }
+      case "zoro_space": {
+        player.x += Math.cos(angle) * 200;
+        player.y += Math.sin(angle) * 200;
+        this.aoeDamage(ownerId, player, 100, player.damage * 2.5);
+        break;
+      }
+      case "zoro_e": {
+        // Phóng 3 kiếm khí
+        for (let i = -1; i <= 1; i++) {
+          const spreadAngle = angle + (i * 0.2);
+          this.spawnBullet(ownerId, player, 1.5, spreadAngle, true, false);
+        }
+        break;
+      }
+      case "zoro_r": {
+        // Ashura (xoáy kiếm)
+        let count = 0;
+        const asuraInterval = this.clock.setInterval(() => {
+          if (!player.alive) { asuraInterval.clear(); return; }
+          this.aoeDamage(ownerId, player, 150, player.damage * 1.5);
+          count++;
+          if (count >= 4) { // 2 seconds
+            asuraInterval.clear();
+          }
+        }, 500);
+        break;
+      }
+      // ================== PHƯỢNG HOÀNG LỬA ==================
+      case "phl_q": {
+        player.hp = Math.min(player.maxHp, player.hp + player.maxHp * 0.3);
+        player.speed *= 1.5;
+        this.clock.setTimeout(() => {
+          if (player.alive) {
+            player.speed /= 1.5;
+          }
+        }, 4000);
+        break;
+      }
+      case "phl_space": {
+        // Lướt thả vệt lửa
+        player.x += Math.cos(angle) * 200;
+        player.y += Math.sin(angle) * 200;
+        // Bắn đạn ngược hướng lướt (tạo vệt)
+        this.spawnBullet(ownerId, player, 0.5, angle + Math.PI, true, false);
+        break;
+      }
+      case "phl_e": {
+        // 5 quả cầu lửa hình quạt
+        for(let i = -2; i <= 2; i++) {
+          const spreadAngle = angle + (i * 0.2);
+          this.spawnBullet(ownerId, player, 1.2, spreadAngle, true, false);
+        }
+        break;
+      }
+      case "phl_r": {
+        // Mưa lửa thiên thạch - AOE liên tục
+        let count = 0;
+        const meteorInterval = this.clock.setInterval(() => {
+          if (!player.alive) { meteorInterval.clear(); return; }
+          this.aoeDamage(ownerId, player, 200, player.damage * 1.5);
+          count++;
+          if (count >= 8) { // 4 seconds
+            meteorInterval.clear();
+          }
+        }, 500);
+        break;
+      }
+      // ================== LỮ BỐ ==================
+      case "lb_q": {
+        player.damage *= 1.5;
+        (player as any)._lifesteal = 0.2; // 20% hút máu
+        this.clock.setTimeout(() => {
+          if (player.alive) {
+            player.damage /= 1.5;
+            (player as any)._lifesteal = 0;
+          }
+        }, 5000);
+        break;
+      }
+      case "lb_space": { // Phương Thiên Kích (5 mũi kích đâm xuyên)
+        for (let i = -2; i <= 2; i++) {
+          const spreadAngle = angle + (i * 0.15);
+          this.spawnBullet(ownerId, player, 1.3, spreadAngle, true, false);
+        }
+        break;
+      }
+      case "lb_e": { // Vô Song Trảm (Lướt tới chém xoáy gây choáng)
+        player.x += Math.cos(angle) * 250;
+        player.y += Math.sin(angle) * 250;
+        this.aoeDamage(ownerId, player, 150, player.damage * 1.5);
+        // FIXME: Chưa có logic gây choáng (stun) đơn giản, tạm thời sẽ thêm _stunned vào player nếu cần thiết hoặc chỉ gây sát thương lớn
+        break;
+      }
+      case "lb_r": { // Chiến Thần Giáng Lâm (Nện kích cực mạnh)
+        // 200% ST AOE
+        this.aoeDamage(ownerId, player, 250, player.damage * 2.0);
+        break;
+      }
+      // ================== THẠCH SANH ==================
+      case "ts_q": {
+        // Thạch Thuẫn: Reduce incoming damage logic (needs `_dmgReduction`) -> using naruto approach
+        (player as any)._dmgReduction = 0.5;
+        this.clock.setTimeout(() => {
+          if (player.alive) {
+            (player as any)._dmgReduction = 0;
+          }
+        }, 4000);
+        break;
+      }
+      case "ts_space": {
+        // Nỏ thần liên châu: Bắn 8 viên liên tục
+        let bulletCount = 0;
+        const arrowInterval = this.clock.setInterval(() => {
+          if(!player.alive) { arrowInterval.clear(); return; }
+          this.spawnBullet(ownerId, player, 1.2, angle + (Math.random() - 0.5) * 0.2, true, false);
+          bulletCount++;
+          if (bulletCount >= 8) arrowInterval.clear();
+        }, 150);
+        break;
+      }
+      case "ts_e": {
+        // Ném rìu xuyên thấu: Spawn a big normal bullet that pieces 
+        this.spawnBullet(ownerId, player, 2.0, angle, true, true);
+        break;
+      }
+      case "ts_r": {
+        // Đàn Thần Thôi Miên: Choáng AOE (Since we don't have explicit stun, reduce speed to almost 0)
+        // Can be simulated using AOE that does small damage but applies a heavily slowdown debuff if we had it.
+        // For now, large damage.
+        this.aoeDamage(ownerId, player, 300, player.damage * 2.5);
+        break;
+      }
+      // ================== NARUTO ==================
       // E — Đạn Tứ Phân Thân (CD 8s): 2.5s giảm 50% ST nhận. Cường hóa đạn = Phân Thân Liên Đạn
       case "naruto_phan_than_dan": {
         (player as any)._dmgReduction = 0.5;
@@ -1098,6 +1506,36 @@ export class BattleRoom extends Room<GameState> {
     console.log(`🤖 Spawned ${count} Black Panther Bots`);
   }
 
+  /** Chạy Ải PVE */
+  startWave() {
+    this.state.currentWave++;
+    if (this.state.currentWave > this.state.totalWaves) {
+      // Đã xong tất cả các vãi
+      this.state.matchEnded = true;
+      this.state.winnerName = "Đội Người Chơi";
+      this.broadcast("chat", { message: "🎉 CHÚC MỪNG BẠN ĐÃ VƯỢT ALL ẢI CHIẾN DỊCH!" });
+      this.handleMatchEnd();
+      return;
+    }
+    
+    this.broadcast("chat", { message: `⚔️ BẮT ĐẦU ẢI THỨ ${this.state.currentWave} / ${this.state.totalWaves} !` });
+    
+    // Custom số lượng quái theo Ải
+    const numBots = this.state.currentWave * 2; 
+    
+    // Gọi tái cấu trúc spawn bots
+    this.spawnBots(numBots);
+    
+    // Buff máu bot theo wave
+    this.state.players.forEach((p, id) => {
+      if (id.startsWith("bot_")) {
+        p.maxHp = p.maxHp * (1 + 0.2 * this.state.currentWave);
+        p.hp = p.maxHp;
+        p.damage = p.damage * (1 + 0.1 * this.state.currentWave);
+      }
+    });
+  }
+
   /** Tạo Boss Khổng Lồ */
   spawnBoss() {
     const bossId = "bot_boss";
@@ -1312,6 +1750,12 @@ export class BattleRoom extends Room<GameState> {
       (bullet as any)._isNarutoPhanThan = true;
       (player as any)._narutoPhanThanAmmo--;
     }
+    if ((player as any)._bankaiActive) {
+      finalPiercing = true;
+      bullet.isLaser = true;
+      bullet.speed = 1000;
+      (bullet as any)._issBankaiGetsuga = true;
+    }
 
     bullet.damage = Math.round(tankDef.damage * finalDamageMult);
     (bullet as any)._piercing = finalPiercing; // Đạn xuyên thấu
@@ -1433,6 +1877,36 @@ export class BattleRoom extends Room<GameState> {
           }
         }
       });
+
+      // HOMING LOGIC (Tên Lửa bám đuôi)
+      if ((bullet as any)._isHoming) {
+        let nearestDist = Infinity;
+        let pTarget: any = null;
+        this.state.players.forEach((p) => {
+          if (p.alive && p.teamId !== bullet.teamId) {
+            const dist = Math.sqrt((p.x - bullet.x)**2 + (p.y - bullet.y)**2);
+            if (dist < nearestDist && dist < 1200) { // Range bám đuôi 1200
+              nearestDist = dist;
+              pTarget = p;
+            }
+          }
+        });
+        if (pTarget) {
+          const targetAngle = Math.atan2(pTarget.y - bullet.y, pTarget.x - bullet.x);
+          // Lerp angle (quay mượt)
+          const MAX_TURN_RAD = Math.PI * 1.5 * dt; // Quay tối đa 1.5 Pi/s
+          let angleDiff = targetAngle - bullet.angle;
+          while (angleDiff < -Math.PI) angleDiff += Math.PI * 2;
+          while (angleDiff > Math.PI) angleDiff -= Math.PI * 2;
+          
+          if (Math.abs(angleDiff) <= MAX_TURN_RAD) {
+            bullet.angle = targetAngle;
+          } else {
+            bullet.angle += Math.sign(angleDiff) * MAX_TURN_RAD;
+          }
+          currentBulletSpeed = bullet.speed + bullet.age * 0.2; // Bay càng lâu càng nhanh
+        }
+      }
 
       bullet.x += Math.cos(bullet.angle) * currentBulletSpeed * dt;
       bullet.y += Math.sin(bullet.angle) * currentBulletSpeed * dt;
@@ -1626,6 +2100,22 @@ export class BattleRoom extends Room<GameState> {
             if ((player as any)._isClone) {
               // Clone bay màu luôn không respawn
               this.killAndRemoveClone(playerId);
+            } else if (this.state.gameMode === "pve" && playerId.startsWith("bot_")) {
+              // Quái PVE chết thì nằm im, không respawn
+              // Kiểm tra xem tất cả quái đã bị dọn sạch (clear wave) chưa?
+              let botsAlive = false;
+              this.state.players.forEach((p, id) => {
+                if (id.startsWith("bot_") && p.alive) {
+                  botsAlive = true;
+                }
+              });
+
+              if (!botsAlive) {
+                this.clock.setTimeout(() => {
+                  this.startWave(); // Chuyển sang ải tiếp theo!
+                }, 3000); // Đợi 3 giây trước khi sang ải mới cho ngầu
+              }
+
             } else {
               this.clock.setTimeout(() => {
                 this.respawnPlayer(player);

@@ -55,6 +55,19 @@ export class NetworkManager {
     }
   }
 
+  async joinGlobalLobby(playerName: string): Promise<Colyseus.Room> {
+    try {
+      const lobbyRoom = await this.client.joinOrCreate("global_lobby", {
+        name: playerName
+      });
+      console.log(`✅ Đã vào Global Lobby!`);
+      return lobbyRoom;
+    } catch (err) {
+      console.error("❌ Không thể kết nối Global Lobby:", err);
+      throw err;
+    }
+  }
+
   disconnect() {
     if (this.room) {
       this.room.leave();

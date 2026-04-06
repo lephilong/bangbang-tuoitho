@@ -1,6 +1,7 @@
 import { TANK_LIST, TankDefinition } from "./TankDefinitions";
 import { UserData } from "./AuthScreen";
 import { UIModals } from "./UIModals";
+import { soundManager } from "./SoundManager";
 
 /**
  * LobbyScreen — Sảnh chờ "CĂN CỨ" giống hệt BangBang gốc
@@ -11,11 +12,13 @@ export class LobbyScreen {
   private selectedTankIndex: number = 0;
   private availableTanks: TankDefinition[] = [];
   private userData: UserData | null;
+  private network: any;
   
   private onStart: ((name: string, tankType: string, gameMode: string) => void) | null = null;
 
-  constructor(userData?: UserData | null) {
+  constructor(userData?: UserData | null, networkManager?: any) {
     this.userData = userData || null;
+    this.network = networkManager;
     this.availableTanks = TANK_LIST.filter(t => t.id === "blackpanther");
     if (this.availableTanks.length === 0) this.availableTanks = TANK_LIST;
 
@@ -37,6 +40,66 @@ export class LobbyScreen {
     document.body.appendChild(this.container);
     this.bindEvents();
     this.drawMainTank();
+    
+    // Khởi tạo Network Global Lobby
+    if (this.network) {
+      this.initNetwork();
+    }
+
+    // Phát nhạc sảnh chờ
+    soundManager.playBgm('/assets/netzone_music/audio/nhacsanhcho.mp3');
+  }
+
+  private async initNetwork() {
+    try {
+      const room = await this.network.joinGlobalLobby(this.userData?.displayName || "Chiến Binh");
+      
+      const msgsContainer = this.container.querySelector("#lobby-chat-msgs");
+      
+      room.onMessage("chat", (data: any) => {
+        if (!msgsContainer) return;
+        
+        // Loại bỏ các tin nhắn mẫu đầu tiên nếu muốn
+        if (msgsContainer.children.length === 4 && msgsContainer.querySelector(".chat-sys")) {
+           // Giữ lại hoặc để nguyên
+        }
+
+        const p = document.createElement("p");
+        // Kiểm tra xem là local hay người khác để tô màu khác biệt chút
+        const senderColor = (data.sender === (this.userData?.displayName || "Chiến Binh")) ? "#64b5f6" : "#66bb6a";
+        p.innerHTML = `<i class="chat-ico i-world">🌐</i><span class="chat-world" style="color:${senderColor}">[Sảnh] ${data.sender}:</span> ${this.escapeHtml(data.text)}`;
+        
+        msgsContainer.appendChild(p);
+        msgsContainer.scrollTop = msgsContainer.scrollHeight;
+        
+        // Giữ lại tối đa 30 dòng
+        while (msgsContainer.children.length > 30) {
+          msgsContainer.removeChild(msgsContainer.firstChild!);
+        }
+      });
+      
+      // Xử lý gửi tin nhắn
+      const inputEl = this.container.querySelector(".bb-chat-input-wrapper input") as HTMLInputElement;
+      const btnEl = this.container.querySelector(".bb-chat-enter");
+      
+      const sendMsg = () => {
+        const text = inputEl.value.trim();
+        if (text) {
+          room.send("chat", { sender: this.userData?.displayName || "Chiến Binh", text });
+          inputEl.value = "";
+        }
+      };
+
+      inputEl?.addEventListener("keydown", (e) => { if (e.key === "Enter") sendMsg(); });
+      btnEl?.addEventListener("click", sendMsg);
+      
+    } catch(e) {
+      console.error("Lobby network fail", e);
+    }
+  }
+
+  private escapeHtml(text: string): string {
+    return text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
   }
 
   private buildHTML(): string {
@@ -156,12 +219,12 @@ export class LobbyScreen {
             
             <div class="srh-event-ribbon">
               <div class="ev-item"><div class="ev-img">🌱</div><span class="ev-txt">NÔNG TRẠI</span></div>
-              <div class="ev-item"><div class="ev-img">🎁</div><span class="ev-txt">QUÀ<br/>TR.THÀNH</span></div>
+              <div class="ev-item" id="btn-lucky-wheel"><div class="ev-img">🎡</div><span class="ev-txt">VÒNG<br/>QUAY</span></div>
               <div class="ev-item"><div class="ev-img">🎉</div><span class="ev-txt">HĐ<br/>TIÊU PHÍ</span></div>
               <div class="ev-item"><div class="ev-img">🔥</div><span class="ev-txt">TIỆC LỬA TRẠI</span></div>
               <div class="ev-item"><div class="ev-img">🔮</div><span class="ev-txt">TIỆM<br/>THẦN BÍ</span></div>
               <div class="ev-item"><div class="ev-img">⚔️</div><span class="ev-txt">ĐẤU<br/>KHIÊU CHIẾN</span></div>
-              <div class="ev-item"><div class="ev-img">📅</div><span class="ev-txt">ĐIỂM DANH</span></div>
+              <div class="ev-item" id="btn-attendance"><div class="ev-img">📅</div><span class="ev-txt">ĐIỂM DANH</span></div>
               <div class="ev-item"><div class="ev-img">💎</div><span class="ev-txt">NẠP TÍCH LŨY</span></div>
               <div class="ev-item"><div class="ev-img">💳</div><span class="ev-txt">PHÚC LỢI THÁNG</span></div>
             </div>
@@ -191,7 +254,7 @@ export class LobbyScreen {
                 </div>
                 <button class="ctpc-btn" id="nav-right">ĐỔI</button>
               </div>
-              <img id="lobby-tank-img" src="${tank?.id === 'kurumi' ? '/assets/Kurumi.png' : (tank?.id === 'naruto' ? '/assets/Naruto.png' : '/assets/BlackPantherbg.png')}" alt="${tank?.name || 'Tank'}" class="lobby-tank-img" />
+              <img id="lobby-tank-img" src="${(() => { const id=tank?.id||'blackpanther'; return id==='blackpanther'?'/assets/BlackPantherbg.png':'/assets/'+id.charAt(0).toUpperCase()+id.slice(1)+'.png';})()}" alt="${tank?.name || 'Tank'}" class="lobby-tank-img" />
             </div>
 
             <!-- Khu vực Thẻ Chế Độ nằm nghiêng theo mặt phẳng -->
@@ -202,7 +265,7 @@ export class LobbyScreen {
                   <div class="mc-wedge w-yellow"></div>
                   <span class="mc-label v-yellow">ĐẤU TRƯỜNG <span style="font-size: 11px; font-weight: normal; font-style: normal;">(PVP)</span></span>
                 </div>
-                <div class="cs-mc-classic pve" data-mode="boss">
+                <div class="cs-mc-classic pve" data-mode="pve">
                   <div class="mc-bg" style="background-image: url('https://picsum.photos/seed/pve2/300/200')"></div>
                   <div class="mc-wedge w-blue"></div>
                   <span class="mc-label v-blue">PHỤ BẢN <span style="font-size: 11px; font-weight: normal; font-style: normal;">(PVE)</span></span>
@@ -221,7 +284,7 @@ export class LobbyScreen {
                 </div>
               </div>
               <div class="cs-pill-row classic btn-row">
-                <button class="cp-btn green"><span class="cp-icn">🏆</span> BXH</button>
+                <button class="cp-btn green" id="btn-bxh"><span class="cp-icn">🏆</span> BXH</button>
                 <button class="cp-btn green"><span class="cp-icn">🛡️</span> GUILD</button>
                 <button class="cp-btn orange" id="mb-shop-3d"><span class="cp-icn">🛒</span> SHOP</button>
               </div>
@@ -941,6 +1004,18 @@ export class LobbyScreen {
       });
     });
 
+    this.container.querySelector("#btn-attendance")?.addEventListener("click", () => {
+      UIModals.get().openAttendance(this.userData);
+    });
+
+    this.container.querySelector("#btn-lucky-wheel")?.addEventListener("click", () => {
+      UIModals.get().openLuckyWheel(this.userData);
+    });
+
+    this.container.querySelector("#btn-bxh")?.addEventListener("click", () => {
+      UIModals.get().openLeaderboard();
+    });
+
     // Menu bar buttons (placeholder)
     ["mb-quest"].forEach(id => {
       this.container.querySelector(`#${id}`)?.addEventListener("click", () => {
@@ -1043,7 +1118,8 @@ export class LobbyScreen {
         const imgEl = this.container.querySelector("#lobby-tank-img") as HTMLImageElement;
         if (imgEl && this.availableTanks[this.selectedTankIndex]) {
            const curT = this.availableTanks[this.selectedTankIndex];
-           imgEl.src = curT.id === "kurumi" ? "/assets/Kurumi.png" : (curT.id === "naruto" ? "/assets/Naruto.png" : "/assets/BlackPantherbg.png");
+           const id = curT.id;
+           imgEl.src = id === 'blackpanther' ? '/assets/BlackPantherbg.png' : '/assets/' + id.charAt(0).toUpperCase() + id.slice(1) + '.png';
         }
         this.drawMainTank();
         // Re-draw sau khi modal đóng hoàn toàn
@@ -1069,7 +1145,8 @@ export class LobbyScreen {
         const imgEl = this.container.querySelector("#lobby-tank-img") as HTMLImageElement;
         if (imgEl && this.availableTanks[this.selectedTankIndex]) {
            const curT = this.availableTanks[this.selectedTankIndex];
-           imgEl.src = curT.id === "kurumi" ? "/assets/Kurumi.png" : (curT.id === "naruto" ? "/assets/Naruto.png" : "/assets/BlackPantherbg.png");
+           const id = curT.id;
+           imgEl.src = id === 'blackpanther' ? '/assets/BlackPantherbg.png' : '/assets/' + id.charAt(0).toUpperCase() + id.slice(1) + '.png';
         }
         this.drawMainTank();
         setTimeout(() => this.drawMainTank(), 100);
@@ -1284,20 +1361,22 @@ export class LobbyScreen {
         ctx.fillStyle = "#666"; ctx.font = "12px sans-serif"; ctx.textAlign = "center";
         ctx.fillText("Loading...", 0, 5);
       }
-    } else if (tank.id === "kurumi") {
-      const kuLobbyImg = (window as any).kuLobbyImg || new Image();
-      if (!kuLobbyImg.src) { kuLobbyImg.src = "/assets/Kurumi.png"; (window as any).kuLobbyImg = kuLobbyImg; }
+    } else if (["kurumi", "naruto", "ichigo", "quancong", "gundam"].includes(tank.id)) {
+      const imgKey = tank.id + "LobbyImg";
+      const lobbyImg = (window as any)[imgKey] || new Image();
+      if (!lobbyImg.src) { lobbyImg.src = "/assets/" + tank.id.charAt(0).toUpperCase() + tank.id.slice(1) + ".png"; (window as any)[imgKey] = lobbyImg; }
 
-      if (kuLobbyImg.complete && kuLobbyImg.naturalWidth > 0) {
+      if (lobbyImg.complete && lobbyImg.naturalWidth > 0) {
         ctx.save();
-        ctx.shadowColor = "#ff3300"; ctx.shadowBlur = 25;
+        ctx.shadowColor = tank.id === "kurumi" ? "#ff3300" : (tank.id === "naruto" ? "#ffb74d" : (tank.id === "ichigo" ? "#e040fb" : (tank.id === "gundam" ? "#4fc3f7" : "#00ff00")));
+        ctx.shadowBlur = 25;
         const floatY = Math.sin(time * 2.5) * 6;
         ctx.translate(0, floatY);
-        // Vẽ ảnh Kurumi.png lobby (scale phù hợp)
-        const scale = 0.55;
-        const w = kuLobbyImg.width * scale;
-        const h = kuLobbyImg.height * scale;
-        ctx.drawImage(kuLobbyImg, -w / 2, -h / 2, w, h);
+        // Tùy chỉnh scale mỗi nhân vật
+        const scale = tank.id === "kurumi" ? 0.55 : 0.8;
+        const w = lobbyImg.width * scale;
+        const h = lobbyImg.height * scale;
+        ctx.drawImage(lobbyImg, -w / 2, -h / 2, w, h);
         ctx.restore();
       } else {
         // Placeholder while loading
@@ -1336,6 +1415,7 @@ export class LobbyScreen {
         this.container.style.transition = "opacity 0.4s ease";
         setTimeout(() => {
           this.container.remove();
+          soundManager.stopBgm();
           resolve({ name, tankType, gameMode });
         }, 400);
       };

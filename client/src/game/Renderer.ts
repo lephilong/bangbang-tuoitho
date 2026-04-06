@@ -16,6 +16,46 @@ const ASSETS = {
     body: new Image(),
     turret: new Image(),
     bullet: new Image()
+  },
+  ichigo: {
+    body: new Image(),
+    turret: new Image(),
+    bullet: new Image()
+  },
+  quancong: {
+    body: new Image(),
+    turret: new Image(),
+    bullet: new Image()
+  },
+  gundam: {
+    body: new Image(),
+    turret: new Image(),
+    bullet: new Image()
+  },
+  zoro: {
+    body: new Image(),
+    turret: new Image(),
+    bullet: new Image()
+  },
+  phuonghoanglua: {
+    body: new Image(),
+    turret: new Image(),
+    bullet: new Image()
+  },
+  lubo: {
+    body: new Image(),
+    turret: new Image(),
+    bullet: new Image()
+  },
+  trieuvan: {
+    body: new Image(),
+    turret: new Image(),
+    bullet: new Image()
+  },
+  thachsanh: {
+    body: new Image(),
+    turret: new Image(),
+    bullet: new Image()
   }
 };
 ASSETS.blackpanther.body.src = "/assets/bp_body.png";
@@ -28,6 +68,39 @@ ASSETS.kurumi.bullet.src = "/assets/bullet_Kurumi.png";
 
 ASSETS.naruto.body.src = "/assets/Naruto_body.png";
 ASSETS.naruto.turret.src = "/assets/Naruto_turret.png";
+
+ASSETS.ichigo.body.src = "/assets/ichi.png";
+ASSETS.ichigo.turret.src = "/assets/ichi.png";
+ASSETS.ichigo.bullet.src = "/assets/ichigo_bullet.png";
+
+ASSETS.quancong.body.src = "/assets/qc.png";
+ASSETS.quancong.turret.src = "/assets/qc.png";
+ASSETS.quancong.bullet.src = "/assets/dan_qc.png";
+
+ASSETS.gundam.body.src = "/assets/gundam_body.png";
+ASSETS.gundam.turret.src = "/assets/gundam_turret.png";
+ASSETS.gundam.bullet.src = "/assets/bp_bullet.svg"; // Fallback cho đạn thường nếu ko có ảnh riêng
+
+ASSETS.zoro.body.src = "/assets/Zoro.png";
+ASSETS.zoro.turret.src = "/assets/Zoro.png";
+ASSETS.zoro.bullet.src = "/assets/bp_bullet.svg"; // Fallback
+
+ASSETS.phuonghoanglua.body.src = "/assets/phl.png";
+ASSETS.phuonghoanglua.turret.src = "/assets/phl.png";
+ASSETS.phuonghoanglua.bullet.src = "/assets/bp_bullet.svg"; // Fallback
+
+ASSETS.lubo.body.src = "/assets/lb.png";
+ASSETS.lubo.turret.src = "/assets/lb.png";
+ASSETS.lubo.bullet.src = "/assets/bp_bullet.svg"; // Fallback
+
+ASSETS.thachsanh.body.src = "/assets/ts.png";
+ASSETS.thachsanh.turret.src = "/assets/ts.png";
+ASSETS.thachsanh.bullet.src = "/assets/bp_bullet.svg"; // Fallback
+
+ASSETS.trieuvan.body.src = "/assets/tv.png";
+ASSETS.trieuvan.turret.src = "/assets/tv.png";
+ASSETS.trieuvan.bullet.src = "/assets/bp_bullet.svg"; // Fallback
+
 /**
  * Renderer v3 — Camera System + Power-ups + Invincibility VFX
  * Camera follows local player with smooth lerp on 3200x1800 map
@@ -507,22 +580,28 @@ export class Renderer {
       ctx.imageSmoothingQuality = "high";
 
       ctx.save();
-      ctx.rotate(bodyAngle + Math.PI / 2); // Chuẩn hóa offset 90 độ
+      ctx.rotate(bodyAngle + Math.PI / 2); // Ảnh gốc hướng lên, Canvas chuẩn hướng phải -> +90 độ
       
-      // Removed ShadowBlur for optimization
-      // Fixed size tương tự Black Panther (khoảng 100x110 hoặc bù lại tỉ lệ ảnh)
-      // Giả sử xe hơi rộng ra 2 bên, ta dùng -60, -65, 120, 130
-      ctx.drawImage(ASSETS.kurumi.body, -60, -65, 120, 130);
-      
+      // Đổ bóng 3D mờ cho thân xe
+      ctx.shadowColor = "rgba(0,0,0,0.6)";
+      ctx.shadowBlur = 10;
+      ctx.shadowOffsetY = 5;
+
+      const scaleK = 0.18; // Tỉ lệ (Base Body: 512x441)
+      const kbW = 512 * scaleK; const kbH = 441 * scaleK;
+      ctx.drawImage(ASSETS.kurumi.body, -kbW/2, -kbH/2, kbW, kbH);
       ctx.restore();
 
       // Tháp pháo Kurumi
       ctx.save();
       ctx.rotate(turretAngle + Math.PI / 2);
-      // Removed shadowBlur
-      // Tháp pháo thu gọn cho phù hợp tỉ lệ thân (khoảng 40x45)
-      ctx.drawImage(ASSETS.kurumi.turret, -20, -22.5, 40, 45);
+      ctx.shadowColor = "rgba(0,0,0,0.3)";
+      ctx.shadowBlur = 5;
       
+      const ktW = 131 * scaleK; const ktH = 148 * scaleK;
+      // Tâm xoay (Pivot) của nòng pháo Kurumi: dời xuống phía dưới một chút để nòng khớp với thân
+      const pivotYO = 20 * scaleK; 
+      ctx.drawImage(ASSETS.kurumi.turret, -ktW/2, -ktH/2 + pivotYO, ktW, ktH);
       ctx.restore();
 
     } else if (tankType === "naruto" && ASSETS.naruto.body.complete && ASSETS.naruto.turret.complete) {
@@ -531,22 +610,190 @@ export class Renderer {
       ctx.imageSmoothingQuality = "high";
 
       ctx.save();
-      ctx.rotate(bodyAngle + Math.PI / 2); // Chuẩn hóa offset 90 độ
+      ctx.rotate(bodyAngle + Math.PI / 2);
       
-      // Thân xe Naruto
-      ctx.drawImage(ASSETS.naruto.body, -60, -65, 120, 130);
-      
+      ctx.shadowColor = "rgba(0,0,0,0.7)";
+      ctx.shadowBlur = 12;
+      ctx.shadowOffsetY = 5;
+
+      const scaleN = 0.21; // Tỉ lệ (Base Body: 532x469)
+      const nbW = 532 * scaleN; const nbH = 469 * scaleN;
+      ctx.drawImage(ASSETS.naruto.body, -nbW/2, -nbH/2, nbW, nbH);
       ctx.restore();
 
-      // Tháp pháo Naruto (Gồm Shuriken khổng lồ)
+      // Tháp pháo Naruto (Base Turret: 444x561)
       ctx.save();
       ctx.rotate(turretAngle + Math.PI / 2);
-      ctx.drawImage(ASSETS.naruto.turret, -30, -30, 60, 60);
+      ctx.shadowColor = "rgba(0,0,0,0.4)";
+      ctx.shadowBlur = 6;
       
+      const ntW = 444 * scaleN; const ntH = 561 * scaleN;
+      // Nòng Naruto có lưỡi Rasengan nhô lên cực cao, tâm thân xe thường cách móng 180-200 pixel
+      const pivotYOffset = 180 * scaleN; 
+      ctx.drawImage(ASSETS.naruto.turret, -ntW/2, -ntH/2 + pivotYOffset, ntW, ntH);
+      ctx.restore();
+
+    } else if (tankType === "ichigo" && ASSETS.ichigo.body.complete) {
+      // --- ICHIGO: SPRITE RENDERING ---
+      ctx.imageSmoothingEnabled = true;
+      ctx.imageSmoothingQuality = "high";
+
+      ctx.save();
+      ctx.rotate(turretAngle + Math.PI / 2); // Sử dụng turretAngle vì ichigo coi như toàn thân quay theo súng
+      
+      ctx.shadowColor = "rgba(0,0,0,0.7)";
+      ctx.shadowBlur = 12;
+      ctx.shadowOffsetY = 5;
+
+      const scaleI = 0.6; // Chỉnh lại theo kích thước thực
+      const ibW = ASSETS.ichigo.body.width * scaleI || 65; 
+      const ibH = ASSETS.ichigo.body.height * scaleI || 65;
+      ctx.drawImage(ASSETS.ichigo.body, -ibW/2, -ibH/2, ibW, ibH);
+      ctx.restore();
+
+    } else if (tankType === "quancong" && ASSETS.quancong.body.complete) {
+      // --- QUAN CONG: SPRITE RENDERING ---
+      ctx.imageSmoothingEnabled = true;
+      ctx.imageSmoothingQuality = "high";
+
+      ctx.save();
+      ctx.rotate(turretAngle + Math.PI / 2); 
+      
+      ctx.shadowColor = "rgba(0,0,0,0.7)";
+      ctx.shadowBlur = 12;
+      ctx.shadowOffsetY = 5;
+
+      const scaleQ = 0.55; 
+      const qbW = ASSETS.quancong.body.width * scaleQ || 65; 
+      const qbH = ASSETS.quancong.body.height * scaleQ || 65;
+      ctx.drawImage(ASSETS.quancong.body, -qbW/2, -qbH/2, qbW, qbH);
+      ctx.restore();
+
+    } else if (tankType === "gundam" && ASSETS.gundam.body.complete && ASSETS.gundam.turret.complete) {
+      // --- GUNDAM: SPRITE RENDERING ---
+      ctx.imageSmoothingEnabled = true;
+      ctx.imageSmoothingQuality = "high";
+
+      ctx.save();
+      ctx.rotate(bodyAngle + Math.PI / 2);
+      ctx.shadowColor = "rgba(0,0,0,0.6)";
+      ctx.shadowBlur = 10;
+      ctx.shadowOffsetY = 5;
+
+      const scaleG = 0.12; 
+      const gbW = ASSETS.gundam.body.width * scaleG || 65; 
+      const gbH = ASSETS.gundam.body.height * scaleG || 65;
+      ctx.drawImage(ASSETS.gundam.body, -gbW/2, -gbH/2, gbW, gbH);
+      ctx.restore();
+
+      ctx.save();
+      ctx.rotate(turretAngle + Math.PI / 2);
+      ctx.shadowColor = "rgba(0,0,255,0.4)";
+      ctx.shadowBlur = 10;
+      const scaleGT = 0.09; // Thu nhỏ nòng súng lại một chút
+      const gtW = ASSETS.gundam.turret.width * scaleGT || 40; 
+      const gtH = ASSETS.gundam.turret.height * scaleGT || 40;
+
+      // Dịch nòng súng tiến về phía trước một chút để vươn dài ra
+      // Thay đổi pivotYOffset âm (-) sẽ đẩy súng về phía trước dài hơn
+      const pivotYOffset = -18;
+      ctx.drawImage(ASSETS.gundam.turret, -gtW/2, -gtH/2 + pivotYOffset, gtW, gtH);
+      ctx.restore();
+
+    } else if (tankType === "zoro" && ASSETS.zoro.body.complete) {
+      // --- ZORO: SPRITE RENDERING ---
+      ctx.imageSmoothingEnabled = true;
+      ctx.imageSmoothingQuality = "high";
+
+      ctx.save();
+      ctx.rotate(turretAngle + Math.PI / 2); // Toàn thân quay theo súng (như Ninja)
+      
+      ctx.shadowColor = "rgba(0,0,0,0.7)";
+      ctx.shadowBlur = 12;
+      ctx.shadowOffsetY = 5;
+
+      const scaleZ = 0.55; 
+      const zbW = ASSETS.zoro.body.width * scaleZ || 65; 
+      const zbH = ASSETS.zoro.body.height * scaleZ || 65;
+      ctx.drawImage(ASSETS.zoro.body, -zbW/2, -zbH/2, zbW, zbH);
+      ctx.restore();
+
+    } else if (tankType === "phuonghoanglua" && ASSETS.phuonghoanglua.body.complete) {
+      // --- PHƯỢNG HOÀNG LỬA: SPRITE RENDERING ---
+      ctx.imageSmoothingEnabled = true;
+      ctx.imageSmoothingQuality = "high";
+
+      ctx.save();
+      ctx.rotate(turretAngle + Math.PI / 2); // Toàn thân quay theo (Chim phượng hoàng)
+      
+      ctx.shadowColor = "rgba(255,100,0,0.8)";
+      ctx.shadowBlur = 15;
+      ctx.shadowOffsetY = 5;
+
+      const scaleP = 0.55; 
+      const pbW = ASSETS.phuonghoanglua.body.width * scaleP || 65; 
+      const pbH = ASSETS.phuonghoanglua.body.height * scaleP || 65;
+      ctx.drawImage(ASSETS.phuonghoanglua.body, -pbW/2, -pbH/2, pbW, pbH);
+      ctx.restore();
+
+    } else if (tankType === "lubo" && ASSETS.lubo.body.complete) {
+      // --- LỮ BỐ: SPRITE RENDERING ---
+      ctx.imageSmoothingEnabled = true;
+      ctx.imageSmoothingQuality = "high";
+
+      ctx.save();
+      ctx.rotate(turretAngle + Math.PI / 2);
+      
+      ctx.shadowColor = "rgba(100,0,0,0.8)";
+      ctx.shadowBlur = 15;
+      ctx.shadowOffsetY = 5;
+
+      const scaleL = 0.65; 
+      const lbW = ASSETS.lubo.body.width * scaleL || 65; 
+      const lbH = ASSETS.lubo.body.height * scaleL || 65;
+      ctx.drawImage(ASSETS.lubo.body, -lbW/2, -lbH/2, lbW, lbH);
+      ctx.restore();
+
+    } else if (tankType === "thachsanh" && ASSETS.thachsanh.body.complete) {
+      // --- THẠCH SANH: SPRITE RENDERING ---
+      ctx.imageSmoothingEnabled = true;
+      ctx.imageSmoothingQuality = "high";
+
+      ctx.save();
+      ctx.rotate(turretAngle + Math.PI / 2);
+      
+      ctx.shadowColor = "rgba(0,100,0,0.8)";
+      ctx.shadowBlur = 15;
+      ctx.shadowOffsetY = 5;
+
+      const scaleTS = 0.55; 
+      const tsW = ASSETS.thachsanh.body.width * scaleTS || 65; 
+      const tsH = ASSETS.thachsanh.body.height * scaleTS || 65;
+      ctx.drawImage(ASSETS.thachsanh.body, -tsW/2, -tsH/2, tsW, tsH);
+      ctx.restore();
+
+    } else if (tankType === "trieuvan" && ASSETS.trieuvan.body.complete) {
+      // --- TRIỆU VÂN: SPRITE RENDERING ---
+      ctx.imageSmoothingEnabled = true;
+      ctx.imageSmoothingQuality = "high";
+
+      ctx.save();
+      ctx.rotate(turretAngle + Math.PI / 2); // Toàn thân quay theo súng
+      
+      ctx.shadowColor = "rgba(0,200,255,0.7)"; // Ánh sáng lam
+      ctx.shadowBlur = 15;
+      ctx.shadowOffsetY = 5;
+
+      const scaleTV = 0.55; 
+      const tvW = ASSETS.trieuvan.body.width * scaleTV || 65; 
+      const tvH = ASSETS.trieuvan.body.height * scaleTV || 65;
+      // Dịch nhẹ nếu cần
+      ctx.drawImage(ASSETS.trieuvan.body, -tvW/2, -tvH/2, tvW, tvH);
       ctx.restore();
 
     } else {
       // --- VẼ BẰNG HỘP CANVAS NHƯ CŨ (FALLBACK / CÁC TANK KHÁC) ---
+
       
       ctx.save();
       ctx.rotate(bodyAngle);
@@ -666,41 +913,139 @@ export class Renderer {
         ctx.restore();
       }
     } else if (isLaser) {
-      // Kỹ năng E Kurumi: Tia laser xuyên thấu dài (laser빔)
-      // Dài 180px, tâm dồn về phía trước
-      ctx.globalCompositeOperation = "lighter";
-      
-      // Hào quang ngoài (đỏ mờ)
-      ctx.fillStyle = "rgba(255, 20, 20, 0.4)";
-      ctx.beginPath(); ctx.ellipse(0, 0, 100, 12, 0, 0, Math.PI * 2); ctx.fill();
-      
-      // Lõi tia laser (đỏ chói / cam sáng)
-      ctx.fillStyle = "rgba(255, 100, 100, 0.9)";
-      ctx.shadowColor = "rgba(255, 0, 0, 1)";
-      ctx.shadowBlur = 20;
-      ctx.beginPath(); ctx.ellipse(0, 0, 80, 4, 0, 0, Math.PI * 2); ctx.fill();
+      if (tankType === "ichigo") {
+        // Bankai Getsuga
+        ctx.globalCompositeOperation = "lighter";
+        ctx.fillStyle = "rgba(40, 0, 0, 0.6)";
+        ctx.beginPath(); ctx.ellipse(0, 0, 120, 20, 0, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = "rgba(255, 0, 0, 0.9)";
+        ctx.shadowColor = "rgba(255, 0, 0, 1)";
+        ctx.shadowBlur = 30;
+        ctx.beginPath(); ctx.ellipse(0, 0, 90, 8, 0, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = "#000000";
+        ctx.shadowBlur = 10;
+        ctx.beginPath(); ctx.ellipse(-20, 0, 60, 3, 0, 0, Math.PI * 2); ctx.fill();
+      } else if (tankType === "gundam") {
+        // Mega Particle Cannon (Laser Khổng lồ xanh siêu sáng)
+        ctx.globalCompositeOperation = "lighter";
+        
+        ctx.fillStyle = "rgba(50, 150, 255, 0.5)";
+        ctx.beginPath(); ctx.ellipse(0, 0, 180, 25, 0, 0, Math.PI * 2); ctx.fill();
+        
+        ctx.fillStyle = "rgba(200, 240, 255, 0.9)";
+        ctx.shadowColor = "rgba(0, 200, 255, 1)";
+        ctx.shadowBlur = 40;
+        ctx.beginPath(); ctx.ellipse(0, 0, 150, 12, 0, 0, Math.PI * 2); ctx.fill();
 
-      // Tâm tia laser (trắng)
-      ctx.fillStyle = "#ffffff";
-      ctx.shadowBlur = 10;
-      ctx.beginPath(); ctx.ellipse(0, 0, 60, 2, 0, 0, Math.PI * 2); ctx.fill();
-      
-      // Hiệu ứng tia sét/tia lửa xung quanh laser
-      ctx.strokeStyle = "rgba(255, 150, 150, 0.6)";
-      ctx.lineWidth = 1;
-      ctx.beginPath();
-      ctx.moveTo(-60, 0);
-      for (let i = -40; i <= 60; i += 20) {
-        ctx.lineTo(i, (Math.random() - 0.5) * 15);
+        ctx.fillStyle = "#ffffff";
+        ctx.shadowBlur = 20;
+        ctx.beginPath(); ctx.ellipse(0, 0, 100, 6, 0, 0, Math.PI * 2); ctx.fill();
+        
+        ctx.strokeStyle = "rgba(100, 220, 255, 0.8)";
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        for (let i = -80; i <= 80; i += 20) {
+          ctx.moveTo(i, (Math.random() - 0.5) * 30);
+          ctx.lineTo(i + 40, (Math.random() - 0.5) * 30);
+        }
+        ctx.stroke();
+      } else if (tankType === "zoro") {
+        // Zoro: Sóng kiếm khí (như getsuga nhỏ hoặc Crescent)
+        ctx.globalCompositeOperation = "lighter";
+        // Lưỡi kiếm khí xoay hoặc chéo
+        ctx.fillStyle = "rgba(20, 255, 50, 0.5)";
+        ctx.beginPath(); ctx.ellipse(-10, 0, 40, 15, 0, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = "rgba(100, 255, 100, 0.9)";
+        ctx.shadowColor = "rgba(0, 255, 0, 1)";
+        ctx.shadowBlur = 20;
+        ctx.beginPath(); ctx.ellipse(0, 0, 30, 8, 0, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = "#ffffff";
+        ctx.beginPath(); ctx.ellipse(5, 0, 20, 3, 0, 0, Math.PI * 2); ctx.fill();
+      } else if (tankType === "phuonghoanglua") {
+        // Cầu lửa khổng lồ rực rỡ
+        ctx.globalCompositeOperation = "lighter";
+        ctx.fillStyle = "rgba(255, 50, 0, 0.4)";
+        ctx.beginPath(); ctx.ellipse(-10, 0, 45, 18, 0, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = "rgba(255, 100, 0, 0.9)";
+        ctx.shadowColor = "rgba(255, 150, 0, 1)";
+        ctx.shadowBlur = 25;
+        ctx.beginPath(); ctx.ellipse(0, 0, 30, 10, 0, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = "#ffffff";
+        ctx.shadowBlur = 10;
+        ctx.shadowBlur = 10;
+        ctx.beginPath(); ctx.ellipse(5, 0, 15, 4, 0, 0, Math.PI * 2); ctx.fill();
+
+      } else if (tankType === "lubo") {
+        // Cường kích (xẹt đỏ sẫm)
+        ctx.globalCompositeOperation = "lighter";
+        ctx.fillStyle = "rgba(150, 0, 0, 0.5)";
+        ctx.beginPath(); ctx.ellipse(-10, 0, 40, 12, 0, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = "rgba(255, 0, 0, 0.9)";
+        ctx.shadowColor = "rgba(255, 0, 0, 1)";
+        ctx.shadowBlur = 20;
+        ctx.beginPath(); ctx.ellipse(0, 0, 30, 5, 0, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = "#ffffff";
+        ctx.shadowBlur = 5;
+        ctx.beginPath(); ctx.ellipse(5, 0, 20, 2, 0, 0, Math.PI * 2); ctx.fill();
+      } else {
+        // Kỹ năng E Kurumi: Tia laser xuyên thấu dài (laser빔)
+        ctx.globalCompositeOperation = "lighter";
+        ctx.fillStyle = "rgba(255, 20, 20, 0.4)";
+        ctx.beginPath(); ctx.ellipse(0, 0, 100, 12, 0, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = "rgba(255, 100, 100, 0.9)";
+        ctx.shadowColor = "rgba(255, 0, 0, 1)";
+        ctx.shadowBlur = 20;
+        ctx.beginPath(); ctx.ellipse(0, 0, 80, 4, 0, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = "#ffffff";
+        ctx.shadowBlur = 10;
+        ctx.beginPath(); ctx.ellipse(0, 0, 60, 2, 0, 0, Math.PI * 2); ctx.fill();
+        ctx.strokeStyle = "rgba(255, 150, 150, 0.6)";
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.moveTo(-60, 0);
+        for (let i = -40; i <= 60; i += 20) {
+          ctx.lineTo(i, (Math.random() - 0.5) * 15);
+        }
+        ctx.stroke();
       }
-      ctx.stroke();
-
+    } else if (tankType === "ichigo" && ASSETS.ichigo.bullet.complete) {
+      // Đạn kiếm khí của Ichigo
+      ctx.drawImage(ASSETS.ichigo.bullet, -30, -20, 60, 40);
+    } else if (tankType === "quancong" && ASSETS.quancong.bullet.complete) {
+      // Đạn của Quan Công (thường là hình kiếm/đao xẹt ra ngọn gió xanh/vàng)
+      ctx.drawImage(ASSETS.quancong.bullet, -20, -10, 40, 20);
     } else if (tankType === "blackpanther" && ASSETS.blackpanther.bullet.complete) {
       // Đạn hình móng vuốt Plasma của Báo Đen (-30 offsetX để đạn hướng về phía trước chuẩn hơn)
       ctx.drawImage(ASSETS.blackpanther.bullet, -30, -10, 60, 20);
     } else if (tankType === "kurumi" && ASSETS.kurumi.bullet.complete) {
       // Đạn đặc trưng của Kurumi
       ctx.drawImage(ASSETS.kurumi.bullet, -25, -10, 50, 20);
+    } else if (tankType === "phuonghoanglua") {
+      // Đạn quả cầu lửa phượng hoàng
+      ctx.globalCompositeOperation = "lighter";
+      ctx.fillStyle = "rgba(255,50,0,0.6)";
+      ctx.shadowColor = "rgba(255,100,0,1)";
+      ctx.shadowBlur = 15;
+      ctx.beginPath(); ctx.ellipse(0, 0, 12, 6, 0, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = "#ffcc00";
+      ctx.shadowBlur = 5;
+      ctx.beginPath(); ctx.ellipse(2, 0, 5, 2, 0, 0, Math.PI * 2); ctx.fill();
+    } else if (tankType === "lubo") {
+      // Đạn của Lữ Bố
+      ctx.fillStyle = "rgba(180, 0, 0, 0.8)";
+      ctx.beginPath(); ctx.ellipse(0, 0, 15, 5, 0, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = "#ff0000";
+      ctx.shadowColor = "#ff0000";
+      ctx.shadowBlur = 10;
+      ctx.beginPath(); ctx.ellipse(2, 0, 8, 3, 0, 0, Math.PI * 2); ctx.fill();
+    } else if (tankType === "thachsanh") {
+      // Đạn mộc (Mũi tên tre / Rìu bay)
+      ctx.fillStyle = "#8b4513"; // Màu gỗ
+      ctx.beginPath(); ctx.ellipse(0, 0, 16, 4, 0, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = "#00ff00"; // Mũi tên xanh lá hoặc độc
+      ctx.shadowColor = "#00ff00";
+      ctx.shadowBlur = 5;
+      ctx.beginPath(); ctx.moveTo(8, -5); ctx.lineTo(16, 0); ctx.lineTo(8, 5); ctx.fill();
     } else {
       ctx.fillStyle = isOwn ? "rgba(255,235,59,0.15)" : "rgba(255,82,82,0.15)";
       ctx.beginPath(); ctx.ellipse(-8, 0, 12, 4, 0, 0, Math.PI * 2); ctx.fill();

@@ -1,0 +1,538 @@
+﻿<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Bang Bang - K? Nguyên Sinh T?n (Da Vu Tr?)</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div id="auth-screen">
+        <div class="auth-box">
+            <h1 id="auth-title">DANG NH?P</h1>
+            <input type="text" id="auth-username" placeholder="Tên tài kho?n (Không d?u)">
+            <input type="password" id="auth-password" placeholder="M?t kh?u">
+
+            <input type="password" id="auth-repassword" placeholder="Nh?p l?i m?t kh?u" style="display: none;">
+
+            <button id="auth-btn" onclick="handleAuth()">VAO GAME</button>
+            <p id="auth-msg" style="margin: 10px 0; font-weight: bold;"></p>
+
+            <p id="auth-toggle" onclick="toggleAuthMode()">Chua có tài kho?n? <span>Dang ky ngay!</span></p>
+        </div>
+    </div>
+
+    <div id="init-screen" onclick="enterLobby()" style="display: none;">
+        <h1>CLICK D? VAO S?NH</h1>
+
+        <img src="music/QR.jpg" style="width: 200px; height: auto; margin: 20px 0;">
+
+        <h2>Dev by B?o</h2>
+        <h2>?ng h? nhà "Ráng t?o" nh?: Momo 0812496543 Techcombank 5520050055</h2>
+    </div>
+
+    <div id="lobby-screen">
+        <h1 class="game-title">BANG BANG 3</h1>
+
+        <input type="text" id="player-name-input" placeholder="Nh?p tên nhân v?t c?a b?n" ...>
+
+        <div id="game-mode-selector">
+            <div class="mode-label">CH?N CH? D? CHOI</div>
+            <div class="mode-buttons-row">
+                <button id="btn-pvp" class="mode-btn" style="background: #8e44ad; color: white;"
+                    onclick="setMode('pvp'); openPvPPanel();">PVP</button>
+                <button id="btn-story" class="mode-btn active" onclick="setMode('story')">C?T TRUY?N</button>
+                <button id="btn-survival" class="mode-btn" onclick="setMode('survival')">SINH T?N VO T?N</button>
+                <button id="btn-practice" class="mode-btn" onclick="setMode('practice')">LUY?N T?P</button>
+            </div>
+        </div>
+        <div id="lobby-record"
+            style="color: #2ecc71; font-size: 20px; font-weight: bold; margin-bottom: 20px; display: none; text-shadow: 0 0 10px #27ae60;">
+            ?? K? L?C SINH T?N: WAVE 0</div>
+
+        <div class="tank-selection">
+            <div class="tank-card" id="card-phuonghoang" onclick="selectTank('phuonghoang')">
+                <div class="tank-icon"><img src="music/phl.png" alt="Phuong Hoang Icon"
+                        style="width: 100%; height: 100%; object-fit: contain; border-radius: 5px;"></div>
+                <div class="tank-name">PHU?NG HOANG</div>
+                <div class="tank-desc">Thiêu d?t di?n r?ng, lu?t liên t?c, hóa tr?ng h?i sinh.</div>
+            </div>
+
+            <div class="tank-card" id="card-gundam" onclick="selectTank('gundam')">
+                <div class="tank-icon"><img src="music/gundam/gun.png" alt="Gundam Tank Icon"
+                        style="width: 100%; height: 100%; object-fit: contain; border-radius: 5px;"></div>
+                <div class="tank-name">GUNDAM</div>
+                <div class="tank-desc">Gi?i kh?ng ch?, h?a ti?n theo doi, lu?t gi?t lùi, pháo laser xuyên th?u.</div>
+            </div>
+
+            <div class="tank-card" id="card-kyuubi" onclick="selectTank('kyuubi')">
+                <div class="tank-icon"><img src="music/naruto.png" alt="Naruto Tank Icon"
+                        style="width: 100%; height: 100%; object-fit: contain; border-radius: 5px;"></div>
+                <div class="tank-name">Naruto</div>
+                <div class="tank-desc">Tank co d?ng, d?n xuyên th?u, hút máu m?nh.</div>
+            </div>
+            <div class="tank-card" id="card-pikachu" onclick="selectTank('pikachu')">
+                <div class="tank-icon"><img src="music/pikachu.png" alt="Pikachu Tank Icon"
+                        style="width: 125%; height: 125%; object-fit: contain; border-radius: 5px;"></div>
+                <div class="tank-name">PIKACHU</div>
+                <div class="tank-desc">Sát thuong lan, d?n E n?y, g?i Pet kh?ng l?.</div>
+            </div>
+            <div class="tank-card selected" id="card-trieuvan" onclick="selectTank('trieuvan')">
+                <div class="tank-icon"><img src="music/tv.png" alt="Trieuvan Tank Icon"
+                        style="width: 100%; height: 100%; object-fit: contain; border-radius: 5px;"></div>
+                <div class="tank-name">TRI?U VAN</div>
+                <div class="tank-desc">Hút máu c?c d?i, E h?i toàn b? chiêu, cu?i r?ng.</div>
+            </div>
+            <div class="tank-card" id="card-lubu" onclick="selectTank('lubu')">
+                <div class="tank-icon"><img src="music/lb.png" alt="Lubo Tank Icon"
+                        style="width: 100%; height: 100%; object-fit: contain; border-radius: 5px;"></div>
+                <div class="tank-name">L? B?</div>
+                <div class="tank-desc">Sát thuong bùng n?, h?t tung liên t?c, hóa Chi?n Th?n.</div>
+            </div>
+            <div class="tank-card" id="card-ichigo" onclick="selectTank('ichigo')">
+                <div class="tank-icon"><img src="music/ichi.png" alt="Ichi Tank Icon"
+                        style="width: 100%; height: 100%; object-fit: contain; border-radius: 5px;"></div>
+                <div class="tank-name">ICHIGO</div>
+                <div class="tank-desc">Nguy?t Nha xuyên th?u, lu?t chém, hóa Hollow và Tr?m Sát.</div>
+            </div>
+            <div class="tank-card" id="card-thachsanh" onclick="selectTank('thachsanh')">
+                <div class="tank-icon"><img src="music/ts.png" alt="Tsanh Tank Icon"
+                        style="width: 100%; height: 100%; object-fit: contain; border-radius: 5px;"></div>
+                <div class="tank-name">TH?CH SANH</div>
+                <div class="tank-desc">X? th? co d?ng, Ngu ti?n, mua tên câm l?ng, Xuyên Tâm Ti?n.</div>
+            </div>
+            <div class="tank-card" id="card-quancong" onclick="selectTank('quancong')">
+                <div class="tank-icon"><img src="music/qc.png" alt="Quan Cong Tank Icon"
+                        style="width: 100%; height: 100%; object-fit: contain; border-radius: 5px;"></div>
+                <div class="tank-name">QUAN CONG</div>
+                <div class="tank-desc">Quan công d?n dây. Tr?m tank d?ch h?i toàn b? chiêu</div>
+            </div>
+            <div class="tank-card" id="card-zoro" onclick="selectTank('zoro')">
+                <div class="tank-icon"><img src="music/anh_zoro.png" alt="Zoro Tank Icon"
+                        style="width: 100%; height: 100%; object-fit: contain; border-radius: 5px;"></div>
+                <div class="tank-name">ZORO</div>
+                <div class="tank-desc">Ph?n dòn m?i lo?i d?n, lu?t chém làm choáng, Tam H?p Ki?m.</div>
+            </div>
+        </div>
+
+        <button id="start-btn" onclick="startGame()">VAO CHI?N TRU?NG</button>
+    </div>
+
+    <canvas id="gameCanvas"></canvas>
+    <div id="damage-vignette"></div>
+    <div id="clone-counter"></div>
+    <div id="level-clear-notice"></div>
+
+    <div id="pvp-panel">
+        <div class="pvp-container">
+            <button class="btn-close-pvp" onclick="closePvPPanel()">X</button>
+
+            <div class="pvp-center-area">
+                <h2 class="panel-title">DANH SACH PHONG</h2>
+                <div id="room-list">
+                </div>
+            </div>
+
+            <div class="pvp-bottom-area">
+
+                <div class="pvp-chat-area">
+                    <h3 class="panel-title-small">KENH CHAT T?NG</h3>
+                    <div id="chat-box"></div>
+                    <div class="chat-input-row">
+                        <input type="text" id="chat-input" placeholder="Nh?p tin nh?n..."
+                            onkeypress="if(event.key === 'Enter') sendChat()">
+                        <button class="pill-btn btn-send" onclick="sendChat()">
+                            <span>G?I</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="pvp-action-buttons">
+                    <button class="pill-btn btn-action" onclick="createRoom()">
+                        <span>T?O D?I</span>
+                    </button>
+                    <button class="pill-btn btn-action" onclick="alert('Tính nang Tìm d?i dang phát tri?n!')">
+                        <span>TIM D?I</span>
+                    </button>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <div id="team-room-panel"
+        style="display: none; position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background: url('music/nen_sanh.jpg') center/cover no-repeat; z-index: 998; justify-content: center; align-items: center;">
+
+        <div class="team-room-container">
+            <div class="room-header">
+                <span id="current-room-name">PHONG DANG T?O...</span>
+                <button class="btn-close-pvp" onclick="closeTeamRoom()">X</button>
+            </div>
+
+            <div class="teams-section">
+
+                <div class="team-block blue-team">
+                    <h2>D?I XANH</h2>
+                    <div id="blue-slots" class="slots-container">
+                    </div>
+                </div>
+
+                <div class="team-block red-team">
+                    <h2>D?I D?</h2>
+                    <div id="red-slots" class="slots-container">
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="room-bottom-area">
+
+                <div class="room-chat-area">
+                    <h3 class="panel-title-small">CHAT PHONG</h3>
+                    <div id="room-chat-box"></div>
+                    <div class="chat-input-row">
+                        <input type="text" id="room-chat-input" placeholder="Nh?p tin nh?n..."
+                            onkeypress="if(event.key === 'Enter') sendRoomChat()">
+                        <button class="pill-btn btn-send" onclick="sendRoomChat()">
+                            <div class="nut-icon"></div>
+                            <span>G?I</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="room-action-area">
+                    <button id="start-game-btn" class="pill-btn btn-start disabled" onclick="startGamePvP()">
+                        <div class="nut-icon"></div>
+                        <span>B?T D?U</span>
+                    </button>
+                    <button id="change-tank-btn" class="pill-btn btn-change-tank" onclick="openTankSelection()">
+                        <div class="nut-icon"></div>
+                        <span>TANK</span>
+                    </button>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <div id="champ-select-panel"
+        style="display: none; position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background: url('music/nen_sanh.jpg') center/cover no-repeat; z-index: 1000; justify-content: center; align-items: center;">
+
+        <div class="cs-container">
+
+            <div class="cs-side-col cs-left">
+                <div class="cs-side-header blue-header">D?I TA</div>
+                <div class="cs-slots" id="cs-our-team"></div>
+            </div>
+
+            <div class="cs-center-col">
+
+                <div class="cs-center-header">
+                    <h2 id="cs-timer-text">HAY CH?N TANK XU?T CHI?N! (60s)</h2>
+                </div>
+
+                <div class="cs-tabs">
+                    <div class="cs-tab active">ALL</div>
+                    <div class="cs-tab">DPS</div>
+                    <div class="cs-tab">TANKER</div>
+                    <div class="cs-tab">SUPPORT</div>
+                </div>
+
+                <div class="cs-tank-grid">
+                    <div class="cs-tank-item" id="cs-tank-zoro" onclick="hoverDraftTank('zoro', 'anh_zoro.png')"><img
+                            src="music/anh_zoro.png"></div>
+                    <div class="cs-tank-item" id="cs-tank-ichigo" onclick="hoverDraftTank('ichigo', 'ichi.png')"><img
+                            src="music/ichi.png"></div>
+                    <div class="cs-tank-item" id="cs-tank-lubu" onclick="hoverDraftTank('lubu', 'lb.png')"><img
+                            src="music/lb.png"></div>
+                    <div class="cs-tank-item" id="cs-tank-quancong" onclick="hoverDraftTank('quancong', 'qc.png')"><img
+                            src="music/qc.png"></div>
+                    <div class="cs-tank-item" id="cs-tank-trieuvan" onclick="hoverDraftTank('trieuvan', 'tv.png')"><img
+                            src="music/tv.png"></div>
+                    <div class="cs-tank-item" id="cs-tank-phuonghoang"
+                        onclick="hoverDraftTank('phuonghoang', 'phl.png')">
+                        <img src="music/phl.png">
+                    </div>
+                    <div class="cs-tank-item" id="cs-tank-thachsanh" onclick="hoverDraftTank('thachsanh', 'ts.png')">
+                        <img src="music/ts.png">
+                    </div>
+                    <div class="cs-tank-item" id="cs-tank-pikachu" onclick="hoverDraftTank('pikachu', 'pikachu.png')">
+                        <img src="music/pikachu.png">
+                    </div>
+                    <div class="cs-tank-item" id="cs-tank-kyuubi" onclick="hoverDraftTank('kyuubi', 'naruto.png')">
+                        <img src="music/naruto.png">
+                    </div>
+                    <div class="cs-tank-item" id="cs-tank-gundam" onclick="hoverDraftTank('gundam', 'gundam/gun.png')">
+                        <img src="music/gundam/gun.png">
+                    </div>
+                </div>
+
+                <div class="cs-action-row">
+                    <div class="cs-map-info">
+                        <div
+                            style="width: 50px; height: 50px; background: #222; border: 2px solid #f1c40f; border-radius: 5px;">
+                        </div>
+                        <div style="display: flex; flex-direction: column; margin-left: 10px;">
+                            <span style="color: #fff; font-weight: bold; font-size: 14px;">B?n d?:</span>
+                            <span style="color: #f1c40f; font-weight: bold; font-size: 16px;">V?c Th?m Ng?u Nhiên</span>
+                        </div>
+                    </div>
+                    <button id="btn-lock-tank" class="pill-btn btn-lock" onclick="lockDraftTank()">
+                        <span>XU?T CHI?N</span>
+                    </button>
+                </div>
+
+                <div class="cs-chat-area">
+                    <div id="cs-draft-chat-box"></div>
+                    <div class="cs-chat-input-row">
+                        <input type="text" id="cs-draft-chat-input" placeholder="Nh?p n?i dung chat..."
+                            onkeydown="if(event.key==='Enter'){event.preventDefault(); sendDraftChat();}">
+                        <button class="pill-btn" style="width: 80px; padding: 0;"
+                            onclick="sendDraftChat()"><span>G?I</span></button>
+                    </div>
+                </div>
+
+            </div>
+            <div class="cs-side-col cs-right">
+                <div class="cs-side-header red-header">D?I D?CH</div>
+                <div class="cs-slots" id="cs-enemy-team"></div>
+            </div>
+
+        </div>
+    </div>
+
+    <div id="loading-match-panel"
+        style="display: none; position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background: radial-gradient(circle, #1a82d2 0%, #064082 100%); z-index: 1100; justify-content: center; align-items: center; flex-direction: column;">
+
+        <div style="display: flex; flex-direction: column; align-items: center; margin-bottom: 20px;">
+            <div
+                style="width: 150px; height: 90px; background: url('music/tao_phong.png') center/cover; border: 3px solid #00ffff; border-radius: 8px; box-shadow: 0 0 15px #00ffff;">
+            </div>
+            <div
+                style="color: #fff; font-weight: bold; font-size: 18px; margin-top: 10px; text-shadow: 1px 1px 2px #000;">
+                V?c Th?m Ng?u Nhiên</div>
+        </div>
+
+        <div class="vs-arena">
+
+            <div class="vs-team" id="vs-blue-team">
+            </div>
+
+            <div class="vs-logo-center">
+                VS
+            </div>
+
+            <div class="vs-team" id="vs-red-team">
+            </div>
+
+        </div>
+
+        <div class="vs-loading-footer">
+            <div class="vs-progress-text" id="vs-progress-text">Dang k?t n?i chi?n tru?ng... 0%</div>
+            <div class="vs-progress-bar">
+                <div class="vs-progress-fill" id="vs-progress-fill"></div>
+            </div>
+        </div>
+    </div>
+
+    <div id="pvp-scoreboard"
+        style="display:none; position:fixed; top:15px; left:50%; transform:translateX(-50%); z-index: 100;">
+        <div
+            style="display:flex; align-items:center; background:rgba(0,0,0,0.8); border:3px solid #f1c40f; border-radius:12px; padding:5px 30px; box-shadow: 0 0 20px rgba(0,0,0,0.8);">
+            <div style="color:#00ffff; font-size:40px; font-weight:900; text-shadow: 0 0 10px #00ffff;" id="score-blue">
+                0
+            </div>
+            <div style="display:flex; flex-direction:column; align-items:center; margin:0 30px;">
+                <span style="color:#f1c40f; font-size:14px; font-weight:bold;">M?C TIEU</span>
+                <span style="color:#fff; font-size:24px; font-weight:900; letter-spacing: 2px;">25</span>
+            </div>
+            <div style="color:#e74c3c; font-size:40px; font-weight:900; text-shadow: 0 0 10px #e74c3c;" id="score-red">0
+            </div>
+        </div>
+    </div>
+
+    <div id="match-result-overlay"
+        style="display:none; position:fixed; top:0; left:0; width:100vw; height:100vh; background:rgba(0,0,0,0.7); z-index: 2000; justify-content:center; align-items:center; flex-direction:column; backdrop-filter: blur(5px);">
+        <h1 id="match-winner-text"
+            style="font-size: 80px; color: #f1c40f; text-shadow: 0 0 20px #e67e22, 5px 5px 0px #000; text-transform: uppercase; margin:0;">
+            D?I XANH CHI?N TH?NG!</h1>
+        <p style="color: #fff; font-size: 20px; margin-top: 20px;">Dang quay v? phòng ch? sau 5 giây...</p>
+    </div>
+
+    <div id="pvp-tank-modal"
+        style="display: none; position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background: rgba(0,0,0,0.85); z-index: 1000; justify-content: center; align-items: center; backdrop-filter: blur(5px);">
+        <div class="pvp-tank-container">
+            <div
+                style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; border-bottom: 2px solid #f1c40f; padding-bottom: 10px;">
+                <h2 style="color: #f1c40f; margin: 0; text-shadow: 0 0 10px #e67e22; letter-spacing: 2px;">CH?N XE TANG
+                </h2>
+                <button class="btn-close-pvp" style="position: relative; top: 0; right: 0;"
+                    onclick="closePvPTankModal()">X</button>
+            </div>
+
+            <div class="pvp-tank-grid">
+                <div class="pvp-tank-item" onclick="selectPvPTank('zoro', 'anh_zoro.png')">
+                    <img src="music/anh_zoro.png"><span>Zoro</span>
+                </div>
+                <div class="pvp-tank-item" onclick="selectPvPTank('ichigo', 'ichi.png')">
+                    <img src="music/ichi.png"><span>Ichigo</span>
+                </div>
+                <div class="pvp-tank-item" onclick="selectPvPTank('lubu', 'lb.png')">
+                    <img src="music/lb.png"><span>L? B?</span>
+                </div>
+                <div class="pvp-tank-item" onclick="selectPvPTank('quancong', 'qc.png')">
+                    <img src="music/qc.png"><span>Quan Công</span>
+                </div>
+                <div class="pvp-tank-item" onclick="selectPvPTank('trieuvan', 'tv.png')">
+                    <img src="music/tv.png"><span>Tri?u Vân</span>
+                </div>
+                <div class="pvp-tank-item" onclick="selectPvPTank('phuonghoang', 'phl.png')">
+                    <img src="music/phl.png"><span>Phu?ng Hoàng</span>
+                </div>
+                <div class="pvp-tank-item" onclick="selectPvPTank('thachsanh', 'ts.png')">
+                    <img src="music/ts.png"><span>Th?ch Sanh</span>
+                </div>
+                <div class="pvp-tank-item" onclick="selectPvPTank('pikachu', 'pikachu.png')">
+                    <img src="music/pikachu.png"><span>Pikachu</span>
+                </div>
+                <div class="pvp-tank-item" onclick="selectPvPTank('kyuubi', 'naruto.png')">
+                    <img src="music/naruto.png"><span>Naruto</span>
+                </div>
+                <div class="pvp-tank-item" onclick="selectPvPTank('gundam', 'gundam/gun.png')">
+                    <img src="music/gundam/gun.png"><span>Gundam</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="hud-wrapper">
+        <div id="stats-panel">
+            <div class="stat-line"><span style="color: #f1c40f; font-weight: bold;">MAN <span
+                        id="ui-current-level">1</span></span></div>
+            <div class="stat-line" id="ui-lives-row" style="display:none;"><span>M?NG:</span> <span id="ui-lives"
+                    style="color: #e74c3c; font-size:12px;">??????</span></div>
+            <div class="stat-line"><span>C?P D?:</span> <span id="ui-lv" class="val-lv">1</span></div>
+            <div class="stat-line"><span>HP:</span> <span id="ui-hp" class="val-hp">500</span></div>
+            <div class="stat-line"><span>MP:</span> <span id="ui-mp" class="val-mp">100</span></div>
+            <div class="stat-bar-bg">
+                <div id="ui-exp-bar"></div>
+            </div>
+        </div>
+
+        <div id="ui-skills">
+            <div class="skill" id="ui-q">
+                <div class="skill-key">Q</div>
+                <div class="skill-mana" id="mana-q">15</div>
+                <div class="cooldown-overlay" id="cd-q"></div><span class="skill-name" id="name-q">Lu?t</span>
+            </div>
+            <div class="skill" id="ui-e">
+                <div class="skill-key">E</div>
+                <div class="skill-mana" id="mana-e">25</div>
+                <div class="cooldown-overlay" id="cd-e"></div><span class="skill-name" id="name-e">B?n</span>
+            </div>
+            <div class="skill" id="ui-r">
+                <div class="skill-key">R</div>
+                <div class="skill-mana" id="mana-r">30</div>
+                <div class="cooldown-overlay" id="cd-r"></div><span class="skill-name" id="name-r">N?</span>
+            </div>
+            <div class="skill ult" id="ui-space">
+                <div class="skill-key">SP</div>
+                <div class="skill-mana" id="mana-space">50</div>
+                <div class="cooldown-overlay" id="cd-space"></div><span class="skill-name" id="name-space">ULTI</span>
+            </div>
+        </div>
+
+        <div id="buffs-container">
+            <div class="buff-icon" id="buff-invis" style="border-color:#9b59b6;">
+                <div class="buff-sweep" id="sweep-invis"></div><span class="buff-text">TANG<br>HINH</span>
+            </div>
+            <div class="buff-icon" id="buff-spread" style="border-color:#e67e22;">
+                <div class="buff-sweep" id="sweep-spread"></div><span class="buff-text">CHUM</span>
+            </div>
+            <div class="buff-icon" id="buff-shield" style="border-color:#3498db;">
+                <div class="buff-sweep" id="sweep-shield"></div><span class="buff-text">KHIEN</span>
+            </div>
+            <div class="buff-icon" id="buff-rapid" style="border-color:#e74c3c;">
+                <div class="buff-sweep" id="sweep-rapid"></div><span class="buff-text">LIEN<br>THANH</span>
+            </div>
+            <div class="buff-icon" id="buff-speed" style="border-color:#f1c40f;">
+                <div class="buff-sweep" id="sweep-speed"></div><span class="buff-text">T?C<br>D?</span>
+            </div>
+            <div class="buff-icon" id="buff-lifesteal" style="border-color:#e74c3c; color: #ffcccc;">
+                <div class="buff-sweep" id="sweep-lifesteal"></div><span class="buff-text">HUT<br>MAU</span>
+            </div>
+            <div class="buff-icon" id="buff-redBuff" style="border-color:#e74c3c; color: #ffcccc;">
+                <div class="buff-sweep" id="sweep-redBuff"></div><span class="buff-text">BUA<br>D?</span>
+            </div>
+            <div class="buff-icon" id="buff-blueBuff" style="border-color:#3498db; color: #cceeff;">
+                <div class="buff-sweep" id="sweep-blueBuff"></div><span class="buff-text">BUA<br>XANH</span>
+            </div>
+        </div>
+    </div>
+
+    <div id="minimap-container"><canvas id="minimap" width="300" height="62.5"></canvas></div>
+
+    <div id="game-over">
+        <h1 id="go-title" style="font-size: 60px; color: #f1c40f;">CHINH PH?C THANH CONG!</h1>
+        <p id="go-stats"
+            style="color: #00ffff; font-size: 28px; font-weight: bold; text-align: center; margin: 10px 0; display: none;">
+        </p>
+        <p style="color: #fff; font-size: 24px;">Nh?n F5 d? tr? v? s?nh</p>
+    </div>
+
+    <div id="augment-screen">
+        <h1>CH?N LOI CONG NGH?</h1>
+        <div id="augment-container"></div>
+    </div>
+    <div id="skill-tooltip"></div>
+
+    <div id="instruction-screen"
+        style="display: none; position: absolute; top: 0; left: 0; width: 100vw; height: 100vh; background: rgba(0,0,0,0.85); z-index: 50; flex-direction: column; align-items: center; justify-content: center; backdrop-filter: blur(5px);">
+        <div
+            style="background: linear-gradient(180deg, #1a252c, #111); border: 3px solid #f39c12; border-radius: 15px; padding: 40px; max-width: 650px; text-align: center; color: white; box-shadow: 0 0 30px rgba(243, 156, 18, 0.4);">
+            <h1 id="inst-title"
+                style="color: #f1c40f; font-size: 40px; margin-top: 0; margin-bottom: 25px; text-shadow: 0 0 10px #e67e22; text-transform: uppercase;">
+            </h1>
+            <div id="inst-content"
+                style="font-size: 18px; line-height: 1.6; text-align: left; margin-bottom: 35px; color: #ecf0f1;"></div>
+            <button onclick="actuallyStartGame()"
+                style="padding: 15px 50px; font-size: 22px; font-weight: bold; background: linear-gradient(45deg, #2ecc71, #27ae60); border: 2px solid #fff; border-radius: 40px; color: white; cursor: pointer; box-shadow: 0 0 20px #27ae60; transition: 0.3s;">HI?U
+                RO, XU?T PHAT!</button>
+        </div>
+    </div>
+
+    <button id="settings-btn" onclick="openSettings()">?? CAI D?T</button>
+    <div id="settings-modal">
+        <div class="settings-content">
+            <h2 style="text-align: center; color: #f1c40f; margin-top: 0;">CAI D?T GAME</h2>
+            <div class="setting-row"><label>T? d?ng b?n:</label><label class="switch"><input type="checkbox"
+                        id="auto-shoot-cb" onchange="toggleAutoShoot()"><span class="slider"></span></label></div>
+            <hr style="border-color: #444;">
+            <div class="setting-row"><label>Chiêu Q:</label><button class="key-btn" id="btn-bind-q"
+                    onclick="startBind('q')">Q</button></div>
+            <div class="setting-row"><label>Chiêu E:</label><button class="key-btn" id="btn-bind-e"
+                    onclick="startBind('e')">E</button></div>
+            <div class="setting-row"><label>Chiêu R:</label><button class="key-btn" id="btn-bind-r"
+                    onclick="startBind('r')">R</button></div>
+            <div class="setting-row"><label>Tuy?t chiêu:</label><button class="key-btn" id="btn-bind-space"
+                    onclick="startBind('space')">SP</button></div>
+            <button onclick="closeSettings()"
+                style="width: 100%; margin-top:15px; padding:12px; background: #e74c3c; color: white; border: none; border-radius: 8px; font-weight: bold; font-size: 18px; cursor: pointer;">DONG</button>
+        </div>
+    </div>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="mang_ket_noi.js"></script>
+    <script src="tai_khoan.js"></script>
+    <script src="pvp.js"></script>
+    <script src="he_thong_ui.js"></script>
+    <script src="ban_do.js"></script>
+    <script src="nhan_vat_logic.js"></script>
+    <script src="nhan_vat_hien_thi.js"></script>
+    <script src="do_hoa_va_vat_pham.js"></script>
+    <script src="vong_lap_game.js"></script>
+
+</body>
+
+</html>

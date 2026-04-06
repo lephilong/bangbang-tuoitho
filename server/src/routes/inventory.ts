@@ -229,6 +229,46 @@ inventoryRouter.post("/open-egg", (req, res) => {
   });
 });
 
+// === GHÉP MẢNH TANK ===
+inventoryRouter.post("/merge", (req, res) => {
+  const { username, fragmentId } = req.body;
+  if (!username || !fragmentId) return res.status(400).json({ success: false, error: "Missing parameters" });
+
+  const user = db.findUserByUsername(username);
+  if (!user) return res.status(404).json({ success: false, error: "User not found" });
+
+  // Xác định tankId tương ứng với fragmentId
+  // Format: manh_XYZ -> XYZ
+  if (!fragmentId.startsWith("manh_")) {
+     return res.status(400).json({ success: false, error: "Vật phẩm này không phải là mảnh Tank!" });
+  }
+
+  const targetTankId = fragmentId.replace("manh_", "");
+  
+  if (user.ownedTanks.includes(targetTankId)) {
+     return res.status(400).json({ success: false, error: "Bạn đã sở hữu Tank này rồi!" });
+  }
+
+  const ownedFrags = user.inventory[fragmentId] || 0;
+  if (ownedFrags < 100) {
+     return res.status(400).json({ success: false, error: `Cần 100 mảnh, bạn chỉ có ${ownedFrags} mảnh!` });
+  }
+
+  // Tiền hành ghép
+  user.inventory[fragmentId] -= 100;
+  if (user.inventory[fragmentId] <= 0) delete user.inventory[fragmentId];
+  
+  user.ownedTanks.push(targetTankId);
+  db.save();
+
+  return res.json({
+    success: true,
+    tankId: targetTankId,
+    message: "Ghép thành công Tank Vĩnh Viễn!",
+    updatedUser: { coins: user.coins, silver: user.silver, diamonds: user.diamonds, inventory: user.inventory, ownedTanks: user.ownedTanks }
+  });
+});
+
 // === SỬ DỤNG VẬT PHẨM ===
 inventoryRouter.post("/use", (req, res) => {
   const { username, itemId, quantity } = req.body;

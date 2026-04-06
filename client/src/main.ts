@@ -11,6 +11,8 @@ import { TANK_DEFINITIONS } from "./game/TankDefinitions";
  * 🎮 BANG BANG TUỔI THƠ — v0.9.30
  * Flow: Auth → Lobby → Game
  */
+document.addEventListener("click", () => soundManager.unlock(), { once: true });
+
 async function main() {
   try {
     // === 1. AUTH ===
@@ -24,21 +26,33 @@ async function main() {
       playerName = userData.displayName;
     }
 
-    // Force unlock kurumi for testing
-    if (finalUserData && finalUserData.ownedTanks && !finalUserData.ownedTanks.includes("kurumi")) {
-      finalUserData.ownedTanks.push("kurumi");
+    // Force unlock tanks for testing
+    if (finalUserData && finalUserData.ownedTanks) {
+      if (!finalUserData.ownedTanks.includes("kurumi")) finalUserData.ownedTanks.push("kurumi");
+      if (!finalUserData.ownedTanks.includes("ichigo")) finalUserData.ownedTanks.push("ichigo");
+      if (!finalUserData.ownedTanks.includes("quancong")) finalUserData.ownedTanks.push("quancong");
+      if (!finalUserData.ownedTanks.includes("gundam")) finalUserData.ownedTanks.push("gundam");
+      if (!finalUserData.ownedTanks.includes("zoro")) finalUserData.ownedTanks.push("zoro");
+      if (!finalUserData.ownedTanks.includes("phuonghoanglua")) finalUserData.ownedTanks.push("phuonghoanglua");
+      if (!finalUserData.ownedTanks.includes("lubo")) finalUserData.ownedTanks.push("lubo");
+      if (!finalUserData.ownedTanks.includes("thachsanh")) finalUserData.ownedTanks.push("thachsanh");
     }
 
     // === 2. LOBBY ===
-    const lobby = new LobbyScreen(finalUserData);
+    const network = new NetworkManager();
+    const lobby = new LobbyScreen(finalUserData, network);
     console.log("[MAIN] Lobby đã khởi tạo, chờ XUẤT KÍCH...");
     
     const { name: finalName, tankType, gameMode } = await lobby.waitForStart();
     console.log("[MAIN] XUẤT KÍCH thành công!", { finalName, tankType, gameMode });
     
+    // Ngắt lobby room
+    network.disconnect();
+
     if (finalName) playerName = finalName;
 
     soundManager.unlock();
+    soundManager.playBgm('/assets/netzone_music/audio/nhactrongtran.mp3');
 
     // === 3. GAME ===
     const canvas = document.getElementById("game-canvas") as HTMLCanvasElement;
@@ -50,7 +64,6 @@ async function main() {
 
     const input = new InputManager(canvas);
     const renderer = new Renderer(canvas);
-    const network = new NetworkManager();
     const chatBox = new ChatBox();
 
     const room = await network.joinBattle(playerName, tankType, gameMode);
@@ -111,6 +124,19 @@ async function main() {
       let curBullets = 0;
       room.state.bullets.forEach((bullet: any, bulletId: string) => {
         curBullets++;
+        if (!prevBulletPositions.has(bulletId)) {
+           if (bullet.tankType === "ichigo") {
+             soundManager.playSoundObj("/assets/netzone_music/audio/ichigo_am_dan_ban_thuong_ichigo.mp3", 0.3);
+           } else if (bullet.tankType === "quancong") {
+             soundManager.playSoundObj("/assets/netzone_music/audio/Chem_E2_QC.mp3", 0.4);
+           } else if (bullet.tankType === "gundam") {
+             soundManager.playSoundObj("/assets/netzone_music/audio/gundam_gun_aa.mp3", 0.4);
+           } else if (bullet.tankType === "zoro") {
+             soundManager.playSoundObj("/assets/zoro_ban_thuong_zoro.mp3", 0.4);
+           } else {
+             soundManager.shoot();
+           }
+        }
         currentBulletIds.add(bulletId);
         prevBulletPositions.set(bulletId, { x: bullet.x, y: bullet.y, tankType: bullet.tankType || "warrior" });
         renderer.drawBullet(bullet.x, bullet.y, bullet.angle, bullet.ownerId === network.sessionId, bullet.tankType, bullet.isLaser, bullet.isRasenProjectile);
@@ -122,7 +148,6 @@ async function main() {
           prevBulletPositions.delete(id);
         }
       });
-      if (curBullets > prevBulletCount) soundManager.shoot();
       prevBulletCount = curBullets;
 
       room.state.players.forEach((player: any, sessionId: string) => {
@@ -179,7 +204,27 @@ async function main() {
         if (localPlayer.tankType === "naruto") {
           if (localPlayer.skillECooldown > 0 && prevSkillCDs.E <= 0) renderer.addSkillVFX("naruto_phan_than", localPlayer.x, localPlayer.y, angle, 1000);
           if (localPlayer.skillRCooldown > 0 && prevSkillCDs.R <= 0) renderer.addSkillVFX("naruto_rasen", localPlayer.x, localPlayer.y, angle, 800);
-          // Space skill is Rasenshuriken which spawns a zone (handled by obstacles)
+        }
+
+        // --- Gundam ---
+        if (localPlayer.tankType === "gundam") {
+          if (localPlayer.skillSpaceCooldown > 0 && prevSkillCDs.Space <= 0) soundManager.playSoundObj("/assets/netzone_music/audio/gundam_gun_sp.mp3", 0.6);
+          if (localPlayer.skillRCooldown > 0 && prevSkillCDs.R <= 0) soundManager.playSoundObj("/assets/netzone_music/audio/gundam_gun_r.mp3", 0.7);
+        }
+
+        // --- Zoro ---
+        if (localPlayer.tankType === "zoro") {
+          if (localPlayer.skillQCooldown > 0 && prevSkillCDs.Q <= 0) soundManager.playSoundObj("/assets/zoro_q1_zoro.mp3", 0.6);
+          if (localPlayer.skillSpaceCooldown > 0 && prevSkillCDs.Space <= 0) soundManager.playSoundObj("/assets/zoro_space_zoro.mp3", 0.6);
+          if (localPlayer.skillECooldown > 0 && prevSkillCDs.E <= 0) soundManager.playSoundObj("/assets/zoro_e_zoro.mp3", 0.6);
+          if (localPlayer.skillRCooldown > 0 && prevSkillCDs.R <= 0) soundManager.playSoundObj("/assets/zoro_q2_zoro.mp3", 0.8);
+        }
+
+        // --- Phuong hoang lua ---
+        if (localPlayer.tankType === "phuonghoanglua") {
+          if (localPlayer.skillECooldown > 0 && prevSkillCDs.E <= 0) soundManager.playSoundObj("/assets/E_Phuonghoang.mp3", 0.7);
+          if (localPlayer.skillSpaceCooldown > 0 && prevSkillCDs.Space <= 0) soundManager.playSoundObj("/assets/E_Phuonghoang.mp3", 0.6);
+          if (localPlayer.skillRCooldown > 0 && prevSkillCDs.R <= 0) soundManager.playSoundObj("/assets/E_Phuonghoang.mp3", 0.8);
         }
 
         prevSkillCDs.Q = localPlayer.skillQCooldown;
@@ -266,6 +311,22 @@ async function main() {
         hudHp.style.color = hpPct > 0.6 ? "#66ffcc" : hpPct > 0.3 ? "#ffaa00" : "#ff4444";
 
         if (!localPlayer.alive) renderer.drawDeathOverlay(localPlayer.respawnTimer);
+      }
+
+      if (room.state.gameMode === "pve") {
+        const ctx = canvas.getContext("2d")!;
+        ctx.save();
+        ctx.fillStyle = "rgba(10, 15, 30, 0.85)";
+        ctx.beginPath();
+        if (ctx.roundRect) ctx.roundRect(10, 80, 200, 40, 10);
+        ctx.fill();
+        ctx.strokeStyle = "#ffeb3b"; ctx.lineWidth = 2; ctx.stroke();
+        
+        ctx.fillStyle = "#fff";
+        ctx.font = "bold 16px Arial";
+        ctx.textAlign = "left";
+        ctx.fillText(`⚔️ ẢI CHIẾN DỊCH: ${room.state.currentWave} / ${room.state.totalWaves}`, 25, 106);
+        ctx.restore();
       }
 
       if (room.state.gameMode === "team") {

@@ -13,6 +13,14 @@ const SHOP_CATALOG = [
   { id: "tank_kurumi", name: "Tank Kurumi", price: 3500, currency: "xu" },
   { id: "tank_naruto", name: "Tank Cửu Vĩ Naruto", price: 4500, currency: "xu" },
   { id: "tank_blackpanther", name: "Tank Black Panther", price: 2500, currency: "xu" },
+  { id: "tank_ichigo", name: "Tank Ichigo", price: 4000, currency: "xu" },
+  { id: "tank_quancong", name: "Tank Quan Công", price: 3800, currency: "xu" },
+  { id: "tank_zoro", name: "Tank Zoro", price: 4200, currency: "xu" },
+  { id: "tank_phuonghoanglua", name: "Tank Phượng Hoàng Lửa", price: 5000, currency: "xu" },
+  { id: "tank_lubo", name: "Tank Lữ Bố", price: 5500, currency: "xu" },
+  { id: "tank_thachsanh", name: "Tank Thạch Sanh", price: 3000, currency: "xu" },
+  { id: "tank_gundam", name: "Tank Gundam", price: 6000, currency: "xu" },
+  { id: "tank_trieuvan", name: "Tank Triệu Vân", price: 5200, currency: "xu" },
 
   // Tab: skin
   { id:"skin_firehawk", name:"Skin Rồng Lửa", price:499, currency:"xu" },
@@ -22,6 +30,14 @@ const SHOP_CATALOG = [
   { id:"mat_lua", name:"Mảnh Lửa", price:50, currency:"xu" },
   { id:"mat_bac", name:"Mảnh Bạc", price:80, currency:"xu" },
   { id:"mat_vang", name:"Mảnh Vàng", price:200, currency:"xu" },
+  { id:"thuy_tinh_moonlight", name:"Thủy Tinh Moonlight", price: 100, currency: "xu" },
+  { id:"thach_anh_mat_troi", name:"Thạch Anh Mặt Trời", price: 150, currency: "xu" },
+  { id: "manh_naruto", name: "Mảnh Naruto", price: 200, currency: "xu" },
+  { id: "manh_kurumi", name: "Mảnh Kurumi", price: 200, currency: "xu" },
+  { id: "manh_blackpanther", name: "Mảnh Black Panther", price: 200, currency: "xu" },
+  { id: "manh_gundam", name: "Mảnh Gundam", price: 300, currency: "xu" },
+  { id: "manh_lubo", name: "Mảnh Lữ Bố", price: 250, currency: "xu" },
+  { id: "manh_phuonghoanglua", name: "Mảnh Phượng Hoàng Lửa", price: 250, currency: "xu" },
 ];
 
 /**

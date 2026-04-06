@@ -6,6 +6,7 @@ export class SoundManager {
   private ctx: AudioContext;
   private masterGain: GainNode;
   private enabled: boolean = true;
+  private bgm: HTMLAudioElement | null = null;
 
   constructor() {
     this.ctx = new AudioContext();
@@ -19,12 +20,52 @@ export class SoundManager {
     if (this.ctx.state === "suspended") {
       this.ctx.resume();
     }
+    // Cố gắng phát lại BGM nếu nó bị trình duyệt chặn autoplay trước đó
+    if (this.enabled && this.bgm && this.bgm.paused) {
+      this.bgm.play().catch(() => {});
+    }
   }
 
   toggle() {
     this.enabled = !this.enabled;
     this.masterGain.gain.value = this.enabled ? 0.3 : 0;
+    if (!this.enabled && this.bgm) {
+      this.bgm.pause();
+    } else if (this.enabled && this.bgm) {
+      this.bgm.play().catch(() => {});
+    }
     return this.enabled;
+  }
+
+  /** Nhạc nền (BGM) */
+  playBgm(url: string) {
+    if (!this.enabled) return;
+    if (this.bgm) {
+      if (this.bgm.src.endsWith(url)) {
+        if (this.bgm.paused) this.bgm.play().catch(e => console.warn(e));
+        return;
+      }
+      this.bgm.pause();
+    }
+    this.bgm = new Audio(url);
+    this.bgm.loop = true;
+    this.bgm.volume = 0.4;
+    this.bgm.play().catch(e => console.warn("Lỗi phát nhạc BGM:", e));
+  }
+
+  stopBgm() {
+    if (this.bgm) {
+      this.bgm.pause();
+      this.bgm = null;
+    }
+  }
+
+  /** Chơi âm thanh từ file (Dùng cho Ichigo) */
+  playSoundObj(url: string, vol: number = 0.5) {
+    if (!this.enabled) return;
+    const a = new Audio(url);
+    a.volume = vol;
+    a.play().catch(e => console.warn("Lỗi phát SFX:", e));
   }
 
   /** 🔫 Tiếng bắn — ngắn, sắc */

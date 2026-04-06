@@ -143,4 +143,8 @@ export class GameState extends Schema {
   // Thời gian thi đấu
   @type("number") matchTimeLeft: number = 900000; // 15 phút đếm ngược (ms)
   @type("boolean") isOvertime: boolean = false; // Phút bù giờ khi bằng điểm
+
+  // PVE State
+  @type("number") currentWave: number = 0;
+  @type("number") totalWaves: number = 0;
 }
