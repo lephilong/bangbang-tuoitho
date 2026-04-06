@@ -1,12 +1,8 @@
+import os
 import sys
 import tkinter as tk
-from tkinter import messagebox
+from tkinter import messagebox, filedialog
 from PIL import Image, ImageTk
-
-# Make sure Pillow is installed: pip install Pillow
-INPUT_PATH = r"D:\ToolLo\WeVerify\bangbang-tuoitho\client\public\assets\Kurumi.png"
-TURRET_PATH = r"D:\ToolLo\WeVerify\bangbang-tuoitho\client\public\assets\Kurumi_turret.png"
-BODY_PATH = r"D:\ToolLo\WeVerify\bangbang-tuoitho\client\public\assets\Kurumi_body.png"
 
 def make_white_transparent(img):
     img = img.convert("RGBA")
@@ -22,9 +18,11 @@ def make_white_transparent(img):
     return img
 
 class CropperApp:
-    def __init__(self, root, img_rgb):
+    def __init__(self, root, img_rgb, body_path, turret_path):
         self.root = root
         self.img_rgb = img_rgb
+        self.body_path = body_path
+        self.turret_path = turret_path
         self.tk_image = ImageTk.PhotoImage(self.img_rgb)
 
         self.canvas = tk.Canvas(root, width=self.img_rgb.width, height=self.img_rgb.height, cursor="cross")
@@ -108,7 +106,7 @@ class CropperApp:
         turret = make_white_transparent(turret)
         # Crop sát bounding box cho Súng lọt thỏm không bị khoảng trắng thừa
         turret = turret.crop((x1, y1, x2, y2))
-        turret.save(TURRET_PATH, "PNG")
+        turret.save(self.turret_path, "PNG")
 
         # == XỬ LÝ THÂN (BODY) BẰNG OPENCV INPAINT (Không còn lỗ rỗng) ==
         try:
@@ -137,17 +135,31 @@ class CropperApp:
 
         # Làm trong suốt nền trắng dư thừa
         body = make_white_transparent(body)
-        body.save(BODY_PATH, "PNG")
+        body.save(self.body_path, "PNG")
 
-        messagebox.showinfo("Đỉnh Cấp!", f"Đã dùng AI Computer Vision VÁ KÍT LỖ HỎNG!\nThân xe giờ nguyên vẹn không bị rỗng!\n\n1. Súng: {TURRET_PATH}\n2. Thân (Đã Vá): {BODY_PATH}")
+        messagebox.showinfo("Đỉnh Cấp!", f"Đã dùng AI Computer Vision VÁ KÍT LỖ HỎNG!\nThân xe giờ nguyên vẹn không bị rỗng!\n\n1. Súng: {self.turret_path}\n2. Thân (Đã Vá): {self.body_path}")
         self.root.destroy()
 
 if __name__ == "__main__":
+    root = tk.Tk()
+    root.withdraw()
+    file_path = filedialog.askopenfilename(
+        title="Chọn ảnh Tank cần tháo tháp pháo", 
+        filetypes=[("Image Files", "*.png *.jpg *.jpeg")]
+    )
+    if not file_path:
+        sys.exit()
+    
+    base_dir = os.path.dirname(file_path)
+    base_name, _ = os.path.splitext(os.path.basename(file_path))
+    body_path = os.path.join(base_dir, f"{base_name}_body.png")
+    turret_path = os.path.join(base_dir, f"{base_name}_turret.png")
+
     try:
-        img = Image.open(INPUT_PATH)
-        root = tk.Tk()
-        root.title("Công cụ Pen Tool Tách Tank (Bản Bơm OpenCV Vá Lỗ)")
-        app = CropperApp(root, img)
+        root.deiconify()
+        img = Image.open(file_path)
+        root.title(f"Công cụ Pen Tool Tách Tank - Đang xử lý: {base_name}")
+        app = CropperApp(root, img, body_path, turret_path)
         root.mainloop()
     except Exception as e:
         import traceback

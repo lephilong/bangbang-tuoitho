@@ -20,21 +20,14 @@ export class UIModals {
   }
 
   public readonly ITEM_CATALOG = [
-    // Tab: do_cu
-    { id: "hop_truyen_tranh", tab: "do_cu", name: "Hộp Truyện Tranh", desc: "Mở nhận ngẫu nhiên 1 trong số vật phẩm", price: 399, currency: "xu", badge: "", timer: "Còn lại 02:14:52", icon: "📦", rarity: "blue" },
-    { id: "hop_sasuke", tab: "do_cu", name: "Hộp Sasuke", desc: "Mở cơ hội nhận Tank Sasuke Lv.3", price: 199, currency: "xu", badge: "GIỚI HẠN", timer: "Còn lại 3 Ngày", icon: "🎁", rarity: "purple" },
-    { id: "hop_truong_thanh", tab: "do_cu", name: "Mừng Nhận Trưởng Thành", desc: "Chỉ mua được 1 lần. Dùng 1 lần để mơ", price: 999, currency: "xu", badge: "CÓ HẠN", timer: "", icon: "🎀", rarity: "orange" },
-    { id: "hop_kiem_si", tab: "do_cu", name: "Hộp Kiếm Sĩ", desc: "Mở cơ hội nhận skin kiếm sĩ huyền thoại", price: 199, currency: "xu", badge: "SALE", timer: "Còn lại 3 Ngày", icon: "⚔️", rarity: "blue", salePrice: 399 },
-    { id: "hop_dieu_thuyen", tab: "do_cu", name: "Hộp Điêu Thuyền", desc: "Mở cơ hội nhận skin Điêu Thuyền rare", price: 99, currency: "xu", badge: "SALE", timer: "", icon: "🌸", rarity: "purple", salePrice: 199 },
-    { id: "hop_joker", tab: "do_cu", name: "Hộp Joker", desc: "Mở cơ hội nhận Tank Joker Lv.3, Quà", price: 99, currency: "xu", badge: "HOT", timer: "", icon: "🃏", rarity: "orange" },
+    // Tab: do_cu — Chỉ bán 2 Trứng Tank
+    { id: "egg_blackpanther", tab: "do_cu", name: "Trứng Black Panther", desc: "Mở nhận Mảnh BP, Thủy Tinh, Thạch Anh. Thu thập 100 mảnh = nhận Tank!", price: 99, currency: "xu", badge: "SALE", timer: "Còn lại 3 Ngày", icon: "🥚", image: "/assets/BlackPantherbg.png", rarity: "orange", salePrice: 199 },
+    { id: "egg_kurumi", tab: "do_cu", name: "Trứng Kurumi", desc: "Mở nhận Mảnh Kurumi, Thủy Tinh, Thạch Anh. Thu thập 100 mảnh = nhận Tank!", price: 99, currency: "xu", badge: "HOT", timer: "Còn lại 3 Ngày", icon: "🥚", image: "/assets/Kurumi.png", rarity: "orange" },
+    { id: "egg_naruto", tab: "do_cu", name: "Trứng Naruto", desc: "Mở nhận Mảnh Naruto, Thủy Tinh, Thạch Anh. Thu thập 100 mảnh = nhận Tank Cửu Vĩ!", price: 99, currency: "xu", badge: "NEW", timer: "Còn lại 3 Ngày", icon: "🥚", image: "/assets/Naruto.png", rarity: "orange" },
     // Tab: tank
     { id: "tank_kurumi", tab: "tank", name: "Tank Kurumi", desc: "Thao túng thời gian, triệu hồi phân thân ảnh ảo", price: 3500, currency: "xu", badge: "HOT", timer: "", icon: "⏳", rarity: "orange" },
-    { id: "tank_warrior", tab: "tank", name: "Tank Chiến Binh", desc: "Tank bền bỉ giáp dày, kỹ năng phòng thủ", price: 1500, currency: "xu", badge: "", timer: "", icon: "🛡️", rarity: "blue" },
-    { id: "tank_assassin", tab: "tank", name: "Tank Sát Thủ", desc: "Nhanh nhẹn, combo lướt + ẩn thân", price: 2000, currency: "xu", badge: "HOT", timer: "", icon: "⚡", rarity: "purple" },
-    { id: "tank_sniper", tab: "tank", name: "Tank Xạ Thủ", desc: "Bắn xa, damage cực cao, 1 phát chí mạng", price: 2500, currency: "xu", badge: "NEW", timer: "", icon: "🎯", rarity: "purple" },
-    { id: "tank_bomber", tab: "tank", name: "Tank Oanh Tạc", desc: "Đạn to, tàn phá diện rộng, đặt mìn", price: 1800, currency: "xu", badge: "", timer: "", icon: "💣", rarity: "blue" },
-    { id: "tank_ninja", tab: "tank", name: "Tank Ninja", desc: "Bắn cực nhanh, teleport, phân thân", price: 3000, currency: "xu", badge: "HOT", timer: "", icon: "🥷", rarity: "orange" },
-    { id: "tank_support", tab: "tank", name: "Tank Hỗ Trợ", desc: "Hồi máu đồng đội, buff team, trụ cột", price: 1200, currency: "xu", badge: "", timer: "", icon: "💚", rarity: "green" },
+    { id: "tank_naruto", tab: "tank", name: "Tank Cửu Vĩ Naruto", desc: "Ninja huyền thoại. Mượn sức mạnh Cửu Vĩ vĩ thú.", price: 4500, currency: "xu", badge: "HOT", timer: "", icon: "🦊", rarity: "orange" },
+    { id: "tank_blackpanther", tab: "tank", name: "Tank Black Panther", desc: "Xông vào xé nát kẻ địch. Sát thủ bóng đêm.", price: 2500, currency: "xu", badge: "SALE", timer: "", icon: "🐆", rarity: "purple" },
     // Tab: skin
     { id: "skin_firehawk", tab: "skin", name: "Skin Rồng Lửa", desc: "Hiệu ứng lửa bùng cháy cực đỉnh", price: 499, currency: "xu", badge: "HOT", timer: "", icon: "🔥", rarity: "orange" },
     { id: "skin_icewolf", tab: "skin", name: "Skin Sói Băng", desc: "Màu xanh lạnh toát, hiệu ứng tuyết rơi", price: 399, currency: "xu", badge: "NEW", timer: "", icon: "❄️", rarity: "purple" },
@@ -43,6 +36,11 @@ export class UIModals {
     { id: "mat_lua", tab: "nguyen_lieu", name: "Mảnh Lửa", desc: "Nguyên liệu cơ bản để chế tạo", price: 50, currency: "xu", badge: "", timer: "", icon: "🔮", rarity: "white" },
     { id: "mat_bac", tab: "nguyen_lieu", name: "Mảnh Bạc", desc: "Tăng chất lượng vật phẩm chế tạo", price: 80, currency: "xu", badge: "", timer: "", icon: "💠", rarity: "green" },
     { id: "mat_vang", tab: "nguyen_lieu", name: "Mảnh Vàng", desc: "Nguyên liệu cao cấp, vật phẩm hiếm", price: 200, currency: "xu", badge: "", timer: "", icon: "🌟", rarity: "blue" },
+    { id: "thuy_tinh_moonlight", tab: "nguyen_lieu", name: "Thủy Tinh Moonlight", desc: "Nguyên liệu nâng cấp đặc biệt", price: 100, currency: "xu", badge: "", timer: "", icon: "🌙", rarity: "blue" },
+    { id: "thach_anh_mat_troi", tab: "nguyen_lieu", name: "Thạch Anh Mặt Trời", desc: "Nguyên liệu nâng cấp cực hiếm", price: 150, currency: "xu", badge: "", timer: "", icon: "☀️", rarity: "orange" },
+    { id: "manh_naruto", tab: "nguyen_lieu", name: "Mảnh Naruto", desc: "Thu thập đủ 100 mảnh để đổi Tank Naruto", price: 200, currency: "xu", badge: "", timer: "", icon: "🍃", image: "/assets/Naruto.png", rarity: "purple" },
+    { id: "manh_kurumi", tab: "nguyen_lieu", name: "Mảnh Kurumi", desc: "Thu thập đủ 100 mảnh để đổi Tank Kurumi", price: 200, currency: "xu", badge: "", timer: "", icon: "🔮", image: "/assets/Kurumi.png", rarity: "purple" },
+    { id: "manh_blackpanther", tab: "nguyen_lieu", name: "Mảnh Black Panther", desc: "Thu thập đủ 100 mảnh để đổi Tank Black Panther", price: 200, currency: "xu", badge: "", timer: "", icon: "🐆", image: "/assets/BlackPantherbg.png", rarity: "purple" },
   ];
 
   /**
@@ -104,7 +102,12 @@ export class UIModals {
               <div class="sp-item-body-v2">
                 ${displayTimer}
                 <div class="sp-item-content-v2">
-                  <div class="sp-icon-box-v2">${item.icon}</div>
+                  <div class="sp-icon-box-v2">${(item as any).image
+                    ? `<div class="egg-shell">
+                         <img src="${(item as any).image}" class="egg-tank-img" onerror="this.style.display='none'" />
+                       </div>`
+                    : item.icon
+                  }</div>
                   <div class="sp-desc-v2">${item.desc.replace(/\n/g, '<br>')}</div>
                 </div>
                 <div class="sp-price-row-v2">
@@ -134,26 +137,31 @@ export class UIModals {
             <div class="sp-header-tab">SHOP</div>
             
             <div class="sp-main-v2">
-              <!-- LEFT EXPERT PANEL -->
-              <div class="sp-left-v2" style="background: linear-gradient(180deg, #ffca28, #ff8f00);">
-                <div class="sp-l-top">
-                  <div class="sp-l-tag">FA.TIT-</div>
-                  <div class="sp-l-vip">VIP7</div>
+              <!-- LEFT EXPERT PANEL — Giống BangBang gốc -->
+              <div class="sp-left-v2">
+                <!-- Level badge góc trên trái -->
+                <div class="sp-lv-badge">
+                  <span class="sp-lv-num">${level}</span>
                 </div>
-                
-                <div style="flex:1;"></div>
-                
-                <div class="sp-l-exp">EXP +10% Bạc +10%</div>
-                
+                <!-- Tên nhân vật -->
+                <div class="sp-char-name">${displayName}</div>
+
+                <!-- Avatar nhân vật -->
+                <div class="sp-avatar-wrap">
+                  <img src="/assets/avt_default.png" class="sp-avatar-img" />
+                  <div class="sp-vip-tag">VIP ${Math.min(10, Math.max(1, Math.floor(level / 3) + 1))}</div>
+                </div>
+
+                <!-- Tiền tệ -->
                 <div class="sp-l-currencies">
                   <div class="sp-curr-row"><span class="sp-c-icon">Xu</span><span class="sp-c-val">${coins.toLocaleString()}</span></div>
-                  <div class="sp-curr-row"><span class="sp-c-icon">Xu Khóa</span><span class="sp-c-val">${(diamonds*100||10145).toLocaleString()}</span></div>
+                  <div class="sp-curr-row"><span class="sp-c-icon">Xu Kh...</span><span class="sp-c-val">${diamonds.toLocaleString()}</span></div>
                   <div class="sp-curr-row"><span class="sp-c-icon">Bạc</span><span class="sp-c-val">${silver.toLocaleString()}</span></div>
                 </div>
-                
-                <button class="sp-btn-nap">TỚ MUỐN NẠP TIỀN</button>
+
+                <button class="sp-btn-nap sp-recharge-btn">💰 TỚ MUỐN NẠP TIỀN</button>
                 <div class="sp-l-actions">
-                  <button class="sp-btn-kho">💠 KHO</button>
+                  <button class="sp-btn-kho sp-kho-btn">💎 KHO</button>
                 </div>
               </div>
 
@@ -236,25 +244,61 @@ export class UIModals {
           const updateBox = () => {
             const price = (item.price || 0) * quantity;
             confirmOverlay.innerHTML = `
-              <div class="modal-box sp-confirm-box" style="width:300px; padding:0; border:2px solid #00a8ff; background:rgba(10,20,40,0.95); border-radius:12px; overflow:hidden; box-shadow:0 0 20px #00a8ff;">
-                <div style="background:#00a8ff; color:#fff; font-weight:bold; text-align:center; padding:8px;">MUA VẬT PHẨM</div>
-                <div style="padding:15px; display:flex; flex-direction:column; align-items:center; gap:10px;">
-                  <div style="font-size:30px;">${item.icon}</div>
-                  <div style="color:#fff; font-weight:bold;">${item.name}</div>
-                  <div style="color:#aaa; font-size:12px; text-align:center;">${item.desc}</div>
+              <div class="modal-box sp-confirm-box" style="width:340px; height:auto !important; min-height:0 !important; padding:0; background:#fff; border-radius:12px; overflow:hidden; box-shadow:0 0 20px rgba(0,0,0,0.5); position:relative; border: 4px solid #f0f0f0;">
+                <button class="sp-close-v2 btn-cancel" style="position:absolute; right:-10px; top:-10px; z-index:10;">✖</button>
+                
+                <!-- Header: Silver bar -->
+                <div style="background: linear-gradient(180deg, #e0e0e0, #bdbdbd); color: #fff; font-weight: 900; text-align: center; padding: 6px 0; border-radius: 8px 8px 0 0; text-shadow: 1px 1px 2px #555; font-size: 14px; letter-spacing: 1px; border-bottom: 2px solid #ccc;">
+                  XÁC NHẬN MUA ?
+                </div>
+                
+                <!-- Body -->
+                <div style="padding:15px 25px 20px; display:flex; flex-direction:column; align-items:center; background: radial-gradient(circle, #85c1e9 0%, #3498db 100%);">
                   
-                  <div style="display:flex; align-items:center; gap:10px; margin-top:10px;">
-                    <button class="qty-btn minus" style="background:#444; border:none; color:#fff; width:30px; height:30px; border-radius:50%; cursor:pointer;">-</button>
-                    <span style="color:#fff; font-size:16px; width:30px; text-align:center;">${quantity}</span>
-                    <button class="qty-btn plus" style="background:#444; border:none; color:#fff; width:30px; height:30px; border-radius:50%; cursor:pointer;">+</button>
+                  <div style="width: 100px; height: 100px; background: rgba(255,255,255,0.2); border-radius: 12px; display:flex; justify-content:center; align-items:center; box-shadow: inset 0 0 10px rgba(0,0,0,0.2), 0 4px 6px rgba(0,0,0,0.1); border: 2px solid #5dade2; margin-bottom: 10px;">
+                    ${(item as any).image 
+                      ? `<div class="egg-shell" style="transform: scale(0.85);"><img src="${(item as any).image}" class="egg-tank-img" onerror="this.style.display='none'" /></div>`
+                      : `<div style="font-size:50px; filter: drop-shadow(0 4px 4px rgba(0,0,0,0.4));">${item.icon}</div>`}
                   </div>
                   
-                  <div style="color:#feca57; font-weight:bold; margin-top:10px; font-size:16px;">Tổng: 🟡 ${price.toLocaleString()} Xu</div>
+                  <div style="color:#fff; font-weight:900; font-size:16px; text-shadow:1px 1px 3px rgba(0,0,0,0.6); margin-bottom: 15px;">${item.name}</div>
                   
-                  <div style="display:flex; gap:10px; margin-top:15px; width:100%;">
-                    <button class="btn-cancel" style="flex:1; padding:8px; background:#555; color:#fff; border:none; border-radius:6px; cursor:pointer;">HỦY</button>
-                    <button class="btn-confirm" style="flex:1; padding:8px; background:#1dd1a1; color:#fff; border:none; border-radius:6px; cursor:pointer; font-weight:bold;">XÁC NHẬN</button>
+                  <!-- Quality Row -->
+                  <div style="display:flex; justify-content:space-between; align-items:center; width:100%; margin-bottom: 10px;">
+                    <div style="color:#fff; font-weight:900; font-size:12px; text-shadow:1px 1px 1px #000;">SỐ LƯỢNG MUA</div>
+                    <div style="display:flex; align-items:center; gap:8px;">
+                      <button class="qty-btn minus" style="background: linear-gradient(180deg, #81c784, #388e3c); border:1px solid #1b5e20; color:#fff; width:22px; height:22px; border-radius:50%; cursor:pointer; font-weight:900; display:flex; align-items:center; justify-content:center; box-shadow:0 2px 4px rgba(0,0,0,0.3); font-size:16px;">-</button>
+                      
+                      <div style="background: linear-gradient(180deg, #4fc3f7, #0288d1); border: 2px solid #b3e5fc; border-radius: 12px; width: 60px; height: 24px; display: flex; justify-content: center; align-items: center; box-shadow: inset 0 2px 4px rgba(0,0,0,0.2);">
+                        <span style="color:#fff; font-size:14px; font-weight:900; text-shadow:1px 1px 1px #000;">${quantity}</span>
+                      </div>
+                      
+                      <button class="qty-btn plus" style="background: linear-gradient(180deg, #ffb74d, #f57c00); border:1px solid #e65100; color:#fff; width:22px; height:22px; border-radius:50%; cursor:pointer; font-weight:900; display:flex; align-items:center; justify-content:center; box-shadow:0 2px 4px rgba(0,0,0,0.3); font-size:16px;">+</button>
+                    </div>
                   </div>
+                  
+                  <!-- Price Row -->
+                  <div style="display:flex; justify-content:space-between; align-items:center; width:100%; margin-bottom: 15px;">
+                    <div style="color:#fff; font-weight:900; font-size:12px; text-shadow:1px 1px 1px #000;">CẦN TRẢ</div>
+                    <div style="background: linear-gradient(180deg, #4fc3f7, #0288d1); border: 2px solid #b3e5fc; border-radius: 12px; width: 120px; height: 26px; display: flex; align-items: center; justify-content: space-between; padding: 0 8px; box-shadow: inset 0 2px 4px rgba(0,0,0,0.2);">
+                      <div style="display:flex; align-items:center; font-size:11px; font-weight:900; color:#fff;"><span style="font-size:14px; margin-right:4px;">🪙</span>Xu</div>
+                      <span style="color:#fff; font-size:14px; font-weight:900; text-shadow:1px 1px 1px #000;">${price.toLocaleString()}</span>
+                    </div>
+                  </div>
+                  
+                  <!-- Gift Toggle -->
+                  <div style="display:flex; justify-content:space-between; align-items:center; width:100%; margin-top:5px; background: rgba(0,0,0,0.1); border-radius: 12px; padding: 4px 10px; box-sizing: border-box; border: 1px solid rgba(255,255,255,0.2);">
+                    <label style="color:#fff; font-weight:900; font-size:11px; text-shadow:1px 1px 1px #000; cursor:pointer; display:flex; align-items:center; gap:6px;">
+                      <input type="checkbox" style="accent-color:#ff9800; transform:scale(1.2);"> TẶNG BẠN BÈ, NGƯỜI THƯƠNG NHA
+                    </label>
+                  </div>
+                </div>
+
+                <!-- Footer (Bọc màu trắng) -->
+                <div style="background:#fff; padding: 10px; display:flex; justify-content:center; align-items:center;">
+                  <button class="btn-confirm" style="padding: 8px 30px; background: linear-gradient(180deg, #ffb74d, #f57c00, #e65100); color: #fff; border: 2px solid #ffcc80; border-radius: 20px; cursor: pointer; font-weight: 900; font-size: 14px; text-transform: uppercase; text-shadow: 1px 1px 2px rgba(0,0,0,0.4); box-shadow: 0 4px 6px rgba(0,0,0,0.3); transition: transform 0.1s;">
+                    XÁC NHẬN MUA
+                  </button>
                 </div>
               </div>
             `;
@@ -268,10 +312,13 @@ export class UIModals {
             confirmOverlay.querySelector(".btn-cancel")?.addEventListener("click", () => {
               confirmOverlay.remove();
             });
-            confirmOverlay.querySelector(".btn-confirm")?.addEventListener("click", () => {
-              if (onBuy) onBuy(item.id, "buy", quantity);
-              else alert(`✅ Đã mua x${quantity} "${item.name}" với giá 🟡 ${price} xu!`);
+            confirmOverlay.querySelector(".btn-confirm")?.addEventListener("click", async () => {
               confirmOverlay.remove();
+
+              // Mua item (kể cả trứng tank cũng mua vào túi đồ)
+              // Mua item thông thường
+              if (onBuy) onBuy(item.id, "buy", quantity);
+              else alert("✅ Đã mua x" + quantity + ' "' + item.name + '" với giá 🟡 ' + price + " xu!");
             });
           };
 
@@ -314,13 +361,13 @@ export class UIModals {
     let currentPage = 1;
     let selectedItemId: string | null = null;
     let isOpeningBox = false;
-    const ITEMS_PER_PAGE = 20;
+    const ITEMS_PER_PAGE = 36;
 
     const INV_TABS = [
-      { id: "yp", label: "YP" },
+      { id: "yp", label: "VP" },
       { id: "nguyen_lieu", label: "NGUYÊN LIỆU" },
       { id: "thoi_trang", label: "THỜI TRANG" },
-      { id: "trang_tri", label: "TRANG TRÍ" },
+      { id: "trang_tbi", label: "TRANG BỊ" },
       { id: "thanh_tich", label: "THÀNH TÍCH" },
       { id: "phun", label: "PHUN" },
     ];
@@ -335,7 +382,8 @@ export class UIModals {
         if (catalogItem) {
           if (catalogItem.tab === "nguyen_lieu") tab = "nguyen_lieu";
         }
-        return { id: key, tab, icon, qty: userData.inventory[key], rarity, name: catalogItem?.name || "Vật Phẩm Lạ" };
+        const image = (catalogItem as any)?.image;
+        return { id: key, tab, icon, qty: userData.inventory[key], rarity, name: catalogItem?.name || "Vật Phẩm Lạ", image };
       }).filter(item => item.qty > 0);
 
       const FULL_INV = [...realItems];
@@ -345,8 +393,8 @@ export class UIModals {
       const pageItems = filtered.slice((currentPage - 1) * ITEMS_PER_PAGE, currentPage * ITEMS_PER_PAGE);
 
       const ud = userData;
-      const coins = ud?.coins || 15561;
-      const silver = ud?.silver || 16383918;
+      const coins = ud?.coins || 0;
+      const silver = ud?.silver || 0;
       const diamonds = ud?.diamonds || 0;
       const level = ud?.level || 1;
       const displayName = ud?.displayName || "Khách";
@@ -364,73 +412,93 @@ export class UIModals {
           const isSelected = it.id === selectedItemId ? "selected" : "";
           gridCells.push(`
             <div class="inv-cell rarity-${it.rarity} ${isSelected}" data-id="${it.id}">
-              <div class="inv-c-icon">${it.icon}</div>
+              <div class="inv-c-icon">
+                ${(it as any).image 
+                  ? `<div class="egg-shell" style="transform: scale(0.5);"><img src="${(it as any).image}" class="egg-tank-img" onerror="this.style.display='none'" /></div>` 
+                  : `<div style="transform: scale(1); filter: drop-shadow(0 2px 2px rgba(0,0,0,0.4));">${it.icon}</div>`}
+              </div>
               <div class="inv-c-qty">${it.qty}</div>
+              ${isSelected ? `
+                <div class="inv-cell-actions-v2">
+                  <button class="inv-act-btn-v2 inv-act-use" data-id="${it.id}">Xài</button>
+                  <button class="inv-act-btn-v2 inv-act-sell" data-id="${it.id}">Bán</button>
+                </div>
+              ` : ''}
             </div>
           `);
         } else {
-          gridCells.push(`<div class="inv-cell empty"></div>`);
+          gridCells.push(`<div class="inv-cell empty"><div style="font-size:30px; color:rgba(255,255,255,0.2);">?</div></div>`);
         }
       }
 
       this.container.innerHTML = `
         <div class="modal-overlay">
-          <div class="modal-box inv-box">
-            <button class="modal-close">✖</button>
-            <div class="inv-title-bar">🎒 KHO</div>
-
-            <div class="inv-main">
-              <!-- LEFT PANEL -->
-              <div class="inv-left">
-                <div class="inv-avatar-section">
-                  <div class="inv-avatar">
-                    <img src="https://ui-avatars.com/api/?name=${displayName.charAt(0)}&background=1565c0&color=fff&size=90" />
-                    <div class="inv-vip-badge">VIP 7</div>
-                  </div>
-                  <div class="inv-char-name">${displayName}</div>
-                  <div class="inv-char-lv">FA.TIL-${level}</div>
-                  <div class="inv-exp-bar">
-                    <div class="inv-exp-fill" style="width:${Math.min(100, (exp / (level * 100)) * 100)}%"></div>
-                    <span class="inv-exp-text">EXP +10% Bạc +10%</span>
+          <div class="inv-box-v2">
+            <!-- Header title badge -->
+            <div class="inv-title-badge-v2">KHO</div>
+            <button class="inv-close-btn-v2 modal-close">✖</button>
+            
+            <div class="inv-main-v2">
+              <!-- Cột bên trái: Chi tiết nhân vật -->
+              <div class="inv-left-v2">
+                <div class="inv-char-top-v2">
+                  <div class="inv-brand-level"></div>
+                  <div class="inv-char-name-v2">${displayName}</div>
+                  <div class="inv-vip-v2">VIP ${Math.min(10, Math.max(1, Math.floor(level / 3) + 1))}</div>
+                </div>
+                
+                <div class="inv-avatar-v2">
+                  <img src="/assets/avt_default.png" onerror="this.style.display='none'" />
+                </div>
+                
+                <div class="inv-exp-row-v2">
+                  <span class="inv-exp-lbl">EXP</span>
+                  <div class="inv-exp-bar-v2">
+                    <div class="inv-exp-fill-v2" style="width:${Math.min(100, (exp / (level * 100)) * 100)}%"></div>
+                    <span class="inv-exp-data-v2">${exp}/${level * 100}</span>
                   </div>
                 </div>
-
-                <div class="inv-stats">
-                  <div class="inv-stat-row"><label>EXP</label><span>0/0</span></div>
-                  <div class="inv-stat-row"><label>VÀO GUILD</label><span>Ares ⚡</span></div>
-                  <div class="inv-stat-row"><label>THẮNG</label><span>12580</span></div>
-                  <div class="inv-stat-row"><label>CHẠY</label><span>0%</span></div>
-                  <div class="inv-stat-row"><label>ƯU ĐÃI NGÀY</label><span>Giải Team: 3</span></div>
+                
+                <div class="inv-stats-v2">
+                  <div class="inv-stat-row-v2"><span class="inv-sl-lbl">VÀO GUILD</span><span class="inv-sl-val">Chưa có</span></div>
+                  <div class="inv-stat-row-v2"><span class="inv-sl-lbl">THẮNG</span><span class="inv-sl-val">17223</span></div>
+                  <div class="inv-stat-row-v2"><span class="inv-sl-lbl">CHẠY</span><span class="inv-sl-val">2%</span></div>
+                  <div class="inv-stat-row-v2"><span class="inv-sl-lbl">XH NGÀY</span><span class="inv-sl-val">Giải Team: 0</span></div>
                 </div>
               </div>
 
-              <!-- RIGHT PANEL -->
-              <div class="inv-right">
-                <div class="inv-tabs">${tabsHTML}</div>
-
-                <div class="inv-grid-container">
-                  <div class="inv-items-grid">
+              <!-- Cột bên phải: Tabs & Grid & Footer -->
+              <div class="inv-right-v2">
+                <div class="inv-tabs-v2">
+                  ${tabsHTML}
+                </div>
+                
+                <div class="inv-grid-wrap-v2">
+                  <div class="inv-items-grid-v2">
                     ${gridCells.join("")}
                   </div>
                 </div>
-
-                <div class="inv-bottom">
-                  <div class="inv-wallet">
-                    <div class="inv-w-row"><span class="i-icon">🟡</span> Xu: <span class="i-val">${coins.toLocaleString()}</span></div>
-                    <div class="inv-w-row"><span class="i-icon">🔑</span> Xu khóa: <span class="i-val">${(diamonds * 100 || 7889).toLocaleString()}</span></div>
-                    <div class="inv-w-row"><span class="i-icon">⚪</span> Bạc: <span class="i-val">${silver.toLocaleString()}</span></div>
+                
+                <div class="inv-footer-v2">
+                  <div class="inv-wallet-v2">
+                    <div class="inv-curr-v2"><span class="ic-xu"></span> Xu: <span class="val">${coins.toLocaleString()}</span></div>
+                    <div class="inv-curr-v2"><span class="ic-xukhoa"></span> Xu khóa: <span class="val">${diamonds.toLocaleString()}</span></div>
+                    <div class="inv-curr-v2"><span class="ic-bac"></span> Bạc: <span class="val">${silver.toLocaleString()}</span></div>
                   </div>
-
-                  <div class="inv-pagination-ctr">
+                  
+                  <div class="inv-paginator-v2">
                     <button class="inv-p-btn" data-dir="prev">◀</button>
                     <div class="inv-p-text">${currentPage}/${totalPages}</div>
                     <button class="inv-p-btn" data-dir="next">▶</button>
                   </div>
 
-                  <div class="inv-action-btns">
-                    <button class="inv-btn-sort">SẮP XẾP TÚI</button>
-                    <button class="inv-btn-sell">BÁN VP</button>
-                    <button class="inv-btn-open">MỞ HỘP</button>
+                  <div class="inv-actions-v2">
+                    <div style="position: absolute; right: 290px; bottom: 8px;">
+                      <button class="btn-mo-het-v2">MỞ HẾT</button>
+                    </div>
+                    <button class="btn-sap-xep-v2">SẮP XẾP TÚI</button>
+                    <button class="btn-ban-vp-v2">BÁN VP</button>
+                    <button class="btn-den-shop-v2">ĐẾN SHOP</button>
                   </div>
                 </div>
               </div>
@@ -470,9 +538,45 @@ export class UIModals {
 
       // Lắng nghe click chọn item
       this.container.querySelectorAll(".inv-cell:not(.empty)").forEach(cell => {
-        cell.addEventListener("click", () => {
-          selectedItemId = cell.getAttribute("data-id");
+        cell.addEventListener("click", (e) => {
+          // Nếu click vào nút Xài/Bán thì không xử lý chọn
+          if ((e.target as HTMLElement).classList.contains("inv-act-btn-v2")) return;
+          const clickedId = cell.getAttribute("data-id");
+          if (selectedItemId === clickedId) {
+            selectedItemId = null; // Bỏ chọn nếu click lần 2
+          } else {
+            selectedItemId = clickedId;
+          }
           render();
+        });
+      });
+
+      // Nút "Xài" trên ô item → Mở popup DÙNG
+      this.container.querySelectorAll(".inv-act-use").forEach(btn => {
+        btn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          const id = (e.currentTarget as HTMLElement).getAttribute("data-id")!;
+          this.showUseItemPopup(userData, id, render);
+        });
+      });
+
+      // Nút "Bán" trên ô item
+      this.container.querySelectorAll(".inv-act-sell").forEach(btn => {
+        btn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          const id = (e.currentTarget as HTMLElement).getAttribute("data-id")!;
+          const catalogItem = this.ITEM_CATALOG.find(i => i.id === id);
+          const sellPrice = Math.floor((catalogItem?.price || 50) * 0.3);
+          const qty = userData.inventory?.[id] || 0;
+          if (qty <= 0) return;
+          const ok = confirm("Bán 1x \"" + (catalogItem?.name || "Vật phẩm") + "\" với giá " + sellPrice + " Xu?");
+          if (ok) {
+            userData.inventory[id] = Math.max(0, (userData.inventory[id] || 0) - 1);
+            if (userData.inventory[id] <= 0) delete userData.inventory[id];
+            userData.coins = (userData.coins || 0) + sellPrice;
+            if (!userData.inventory[id]) selectedItemId = null;
+            render();
+          }
         });
       });
 
@@ -521,6 +625,352 @@ export class UIModals {
     };
 
     render();
+  }
+
+  /**
+   * POPUP "DÙNG" VẬT PHẨM — Giống hệt BangBang gốc
+   * Hiện popup bo viền xanh dương với icon item, chọn số lượng, nút OK
+   */
+  private showUseItemPopup(userData: UserData, itemId: string, rerender: () => void) {
+    const catalogItem = this.ITEM_CATALOG.find(i => i.id === itemId);
+    const itemName = catalogItem?.name || "Vật Phẩm";
+    const itemIcon = catalogItem?.icon || "📦";
+    const maxQty = userData.inventory?.[itemId] || 0;
+    if (maxQty <= 0) return;
+
+    let quantity = 1;
+
+    const popup = document.createElement("div");
+    popup.className = "modal-overlay popup-top";
+    popup.style.zIndex = "9999";
+
+    const updatePopup = () => {
+      popup.innerHTML = `
+        <div class="use-popup-box">
+          <div class="use-popup-header">DÙNG</div>
+          <div class="use-popup-body">
+            <div class="use-popup-item-row">
+              <div class="use-popup-icon">${itemIcon}</div>
+              <div class="use-popup-info">
+                <div class="use-popup-label">Chọn số lượng dùng</div>
+                <div class="use-popup-stock">Có: ${maxQty}</div>
+              </div>
+            </div>
+            <div class="use-popup-qty-row">
+              <button class="use-qty-btn use-minus">−</button>
+              <div class="use-qty-input">${quantity}</div>
+              <button class="use-qty-btn use-plus">+</button>
+              <button class="use-qty-max">Tối đa</button>
+            </div>
+            <button class="use-popup-ok">OK</button>
+          </div>
+        </div>
+      `;
+
+      // Đóng popup khi click overlay
+      popup.addEventListener("click", (e) => {
+        if ((e.target as HTMLElement) === popup) popup.remove();
+      }, { once: true });
+
+      popup.querySelector(".use-minus")?.addEventListener("click", () => {
+        if (quantity > 1) { quantity--; updatePopup(); }
+      });
+      popup.querySelector(".use-plus")?.addEventListener("click", () => {
+        if (quantity < maxQty) { quantity++; updatePopup(); }
+      });
+      popup.querySelector(".use-qty-max")?.addEventListener("click", () => {
+        quantity = maxQty; updatePopup();
+      });
+      popup.querySelector(".use-popup-ok")?.addEventListener("click", async () => {
+        // Gacha trứng tank
+        if (itemId.startsWith("egg_")) {
+          try {
+            const res = await fetch("http://localhost:2567/api/inventory/open-egg", {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({ username: userData.username, eggId: itemId, quantity })
+            });
+            const data = await res.json();
+            if (!data.success) { alert("❌ " + data.error); }
+            else {
+              Object.assign(userData, data.updatedUser);
+
+              // Hiện popup NHẬN THƯỞNG
+              await this.showEggRewardPopup(data.rewards, data.fragmentCount, data.fragmentsNeeded, data.tankImage);
+
+              // Nếu trúng Tank trực tiếp hoặc ghép đủ 100 mảnh
+              if (data.gotTank) {
+                await this.showTankUnlockPopup(data.gotTankName, data.tankImage);
+              }
+              if (data.autoUnlocked) {
+                await this.showTankUnlockPopup(data.autoUnlockedTankName + " (Ghép 100 mảnh)", data.tankImage);
+              }
+            }
+          } catch { alert("Lỗi kết nối server!"); }
+        } else {
+          // Gọi API sử dụng vật phẩm thông thường
+          try {
+            const res = await fetch("http://localhost:2567/api/inventory/use", {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({ username: userData.username, itemId, quantity })
+            });
+            const data = await res.json();
+            if (data.success) {
+              Object.assign(userData, data.updatedUser);
+              alert("✅ Đã sử dụng x" + quantity + ' "' + itemName + '"!');
+            } else {
+              alert("❌ " + data.error);
+            }
+          } catch {
+            // Offline fallback: trừ trực tiếp
+            userData.inventory[itemId] = Math.max(0, (userData.inventory[itemId] || 0) - quantity);
+            if (userData.inventory[itemId] <= 0) delete userData.inventory[itemId];
+            alert("✅ Đã sử dụng x" + quantity + ' "' + itemName + '"!');
+          }
+        }
+        popup.remove();
+        rerender();
+      });
+    };
+
+    updatePopup();
+    this.container.appendChild(popup);
+
+    // Inject CSS cho popup nếu chưa có
+    if (!document.getElementById("use-popup-styles")) {
+      const style = document.createElement("style");
+      style.id = "use-popup-styles";
+      style.textContent = `
+        .use-popup-box {
+          width: 320px; border-radius: 16px; overflow: hidden;
+          border: 3px solid #4fc3f7;
+          background: linear-gradient(180deg, #e3f2fd 0%, #bbdefb 30%, #e8f5e9 100%);
+          box-shadow: 0 8px 32px rgba(0,0,0,0.5), 0 0 20px rgba(79,195,247,0.3);
+          animation: usePopupIn 0.25s ease-out;
+        }
+        @keyframes usePopupIn {
+          from { transform: scale(0.8); opacity:0; }
+          to { transform: scale(1); opacity:1; }
+        }
+        .use-popup-header {
+          background: linear-gradient(90deg, #42a5f5, #1e88e5);
+          color: #fff; text-align: center; font-weight: bold;
+          font-size: 16px; padding: 8px 0; letter-spacing: 3px;
+        }
+        .use-popup-body {
+          padding: 20px; display: flex; flex-direction: column;
+          align-items: center; gap: 14px;
+        }
+        .use-popup-item-row {
+          display: flex; align-items: center; gap: 12px; width: 100%;
+        }
+        .use-popup-icon {
+          width: 50px; height: 50px; background: #fff;
+          border: 2px solid #90caf9; border-radius: 8px;
+          display: flex; align-items: center; justify-content: center;
+          font-size: 28px; box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        .use-popup-info { flex: 1; }
+        .use-popup-label {
+          color: #333; font-size: 14px; font-weight: 600;
+        }
+        .use-popup-stock {
+          color: #1976d2; font-size: 13px; margin-top: 2px;
+        }
+        .use-popup-qty-row {
+          display: flex; align-items: center; gap: 6px;
+          background: #fff; border-radius: 25px; padding: 4px 8px;
+          border: 2px solid #bbb; width: fit-content;
+        }
+        .use-qty-btn {
+          width: 32px; height: 32px; border-radius: 50%;
+          border: 2px solid #aaa; background: linear-gradient(180deg, #f5f5f5, #e0e0e0);
+          color: #333; font-size: 18px; font-weight: bold;
+          cursor: pointer; display: flex; align-items: center; justify-content: center;
+          transition: all 0.15s;
+        }
+        .use-qty-btn:hover { background: linear-gradient(180deg, #e0e0e0, #bdbdbd); }
+        .use-qty-btn:active { transform: scale(0.9); }
+        .use-qty-input {
+          width: 40px; text-align: center; font-size: 16px;
+          font-weight: bold; color: #333;
+        }
+        .use-qty-max {
+          margin-left: 6px; padding: 4px 10px; border-radius: 12px;
+          background: linear-gradient(180deg, #ffca28, #ffb300);
+          border: 1px solid #f9a825; color: #5d4037; font-size: 11px;
+          font-weight: bold; cursor: pointer; transition: all 0.15s;
+        }
+        .use-qty-max:hover { transform: scale(1.05); }
+        .use-popup-ok {
+          width: 140px; padding: 10px 0; border-radius: 25px;
+          background: linear-gradient(180deg, #aed581, #7cb342);
+          border: 2px solid #689f38; color: #fff; font-size: 16px;
+          font-weight: bold; letter-spacing: 2px; cursor: pointer;
+          box-shadow: 0 3px 10px rgba(0,0,0,0.2);
+          transition: all 0.2s;
+        }
+        .use-popup-ok:hover {
+          transform: scale(1.05);
+          box-shadow: 0 4px 15px rgba(104,159,56,0.4);
+        }
+        .use-popup-ok:active { transform: scale(0.95); }
+
+        /* Nút Xài / Bán trên ô item đã chọn */
+        .inv-cell { position: relative; }
+        .inv-cell-actions {
+          position: absolute; top: 0; left: 0; right: 0; bottom: 0;
+          display: flex; flex-direction: column; align-items: center; justify-content: center;
+          gap: 4px; background: rgba(0,0,0,0.55); border-radius: 6px;
+          z-index: 5; animation: fadeInActions 0.15s ease-out;
+        }
+        @keyframes fadeInActions {
+          from { opacity: 0; } to { opacity: 1; }
+        }
+        .inv-act-btn {
+          width: 50px; padding: 3px 0; border-radius: 4px;
+          font-size: 11px; font-weight: bold; cursor: pointer;
+          border: 1px solid rgba(255,255,255,0.3); transition: all 0.15s;
+          text-align: center;
+        }
+        .inv-act-use {
+          background: linear-gradient(180deg, #42a5f5, #1e88e5);
+          color: #fff;
+        }
+        .inv-act-use:hover { background: linear-gradient(180deg, #64b5f6, #42a5f5); transform: scale(1.1); }
+        .inv-act-sell {
+          background: linear-gradient(180deg, #ef5350, #d32f2f);
+          color: #fff;
+        }
+        .inv-act-sell:hover { background: linear-gradient(180deg, #e57373, #ef5350); transform: scale(1.1); }
+      `;
+      document.head.appendChild(style);
+    }
+  }
+
+  /**
+   * POPUP "NHẬN THƯỞNG" — Hiện 3 phần thưởng từ trứng tank (giống ảnh 2)
+   */
+  private showEggRewardPopup(rewards: any[], fragmentCount: number, fragmentsNeeded: number, tankImage?: string): Promise<void> {
+    return new Promise(resolve => {
+      const popup = document.createElement("div");
+      popup.className = "modal-overlay popup-top";
+      popup.style.zIndex = "99999";
+
+      const rewardsHTML = rewards.map(r => {
+        const borderColor = r.type === "tank" ? "#ff4444" : r.type === "fragment" ? "#aa44ff" : "#4488ff";
+        
+        let innerHTML = r.icon;
+        if (r.type === "fragment" && tankImage) {
+          innerHTML = `
+            <div style="position: absolute; inset: 0; background: linear-gradient(135deg, #e0e0e0, #ffffff, #9e9e9e); border-radius: 6px;"></div>
+            <img src="${tankImage}" style="position:absolute; width:130%; top:5px; left:-10px; opacity:0.8; filter:drop-shadow(0 2px 2px rgba(0,0,0,0.5));" onerror="this.style.display='none'" />
+            <div style="position:absolute; bottom:5px; width:100%; text-align:center; color:#fff; font-size:12px; font-weight:900; text-shadow:1px 1px 2px #000, -1px -1px 2px #000, 1px -1px 2px #000, -1px 1px 2px #000; letter-spacing:0.5px; line-height:1;">Mảnh<br>Tank</div>
+          `;
+        } else if (r.type === "tank" && tankImage) {
+          innerHTML = `
+            <div style="position: absolute; inset: 0; background: radial-gradient(circle, #ffca28, #ff6f00); border-radius: 6px; box-shadow: inset 0 0 10px #ffea00;"></div>
+            <img src="${tankImage}" style="position:absolute; width:120%; height:auto; object-fit:contain; filter:drop-shadow(0 4px 6px rgba(0,0,0,0.6)); z-index: 1;" onerror="this.style.display='none'" />
+            <div style="position:absolute; bottom:-2px; z-index:2; text-align:center; color:#fff; font-size:10px; font-weight:900; background:#ff4444; border-radius:10px; padding:2px 6px; border:1px solid #fff;">HOT</div>
+          `;
+        }
+
+        return `
+          <div style="display:flex; flex-direction:column; align-items:center; gap:4px;">
+            <div style="width:70px; height:70px; border:3px solid ${borderColor}; border-radius:10px; background:rgba(255,255,255,0.15);
+                 display:flex; align-items:center; justify-content:center; font-size:30px; position:relative; overflow:hidden;
+                 box-shadow:0 0 15px ${borderColor}44;">${innerHTML}</div>
+            <div style="color:#fff; font-size:11px; text-align:center; max-width:80px; font-weight:600; text-shadow:1px 1px 1px #000;">${r.name}</div>
+            <div style="color:#ffd740; font-size:14px; font-weight:bold; text-shadow:1px 1px 1px #000;">${r.qty}</div>
+          </div>
+        `;
+      }).join("");
+
+      const fragPct = Math.min(100, (fragmentCount / fragmentsNeeded) * 100);
+
+      popup.innerHTML = `
+        <div style="width:400px; border-radius:14px; overflow:hidden; border:3px solid #4fc3f7;
+             background:linear-gradient(180deg, #0d47a1 0%, #1565c0 50%, #0d47a1 100%);
+             box-shadow:0 8px 40px rgba(0,0,0,0.6); animation:usePopupIn 0.3s ease-out;">
+          <div style="background:linear-gradient(90deg,#ffd740,#ff8f00); color:#5d4037; text-align:center;
+               font-weight:bold; font-size:18px; padding:10px; letter-spacing:3px;">🎁 NHẬN THƯỞNG</div>
+          <div style="padding:20px; display:flex; justify-content:center; gap:16px;">
+            ${rewardsHTML}
+          </div>
+          <div style="padding:0 20px 8px;">
+            <div style="color:#90caf9; font-size:11px; margin-bottom:4px;">Mảnh tank: ${fragmentCount}/${fragmentsNeeded}</div>
+            <div style="background:#1a237e; border-radius:8px; height:10px; overflow:hidden;">
+              <div style="background:linear-gradient(90deg,#ffd740,#ff6f00); height:100%; width:${fragPct}%; border-radius:8px; transition:width 0.3s;"></div>
+            </div>
+          </div>
+          <div style="text-align:center; padding:12px;">
+            <button class="egg-reward-close" style="padding:8px 40px; border-radius:20px; background:linear-gradient(180deg,#aed581,#7cb342);
+                 border:2px solid #689f38; color:#fff; font-weight:bold; font-size:14px; cursor:pointer; letter-spacing:1px;">
+              ĐÓNG
+            </button>
+          </div>
+        </div>
+      `;
+
+      popup.querySelector(".egg-reward-close")?.addEventListener("click", () => { popup.remove(); resolve(); });
+      popup.addEventListener("click", (e) => { if (e.target === popup) { popup.remove(); resolve(); } });
+
+      this.container.appendChild(popup);
+    });
+  }
+
+  /**
+   * POPUP "NHẬN TANK" — Chúc mừng trúng tank (giống ảnh 4)
+   */
+  private showTankUnlockPopup(tankName: string, tankImage: string): Promise<void> {
+    return new Promise(resolve => {
+      const popup = document.createElement("div");
+      popup.className = "modal-overlay popup-top";
+      popup.style.zIndex = "999999";
+
+      popup.innerHTML = `
+        <div style="width:420px; border-radius:16px; overflow:hidden;
+             border:3px solid #e040fb; background:linear-gradient(180deg, #1a0033 0%, #2a1050 50%, #0d0020 100%);
+             box-shadow:0 0 50px rgba(224,64,251,0.5), 0 8px 40px rgba(0,0,0,0.7); animation:tankUnlockPop 0.5s ease-out;">
+          <div style="background:linear-gradient(90deg,#e040fb,#7c4dff); color:#fff; text-align:center;
+               font-weight:bold; font-size:20px; padding:12px; letter-spacing:4px;
+               text-shadow: 0 0 20px rgba(224,64,251,0.8);">🏆 NHẬN TANK</div>
+          <div style="padding:30px; display:flex; flex-direction:column; align-items:center; gap:15px;">
+            <div style="position:relative;">
+              <div style="position:absolute; inset:-20px; border-radius:50%; background:radial-gradient(circle, rgba(224,64,251,0.3) 0%, transparent 70%);
+                   animation:tankGlow 2s ease-in-out infinite;"></div>
+              <img src="${tankImage}" style="width:180px; height:180px; object-fit:contain; position:relative; z-index:1;
+                   filter:drop-shadow(0 0 20px rgba(224,64,251,0.6));"
+                   onerror="this.style.display='none'"/>
+            </div>
+            <div style="color:#fff; font-size:22px; font-weight:bold; text-shadow:0 0 15px rgba(224,64,251,0.5);
+                 letter-spacing:2px;">${tankName}</div>
+            <div style="color:#ce93d8; font-size:12px;">Đã thêm vào kho xe tăng của bạn!</div>
+            <button class="tank-unlock-close" style="padding:10px 50px; border-radius:25px;
+                 background:linear-gradient(180deg,#e040fb,#7c4dff); border:2px solid #ea80fc;
+                 color:#fff; font-weight:bold; font-size:16px; cursor:pointer; letter-spacing:2px;
+                 box-shadow:0 4px 20px rgba(224,64,251,0.4); margin-top:5px;">
+              XÁC NHẬN
+            </button>
+          </div>
+        </div>
+      `;
+
+      // CSS animation
+      if (!document.getElementById("tank-unlock-css")) {
+        const s = document.createElement("style");
+        s.id = "tank-unlock-css";
+        s.textContent = `
+          @keyframes tankUnlockPop { from { transform:scale(0.5) rotate(-5deg); opacity:0; } to { transform:scale(1) rotate(0); opacity:1; } }
+          @keyframes tankGlow { 0%,100% { opacity:0.5; transform:scale(1); } 50% { opacity:1; transform:scale(1.15); } }
+        `;
+        document.head.appendChild(s);
+      }
+
+      popup.querySelector(".tank-unlock-close")?.addEventListener("click", () => { popup.remove(); resolve(); });
+      this.container.appendChild(popup);
+    });
   }
 
   /**
@@ -613,6 +1063,7 @@ export class UIModals {
     const tankImageMap: Record<string, string> = {
       blackpanther: "/assets/BlackPantherbg.png",
       kurumi: "/assets/Kurumi.png",
+      naruto: "/assets/Naruto.png"
     };
 
     const renderModal = () => {
@@ -757,7 +1208,7 @@ export class UIModals {
                   
                   <div class="tr-bottom-box">
                     <div class="tr-hex-preview">
-                      <img src="/assets/BlackPantherbg.png" onerror="this.style.display='none'">
+                      <img src="${tankImageMap[selectedTankId] || '/assets/BlackPantherbg.png'}" onerror="this.style.display='none'">
                     </div>
                     <div class="tr-rank-skin">
                       <div class="tr-ranks-grid">
@@ -955,50 +1406,83 @@ export class UIModals {
         display: flex; flex: 1; padding: 6px; gap: 6px;
         background: #fff; border-radius: 0 0 10px 10px;
       }
-      /* LEFT */
+      /* LEFT — Chính xác BangBang gốc */
       .sp-left-v2 {
-        width: 240px; border: 2px solid #ecf0f1; border-radius: 12px;
-        display: flex; flex-direction: column; overflow: hidden;
-        box-shadow: inset 0 0 5px rgba(0,0,0,0.2); position: relative;
-        background-color: #ffd54f;
+        width: 200px; border: 3px solid #5bc0de; border-radius: 12px;
+        display: flex; flex-direction: column; align-items: center; overflow: hidden;
+        background: linear-gradient(180deg, #87ceeb 0%, #5dade2 30%, #85c1e9 60%, #aed6f1 100%);
+        box-shadow: 0 0 10px rgba(93,173,226,0.4); position: relative;
+        padding-top: 8px;
       }
-      .sp-l-top { display: flex; justify-content: space-between; padding: 10px; align-items: flex-start; z-index: 2; position: absolute; width: 100%; box-sizing: border-box;}
-      .sp-l-tag { background: transparent; color: #3e2723; font-size: 13px; font-weight: 900; font-family: 'Times New Roman', serif; letter-spacing: 0.5px; opacity: 0.8;}
-      .sp-l-vip { font-size: 15px; font-weight: 900; color: #fff; text-shadow: -1px -1px 0 #d35400, 1px -1px 0 #d35400, -1px 1px 0 #d35400, 1px 1px 0 #d35400; font-style: italic; letter-spacing: 1px; }
-      
-      .sp-l-exp { color: #fff; text-align: center; font-size: 12px; font-weight: 900; text-shadow: 1px 1px 2px #000; margin-bottom: 6px; z-index: 2; background: rgba(0,0,0,0.4); padding: 4px; box-shadow: inset 0 0 5px rgba(0,0,0,0.8); }
-      
+      /* Level badge — khiên vàng góc trên trái */
+      .sp-lv-badge {
+        position: absolute; top: 4px; left: 4px; z-index: 5;
+        width: 34px; height: 38px; border-radius: 4px 4px 50% 50%;
+        background: linear-gradient(180deg, #ffd700, #ff8c00);
+        border: 2px solid #b8860b; display: flex; align-items: center; justify-content: center;
+        box-shadow: 0 2px 6px rgba(0,0,0,0.5);
+      }
+      .sp-lv-num { color: #fff; font-weight: 900; font-size: 15px; text-shadow: 1px 1px 2px #8b4513; }
+      /* Tên nhân vật */
+      .sp-char-name {
+        color: #1a3c5e; font-size: 13px; font-weight: 900; text-align: right;
+        width: 100%; padding: 6px 10px 0; box-sizing: border-box;
+        text-shadow: 0 1px 0 rgba(255,255,255,0.6);
+        font-style: italic;
+      }
+      /* Avatar — to chiếm phần lớn panel */
+      .sp-avatar-wrap {
+        position: relative; margin: 2px 0 4px; width: 160px; height: 190px;
+        display: flex; align-items: center; justify-content: center;
+      }
+      .sp-avatar-img {
+        width: 160px; height: 190px; object-fit: contain;
+        filter: drop-shadow(2px 4px 6px rgba(0,0,0,0.4));
+      }
+      .sp-vip-tag {
+        position: absolute; bottom: 2px; left: 50%; transform: translateX(-50%);
+        background: linear-gradient(180deg, #ff6f00, #e65100);
+        color: #fff; font-size: 11px; font-weight: 900; padding: 3px 16px;
+        border-radius: 12px; border: 2px solid #ffd740;
+        text-shadow: 1px 1px 1px rgba(0,0,0,0.6); white-space: nowrap;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.4); letter-spacing: 1px;
+      }
+      /* Tiền tệ — nền xanh nhạt sáng hơn */
       .sp-l-currencies {
-        background: #1fa3dc; border-top: 2px solid #000; border-bottom: 2px solid #000;
-        padding: 8px; display: flex; flex-direction: column; gap: 6px; z-index: 2;
+        width: 100%;
+        background: linear-gradient(180deg, #3498db, #2e86c1);
+        border-top: 2px solid #85c1e9; border-bottom: 2px solid #85c1e9;
+        padding: 6px 12px; display: flex; flex-direction: column; gap: 4px;
       }
-      .sp-curr-row { display: flex; justify-content: space-between; align-items: center; background: transparent; border-bottom: 1px solid rgba(255,255,255,0.2); padding-bottom: 2px;}
+      .sp-curr-row { display: flex; justify-content: space-between; align-items: center; padding: 2px 0; border-bottom: 1px solid rgba(255,255,255,0.2);}
       .sp-curr-row:last-child { border-bottom: none; }
-      .sp-c-icon { font-size: 12px; font-weight: 900; color: #1a252f; text-shadow: 1px 1px 0 rgba(255,255,255,0.7); display: flex; align-items: center; gap: 4px; }
-      .sp-c-icon::before { content: ''; display: inline-block; width: 16px; height: 16px; background: url('https://png.icons8.com/color/50/000000/coin.png') center/cover; }
-      .sp-curr-row:nth-child(2) .sp-c-icon::before { filter: hue-rotate(180deg); }
-      .sp-curr-row:nth-child(3) .sp-c-icon::before { filter: grayscale(1); }
-      .sp-c-val { color: #fff; font-weight: 900; font-family: 'Arial', sans-serif; text-shadow: 1px 1px 1px #000; }
-      
+      .sp-c-icon { font-size: 12px; font-weight: 800; color: #ecf0f1; display: flex; align-items: center; gap: 5px; }
+      .sp-c-icon::before { content: '🪙'; font-size: 13px; }
+      .sp-curr-row:nth-child(2) .sp-c-icon::before { content: '🔷'; }
+      .sp-curr-row:nth-child(3) .sp-c-icon::before { content: '⚪'; }
+      .sp-c-val { color: #fff; font-weight: 900; font-size: 14px; font-family: 'Arial', sans-serif; text-shadow: 1px 1px 1px rgba(0,0,0,0.3); }
+      /* Nút Nạp tiền — VÀNG CAM giống gốc */
       .sp-btn-nap {
-        background: linear-gradient(180deg, #ffeb3b, #fbc02d, #f57f17); border: none;
-        color: #b71c1c; font-weight: 900; font-size: 15px; padding: 12px 0; margin-top: 8px;
-        cursor: pointer; text-shadow: 1px 1px 0 #fff; box-shadow: 0 4px 6px rgba(0,0,0,0.4); 
-        width: 100%; border-radius: 4px; border: 2px solid #fff;
-        clip-path: polygon(0% 5%, 5% 0%, 95% 0%, 100% 5%, 100% 95%, 95% 100%, 5% 100%, 0% 95%);
-        font-family: inherit; z-index: 2;
+        background: linear-gradient(180deg, #ffe082, #ffca28, #ffb300);
+        border: 2px solid #fff; border-radius: 25px;
+        color: #e65100; font-weight: 900; font-size: 13px; padding: 10px 0;
+        cursor: pointer; text-shadow: 0 1px 0 rgba(255,255,255,0.5);
+        box-shadow: 0 3px 8px rgba(0,0,0,0.25);
+        width: calc(100% - 16px); margin: 8px 8px 0;
+        transition: all 0.2s; letter-spacing: 0.5px;
       }
-      .sp-btn-nap:hover { filter: brightness(1.1); transform: scale(1.02); }
-      
-      .sp-l-actions { padding: 4px 8px 8px; display: flex; flex-direction: column; z-index: 2; background: transparent; }
+      .sp-btn-nap:hover { filter: brightness(1.1); transform: scale(1.03); }
+      /* Nút KHO — xanh teal nhạt */
+      .sp-l-actions { padding: 6px 8px 10px; width: 100%; box-sizing: border-box; }
       .sp-btn-kho {
-        background: linear-gradient(180deg, #3498db, #2980b9); color: #fff;
-        border: 2px solid #fff; font-weight: 900; font-size: 15px; padding: 10px;
-        border-radius: 30px; cursor: pointer; text-shadow: 1px 1px 2px #000;
-        box-shadow: 0 4px 8px rgba(0,0,0,0.3); transition: 0.2s;
+        background: linear-gradient(180deg, #4dd0e1, #26c6da, #00acc1); color: #fff;
+        border: 2px solid #b2ebf2; font-weight: 900; font-size: 14px; padding: 9px;
+        border-radius: 25px; cursor: pointer; text-shadow: 1px 1px 2px rgba(0,0,0,0.3);
+        box-shadow: 0 3px 8px rgba(0,0,0,0.25); transition: 0.2s;
         display: flex; justify-content: center; align-items: center; gap: 6px;
+        width: 100%;
       }
-      .sp-btn-kho:hover { filter: brightness(1.2); }
+      .sp-btn-kho:hover { filter: brightness(1.15); transform: scale(1.03); }
       
       /* RIGHT */
       .sp-right-v2 { flex: 1; display: flex; flex-direction: column; padding-left: 8px; }
@@ -1074,6 +1558,29 @@ export class UIModals {
         min-width: 80px; height: 80px; border: 2px dashed #ff9800; border-radius: 8px;
         background: #fff8e1; display: flex; justify-content: center; align-items: center; font-size: 40px;
       }
+      /* Hình quả trứng chứa ảnh tank */
+      .egg-shell {
+        width: 64px; height: 76px; position: relative;
+        border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+        background: linear-gradient(160deg, #fff8e1 0%, #ffe082 30%, #ffb300 70%, #ff8f00 100%);
+        border: 2.5px solid #e65100;
+        display: flex; align-items: center; justify-content: center;
+        overflow: hidden;
+        box-shadow: 0 3px 10px rgba(230,81,0,0.3), inset 0 -8px 15px rgba(0,0,0,0.08);
+        transition: transform 0.2s;
+      }
+      .egg-shell:hover { transform: scale(1.08) rotate(-3deg); }
+      .egg-shell::before {
+        content: ''; position: absolute; top: 4px; left: 8px;
+        width: 18px; height: 10px; border-radius: 50%;
+        background: rgba(255,255,255,0.6);
+        transform: rotate(-30deg);
+      }
+      .egg-tank-img {
+        width: 48px; height: 48px; object-fit: contain;
+        filter: drop-shadow(0 1px 3px rgba(0,0,0,0.4));
+        position: relative; z-index: 1;
+      }
       .sp-desc-v2 { flex: 1; font-size: 11px; color: #424242; font-weight: 600; line-height: 1.3; border-top: 1px solid #eee; padding-top: 4px; }
       
       .sp-price-row-v2 { display: flex; align-items: flex-end; justify-content: space-between; margin-bottom: 4px; border-top: 1px dashed #ccc; padding-top: 6px;}
@@ -1102,92 +1609,115 @@ export class UIModals {
       .sp-page-v2.active { background: #8bc34a; border-color: #fff; box-shadow: 0 2px 4px rgba(0,0,0,0.3); color: #fff; }
       .sp-arrow-v2 { background: transparent; border: none; color: #fff; font-size: 16px; cursor: pointer; font-weight: 900; text-shadow: 1px 1px 2px rgba(0,0,0,0.5); }
       
-      /* === INVENTORY (KHO) === */
-      .inv-box { width: 920px; height: 580px; padding: 0; overflow: hidden; background: #e0f2fe; }
-      .inv-title-bar {
-        background: linear-gradient(180deg, #f8f9fa, #e9ecef);
-        text-align: center; padding: 6px; color: #495057;
-        font-size: 14px; font-weight: 900; letter-spacing: 1px;
-        border-bottom: 2px solid #adb5bd; border-radius: 10px 10px 0 0;
+      /* === INVENTORY V2 === */
+      .inv-box-v2 {
+        width: 860px; height: 500px; padding: 15px 10px 10px 10px;
+        background: #3eb5f1; border: 4px solid #fff; border-radius: 12px;
+        position: relative; font-family: sans-serif;
+        box-shadow: inset 0 0 0 2px #b0e5fb, 0 10px 30px rgba(0,0,0,0.5);
       }
-      .inv-main { display: flex; height: calc(100% - 32px); padding: 8px; gap: 8px; }
-
-      /* KHO - Left */
-      .inv-left {
-        width: 220px; background: linear-gradient(180deg, #4dabf7, #66d9e8);
-        border: 2px solid #3bc9db; border-radius: 12px; padding: 10px;
-        display: flex; flex-direction: column; gap: 10px; align-items: center;
+      .inv-title-badge-v2 {
+        position: absolute; top: -14px; left: 50%; transform: translateX(-50%);
+        background: linear-gradient(180deg, #f5f5f5, #d4d4d4);
+        padding: 2px 40px; border-radius: 16px; border: 3px solid #fff;
+        color: #fff; font-weight: 900; font-size: 16px; text-shadow: 1px 1px 2px #888;
+        box-shadow: 0 4px 6px rgba(0,0,0,0.4); z-index: 10;
       }
-      .inv-avatar-section { display: flex; flex-direction: column; align-items: center; gap: 4px; width: 100%; }
-      .inv-avatar { position: relative; }
-      .inv-avatar img { width: 90px; height: 90px; border-radius: 50%; border: 3px solid #fcc419; box-shadow: 0 0 10px rgba(252,196,25,0.6); }
-      .inv-vip-badge {
-        position: absolute; bottom: 0; right: 0;
-        background: linear-gradient(135deg, #7b1fa2, #4a148c);
-        color: #e1bee7; font-size: 10px; font-weight: 900;
-        padding: 2px 6px; border-radius: 8px; border: 1.5px solid #ce93d8;
+      .inv-close-btn-v2 {
+        position: absolute; right: -8px; top: -8px;
+        width: 28px; height: 28px; background: #e53935; color: #fff;
+        border: 2px solid #fff; border-radius: 50%; font-weight: bold; cursor: pointer; display: flex; align-items: center; justify-content: center;
+        box-shadow: 0 2px 4px rgba(0,0,0,0.3); z-index: 10;
       }
-      .inv-char-name { color: #212529; font-weight: 900; font-size: 14px; margin-top: 5px; }
-      .inv-char-lv { color: #495057; font-size: 11px; font-weight: 800; }
-      .inv-exp-bar {
-        width: 100%; height: 14px; background: rgba(0,0,0,0.5);
-        border-radius: 7px; border: 1px solid #343a40; position: relative; overflow: hidden; margin-top: 4px;
+      .inv-main-v2 {
+        display: flex; gap: 8px; height: 100%;
       }
-      .inv-exp-fill { position: absolute; inset: 0 auto 0 0; background: linear-gradient(90deg, #fd7e14, #fcc419); }
-      .inv-exp-text { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; color: #fff; font-size: 8px; font-weight: 800; text-shadow: 0 1px 1px #000; }
-
-      .inv-stats { width: 100%; display: flex; flex-direction: column; gap: 4px; margin-top: auto; }
-      .inv-stat-row {
-        display: flex; justify-content: space-between; align-items: center;
-        background: rgba(255,255,255,0.2); border-radius: 12px; padding: 4px 10px;
-        font-size: 10px; font-weight: 800; color: #0b7285;
+      
+      /* Cột trái */
+      .inv-left-v2 {
+        width: 180px; background: #1fa2e9; border: 2px solid #00d2ff;
+        border-radius: 8px; padding: 10px; display: flex; flex-direction: column;
+        box-shadow: inset 0 2px 5px rgba(0,0,0,0.2); position: relative;
       }
-      .inv-stat-row label { color: #fff; text-shadow: 0 1px 2px rgba(0,0,0,0.4); }
-      .inv-stat-row span { color: #212529; }
-
-      /* KHO - Right */
-      .inv-right { flex: 1; border: 2px solid #3bc9db; border-radius: 12px; display: flex; flex-direction: column; background: #38bdf8; overflow: hidden; }
-      .inv-tabs { display: flex; padding: 8px 8px 0; gap: 2px; }
+      .inv-char-top-v2 { position: relative; height: 40px; }
+      .inv-brand-level { position: absolute; left: -5px; top: -5px; width: 40px; height: 20px; background: gold; color: red; font-size: 10px; font-weight: bold; }
+      .inv-char-name-v2 { color: #ffe259; font-weight: 900; font-size: 14px; text-align: center; text-shadow: 1px 1px 2px #000; }
+      .inv-vip-v2 { position: absolute; right: -5px; top: 0; color: #fff; font-size: 12px; font-weight: 900; background: #ab47bc; padding: 2px 8px; border-radius: 10px; border: 1px solid #ce93d8; text-shadow: 1px 1px 1px #000; }
+      
+      .inv-avatar-v2 { flex: 1; display:flex; justify-content:center; align-items:center; }
+      .inv-avatar-v2 img { width: 140px; height: 140px; object-fit: contain; }
+      
+      .inv-exp-row-v2 { display: flex; align-items: center; gap: 6px; margin-top: auto; margin-bottom: 10px; }
+      .inv-exp-lbl { color: #fff; font-weight: 900; font-size: 12px; text-shadow: 1px 1px 1px #000; }
+      .inv-exp-bar-v2 { flex: 1; height: 16px; background: #000; border: 1px solid #fff; border-radius: 8px; position: relative; overflow:hidden;}
+      .inv-exp-fill-v2 { height: 100%; background: #4fc3f7; }
+      .inv-exp-data-v2 { position: absolute; inset: 0; display:flex; justify-content:center; align-items:center; color: #fff; font-size: 10px; font-weight: bold; }
+      
+      .inv-stats-v2 { display: flex; flex-direction: column; gap: 4px; }
+      .inv-stat-row-v2 { background: #0c82c9; display:flex; border-radius: 10px; padding: 2px 8px; align-items: center; justify-content: space-between; }
+      .inv-sl-lbl { color: #fff; font-size: 10px; font-weight: 900; text-shadow: 1px 1px 1px #000; }
+      .inv-sl-val { color: #fff; font-size: 10px; font-weight: bold; }
+      
+      /* Cột phải */
+      .inv-right-v2 { flex: 1; display: flex; flex-direction: column; overflow: hidden; }
+      
+      .inv-tabs-v2 { display: flex; padding-left: 20px; }
       .inv-tab {
-        padding: 8px 12px; color: #fff; font-size: 10px; font-weight: 900;
-        cursor: pointer; background: #0284c7; border-radius: 8px 8px 0 0;
-        transition: all 0.1s; border: 1px solid #0369a1; border-bottom: none;
+        background: #2099e0; color: #fff; font-size: 11px; font-weight: 900;
+        padding: 5px 12px; border-radius: 8px 8px 0 0; border: 1px solid #1a8ccf;
+        border-bottom: none; cursor: pointer; text-shadow: 1px 1px 1px #000;
+        margin-right: -4px; z-index: 1; position: relative;
       }
-      .inv-tab.active { background: #bae6fd; color: #0c4a6e; border-color: #bae6fd; box-shadow: 0 -2px 5px rgba(0,0,0,0.1); }
-
-      .inv-grid-container { flex: 1; background: #bae6fd; padding: 12px; }
-      .inv-items-grid {
-        display: grid; grid-template-columns: repeat(5, 1fr); grid-template-rows: repeat(4, 1fr);
-        gap: 6px; height: 100%;
+      .inv-tab.active { background: #4bc6f9; color: #fff; border-color: #aaeaff; z-index: 2; padding-top: 8px; margin-top: -3px; }
+      
+      .inv-grid-wrap-v2 {
+        flex: 1; background: #4bc6f9; border-radius: 8px; border-top-left-radius: 0;
+        border: 2px solid #aaeaff; padding: 6px; box-shadow: inset 0 2px 6px rgba(0,0,0,0.1);
       }
+      .inv-items-grid-v2 { display: grid; grid-template-columns: repeat(9, 1fr); grid-template-rows: repeat(4, 1fr); gap: 4px; height: 100%; }
       .inv-cell {
-        background: #f8fafc; border: 2px solid #cbd5e1; border-radius: 6px;
-        position: relative; cursor: pointer; display: flex; align-items: center; justify-content: center;
-        transition: transform 0.1s, box-shadow 0.1s;
+        background: linear-gradient(135deg, #a1e2fc, #66d2fb); border-radius: 6px;
+        position: relative; display: flex; align-items: center; justify-content: center;
+        border: 2px solid transparent; cursor: pointer; box-shadow: inset 0 0 10px rgba(255,255,255,0.5);
       }
-      .inv-cell:not(.empty):hover { transform: scale(1.05); box-shadow: 0 4px 10px rgba(0,0,0,0.15); z-index: 2; }
-      .inv-cell.selected { border-color: #ef4444 !important; box-shadow: 0 0 15px rgba(239,68,68,0.8); transform: scale(1.05); filter: brightness(1.1); z-index: 3; }
-      .inv-cell.empty { background: rgba(255,255,255,0.4); border-color: rgba(203,213,225,0.5); cursor: default; }
-
-      .inv-cell.rarity-orange { border-color: #f97316; box-shadow: inset 0 0 10px rgba(249,115,22,0.2); }
-      .inv-cell.rarity-purple { border-color: #a855f7; box-shadow: inset 0 0 10px rgba(168,85,247,0.2); }
-      .inv-cell.rarity-blue { border-color: #3b82f6; box-shadow: inset 0 0 10px rgba(59,130,246,0.2); }
-      .inv-cell.rarity-green { border-color: #22c55e; box-shadow: inset 0 0 10px rgba(34,197,94,0.2); }
-
-      .inv-c-icon { font-size: 32px; filter: drop-shadow(0 2px 3px rgba(0,0,0,0.2)); }
-      .inv-c-qty { position: absolute; bottom: 2px; right: 4px; font-size: 11px; font-weight: 900; color: #94a3b8; text-shadow: 0 1px 1px #fff; }
-
-      .inv-bottom {
-        background: #7dd3fc; border-top: 2px solid #38bdf8;
-        padding: 8px 12px; display: flex; justify-content: space-between; align-items: center;
+      .inv-cell:hover { filter: brightness(1.1); transform: scale(1.05); z-index:10; }
+      .inv-cell.selected { border: 2px solid #fff; box-shadow: 0 0 8px #fff; transform: scale(1.1); z-index: 10;}
+      .inv-cell.rarity-orange { border-color: #ff9800; background: linear-gradient(135deg, #ffd180, #ff9800); }
+      .inv-cell.rarity-purple { border-color: #e040fb; background: linear-gradient(135deg, #ea80fc, #e040fb); }
+      .inv-cell.rarity-blue { border-color: #448aff; background: linear-gradient(135deg, #82b1ff, #448aff); }
+      .inv-cell.rarity-green { border-color: #69f0ae; background: linear-gradient(135deg, #b9f6ca, #69f0ae); }
+      .inv-cell.empty { background: rgba(0,100,200,0.1); border: 1px solid rgba(255,255,255,0.2); box-shadow:none; }
+      
+      .inv-c-icon { position: absolute; inset: 0; display:flex; justify-content:center; align-items:center; }
+      .inv-c-qty { position: absolute; bottom: 1px; right: 3px; font-size: 11px; font-weight: 900; color: #fff; text-shadow: 1px 1px 1px #000; }
+      
+      .inv-cell-actions-v2 {
+        position: absolute; top: calc(100% + 5px); right: -10px; z-index: 50; 
+        display:flex; flex-direction:column; gap:4px; 
+        background: #fff; padding: 4px; border-radius: 8px; box-shadow: 0 4px 8px rgba(0,0,0,0.5);
       }
-      .inv-wallet { display: flex; flex-direction: column; gap: 2px; font-size: 11px; font-weight: 800; color: #0c4a6e; }
-      .inv-w-row span.i-val { color: #0369a1; font-family: 'Consolas', monospace; font-size: 12px; }
-
-      .inv-pagination-ctr { display: flex; align-items: center; gap: 8px; }
-      .inv-p-btn { border: none; background: transparent; color: #fff; font-size: 24px; cursor: pointer; text-shadow: 0 2px 4px rgba(0,0,0,0.3); }
-      .inv-p-btn:hover { background: transparent; transform: scale(1.2); }
-      .inv-p-text { background: #bae6fd; color: #0284c7; padding: 4px 16px; border-radius: 12px; font-weight: 900; font-size: 12px; border: 1.5px solid #7dd3fc; }
+      .inv-act-btn-v2 { 
+        background: linear-gradient(180deg, #51c4ff, #1fa2e9); color:#fff; border:none; 
+        font-size:12px; padding:4px 18px; cursor:pointer; font-weight:900; border-radius: 6px; width: 60px;
+        text-shadow: 1px 1px 1px rgba(0,0,0,0.5); font-family: sans-serif; box-shadow: 0 2px 2px rgba(0,0,0,0.2) inset;
+      }
+      .inv-act-btn-v2:hover { filter: brightness(1.1); transform: scale(1.02); }
+      
+      /* Footer */
+      .inv-footer-v2 { display: flex; align-items: flex-end; justify-content: space-between; padding-top: 6px; height: 50px; position:relative; }
+      
+      .inv-wallet-v2 { display: flex; flex-direction: column; gap: 2px; margin-left: 10px; margin-bottom: 5px;}
+      .inv-curr-v2 { color: #fff; font-size: 12px; font-weight: 900; text-shadow: 1px 1px 1px #000; display:flex; align-items:center; gap:4px; }
+      
+      .inv-paginator-v2 { position: absolute; left: 50%; bottom: 8px; transform: translateX(-50%); display: flex; align-items: center; gap: 8px; }
+      .pag-btn { background: transparent; border: none; color: #fff; font-size: 20px; font-weight: 900; cursor: pointer; text-shadow: 1px 1px 2px #000; }
+      .pag-text { background: #1fa2e9; color: #fff; font-size: 12px; font-weight: 900; padding: 2px 14px; border-radius: 12px; border: 1px solid #aaeaff; }
+      
+      .inv-actions-v2 { display: flex; flex-direction: column; gap: 4px; padding-right: 5px; }
+      .btn-sap-xep-v2 { background: linear-gradient(180deg, #cddc39, #9e9d24); border: 2px solid #f4ff81; color:#fff; font-weight:900; font-size:10px; padding: 4px 15px; border-radius:12px; text-shadow:1px 1px 1px #000; box-shadow:0 2px 4px rgba(0,0,0,0.3); cursor:pointer;}
+      .btn-ban-vp-v2 { background: linear-gradient(180deg, #ffb300, #f57f17); border: 2px solid #ffe082; color:#fff; font-weight:900; font-size:10px; padding: 4px 15px; border-radius:12px; text-shadow:1px 1px 1px #000; box-shadow:0 2px 4px rgba(0,0,0,0.3); cursor:pointer;}
+      .btn-den-shop-v2 { background: linear-gradient(180deg, #ff8a65, #e64a19); border: 2px solid #ffccbc; color:#fff; font-weight:900; font-size:10px; padding: 4px 15px; border-radius:12px; text-shadow:1px 1px 1px #000; box-shadow:0 2px 4px rgba(0,0,0,0.3); cursor:pointer;}
+      .btn-mo-het-v2 { background: linear-gradient(180deg, #81d4fa, #29b6f6); border: 2px solid #fff; color:#fff; font-weight:900; font-size:10px; padding: 4px 15px; border-radius:12px; text-shadow:1px 1px 1px #000; box-shadow:0 2px 4px rgba(0,0,0,0.3); cursor:pointer;}
 
       .inv-action-btns { display: flex; flex-direction: column; gap: 4px; }
       .inv-action-btns button {

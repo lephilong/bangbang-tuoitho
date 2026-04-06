@@ -6,19 +6,14 @@ export const shopRouter = Router();
 // Catalog ảo trên server (phải đồng bộ nội dung với client hoặc thay thế bằng CSDL thật)
 const SHOP_CATALOG = [
   // Tab: do_cu
-  { id:"hop_truyen_tranh", name:"Hộp Truyện Tranh", price:399, currency:"xu" },
-  { id:"hop_sasuke", name:"Hộp Sasuke", price:199, currency:"xu" },
-  { id:"hop_truong_thanh", name:"Mừng Nhận Trưởng Thành", price:999, currency:"xu" },
-  { id:"hop_kiem_si", name:"Hộp Kiếm Sĩ", price:199, currency:"xu", salePrice:399 },
-  { id:"hop_dieu_thuyen", name:"Hộp Điêu Thuyền", price:99, currency:"xu", salePrice:199 },
-  { id:"hop_joker", name:"Hộp Joker", price:99, currency:"xu" },
+  { id:"egg_blackpanther", name:"Trứng Black Panther", price:99, currency:"xu" },
+  { id:"egg_kurumi", name:"Trứng Kurumi", price:99, currency:"xu" },
+  { id:"egg_naruto", name:"Trứng Naruto", price:99, currency:"xu" },
   // Tab: tank
-  { id:"tank_warrior", name:"Tank Chiến Binh", price:1500, currency:"xu" },
-  { id:"tank_assassin", name:"Tank Sát Thủ", price:2000, currency:"xu" },
-  { id:"tank_sniper", name:"Tank Xạ Thủ", price:2500, currency:"xu" },
-  { id:"tank_bomber", name:"Tank Oanh Tạc", price:1800, currency:"xu" },
-  { id:"tank_ninja", name:"Tank Ninja", price:3000, currency:"xu" },
-  { id:"tank_support", name:"Tank Hỗ Trợ", price:1200, currency:"xu" },
+  { id: "tank_kurumi", name: "Tank Kurumi", price: 3500, currency: "xu" },
+  { id: "tank_naruto", name: "Tank Cửu Vĩ Naruto", price: 4500, currency: "xu" },
+  { id: "tank_blackpanther", name: "Tank Black Panther", price: 2500, currency: "xu" },
+
   // Tab: skin
   { id:"skin_firehawk", name:"Skin Rồng Lửa", price:499, currency:"xu" },
   { id:"skin_icewolf", name:"Skin Sói Băng", price:399, currency:"xu" },

@@ -52,7 +52,8 @@ const TANK_DEFINITIONS: Record<string, any> = {
     skillECooldown: 5000, skillType: "teleport"
   },
   blackpanther: {
-    hp: 2801, speed: 160, damage: 245, shootCooldown: 350, bulletSpeed: 600,
+    hp: 2801, speed: 160, damage: 245, shootCooldown: Math.floor(60000 / 60), // Lấy mốc Tốc Độ Bắn = 60 (RPM)
+    bulletSpeed: 600,
     skillQ: { cd: 8000, type: "bp_pierce" },
     skillSpace: { cd: 25000, type: "bp_vua_san_ban" },
     skillE: { cd: 8000, type: "bp_tap_kich" },
@@ -60,12 +61,22 @@ const TANK_DEFINITIONS: Record<string, any> = {
     skillECooldown: 6000, skillType: "bp_cuong_no"
   },
   kurumi: {
-    hp: 2101, speed: 145, damage: 275, shootCooldown: 250, bulletSpeed: 750,
+    hp: 2101, speed: 145, damage: 275, shootCooldown: Math.floor(60000 / 70), // Mốc gốc Tốc Độ Bắn = 70 (RPM)
+    bulletSpeed: 750,
     skillQ: { cd: 8000, type: "kurumi_ngung_dong" },
     skillSpace: { cd: 30000, type: "kurumi_ket_gioi" },
     skillE: { cd: 5000, type: "kurumi_quang_am" },
     skillR: { cd: 12000, type: "kurumi_phan_than" },
     skillECooldown: 5000, skillType: "kurumi_quang_am"
+  },
+  naruto: {
+    hp: 2200, speed: 160, damage: 250, shootCooldown: Math.floor(60000 / 80),
+    bulletSpeed: 700,
+    skillQ: { cd: 15000, type: "naruto_chakra" },
+    skillSpace: { cd: 25000, type: "naruto_rasen_shuriken" },
+    skillE: { cd: 8000, type: "naruto_phan_than_dan" },
+    skillR: { cd: 8000, type: "naruto_rasen" },
+    skillECooldown: 8000, skillType: "naruto_phan_than_dan"
   },
 };
 
@@ -108,7 +119,7 @@ export class BattleRoom extends Room<GameState> {
     if (gameMode === "boss") {
       this.spawnBoss(); // Chế độ Boss Liên Xoay
     } else {
-      this.spawnBots(8); // 8 bot chiến đấu
+      this.spawnBots(2); // 2 bot chiến đấu để test skill
     }
 
     // === CHAT ===
@@ -164,7 +175,12 @@ export class BattleRoom extends Room<GameState> {
         const now = Date.now();
         if (now - player.lastShootTime >= player.shootCooldown) {
           player.lastShootTime = now;
-          this.spawnBullet(client.sessionId, player);
+          if ((player as any)._empoweredE) {
+            this.executeEmpoweredLaser(client.sessionId, player);
+            (player as any)._empoweredE = false;
+          } else {
+            this.spawnBullet(client.sessionId, player);
+          }
         }
       }
 
@@ -599,8 +615,8 @@ export class BattleRoom extends Room<GameState> {
         break;
       }
 
-      // E — Viên Đạn Quang Âm (CD 5s): Lướt tới 1 đoạn + Bắn đạn xuyên thấu 260% ATK
-      // 3 viên đạn xoay vòng: I = tăng 60% tốc bắn 2s, II = làm chậm địch 60% 2s, III = hồi 209% ATK HP
+      // E — Viên Đạn Quang Âm (CD 5s): Lướt tới 1 đoạn + nạp đạn laze
+      // Bấm chuột lần tiếp theo sẽ phóng Laze xuyên thấu + áp dụng hiệu ứng xoay vòng
       case "kurumi_quang_am": {
         // Lướt tới một đoạn (dash 80px theo hướng nòng súng)
         const dashDist = 80;
@@ -613,37 +629,9 @@ export class BattleRoom extends Room<GameState> {
         }
         player.invincibleTimer = 300; // Bất tử 0.3s trong lúc lướt
 
-        // Bắn đạn xuyên thấu 260% ATK (piercing = xuyên qua nhiều mục tiêu)
-        this.spawnBullet(ownerId, player, 2.6, undefined, true);
-
-        // Xoay vòng 3 viên đạn (dùng counter để xác định viên nào)
-        if (!(player as any)._quangAmStage) (player as any)._quangAmStage = 0;
-        const stage = (player as any)._quangAmStage % 3;
-
-        if (stage === 0) {
-          // Viên Đạn I: Tăng 60% tốc bắn, kéo dài 2 giây
-          const origCD = player.shootCooldown;
-          player.shootCooldown = Math.floor(player.shootCooldown * 0.4); // Giảm 60% CD bắn = tăng 60% tốc bắn
-          this.clock.setTimeout(() => { if(player.alive) player.shootCooldown = origCD; }, 2000);
-        } else if (stage === 1) {
-          // Viên Đạn II: Làm chậm kẻ địch 60%, kéo dài 2 giây
-          this.state.players.forEach((t, tid) => {
-            if (tid === ownerId || !t.alive || t.invincibleTimer > 0) return;
-            if (this.state.gameMode === "team" && player.teamId && player.teamId === t.teamId) return;
-            const d = Math.sqrt((player.x - t.x)**2 + (player.y - t.y)**2);
-            if (d < 400) {
-              const savedSpd = t.speed;
-              t.speed = Math.floor(t.speed * 0.4); // Giảm 60%
-              this.clock.setTimeout(() => { if(t.alive) t.speed = savedSpd; }, 2000);
-            }
-          });
-        } else {
-          // Viên Đạn III: Nghịch chuyển thời gian, hồi (209% x Tấn Công) HP
-          const healAmount = Math.floor(player.damage * 2.09);
-          player.hp = Math.min(player.maxHp, player.hp + healAmount);
-        }
-
-        (player as any)._quangAmStage++;
+        // Nạp đạn laze chờ phát bắn kế tiếp
+        (player as any)._empoweredE = true;
+        
         break;
       }
 
@@ -666,7 +654,7 @@ export class BattleRoom extends Room<GameState> {
           this.addObstacle(zoneId, barrierX, barrierY, BARRIER_RADIUS * 2, BARRIER_RADIUS * 2, "barrier_zone", false);
 
           // Theo dõi những ai đã bị ảnh hưởng để khôi phục stats
-          const affectedPlayers = new Map<string, { speed: number; shootCD: number }>();
+          const affectedPlayers = new Map<string, { speed: number }>();
 
           // Kiểm tra liên tục mỗi 100ms trong 3 giây
           const checkInterval = this.clock.setInterval(() => {
@@ -681,11 +669,9 @@ export class BattleRoom extends Room<GameState> {
                 if (!affectedPlayers.has(tid)) {
                   // Lần đầu vào kết giới — lưu stats gốc + áp dụng debuff
                   affectedPlayers.set(tid, {
-                    speed: t.speed,
-                    shootCD: t.shootCooldown
+                    speed: t.speed
                   });
                   t.speed = Math.max(10, Math.floor(t.speed * 0.2));       // Giảm 80% tốc di chuyển
-                  t.shootCooldown = Math.floor(t.shootCooldown * 2.5);      // Giảm tốc tấn công rất mạnh
 
                   // Im Lặng 0.5s — tạm thời block skill (đặt tất cả CD lên 500ms)
                   if (t.skillQCooldown < 500) t.skillQCooldown = 500;
@@ -698,7 +684,6 @@ export class BattleRoom extends Room<GameState> {
                 if (affectedPlayers.has(tid)) {
                   const saved = affectedPlayers.get(tid)!;
                   t.speed = saved.speed;
-                  t.shootCooldown = saved.shootCD;
                   affectedPlayers.delete(tid);
                 }
               }
@@ -713,7 +698,6 @@ export class BattleRoom extends Room<GameState> {
               const t = this.state.players.get(tid);
               if (t && t.alive) {
                 t.speed = saved.speed;
-                t.shootCooldown = saved.shootCD;
               }
             });
             affectedPlayers.clear();
@@ -726,52 +710,242 @@ export class BattleRoom extends Room<GameState> {
       }
 
       // R — Phân Thân Tinh Linh (CD 12s):
-      // Triệu hồi phân thân tồn tại 8 giây, kế thừa 100% HP + 100% ATK
-      // Phân thân nhận 200% sát thương, có thể dùng skill E
-      // Bị Động: Tốc đạn bay +50%, mỗi hit giảm 0.5s CD skill E
-      // Khi biến mất: AoE (207% x ATK) ST Vật Lý
+      // Sẽ hiển thị một vòng đồng hồ La Mã tại con trỏ chuột, sau 1 giây thì Phân thân mới xuất hiện!
       case "kurumi_phan_than": {
-        const cloneId = "clone_" + Date.now().toString().slice(-6) + "_" + ownerId;
-        const clone = new Player();
-        clone.name = "Ảo Ảnh";
-        clone.tankType = "kurumi";
-        clone.teamId = player.teamId;
-        clone.hp = player.maxHp;                            // 100% HP bản thể
-        clone.maxHp = player.maxHp;
-        clone.speed = player.speed;                          // Di chuyển được
-        clone.damage = player.damage;                        // 100% ATK bản thể
-        clone.shootCooldown = player.shootCooldown;
-        // Bị Động: +50% tốc đạn (sẽ được xử lý qua TANK_DEFINITIONS khi spawnBullet)
-        clone.x = player.x + (Math.random() > 0.5 ? 100 : -100);
-        clone.y = player.y + (Math.random() > 0.5 ? 100 : -100);
-        clone.targetBodyAngle = player.targetBodyAngle;
-        clone.turretAngle = player.turretAngle;
+        const cx = mouseWorldX || (player.x + Math.cos(angle) * 150);
+        const cy = mouseWorldY || (player.y + Math.sin(angle) * 150);
+        const clampX = Math.max(30, Math.min(this.state.mapWidth - 30, cx));
+        const clampY = Math.max(30, Math.min(this.state.mapHeight - 30, cy));
 
-        // Clone chỉ được dùng skill E (Quang Âm)
-        clone.skillQMaxCooldown = 99999; clone.skillSpaceMaxCooldown = 99999;
-        clone.skillEMaxCooldown = 5000;  // Mở khóa skill E
-        clone.skillRMaxCooldown = 99999;
+        const clockId = "clock_" + Date.now().toString() + "_" + ownerId;
+        // Gắn 1 obstacle làm "VFX Đồng hồ" tồn tại 1000ms
+        this.addObstacle(clockId, clampX, clampY, 150, 150, "kurumi_clock", false);
 
-        // Đánh dấu clone nhận 200% sát thương
-        (clone as any)._isClone = true;
-        (clone as any)._damageTakenMultiplier = 2.0;
-
-        this.state.players.set(cloneId, clone);
-
-        // Tự biến mất sau 8 giây + nổ AoE (207% ATK)
         this.clock.setTimeout(() => {
-          if (this.state.players.has(cloneId)) {
-            const c = this.state.players.get(cloneId);
-            if (c && c.alive) {
-              // AoE sát thương khi biến mất: 207% x ATK
-              this.aoeDamage(cloneId, c, 150, Math.floor(player.damage * 2.07));
-              c.hp = 0;
+          // Xóa hiệu ứng đồng hồ
+          this.state.obstacles.delete(clockId);
+          
+          // Kiểm tra nếu người gọi đã chết hoặc game kết thúc thì hủy
+          if (!player.alive) return;
+
+          const cloneId = "clone_" + Date.now().toString().slice(-6) + "_" + ownerId;
+          const clone = new Player();
+          clone.name = "Ảo Ảnh";
+          clone.tankType = "kurumi";
+          clone.teamId = player.teamId;
+          clone.hp = player.maxHp;                            // 100% HP bản thể
+          clone.maxHp = player.maxHp;
+          clone.speed = player.speed;                          // Di chuyển được
+          clone.damage = player.damage;                        // 100% ATK bản thể
+          clone.shootCooldown = player.shootCooldown;
+          
+          clone.x = clampX;
+          clone.y = clampY;
+          clone.targetBodyAngle = player.targetBodyAngle;
+          clone.turretAngle = player.turretAngle;
+
+          // Clone chỉ được dùng skill E (Quang Âm)
+          clone.skillQMaxCooldown = 99999; clone.skillSpaceMaxCooldown = 99999;
+          clone.skillEMaxCooldown = 5000;  
+          clone.skillRMaxCooldown = 99999;
+
+          // Đánh dấu clone tính sát thương
+          (clone as any)._isClone = true;
+          (clone as any)._damageTakenMultiplier = 2.0;
+
+          this.state.players.set(cloneId, clone);
+
+          // Tự chết sau 8 giây (kèm AoE)
+          this.clock.setTimeout(() => {
+            if (this.state.players.has(cloneId)) {
+              const c = this.state.players.get(cloneId);
+              if (c && c.alive) {
+                this.aoeDamage(cloneId, c, 150, Math.floor(player.damage * 2.07));
+                this.killAndRemoveClone(cloneId);
+              }
             }
+          }, 8000);
+
+        }, 1000); // 1 Giây delay để đồng hồ chạy
+
+        break;
+      }
+
+      // === NARUTO SKILLS ===
+      
+      // E/Rasen — (CD 8s): Lướt tới va chạm gây 196% ST + Định thân 1s -> Nảy lùi lại -> Tăng 50% tốc chạy & đánh 3s
+      case "naruto_rasen": {
+        const dashDist = 180;
+        const newX = player.x + Math.cos(angle) * dashDist;
+        const newY = player.y + Math.sin(angle) * dashDist;
+        if (!this.collidesWithObstacle(newX, newY, 18)) {
+          player.x = Math.max(20, Math.min(this.state.mapWidth - 20, newX));
+          player.y = Math.max(20, Math.min(this.state.mapHeight - 20, newY));
+        }
+        player.invincibleTimer = 300; // Bất tử nhẹ lúc lướt
+        let hitSomeone = false;
+        
+        // Định thân + Gây ST + Hút địch lại gần trung tâm va chạm
+        this.state.players.forEach((t, tid) => {
+          if (tid === ownerId || !t.alive || t.invincibleTimer > 0) return;
+          if (this.state.gameMode === "team" && player.teamId && player.teamId === t.teamId) return;
+          const d = Math.sqrt((player.x - t.x)**2 + (player.y - t.y)**2);
+          if (d < 120) {
+             hitSomeone = true;
+             t.hp -= Math.floor(player.damage * 1.96);
+             // Kéo nhẹ địch vào tâm (Hấp thu kẻ địch xung quanh)
+             const pullDist = d * 0.5;
+             const pullAngle = Math.atan2(player.y - t.y, player.x - t.x);
+             t.x += Math.cos(pullAngle) * pullDist;
+             t.y += Math.sin(pullAngle) * pullDist;
+             
+             // Định thân 1s
+             const savedSpd = t.speed;
+             t.speed = 0; 
+             this.clock.setTimeout(() => { if(t.alive) t.speed = savedSpd; }, 1000);
           }
-        }, 8000);
+        });
+        
+        // Nếu va chạm mục tiêu sẽ lùi về sau 1 đoạn (Bounce back 80px)
+        if (hitSomeone) {
+           const backAngle = angle + Math.PI; // Ngược hướng lướt
+           const backX = player.x + Math.cos(backAngle) * 80;
+           const backY = player.y + Math.sin(backAngle) * 80;
+           if (!this.collidesWithObstacle(backX, backY, 18)) {
+             player.x = Math.max(20, Math.min(this.state.mapWidth - 20, backX));
+             player.y = Math.max(20, Math.min(this.state.mapHeight - 20, backY));
+           }
+        }
+        
+        // Tăng 50% tốc độ di chuyển và tốc đánh trong 3s (Hồi 25 chakra tạm thời bỏ qua do chưa có cơ chế MP)
+        player.speed += Math.floor(player.speed * 0.5);
+        const origCD = player.shootCooldown;
+        player.shootCooldown = Math.floor(player.shootCooldown * 0.5); // Tăng tốc đánh tức là giảm CD bắn
+        this.clock.setTimeout(() => { 
+          if(player.alive) {
+            player.speed = Math.max(10, player.speed - Math.floor((player.speed * 0.5) / 1.5)); // Restore relative base
+            player.shootCooldown = origCD;
+          }
+        }, 3000);
+        break;
+      }
+
+      // E — Đạn Tứ Phân Thân (CD 8s): 2.5s giảm 50% ST nhận. Cường hóa đạn = Phân Thân Liên Đạn
+      case "naruto_phan_than_dan": {
+        (player as any)._dmgReduction = 0.5;
+        this.clock.setTimeout(() => { (player as any)._dmgReduction = 0; }, 2500);
+        (player as any)._narutoPhanThanAmmo = 4; // Cấp 4 viên đạn cực mạnh
+        break;
+      }
+
+      // Space — Phong độn Rasenshuriken (CD 25s): Tụ lực 0.5s -> Ném ra gây aoe cực lớn 350% ST + DOT
+      case "naruto_rasen_shuriken": {
+        const targetX = mouseWorldX || (player.x + Math.cos(angle) * 300);
+        const targetY = mouseWorldY || (player.y + Math.sin(angle) * 300);
+        const RADIUS = 250;
+        const throwAngle = Math.atan2(targetY - player.y, targetX - player.x);
+
+        // Khựng lại 0.5 giây để tụ lực (định thân bản thân)
+        const savedPlayerSpd = player.speed;
+        player.speed = 0;
+
+        this.clock.setTimeout(() => {
+          if (!player.alive) return;
+          // Phục hồi tốc độ chạy sau khi ném
+          player.speed = savedPlayerSpd;
+
+          // Quăng ra một phi tiêu bay theo hướng chuột
+          const bullet = new Bullet();
+          bullet.x = player.x + Math.cos(throwAngle) * 40;
+          bullet.y = player.y + Math.sin(throwAngle) * 40;
+          bullet.angle = throwAngle;
+          bullet.ownerId = ownerId;
+          bullet.speed = 600; // Tốc độ bay của phi tiêu
+          bullet.teamId = player.teamId;
+          bullet.tankType = player.tankType || "warrior";
+          bullet.damage = player.damage * 3.5; // Dùng làm dmg vụ nổ
+          bullet.isRasenProjectile = true;
+          (bullet as any)._isRasenshurikenProjectile = true;
+          (bullet as any)._targetX = targetX;
+          (bullet as any)._targetY = targetY;
+
+          const bulletId = `b_${bulletIdCounter++}`;
+          this.state.bullets.set(bulletId, bullet);
+        }, 500); // Hành động ném sau 0.5s gồng
+
         break;
       }
     }
+  }
+
+  /** Kích hoạt bùm khối lốc xoáy Rasenshuriken */
+  detonateRasenshuriken(ownerId: string, explosionX: number, explosionY: number, damageStr: number) {
+        const RADIUS = 250;
+        const player = this.state.players.get(ownerId);
+        if (!player) return;
+
+        // Cho ra obstacle dạng cảnh báo VFX (tồn tại mãi trong 4s DOT)
+        const warningId = "warning_" + Date.now().toString();
+        this.addObstacle(warningId, explosionX, explosionY, RADIUS*2, RADIUS*2, "naruto_shuriken_zone", false);
+
+        // Ngay lập tức gây 350% ATK + Câm lặng 1s
+        this.state.players.forEach((t, tid) => {
+            if (tid === ownerId || !t.alive || t.invincibleTimer > 0) return;
+            if (this.state.gameMode === "team" && player.teamId && player.teamId === t.teamId) return;
+            const d = Math.sqrt((explosionX - t.x)**2 + (explosionY - t.y)**2);
+            if (d < RADIUS) {
+               t.hp -= Math.floor(damageStr);
+               // Đánh dấu ký hiệu Rasengan trong 4.5s để cường hóa công thường
+               (t as any)._rasenganMarkExpiry = Date.now() + 4500;
+               // Câm lặng 1s
+               if (t.skillQCooldown < 1000) t.skillQCooldown = 1000;
+               if (t.skillECooldown < 1000) t.skillECooldown = 1000;
+               if (t.skillSpaceCooldown < 1000) t.skillSpaceCooldown = 1000;
+               if (t.skillRCooldown < 1000) t.skillRCooldown = 1000;
+            }
+        });
+        
+        // Gây 50% ST cho kiến trúc
+        this.state.obstacles.forEach((obs, obsId) => {
+            if (!obs.destructible) return;
+            const d = Math.sqrt((explosionX - obs.x)**2 + (explosionY - obs.y)**2);
+            if (d < RADIUS) {
+              obs.hp -= Math.floor(damageStr * 0.5);
+              if (obs.hp <= 0) this.state.obstacles.delete(obsId);
+            }
+        });
+
+        // DOT: Duy trì 4s, mỗi 0.5s gây 50% ATK + Làm chậm 50%
+        let ticks = 0;
+        const dotInterval = this.clock.setInterval(() => {
+            ticks++;
+            if (ticks > 8) {
+              dotInterval.clear();
+              this.state.obstacles.delete(warningId); // Xóa Shuriken
+              return;
+            }
+            this.state.players.forEach((t, tid) => {
+              if (tid === ownerId || !t.alive || t.invincibleTimer > 0) return;
+              if (this.state.gameMode === "team" && player.teamId && player.teamId === t.teamId) return;
+              const d = Math.sqrt((explosionX - t.x)**2 + (explosionY - t.y)**2);
+              if (d < RADIUS) {
+                 t.hp -= Math.floor(player.damage * 0.5);
+                 // Cộng dồn thời gian ấn ký nếu vẫn đứng trong bão
+                 (t as any)._rasenganMarkExpiry = Date.now() + 1000;
+                 // Làm chậm 50%
+                 t.speed = Math.max(10, Math.floor(t.speed * 0.5)); 
+              }
+            });
+            // Hủy kiến trúc xung quanh mỗi DOT tick
+            this.state.obstacles.forEach((obs, obsId) => {
+              if (!obs.destructible) return;
+              const d = Math.sqrt((explosionX - obs.x)**2 + (explosionY - obs.y)**2);
+              if (d < RADIUS) {
+                obs.hp -= Math.floor(player.damage * 0.5 * 0.5);
+                if (obs.hp <= 0) this.state.obstacles.delete(obsId);
+              }
+            });
+        }, 500);
   }
 
   /** AoE damage quanh player */
@@ -1051,6 +1225,8 @@ export class BattleRoom extends Room<GameState> {
     let collided = false;
     this.state.obstacles.forEach((obs) => {
       if (collided) return;
+      // Bỏ qua các vật cản dùng làm hiệu ứng hình ảnh (VFX)
+      if (obs.obstacleType === "barrier_zone" || obs.obstacleType === "kurumi_clock" || obs.obstacleType === "naruto_shuriken_zone") return;
       // Tìm điểm gần nhất trên hình chữ nhật
       const nearestX = Math.max(obs.x, Math.min(cx, obs.x + obs.width));
       const nearestY = Math.max(obs.y, Math.min(cy, obs.y + obs.height));
@@ -1076,8 +1252,43 @@ export class BattleRoom extends Room<GameState> {
     return hitId;
   }
 
+  /** Phóng Laze cường hóa của Kurumi (sau khi đã lướt) */
+  executeEmpoweredLaser(ownerId: string, player: Player) {
+    // Bắn đạn laser xuyên thấu 260% ATK (isLaser = true)
+    this.spawnBullet(ownerId, player, 2.6, undefined, true, true);
+
+    // Xoay vòng 3 viên đạn (dùng counter để xác định viên nào)
+    if (!(player as any)._quangAmStage) (player as any)._quangAmStage = 0;
+    const stage = (player as any)._quangAmStage % 3;
+
+    if (stage === 0) {
+      // Viên Đạn I: Tăng 60% tốc bắn, kéo dài 2 giây
+      const origCD = player.shootCooldown;
+      player.shootCooldown = Math.floor(player.shootCooldown * 0.4); 
+      this.clock.setTimeout(() => { if(player.alive) player.shootCooldown = origCD; }, 2000);
+    } else if (stage === 1) {
+      // Viên Đạn II: Làm chậm kẻ địch 60%, kéo dài 2 giây
+      this.state.players.forEach((t, tid) => {
+        if (tid === ownerId || !t.alive || t.invincibleTimer > 0) return;
+        if (this.state.gameMode === "team" && player.teamId && player.teamId === t.teamId) return;
+        const d = Math.sqrt((player.x - t.x)**2 + (player.y - t.y)**2);
+        if (d < 400) {
+          const savedSpd = t.speed;
+          t.speed = Math.floor(t.speed * 0.4); 
+          this.clock.setTimeout(() => { if(t.alive) t.speed = savedSpd; }, 2000);
+        }
+      });
+    } else {
+      // Viên Đạn III: Nghịch chuyển, hồi (209% x Tấn Công) HP
+      const healAmount = Math.floor(player.damage * 2.09);
+      player.hp = Math.min(player.maxHp, player.hp + healAmount);
+    }
+
+    (player as any)._quangAmStage++;
+  }
+
   /** Tạo viên đạn mới — damage/speed phụ thuộc loại tank */
-  spawnBullet(ownerId: string, player: Player, damageMult: number = 1.0, customAngle?: number, piercing: boolean = false) {
+  spawnBullet(ownerId: string, player: Player, damageMult: number = 1.0, customAngle?: number, piercing: boolean = false, isLaser: boolean = false) {
     const tankDef = TANK_DEFINITIONS[player.tankType] || TANK_DEFINITIONS.warrior;
     const bullet = new Bullet();
     const nozzleDistance = 30;
@@ -1087,11 +1298,24 @@ export class BattleRoom extends Room<GameState> {
     bullet.y = player.y + Math.sin(angle) * nozzleDistance;
     bullet.angle = angle;
     bullet.ownerId = ownerId;
-    bullet.damage = Math.round(tankDef.damage * damageMult);
-    bullet.speed = tankDef.bulletSpeed;
+    bullet.isLaser = isLaser;
+    bullet.speed = isLaser ? 3500 : tankDef.bulletSpeed;
     bullet.teamId = player.teamId;
     bullet.tankType = player.tankType || "warrior";
-    (bullet as any)._piercing = piercing; // Đạn xuyên thấu
+    
+    // Nếu là đạn cường hóa của Naruto (Đạn Tứ Phân Thân) thì đạn này là xuyên thấu!
+    let finalDamageMult = damageMult;
+    let finalPiercing = piercing;
+    if ((player as any)._narutoPhanThanAmmo > 0) {
+      finalPiercing = true;
+      finalDamageMult = 0.75; // Đạn Phân thân = 75% Công gốc (Chưa tính ST cộng dồn cự ly)
+      (bullet as any)._isNarutoPhanThan = true;
+      (player as any)._narutoPhanThanAmmo--;
+    }
+
+    bullet.damage = Math.round(tankDef.damage * finalDamageMult);
+    (bullet as any)._piercing = finalPiercing; // Đạn xuyên thấu
+    if (isLaser) bullet.lifetime = 150; // Tồn tại 0.15s rồi biến mất (tạo cảm giác chớp laze ngắn hạn)
 
     const bulletId = `b_${bulletIdCounter++}`;
     this.state.bullets.set(bulletId, bullet);
@@ -1195,37 +1419,78 @@ export class BattleRoom extends Room<GameState> {
 
     // Cập nhật từng viên đạn
     this.state.bullets.forEach((bullet, bulletId) => {
-      bullet.x += Math.cos(bullet.angle) * bullet.speed * dt;
-      bullet.y += Math.sin(bullet.angle) * bullet.speed * dt;
+      let currentBulletSpeed = bullet.speed;
+
+      // KIỂM TRA ĐẠN CÓ BAY VÀO KẾT GIỚI THỜI GIAN KHÔNG (Giảm 70% tốc độ bay)
+      this.state.obstacles.forEach((obs) => {
+        if (obs.obstacleType === "barrier_zone") {
+          // Bán kính kết giới lúc nãy tạo là 250px (w/h = 500)
+          const radius = obs.width / 2;
+          const d = Math.sqrt((bullet.x - obs.x)**2 + (bullet.y - obs.y)**2);
+          if (d < radius) {
+            // Chỉ còn 30% tốc độ bay khi nằm trong vòng
+            currentBulletSpeed = bullet.speed * 0.3;
+          }
+        }
+      });
+
+      bullet.x += Math.cos(bullet.angle) * currentBulletSpeed * dt;
+      bullet.y += Math.sin(bullet.angle) * currentBulletSpeed * dt;
       bullet.age += deltaTime;
+
+      let shouldDetonate = false;
 
       // Xóa đạn ra ngoài map hoặc hết lifetime
       if (bullet.x < -10 || bullet.x > this.state.mapWidth + 10 ||
           bullet.y < -10 || bullet.y > this.state.mapHeight + 10 ||
           bullet.age >= bullet.lifetime) {
-        this.state.bullets.delete(bulletId);
-        return;
+        if ((bullet as any)._isRasenshurikenProjectile) shouldDetonate = true;
+        else {
+          this.state.bullets.delete(bulletId);
+          return;
+        }
+      }
+
+      // Xác định mục tiêu của Phi Tiêu Ném
+      if ((bullet as any)._isRasenshurikenProjectile && !shouldDetonate) {
+         const dx = bullet.x - (bullet as any)._targetX;
+         const dy = bullet.y - (bullet as any)._targetY;
+         if (Math.sqrt(dx*dx + dy*dy) < 30) { // Khi bay đến gần mục tiêu 30px thì kích nổ
+           shouldDetonate = true;
+         }
       }
 
       // Va chạm đạn vs vật cản
       const hitObsId = this.bulletHitsObstacle(bullet.x, bullet.y);
-      if (hitObsId) {
-        const obs = this.state.obstacles.get(hitObsId);
-        if (obs && obs.destructible) {
-          obs.hp -= bullet.damage;
-          if (obs.hp <= 0) {
-            this.state.obstacles.delete(hitObsId);
+      if (hitObsId && !shouldDetonate) {
+        if ((bullet as any)._isRasenshurikenProjectile) {
+           shouldDetonate = true;
+        } else {
+          const obs = this.state.obstacles.get(hitObsId);
+          if (obs && obs.destructible) {
+            let obsDmg = bullet.damage;
+            if ((bullet as any)._isNarutoPhanThan) obsDmg = Math.floor(obsDmg * 0.5);
+            obs.hp -= obsDmg;
+            if (obs.hp <= 0) this.state.obstacles.delete(hitObsId);
+          }
+          if (!(bullet as any)._piercing) {
+            this.state.bullets.delete(bulletId);
+            return;
           }
         }
-        this.state.bullets.delete(bulletId);
-        return;
+      }
+
+      // Kiểm tra KÍCH NỔ PHI TIÊU nếu cần
+      if (shouldDetonate) {
+         this.detonateRasenshuriken(bullet.ownerId, bullet.x, bullet.y, bullet.damage);
+         this.state.bullets.delete(bulletId);
+         return;
       }
 
       // Va chạm đạn vs player
       this.state.players.forEach((player, playerId) => {
         if (playerId === bullet.ownerId || !player.alive) return;
         if (this.state.gameMode === "team" && bullet.teamId && bullet.teamId === player.teamId) return;
-        // Bất tử = không nhận damage
         if (player.invincibleTimer > 0) return;
 
         const distX = bullet.x - player.x;
@@ -1233,21 +1498,60 @@ export class BattleRoom extends Room<GameState> {
         const distance = Math.sqrt(distX * distX + distY * distY);
 
         if (distance < 20) {
+          // Phi Tiêu trúng người -> Kích nổ sớm ngay tại chỗ
+          if ((bullet as any)._isRasenshurikenProjectile) {
+            this.detonateRasenshuriken(bullet.ownerId, bullet.x, bullet.y, bullet.damage);
+            this.state.bullets.delete(bulletId);
+            return;
+          }
           // Đạn piercing: không trúng cùng 1 mục tiêu 2 lần
           if ((bullet as any)._piercing) {
             if (!(bullet as any)._hitTargets) (bullet as any)._hitTargets = new Set();
             if ((bullet as any)._hitTargets.has(playerId)) return;
             (bullet as any)._hitTargets.add(playerId);
           }
-          // Clone nhận 200% sát thương
+          
+          const shooter = this.state.players.get(bullet.ownerId);
           let finalDmg = bullet.damage;
+
+          // Hiệu ứng đặc biệt: Phân Thân Liên Đạn (Naruto)
+          if ((bullet as any)._isNarutoPhanThan && shooter) {
+             // 1. Kèm thêm ST tùy theo cự ly
+             const distToShooter = Math.sqrt((shooter.x - player.x)**2 + (shooter.y - player.y)**2);
+             const bonusDmg = Math.floor(shooter.damage * (distToShooter / 1000)); // Khoảng cách 500 = +50% Tấn Công
+             finalDmg += bonusDmg;
+             
+             // 2. Giảm tốc 25% (cộng dồn) trong 1.5s
+             if (!(player as any)._phanThanHits) (player as any)._phanThanHits = 0;
+             (player as any)._phanThanHits++;
+             
+             const slowAmount = Math.floor(player.speed * 0.25);
+             player.speed -= slowAmount;
+             this.clock.setTimeout(() => { if (player.alive) player.speed += slowAmount; }, 1500);
+             
+             // 3. Trúng 4 lần -> Hất bay (Định thân 1s) + 10% Max HP True Damage
+             if ((player as any)._phanThanHits >= 4) {
+               (player as any)._phanThanHits = 0; // Reset tụ lực
+               player.hp -= Math.floor(player.maxHp * 0.1); 
+               
+               const savedSpd = player.speed;
+               player.speed = 0; 
+               this.clock.setTimeout(() => { if (player.alive) player.speed = savedSpd; }, 1000);
+             }
+          }
+
+          // Tương tác của Rasenshuriken: Công Thường của Naruto tấn công mục tiêu BỊ ĐÁNH DẤU sẽ tăng 50% Sát thương
+          if (shooter && shooter.tankType === "naruto" && (player as any)._rasenganMarkExpiry && Date.now() < (player as any)._rasenganMarkExpiry) {
+            finalDmg += Math.floor(finalDmg * 0.5); // Thêm 50% sát thương gốc
+          }
+
+          // Clone nhận 200% sát thương
           if ((player as any)._damageTakenMultiplier) {
             finalDmg = Math.round(finalDmg * (player as any)._damageTakenMultiplier);
           }
           player.hp -= finalDmg;
 
           // Bị Động Kurumi R: Mỗi hit trúng đích giảm 0.5s CD skill E
-          const shooter = this.state.players.get(bullet.ownerId);
           if (shooter && shooter.tankType === "kurumi") {
             shooter.skillECooldown = Math.max(0, shooter.skillECooldown - 500);
           }
@@ -1319,9 +1623,14 @@ export class BattleRoom extends Room<GameState> {
               }
             }
 
-            this.clock.setTimeout(() => {
-              this.respawnPlayer(player);
-            }, 3000);
+            if ((player as any)._isClone) {
+              // Clone bay màu luôn không respawn
+              this.killAndRemoveClone(playerId);
+            } else {
+              this.clock.setTimeout(() => {
+                this.respawnPlayer(player);
+              }, 3000);
+            }
           }
 
           // Đạn xuyên thấu (piercing) không bị xóa khi trúng — xuyên qua nhiều mục tiêu
@@ -1362,6 +1671,18 @@ export class BattleRoom extends Room<GameState> {
       });
       console.log(`🔄 Match Restarted!`);
     }, 10000);
+  }
+
+  /** Hàm tiện ích xử lý xóa bay Clone */
+  killAndRemoveClone(cloneId: string) {
+    const c = this.state.players.get(cloneId);
+    if (!c) return;
+    c.hp = 0;
+    c.alive = false;
+    // Giữ xác trong state 100ms để client kịp nhận diện cái chết và trigger cháy nổ!
+    this.clock.setTimeout(() => {
+      this.state.players.delete(cloneId);
+    }, 100);
   }
 
   /** Respawn player */

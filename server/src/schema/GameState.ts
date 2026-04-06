@@ -35,6 +35,8 @@ export class Bullet extends Schema {
   @type("number") damage: number = 10;
   @type("string") teamId: string = "";  // Không damage đồng đội
   @type("string") tankType: string = ""; // Loại đạn theo tank
+  @type("boolean") isLaser: boolean = false; // Add laser flag for visual rendering
+  @type("boolean") isRasenProjectile: boolean = false; // Add ninja shuriken projectile flag
 
   lifetime: number = 2000;
   age: number = 0;

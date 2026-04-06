@@ -18,6 +18,9 @@ export class InputManager {
         e.preventDefault(); // Chặn Tab chuyển focus
         this.tabHeld = true;
       }
+      if (e.key === " ") {
+        e.preventDefault(); // Chặn Space cuộn trang web xuống gây lỗi focus
+      }
     });
 
     window.addEventListener("keyup", (e) => {

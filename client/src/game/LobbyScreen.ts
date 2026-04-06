@@ -18,6 +18,17 @@ export class LobbyScreen {
     this.userData = userData || null;
     this.availableTanks = TANK_LIST.filter(t => t.id === "blackpanther");
     if (this.availableTanks.length === 0) this.availableTanks = TANK_LIST;
+
+    // Đọc tank đã lưu từ localStorage
+    const savedTankId = localStorage.getItem("bbtt_selected_tank");
+    if (savedTankId) {
+      // Mở rộng danh sách nếu tank đã lưu không có trong danh sách hiện tại
+      if (!this.availableTanks.find(t => t.id === savedTankId)) {
+        this.availableTanks = [...TANK_LIST];
+      }
+      const idx = this.availableTanks.findIndex(t => t.id === savedTankId);
+      if (idx >= 0) this.selectedTankIndex = idx;
+    }
     
     this.container = document.createElement("div");
     this.container.id = "lobby-screen";
@@ -57,16 +68,28 @@ export class LobbyScreen {
         </div>
 
         <!-- DOCK TRÁI (LEFT SIDEBAR) -->
-        <div class="floating-dock dock-left">
-          <div class="fd-item"><div class="fd-icon bg-red">🎯</div></div>
-          <div class="fd-item"><div class="fd-icon bg-blue">📘</div></div>
+        <div class="sys-dock-left">
+          <div class="sdl-item"><div class="sdl-img">📜</div><span class="sdl-txt">K.YẾU</span></div>
+          <div class="sdl-item"><div class="sdl-img">💎</div><span class="sdl-txt">VIP</span></div>
+          <div class="sdl-item"><div class="sdl-img">🌠</div><span class="sdl-txt">H.Đ NGÀY</span></div>
+          <div class="sdl-item">
+            <div class="sdl-badge">5</div>
+            <div class="sdl-img">🎡</div>
+            <span class="sdl-txt vq">VÒNG QUAY<br/>BÍ ẨN</span>
+          </div>
         </div>
 
         <!-- DOCK PHẢI (RIGHT SIDEBAR) -->
-        <div class="floating-dock dock-right">
-          <div class="fd-item"><div class="fd-icon bg-purple">👑</div></div>
-          <div class="fd-item"><div class="fd-icon bg-green">🐾</div></div>
-          <div class="fd-item"><div class="fd-icon bg-orange">🔥</div></div>
+        <div class="sys-dock-right">
+          <div class="sdl-item"><div class="sdl-img">⚙️</div><span class="sdl-txt">ĐỔI</span></div>
+          <div class="sdl-item"><div class="sdl-img">🐝</div><span class="sdl-txt">VUI ĐẠI<br/>CHIẾN</span></div>
+          <div class="sdl-item"><div class="sdl-img">🎪</div><span class="sdl-txt">TR.TÂM<br/>HUB</span></div>
+          <div class="sdl-item">
+            <div class="sdl-badge tick"></div>
+            <div class="sdl-img">📋</div>
+            <span class="sdl-txt">TIN TỨC</span>
+          </div>
+          <div class="sdl-item"><div class="sdl-img">📝</div><span class="sdl-txt">SỔ TAY<br/>HL</span></div>
         </div>
 
         <!-- ═══════════════════════════════════════════ -->
@@ -74,47 +97,73 @@ export class LobbyScreen {
         <!-- ═══════════════════════════════════════════ -->
         <div class="top-hud">
           <!-- LEFT: Hiển thị Thể Lực, EXP, Level, Lực Chiến chuẩn gốc -->
-          <div class="hud-left">
-            <div class="hud-avatar-frame">
-              <div class="hud-vip-badge">VIP ${rank}</div>
-              <div class="hud-lvl-wrap"><span class="hud-lvl-val">${level}</span></div>
+          <!-- LEFT: Hiển thị Thể Lực, EXP, Level, chuẩn gốc -->
+          <div class="sys-player-plate">
+            <div class="spp-avatar">
+              <span class="spp-vip">Ve</span>
+              <div class="spp-avatar-letter">${displayName.charAt(0).toUpperCase()}</div>
             </div>
-            
-            <div class="hud-player-info">
-              <div class="hud-row-top">
-                <span class="hud-pname">${displayName}</span>
-                <span class="hud-power">⚔️ Lực chiến: 165/165</span>
+            <div class="spp-info">
+              <div class="spp-row-name">
+                <span class="spp-level-star">${level}</span>
+                <span class="spp-pname">${displayName}</span>
               </div>
-              <div class="hud-bar-wrap exp">
-                <span class="bar-label">EXP</span>
-                <div class="hud-pv-bar"><div class="fill" style="width:${Math.min(100, (exp / (level * 100)) * 100)}%"></div></div>
-                <span class="bar-val">${exp}/${level * 100} (${Math.floor((exp/(level*100))*100)}%)</span>
+              <div class="spp-row-bar">
+                <span class="spp-label gold">EXP</span>
+                <div class="spp-bar-container">
+                  <div class="spp-bar-text">${exp}/${level * 100} (${Math.floor((exp/(level*100))*100)}%)</div>
+                  <div class="spp-bar-track"><div class="spp-bar-fill exp fill-orange" style="width:${Math.min(100, (exp / (level * 100)) * 100)}%"></div></div>
+                </div>
+                <button class="spp-btn-plus orange">+</button>
               </div>
-              <div class="hud-bar-wrap energy">
-                <span class="bar-label">Thể lực</span>
-                <div class="hud-pv-bar"><div class="fill" style="width:${(energy / 260) * 100}%"></div></div>
-                <span class="bar-val">${energy}/260 (${Math.floor((energy/260)*100)}%)</span>
+              <div class="spp-row-bar">
+                <span class="spp-label green">TH.LỰC</span>
+                <div class="spp-bar-container">
+                  <div class="spp-bar-text">${energy}/260 (${Math.floor((energy/260)*100)}%)</div>
+                  <div class="spp-bar-track"><div class="spp-bar-fill nrg fill-green" style="width:${(energy / 260) * 100}%"></div></div>
+                </div>
+                <button class="spp-btn-plus green">+</button>
               </div>
             </div>
           </div>
 
           <!-- RIGHT: Currency Xu, Xu Khóa, Bạc & Băng băng Event Icons -->
-          <div class="hud-right">
-            <div class="hud-currency-bar">
-              <button class="btn-nap-the">NẠP THẺ</button>
-              <div class="cur-pill gold"><img class="c-icon" src="https://ui-avatars.com/api/?name=X&background=F39C12&color=fff&rounded=true&size=20"/><span class="cur-v">${this.fmt(coins)}</span><button class="cur-plus">+</button></div>
-              <div class="cur-pill green"><img class="c-icon" src="https://ui-avatars.com/api/?name=K&background=27AE60&color=fff&rounded=true&size=20"/><span class="cur-v">${this.fmt(diamonds)}</span><button class="cur-plus">+</button></div>
-              <div class="cur-pill silver"><img class="c-icon" src="https://ui-avatars.com/api/?name=B&background=BDC3C7&color=fff&rounded=true&size=20"/><span class="cur-v">${this.fmt(silver)}</span><button class="cur-plus">+</button></div>
+          <div class="sys-right-hud">
+            <div class="srh-top-bar">
+              <button class="btn-nap-tien"><i class="icon-cash">💸</i> NẠP TIỀN</button>
+              <div class="cur-bubble">
+                 <div class="cur-bubble-content">
+                   <div class="cur-icon xu"></div>
+                   <span class="cur-val orange">${coins}</span>
+                 </div>
+                 <button class="cur-plus">+</button>
+              </div>
+              <div class="cur-bubble">
+                 <div class="cur-bubble-content">
+                   <div class="cur-icon xu-khoa"></div>
+                   <span class="cur-val green">${diamonds}</span>
+                 </div>
+                 <button class="cur-plus">+</button>
+              </div>
+              <div class="cur-bubble">
+                 <div class="cur-bubble-content">
+                   <div class="cur-icon bac"></div>
+                   <span class="cur-val white">${silver}</span>
+                 </div>
+                 <button class="cur-plus">+</button>
+              </div>
             </div>
             
-            <div class="hud-events-ribbon">
-              <!-- Băng chuyền sự kiện -->
-              <div class="ev-icon"><div class="ev-circle">📅</div><small>Điểm Danh</small></div>
-              <div class="ev-icon"><div class="ev-circle">🎁</div><small>Nạp Lần Đầu</small></div>
-              <div class="ev-icon"><div class="ev-circle">🔥</div><small>Nạp Tích Lũy</small></div>
-              <div class="ev-icon"><div class="ev-circle">🛡️</div><small>Phúc Lợi</small></div>
-              <div class="ev-icon"><div class="ev-circle">🎪</div><small>Sự Kiện</small></div>
-              <div class="ev-icon"><div class="ev-circle">🏆</div><small>Quà Top</small></div>
+            <div class="srh-event-ribbon">
+              <div class="ev-item"><div class="ev-img">🌱</div><span class="ev-txt">NÔNG TRẠI</span></div>
+              <div class="ev-item"><div class="ev-img">🎁</div><span class="ev-txt">QUÀ<br/>TR.THÀNH</span></div>
+              <div class="ev-item"><div class="ev-img">🎉</div><span class="ev-txt">HĐ<br/>TIÊU PHÍ</span></div>
+              <div class="ev-item"><div class="ev-img">🔥</div><span class="ev-txt">TIỆC LỬA TRẠI</span></div>
+              <div class="ev-item"><div class="ev-img">🔮</div><span class="ev-txt">TIỆM<br/>THẦN BÍ</span></div>
+              <div class="ev-item"><div class="ev-img">⚔️</div><span class="ev-txt">ĐẤU<br/>KHIÊU CHIẾN</span></div>
+              <div class="ev-item"><div class="ev-img">📅</div><span class="ev-txt">ĐIỂM DANH</span></div>
+              <div class="ev-item"><div class="ev-img">💎</div><span class="ev-txt">NẠP TÍCH LŨY</span></div>
+              <div class="ev-item"><div class="ev-img">💳</div><span class="ev-txt">PHÚC LỢI THÁNG</span></div>
             </div>
           </div>
         </div>
@@ -134,44 +183,47 @@ export class LobbyScreen {
                 <div class="pt-core"></div>
               </div>
               <div class="cs-tank-glow"></div>
-              <div class="cs-tank-plate">
-                <span class="cs-tp-lvl">LV.${level}</span>
-                <span class="cs-tp-name">${tank?.name || 'TANK'}</span>
-                <button class="cs-tp-btn" id="nav-right">Đổi</button>
+              <div class="cs-tank-plate-classic">
+                <div class="ctpc-info">
+                  <span class="ctpc-lvl">LV.${level}</span>
+                  <div class="ctpc-divider"></div>
+                  <span class="ctpc-name">${tank?.name || 'TANK'}</span>
+                </div>
+                <button class="ctpc-btn" id="nav-right">ĐỔI</button>
               </div>
-              <img id="lobby-tank-img" src="${tank?.id === 'kurumi' ? '/assets/Kurumi_body.png' : '/assets/BlackPantherbg.png'}" alt="${tank?.name || 'Tank'}" class="lobby-tank-img" />
+              <img id="lobby-tank-img" src="${tank?.id === 'kurumi' ? '/assets/Kurumi.png' : (tank?.id === 'naruto' ? '/assets/Naruto.png' : '/assets/BlackPantherbg.png')}" alt="${tank?.name || 'Tank'}" class="lobby-tank-img" />
             </div>
 
             <!-- Khu vực Thẻ Chế Độ nằm nghiêng theo mặt phẳng -->
             <div class="cs-mode-zone">
               <div class="cs-mz-row">
-                <div class="cs-mc selected" data-mode="ffa">
-                  <div class="cs-mc-bg" style="background-image: url('https://picsum.photos/seed/pvp1/300/200')"></div>
-                  <div class="cs-mc-overlay cs-blue"></div>
-                  <div class="cs-mc-text"><span class="highlight">ĐẤU TRƯỜNG</span><br/>(PVP)</div>
+                <div class="cs-mc-classic pvp selected" data-mode="ffa">
+                  <div class="mc-bg" style="background-image: url('https://picsum.photos/seed/pvp1/300/200')"></div>
+                  <div class="mc-wedge w-yellow"></div>
+                  <span class="mc-label v-yellow">ĐẤU TRƯỜNG <span style="font-size: 11px; font-weight: normal; font-style: normal;">(PVP)</span></span>
                 </div>
-                <div class="cs-mc" data-mode="boss">
-                  <div class="cs-mc-bg" style="background-image: url('https://picsum.photos/seed/pve2/300/200')"></div>
-                  <div class="cs-mc-overlay cs-red"></div>
-                  <div class="cs-mc-text"><span class="highlight">PHỤ BẢN</span><br/>(PVE)</div>
-                </div>
-              </div>
-              <div class="cs-mz-row" style="gap:15px">
-                <div class="cs-mc" style="flex:1" data-mode="team">
-                  <div class="cs-mc-bg" style="background-image: url('https://picsum.photos/seed/league3/300/100')"></div>
-                  <div class="cs-mc-overlay cs-navy"></div>
-                  <div class="cs-mc-text" style="font-size: 13px">LEAGUE</div>
-                </div>
-                <div class="cs-mc" style="flex:1" data-mode="territory">
-                  <div class="cs-mc-bg" style="background-image: url('https://picsum.photos/seed/territory4/300/100')"></div>
-                  <div class="cs-mc-overlay cs-brown"></div>
-                  <div class="cs-mc-text" style="font-size: 13px">LÃNH THỔ CHIẾN</div>
+                <div class="cs-mc-classic pve" data-mode="boss">
+                  <div class="mc-bg" style="background-image: url('https://picsum.photos/seed/pve2/300/200')"></div>
+                  <div class="mc-wedge w-blue"></div>
+                  <span class="mc-label v-blue">PHỤ BẢN <span style="font-size: 11px; font-weight: normal; font-style: normal;">(PVE)</span></span>
                 </div>
               </div>
-              <div class="cs-pill-row">
-                <button class="cs-pill"><span style="color:#2ecc71">🏆</span> BTH</button>
-                <button class="cs-pill"><span style="color:#3498db">🛡️</span> GUILD</button>
-                <button class="cs-pill bg-orange" id="mb-shop-3d">🛒 SHOP</button>
+              <div class="cs-mz-row row-2" style="margin-top: 5px;">
+                <div class="cs-mc-classic league" style="flex:1" data-mode="team">
+                  <div class="mc-bg" style="background-image: url('https://picsum.photos/seed/league3/300/100')"></div>
+                  <div class="mc-wedge w-purple"></div>
+                  <span class="mc-label v-purple">LEAGUE</span>
+                </div>
+                <div class="cs-mc-classic territory" style="flex:1" data-mode="territory">
+                  <div class="mc-bg" style="background-image: url('https://picsum.photos/seed/territory4/300/100')"></div>
+                  <div class="mc-wedge w-dark"></div>
+                  <span class="mc-label v-dark">LÃNH THỔ CHIẾN</span>
+                </div>
+              </div>
+              <div class="cs-pill-row classic btn-row">
+                <button class="cp-btn green"><span class="cp-icn">🏆</span> BXH</button>
+                <button class="cp-btn green"><span class="cp-icn">🛡️</span> GUILD</button>
+                <button class="cp-btn orange" id="mb-shop-3d"><span class="cp-icn">🛒</span> SHOP</button>
               </div>
             </div>
           </div>
@@ -180,11 +232,9 @@ export class LobbyScreen {
         <!-- ═══════════════════════════════════════════ -->
         <!-- BOTTOM AREA -->
         <!-- ═══════════════════════════════════════════ -->
-        
-        <!-- BOTTOM LEFT: Chat -->
+        <!-- BOTTOM LEFT FLOATING CHAT MESSAGES -->
         <div class="bottom-left-panel">
-          <!-- Chat Box -->
-          <div class="lobby-chat glass-chat">
+          <div class="lobby-chat floating-chat">
             <div class="chat-tabs">
               <div class="chat-tab active">Tổng</div>
               <div class="chat-tab">Room</div>
@@ -193,34 +243,54 @@ export class LobbyScreen {
               <div class="chat-tab">Chat riêng</div>
             </div>
             <div class="chat-messages" id="lobby-chat-msgs">
-              <p><span class="chat-sys">[Hệ Thống]</span> Chào mừng đến với Bang Bang Tuổi Thơ!</p>
-              <p><span class="chat-loa">[Loa] GM:</span> Tuyển guild đua top lực chiến mùa 7!</p>
-              <p><span class="chat-world">[Thế Giới]</span> tankmaster: Ai trade đồ Purple+9 inbox</p>
-              <p><span class="chat-sys">[Hệ Thống]</span> Chúc mừng <b>${displayName}</b> đăng nhập!</p>
-              <p><span class="chat-world">[Thế Giới]</span> proPlayer2024: Map boss 8h tối nay buff x2 drop!</p>
-            </div>
-            <div class="chat-input-row">
-              <div class="chat-channel-tag">🌐Thế G...</div>
-              <input type="text" class="chat-input" placeholder="Nhập nội dung chat bằng trả lời nhanh..." />
-              <button class="chat-emoji-btn">😀</button>
-              <button class="chat-send-btn">Gửi</button>
+              <p><i class="chat-ico i-sys">ℹ</i><span class="chat-sys">[Hệ T.]</span> Chào mừng đến với Bang Bang Tuổi Thơ!</p>
+              <p><i class="chat-ico i-loa">🔊</i><span class="chat-loa">[Loa]gianghomoira:</span> uồi</p>
+              <p><i class="chat-ico i-sys">↪</i><span style="color:#ff4757">Chúc mừng [bankai_kkshi] trong Thi Đấu PvP nhận được 1 [Thạch anh mặt trời]!</span></p>
+              <p><i class="chat-ico i-world">🌐</i><span class="chat-world">[Thế Giới]dgcbvdwc:</span> <img src="https://upload.wikimedia.org/wikipedia/commons/c/ca/1x1.png" style="width:14px;height:14px;background:#feca57;vertical-align:middle;border-radius:2px" alt="V1"/> 46 Nhận Tank LV.6 BangBang Và VIP8 Tại MuaTank.VN</p>
             </div>
           </div>
         </div>
 
-        <!-- BOTTOM RIGHT: Ribbon Menu Bar -->
-        <div class="bottom-ribbon-menu">
-           <!-- Ribbon base -->
-           <div class="ribbon-bar">
-             <div class="ribbon-btn" id="mb-shop"><div class="r-icon">🛒</div><span>SHOP</span></div>
-             <div class="ribbon-btn" id="mb-quest"><div class="r-icon">🎖️</div><span>QUÂN TRANG</span></div>
-             <div class="ribbon-btn" id="mb-tank"><div class="r-icon">🛡️</div><span>TANK</span></div>
-             <div class="ribbon-btn menu-forge-btn"><div class="r-icon">⚒️</div><span>THỢ RÈN</span></div>
-             <div class="ribbon-btn" id="mb-bag"><div class="r-icon">🎒</div><span>TÚI</span></div>
-             <!-- Nút hệ thống nhỏ gọn ở rìa phải -->
-             <div class="sys-btn" id="mb-sys"><div class="r-icon">⚙️</div><small>Hệ thống</small></div>
-             <div class="sys-btn" id="mb-friends"><div class="r-icon">👥</div><small>Bạn bè</small></div>
-           </div>
+        <!-- FULL DESKTOP BOTTOM BAR -->
+        <div class="bb-full-bottom-dock">
+          <div class="bb-menu-bg full-width-bg">
+            <!-- Left Side (Chat & Friends) -->
+            <div class="bb-dock-left">
+              <button class="bb-pill bg-blue btn-channel">
+                <i class="icon-speaker">🔊</i> Thế G.. <span style="font-size: 10px; margin-left: 2px">▲</span>
+              </button>
+              
+              <div class="bb-chat-input-wrapper">
+                <input type="text" placeholder="Nhập nội dung chat bằng trả lời nhanh" />
+                <button class="bb-chat-enter">↵</button>
+              </div>
+
+              <div class="bb-circle-group">
+                <button class="bb-circle sm"><i class="icon-friends">👥</i></button>
+                <button class="bb-circle sm"><i class="icon-chat">💬</i></button>
+              </div>
+            </div>
+
+            <!-- Spacer -->
+            <div class="bb-dock-spacer"></div>
+
+            <!-- Right Side (Menu) -->
+            <div class="bb-dock-right">
+               <div class="bb-pill-group">
+                 <button class="bb-pill bg-shop" id="mb-shop"><i class="icon-cart">🛒</i> SHOP</button>
+                 <button class="bb-pill bg-blue" id="mb-quest"><i class="icon-medal">🏅</i> QUÂN HÀM</button>
+                 <button class="bb-pill bg-blue" id="mb-tank"><i class="icon-tank">🛡️</i> TANK</button>
+                 <button class="bb-pill bg-blue menu-forge-btn"><i class="icon-robot">🤖</i> TRỢ THỦ</button>
+                 <button class="bb-pill bg-blue" id="mb-bag"><i class="icon-bag">🎒</i> TÚI</button>
+               </div>
+               
+               <div class="bb-circle-group">
+                 <button class="bb-circle sm"><i class="icon-exclaim">❗</i></button>
+                 <button class="bb-circle sm" id="mb-sys"><i class="icon-gear">⚙️</i></button>
+                 <button class="bb-circle sm bb-back"><i class="icon-back">↩</i></button>
+               </div>
+            </div>
+          </div>
         </div>
 
         <button id="btn-start" class="btn-xuatkich">
@@ -250,7 +320,7 @@ export class LobbyScreen {
       /* ═══ RESET & ROOT ═══ */
       #lobby-screen {
         position: fixed; inset: 0; z-index: 1000;
-        background: #020813; font-family: 'Segoe UI', Arial, sans-serif; overflow: hidden;
+        background: #020813; font-family: 'Nunito', sans-serif; overflow: hidden;
         user-select: none;
       }
       .bb-lobby-root { width: 100%; height: 100%; position: relative; }
@@ -287,24 +357,39 @@ export class LobbyScreen {
       }
 
       /* DOCKS (SIDEBARS) */
-      .floating-dock {
-        position: absolute; top: 50%; transform: translateY(-50%);
+      .sys-dock-left {
+        position: absolute; top: 120px; left: 15px;
         display: flex; flex-direction: column; gap: 10px; z-index: 95;
       }
-      .dock-left { left: 10px; }
-      .dock-right { right: 10px; }
-      .fd-item { cursor: pointer; transition: transform 0.2s; }
-      .fd-item:hover { transform: scale(1.1); }
-      .fd-icon {
-        width: 50px; height: 50px; border-radius: 12px;
-        display: flex; align-items: center; justify-content: center; font-size: 24px;
-        border: 2px solid #fff; box-shadow: 0 4px 10px rgba(0,0,0,0.6);
+      .sdl-item {
+        display: flex; flex-direction: column; align-items: center; cursor: pointer; transition: transform 0.15s; position: relative; width: 44px;
       }
-      .fd-icon.bg-red { background: linear-gradient(135deg, #e74c3c, #c0392b); border-color:#ff7979;}
-      .fd-icon.bg-blue { background: linear-gradient(135deg, #3498db, #2980b9); border-color:#74b9ff;}
-      .fd-icon.bg-purple { background: linear-gradient(135deg, #9b59b6, #8e44ad); border-color:#a29bfe;}
-      .fd-icon.bg-green { background: linear-gradient(135deg, #2ecc71, #27ae60); border-color:#55efc4;}
-      .fd-icon.bg-orange { background: linear-gradient(135deg, #f39c12, #d35400); border-color:#fdcb6e;}
+      .sdl-item:hover { transform: scale(1.05); filter: brightness(1.2); }
+      .sdl-img {
+        font-size: 32px; filter: drop-shadow(0 4px 5px rgba(0,0,0,0.8)); line-height: 1; margin-bottom: 2px;
+      }
+      .sdl-txt {
+        color: #feca57; font-size: 9px; font-weight: 900; font-family: Arial, sans-serif; text-align: center;
+        text-shadow: 1px 1px 0 #b33939, -1px -1px 0 #b33939, 1px -1px 0 #b33939, -1px 1px 0 #b33939, 0 2px 2px #000;
+        letter-spacing: -0.2px; line-height: 1.1; width: 60px; text-transform: uppercase; z-index: 2;
+      }
+      .sdl-txt.vq { font-size: 8px; line-height: 1; margin-top: -2px;}
+      .sdl-badge {
+        position: absolute; top: -5px; right: -5px; background: linear-gradient(180deg, #ff6b6b, #c0392b); color: #fff;
+        font-size: 10px; font-weight: 900; padding: 1px 4px; border-radius: 10px; border: 1px solid #fff;
+        box-shadow: 0 2px 4px rgba(0,0,0,0.5); z-index: 5;
+      }
+
+      /* RIGHT SIDEBAR CLASSIC */
+      .sys-dock-right {
+        position: absolute; top: 120px; right: 15px;
+        display: flex; flex-direction: column; gap: 10px; z-index: 95;
+      }
+      .sdl-badge.tick {
+        position: absolute; top: 0; right: 0; width: 10px; height: 10px;
+        background: linear-gradient(180deg, #ff6b6b, #c0392b); border-radius: 50%;
+        border: 1px solid #fff; box-shadow: 0 2px 4px rgba(0,0,0,0.5); padding: 0;
+      }
 
       /* ═══ TOP HUD ═══ */
       .top-hud {
@@ -315,90 +400,138 @@ export class LobbyScreen {
       }
       .top-hud > * { pointer-events: auto; }
 
-      /* HUD Left */
-      .hud-left { display: flex; align-items: center; }
-      .hud-avatar-frame {
-        position: relative; width: 70px; height: 70px;
-        background: url('https://ui-avatars.com/api/?name=H&background=0D8ABC&color=fff') center/cover;
-        border: 3px solid #00a8ff; border-radius: 12px;
-        box-shadow: 0 0 15px rgba(0,168,255,0.5); z-index: 2;
+      /* HUD Left - Classic Player Plate */
+      .sys-player-plate {
+        display: flex; gap: 4px; padding: 4px; align-items: stretch;
+        background: radial-gradient(circle at center, #0b2144, #051025);
+        border: 2px solid #00d2ff; border-radius: 8px; box-shadow: 0 4px 10px rgba(0,0,0,0.5), inset 0 0 10px rgba(0,210,255,0.2);
+        height: 52px; width: max-content; pointer-events: auto;
       }
-      .hud-vip-badge {
-        position: absolute; top: -5px; left: -10px;
-        background: linear-gradient(135deg, #f1c40f, #e67e22); padding: 2px 6px;
-        color: #fff; font-size: 10px; font-weight: 900; border-radius: 8px;
-        border: 1px solid #fff; box-shadow: 0 2px 4px rgba(0,0,0,0.5);
+      .spp-avatar {
+        position: relative; width: 40px; height: 40px; border: 1px solid #00a8ff;
+        background: #000; overflow: hidden; border-radius: 4px; margin-top: 1px;
       }
-      .hud-lvl-wrap {
-        position: absolute; bottom: -8px; right: -8px;
-        background: #e74c3c; border: 2px solid #fff; border-radius: 50%;
-        width: 24px; height: 24px; display: flex; align-items: center; justify-content: center;
-        box-shadow: 0 2px 5px rgba(0,0,0,0.5);
+      .spp-avatar-letter {
+        width: 100%; height: 100%; background: #0a4f8a; color: #fff; font-size: 24px; font-weight: bold; 
+        display: flex; align-items: center; justify-content: center;
+        text-shadow: 1px 1px 2px #000;
       }
-      .hud-lvl-val { color: #fff; font-size: 11px; font-weight: 900; }
+      .spp-vip {
+        position: absolute; top: -1px; left: 1px; color: #feca57; font-size: 10px;
+        font-weight: 800; font-family: Arial, sans-serif; text-shadow: 1px 1px 1px #000; z-index: 2;
+      }
       
-      .hud-player-info {
-        background: rgba(0,20,50,0.8); border: 2px solid #1e375a; border-left: none;
-        padding: 6px 15px 6px 30px; margin-left: -20px; border-radius: 0 15px 15px 0;
-        display: flex; flex-direction: column; gap: 4px;
-        box-shadow: inset 0 0 10px rgba(0,168,255,0.2);
+      .spp-info { display: flex; flex-direction: column; justify-content: space-between; padding-right: 4px; gap: 2px;}
+      .spp-row-name { display: flex; align-items: center; gap: 4px; margin-bottom: 0px; }
+      .spp-level-star {
+        background: url('https://upload.wikimedia.org/wikipedia/commons/e/e5/Yellow_star.svg') no-repeat center;
+        background-size: contain; width: 18px; height: 18px; display: flex; align-items: center; justify-content: center;
+        color: #fff; font-size: 9px; font-weight: 900; text-shadow: 1px 1px 0 #000;
+        margin-left: -2px; margin-top: -2px;
       }
-      .hud-row-top { display: flex; justify-content: space-between; align-items: center; gap: 15px; margin-bottom: 2px;}
-      .hud-pname { color: #fff; font-size: 15px; font-weight: 800; text-shadow: 0 1px 2px #000; }
-      .hud-power { color: #feca57; font-size: 11px; font-weight: 800; }
+      .spp-pname { color: #feca57; font-weight: bold; font-family: Arial, sans-serif; font-size: 13px; text-shadow: 1px 1px 1px #000; letter-spacing: -0.3px; }
       
-      .hud-bar-wrap { display: flex; align-items: center; gap: 6px; }
-      .bar-label { color: #8ca0b4; font-size: 9px; font-weight: 800; width: 35px; text-transform: uppercase; }
-      .hud-pv-bar {
-        width: 100px; height: 10px; background: rgba(0,0,0,0.8);
-        border-radius: 5px; border: 1px solid rgba(255,255,255,0.2); overflow: hidden;
+      .spp-row-bar { display: flex; align-items: center; gap: 4px; }
+      .spp-label { font-size: 9px; font-weight: 900; font-family: Arial, sans-serif; width: 34px; text-shadow: 1px 1px 1px #000; letter-spacing: -0.4px;}
+      .spp-label.gold { color: #feca57; }
+      .spp-label.green { color: #a4e800; }
+      
+      .spp-bar-container { position: relative; width: 105px; height: 10px; margin-top: 1px; }
+      .spp-bar-track { width: 100%; height: 100%; background: #000; border: 1px solid #111; box-shadow: inset 0 1px 2px #000; }
+      .spp-bar-fill { height: 100%; transition: width 0.3s ease; }
+      .spp-bar-fill.fill-orange { background: linear-gradient(180deg, #f39c12, #d35400); }
+      .spp-bar-fill.fill-green { background: linear-gradient(180deg, #a4e800, #5da000); }
+      
+      .spp-bar-text {
+        position: absolute; width: 100%; text-align: center; top: -1px; left: 0;
+        font-size: 9px; font-weight: 900; font-family: Tahoma, Arial, sans-serif; color: #fff;
+        text-shadow: 1px 1px 0 #000, -1px -1px 0 #000, 1px -1px 0 #000, -1px 1px 0 #000;
+        z-index: 2; pointer-events: none; line-height: 10px; letter-spacing: -0.2px; white-space: nowrap;
       }
-      .hud-pv-bar .fill { height: 100%; transition: width 0.5s; }
-      .exp .fill { background: linear-gradient(90deg, #7c4dff, #b388ff); }
-      .energy .fill { background: linear-gradient(90deg, #2ecc71, #27ae60); }
-      .bar-val { color: #fff; font-size: 9px; font-weight: 700; width: 65px; }
+      
+      .spp-btn-plus {
+        width: 14px; height: 14px; border-radius: 50%; border: 1px solid #fff;
+        color: #fff; font-size: 13px; font-weight: 900; display: flex; align-items: center; justify-content: center;
+        cursor: pointer; box-shadow: 0 1px 2px rgba(0,0,0,0.8); line-height: 1; padding-bottom: 1px;
+      }
+      .spp-btn-plus.orange { background: linear-gradient(180deg, #feca57, #d35400); }
+      .spp-btn-plus.green { background: linear-gradient(180deg, #a4e800, #27ae60); }
+      .spp-btn-plus:active { transform: scale(0.85); box-shadow: none; filter: brightness(1.2); }
 
-      /* HUD Right */
-      .hud-right { display: flex; flex-direction: column; align-items: flex-end; gap: 8px;}
-      .hud-currency-bar {
-        display: flex; gap: 10px; background: rgba(0,20,50,0.7);
-        padding: 5px 10px; border-radius: 20px; border: 1px solid #1e375a;
-        align-items: center; box-shadow: 0 4px 10px rgba(0,0,0,0.5);
+      /* HUD Right - Classic View */
+      .sys-right-hud { display: flex; flex-direction: column; align-items: flex-end; gap: 8px; pointer-events: auto; }
+      .srh-top-bar { display: flex; align-items: stretch; gap: 4px; }
+      
+      .btn-nap-tien {
+        background: linear-gradient(180deg, #fffa65, #ffaf40);
+        border: 2px solid #f39c12; border-radius: 16px;
+        padding: 0 12px 0 8px; color: #fff; text-shadow: 1px 1px 0 #d35400, -1px -1px 0 #d35400, 1px -1px 0 #d35400, -1px 1px 0 #d35400, 0 2px 2px #d35400;
+        font-weight: 900; font-size: 11px; cursor: pointer; display: flex; align-items: center; gap: 4px;
+        box-shadow: inset 0 2px 4px rgba(255,255,255,0.6); z-index: 2; font-family: Arial, sans-serif;
       }
-      .btn-nap-the {
-        background: linear-gradient(180deg, #e74c3c, #c0392b); color: #fff;
-        border: 2px solid #ff7979; border-radius: 12px; padding: 3px 12px; margin-right: 5px;
-        font-size: 11px; font-weight: 900; cursor: pointer; box-shadow: 0 0 10px rgba(231,76,60,0.5);
+      .btn-nap-tien:hover { filter: brightness(1.1); }
+      .btn-nap-tien:active { transform: scale(0.95); }
+      .btn-nap-tien i { font-style: normal; font-size: 14px; text-shadow: none; filter: drop-shadow(1px 1px 1px rgba(0,0,0,0.5)); transform: rotate(-15deg); }
+      
+      .cur-bubble {
+        display: flex; align-items: stretch; background: #001f3f;
+        border: 2px solid #00d2ff; border-radius: 16px;
+        box-shadow: 0 4px 6px rgba(0,0,0,0.5), inset 0 0 5px rgba(0,210,255,0.4);
+        height: 28px; overflow: hidden;
       }
-      .btn-nap-the:hover { filter: brightness(1.2); }
-      .cur-pill { display: flex; align-items: center; gap: 4px; }
-      .cur-pill .c-icon { width: 22px; height: 22px; border-radius: 50%; box-shadow: 0 2px 4px rgba(0,0,0,0.5);}
-      .cur-v { color: #fff; font-size: 12px; font-family: Consolas, monospace; font-weight: 800; min-width: 45px; text-align:right;}
-      .cur-plus { background: #3498db; border: none; color:#fff; border-radius: 4px; width: 16px; height: 16px; font-weight: 900; line-height: 1; cursor: pointer; }
-      .cur-plus:hover { background: #5dade2; }
-
-      .hud-events-ribbon { display: flex; gap: 10px; margin-top: 5px; }
-      .ev-icon { display: flex; flex-direction: column; align-items: center; cursor: pointer; transition: transform 0.15s; }
-      .ev-icon:hover { transform: translateY(-5px); }
-      .ev-circle {
-        width: 45px; height: 45px; border-radius: 50%; background: linear-gradient(135deg, rgba(30,55,90,0.95), rgba(10,25,45,0.98));
-        border: 2px solid #00a8ff; display: flex; align-items: center; justify-content: center;
-        font-size: 20px; box-shadow: 0 4px 10px rgba(0,0,0,0.5);
+      .cur-bubble-content {
+        display: flex; align-items: center; gap: 4px; padding: 2px 8px 2px 6px;
       }
-      .ev-icon:hover .ev-circle { border-color: #feca57; box-shadow: 0 4px 15px rgba(254,202,87,0.4); }
-      .ev-icon small { color: #fff; font-size: 9px; font-weight: 800; text-shadow: 0 1px 2px #000; margin-top: 4px; background: rgba(0,0,0,0.5); padding: 2px 6px; border-radius: 6px;}
+      
+      .cur-icon { width: 18px; height: 18px; background-size: contain; background-repeat: no-repeat; background-position: center;}
+      .cur-icon.xu { background-image: url('https://upload.wikimedia.org/wikipedia/commons/4/46/Money_Flat_Icon.svg'); filter: sepia(1) hue-rotate(10deg) saturate(3); }
+      .cur-icon.xu-khoa { background-image: url('https://upload.wikimedia.org/wikipedia/commons/4/46/Money_Flat_Icon.svg'); filter: sepia(1) hue-rotate(90deg) saturate(2); }
+      .cur-icon.bac { background-image: url('https://upload.wikimedia.org/wikipedia/commons/c/ca/1x1.png'); background-color: #bdc3c7; border-radius: 50%; border: 2px solid #ecf0f1; box-shadow: inset 0 -2px 0 #7f8c8d; }
+      
+      .cur-val { font-size: 14px; font-weight: 900; font-family: Tahoma, Arial, sans-serif; text-shadow: 1px 1px 1px #000; min-width: 40px; text-align: right; letter-spacing: -0.5px;}
+      .cur-val.orange { color: #feca57; }
+      .cur-val.green { color: #2ecc71; }
+      .cur-val.white { color: #fff; }
+      
+      .cur-plus {
+        background: linear-gradient(180deg, #a4e800, #27ae60);
+        border: none; border-left: 1px solid rgba(0,0,0,0.5); color: #fff;
+        width: 28px; font-weight: 900; font-size: 18px;
+        display: flex; align-items: center; justify-content: center; cursor: pointer;
+        box-shadow: inset 0 1px 2px rgba(255,255,255,0.4); padding-bottom: 2px;
+      }
+      .cur-plus:hover { filter: brightness(1.1); }
+      .cur-plus:active { background: #27ae60; }
+      
+      /* Event Ribbon Classic */
+      .srh-event-ribbon {
+        display: flex; gap: 6px; margin-top: 5px; justify-content: flex-end;
+      }
+      .ev-item {
+        display: flex; flex-direction: column; align-items: center; cursor: pointer; transition: transform 0.15s; width: 48px;
+      }
+      .ev-item:hover { transform: translateY(-3px) scale(1.05); filter: brightness(1.1); }
+      .ev-img {
+        font-size: 26px; filter: drop-shadow(0 4px 4px rgba(0,0,0,0.6)); margin-bottom: 2px; z-index: 2; line-height: 1;
+      }
+      .ev-txt {
+        color: #feca57; font-size: 8px; font-weight: 900; font-family: Arial, sans-serif; text-align: center;
+        text-shadow: 1px 1px 0 #b33939, -1px -1px 0 #b33939, 1px -1px 0 #b33939, -1px 1px 0 #b33939, 0 1px 2px #000;
+        letter-spacing: -0.2px; line-height: 1.1; width: 60px; text-transform: uppercase; z-index: 3; margin-top: -2px;
+      }
 
       /* ═══ CENTER STAGE — Layout phẳng cân đối ═══ */
       .center-stage-3d {
-        position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+        position: absolute; top: 52%; left: 50%; transform: translate(-50%, -50%);
         z-index: 50; width: 900px; display: flex; justify-content: center;
       }
       .cs-floor {
-        position: relative; display: flex; gap: 40px; align-items: center; justify-content: center;
+        position: relative; display: flex; gap: 20px; align-items: center; justify-content: center;
         padding: 30px 40px; width: 100%;
         background: transparent;
         border: none;
         box-shadow: none;
+        left: 45px; top: -55px;
       }
       .cs-floor::before, .cs-floor::after {
         display: none;
@@ -408,73 +541,93 @@ export class LobbyScreen {
       .cs-tank-zone {
         position: relative; display: flex; flex-direction: column; align-items: center;
         filter: drop-shadow(0 10px 20px rgba(0,0,0,0.5)); z-index: 10;
+        margin-right: -10px;
       }
 
       /* Bệ Phóng — ẨN ĐI vì không cần nữa */
       .cs-tank-portal { display: none; }
       .pt-out, .pt-gear, .pt-in, .pt-core { display: none; }
       .cs-tank-glow { display: none; }
-      .cs-tank-plate {
-        display: flex; align-items: center; gap: 8px; margin-bottom: -15px; z-index: 12;
-        background: rgba(0,20,50,0.9); border: 2px solid #00d2ff;
-        border-radius: 20px; padding: 6px 18px; box-shadow: 0 0 15px rgba(0,210,255,0.6);
+      
+      /* Tank Plate Classic */
+      .cs-tank-plate-classic {
+        display: flex; align-items: center; gap: 8px; margin-bottom: 25px; margin-left: -50px; z-index: 12;
       }
-      .cs-tp-lvl { color: #feca57; font-weight: 900; font-size: 14px; }
-      .cs-tp-name { color: #fff; font-weight: 800; font-size: 16px; }
-      .cs-tp-btn {
-        background: #1dd1a1; color: #fff; border: 1.5px solid #fff;
-        padding: 3px 12px; border-radius: 12px; font-size: 11px; font-weight: 800;
-        cursor: pointer; box-shadow: 0 2px 0 #10ac84; transition: transform 0.1s;
+      .ctpc-info {
+        display: flex; align-items: center; border: 2px solid #00d2ff;
+        border-radius: 8px; background: rgba(0, 16, 40, 0.85); box-shadow: inset 0 0 8px rgba(0,210,255,0.4), 0 0 5px rgba(0,210,255,0.3);
+        padding: 4px 14px; height: 28px;
       }
-      .cs-tp-btn:hover { transform: scale(1.1); }
+      .ctpc-lvl { color: #feca57; font-weight: 900; font-size: 15px; margin-right: 14px; text-shadow: 1px 1px 0 #000; }
+      .ctpc-divider { width: 1px; height: 16px; background: rgba(0,210,255,0.5); margin-right: 14px;}
+      .ctpc-name { color: #fff; font-weight: 800; font-size: 15px; text-shadow: 1px 1px 0 #000; }
+      .ctpc-btn {
+        background: linear-gradient(180deg, #00d2ff, #0097e6); color: #fff;
+        border: 2px solid #fff; border-radius: 8px; height: 28px; padding: 0 18px;
+        font-size: 13px; font-weight: 900; cursor: pointer; box-shadow: 0 4px 6px rgba(0,0,0,0.6);
+        text-shadow: 1px 1px 0 #004; transition: transform 0.1s; letter-spacing: 0.5px;
+      }
+      .ctpc-btn:hover { transform: scale(1.05); filter: brightness(1.1); }
+
       .lobby-tank-img {
-        width: 220px; height: auto; position: relative; z-index: 11;
-        margin-bottom: 10px;
-        filter: drop-shadow(0 8px 16px rgba(0,0,0,0.6));
+        width: 240px; height: auto; position: relative; z-index: 11;
+        margin-bottom: 0px;
+        filter: drop-shadow(0 15px 25px rgba(0,0,0,0.8));
         transition: transform 0.3s ease;
       }
-      .lobby-tank-img:hover { transform: scale(1.05); }
+      .lobby-tank-img:hover { transform: scale(1.03); }
 
-      /* Mode Zone */
+      /* Mode Zone Classic */
       .cs-mode-zone {
-        display: flex; flex-direction: column; gap: 15px;
-        z-index: 20;
+        display: flex; flex-direction: column; gap: 8px;
+        z-index: 20; padding-top: 20px; align-items: flex-start;
       }
-      .cs-mz-row { display: flex; gap: 15px; }
-      .cs-mc {
-        width: 190px; height: 110px; border-radius: 16px;
-        border: 2px solid rgba(0,168,255,0.5); cursor: pointer; transition: all 0.2s;
-        position: relative; overflow: hidden;
-        box-shadow: 0 10px 20px rgba(0,0,0,0.5), inset 0 0 30px rgba(0,168,255,0.2);
-        background: #000;
-      }
-      .cs-mc:hover { transform: translateY(-10px) scale(1.05); border-color: #feca57; box-shadow: 0 25px 30px rgba(0,0,0,0.7), 0 0 25px rgba(254,202,87,0.5); }
-      .cs-mc.selected { border-color: #feca57; box-shadow: 0 0 35px rgba(254,202,87,0.7); }
+      .cs-mz-row { display: flex; gap: 12px; }
+      .cs-mz-row.row-2 { margin-left: 55px; }
       
-      .cs-mc-bg { position: absolute; inset: 0; background-size: cover; background-position: center; filter: grayscale(30%); transition: all 0.3s; }
-      .cs-mc:hover .cs-mc-bg { filter: grayscale(0%) scale(1.1); }
-      .cs-mc-overlay { position: absolute; inset: 0; mix-blend-mode: color; opacity: 0.8; }
-      .cs-mc-overlay.cs-blue { background: #007bb5; }
-      .cs-mc-overlay.cs-red { background: #c62828; }
-      .cs-mc-overlay.cs-navy { background: #283593; }
-      .cs-mc-overlay.cs-brown { background: #4e342e; }
-
-      .cs-mc-text {
-        position: absolute; bottom: 10px; left: 12px; color: #fff; z-index: 10;
-        font-size: 13px; font-weight: 800; text-shadow: 0 3px 5px #000, 0 0 5px #000; line-height: 1.3;
+      .cs-mc-classic {
+        width: 215px; height: 110px; border-radius: 6px; position: relative; overflow: hidden;
+        cursor: pointer; transition: all 0.2s; box-shadow: 0 8px 15px rgba(0,0,0,0.6);
+        background: #111; border: 2px solid transparent; border-top: 3px solid #e0f0ff;
       }
-      .cs-mc-text .highlight { font-size: 18px; letter-spacing: 1px; color: #fff; }
+      .cs-mc-classic:hover { transform: translateY(-3px) scale(1.02); }
+      .cs-mc-classic.pvp { border-color: #f1c40f; border-top-color: #fff; box-shadow: 0 0 10px rgba(241,196,15,0.4), 0 8px 15px rgba(0,0,0,0.6); }
+      .cs-mc-classic.pve { border-color: #3498db; border-top-color: #fff; box-shadow: 0 0 10px rgba(52,152,219,0.4), 0 8px 15px rgba(0,0,0,0.6); }
+      .cs-mc-classic.league { border-color: #00d2ff; border-top-color: #fff; height: 60px; }
+      .cs-mc-classic.territory { border-color: #2c3e50; border-top-color: #fff; height: 60px; }
       
-      .cs-mc[data-mode="team"], .cs-mc[data-mode="territory"] { height: 65px; }
-
-      .cs-pill-row { display: flex; gap: 15px; justify-content: center; margin-top: 15px; }
-      .cs-pill {
-        padding: 8px 24px; border-radius: 20px; font-size: 13px; font-weight: 800;
-        cursor: pointer; border: 2px solid rgba(0,168,255,0.4); transition: all 0.15s;
-        color: #fff; background: rgba(0,20,50,0.8); box-shadow: 0 5px 15px rgba(0,0,0,0.6);
+      .mc-bg { position: absolute; inset: 0; background-size: cover; background-position: center; transition: transform 0.3s; opacity: 0.9;}
+      .cs-mc-classic:hover .mc-bg { transform: scale(1.1); opacity: 1;}
+      
+      /* Wedges cho thẻ chế độ */
+      .mc-wedge {
+        position: absolute; bottom: 0; left: 0; height: 28px; z-index: 5;
       }
-      .cs-pill:hover { transform: translateY(-5px) scale(1.05); border-color: #feca57; background: #000; }
-      .cs-pill.bg-orange { background: linear-gradient(180deg, #f39c12, #d68910); border-color: #feca57; text-shadow: 0 1px 2px #000; }
+      .w-yellow { background: linear-gradient(135deg, rgba(211,84,0,0.95), rgba(192,57,43,0.98)); right: 10px; clip-path: polygon(0 0, 90% 0, 100% 100%, 0 100%); height: 32px;}
+      .w-blue { background: linear-gradient(135deg, rgba(41,128,185,0.95), rgba(21,67,96,0.98)); right: 30px; clip-path: polygon(0 0, 85% 0, 100% 100%, 0 100%); height: 32px;}
+      .w-purple { background: linear-gradient(135deg, rgba(81,45,168,0.9), rgba(49,27,100,0.98)); right: 80px; clip-path: polygon(0 0, 80% 0, 100% 100%, 0 100%); height: 24px;}
+      .w-dark { background: linear-gradient(135deg, rgba(44,62,80,0.9), rgba(26,37,47,0.98)); right: 40px; clip-path: polygon(0 0, 85% 0, 100% 100%, 0 100%); height: 24px;}
+      
+      .mc-label {
+        position: absolute; bottom: 6px; left: 10px; z-index: 10;
+        font-family: 'Baloo 2', sans-serif; font-size: 18px; font-weight: 800;
+        text-shadow: 1px 1px 0 #000, -1px -1px 0 #000, 1px -1px 0 #000, -1px 1px 0 #000, 0 2px 4px rgba(0,0,0,0.8);
+        color: #fff; font-style: normal; letter-spacing: 0px;
+      }
+      .mc-label.v-yellow { color: #f1c40f; }
+      .mc-label.v-purple, .mc-label.v-dark { font-size: 14px; bottom: 4px; }
+
+      .cs-pill-row.classic.btn-row { display: flex; gap: 10px; justify-content: flex-start; margin-top: 5px; margin-left: 100px; }
+      .cp-btn {
+        display: flex; align-items: center; gap: 6px; padding: 4px 18px; border-radius: 4px;
+        font-size: 12px; font-weight: 900; color: #fff; font-family: Arial, sans-serif;
+        text-shadow: 1px 1px 0 #000; cursor: pointer; transition: 0.1s;
+      }
+      .cp-btn:hover { filter: brightness(1.1); transform: translateY(-2px); }
+      .cp-btn:active { transform: scale(0.95); }
+      .cp-btn.green { border: 2px solid #2ecc71; background: linear-gradient(180deg, #27ae60, #1e8449); box-shadow: inset 0 0 8px rgba(46,204,113,0.6), 0 4px 6px rgba(0,0,0,0.5); }
+      .cp-btn.orange { border: 2px solid #f1c40f; background: linear-gradient(180deg, #e67e22, #d35400); box-shadow: inset 0 0 8px rgba(241,196,15,0.6), 0 4px 6px rgba(0,0,0,0.5); }
+      .cp-icn { font-size: 14px; font-style: normal; filter: drop-shadow(1px 1px 0 #000); }
 
       /* Mode Cards Panel */
       .mode-panel { display: flex; flex-direction: column; gap: 10px; }
@@ -519,71 +672,62 @@ export class LobbyScreen {
 
       /* ═══ BOTTOM LEFT: Chat Mới ═══ */
       .bottom-left-panel {
-        position: absolute; bottom: 0; left: 0; width: 420px; z-index: 100;
+        position: absolute; bottom: 70px; left: 10px; width: 440px; z-index: 90;
       }
 
-      .glass-chat {
-        background: linear-gradient(135deg, rgba(16,36,66,0.9), rgba(6,12,25,0.95));
-        border-top: 3px solid #00a8ff; border-right: 3px solid #00a8ff;
-        border-top-right-radius: 30px; height: 200px;
-        display: flex; flex-direction: column; overflow: hidden;
-        box-shadow: 5px -5px 25px rgba(0,168,255,0.2);
-        backdrop-filter: blur(10px);
+      .floating-chat {
+        background: #252830; border: 2px solid #5a6673; border-radius: 12px;
+        height: 180px; display: flex; flex-direction: column; overflow: hidden;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.7);
+        pointer-events: auto;
       }
       .chat-tabs {
-        display: flex; background: rgba(0,0,0,0.4); border-bottom: 2px solid #1e375a;
-        padding-left: 10px;
+        display: flex; background: #323842; border-bottom: 2px solid #1a1e24;
+        padding: 5px 10px 0 10px; gap: 4px;
       }
       .chat-tab {
-        padding: 6px 15px; color: #8ca0b4; font-size: 11px; font-weight: 800;
-        cursor: pointer; position: relative; transition: all 0.2s;
-        text-transform: uppercase; letter-spacing: 0.5px;
+        padding: 6px 16px; color: #a9b5c2; font-size: 13px; font-weight: bold;
+        cursor: pointer; position: relative; border-radius: 6px 6px 0 0;
+        transition: all 0.1s; letter-spacing: 0.2px; font-family: arial, sans-serif;
       }
-      .chat-tab.active { color: #feca57; background: rgba(254,202,87,0.1); }
-      .chat-tab.active::after {
-        content: ''; position: absolute; bottom: -2px; left: 0; right: 0;
-        height: 2px; background: #feca57; box-shadow: 0 -2px 5px #feca57;
+      .chat-tab.active { 
+        color: #fff; background: linear-gradient(180deg, #d38d1e, #b86200); 
+        text-shadow: 1px 1px 1px #000; box-shadow: inset 0 1px 2px rgba(255,255,255,0.4);
+        border: 1px solid #c77e16; border-bottom: none;
       }
-      .chat-tab:hover:not(.active) { color: #fff; background: rgba(255,255,255,0.05); }
+      .chat-tab:hover:not(.active) { color: #fff; background: rgba(255,255,255,0.1); }
 
       .chat-messages {
-        flex: 1; padding: 10px; overflow-y: auto; font-size: 12px; color: #c8d6e5;
+        flex: 1; padding: 6px 4px 6px 8px; overflow-y: auto; font-size: 13px; color: #e5eef5;
+        font-family: Arial, sans-serif; line-height: 1.4;
       }
-      .chat-messages p { margin: 0 0 5px; line-height: 1.5; font-family: 'Segoe UI', Tahoma, sans-serif; }
-      .chat-sys { color: #feca57; font-weight: 800; }
-      .chat-loa { color: #ff9f43; font-weight: 800; background: rgba(255,159,67,0.1); padding: 0 2px;}
-      .chat-world { color: #00d2ff; font-weight: 700; }
-      
-      .chat-input-row {
-        display: flex; border-top: 1px solid #1e375a; align-items: center;
-        background: rgba(0,20,50,0.6); padding: 4px 8px;
-      }
-      .chat-channel-tag {
-        color: #00d2ff; font-size: 11px; font-weight: 800; white-space: nowrap;
-        background: rgba(0,210,255,0.1); padding: 4px 8px; border-radius: 4px;
-        border: 1px solid rgba(0,210,255,0.3); margin-right: 6px;
-      }
-      .chat-input {
-        flex: 1; background: transparent; border: none; color: #fff;
-        padding: 6px 8px; font-size: 12px; outline: none; font-weight: 600;
-      }
-      .chat-input::placeholder { color: #4a6a8a; }
-      .chat-emoji-btn {
-        background: transparent; border: none; font-size: 16px; cursor: pointer; padding: 0 8px;
-        filter: grayscale(1); transition: filter 0.2s;
-      }
-      .chat-emoji-btn:hover { filter: grayscale(0); }
-      .chat-send-btn {
-        background: linear-gradient(135deg, #feca57, #ff9f43); color: #5a3e00;
-        font-weight: 900; font-size: 11px; border: 1px solid #fff; border-radius: 6px;
-        padding: 6px 15px; cursor: pointer; text-transform: uppercase;
-        box-shadow: 0 2px 5px rgba(0,0,0,0.5); transition: transform 0.1s;
-      }
-      .chat-send-btn:hover { filter: brightness(1.1); transform: translateY(-1px); }
+      /* Custom Blue Scrollbar */
+      .chat-messages::-webkit-scrollbar { width: 14px; background: #1a1e24; border-left: 1px solid #333; }
+      .chat-messages::-webkit-scrollbar-thumb { background: #00a8ff; border-radius: 2px; border: 1px solid #0077cc; }
+      .chat-messages::-webkit-scrollbar-button:single-button { background: #00a8ff; display: block; border-style: solid; height: 12px; width: 14px; }
+      .chat-messages::-webkit-scrollbar-button:single-button:horizontal:decrement { border-width: 0 6px 6px 6px; border-color: transparent transparent #fff transparent; }
+      .chat-messages::-webkit-scrollbar-button:single-button:horizontal:increment { border-width: 6px 6px 0 6px; border-color: #fff transparent transparent transparent; }
+      .chat-messages::-webkit-scrollbar-button:single-button:vertical:decrement { border-width: 0 6px 6px 6px; border-color: transparent transparent #fff transparent; }
+      .chat-messages::-webkit-scrollbar-button:single-button:vertical:increment { border-width: 6px 6px 0 6px; border-color: #fff transparent transparent transparent; }
 
+      .chat-messages p { margin: 0 0 6px 0; font-weight: normal; text-shadow: 1px 1px 1px #000; display: flex; align-items: flex-start; gap: 4px; }
+      
+      .chat-ico {
+        display: inline-flex; align-items: center; justify-content: center;
+        width: 14px; height: 14px; border-radius: 50%; font-style: normal;
+        background: #3498db; color: #fff; font-size: 9px; box-shadow: inset 0 1px 2px rgba(255,255,255,0.5);
+        margin-top: 2px; flex-shrink: 0;
+      }
+      .chat-ico.i-loa { background: #3498db; }
+      .chat-ico.i-sys { background: #34495e; color: #aaa; }
+      
+      .chat-sys { color: #feca57; font-weight: bold; margin-right: 4px; }
+      .chat-loa { color: #1abc9c; font-weight: bold; margin-right: 4px; }
+      .chat-world { color: #a29bfe; font-weight: bold; margin-right: 4px; }
+      
       /* ═══ BOTTOM CENTER: Action Pills ═══ */
       .bottom-center-actions {
-        position: absolute; bottom: 70px; left: 50%; transform: translateX(-50%);
+        position: absolute; bottom: 80px; left: 50%; transform: translateX(-50%);
         display: flex; gap: 10px; z-index: 100;
       }
       .action-pill {
@@ -599,41 +743,79 @@ export class LobbyScreen {
       .action-pill:hover { transform: translateY(-3px) scale(1.05); box-shadow: 0 6px 15px rgba(0,0,0,0.4); }
       .pill-icon { font-size: 16px; }
 
-      /* ═══ BOTTOM RIBBON MENU ═══ */
-      .bottom-ribbon-menu {
-        position: absolute; bottom: 0; right: 0;
-        display: flex; align-items: flex-end; z-index: 100;
+      /* ═══ ORIGINAL BANGBANG BOTTOM MENU BAR (FULL WIDTH) ═══ */
+      .bb-full-bottom-dock {
+        position: absolute; bottom: 0; left: 0; right: 0;
+        z-index: 150;
       }
-      .ribbon-bar {
-        display: flex; align-items: flex-end; gap: 4px;
-        background: linear-gradient(180deg, rgba(8,20,40,0.98), rgba(2,6,15,1));
-        padding: 8px 30px 8px 40px; border-top-left-radius: 50px;
-        border-top: 3px solid #00a8ff; border-left: 3px solid #00a8ff;
-        box-shadow: -5px -5px 25px rgba(0,168,255,0.3);
+      .bb-menu-bg.full-width-bg {
+        display: flex; align-items: stretch; justify-content: space-between;
+        background: linear-gradient(180deg, #d3d9e0, #9ba4b5, #5f6a7d);
+        padding: 8px 15px; border-radius: 0; width: 100%;
+        border-top: 3px solid #f0f4f8; border-left: none;
+        box-shadow: 0 -5px 15px rgba(0,0,0,0.5), inset 0 5px 10px rgba(255,255,255,0.7);
+        border-top-left-radius: 25px; /* Slight curve left like original */
+        border-top-right-radius: 25px;
       }
-      .ribbon-btn {
-        display: flex; flex-direction: column; align-items: center; justify-content: flex-end;
-        width: 75px; height: 85px; padding-bottom: 8px; cursor: pointer; transition: all 0.2s;
-        border-radius: 12px; margin: 0 4px;
-      }
-      .ribbon-btn:hover { background: rgba(0,168,255,0.1); transform: translateY(-8px); }
-      .ribbon-btn .r-icon {
-        width: 50px; height: 50px; border-radius: 50%;
-        background: radial-gradient(circle at 30% 30%, #3498db, #1d406b); border: 2px solid #00d2ff;
-        display: flex; align-items: center; justify-content: center; font-size: 24px;
-        box-shadow: 0 5px 15px rgba(0,0,0,0.8), inset 0 0 10px rgba(0,210,255,0.5); margin-bottom: 8px;
-        transition: all 0.2s;
-      }
-      .ribbon-btn:hover .r-icon { border-color: #feca57; box-shadow: 0 5px 20px rgba(254,202,87,0.7), inset 0 0 15px rgba(254,202,87,0.5); }
-      .ribbon-btn span { color: #fff; font-size: 11px; font-weight: 800; text-shadow: 0 2px 4px #000; letter-spacing: 0.5px; }
+      .bb-dock-left { display: flex; align-items: center; gap: 10px; }
+      .bb-dock-spacer { flex: 1; }
+      .bb-dock-right { display: flex; align-items: center; gap: 15px; }
+      
+      .bb-pill-group { display: flex; gap: 6px; align-items: center; }
+      .bb-circle-group { display: flex; gap: 4px; align-items: center; margin-left: 5px; }
 
-      .sys-btn {
-        display: flex; flex-direction: column; align-items: center; justify-content: flex-end;
-        width: 55px; height: 65px; padding-bottom: 5px; cursor: pointer; margin-left: 10px; opacity: 0.8;
+      /* Chat Input inside bottom bar */
+      .bb-chat-input-wrapper {
+        background: linear-gradient(180deg, #48dbfb, #0abde3, #227093);
+        border: 2px solid #c8d6e5; border-radius: 20px;
+        display: flex; align-items: center; padding: 2px 4px 2px 15px;
+        width: 320px; box-shadow: 0 4px 6px rgba(0,0,0,0.4), inset 0 2px 4px rgba(255,255,255,0.4);
+        transition: filter 0.2s;
       }
-      .sys-btn:hover { opacity: 1; transform: translateY(-4px); }
-      .sys-btn .r-icon { font-size: 24px; margin-bottom: 4px; }
-      .sys-btn small { color: #8ca0b4; font-size: 10px; font-weight: 800; }
+      .bb-chat-input-wrapper:hover { filter: brightness(1.1); }
+      .bb-chat-input-wrapper input {
+        flex: 1; background: transparent; border: none; outline: none;
+        color: #fff; font-size: 13px; font-weight: 700; text-shadow: 0 1px 2px rgba(0,0,0,0.8);
+      }
+      .bb-chat-input-wrapper input::placeholder { color: rgba(255,255,255,0.7); }
+      .bb-chat-enter {
+        background: linear-gradient(180deg, #feca57, #d35400); border: 2px solid #fff;
+        color: #fff; font-size: 16px; font-weight: 900;
+        width: 28px; height: 28px; border-radius: 50%; display: flex; align-items: center; justify-content: center;
+        cursor: pointer; box-shadow: 0 2px 4px rgba(0,0,0,0.5); text-shadow: 0 1px 1px #000;
+      }
+      .bb-chat-enter:active { transform: scale(0.9); }
+
+      .bb-pill {
+        display: flex; align-items: center; gap: 6px;
+        padding: 5px 15px 5px 6px; border-radius: 30px; border: none; outline: none;
+        font-family: 'Baloo 2', sans-serif; font-size: 15px; font-weight: 800; color: #fff;
+        text-shadow: 1px 1px 0px #000, 0 2px 2px rgba(0,0,0,0.6); letter-spacing: 0.5px;
+        cursor: pointer; transition: transform 0.1s, filter 0.2s;
+        box-shadow: 0 4px 6px rgba(0,0,0,0.4), inset 0 2px 4px rgba(255,255,255,0.4);
+        white-space: nowrap;
+      }
+      .bb-pill i {
+        font-style: normal; font-size: 15px; background: rgba(255,255,255,0.2);
+        width: 26px; height: 26px; border-radius: 50%; display: flex; align-items: center; justify-content: center;
+        box-shadow: inset 0 2px 2px rgba(255,255,255,0.5);
+      }
+      .bb-pill.bg-shop { background: linear-gradient(180deg, #feca57, #ff9f43, #d35400); border: 2px solid #ffdd59; }
+      .bb-pill.bg-blue { background: linear-gradient(180deg, #48dbfb, #0abde3, #227093); border: 2px solid #c8d6e5; }
+      .bb-pill:active { transform: translateY(2px); box-shadow: 0 1px 2px rgba(0,0,0,0.5); }
+      .bb-pill:hover { filter: brightness(1.15); }
+
+      .bb-circle {
+        width: 38px; height: 38px; border-radius: 50%; border: 2px solid #c8d6e5;
+        background: linear-gradient(180deg, #48dbfb, #0abde3, #227093);
+        color: #fff; font-size: 18px; cursor: pointer; transition: all 0.1s;
+        display: flex; align-items: center; justify-content: center;
+        box-shadow: 0 4px 6px rgba(0,0,0,0.4), inset 0 3px 5px rgba(255,255,255,0.5);
+      }
+      .bb-circle.sm { width: 34px; height: 34px; font-size: 16px; }
+      .bb-circle:hover { filter: brightness(1.2); }
+      .bb-circle:active { transform: translateY(2px); box-shadow: 0 1px 2px rgba(0,0,0,0.5); }
+      .bb-circle.bb-back { background: linear-gradient(180deg, #718093, #353b48, #2f3640); border-color: #dcdde1; }
 
       /* ═══ PLAYER STATS MINI ═══ */
       .player-stats-mini {
@@ -655,7 +837,7 @@ export class LobbyScreen {
       .btn-xuatkich:hover { transform: scale(1.1) translateY(-5px); box-shadow: 0 15px 25px rgba(0,0,0,0.6), 0 0 50px rgba(255,82,82,0.8); }
       .btn-xuatkich:active { transform: scale(0.95); box-shadow: 0 5px 10px rgba(0,0,0,0.5), 0 0 20px rgba(255,82,82,0.4); }
       .xk-inner { position: relative; width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; }
-      .xk-text { color: white; font-size: 26px; font-weight: 900; line-height: 1.1; text-shadow: 2px 2px 4px rgba(0,0,0,0.7); text-align: center; z-index: 2; font-style: italic; }
+      .xk-text { font-family: 'Baloo 2', sans-serif; font-weight: 800; color: white; font-size: 28px; line-height: 1.1; text-shadow: 2px 2px 4px rgba(0,0,0,0.7); text-align: center; z-index: 2; font-style: normal; }
       .xk-glow {
         position: absolute; inset: -15px; border-radius: 50%;
         background: radial-gradient(circle, rgba(255,255,255,0.4) 0%, transparent 60%);
@@ -771,6 +953,76 @@ export class LobbyScreen {
       UIModals.get().openInventory(this.userData);
     });
 
+    // Nút ⚙️ CÀI ĐẶT — Mở popup Settings + Đăng xuất
+    this.container.querySelector("#mb-sys")?.addEventListener("click", () => {
+      const overlay = document.createElement("div");
+      overlay.style.cssText = "position:fixed;inset:0;background:rgba(0,0,0,0.6);z-index:99999;display:flex;align-items:center;justify-content:center;";
+
+      overlay.innerHTML = `
+        <div style="width:340px; border-radius:14px; overflow:hidden; border:3px solid #4fc3f7;
+             background:linear-gradient(180deg, #0d47a1, #1565c0, #0d47a1);
+             box-shadow:0 8px 40px rgba(0,0,0,0.6); animation:usePopupIn 0.3s ease-out;">
+          <div style="background:linear-gradient(90deg,#42a5f5,#1e88e5); color:#fff; text-align:center;
+               font-weight:bold; font-size:17px; padding:10px; letter-spacing:3px;">⚙️ CÀI ĐẶT</div>
+          <div style="padding:20px; display:flex; flex-direction:column; gap:12px;">
+
+            <div style="display:flex; align-items:center; justify-content:space-between; background:rgba(255,255,255,0.1);
+                 padding:10px 14px; border-radius:8px;">
+              <span style="color:#fff; font-weight:600;">🔊 Âm thanh</span>
+              <label style="position:relative; width:44px; height:24px; cursor:pointer;">
+                <input type="checkbox" checked style="display:none;" id="sys-sound-toggle"/>
+                <div style="width:44px;height:24px;border-radius:12px;background:#4caf50;transition:0.3s;position:relative;">
+                  <div style="width:20px;height:20px;border-radius:50%;background:#fff;position:absolute;top:2px;left:22px;transition:0.3s;box-shadow:0 1px 3px rgba(0,0,0,0.3);"></div>
+                </div>
+              </label>
+            </div>
+
+            <div style="display:flex; align-items:center; justify-content:space-between; background:rgba(255,255,255,0.1);
+                 padding:10px 14px; border-radius:8px;">
+              <span style="color:#fff; font-weight:600;">🎵 Nhạc nền</span>
+              <label style="position:relative; width:44px; height:24px; cursor:pointer;">
+                <input type="checkbox" checked style="display:none;" id="sys-music-toggle"/>
+                <div style="width:44px;height:24px;border-radius:12px;background:#4caf50;transition:0.3s;position:relative;">
+                  <div style="width:20px;height:20px;border-radius:50%;background:#fff;position:absolute;top:2px;left:22px;transition:0.3s;box-shadow:0 1px 3px rgba(0,0,0,0.3);"></div>
+                </div>
+              </label>
+            </div>
+
+            <div style="text-align:center; color:#90caf9; font-size:11px; padding:4px 0; border-top:1px solid rgba(255,255,255,0.1);">
+              Tài khoản: <b style="color:#fff;">${this.userData?.displayName || "Khách"}</b> — Lv.${this.userData?.level || 1}
+            </div>
+
+            <button id="sys-logout" style="padding:12px; border-radius:10px; border:2px solid #ef5350;
+                 background:linear-gradient(180deg,#ef5350,#d32f2f); color:#fff; font-weight:bold;
+                 font-size:15px; cursor:pointer; letter-spacing:2px; transition:all 0.2s;
+                 box-shadow:0 3px 10px rgba(239,83,80,0.4);">
+              🚪 ĐĂNG XUẤT
+            </button>
+
+            <button id="sys-close" style="padding:8px; border-radius:8px; border:none;
+                 background:rgba(255,255,255,0.15); color:#90caf9; font-size:13px; cursor:pointer;">
+              Đóng
+            </button>
+          </div>
+        </div>
+      `;
+
+      document.body.appendChild(overlay);
+
+      overlay.addEventListener("click", (e) => { if (e.target === overlay) overlay.remove(); });
+      overlay.querySelector("#sys-close")?.addEventListener("click", () => overlay.remove());
+
+      overlay.querySelector("#sys-logout")?.addEventListener("click", () => {
+        const ok = confirm("Bạn chắc chắn muốn đăng xuất?");
+        if (ok) {
+          localStorage.removeItem("bb_token");
+          localStorage.removeItem("bb_user");
+          overlay.remove();
+          window.location.reload();
+        }
+      });
+    });
+
     // Nút TANK — Mở Kho Tank
     this.container.querySelector("#mb-tank")?.addEventListener("click", () => {
       UIModals.get().openTankGarage(this.userData, (tankId) => {
@@ -780,8 +1032,10 @@ export class LobbyScreen {
         }
         const idx = this.availableTanks.findIndex(t => t.id === tankId);
         if (idx >= 0) this.selectedTankIndex = idx;
+        // Lưu vào localStorage để giữ khi F5
+        localStorage.setItem("bbtt_selected_tank", tankId);
 
-        const nameEl = this.container.querySelector(".cs-tp-name");
+        const nameEl = this.container.querySelector(".ctpc-name");
         if (nameEl && this.availableTanks[this.selectedTankIndex]) {
           nameEl.textContent = this.availableTanks[this.selectedTankIndex].name;
         }
@@ -789,7 +1043,7 @@ export class LobbyScreen {
         const imgEl = this.container.querySelector("#lobby-tank-img") as HTMLImageElement;
         if (imgEl && this.availableTanks[this.selectedTankIndex]) {
            const curT = this.availableTanks[this.selectedTankIndex];
-           imgEl.src = curT.id === "kurumi" ? "/assets/Kurumi.png" : "/assets/BlackPantherbg.png";
+           imgEl.src = curT.id === "kurumi" ? "/assets/Kurumi.png" : (curT.id === "naruto" ? "/assets/Naruto.png" : "/assets/BlackPantherbg.png");
         }
         this.drawMainTank();
         // Re-draw sau khi modal đóng hoàn toàn
@@ -799,18 +1053,27 @@ export class LobbyScreen {
 
     // Thay tank nhanh bằng nút Đổi
     btnChangeTank?.addEventListener("click", () => {
-      this.selectedTankIndex = (this.selectedTankIndex + 1) % this.availableTanks.length;
-      const nameEl = this.container.querySelector(".cs-tp-name");
-      if (nameEl && this.availableTanks[this.selectedTankIndex]) {
-        nameEl.textContent = this.availableTanks[this.selectedTankIndex].name;
-      }
+      UIModals.get().openTankGarage(this.userData, (tankId) => {
+        if (this.availableTanks.length < TANK_LIST.length) {
+          this.availableTanks = [...TANK_LIST];
+        }
+        const idx = this.availableTanks.findIndex(t => t.id === tankId);
+        if (idx >= 0) this.selectedTankIndex = idx;
+        localStorage.setItem("bbtt_selected_tank", tankId);
 
-      const imgEl = this.container.querySelector("#lobby-tank-img") as HTMLImageElement;
-      if (imgEl && this.availableTanks[this.selectedTankIndex]) {
-         const curT = this.availableTanks[this.selectedTankIndex];
-         imgEl.src = curT.id === "kurumi" ? "/assets/Kurumi.png" : "/assets/BlackPantherbg.png";
-      }
-      this.drawMainTank();
+        const nameEl = this.container.querySelector(".ctpc-name");
+        if (nameEl && this.availableTanks[this.selectedTankIndex]) {
+          nameEl.textContent = this.availableTanks[this.selectedTankIndex].name;
+        }
+        
+        const imgEl = this.container.querySelector("#lobby-tank-img") as HTMLImageElement;
+        if (imgEl && this.availableTanks[this.selectedTankIndex]) {
+           const curT = this.availableTanks[this.selectedTankIndex];
+           imgEl.src = curT.id === "kurumi" ? "/assets/Kurumi.png" : (curT.id === "naruto" ? "/assets/Naruto.png" : "/assets/BlackPantherbg.png");
+        }
+        this.drawMainTank();
+        setTimeout(() => this.drawMainTank(), 100);
+      });
     });
 
     // XUẤT KÍCH
@@ -1022,25 +1285,19 @@ export class LobbyScreen {
         ctx.fillText("Loading...", 0, 5);
       }
     } else if (tank.id === "kurumi") {
-      const kuBody = (window as any).kuBodyImg || new Image();
-      const kuTurret = (window as any).kuTurretImg || new Image();
+      const kuLobbyImg = (window as any).kuLobbyImg || new Image();
+      if (!kuLobbyImg.src) { kuLobbyImg.src = "/assets/Kurumi.png"; (window as any).kuLobbyImg = kuLobbyImg; }
 
-      if (!kuBody.src) { kuBody.src = "/assets/Kurumi_body.png"; (window as any).kuBodyImg = kuBody; }
-      if (!kuTurret.src) { kuTurret.src = "/assets/Kurumi_turret.png"; (window as any).kuTurretImg = kuTurret; }
-
-      if (kuBody.complete && kuTurret.complete && kuBody.naturalWidth > 0) {
+      if (kuLobbyImg.complete && kuLobbyImg.naturalWidth > 0) {
         ctx.save();
         ctx.shadowColor = "#ff3300"; ctx.shadowBlur = 25;
-        // Phần mũi nhọn dài là đầu xe, lật 180 độ
-        ctx.rotate(Math.PI * 0.25);
         const floatY = Math.sin(time * 2.5) * 6;
         ctx.translate(0, floatY);
-        ctx.save(); ctx.scale(0.6, 0.6);
-        ctx.drawImage(kuBody, -kuBody.width/2, -kuBody.height/2);
-        ctx.restore();
-        ctx.save(); ctx.rotate(Math.sin(time) * 0.15); ctx.scale(0.6, 0.6);
-        ctx.drawImage(kuTurret, -kuTurret.width/2, -kuTurret.height/2);
-        ctx.restore();
+        // Vẽ ảnh Kurumi.png lobby (scale phù hợp)
+        const scale = 0.55;
+        const w = kuLobbyImg.width * scale;
+        const h = kuLobbyImg.height * scale;
+        ctx.drawImage(kuLobbyImg, -w / 2, -h / 2, w, h);
         ctx.restore();
       } else {
         // Placeholder while loading

@@ -113,7 +113,7 @@ async function main() {
         curBullets++;
         currentBulletIds.add(bulletId);
         prevBulletPositions.set(bulletId, { x: bullet.x, y: bullet.y, tankType: bullet.tankType || "warrior" });
-        renderer.drawBullet(bullet.x, bullet.y, bullet.angle, bullet.ownerId === network.sessionId, bullet.tankType);
+        renderer.drawBullet(bullet.x, bullet.y, bullet.angle, bullet.ownerId === network.sessionId, bullet.tankType, bullet.isLaser, bullet.isRasenProjectile);
       });
       prevBulletPositions.forEach((pos, id) => {
         if (!currentBulletIds.has(id)) {
@@ -163,21 +163,25 @@ async function main() {
         );
       });
 
-      // === BLACK PANTHER SKILL VFX ===
-      if (localPlayer && localPlayer.alive && localPlayer.tankType === "blackpanther") {
+      // === SKILL VFX TRIGGERS ===
+      if (localPlayer && localPlayer.alive) {
         const angle = localPlayer.turretAngle || 0;
-        if (localPlayer.skillQCooldown > 0 && prevSkillCDs.Q <= 0) {
-          renderer.addSkillVFX("bp_claw", localPlayer.x, localPlayer.y, angle, 500);
+        
+        // --- Black Panther ---
+        if (localPlayer.tankType === "blackpanther") {
+          if (localPlayer.skillQCooldown > 0 && prevSkillCDs.Q <= 0) renderer.addSkillVFX("bp_claw", localPlayer.x, localPlayer.y, angle, 500);
+          if (localPlayer.skillECooldown > 0 && prevSkillCDs.E <= 0) renderer.addSkillVFX("bp_dash", localPlayer.x, localPlayer.y, angle, 400);
+          if (localPlayer.skillRCooldown > 0 && prevSkillCDs.R <= 0) renderer.addSkillVFX("bp_rage", localPlayer.x, localPlayer.y, angle, 800);
+          if (localPlayer.skillSpaceCooldown > 0 && prevSkillCDs.Space <= 0) renderer.addSkillVFX("bp_hunt", localPlayer.x, localPlayer.y, angle, 1200);
         }
-        if (localPlayer.skillECooldown > 0 && prevSkillCDs.E <= 0) {
-          renderer.addSkillVFX("bp_dash", localPlayer.x, localPlayer.y, angle, 400);
+        
+        // --- Cửu Vĩ Naruto ---
+        if (localPlayer.tankType === "naruto") {
+          if (localPlayer.skillECooldown > 0 && prevSkillCDs.E <= 0) renderer.addSkillVFX("naruto_phan_than", localPlayer.x, localPlayer.y, angle, 1000);
+          if (localPlayer.skillRCooldown > 0 && prevSkillCDs.R <= 0) renderer.addSkillVFX("naruto_rasen", localPlayer.x, localPlayer.y, angle, 800);
+          // Space skill is Rasenshuriken which spawns a zone (handled by obstacles)
         }
-        if (localPlayer.skillRCooldown > 0 && prevSkillCDs.R <= 0) {
-          renderer.addSkillVFX("bp_rage", localPlayer.x, localPlayer.y, angle, 800);
-        }
-        if (localPlayer.skillSpaceCooldown > 0 && prevSkillCDs.Space <= 0) {
-          renderer.addSkillVFX("bp_hunt", localPlayer.x, localPlayer.y, angle, 1200);
-        }
+
         prevSkillCDs.Q = localPlayer.skillQCooldown;
         prevSkillCDs.E = localPlayer.skillECooldown;
         prevSkillCDs.R = localPlayer.skillRCooldown;
