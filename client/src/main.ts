@@ -6,12 +6,73 @@ import { AuthScreen, UserData } from "./game/AuthScreen";
 import { soundManager } from "./game/SoundManager";
 import { ChatBox } from "./game/ChatBox";
 import { TANK_DEFINITIONS } from "./game/TankDefinitions";
+import { UIModals } from "./game/UIModals";
 
 /**
  * 🎮 BANG BANG TUỔI THƠ — v0.9.30
  * Flow: Auth → Lobby → Game
  */
 document.addEventListener("click", () => soundManager.unlock(), { once: true });
+
+// --- OVERRIDE NATIVE ALERT CỦA BROWSER ---
+window.alert = (msg: any) => {
+  let container = document.getElementById("toast-container");
+  if (!container) {
+    container = document.createElement("div");
+    container.id = "toast-container";
+    container.style.cssText = "position:fixed; top:20px; left:50%; transform:translateX(-50%); z-index:999999; display:flex; flex-direction:column; gap:10px; pointer-events:none;";
+    document.body.appendChild(container);
+  }
+  
+  const textMsg = msg?.toString() || "";
+  const isError = textMsg.toLowerCase().includes("lỗi") || textMsg.toLowerCase().includes("không") || textMsg.includes("❌");
+  const isSuccess = textMsg.includes("✅") || textMsg.includes("🎉");
+  
+  let bgGradient = "linear-gradient(135deg, #1976d2, #0d47a1)";
+  let borderLeft = "#64b5f6";
+  
+  if (isError) {
+    bgGradient = "linear-gradient(135deg, #d32f2f, #b71c1c)";
+    borderLeft = "#ff5252";
+  } else if (isSuccess) {
+    bgGradient = "linear-gradient(135deg, #2e7d32, #1b5e20)";
+    borderLeft = "#69f0ae";
+  }
+  
+  const toast = document.createElement("div");
+  toast.style.cssText = `
+    min-width: 320px;
+    padding: 16px 20px;
+    background: ${bgGradient};
+    color: white;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    font-size: 15px;
+    font-weight: 600;
+    border-radius: 8px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+    border: 2px solid ${borderLeft};
+    opacity: 0;
+    transform: translateY(-20px);
+    transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    text-align: center;
+    text-shadow: 0 1px 2px rgba(0,0,0,0.8);
+  `;
+  toast.innerHTML = textMsg.replace(/\n/g, '<br>');
+  
+  container.appendChild(toast);
+  
+  requestAnimationFrame(() => {
+    toast.style.opacity = "1";
+    toast.style.transform = "translateY(0)";
+  });
+  
+  setTimeout(() => {
+    toast.style.opacity = "0";
+    toast.style.transform = "translateY(-20px)";
+    setTimeout(() => toast.remove(), 300);
+  }, 3500);
+};
+// ----------------------------------------
 
 async function main() {
   try {
@@ -43,8 +104,8 @@ async function main() {
     const lobby = new LobbyScreen(finalUserData, network);
     console.log("[MAIN] Lobby đã khởi tạo, chờ XUẤT KÍCH...");
     
-    const { name: finalName, tankType, gameMode } = await lobby.waitForStart();
-    console.log("[MAIN] XUẤT KÍCH thành công!", { finalName, tankType, gameMode });
+    const { name: finalName, tankType, gameMode, isCreate, roomId } = await lobby.waitForStart();
+    console.log("[MAIN] XUẤT KÍCH thành công!", { finalName, tankType, gameMode, isCreate, roomId });
     
     // Ngắt lobby room
     network.disconnect();
@@ -66,9 +127,56 @@ async function main() {
     const renderer = new Renderer(canvas);
     const chatBox = new ChatBox();
 
-    const room = await network.joinBattle(playerName, tankType, gameMode);
+    let room: import("colyseus.js").Room;
+    if (isCreate) {
+       room = await network.createBattleRoom(playerName, gameMode, tankType);
+    } else if (roomId) {
+       room = await network.joinBattleById(roomId, playerName, tankType);
+    } else {
+       // Dự phòng rủi ro tìm nhanh (fallback)
+       room = await network.joinBattle(playerName, tankType, gameMode);
+    }
+
+    // Hiển thị Waiting Room nếu Server đang chờ
+    if (room.state.status === "waiting") {
+        UIModals.get().openWaitingRoom(room);
+    }
 
     chatBox.setOnSend((msg) => room.send("chat", { message: msg }));
+
+    room.onMessage("match_end", async (data) => {
+      // Dừng vòng lặp vẽ tạm thời hoặc vẽ đè lên
+      if (!isGuest && finalUserData) {
+        try {
+          const res = await fetch("http://localhost:2567/api/inventory/match-result", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              username: finalUserData.username,
+              gameMode: data.gameMode,
+              kills: data.kills,
+              isVictory: data.isVictory,
+              wavesCompleted: data.wavesCompleted
+            })
+          });
+          const result = await res.json();
+          if (result.success) {
+            // Cập nhật localUserData
+            Object.assign(finalUserData, result.updatedUser);
+            localStorage.setItem("bangbang_user_data", JSON.stringify(finalUserData));
+            
+            // Hiện Popup thông báo phần thưởng
+            UIModals.get().openMatchSummary(data, result);
+          }
+        } catch (e) {
+          console.error("Match result sync error", e);
+        }
+      } else {
+        // GUEST: Just show frontend summary without syncing
+        UIModals.get().openMatchSummary(data, null);
+      }
+    });
+
 
     if (!isGuest && finalUserData) {
       chatBox.addSystemMessage(`${finalUserData.displayName} — Lv.${finalUserData.level} ${finalUserData.rank} | 💰${finalUserData.coins} | ${finalUserData.ownedTanks.length} tanks`);
@@ -114,6 +222,16 @@ async function main() {
       room.state.obstacles.forEach((obs: any) => {
         renderer.drawObstacle(obs.x, obs.y, obs.width, obs.height, obs.obstacleType, obs.hp);
       });
+
+      if (room.state.gameMode === "capture") {
+        renderer.drawCaptureZone(
+          room.state.captureZoneX, 
+          room.state.captureZoneY, 
+          room.state.captureZoneRadius, 
+          room.state.captureZoneTeam, 
+          room.state.captureProgress
+        );
+      }
 
       room.state.bosses?.forEach((boss: any) => {
         if (boss.hp > 0) renderer.drawBoss(boss.x, boss.y, boss.width, boss.hp, boss.maxHp);
@@ -329,7 +447,7 @@ async function main() {
         ctx.restore();
       }
 
-      if (room.state.gameMode === "team") {
+      if (room.state.gameMode === "team" || room.state.gameMode === "capture") {
         const ctx = canvas.getContext("2d")!;
         ctx.save();
         
@@ -351,10 +469,10 @@ async function main() {
         ctx.font = "900 24px 'Segoe UI'"; ctx.textAlign = "center";
         
         ctx.fillStyle = "#ff5252"; 
-        ctx.fillText(String(room.state.redScore), canvas.width/2 - 60, 38);
+        ctx.fillText(Math.floor(room.state.redScore).toString(), canvas.width/2 - 60, 38);
         
         ctx.fillStyle = "#4fc3f7"; 
-        ctx.fillText(String(room.state.blueScore), canvas.width/2 + 60, 38);
+        ctx.fillText(Math.floor(room.state.blueScore).toString(), canvas.width/2 + 60, 38);
         
         // Thời gian & Overtime
         const ms = room.state.matchTimeLeft;

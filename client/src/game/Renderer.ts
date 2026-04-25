@@ -223,12 +223,16 @@ export class Renderer {
     return { body: "#3f51b5", turret: "#283593", accent: "#7986cb", glow: "#7986cb" };
   }
 
+  private readonly GAME_MAP_BG: HTMLImageElement = (() => {
+    const img = new Image();
+    img.src = "/assets/netzone_music/images/map1.jpg";
+    return img;
+  })();
+
   clear() {
     const ctx = this.ctx;
-    const grad = ctx.createLinearGradient(0, 0, 0, this.canvas.height);
-    grad.addColorStop(0, "#0d1117");
-    grad.addColorStop(1, "#161b22");
-    ctx.fillStyle = grad;
+    // Xóa màu nền xám cũ, giữ màu đen mặc định nếu map chưa load
+    ctx.fillStyle = "#000";
     ctx.fillRect(0, 0, this.canvas.width, this.canvas.height);
   }
 
@@ -236,7 +240,74 @@ export class Renderer {
   beginWorldDraw() {
     this.ctx.save();
     this.ctx.translate(-this.cameraX, -this.cameraY);
-    this.drawGrid();
+    
+    // Render Map Ảnh Bản Gốc
+    if (this.GAME_MAP_BG.complete && this.GAME_MAP_BG.naturalWidth > 0) {
+      this.ctx.drawImage(this.GAME_MAP_BG, 0, 0, this.mapWidth, this.mapHeight);
+    } else {
+      this.drawGrid();
+    }
+  }
+
+  drawCaptureZone(x: number, y: number, radius: number, team: string, progress: number) {
+    if (!this.isVisible(x, y, radius)) return;
+    const ctx = this.ctx;
+    
+    ctx.save();
+    ctx.globalAlpha = 0.5 + Math.sin(Date.now() / 300) * 0.2;
+    
+    let baseColor = "rgba(255, 255, 255, 0.2)";
+    let progressColor = "rgba(255, 255, 255, 0.8)";
+
+    if (team === "red") {
+      baseColor = "rgba(244, 67, 54, 0.2)";
+      progressColor = "rgba(244, 67, 54, 0.8)";
+    } else if (team === "blue") {
+      baseColor = "rgba(33, 150, 243, 0.2)";
+      progressColor = "rgba(33, 150, 243, 0.8)";
+    }
+
+    // Outer Circle (Base)
+    ctx.beginPath();
+    ctx.arc(x, y, radius, 0, Math.PI * 2);
+    ctx.fillStyle = baseColor;
+    ctx.fill();
+    ctx.lineWidth = 4;
+    ctx.strokeStyle = progressColor;
+    ctx.stroke();
+
+    // Inner Circle (Progress)
+    ctx.beginPath();
+    ctx.arc(x, y, radius * (progress / 100), 0, Math.PI * 2);
+    ctx.fillStyle = progressColor;
+    ctx.fill();
+    
+    // Core Radar Sweep
+    const radarAngle = (Date.now() / 500) % (Math.PI * 2);
+    ctx.beginPath();
+    ctx.moveTo(x, y);
+    ctx.arc(x, y, radius, radarAngle, radarAngle + Math.PI / 4);
+    ctx.lineTo(x, y);
+    ctx.fillStyle = "rgba(255, 255, 255, 0.3)";
+    ctx.fill();
+
+    ctx.restore();
+
+    // Dòng chữ báo hiệu
+    ctx.save();
+    ctx.fillStyle = "#fff";
+    ctx.font = "bold 20px 'Segoe UI'";
+    ctx.textAlign = "center";
+    ctx.shadowColor = "#000";
+    ctx.shadowBlur = 4;
+    let txt = "CỨ ĐIỂM TRUNG TÂM";
+    if (progress > 0) {
+      if (team === "red") txt = `ĐỘI ĐỎ ĐANG CHIẾM ${progress.toFixed(0)}%`;
+      if (team === "blue") txt = `ĐỘI XANH ĐANG CHIẾM ${progress.toFixed(0)}%`;
+      if (progress >= 100) txt = team === "red" ? "CỨ ĐIỂM CỦA ĐỘI ĐỎ" : "CỨ ĐIỂM CỦA ĐỘI XANH";
+    }
+    ctx.fillText(txt, x, y - radius - 15);
+    ctx.restore();
   }
 
   /** Kết thúc vẽ world */

@@ -77,6 +77,10 @@ class JsonDatabase {
 
   // === USER OPERATIONS ===
 
+  getAllUsers(): UserRecord[] {
+    return this.data.users;
+  }
+
   findUserByUsername(username: string): UserRecord | undefined {
     return this.data.users.find(u => u.username.toLowerCase() === username.toLowerCase());
   }

@@ -10,6 +10,15 @@ export class UIModals {
     this.container = document.createElement("div");
     this.container.id = "ui-modals-layer";
     this.container.style.display = "none";
+    
+    // Đóng popup khi click ra bảng mờ bên ngoài
+    this.container.addEventListener("mousedown", (e) => {
+      const target = e.target as HTMLElement;
+      if (target.classList.contains("modal-overlay")) {
+        this.close();
+      }
+    });
+
     document.body.appendChild(this.container);
     this.applyStyles();
   }
@@ -24,6 +33,9 @@ export class UIModals {
     { id: "egg_blackpanther", tab: "do_cu", name: "Trứng Black Panther", desc: "Mở nhận Mảnh BP, Thủy Tinh, Thạch Anh. Thu thập 100 mảnh = nhận Tank!", price: 99, currency: "xu", badge: "SALE", timer: "Còn lại 3 Ngày", icon: "🥚", image: "/assets/BlackPantherbg.png", rarity: "orange", salePrice: 199 },
     { id: "egg_kurumi", tab: "do_cu", name: "Trứng Kurumi", desc: "Mở nhận Mảnh Kurumi, Thủy Tinh, Thạch Anh. Thu thập 100 mảnh = nhận Tank!", price: 99, currency: "xu", badge: "HOT", timer: "Còn lại 3 Ngày", icon: "🥚", image: "/assets/Kurumi.png", rarity: "orange" },
     { id: "egg_naruto", tab: "do_cu", name: "Trứng Naruto", desc: "Mở nhận Mảnh Naruto, Thủy Tinh, Thạch Anh. Thu thập 100 mảnh = nhận Tank Cửu Vĩ!", price: 99, currency: "xu", badge: "NEW", timer: "Còn lại 3 Ngày", icon: "🥚", image: "/assets/Naruto.png", rarity: "orange" },
+    { id: "egg_trieuvan", tab: "do_cu", name: "Trứng Triệu Vân", desc: "Mở nhận Mảnh Triệu Vân, Thủy Tinh, Thạch Anh. Cần 100 mảnh ghép Tank!", price: 99, currency: "xu", badge: "", timer: "Thường xuyên", icon: "🥚", image: "/assets/Trieuvan.png", rarity: "blue" },
+    { id: "egg_phuonghoanglua", tab: "do_cu", name: "Trứng Phượng Hoàng", desc: "Mở nhận Mảnh Phượng Hoàng Lửa. Thu thập đủ 100 mảnh để hồi sinh Phượng Hoàng!", price: 109, currency: "xu", badge: "HOT", timer: "Limited", icon: "🥚", image: "/assets/Phuonghoanglua.png", rarity: "orange" },
+    { id: "egg_lubo", tab: "do_cu", name: "Trứng Lữ Bố", desc: "Mở ra Mảnh Lữ Bố - Chiến Thần Vô Song. Tỷ lệ rơi Tank 1%!", price: 129, currency: "xu", badge: "RARE", timer: "Chỉ hôm nay", icon: "🥚", image: "/assets/Lubo.png", rarity: "purple" },
     // Tab: tank
     { id: "tank_kurumi", tab: "tank", name: "Tank Kurumi", desc: "Thao túng thời gian, triệu hồi phân thân ảnh ảo", price: 3500, currency: "xu", badge: "HOT", timer: "", icon: "⏳", rarity: "orange", image: "/assets/Kurumi.png" },
     { id: "tank_naruto", tab: "tank", name: "Tank Cửu Vĩ Naruto", desc: "Ninja huyền thoại. Mượn sức mạnh Cửu Vĩ vĩ thú.", price: 4500, currency: "xu", badge: "HOT", timer: "", icon: "🦊", rarity: "orange", image: "/assets/Naruto.png" },
@@ -145,73 +157,108 @@ export class UIModals {
         <span class="sp-page-v2 ${i+1===currentPage?'active':''}" data-p="${i+1}">${i+1}</span>
       `).join("");
 
-      this.container.innerHTML = `
-        <div class="modal-overlay">
-          <div class="sp-box-v2">
-            <button class="sp-close-v2">✖</button>
-            <div class="sp-header-tab">SHOP</div>
-            
-            <div class="sp-main-v2">
-              <!-- LEFT EXPERT PANEL — Giống BangBang gốc -->
-              <div class="sp-left-v2">
-                <!-- Level badge góc trên trái -->
-                <div class="sp-lv-badge">
-                  <span class="sp-lv-num">${level}</span>
-                </div>
-                <!-- Tên nhân vật -->
-                <div class="sp-char-name">${displayName}</div>
+      const isInitial = !this.container.querySelector(".sp-box-v2");
 
-                <!-- Avatar nhân vật -->
-                <div class="sp-avatar-wrap">
-                  <img src="/assets/avt_default.png" class="sp-avatar-img" />
-                  <div class="sp-vip-tag">VIP ${Math.min(10, Math.max(1, Math.floor(level / 3) + 1))}</div>
-                </div>
-
-                <!-- Tiền tệ -->
-                <div class="sp-l-currencies">
-                  <div class="sp-curr-row"><span class="sp-c-icon">Xu</span><span class="sp-c-val">${coins.toLocaleString()}</span></div>
-                  <div class="sp-curr-row"><span class="sp-c-icon">Xu Kh...</span><span class="sp-c-val">${diamonds.toLocaleString()}</span></div>
-                  <div class="sp-curr-row"><span class="sp-c-icon">Bạc</span><span class="sp-c-val">${silver.toLocaleString()}</span></div>
-                </div>
-
-                <button class="sp-btn-nap sp-recharge-btn">💰 TỚ MUỐN NẠP TIỀN</button>
-                <div class="sp-l-actions">
-                  <button class="sp-btn-kho sp-kho-btn">💎 KHO</button>
-                </div>
-              </div>
-
-              <!-- RIGHT PANEL -->
-              <div class="sp-right-v2">
-                <!-- Main Category Tabs -->
-                <div class="sp-rtabs-v2">${tabsHTML.replace(/sp-tab/g, 'sp-rtab-v2')}</div>
-                
-                <!-- Inner Blue Border Area -->
-                <div class="sp-inner-v2">
-                  <div class="sp-subtabs-v2">
-                    <div class="sp-subtab-v2 ${subTab==='all'?'active':''}" data-sub="all">Toàn bộ</div>
-                    <div class="sp-subtab-v2 ${subTab==='sale'?'active':''}" data-sub="sale">SALE</div>
-                    <div class="sp-subtab-v2 ${subTab==='xu_khoa'?'active':''}" data-sub="xu_khoa">Xu Khóa</div>
+      if (isInitial) {
+        this.container.innerHTML = `
+          <div class="modal-overlay">
+            <div class="sp-box-v2">
+              <button class="sp-close-v2">✖</button>
+              <div class="sp-header-tab">SHOP</div>
+              
+              <div class="sp-main-v2">
+                <!-- LEFT EXPERT PANEL — Giống BangBang gốc -->
+                <div class="sp-left-v2">
+                  <!-- Level badge góc trên trái -->
+                  <div class="sp-lv-badge">
+                    <span class="sp-lv-num">${level}</span>
                   </div>
+                  <!-- Tên nhân vật -->
+                  <div class="sp-char-name">${displayName}</div>
+
+                  <!-- Avatar nhân vật -->
+                  <div class="sp-avatar-wrap">
+                    <img src="/assets/avt_default.png" class="sp-avatar-img" />
+                    <div class="sp-vip-tag">VIP ${Math.min(10, Math.max(1, Math.floor(level / 3) + 1))}</div>
+                  </div>
+
+                  <!-- Tiền tệ -->
+                  <div class="sp-l-currencies">
+                    <div class="sp-curr-row"><span class="sp-c-icon">Xu</span><span class="sp-c-val">${coins.toLocaleString()}</span></div>
+                    <div class="sp-curr-row"><span class="sp-c-icon">Xu Kh...</span><span class="sp-c-val">${diamonds.toLocaleString()}</span></div>
+                    <div class="sp-curr-row"><span class="sp-c-icon">Bạc</span><span class="sp-c-val">${silver.toLocaleString()}</span></div>
+                  </div>
+
+                  <button class="sp-btn-nap sp-recharge-btn">💰 TỚ MUỐN NẠP TIỀN</button>
+                  <div class="sp-l-actions">
+                    <button class="sp-btn-kho sp-kho-btn">💎 KHO</button>
+                  </div>
+                </div>
+
+                <!-- RIGHT PANEL -->
+                <div class="sp-right-v2">
+                  <!-- Main Category Tabs -->
+                  <div class="sp-rtabs-v2">${tabsHTML.replace(/sp-tab/g, 'sp-rtab-v2')}</div>
                   
-                  <div class="sp-grid-v2">${itemsHTML}</div>
-                  
-                  <div class="sp-pagination-v2">
-                    <button class="sp-arrow-v2" data-dir="prev">◀</button>
-                    ${pages}
-                    <button class="sp-arrow-v2" data-dir="next">▶</button>
+                  <!-- Inner Blue Border Area -->
+                  <div class="sp-inner-v2">
+                    <div class="sp-subtabs-v2">
+                      <div class="sp-subtab-v2 ${subTab==='all'?'active':''}" data-sub="all">Toàn bộ</div>
+                      <div class="sp-subtab-v2 ${subTab==='sale'?'active':''}" data-sub="sale">SALE</div>
+                      <div class="sp-subtab-v2 ${subTab==='xu_khoa'?'active':''}" data-sub="xu_khoa">Xu Khóa</div>
+                    </div>
+                    
+                    <div class="sp-grid-v2">${itemsHTML}</div>
+                    
+                    <div class="sp-pagination-v2">
+                      <button class="sp-arrow-v2" data-dir="prev">◀</button>
+                      ${pages}
+                      <button class="sp-arrow-v2" data-dir="next">▶</button>
+                    </div>
                   </div>
                 </div>
               </div>
             </div>
           </div>
-        </div>
-      `;
+        `;
+        this.container.style.display = "block";
+      } else {
+        const rtabsOpts = this.container.querySelector(".sp-rtabs-v2");
+        if (rtabsOpts) rtabsOpts.innerHTML = tabsHTML.replace(/sp-tab/g, 'sp-rtab-v2');
+        const subTabsOpts = this.container.querySelector(".sp-subtabs-v2");
+        if (subTabsOpts) {
+          subTabsOpts.innerHTML = `
+                      <div class="sp-subtab-v2 ${subTab==='all'?'active':''}" data-sub="all">Toàn bộ</div>
+                      <div class="sp-subtab-v2 ${subTab==='sale'?'active':''}" data-sub="sale">SALE</div>
+                      <div class="sp-subtab-v2 ${subTab==='xu_khoa'?'active':''}" data-sub="xu_khoa">Xu Khóa</div>
+          `;
+        }
+        const gridOpts = this.container.querySelector(".sp-grid-v2");
+        if (gridOpts) gridOpts.innerHTML = itemsHTML;
+        const pagOpts = this.container.querySelector(".sp-pagination-v2");
+        if (pagOpts) {
+          pagOpts.innerHTML = `
+                      <button class="sp-arrow-v2" data-dir="prev">◀</button>
+                      ${pages}
+                      <button class="sp-arrow-v2" data-dir="next">▶</button>
+          `;
+        }
+      }
 
-      this.container.style.display = "block";
 
+      // === BIND STATIC EVENTS ONCE ===
+      if (isInitial) {
+        this.container.querySelector(".sp-close-v2")?.addEventListener("click", () => this.close());
+        this.container.querySelector(".sp-recharge-btn")?.addEventListener("click", () => {
+          alert("Liên hệ admin để nạp tiền!");
+        });
+        this.container.querySelector(".sp-kho-btn")?.addEventListener("click", () => {
+          this.close();
+          this.openInventory(userData);
+        });
+      }
 
-      // === BIND EVENTS ===
-      this.container.querySelector(".sp-close-v2")?.addEventListener("click", () => this.close());
+      // === BIND DYNAMIC EVENTS EVERY RENDER ===
 
       this.container.querySelectorAll(".sp-rtab-v2").forEach(tab => {
         tab.addEventListener("click", () => {
@@ -346,21 +393,12 @@ export class UIModals {
         });
       });
 
-      this.container.querySelectorAll(".sp-btn-gift").forEach(btn => {
+      this.container.querySelectorAll(".sp-btn-gift-v2").forEach(btn => {
         btn.addEventListener("click", (e) => {
           const id = (e.currentTarget as HTMLElement).getAttribute("data-id")!;
           const item = this.ITEM_CATALOG.find(i => i.id === id);
           alert(`🎁 Tặng "${item?.name}" cho bạn bè đang phát triển!`);
         });
-      });
-
-      this.container.querySelector(".sp-recharge-btn")?.addEventListener("click", () => {
-        alert("Liên hệ admin để nạp tiền!");
-      });
-
-      this.container.querySelector(".sp-kho-btn")?.addEventListener("click", () => {
-        this.close();
-        this.openInventory(userData);
       });
     };
 
@@ -456,91 +494,114 @@ export class UIModals {
         }
       }
 
-      this.container.innerHTML = `
-        <div class="modal-overlay">
-          <div class="inv-box-v2">
-            <!-- Header title badge -->
-            <div class="inv-title-badge-v2">KHO</div>
-            <button class="inv-close-btn-v2 modal-close">✖</button>
-            
-            <div class="inv-main-v2">
-              <!-- Cột bên trái: Chi tiết nhân vật -->
-              <div class="inv-left-v2">
-                <div class="inv-char-top-v2">
-                  <div class="inv-brand-level"></div>
-                  <div class="inv-char-name-v2">${displayName}</div>
-                  <div class="inv-vip-v2">VIP ${Math.min(10, Math.max(1, Math.floor(level / 3) + 1))}</div>
-                </div>
-                
-                <div class="inv-avatar-v2">
-                  <img src="/assets/avt_default.png" onerror="this.style.display='none'" />
-                </div>
-                
-                <div class="inv-exp-row-v2">
-                  <span class="inv-exp-lbl">EXP</span>
-                  <div class="inv-exp-bar-v2">
-                    <div class="inv-exp-fill-v2" style="width:${Math.min(100, (exp / (level * 100)) * 100)}%"></div>
-                    <span class="inv-exp-data-v2">${exp}/${level * 100}</span>
-                  </div>
-                </div>
-                
-                <div class="inv-stats-v2">
-                  <div class="inv-stat-row-v2"><span class="inv-sl-lbl">VÀO GUILD</span><span class="inv-sl-val">Chưa có</span></div>
-                  <div class="inv-stat-row-v2"><span class="inv-sl-lbl">THẮNG</span><span class="inv-sl-val">17223</span></div>
-                  <div class="inv-stat-row-v2"><span class="inv-sl-lbl">CHẠY</span><span class="inv-sl-val">2%</span></div>
-                  <div class="inv-stat-row-v2"><span class="inv-sl-lbl">XH NGÀY</span><span class="inv-sl-val">Giải Team: 0</span></div>
-                </div>
-              </div>
+      const isInitial = !this.container.querySelector(".inv-box-v2");
 
-              <!-- Cột bên phải: Tabs & Grid & Footer -->
-              <div class="inv-right-v2">
-                <div class="inv-tabs-v2">
-                  ${tabsHTML}
-                </div>
-                
-                <div class="inv-grid-wrap-v2">
-                  <div class="inv-items-grid-v2">
-                    ${gridCells.join("")}
-                  </div>
-                </div>
-                
-                <div class="inv-footer-v2">
-                  <div class="inv-wallet-v2">
-                    <div class="inv-curr-v2"><span class="ic-xu"></span> Xu: <span class="val">${coins.toLocaleString()}</span></div>
-                    <div class="inv-curr-v2"><span class="ic-xukhoa"></span> Xu khóa: <span class="val">${diamonds.toLocaleString()}</span></div>
-                    <div class="inv-curr-v2"><span class="ic-bac"></span> Bạc: <span class="val">${silver.toLocaleString()}</span></div>
+      if (isInitial || isOpeningBox) {
+        this.container.innerHTML = `
+          <div class="modal-overlay">
+            <div class="inv-box-v2">
+              <div class="inv-title-badge-v2">KHO</div>
+              <button class="inv-close-btn-v2 modal-close sp-close-v2">✖</button>
+              
+              <div class="inv-main-v2">
+                <div class="inv-left-v2">
+                  <div class="inv-char-top-v2">
+                    <div class="inv-brand-level"></div>
+                    <div class="inv-char-name-v2">${displayName}</div>
+                    <div class="inv-vip-v2">VIP ${Math.min(10, Math.max(1, Math.floor(level / 3) + 1))}</div>
                   </div>
                   
-                  <div class="inv-paginator-v2">
-                    <button class="inv-p-btn" data-dir="prev">◀</button>
-                    <div class="inv-p-text">${currentPage}/${totalPages}</div>
-                    <button class="inv-p-btn" data-dir="next">▶</button>
+                  <div class="inv-avatar-v2">
+                    <img src="/assets/avt_default.png" onerror="this.style.display='none'" />
                   </div>
-
-                  <div class="inv-actions-v2">
-                    <div style="position: absolute; right: 290px; bottom: 8px;">
-                      <button class="btn-mo-het-v2">MỞ HẾT</button>
+                  
+                  <div class="inv-exp-row-v2">
+                    <span class="inv-exp-lbl">EXP</span>
+                    <div class="inv-exp-bar-v2">
+                      <div class="inv-exp-fill-v2" style="width:${Math.min(100, (exp / (level * 100)) * 100)}%"></div>
+                      <span class="inv-exp-data-v2">${exp}/${level * 100}</span>
                     </div>
-                    <button class="btn-sap-xep-v2">SẮP XẾP TÚI</button>
-                    <button class="btn-ban-vp-v2">BÁN VP</button>
-                    <button class="btn-den-shop-v2">ĐẾN SHOP</button>
+                  </div>
+                  
+                  <div class="inv-stats-v2">
+                    <div class="inv-stat-row-v2"><span class="inv-sl-lbl">VÀO GUILD</span><span class="inv-sl-val">Chưa có</span></div>
+                    <div class="inv-stat-row-v2"><span class="inv-sl-lbl">THẮNG</span><span class="inv-sl-val">17223</span></div>
+                    <div class="inv-stat-row-v2"><span class="inv-sl-lbl">CHẠY</span><span class="inv-sl-val">2%</span></div>
+                    <div class="inv-stat-row-v2"><span class="inv-sl-lbl">XH NGÀY</span><span class="inv-sl-val">Giải Team: 0</span></div>
+                  </div>
+                </div>
+
+                <div class="inv-right-v2">
+                  <div class="inv-tabs-v2">
+                    ${tabsHTML}
+                  </div>
+                  
+                  <div class="inv-grid-wrap-v2">
+                    <div class="inv-items-grid-v2">
+                      ${gridCells.join("")}
+                    </div>
+                  </div>
+                  
+                  <div class="inv-footer-v2">
+                    <div class="inv-wallet-v2">
+                      <div class="inv-curr-v2"><span class="ic-xu"></span> Xu: <span class="val">${coins.toLocaleString()}</span></div>
+                      <div class="inv-curr-v2"><span class="ic-xukhoa"></span> Xu khóa: <span class="val">${diamonds.toLocaleString()}</span></div>
+                      <div class="inv-curr-v2"><span class="ic-bac"></span> Bạc: <span class="val">${silver.toLocaleString()}</span></div>
+                    </div>
+                    
+                    <div class="inv-paginator-v2">
+                      <button class="inv-p-btn" data-dir="prev">◀</button>
+                      <div class="inv-p-text">${currentPage}/${totalPages}</div>
+                      <button class="inv-p-btn" data-dir="next">▶</button>
+                    </div>
+
+                    <div class="inv-actions-v2">
+                      <div style="position: absolute; right: 290px; bottom: 8px;">
+                        <button class="btn-mo-het-v2">MỞ HẾT</button>
+                      </div>
+                      <button class="btn-sap-xep-v2">SẮP XẾP TÚI</button>
+                      <button class="btn-ban-vp-v2">BÁN VP</button>
+                      <button class="btn-den-shop-v2">ĐẾN SHOP</button>
+                    </div>
                   </div>
                 </div>
               </div>
             </div>
           </div>
-        </div>
-        ${isOpeningBox ? `
-          <div class="bb-reward-popup active">
-            <div class="bb-rp-box shake">🎁</div>
-          </div>
-        ` : ''}
-      `;
-
-      this.container.style.display = "block";
+          ${isOpeningBox ? `
+            <div class="bb-reward-popup active">
+              <div class="bb-rp-box shake">🎁</div>
+            </div>
+          ` : ''}
+        `;
+        this.container.style.display = "block";
+      } else {
+        const tabsOpts = this.container.querySelector(".inv-tabs-v2");
+        if (tabsOpts) tabsOpts.innerHTML = tabsHTML;
+        const gridOpts = this.container.querySelector(".inv-items-grid-v2");
+        if (gridOpts) gridOpts.innerHTML = gridCells.join("");
+        const pagOpts = this.container.querySelector(".inv-paginator-v2");
+        if (pagOpts) {
+          pagOpts.innerHTML = `
+            <button class="inv-p-btn" data-dir="prev">◀</button>
+            <div class="inv-p-text">${currentPage}/${totalPages}</div>
+            <button class="inv-p-btn" data-dir="next">▶</button>
+          `;
+        }
+      }
 
       // EVENTS
-      this.container.querySelector(".sp-close-v2")?.addEventListener("click", () => this.close());
+      if (isInitial || isOpeningBox) {
+        this.container.querySelector(".sp-close-v2")?.addEventListener("click", () => {
+          this.close();
+        });
+        this.container.querySelector(".btn-sap-xep-v2")?.addEventListener("click", () => alert("Đã sắp xếp túi đồ!"));
+        this.container.querySelector(".btn-ban-vp-v2")?.addEventListener("click", () => alert("Tính năng Bán VP sắp ra mắt!"));
+        this.container.querySelector(".btn-den-shop-v2")?.addEventListener("click", () => {
+          this.close();
+          this.openShop(userData);
+        });
+      }
 
       this.container.querySelectorAll(".inv-tab").forEach(tab => {
         tab.addEventListener("click", () => {
@@ -557,9 +618,6 @@ export class UIModals {
           if (dir === "next" && currentPage < totalPages) { currentPage++; render(); }
         });
       });
-
-      this.container.querySelector(".inv-btn-sort")?.addEventListener("click", () => alert("Đã sắp xếp túi đồ!"));
-      this.container.querySelector(".inv-btn-sell")?.addEventListener("click", () => alert("Tính năng Bán VP sắp ra mắt!"));
 
       // Lắng nghe click chọn item
       this.container.querySelectorAll(".inv-cell:not(.empty)").forEach(cell => {
@@ -1042,7 +1100,7 @@ export class UIModals {
     }
 
     // Default levels for slots
-    const equipmentLevel = userData.inventory?.['eq_level'] || { p1: 1, p2: 1, p3: 1, p4: 1, p5: 1 };
+    const equipmentLevel = (userData.inventory?.['eq_level'] as any) || { p1: 1, p2: 1, p3: 1, p4: 1, p5: 1 };
     
     // Nòng, Rada, Động Cơ, Xích, Giáp
     const slots = [
@@ -1057,7 +1115,7 @@ export class UIModals {
 
     const render = () => {
       const activeSlot = slots.find(s => s.id === selectedSlotId)!;
-      const currentLvl = equipmentLevel[selectedSlotId] || 1;
+      const currentLvl = (equipmentLevel as any)[selectedSlotId] || 1;
       const nextLvl = currentLvl + 1;
       const costSilver = currentLvl * 500;
       const costMat = currentLvl * 2;
@@ -1081,73 +1139,139 @@ export class UIModals {
         `;
       });
 
-      this.container.innerHTML = `
-        <div class="modal-overlay popup-top">
-          <div class="modal-box" style="width: 850px; height: 550px; border: 4px solid #b0bec5; background: radial-gradient(circle, #263238 0%, #102027 100%); flex-direction: row; display: flex;">
-            
-            <!-- LEFT PANEL: Danh sách Slot -->
-            <div style="width: 250px; border-right: 2px solid #455a64; padding: 15px; display: flex; flex-direction: column; gap: 10px;">
-               <div style="color: #4fc3f7; font-weight: 900; font-size: 18px; text-shadow: 1px 1px 2px #000; text-align: center; margin-bottom: 10px;">⚒️ TRANG BỊ</div>
-               ${slotsHTML}
-            </div>
+      const isInitial = !this.container.querySelector(".modal-box");
+      if (isInitial) {
+        this.container.innerHTML = `
+          <div class="modal-overlay popup-top">
+            <div class="modal-box" style="width: 850px; height: 550px; border: 4px solid #b0bec5; background: radial-gradient(circle, #263238 0%, #102027 100%); flex-direction: row; display: flex;">
+              
+              <!-- LEFT PANEL: Danh sách Slot -->
+              <div class="forge-left-panel" style="width: 250px; border-right: 2px solid #455a64; padding: 15px; display: flex; flex-direction: column; gap: 10px;">
+                 <div style="color: #4fc3f7; font-weight: 900; font-size: 18px; text-shadow: 1px 1px 2px #000; text-align: center; margin-bottom: 10px;">⚒️ TRANG BỊ</div>
+                 ${slotsHTML}
+              </div>
 
-            <!-- RIGHT PANEL: Chi tiết Cường hóa -->
-            <div style="flex: 1; padding: 20px; display: flex; flex-direction: column; align-items: center; justify-content: space-between; position: relative;">
-               <button class="sp-close-v2" onclick="document.getElementById('ui-modals-layer').style.display='none'" style="position: absolute; right: 10px; top: 10px;">✖</button>
-               
-               <div style="text-align: center;">
-                 <h2 style="color: #fff; text-shadow: 2px 2px 4px #000; margin: 0; font-size: 28px;">${activeSlot.name}</h2>
-                 <p style="color: #e0e0e0; font-style: italic; margin-top: 5px;">Tăng cường khả năng chiến đấu của Tank</p>
-               </div>
-               
-               <!-- Visualization -->
-               <div style="display: flex; align-items: center; justify-content: center; gap: 30px;">
-                  <!-- Current -->
-                  <div style="background: rgba(0,0,0,0.5); border: 2px solid #546e7a; padding: 20px; border-radius: 12px; text-align: center; width: 140px;">
-                     <div style="font-size: 40px; margin-bottom: 10px; filter: drop-shadow(0 0 10px #78909c);">${activeSlot.icon}</div>
-                     <div style="color: #90caf9; font-weight: bold; font-size: 16px;">Cấp ${currentLvl}</div>
-                     <div style="color: #a5d6a7; font-size: 13px; margin-top: 5px;">${activeSlot.bonus} +${currentLvl * 5}%</div>
-                  </div>
-                  
-                  <div style="font-size: 40px; color: #ff9800; animation: pulse 1s infinite alternate;">➡</div>
-                  
-                  <!-- Upgrade -->
-                  <div style="background: rgba(0,0,0,0.5); border: 2px solid #ff9800; padding: 20px; border-radius: 12px; text-align: center; width: 140px; position: relative; overflow: hidden;">
-                     <div style="position: absolute; inset: 0; background: radial-gradient(circle, rgba(255,152,0,0.3) 0%, transparent 70%);"></div>
-                     <div style="font-size: 40px; margin-bottom: 10px; filter: drop-shadow(0 0 15px #ffb300);">${activeSlot.icon}</div>
-                     <div style="color: #ffcc80; font-weight: bold; font-size: 16px;">Cấp ${nextLvl}</div>
-                     <div style="color: #a5d6a7; font-size: 13px; margin-top: 5px;">${activeSlot.bonus} +${nextLvl * 5}%</div>
-                  </div>
-               </div>
-               
-               <!-- Requirement -->
-               <div style="background: #1c313a; width: 100%; border-radius: 10px; padding: 15px; border: 2px solid #37474f;">
-                  <div style="color: #81d4fa; font-weight: bold; margin-bottom: 10px;">Nguyên liệu yêu cầu:</div>
-                  <div style="display: flex; gap: 20px;">
-                     <div style="display: flex; align-items: center; gap: 8px;">
-                        <span style="font-size: 20px;">⚪</span>
-                        <span style="color: ${hasEnoughSilver ? '#fff' : '#f44336'}; font-weight: bold;">
-                           Bạc: ${(userData?.silver || 0).toLocaleString()} / ${costSilver.toLocaleString()}
-                        </span>
-                     </div>
-                     <div style="display: flex; align-items: center; gap: 8px;">
-                        <span style="font-size: 20px;">💠</span>
-                        <span style="color: ${hasEnoughMat ? '#fff' : '#f44336'}; font-weight: bold;">
-                           Mảnh Bạc: ${matCount} / ${costMat}
-                        </span>
-                     </div>
-                  </div>
-               </div>
-               
-               <button id="btn-do-upgrade" style="padding: 12px 60px; background: linear-gradient(180deg, #fbc02d, #f57f17); border: 2px solid #fff; border-radius: 30px; color: #fff; font-size: 20px; font-weight: 900; cursor: ${hasEnoughSilver && hasEnoughMat ? 'pointer' : 'not-allowed'}; opacity: ${hasEnoughSilver && hasEnoughMat ? '1' : '0.5'}; box-shadow: 0 4px 10px rgba(0,0,0,0.5); text-shadow: 1px 1px 2px #000;">
-                 CƯỜNG HÓA
-               </button>
-            </div>
+              <!-- RIGHT PANEL: Chi tiết Cường hóa -->
+              <div class="forge-right-panel" style="flex: 1; padding: 20px; display: flex; flex-direction: column; align-items: center; justify-content: space-between; position: relative;">
+                 <button class="sp-close-v2" onclick="document.getElementById('ui-modals-layer').style.display='none'" style="position: absolute; right: 10px; top: 10px;">✖</button>
+                 
+                 <div style="text-align: center;">
+                   <h2 style="color: #fff; text-shadow: 2px 2px 4px #000; margin: 0; font-size: 28px;">${activeSlot.name}</h2>
+                   <p style="color: #e0e0e0; font-style: italic; margin-top: 5px;">Tăng cường khả năng chiến đấu của Tank</p>
+                 </div>
+                 
+                 <!-- Visualization -->
+                 <div style="display: flex; align-items: center; justify-content: center; gap: 30px;">
+                    <!-- Current -->
+                    <div style="background: rgba(0,0,0,0.5); border: 2px solid #546e7a; padding: 20px; border-radius: 12px; text-align: center; width: 140px;">
+                       <div style="font-size: 40px; margin-bottom: 10px; filter: drop-shadow(0 0 10px #78909c);">${activeSlot.icon}</div>
+                       <div style="color: #90caf9; font-weight: bold; font-size: 16px;">Cấp ${currentLvl}</div>
+                       <div style="color: #a5d6a7; font-size: 13px; margin-top: 5px;">${activeSlot.bonus} +${currentLvl * 5}%</div>
+                    </div>
+                    
+                    <div style="font-size: 40px; color: #ff9800; animation: pulse 1s infinite alternate;">➡</div>
+                    
+                    <!-- Upgrade -->
+                    <div style="background: rgba(0,0,0,0.5); border: 2px solid #ff9800; padding: 20px; border-radius: 12px; text-align: center; width: 140px; position: relative; overflow: hidden;">
+                       <div style="position: absolute; inset: 0; background: radial-gradient(circle, rgba(255,152,0,0.3) 0%, transparent 70%);"></div>
+                       <div style="font-size: 40px; margin-bottom: 10px; filter: drop-shadow(0 0 15px #ffb300);">${activeSlot.icon}</div>
+                       <div style="color: #ffcc80; font-weight: bold; font-size: 16px;">Cấp ${nextLvl}</div>
+                       <div style="color: #a5d6a7; font-size: 13px; margin-top: 5px;">${activeSlot.bonus} +${nextLvl * 5}%</div>
+                    </div>
+                 </div>
+                 
+                 <!-- Requirement -->
+                 <div style="background: #1c313a; width: 100%; border-radius: 10px; padding: 15px; border: 2px solid #37474f;">
+                    <div style="color: #81d4fa; font-weight: bold; margin-bottom: 10px;">Nguyên liệu yêu cầu:</div>
+                    <div style="display: flex; gap: 20px;">
+                       <div style="display: flex; align-items: center; gap: 8px;">
+                          <span style="font-size: 20px;">⚪</span>
+                          <span style="color: ${hasEnoughSilver ? '#fff' : '#f44336'}; font-weight: bold;">
+                             Bạc: ${(userData?.silver || 0).toLocaleString()} / ${costSilver.toLocaleString()}
+                          </span>
+                       </div>
+                       <div style="display: flex; align-items: center; gap: 8px;">
+                          <span style="font-size: 20px;">💠</span>
+                          <span style="color: ${hasEnoughMat ? '#fff' : '#f44336'}; font-weight: bold;">
+                             Mảnh Bạc: ${matCount} / ${costMat}
+                          </span>
+                       </div>
+                    </div>
+                 </div>
+                 
+                 <button id="btn-do-upgrade" style="padding: 12px 60px; background: linear-gradient(180deg, #fbc02d, #f57f17); border: 2px solid #fff; border-radius: 30px; color: #fff; font-size: 20px; font-weight: 900; cursor: ${hasEnoughSilver && hasEnoughMat ? 'pointer' : 'not-allowed'}; opacity: ${hasEnoughSilver && hasEnoughMat ? '1' : '0.5'}; box-shadow: 0 4px 10px rgba(0,0,0,0.5); text-shadow: 1px 1px 2px #000;">
+                   CƯỜNG HÓA
+                 </button>
+              </div>
 
+            </div>
           </div>
-        </div>
-      `;
-      this.container.style.display = "block";
+        `;
+        this.container.style.display = "block";
+      } else {
+        const leftPanel = this.container.querySelector(".forge-left-panel");
+        if (leftPanel) {
+          leftPanel.innerHTML = `
+                 <div style="color: #4fc3f7; font-weight: 900; font-size: 18px; text-shadow: 1px 1px 2px #000; text-align: center; margin-bottom: 10px;">⚒️ TRANG BỊ</div>
+                 ${slotsHTML}
+          `;
+        }
+        
+        const rightPanel = this.container.querySelector(".forge-right-panel");
+        if (rightPanel) {
+          rightPanel.innerHTML = `
+                 <button class="sp-close-v2" onclick="document.getElementById('ui-modals-layer').style.display='none'" style="position: absolute; right: 10px; top: 10px;">✖</button>
+                 
+                 <div style="text-align: center;">
+                   <h2 style="color: #fff; text-shadow: 2px 2px 4px #000; margin: 0; font-size: 28px;">${activeSlot.name}</h2>
+                   <p style="color: #e0e0e0; font-style: italic; margin-top: 5px;">Tăng cường khả năng chiến đấu của Tank</p>
+                 </div>
+                 
+                 <!-- Visualization -->
+                 <div style="display: flex; align-items: center; justify-content: center; gap: 30px;">
+                    <!-- Current -->
+                    <div style="background: rgba(0,0,0,0.5); border: 2px solid #546e7a; padding: 20px; border-radius: 12px; text-align: center; width: 140px;">
+                       <div style="font-size: 40px; margin-bottom: 10px; filter: drop-shadow(0 0 10px #78909c);">${activeSlot.icon}</div>
+                       <div style="color: #90caf9; font-weight: bold; font-size: 16px;">Cấp ${currentLvl}</div>
+                       <div style="color: #a5d6a7; font-size: 13px; margin-top: 5px;">${activeSlot.bonus} +${currentLvl * 5}%</div>
+                    </div>
+                    
+                    <div style="font-size: 40px; color: #ff9800; animation: pulse 1s infinite alternate;">➡</div>
+                    
+                    <!-- Upgrade -->
+                    <div style="background: rgba(0,0,0,0.5); border: 2px solid #ff9800; padding: 20px; border-radius: 12px; text-align: center; width: 140px; position: relative; overflow: hidden;">
+                       <div style="position: absolute; inset: 0; background: radial-gradient(circle, rgba(255,152,0,0.3) 0%, transparent 70%);"></div>
+                       <div style="font-size: 40px; margin-bottom: 10px; filter: drop-shadow(0 0 15px #ffb300);">${activeSlot.icon}</div>
+                       <div style="color: #ffcc80; font-weight: bold; font-size: 16px;">Cấp ${nextLvl}</div>
+                       <div style="color: #a5d6a7; font-size: 13px; margin-top: 5px;">${activeSlot.bonus} +${nextLvl * 5}%</div>
+                    </div>
+                 </div>
+                 
+                 <!-- Requirement -->
+                 <div style="background: #1c313a; width: 100%; border-radius: 10px; padding: 15px; border: 2px solid #37474f;">
+                    <div style="color: #81d4fa; font-weight: bold; margin-bottom: 10px;">Nguyên liệu yêu cầu:</div>
+                    <div style="display: flex; gap: 20px;">
+                       <div style="display: flex; align-items: center; gap: 8px;">
+                          <span style="font-size: 20px;">⚪</span>
+                          <span style="color: ${hasEnoughSilver ? '#fff' : '#f44336'}; font-weight: bold;">
+                             Bạc: ${(userData?.silver || 0).toLocaleString()} / ${costSilver.toLocaleString()}
+                          </span>
+                       </div>
+                       <div style="display: flex; align-items: center; gap: 8px;">
+                          <span style="font-size: 20px;">💠</span>
+                          <span style="color: ${hasEnoughMat ? '#fff' : '#f44336'}; font-weight: bold;">
+                             Mảnh Bạc: ${matCount} / ${costMat}
+                          </span>
+                       </div>
+                    </div>
+                 </div>
+                 
+                 <button id="btn-do-upgrade" style="padding: 12px 60px; background: linear-gradient(180deg, #fbc02d, #f57f17); border: 2px solid #fff; border-radius: 30px; color: #fff; font-size: 20px; font-weight: 900; cursor: ${hasEnoughSilver && hasEnoughMat ? 'pointer' : 'not-allowed'}; opacity: ${hasEnoughSilver && hasEnoughMat ? '1' : '0.5'}; box-shadow: 0 4px 10px rgba(0,0,0,0.5); text-shadow: 1px 1px 2px #000;">
+                   CƯỜNG HÓA
+                 </button>
+          `;
+        }
+      }
 
       // Bind slot clicks
       const slotItems = this.container.querySelectorAll(".f-slot-item");
@@ -1173,9 +1297,9 @@ export class UIModals {
             userData.inventory['mat_bac'] = matCount - costMat;
             
             if (!userData.inventory['eq_level']) {
-               userData.inventory['eq_level'] = { p1:1, p2:1, p3:1, p4:1, p5:1 };
+               (userData.inventory as any)['eq_level'] = { p1:1, p2:1, p3:1, p4:1, p5:1 };
             }
-            userData.inventory['eq_level'][selectedSlotId] = nextLvl;
+            (userData.inventory as any)['eq_level'][selectedSlotId] = nextLvl;
          }
          
          alert(`🎉 Đã nâng cấp ${activeSlot.name} lên Cấp ${nextLvl} thành công!`);
@@ -1266,111 +1390,159 @@ export class UIModals {
         </div>
       `).join("");
 
-      this.container.innerHTML = `
-        <div class="modal-overlay">
-          <div class="modal-box tg-box tg-box-v2">
-            <button class="modal-close tg-close-btn-v2" title="Đóng">✖</button>
-            <div class="tg-title-badge">TANK</div>
-            
-            <div class="tg-body-v2">
-              <!-- TOP MENU -->
-              <div class="tg-topbar-v2">
-                <div class="tg-tabs">
-                  <div class="tg-tab ${filterRole === 'all' ? 'active' : ''}" data-role="all">ALL</div>
-                  <div class="tg-tab ${filterRole === 'dps' ? 'active' : ''}" data-role="dps">DPS</div>
-                  <div class="tg-tab ${filterRole === 'tank' ? 'active' : ''}" data-role="tank">TANK</div>
-                  <div class="tg-tab ${filterRole === 'support' ? 'active' : ''}" data-role="support">HỖ TRỢ</div>
-                </div>
-                
-                <div class="tg-center-title">
-                  <div class="tct-lvl">LV.${userData?.level || 1}</div>
-                  <div class="tct-name">${tank.name}</div>
-                </div>
-                
-                <div class="tg-rtabs">
-                  <div class="tg-rtab">MÔ TẢ</div>
-                  <div class="tg-rtab active">CHI TIẾT</div>
-                </div>
-              </div>
+      const isInitial = !this.container.querySelector(".tg-box-v2");
+
+      if (isInitial) {
+        this.container.innerHTML = `
+          <div class="modal-overlay">
+            <div class="modal-box tg-box tg-box-v2">
+              <button class="modal-close tg-close-btn-v2" title="Đóng">✖</button>
+              <div class="tg-title-badge">TANK</div>
               
-              <!-- 3 COLUMNS -->
-              <div class="tg-main-cols">
-                
-                <!-- LEFT -->
-                <div class="tg-col-left">
-                  <div class="tg-hexagon-grid">
-                    ${tankGridHTML}
+              <div class="tg-body-v2">
+                <!-- TOP MENU -->
+                <div class="tg-topbar-v2">
+                  <div class="tg-tabs">
+                    <div class="tg-tab ${filterRole === 'all' ? 'active' : ''}" data-role="all">ALL</div>
+                    <div class="tg-tab ${filterRole === 'dps' ? 'active' : ''}" data-role="dps">DPS</div>
+                    <div class="tg-tab ${filterRole === 'tank' ? 'active' : ''}" data-role="tank">TANK</div>
+                    <div class="tg-tab ${filterRole === 'support' ? 'active' : ''}" data-role="support">HỖ TRỢ</div>
                   </div>
-                  <div class="tg-pagination">
-                    <span class="tg-pg active">1</span>
-                    <span class="tg-pg">2</span>
-                    <span class="tg-pg">3</span>
-                    <span class="tg-pg">4</span>
-                    <span class="tg-pg-next">➡</span>
+                  
+                  <div class="tg-center-title">
+                    <div class="tct-lvl">LV.${userData?.level || 1}</div>
+                    <div class="tct-name">${tank.name}</div>
+                  </div>
+                  
+                  <div class="tg-rtabs">
+                    <div class="tg-rtab">MÔ TẢ</div>
+                    <div class="tg-rtab active">CHI TIẾT</div>
                   </div>
                 </div>
                 
-                <!-- CENTER -->
-                <div class="tg-col-center">
-                  <div class="tc-top-ammo"></div>
+                <!-- 3 COLUMNS -->
+                <div class="tg-main-cols">
                   
-                  <div class="tc-display-area">
-                    <img class="tc-main-tank" src="${tankImageMap[selectedTankId] || '/assets/BlackPantherbg.png'}" />
-                    <div class="tc-stage-base"></div>
-                    <button class="tg-btn-change tc-btn-vongtang">VÒNG<br/>TĂNG</button>
-                  </div>
-                  
-                  <div class="tc-gem-area">
-                    <div class="tc-gem-title">ĐÁ X. CHUYÊN</div>
-                    <div class="tc-gem-slots">
-                      <div class="tc-slot tc-slot-1"></div>
-                      <div class="tc-slot tc-slot-2"></div>
-                      <div class="tc-slot tc-slot-3"></div>
+                  <!-- LEFT -->
+                  <div class="tg-col-left">
+                    <div class="tg-hexagon-grid">
+                      ${tankGridHTML}
+                    </div>
+                    <div class="tg-pagination">
+                      <span class="tg-pg active">1</span>
+                      <span class="tg-pg">2</span>
+                      <span class="tg-pg">3</span>
+                      <span class="tg-pg">4</span>
+                      <span class="tg-pg-next">➡</span>
                     </div>
                   </div>
                   
-                  <div class="tc-upgrade">
-                    <div class="tc-upg-text">Lv Tank đã có: LV.${userData?.level || 5}</div>
-                    <button class="tg-btn-get tc-btn-updlv">
-                      <span class="lock-icon">🔒</span> NÂNG LV TANK
-                      <span class="red-dot"></span>
-                    </button>
-                  </div>
-                </div>
-                
-                <!-- RIGHT -->
-                <div class="tg-col-right">
-                  <div class="tr-stats-box">
-                    ${statsHTML}
-                    <div class="ts-skin-attr">
-                      <div class="tsa-lbl">Thuộc tính skin</div>
-                      <div class="tsa-val">HP+6% TC+3%</div>
+                  <!-- CENTER -->
+                  <div class="tg-col-center">
+                    <div class="tc-top-ammo"></div>
+                    
+                    <div class="tc-display-area">
+                      <img class="tc-main-tank" src="${tankImageMap[selectedTankId] || '/assets/BlackPantherbg.png'}" />
+                      <div class="tc-stage-base"></div>
+                      <button class="tg-btn-change tc-btn-vongtang">VÒNG<br/>TĂNG</button>
                     </div>
-                  </div>
-                  
-                  <div class="tr-bottom-box">
-                    <div class="tr-hex-preview">
-                      <img src="${tankImageMap[selectedTankId] || '/assets/BlackPantherbg.png'}" onerror="this.style.display='none'">
-                    </div>
-                    <div class="tr-rank-skin">
-                      <div class="tr-ranks-grid">
-                        <div class="tr-rank a">A</div>
-                        <div class="tr-rank s">S</div>
-                        <div class="tr-rank ss">SS</div>
+                    
+                    <div class="tc-gem-area">
+                      <div class="tc-gem-title">ĐÁ X. CHUYÊN</div>
+                      <div class="tc-gem-slots">
+                        <div class="tc-slot tc-slot-1"></div>
+                        <div class="tc-slot tc-slot-2"></div>
+                        <div class="tc-slot tc-slot-3"></div>
                       </div>
-                      <button class="tr-btn-skin">👕 SKIN</button>
+                    </div>
+                    
+                    <div class="tc-upgrade">
+                      <div class="tc-upg-text">Lv Tank đã có: LV.${userData?.level || 5}</div>
+                      <button class="tg-btn-get tc-btn-updlv">
+                        <span class="lock-icon">🔒</span> NÂNG LV TANK
+                        <span class="red-dot"></span>
+                      </button>
                     </div>
                   </div>
-                  <div class="tr-footer-msg">Có 2 skin kích hoạt khung tím</div>
+                  
+                  <!-- RIGHT -->
+                  <div class="tg-col-right">
+                    <div class="tr-stats-box">
+                      ${statsHTML}
+                      <div class="ts-skin-attr">
+                        <div class="tsa-lbl">Thuộc tính skin</div>
+                        <div class="tsa-val">HP+6% TC+3%</div>
+                      </div>
+                    </div>
+                    
+                    <div class="tr-bottom-box">
+                      <div class="tr-hex-preview">
+                        <img src="${tankImageMap[selectedTankId] || '/assets/BlackPantherbg.png'}" onerror="this.style.display='none'">
+                      </div>
+                      <div class="tr-rank-skin">
+                        <div class="tr-ranks-grid">
+                          <div class="tr-rank a">A</div>
+                          <div class="tr-rank s">S</div>
+                          <div class="tr-rank ss">SS</div>
+                        </div>
+                        <button class="tr-btn-skin">👕 SKIN</button>
+                      </div>
+                    </div>
+                    <div class="tr-footer-msg">Có 2 skin kích hoạt khung tím</div>
+                  </div>
+                  
                 </div>
-                
               </div>
             </div>
           </div>
-        </div>
-      `;
-
-      this.container.style.display = "block";
+        `;
+        this.container.style.display = "block";
+      } else {
+        const tabsOpts = this.container.querySelector(".tg-tabs");
+        if (tabsOpts) tabsOpts.innerHTML = `
+                    <div class="tg-tab ${filterRole === 'all' ? 'active' : ''}" data-role="all">ALL</div>
+                    <div class="tg-tab ${filterRole === 'dps' ? 'active' : ''}" data-role="dps">DPS</div>
+                    <div class="tg-tab ${filterRole === 'tank' ? 'active' : ''}" data-role="tank">TANK</div>
+                    <div class="tg-tab ${filterRole === 'support' ? 'active' : ''}" data-role="support">HỖ TRỢ</div>
+        `;
+        const titleOpts = this.container.querySelector(".tg-center-title");
+        if (titleOpts) titleOpts.innerHTML = `
+                    <div class="tct-lvl">LV.${userData?.level || 1}</div>
+                    <div class="tct-name">${tank.name}</div>
+        `;
+        const gridOpts = this.container.querySelector(".tg-hexagon-grid");
+        if (gridOpts) gridOpts.innerHTML = tankGridHTML;
+        
+        const centerOpts = this.container.querySelector(".tc-display-area");
+        if (centerOpts) centerOpts.innerHTML = `
+                      <img class="tc-main-tank" src="${tankImageMap[selectedTankId] || '/assets/BlackPantherbg.png'}" />
+                      <div class="tc-stage-base"></div>
+                      <button class="tg-btn-change tc-btn-vongtang">VÒNG<br/>TĂNG</button>
+        `;
+        
+        const rightOpts = this.container.querySelector(".tr-stats-box");
+        if (rightOpts) rightOpts.innerHTML = `
+                      ${statsHTML}
+                      <div class="ts-skin-attr">
+                        <div class="tsa-lbl">Thuộc tính skin</div>
+                        <div class="tsa-val">HP+6% TC+3%</div>
+                      </div>
+        `;
+        const rightBottomOpts = this.container.querySelector(".tr-bottom-box");
+        if (rightBottomOpts) rightBottomOpts.innerHTML = `
+                      <div class="tr-hex-preview">
+                        <img src="${tankImageMap[selectedTankId] || '/assets/BlackPantherbg.png'}" onerror="this.style.display='none'">
+                      </div>
+                      <div class="tr-rank-skin">
+                        <div class="tr-ranks-grid">
+                          <div class="tr-rank a">A</div>
+                          <div class="tr-rank s">S</div>
+                          <div class="tr-rank ss">SS</div>
+                        </div>
+                        <button class="tr-btn-skin">👕 SKIN</button>
+                      </div>
+        `;
+      }
       this.bindTankGarageEvents(userData, onSelectTank, renderModal);
       this.drawTankPreview(selectedTankId);
     };
@@ -1479,9 +1651,283 @@ export class UIModals {
     }
   }
 
+  /**
+   * MỞ DANH SÁCH PHÒNG (Room List)
+   */
+  public async openRoomList(userData: UserData | null, network: any, onJoinRoom: (roomId: string, pass: string | null) => void, onCreateRoom: (mode: string, pass: string | null) => void) {
+    if (!network) { alert('Mạng chưa kết nối!'); return; }
+    
+    // Fetch rooms initially
+    let rooms: any[] = [];
+    try {
+        const avail = await network.getAvailableRooms();
+        rooms = avail.filter((r: any) => r.name !== 'global_lobby');
+    } catch(e) {
+        console.error(e);
+    }
+    
+    const render = async () => {
+        const isInitial = !this.container.querySelector('.rl-box');
+        
+        let listHTML = '';
+        if (rooms.length === 0) {
+            listHTML = `<div style='color:#fff; text-align:center; padding: 50px 0;'>Không có phòng nào đang mở!</div>`;
+        } else {
+            listHTML = rooms.map(r => {
+                const md = r.metadata || {};
+                const name = md.roomName || `Phòng #${r.roomId.substring(0, 4)}`;
+                const modeStr = (md.gameMode === 'pve') ? 'Kho Báu/PvE' : (md.gameMode === 'boss' ? 'Săn Boss' : 'Tử Chiến');
+                
+                return `
+                    <div class='rl-item' style='display:flex; justify-content:space-between; align-items:center; background: rgba(0,0,0,0.4); border: 2px solid #546e7a; border-radius: 8px; padding: 10px 15px; margin-bottom: 10px;'>
+                        <div style='flex:1'>
+                            <div style='color: #4fc3f7; font-weight: bold; font-size: 16px;'>${name}</div>
+                            <div style='color: #90caf9; font-size: 13px; margin-top: 4px;'>Chế độ: <span style='color:#ffd54f'>${modeStr}</span></div>
+                        </div>
+                        <div style='width: 100px; color: #a5d6a7; font-weight: bold; text-align:center;'>${r.clients}/${r.maxClients}</div>
+                        <button class='rl-btn-join' data-id='${r.roomId}' style='background: #ff9800; border: 2px solid #fff; border-radius: 20px; padding: 5px 20px; color: #fff; font-weight:bold; cursor: pointer;'>VÀO</button>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        if (isInitial) {
+            this.container.innerHTML = `
+                <div class='modal-overlay popup-top'>
+                    <div class='modal-box rl-box' style='width: 750px; height: 500px; border: 4px solid #b0bec5; background: radial-gradient(circle, #263238 0%, #102027 100%); display:flex; flex-direction:column; position:relative;'>
+                        <button class='modal-close rl-close-btn' style='position:absolute; right:15px; top:15px;'>✖</button>
+                        
+                        <!-- Header -->
+                        <div style='padding: 20px; border-bottom: 2px solid #455a64; display:flex; justify-content: space-between; align-items:center;'>
+                            <div style='color: #fff; font-size: 24px; font-weight: 900; text-shadow: 2px 2px 4px #000;'>🏢 SẢNH CHỜ</div>
+                            <div style='display:flex; gap: 10px;'>
+                                <button id='rl-btn-refresh' style='padding: 8px 15px; background: #607d8b; border: 1px solid #fff; border-radius: 5px; color:#fff; cursor:pointer;'>🔄 Làm mới</button>
+                                <button id='rl-btn-create' style='padding: 8px 20px; background: #d32f2f; border: 2px solid #ff5252; border-radius: 5px; color:#fff; font-weight:bold; cursor:pointer;'>➕ TẠO PHÒNG</button>
+                            </div>
+                        </div>
+                        
+                        <!-- List -->
+                        <div class='rl-list-container' style='flex:1; padding: 20px; overflow-y:auto;'>
+                            ${listHTML}
+                        </div>
+                    </div>
+                </div>
+            `;
+            this.container.style.display = 'block';
+
+            // EVENTS (Chỉ gán lần đầu)
+            this.container.querySelector('.rl-close-btn')?.addEventListener('click', () => this.close());
+            
+            this.container.querySelector('#rl-btn-refresh')?.addEventListener('click', async () => {
+                try {
+                    const avail = await network.getAvailableRooms();
+                    rooms = avail.filter((r: any) => r.name !== 'global_lobby');
+                    render();
+                } catch(e) {}
+            });
+
+            this.container.querySelector('#rl-btn-create')?.addEventListener('click', () => {
+                // Mở Create Room Modal
+                const createOverlay = document.createElement('div');
+                createOverlay.className = "modal-overlay cr-overlay";
+                createOverlay.style.zIndex = "10001";
+                createOverlay.innerHTML = `
+                    <div class="modal-box" style="width: 600px; padding: 25px; background: linear-gradient(180deg, #1e293b, #0f172a); border: 3px solid #64748b; border-radius: 12px; display:flex; flex-direction:column; gap:20px;">
+                        <h2 style="color:#60a5fa; margin:0; font-size:24px; text-shadow: 0 2px 4px #000; border-bottom:1px solid #334155; padding-bottom:10px;">THIẾT LẬP PHÒNG CHƠI</h2>
+                        
+                        <div style="display:flex; gap: 15px;">
+                            <!-- Thẻ Tử Chiến -->
+                            <div class="cr-mode-card active" data-mode="team" style="flex:1; border: 2px solid #3b82f6; border-radius: 8px; overflow:hidden; cursor:pointer; position:relative;">
+                                <img src="/assets/netzone_music/images/map1.jpg" style="width:100%; height:100px; object-fit:cover; opacity:0.8;">
+                                <div style="position:absolute; bottom:0; width:100%; padding:8px 0; background:rgba(0,0,0,0.7); color:#fff; text-align:center; font-weight:bold; font-size:14px;">TỬ CHIẾN 5vs5</div>
+                                <div class="cr-radio" style="position:absolute; top:8px; right:8px; width:20px; height:20px; border-radius:50%; border:2px solid #fff; background:#3b82f6;"></div>
+                            </div>
+                            <!-- Thẻ Chiếm Cứ Điểm -->
+                            <div class="cr-mode-card" data-mode="capture" style="flex:1; border: 2px solid #475569; border-radius: 8px; overflow:hidden; cursor:pointer; position:relative;">
+                                <img src="/assets/netzone_music/images/map1.jpg" style="width:100%; height:100px; object-fit:cover; opacity:0.5; filter: hue-rotate(180deg);">
+                                <div style="position:absolute; bottom:0; width:100%; padding:8px 0; background:rgba(0,0,0,0.7); color:#94a3b8; text-align:center; font-weight:bold; font-size:14px;">CHIẾM CỨ ĐIỂM</div>
+                                <div class="cr-radio" style="position:absolute; top:8px; right:8px; width:20px; height:20px; border-radius:50%; border:2px solid #94a3b8; background:transparent;"></div>
+                            </div>
+                            
+                            <!-- Thẻ Kho Báu -->
+                            <div class="cr-mode-card" data-mode="pve" style="flex:1; border: 2px solid #475569; border-radius: 8px; overflow:hidden; cursor:pointer; position:relative;">
+                                <img src="/assets/netzone_music/images/map1.jpg" style="width:100%; height:100px; object-fit:cover; opacity:0.5;">
+                                <div style="position:absolute; bottom:0; width:100%; padding:8px 0; background:rgba(0,0,0,0.7); color:#94a3b8; text-align:center; font-weight:bold; font-size:14px;">KHO BÁU (PvE)</div>
+                                <div class="cr-radio" style="position:absolute; top:8px; right:8px; width:20px; height:20px; border-radius:50%; border:2px solid #94a3b8; background:transparent;"></div>
+                            </div>
+                        </div>
+                        
+                        <div style="display:flex; justify-content:space-between; align-items:center; background: rgba(0,0,0,0.3); padding:10px 15px; border-radius:8px;">
+                            <span style="color:#cbd5e1; font-weight:bold;">Mật khẩu phòng:</span>
+                            <input type="text" id="cr-pass" placeholder="(Bỏ trống nếu không cần)" style="background: rgba(255,255,255,0.1); border: 1px solid #475569; color:#fff; padding:6px 10px; border-radius:4px; outline:none; width:200px;">
+                        </div>
+                        
+                        <div style="display:flex; justify-content:flex-end; gap:10px; margin-top:5px;">
+                            <button id="cr-cancel" style="padding: 10px 20px; background: transparent; border: 2px solid #ef4444; color:#ef4444; border-radius:6px; font-weight:bold; cursor:pointer;">HỦY</button>
+                            <button id="cr-confirm" style="padding: 10px 30px; background: #3b82f6; border: 2px solid #60a5fa; color:#fff; border-radius:6px; font-weight:bold; cursor:pointer; transition:0.2s;">XÁC NHẬN TẠO</button>
+                        </div>
+                    </div>
+                `;
+                this.container.appendChild(createOverlay);
+
+                let selectedMode = 'team';
+                const cards = createOverlay.querySelectorAll('.cr-mode-card');
+                cards.forEach(card => {
+                    card.addEventListener('click', () => {
+                        cards.forEach(c => {
+                            (c as HTMLElement).style.borderColor = '#475569';
+                            (c.querySelector('.cr-radio') as HTMLElement).style.background = 'transparent';
+                            (c.querySelector('.cr-radio') as HTMLElement).style.borderColor = '#94a3b8';
+                            (c.querySelector('img') as HTMLElement).style.opacity = '0.5';
+                            (c.querySelector('div:nth-child(2)') as HTMLElement).style.color = '#94a3b8';
+                        });
+                        (card as HTMLElement).style.borderColor = '#3b82f6';
+                        (card.querySelector('.cr-radio') as HTMLElement).style.background = '#3b82f6';
+                        (card.querySelector('.cr-radio') as HTMLElement).style.borderColor = '#fff';
+                        (card.querySelector('img') as HTMLElement).style.opacity = '0.8';
+                        (card.querySelector('div:nth-child(2)') as HTMLElement).style.color = '#fff';
+                        selectedMode = card.getAttribute('data-mode') || 'team';
+                    });
+                });
+
+                createOverlay.querySelector('#cr-cancel')?.addEventListener('click', () => {
+                    createOverlay.remove();
+                });
+
+                createOverlay.querySelector('#cr-confirm')?.addEventListener('click', () => {
+                    const passInput = createOverlay.querySelector('#cr-pass') as HTMLInputElement;
+                    onCreateRoom(selectedMode, passInput.value.trim() || null);
+                    createOverlay.remove();
+                    this.close();
+                });
+            });
+            
+            this.container.addEventListener('click', (e) => {
+                const target = e.target as HTMLElement;
+                if (target.classList.contains('rl-btn-join')) {
+                    const id = target.getAttribute('data-id');
+                    if (id) {
+                        onJoinRoom(id, null);
+                        this.close();
+                    }
+                }
+            });
+
+        } else {
+            const listContainer = this.container.querySelector('.rl-list-container');
+            if (listContainer) listContainer.innerHTML = listHTML;
+        }
+    };
+    
+    render();
+  }
+
   public close() {
-    this.container.style.display = "none";
-    this.container.innerHTML = "";
+    const overlay = this.container.querySelector('.modal-overlay') as HTMLElement;
+    if (overlay) {
+      overlay.style.opacity = "0";
+      overlay.style.transition = "opacity 0.2s ease";
+      
+      const contentBox = overlay.firstElementChild as HTMLElement;
+      if (contentBox) {
+        contentBox.style.transform = "scale(0.8) translateY(20px)";
+        contentBox.style.opacity = "0";
+        contentBox.style.transition = "all 0.2s ease";
+      }
+      
+      setTimeout(() => {
+        this.container.style.display = "none";
+        this.container.innerHTML = "";
+      }, 200);
+    } else {
+      this.container.style.display = "none";
+      this.container.innerHTML = "";
+    }
+  }
+
+  /**
+   * 🏆 TỔNG KẾT TRẬN ĐẤU (Match Summary & Loot)
+   */
+  public openMatchSummary(gameData: any, result: any) {
+    let dropsHTML = "";
+    if (result && result.earnedDrops) {
+      Object.keys(result.earnedDrops).forEach(item => {
+        const amt = result.earnedDrops[item];
+        const uiItem = this.ITEM_CATALOG.find(i => i.id === item || i.id === `mat_${item}` || i.id === `manh_${item}`);
+        const name = uiItem?.name || item;
+        const img = uiItem?.image || `/assets/item_${item}.png`;
+        dropsHTML += `
+          <div style="display:flex; flex-direction:column; align-items:center; background:rgba(0,0,0,0.4); padding:10px; border-radius:8px; border:1px solid #ffca28; width: 80px;">
+            <img src="${img}" onerror="this.src='/assets/mat_bac.png'" style="width:40px; height:40px; object-fit:contain; filter:drop-shadow(0 0 5px #ffca28);">
+            <div style="font-size:10px; color:#fff; text-align:center; margin-top:5px; height:24px; overflow:hidden;">${name}</div>
+            <div style="font-weight:bold; color:#ffeb3b; font-size:14px; text-shadow:0 1px 2px #000;">+ ${amt}</div>
+          </div>
+        `;
+      });
+    }
+
+    const titleColor = gameData.isVictory ? "#ffd700" : "#ef5350";
+    const titleText = gameData.isVictory ? "🎉 CHIẾN THẮNG" : "💀 THẤT BẠI";
+    const bgGradient = gameData.isVictory ? "linear-gradient(135deg, #1b5e20, #004d40)" : "linear-gradient(135deg, #b71c1c, #4a148c)";
+
+    this.container.innerHTML = `
+      <div class="modal-overlay" style="z-index: 100000;">
+        <div style="width: 600px; background: ${bgGradient}; border: 4px solid ${titleColor}; border-radius: 12px; display:flex; flex-direction:column; padding:0; overflow:hidden; box-shadow: 0 0 30px ${titleColor}; animation: zoomInPopup 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);">
+          
+          <div style="background: rgba(0,0,0,0.5); padding: 20px; text-align:center;">
+            <h1 style="margin:0; font-size: 36px; color: ${titleColor}; text-shadow: 0 4px 6px rgba(0,0,0,0.8);">${titleText}</h1>
+            <div style="color: #cfd8dc; font-size: 14px; margin-top: 5px; text-transform: uppercase;">CHẾ ĐỘ: ${gameData.gameMode === 'pve' ? 'PHỤ BẢN CHIẾN DỊCH' : gameData.gameMode.toUpperCase()}</div>
+          </div>
+
+          <div style="padding: 25px; display:flex; flex-direction:column; gap:20px; align-items:center;">
+            
+            <div style="display:flex; width: 100%; justify-content: space-around; background: rgba(0,0,0,0.3); padding: 15px; border-radius: 8px;">
+              <div style="text-align:center;">
+                <div style="color:#b0bec5; font-size:12px;">DIỆT BỌN MÁY</div>
+                <div style="font-size: 28px; font-weight:900; color:#ff5252;">${gameData.kills} <span style="font-size:16px;">⚔️</span></div>
+              </div>
+              <div style="text-align:center;">
+                <div style="color:#b0bec5; font-size:12px;">TỬ TRẬN</div>
+                <div style="font-size: 28px; font-weight:900; color:#9e9e9e;">${gameData.deaths} <span style="font-size:16px;">💀</span></div>
+              </div>
+              ${gameData.gameMode === 'pve' ? `
+              <div style="text-align:center;">
+                <div style="color:#b0bec5; font-size:12px;">VƯỢT ẢI</div>
+                <div style="font-size: 28px; font-weight:900; color:#4dd0e1;">${gameData.wavesCompleted} <span style="font-size:16px;">🌊</span></div>
+              </div>
+              ` : ''}
+            </div>
+
+            <h3 style="color:#fff; margin:0; font-size:18px; border-bottom: 1px dashed rgba(255,255,255,0.3); padding-bottom: 5px; width:100%; text-align:center;">🎁 CHIẾN LỢI PHẨM ${result?.levelUp ? '<span style="color:#69f0ae; font-size:14px; animation: flash 1s infinite;">(LEVEL UP!)</span>' : ''}</h3>
+            
+            <div style="display:flex; flex-wrap:wrap; justify-content: center; gap:15px; width: 100%;">
+              <!-- EXP -->
+              <div style="display:flex; flex-direction:column; align-items:center; background:rgba(0,0,0,0.4); padding:10px; border-radius:8px; border:1px solid #4caf50; width: 80px;">
+                <div style="font-size:24px; filter:drop-shadow(0 0 5px #4caf50);">🔥</div>
+                <div style="font-size:10px; color:#fff; text-align:center; margin-top:5px; height:24px;">EXP Điểm</div>
+                <div style="font-weight:bold; color:#a5d6a7; font-size:14px;">+ ${result?.earnedExp || 0}</div>
+              </div>
+              <!-- Bạc -->
+              <div style="display:flex; flex-direction:column; align-items:center; background:rgba(0,0,0,0.4); padding:10px; border-radius:8px; border:1px solid #bdbdbd; width: 80px;">
+                <div style="font-size:24px; filter:drop-shadow(0 0 5px #bdbdbd);">⚪</div>
+                <div style="font-size:10px; color:#fff; text-align:center; margin-top:5px; height:24px;">Bạc</div>
+                <div style="font-weight:bold; color:#eeeeee; font-size:14px;">+ ${result?.earnedSilver || 0}</div>
+              </div>
+
+              <!-- Item Drops -->
+              ${dropsHTML}
+              ${!dropsHTML && !result ? '<div style="color:#757575; font-size:12px; margin-top:10px;">Guest không nhận đồ rớt</div>' : ''}
+            </div>
+
+            <button onclick="window.location.reload()" style="margin-top:20px; padding: 15px 40px; font-size: 20px; font-weight: bold; background: linear-gradient(180deg, #ff9800, #f57c00); border: 2px solid #fff; border-radius: 30px; color: #fff; cursor: pointer; text-shadow: 0 2px 2px #000; box-shadow: 0 5px 15px rgba(0,0,0,0.5); transition: all 0.2s;">
+              🔙 VỀ SẢNH
+            </button>
+
+          </div>
+        </div>
+      </div>
+    `;
+    this.container.style.display = "block";
   }
 
   /**
@@ -1682,12 +2128,24 @@ export class UIModals {
         position: absolute; inset: 0; background: rgba(0,0,0,0.8);
         display: flex; justify-content: center; align-items: center;
         backdrop-filter: blur(5px);
+        animation: modalFadeIn 0.25s ease forwards;
+        transform-origin: center center;
       }
+      @keyframes modalFadeIn {
+        from { opacity: 0; }
+        to { opacity: 1; }
+      }
+      @keyframes modalZoomIn {
+        from { transform: scale(0.9) translateY(20px); opacity: 0; }
+        to { transform: scale(1) translateY(0); opacity: 1; }
+      }
+
       .modal-box {
         background: #0d1117; border: 2px solid #CCA142; border-radius: 10px;
         box-shadow: 0 0 50px rgba(204,161,66,0.3);
         width: 800px; height: 600px; display: flex; flex-direction: column;
         position: relative; overflow: hidden;
+        animation: modalZoomIn 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
       }
       
       .modal-close {
@@ -1710,6 +2168,7 @@ export class UIModals {
         box-shadow: inset 0 0 0 2px #fff, 0 10px 40px rgba(0,0,0,0.5);
         position: relative; display: flex; flex-direction: column; overflow: visible;
         padding-top: 10px;
+        animation: modalZoomIn 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
       }
       .sp-close-v2 {
         position: absolute; right: 0px; top: 0px; z-index: 20;
@@ -2280,5 +2739,123 @@ export class UIModals {
       .att-btn:hover { filter: brightness(1.1); transform: scale(1.1); }
     `;
     document.head.appendChild(style);
+  }
+
+  public openWaitingRoom(room: any) {
+      const waitingOverlay = document.createElement('div');
+      waitingOverlay.className = "modal-overlay waiting-overlay";
+      waitingOverlay.style.zIndex = "9999";
+      waitingOverlay.style.background = "url('/assets/netzone_music/images/map1.jpg') center/cover";
+      waitingOverlay.style.display = "flex";
+      waitingOverlay.style.flexDirection = "column";
+
+      // Filter làm mờ map
+      const backdrop = document.createElement('div');
+      backdrop.style.position = "absolute";
+      backdrop.style.inset = "0";
+      backdrop.style.background = "rgba(10, 14, 26, 0.85)";
+      backdrop.style.backdropFilter = "blur(10px)";
+      waitingOverlay.appendChild(backdrop);
+
+      const content = document.createElement('div');
+      content.style.position = "relative";
+      content.style.zIndex = "1";
+      content.style.width = "1200px";
+      content.style.maxWidth = "95vw";
+      content.style.height = "800px";
+      content.style.maxHeight = "95vh";
+      content.style.margin = "auto";
+      content.style.display = "flex";
+      content.style.flexDirection = "column";
+      
+      content.innerHTML = `
+          <div style="text-align:center; padding: 20px;">
+              <h1 style="color:#fcd34d; text-shadow: 0 0 20px #d97706; font-size: 36px; margin-bottom:5px; text-transform:uppercase;">PHÒNG CHỜ - ${room.state.gameMode === 'team' ? 'TỬ CHIẾN 5vs5' : 'HỖN CHIẾN'}</h1>
+              <p style="color:#94a3b8; font-size:16px;">Đợi các người chơi cùng phòng sẵn sàng...</p>
+          </div>
+          
+          <div style="flex:1; display:flex; gap:30px; padding:20px;">
+              <!-- ĐỘI XANH (BLUE) -->
+              <div style="flex:1; background:linear-gradient(180deg, rgba(30,58,138,0.4), rgba(15,23,42,0.8)); border: 2px solid #3b82f6; border-radius:12px; display:flex; flex-direction:column; box-shadow: 0 0 30px rgba(59,130,246,0.3);">
+                  <div style="background:#1e3a8a; padding:15px; text-align:center; border-radius:10px 10px 0 0; font-weight:bold; color:#bfdbfe; font-size:20px; border-bottom:2px solid #3b82f6; text-shadow: 0 2px 4px rgba(0,0,0,0.5);">ĐỘI XANH</div>
+                  <div id="wr-blue-team" style="flex:1; padding:15px; display:flex; flex-direction:column; gap:10px;">
+                      <!-- Slots -->
+                  </div>
+              </div>
+
+              <!-- ĐỘI ĐỎ (RED) -->
+              <div style="flex:1; background:linear-gradient(180deg, rgba(153,27,27,0.4), rgba(15,23,42,0.8)); border: 2px solid #ef4444; border-radius:12px; display:flex; flex-direction:column; box-shadow: 0 0 30px rgba(239,68,68,0.3);">
+                  <div style="background:#7f1d1d; padding:15px; text-align:center; border-radius:10px 10px 0 0; font-weight:bold; color:#fecaca; font-size:20px; border-bottom:2px solid #ef4444; text-shadow: 0 2px 4px rgba(0,0,0,0.5);">ĐỘI ĐỎ</div>
+                  <div id="wr-red-team" style="flex:1; padding:15px; display:flex; flex-direction:column; gap:10px;">
+                      <!-- Slots -->
+                  </div>
+              </div>
+          </div>
+
+          <div style="padding: 20px; text-align:center;">
+              <button id="wr-btn-start" style="padding:15px 80px; font-size:26px; font-weight:bold; font-family:'Baloo 2', cursive; background:linear-gradient(180deg, #f59e0b, #d97706); color:#fff; border:3px solid #fef3c7; border-radius:40px; cursor:pointer; box-shadow:0 0 30px rgba(245,158,11,0.6); transition:transform 0.2s, filter 0.2s;">XUẤT KÍCH</button>
+          </div>
+      `;
+      waitingOverlay.appendChild(content);
+      document.body.appendChild(waitingOverlay);
+
+      const btnStart = waitingOverlay.querySelector('#wr-btn-start') as HTMLButtonElement;
+      btnStart.addEventListener('mouseover', () => { btnStart.style.transform = 'scale(1.05)'; btnStart.style.filter = 'brightness(1.2)'; });
+      btnStart.addEventListener('mouseout', () => { btnStart.style.transform = 'scale(1)'; btnStart.style.filter = 'brightness(1)'; });
+
+      const renderPlayers = () => {
+          const blueContainer = waitingOverlay.querySelector('#wr-blue-team');
+          const redContainer = waitingOverlay.querySelector('#wr-red-team');
+          if(!blueContainer || !redContainer) return;
+          blueContainer.innerHTML = '';
+          redContainer.innerHTML = '';
+
+          const players = Array.from(room.state.players.values()) as any[];
+          const bluePlayers = players.filter(p => p.teamId === 'blue' || p.teamId === ''); // Nếu FFA thì xếp đại bên trái
+          const redPlayers = players.filter(p => p.teamId === 'red');
+
+          const createSlot = (p: any, emptyText: string) => {
+              if (p) {
+                  return `
+                      <div style="background:rgba(255,255,255,0.1); border:1px solid rgba(255,255,255,0.2); border-radius:8px; padding:15px; display:flex; align-items:center; gap:20px; position:relative; overflow:hidden;">
+                          <div style="position:absolute; left:0; top:0; bottom:0; width:6px; background:${p.teamId==='red'?'#ef4444':'#3b82f6'};"></div>
+                          <img src="/assets/netzone_music/images/assets/tank_${p.tankType}.png" style="width:60px; height:60px; object-fit:contain; filter:drop-shadow(0 0 10px ${p.teamId==='red'?'#ef4444':'#3b82f6'});" onerror="this.src='/assets/netzone_music/images/assets/tank_warrior.png'">
+                          <div style="flex:1;">
+                              <div style="font-weight:bold; color:#fff; font-size:20px; text-shadow:0 2px 2px #000;">${p.name}</div>
+                              <div style="color:#cbd5e1; font-size:14px; text-transform:uppercase; font-weight:bold;">Tank: <span style="color:#fbbf24">${p.tankType}</span></div>
+                          </div>
+                      </div>
+                  `;
+              } else {
+                  return `
+                      <div style="background:rgba(0,0,0,0.4); border:2px dashed rgba(255,255,255,0.1); border-radius:8px; padding:15px; display:flex; align-items:center; justify-content:center; height:90px;">
+                          <span style="color:#475569; font-weight:bold; font-size:16px;">${emptyText}</span>
+                      </div>
+                  `;
+              }
+          };
+
+          for(let i=0; i<5; i++) {
+              blueContainer.innerHTML += createSlot(bluePlayers[i], "Đang chờ người tham gia...");
+              redContainer.innerHTML += createSlot(redPlayers[i], "Đang chờ người tham gia...");
+          }
+      };
+
+      renderPlayers();
+
+      room.state.players.onAdd = () => renderPlayers();
+      room.state.players.onRemove = () => renderPlayers();
+      room.state.players.onChange = () => renderPlayers();
+
+      // Lắng nghe tín hiệu Start để tắt UI
+      room.state.listen("status", (newVal: string) => {
+          if (newVal === "playing") {
+              waitingOverlay.remove();
+          }
+      });
+
+      waitingOverlay.querySelector('#wr-btn-start')?.addEventListener('click', () => {
+          room.send('start_game', {});
+      });
   }
 }

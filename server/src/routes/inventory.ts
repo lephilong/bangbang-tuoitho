@@ -77,6 +77,51 @@ const EGG_LOOT_TABLES: Record<string, {
       { id: "thach_anh_mat_troi", name: "Thạch Anh Mặt Trời", icon: "☀️", type: "material", minQty: 50, maxQty: 200, weight: 25 },
       { id: "mat_vang", name: "Mảnh Vàng", icon: "🌟", type: "material", minQty: 30, maxQty: 150, weight: 17 },
     ]
+  },
+  "egg_trieuvan": {
+    tankId: "trieuvan",
+    tankName: "Triệu Vân",
+    tankImage: "/assets/Trieuvan.png",
+    fragmentId: "manh_trieuvan",
+    fragmentName: "Mảnh Triệu Vân",
+    fragmentsNeeded: 100,
+    rewards: [
+      { id: "trieuvan", name: "Tank Triệu Vân", icon: "🐉", type: "tank", minQty: 1, maxQty: 1, weight: 2 },
+      { id: "manh_trieuvan", name: "Mảnh Triệu Vân", icon: "💎", type: "fragment", minQty: 2, maxQty: 5, weight: 32 },
+      { id: "thuy_tinh_moonlight", name: "Thủy Tinh Moonlight", icon: "🌙", type: "material", minQty: 50, maxQty: 200, weight: 25 },
+      { id: "thach_anh_mat_troi", name: "Thạch Anh Mặt Trời", icon: "☀️", type: "material", minQty: 50, maxQty: 200, weight: 25 },
+      { id: "mat_vang", name: "Mảnh Vàng", icon: "🌟", type: "material", minQty: 30, maxQty: 150, weight: 16 },
+    ]
+  },
+  "egg_phuonghoanglua": {
+    tankId: "phuonghoanglua",
+    tankName: "Phượng Hoàng Lửa",
+    tankImage: "/assets/Phuonghoanglua.png",
+    fragmentId: "manh_phuonghoanglua",
+    fragmentName: "Mảnh Phượng Hoàng Lửa",
+    fragmentsNeeded: 100,
+    rewards: [
+      { id: "phuonghoanglua", name: "Tank Phượng Hoàng Lửa", icon: "🔥", type: "tank", minQty: 1, maxQty: 1, weight: 2 },
+      { id: "manh_phuonghoanglua", name: "Mảnh Phượng Hoàng", icon: "💎", type: "fragment", minQty: 2, maxQty: 5, weight: 32 },
+      { id: "thuy_tinh_moonlight", name: "Thủy Tinh Moonlight", icon: "🌙", type: "material", minQty: 50, maxQty: 200, weight: 25 },
+      { id: "thach_anh_mat_troi", name: "Thạch Anh Mặt Trời", icon: "☀️", type: "material", minQty: 50, maxQty: 200, weight: 25 },
+      { id: "mat_vang", name: "Mảnh Vàng", icon: "🌟", type: "material", minQty: 30, maxQty: 150, weight: 16 },
+    ]
+  },
+  "egg_lubo": {
+    tankId: "lubo",
+    tankName: "Lữ Bố",
+    tankImage: "/assets/Lubo.png",
+    fragmentId: "manh_lubo",
+    fragmentName: "Mảnh Lữ Bố",
+    fragmentsNeeded: 100,
+    rewards: [
+      { id: "lubo", name: "Tank Lữ Bố", icon: "⚔️", type: "tank", minQty: 1, maxQty: 1, weight: 1 },
+      { id: "manh_lubo", name: "Mảnh Lữ Bố", icon: "💎", type: "fragment", minQty: 1, maxQty: 3, weight: 31 },
+      { id: "thuy_tinh_moonlight", name: "Thủy Tinh Moonlight", icon: "🌙", type: "material", minQty: 50, maxQty: 200, weight: 27 },
+      { id: "thach_anh_mat_troi", name: "Thạch Anh Mặt Trời", icon: "☀️", type: "material", minQty: 50, maxQty: 200, weight: 25 },
+      { id: "mat_vang", name: "Mảnh Vàng", icon: "🌟", type: "material", minQty: 30, maxQty: 150, weight: 16 },
+    ]
   }
 };
 
@@ -266,6 +311,93 @@ inventoryRouter.post("/merge", (req, res) => {
     tankId: targetTankId,
     message: "Ghép thành công Tank Vĩnh Viễn!",
     updatedUser: { coins: user.coins, silver: user.silver, diamonds: user.diamonds, inventory: user.inventory, ownedTanks: user.ownedTanks }
+  });
+});
+
+// === XỬ LÝ KẾT QUẢ TRẬN ĐẤU & TRẢ THƯỞNG ===
+inventoryRouter.post("/match-result", (req, res) => {
+  const { username, gameMode, kills, isVictory, wavesCompleted } = req.body;
+  if (!username) return res.status(400).json({ success: false, error: "Missing parameters" });
+
+  const user = db.findUserByUsername(username);
+  if (!user) return res.status(404).json({ success: false, error: "User not found" });
+
+  let earnedExp = 0;
+  let earnedSilver = 0;
+  let earnedDrops: Record<string, number> = {};
+
+  if (gameMode === "pve") {
+    // Thưởng PVE (Chiến dịch lõi)
+    const wCompleted = wavesCompleted || 0;
+    earnedExp = wCompleted * 20 + kills * 5;
+    earnedSilver = wCompleted * 150 + kills * 20;
+    if (isVictory) {
+      earnedExp += 50;
+      earnedSilver += 500;
+      // Rớt nguyên liệu ngẫu nhiên
+      const mats = ["mat_crystal_1", "mat_crystal_2", "thach_anh_mat_troi", "thuy_tinh_moonlight", "mat_bac"];
+      for (let i = 0; i < 3; i++) {
+        const drop = mats[Math.floor(Math.random() * mats.length)];
+        earnedDrops[drop] = (earnedDrops[drop] || 0) + (Math.random() > 0.8 ? 2 : 1);
+      }
+    }
+  } else if (gameMode === "boss") {
+      earnedExp = kills * 10;
+      earnedSilver = kills * 50;
+      if (isVictory) {
+        earnedExp += 200;
+        earnedSilver += 2000;
+        earnedDrops["manh_blackpanther"] = 5 + Math.floor(Math.random() * 5);
+        if (Math.random() < 0.1) earnedDrops["mat_vang"] = 1;
+      }
+  } else {
+    // Thưởng Đấu trường PVP (FFA/Team)
+    earnedExp = kills * 15;
+    earnedSilver = kills * 40;
+    if (isVictory) {
+      earnedExp += 100;
+      earnedSilver += 1000;
+      if (Math.random() > 0.7) {
+        const frags = ["manh_naruto", "manh_kurumi"];
+        const frag = frags[Math.floor(Math.random() * frags.length)];
+        earnedDrops[frag] = Math.floor(Math.random() * 3) + 1;
+      }
+    }
+  }
+
+  // Cộng vào DB
+  user.exp += earnedExp;
+  user.silver += earnedSilver;
+
+  // Lên cấp
+  let levelUp = false;
+  let expToNext = user.level * 100; // Giả lập req exp
+  while (user.exp >= expToNext) {
+    user.exp -= expToNext;
+    user.level++;
+    levelUp = true;
+    expToNext = user.level * 100;
+  }
+
+  // Thêm đồ rớt vào kho
+  Object.keys(earnedDrops).forEach(item => {
+    user.inventory[item] = (user.inventory[item] || 0) + earnedDrops[item];
+  });
+
+  db.save();
+
+  return res.json({
+    success: true,
+    earnedExp,
+    earnedSilver,
+    earnedDrops,
+    levelUp,
+    updatedUser: {
+      level: user.level,
+      exp: user.exp,
+      silver: user.silver,
+      inventory: user.inventory
+    }
   });
 });
 

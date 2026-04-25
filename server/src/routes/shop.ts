@@ -9,6 +9,9 @@ const SHOP_CATALOG = [
   { id:"egg_blackpanther", name:"Trứng Black Panther", price:99, currency:"xu" },
   { id:"egg_kurumi", name:"Trứng Kurumi", price:99, currency:"xu" },
   { id:"egg_naruto", name:"Trứng Naruto", price:99, currency:"xu" },
+  { id:"egg_trieuvan", name:"Trứng Triệu Vân", price:99, currency:"xu" },
+  { id:"egg_phuonghoanglua", name:"Trứng Phượng Hoàng", price:109, currency:"xu" },
+  { id:"egg_lubo", name:"Trứng Lữ Bố", price:129, currency:"xu" },
   // Tab: tank
   { id: "tank_kurumi", name: "Tank Kurumi", price: 3500, currency: "xu" },
   { id: "tank_naruto", name: "Tank Cửu Vĩ Naruto", price: 4500, currency: "xu" },

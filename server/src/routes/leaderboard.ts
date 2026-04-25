@@ -5,7 +5,7 @@ export const leaderboardRouter = Router();
 
 leaderboardRouter.get("/", (req, res) => {
   // Trả về top 50 người chơi
-  const allUsers = db.users;
+  const allUsers = db.getAllUsers();
 
   // Xếp hạng theo Cấp độ (Tiếp theo là Bạc, rồi số lượng xe tăng)
   const sortedUsers = [...allUsers].sort((a, b) => {

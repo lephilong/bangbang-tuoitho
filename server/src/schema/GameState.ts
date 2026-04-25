@@ -134,7 +134,17 @@ export class GameState extends Schema {
   @type("string") gameMode: string = "ffa";
   @type("number") redScore: number = 0;
   @type("number") blueScore: number = 0;
-  @type("number") scoreLimit: number = 25; // Chuẩn: 25 Mạng/Điểm để kết thúc ván đấu
+  @type("number") scoreLimit: number = 100; // 100 điểm để win Domination
+
+  // Domination Point Mechanics
+  @type("number") captureZoneX: number = 1600; // Tâm map
+  @type("number") captureZoneY: number = 900;
+  @type("number") captureZoneRadius: number = 250;
+  @type("string") captureZoneTeam: string = "neutral"; // "neutral" | "red" | "blue" - Đội đang chiếm
+  @type("number") captureProgress: number = 0; // 0 -> 100, thanh trễ khi chiếm cờ
+
+  // Trạng thái chung
+  @type("string") status: string = "waiting"; // "waiting" | "playing" | "ended"
 
   // Trạng thái End Game
   @type("boolean") matchEnded: boolean = false;

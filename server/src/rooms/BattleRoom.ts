@@ -190,6 +190,8 @@ export class BattleRoom extends Room<GameState> {
 
     // === INPUT ===
     this.onMessage("input", (client: Client, input: PlayerInput) => {
+      if (this.state.status !== "playing") return;
+
       const player = this.state.players.get(client.sessionId);
       if (!player || !player.alive) return;
 
@@ -252,6 +254,33 @@ export class BattleRoom extends Room<GameState> {
           player.rage = Math.min(100, player.rage + 8);
         }
       }
+    });
+
+    // === START GAME ===
+    this.onMessage("start_game", (client: Client) => {
+      // Chỉ host hoặc logic nội bộ mới gọi (tạm thời bất kỳ ai click start cũng được)
+      if (this.state.status !== "waiting") return;
+      this.state.status = "playing";
+      
+      this.broadcast("chat", { message: "🚀 TRẬN CHIẾN BẮT ĐẦU!" });
+
+      // Đưa tất cả Player về 2 Căn Cứ Xanh / Đỏ
+      this.state.players.forEach((p, sessionId) => {
+        if (!p.teamId) return; // Bỏ qua nếu không có team
+        let bx, by;
+        // Chia vị trí Y rải rác một chút
+        const randomY = this.state.mapHeight / 2 + (Math.random() - 0.5) * 400;
+        
+        if (p.teamId === "blue") {
+           bx = 100 + Math.random() * 200; // X: 100 -> 300
+        } else {
+           bx = this.state.mapWidth - 300 + Math.random() * 200; // X: 2900 -> 3100
+        }
+        p.x = bx;
+        p.y = randomY;
+        p.hp = p.maxHp;
+        p.alive = true;
+      });
     });
 
     this.setSimulationInterval((deltaTime) => this.update(deltaTime), this.TICK_RATE);
@@ -1377,72 +1406,52 @@ export class BattleRoom extends Room<GameState> {
     return { red, blue };
   }
 
-  /** Tạo map 3200x1800 */
+  /** Tạo map 3200x1800 với ranh giới tàng hình khớp ảnh Bản đồ gốc */
   generateMap() {
     let id = 0;
     const W = this.state.mapWidth;
     const H = this.state.mapHeight;
 
-    // Border walls
-    for (let x = 0; x < W; x += 60) {
-      this.addObstacle(`o${id++}`, x, 0, 60, 10, "wall", false);
-      this.addObstacle(`o${id++}`, x, H - 10, 60, 10, "wall", false);
-    }
-    for (let y = 0; y < H; y += 60) {
-      this.addObstacle(`o${id++}`, 0, y, 10, 60, "wall", false);
-      this.addObstacle(`o${id++}`, W - 10, y, 10, 60, "wall", false);
-    }
+    // 1. Viền ngoài bọc toàn map (Không cho rơi ra khỏi ảnh)
+    this.addObstacle(`o${id++}`, 0, 0, W, 20, "invisible", false);       // Top
+    this.addObstacle(`o${id++}`, 0, H - 20, W, 20, "invisible", false); // Bottom
+    this.addObstacle(`o${id++}`, 0, 0, 20, H, "invisible", false);       // Left
+    this.addObstacle(`o${id++}`, W - 20, 0, 20, H, "invisible", false); // Right
 
-    // === TRUNG TÂM — Pháo đài lớn ===
-    this.addObstacle(`o${id++}`, W/2 - 60, H/2 - 60, 120, 120, "wall", false);
+    // 2. Vách núi đá phía trên
+    this.addObstacle(`o${id++}`, 0, 0, 1400, 150, "invisible", false); // Núi đá trái
+    this.addObstacle(`o${id++}`, 1800, 0, 1400, 150, "invisible", false); // Núi đá phải
 
-    // 4 cột gần trung tâm
-    this.addObstacle(`o${id++}`, W/2 - 200, H/2 - 30, 60, 60, "wall", false);
-    this.addObstacle(`o${id++}`, W/2 + 140, H/2 - 30, 60, 60, "wall", false);
-    this.addObstacle(`o${id++}`, W/2 - 30, H/2 - 200, 60, 60, "wall", false);
-    this.addObstacle(`o${id++}`, W/2 - 30, H/2 + 140, 60, 60, "wall", false);
+    // 3. Rừng cây rậm rạp bên dưới
+    this.addObstacle(`o${id++}`, 0, 1600, W, 200, "invisible", false);
 
-    // === 4 GÓC — Phòng chiến thuật ===
-    const corners = [
-      { cx: 400, cy: 350 },
-      { cx: W - 400, cy: 350 },
-      { cx: 400, cy: H - 350 },
-      { cx: W - 400, cy: H - 350 },
-    ];
-    corners.forEach(c => {
-      // Tường chữ L
-      this.addObstacle(`o${id++}`, c.cx - 80, c.cy - 80, 160, 20, "wall", false);
-      this.addObstacle(`o${id++}`, c.cx - 80, c.cy - 80, 20, 160, "wall", false);
-      // Hộp phá
-      this.addObstacle(`o${id++}`, c.cx + 30, c.cy + 30, 45, 45, "box", true);
-      this.addObstacle(`o${id++}`, c.cx - 40, c.cy + 50, 45, 45, "box", true);
-    });
+    // 4. Rừng bao quanh Trái / Phải
+    this.addObstacle(`o${id++}`, 0, 0, 150, H, "invisible", false);
+    this.addObstacle(`o${id++}`, W - 150, 0, 150, H, "invisible", false);
 
-    // === HÀNH LANG NGANG ===
-    this.addObstacle(`o${id++}`, 700, H/2 - 10, 200, 20, "wall", false);
-    this.addObstacle(`o${id++}`, W - 900, H/2 - 10, 200, 20, "wall", false);
+    // --- CÁC VẬT CẢN BÊN TRONG BẢN ĐỒ (Map Trung Tâm) ---
+    // Gốc cây dừa và tàn tích góc trên-trái
+    this.addObstacle(`o${id++}`, 550, 280, 400, 100, "invisible", false);
+    this.addObstacle(`o${id++}`, 720, 380, 120, 400, "invisible", false);
 
-    // === HÀNH LANG DỌC ===
-    this.addObstacle(`o${id++}`, W/2 - 10, 350, 20, 200, "wall", false);
-    this.addObstacle(`o${id++}`, W/2 - 10, H - 550, 20, 200, "wall", false);
+    // Chậu cây và vách đá giữa-trên
+    this.addObstacle(`o${id++}`, 1600, 420, 450, 180, "invisible", false);
 
-    // === HỘP RẢI RÁC ===
-    const boxPositions = [
-      [600, 200], [900, 400], [1200, 300], [2000, 200], [2400, 400], [2700, 300],
-      [600, H-300], [900, H-400], [1200, H-200], [2000, H-300], [2400, H-400], [2700, H-200],
-      [W/2-300, H/2+200], [W/2+250, H/2-250], [W/2-400, H/2-300], [W/2+350, H/2+250],
-    ];
-    boxPositions.forEach(([bx, by]) => {
-      this.addObstacle(`o${id++}`, bx, by, 40, 40, "box", true);
-    });
+    // Bục đá góc trên-phải
+    this.addObstacle(`o${id++}`, 2400, 450, 250, 150, "invisible", false);
 
-    // === TƯỜNG CHIẾN THUẬT BỔ SUNG ===
-    // Tường ngang ngắn rải đều
-    for (let i = 0; i < 4; i++) {
-      const wx = 500 + i * 600;
-      this.addObstacle(`o${id++}`, wx, 600, 120, 15, "wall", false);
-      this.addObstacle(`o${id++}`, wx, H - 615, 120, 15, "wall", false);
-    }
+    // Cành cây đổ và bụi chuối góc dưới-trái
+    this.addObstacle(`o${id++}`, 300, 1050, 450, 250, "invisible", false);
+
+    // Vũng nước và mô đất phía dưới-giữa-trái
+    this.addObstacle(`o${id++}`, 950, 1150, 550, 200, "invisible", false);
+
+    // Tháp cọ và bục đá chữ L đứng dọc bên phải
+    this.addObstacle(`o${id++}`, 2080, 780, 140, 550, "invisible", false);
+    this.addObstacle(`o${id++}`, 2220, 1000, 300, 120, "invisible", false);
+
+
+
 
     console.log(`🗺️ Map 3200x1800 generated: ${id} obstacles`);
   }
@@ -1811,6 +1820,59 @@ export class BattleRoom extends Room<GameState> {
     // AI Logic
     this.updateBots(deltaTime);
 
+    // === DOMINATION CAPTURE LOGIC ===
+    if (this.state.gameMode === "capture") {
+      let redCount = 0;
+      let blueCount = 0;
+
+      // Count players inside the capture zone
+      this.state.players.forEach((player) => {
+        if (!player.alive) return;
+        const dist = Math.sqrt(Math.pow(player.x - this.state.captureZoneX, 2) + Math.pow(player.y - this.state.captureZoneY, 2));
+        if (dist <= this.state.captureZoneRadius) {
+          if (player.teamId === "red") redCount++;
+          if (player.teamId === "blue") blueCount++;
+        }
+      });
+
+      if (redCount > 0 && blueCount === 0) {
+        // Only Red inside
+        if (this.state.captureZoneTeam !== "red") {
+          this.state.captureProgress += deltaTime / 50; // Takes 5 secs to turn
+          if (this.state.captureProgress >= 100) {
+            this.state.captureZoneTeam = "red";
+            this.state.captureProgress = 100;
+          }
+        }
+      } else if (blueCount > 0 && redCount === 0) {
+        // Only Blue inside
+        if (this.state.captureZoneTeam !== "blue") {
+          this.state.captureProgress -= deltaTime / 50; // Takes 5 secs to turn
+          if (this.state.captureProgress <= 0) {
+            this.state.captureZoneTeam = "blue";
+            this.state.captureProgress = 0;
+          }
+        }
+      } else if (redCount === 0 && blueCount === 0) {
+        // Neutral decay? Let's just leave it as is or slowly decay. Let's not decay for now.
+      }
+
+      // Add score if fully captured
+      if (this.state.captureZoneTeam === "red" && this.state.captureProgress >= 100) {
+        this.state.redScore += (deltaTime / 1000) * 2; // +2 points per second
+      } else if (this.state.captureZoneTeam === "blue" && this.state.captureProgress <= 0) {
+        this.state.blueScore += (deltaTime / 1000) * 2; // +2 points per second
+      }
+
+      // Check win condition
+      if (this.state.redScore >= this.state.scoreLimit || this.state.blueScore >= this.state.scoreLimit) {
+         this.state.matchEnded = true;
+         this.state.winnerName = this.state.redScore >= this.state.scoreLimit ? "Đội Đỏ" : "Đội Xanh";
+         this.handleMatchEnd();
+         return;
+      }
+    }
+
     // Cập nhật skill cooldown & respawn timer cho tất cả player
     this.state.players.forEach((player) => {
       // Xoay mượt thân dưới (Tăng tốc độ xoay từ 100 -> 30 để xe xoay cực gắt, hết lag)
@@ -2147,6 +2209,25 @@ export class BattleRoom extends Room<GameState> {
   /** Xử lý kết thúc trận đấu, reset sau 10s */
   handleMatchEnd() {
     console.log(`🏆 Match Ended! Winner: ${this.state.winnerName}`);
+
+    // Gửi event Match End cho tất cả client để hiển thị Kết Quả & Gọi API nhận phần thưởng.
+    this.clients.forEach(c => {
+      const p = this.state.players.get(c.sessionId);
+      if (p && !p.isBoss && !p.name.startsWith("Bot")) {
+        let isWin = false;
+        if (this.state.gameMode === "pve") isWin = (this.state.winnerName === "Đội Người Chơi");
+        else if (this.state.gameMode === "team") isWin = (this.state.winnerName === "Đội Đỏ" && p.teamId === "red" || this.state.winnerName === "Đội Xanh" && p.teamId === "blue");
+        else isWin = (this.state.winnerName === p.name || this.state.winnerName.includes(p.name));
+
+        c.send("match_end", {
+          isVictory: isWin,
+          kills: p.kills,
+          deaths: p.deaths,
+          gameMode: this.state.gameMode,
+          wavesCompleted: this.state.currentWave
+        });
+      }
+    });
     this.clock.setTimeout(() => {
       // Đơn giản là reset lại trận đấu
       this.state.matchEnded = false;

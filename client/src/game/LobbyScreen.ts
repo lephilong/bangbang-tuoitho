@@ -1153,8 +1153,11 @@ export class LobbyScreen {
       });
     });
 
-    // XUẤT KÍCH
+    // XUẤT KÍCH NAY TRỞ THÀNH "PHÒNG CHƠI"
     if (btnStart) {
+      const textSpan = btnStart.querySelector(".xk-text");
+      if (textSpan) textSpan.innerHTML = "PHÒNG<br/>CHƠI";
+
       btnStart.addEventListener("click", () => {
         const pName = this.userData?.displayName || "Chiến Binh";
         const tankId = this.availableTanks[this.selectedTankIndex]?.id || "blackpanther";
@@ -1164,8 +1167,19 @@ export class LobbyScreen {
           return;
         }
 
-        // TẠO GIAO DIỆN GHÉP TRẬN (MATCHMAKING)
-        this.showMatchmakingUI(pName, tankId, selectedMode);
+        // Gọi modal Room List, khi có event Joined hoặc Created thì gọi onStart()
+        UIModals.get().openRoomList(this.userData, this.network, 
+          // onJoin
+          (roomId: string, pass: string | null) => {
+             // @ts-ignore
+             if (this.onStart) this.onStart(pName, tankId, { isCreate: false, roomId: roomId });
+          },
+          // onCreate
+          (mode: string, pass: string | null) => {
+             // @ts-ignore
+             if (this.onStart) this.onStart(pName, tankId, { isCreate: true, mode: mode });
+          }
+        );
       });
     }
   }
@@ -1406,9 +1420,9 @@ export class LobbyScreen {
     }
   }
 
-  waitForStart(): Promise<{ name: string; tankType: string; gameMode: string }> {
+  waitForStart(): Promise<{ name: string; tankType: string; gameMode: string; isCreate: boolean; roomId?: string }> {
     return new Promise((resolve) => {
-      this.onStart = (name: string, tankType: string, gameMode: string) => {
+      this.onStart = (name: string, tankType: string, payload: any) => {
         if ((this as any)._animId) cancelAnimationFrame((this as any)._animId);
 
         this.container.style.opacity = "0";
@@ -1416,7 +1430,14 @@ export class LobbyScreen {
         setTimeout(() => {
           this.container.remove();
           soundManager.stopBgm();
-          resolve({ name, tankType, gameMode });
+          // payload holds { isCreate: boolean, roomId?: string, mode?: string }
+          resolve({ 
+            name, 
+            tankType, 
+            gameMode: payload.mode || "ffa", 
+            isCreate: payload.isCreate, 
+            roomId: payload.roomId 
+          });
         }, 400);
       };
     });
