@@ -11,7 +11,6 @@ import { element, actionButton, assetImage, nativeText, numberText, note } from 
 import { inventoryCount } from './m8_meta_state.js';
 import {M88TankLevelEffect,acknowledgedTankAdvance,prepareTankLevelEffect} from './m88_tank_level_fx.js';
 import {renderHaloDialog} from './m812_halos.js';
-import {getFxMode,cycleFxMode,fxModeLabel} from './m83_portrait_fx.js';
 import {TANK_SKIN_CLOSE_LAYOUT as SKIN_CLOSE} from './m81330_room_layout.js';
 
 const GROUP = { 1: 'attack', 2: 'panzer', 3: 'assist', 4: 'panzer', 5: 'attack', 6: 'attack' };
