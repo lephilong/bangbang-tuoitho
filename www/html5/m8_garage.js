@@ -11,6 +11,7 @@ import { element, actionButton, assetImage, nativeText, numberText, note } from 
 import { inventoryCount } from './m8_meta_state.js';
 import {M88TankLevelEffect,acknowledgedTankAdvance,prepareTankLevelEffect} from './m88_tank_level_fx.js';
 import {renderHaloDialog} from './m812_halos.js';
+import {getFxMode,cycleFxMode,fxModeLabel} from './m83_portrait_fx.js';
 import {TANK_SKIN_CLOSE_LAYOUT as SKIN_CLOSE} from './m81330_room_layout.js';
 
 const GROUP = { 1: 'attack', 2: 'panzer', 3: 'assist', 4: 'panzer', 5: 'attack', 6: 'attack' };
@@ -391,7 +392,16 @@ export class M8Garage {
     if(levelAsset)stage.append(positioned(this.image(`tank.level${tank.level}`,`Cấp ${tank.level}`),490-levelAsset.width/2,34));
     // Native VN keeps both entry points visible. Their server-backed flows are
     // outside the supported current client actions, so preserve disabled art.
-    stage.append(positioned(this.nativeButton('garage.convertItem','Đổi vật phẩm & Tiếp tế',()=>{this.dialog='convert';this.convertRecipes=null;this.status='';this.loadConvertRecipes();this.render();},
+    const fxMode=getFxMode();
+    const fxBtn=actionButton(`✨ Hiệu ứng: ${fxModeLabel(fxMode)}`,()=>{
+      const next=cycleFxMode();
+      for(const node of this.portraits.values())node?.dispose?.();
+      this.portraits.clear();
+      this.status=`Đã chuyển hiệu ứng skin & vòng sáng sang: ${fxModeLabel(next)}`;
+      this.render();
+    },{className:`m83-garage-fx-btn${fxMode==='off'?' is-off':''}`,testId:'garage-fx-toggle',title:'Bật / Đổi mức hiệu ứng hào quang & skin'});
+    stage.append(positioned(fxBtn,590,190,104,26),
+      positioned(this.nativeButton('garage.convertItem','Đổi vật phẩm & Tiếp tế',()=>{this.dialog='convert';this.convertRecipes=null;this.status='';this.loadConvertRecipes();this.render();},
       {disabled:tank.containerType!==0,testId:'garage-convert-open'}),618,240),
       positioned(this.nativeButton('garage.halo','Chọn vòng sáng',()=>{this.dialog='halos';this.haloPage=0;this.status='';this.render();},
       {disabled:tank.containerType!==0,testId:'garage-halo-open'}),618,300));
