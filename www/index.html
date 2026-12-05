@@ -4,67 +4,78 @@
   <meta charset="utf-8">
   <meta http-equiv="Cache-Control" content="no-store">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Bang Bang Private</title>
+  <title>Bang Bang Dark</title>
   <style>
     :root{color-scheme:dark;font-family:"Segoe UI",Arial,sans-serif}
     *{box-sizing:border-box}
     html,body{width:100%;height:100%;min-width:320px;min-height:480px;margin:0;overflow:hidden}
-    body{background:#d7ae65 url('assets/f_000022.jpg') center top / cover no-repeat;color:#f8fbff}
+    body{background:#ed8b27 url('/html5/bb_dark_splash_bg.jpg') center center / cover no-repeat;color:#fffaf1}
     button,input{font:inherit}
-    .entry-shell{position:relative;width:100%;height:100%;min-height:480px}
-    .card{position:absolute;left:50%;bottom:clamp(10px,3vh,32px);width:min(356px,calc(100% - 32px));padding:19px 22px 17px;transform:translateX(-50%);border:1px solid rgba(255,222,142,.72);border-radius:20px;background:linear-gradient(145deg,rgba(7,34,42,.9),rgba(15,48,53,.8));box-shadow:0 22px 55px rgba(25,19,5,.38),inset 0 1px rgba(255,255,255,.14);backdrop-filter:blur(12px)}
+    .entry-shell{position:relative;display:grid;width:100%;height:100%;min-height:480px;padding:clamp(16px,4vw,48px);place-items:center}
+    .entry-shell::before{position:absolute;inset:0;background:radial-gradient(circle at center,rgba(90,20,8,.08) 0,rgba(90,20,8,.02) 34%,rgba(66,15,4,.22) 100%);content:"";pointer-events:none}
+    .card{position:relative;z-index:1;width:min(374px,calc(100vw - 32px));max-height:calc(100vh - 32px);margin:0;padding:22px 24px 20px;overflow:auto;border:1px solid rgba(255,225,151,.88);border-radius:22px;background:linear-gradient(145deg,rgba(78,19,16,.91),rgba(124,37,18,.84));box-shadow:0 22px 60px rgba(77,19,4,.48),inset 0 1px rgba(255,255,255,.2);backdrop-filter:blur(13px);-webkit-backdrop-filter:blur(13px)}
     .screen[hidden]{display:none!important}
-    .eyebrow{margin:0 0 4px;color:#ffd77a;font-size:11px;font-weight:800;letter-spacing:.2em;text-align:center}
+    .eyebrow{margin:0 0 4px;color:#ffd977;font-size:11px;font-weight:800;letter-spacing:.2em;text-align:center}
     h1{margin:0;color:#fff;font-size:25px;line-height:1.15;text-align:center;text-shadow:0 2px 16px rgba(0,0,0,.45)}
-    .hint{margin:6px 0 12px;color:#d8e9e7;font-size:12px;line-height:1.35;text-align:center}
-    label{display:block;margin:8px 0 5px;color:#f7e9c5;font-size:12px;font-weight:700}
-    input[type="text"],input[type="password"]{width:100%;height:40px;padding:0 12px;border:1px solid rgba(255,219,139,.42);border-radius:10px;outline:0;background:rgba(2,22,29,.72);color:#fff;font-size:14px}
+    .hint{margin:6px 0 12px;color:#ffe9c7;font-size:12px;line-height:1.35;text-align:center}
+    label{display:block;margin:8px 0 5px;color:#fff1cf;font-size:12px;font-weight:700}
+    input[type="text"],input[type="password"]{width:100%;height:40px;padding:0 12px;border:1px solid rgba(255,219,139,.56);border-radius:10px;outline:0;background:rgba(43,11,12,.72);color:#fff;font-size:14px;transition:border-color .16s,box-shadow .16s,background .16s}
+    input::placeholder{color:#d4b5a2}
+    input:hover{background:rgba(50,11,10,.84)}
+    input:focus{border-color:#ffd36b;box-shadow:0 0 0 3px rgba(255,211,107,.14)}
     .password-row{position:relative}
     .password-row input{padding-right:62px}
-    .toggle-password{position:absolute;top:5px;right:5px;width:52px;height:30px;border:0;border-radius:8px;background:rgba(255,255,255,.1);color:#ffe4a5;font-size:11px;font-weight:800;cursor:pointer}
-    .form-meta{display:flex;align-items:center;justify-content:space-between;margin:9px 1px 0;color:#c9dcda;font-size:11px}
-    .remember{display:flex;align-items:center;gap:6px;margin:0;cursor:pointer}
-    .primary,.danger{width:100%;border-radius:11px;font-weight:900;cursor:pointer}
-    .primary{height:42px;margin-top:11px;border:1px solid #ffe09a;background:linear-gradient(180deg,#ffc752,#df8720);color:#17353b;font-size:14px}
-    .danger{height:36px;margin-top:8px;border:1px solid rgba(255,219,139,.75);background:linear-gradient(180deg,#b9443b,#812824);color:#fff9e9;font-size:12px}
-    button:disabled{cursor:wait;opacity:.65}
-    .message{min-height:16px;margin:7px 0 0;color:#ffd0c9;font-size:11px;text-align:center}
+    .toggle-password{position:absolute;top:5px;right:5px;width:52px;height:30px;border:0;border-radius:8px;background:rgba(255,236,195,.12);color:#ffe4a5;font-size:11px;font-weight:800;cursor:pointer}
+    .form-meta{display:flex;align-items:center;justify-content:space-between;margin:9px 1px 0;color:#f1d7bc;font-size:11px}
+    .remember{display:flex;align-items:center;gap:6px;margin:0;font-weight:500;cursor:pointer}
+    .remember input{accent-color:#f2b83e}
+    .primary,.secondary,.danger{display:flex;align-items:center;justify-content:center;width:100%;border-radius:11px;font-weight:900;cursor:pointer;text-decoration:none;transition:transform .16s,filter .16s,opacity .16s}
+    .primary{height:42px;margin-top:11px;border:1px solid #ffe09a;background:linear-gradient(180deg,#ffd45a,#ec8b22);box-shadow:0 8px 20px rgba(76,21,4,.35);color:#5b1e0c;font-size:14px;letter-spacing:.025em}
+    .secondary{height:36px;margin-top:8px;border:1px solid rgba(255,224,154,.58);background:rgba(69,16,13,.76);color:#ffe7ad;font-size:12px}
+    .danger{height:36px;margin-top:8px;border:1px solid rgba(255,219,139,.75);background:linear-gradient(180deg,#b9443b,#812824);box-shadow:0 5px 14px rgba(63,10,8,.32);color:#fff9e9;font-size:12px}
+    .primary:hover,.secondary:hover,.danger:hover{filter:brightness(1.1);transform:translateY(-1px)}
+    .message{min-height:16px;margin:7px 0 0;color:#ffd0c9;font-size:11px;line-height:1.35;text-align:center}
     .message.success{color:#c8ffd7}
     .welcome-card{padding-top:24px;padding-bottom:22px;text-align:center}
+    .welcome-dot{display:inline-block;width:9px;height:9px;margin-right:7px;border-radius:50%;background:#67e587;box-shadow:0 0 0 3px rgba(103,229,135,.14),0 0 10px rgba(103,229,135,.65)}
+    #welcomeAccount{overflow-wrap:anywhere;color:#ffe39b}
     #gameShell{position:relative;display:none;width:100%;height:100%;background:#000}
     #game{width:100%;height:calc(100% - 28px);background:#000}
-    .game-toolbar{height:28px;padding:4px 12px;background:#15292e;font-size:12px;text-align:right}
-    .game-toolbar a,.bot-settings-link{color:#ffe09a}
+    .game-toolbar{height:28px;padding:4px 12px;background:rgba(78,19,16,.96);border-top:1px solid rgba(255,224,154,.4);font-size:12px;text-align:right}
+    .game-toolbar a{color:#ffd977;margin-left:14px;text-decoration:none;font-weight:700}
+    .game-toolbar a:hover{text-decoration:underline}
   </style>
 </head>
 <body>
   <main id="entry" class="entry-shell">
     <form class="card screen" id="loginForm" novalidate>
-      <p class="eyebrow">BANG BANG PRIVATE</p>
+      <p class="eyebrow">BANG BANG DARK</p>
       <h1>Chào mừng trở lại</h1>
-      <p class="hint">37abc mở http://127.0.0.1:18083/ — server riêng trên máy này, không trỏ netzone.</p>
+      <p class="hint">Đăng nhập bản Flash hoặc chuyển sang bản HTML5 cho Chrome / Edge / Mobile.</p>
       <label for="username">Tài khoản</label>
-      <input id="username" name="username" type="text" autocomplete="username" minlength="3" maxlength="32" required autofocus>
+      <input id="username" name="username" type="text" autocomplete="username" minlength="3" maxlength="32" placeholder="Nhập tên tài khoản" required autofocus>
       <label for="password">Mật khẩu</label>
       <div class="password-row">
-        <input id="password" name="password" type="password" autocomplete="current-password" minlength="6" required>
+        <input id="password" name="password" type="password" autocomplete="current-password" minlength="6" placeholder="Nhập mật khẩu" required>
         <button id="togglePassword" class="toggle-password" type="button">Hiện</button>
       </div>
-      <div class="form-meta"><label class="remember" for="rememberMe"><input id="rememberMe" type="checkbox"> Ghi nhớ tài khoản</label><span>Kết nối máy chủ local</span></div>
-      <button id="submitButton" class="primary" type="submit">Đăng nhập</button>
+      <div class="form-meta"><label class="remember" for="rememberMe"><input id="rememberMe" type="checkbox"> Ghi nhớ tài khoản</label><span>Kết nối trực tiếp máy chủ</span></div>
+      <button id="submitButton" class="primary" type="submit">Đăng nhập (Flash)</button>
+      <a class="secondary" href="/html5/">Chơi bản HTML5 (Chrome / Edge / Mobile)</a>
       <p id="loginError" class="message" role="alert"></p>
     </form>
     <section class="card screen welcome-card" id="welcomeScreen" hidden>
       <p class="eyebrow">ĐĂNG NHẬP THÀNH CÔNG</p>
-      <h1>Chào mừng BBer</h1>
+      <h1><span class="welcome-dot" aria-hidden="true"></span>Chào mừng BBer</h1>
       <p id="welcomeAccount" class="hint"></p>
-      <button id="enterGameButton" class="primary" type="button">Vào game</button>
-      <p><a class="bot-settings-link" href="/bots.html" target="_blank" rel="noopener">Thiết lập trận bot</a></p>
+      <button id="enterGameButton" class="primary" type="button">Vào game (Flash)</button>
+      <a class="secondary" href="/html5/">Mở bản HTML5 mượt 60 FPS</a>
+      <a class="secondary" href="/bots.html" target="_blank" rel="noopener">Thiết lập trận bot</a>
       <button id="logoutButton" class="danger" type="button">Đăng xuất</button>
       <p id="welcomeError" class="message"></p>
     </section>
   </main>
-  <section id="gameShell"><nav class="game-toolbar"><a href="/bots.html" target="_blank" rel="noopener">Thiết lập trận bot ↗</a></nav><div id="game"></div></section>
+  <section id="gameShell"><div id="game"></div><nav class="game-toolbar"><a href="/html5/">Chuyển sang HTML5 ↗</a><a href="/bots.html" target="_blank" rel="noopener">Thiết lập trận bot ↗</a></nav></section>
   <script>
     (function () {
       var loginForm = document.getElementById('loginForm');
@@ -79,7 +90,6 @@
       var gameShell = document.getElementById('gameShell');
       var entry = document.getElementById('entry');
       var pending = null;
-      // Allow loading directly from 127.0.0.1, localhost, or private host
 
       function trim(v) { return String(v || '').replace(/^\s+|\s+$/g, ''); }
       function enc(v) { return encodeURIComponent(String(v)); }
@@ -146,7 +156,7 @@
         }).catch(function (e) {
           message(loginError, e.message || 'Không thể kết nối máy chủ.', false);
         }).then(function () {
-          submitButton.disabled = false; submitButton.textContent = 'Đăng nhập';
+          submitButton.disabled = false; submitButton.textContent = 'Đăng nhập (Flash)';
         });
         return false;
       };
@@ -169,7 +179,7 @@
         }).catch(function (e) {
           message(welcomeError, e.message || 'Không thể xác thực.', false);
         }).then(function () {
-          btn.disabled = false; btn.textContent = 'Vào game';
+          btn.disabled = false; btn.textContent = 'Vào game (Flash)';
         });
       };
       post('/api/session', {}).then(function (r) { if (r.success && r.loginToken) accept(r); }).catch(function () {});

@@ -304,22 +304,18 @@ export class M8UI {
   buildLogin() {
     this.loginMode ||= 'login';
     this.loginShowPass = false;
-    const bg=place(element('img',null,'m8-login-fullbg'),0,0,1000,600);
-    bg.src='./bb_splash_bg.jpg';bg.alt='';bg.draggable=false;
-    this.content.append(bg);
 
-    // Top-left Bang Bang 4VN-style Logo + Slogan + Connection Status Pill
-    const headerLeft=place(element('div',null,'bb4-brand-col'),26,18,390,150);
+    // Centered top Bang Bang emblem + connection status pill (fits cleanly above centered card)
+    const headerTop=place(element('div',null,'bb4-brand-col bb4-brand-center'),240,12,520,68);
     const logoWrap=element('div',null,'bb4-logo-wrap');
-    logoWrap.innerHTML=`<div class="bb4-logo-top">BANG</div><div class="bb4-logo-bottom">BANG <span>HTML5</span></div>`;
-    const slogan=element('div','THẾ GIỚI CỦA NHỮNG BBer','bb4-slogan');
+    logoWrap.innerHTML=`<div class="bb4-logo-inline">BANG BANG <span>DARK · HTML5</span></div>`;
     this.loginConnPill=element('div',null,'bb4-conn-pill is-ready');
     this.loginConnPill.innerHTML='<span class="bb4-conn-dot"></span><span class="bb4-conn-text">Sẵn sàng kết nối</span>';
-    headerLeft.append(logoWrap,slogan,this.loginConnPill);
-    this.content.append(headerLeft);
+    headerTop.append(logoWrap,this.loginConnPill);
+    this.content.append(headerTop);
 
-    // Top-right glossy community & quick-info pills
-    const topPills=place(element('div',null,'bb4-top-pills'),365,24,610,48);
+    // Bottom centered warm amber quick-info pills (wide container so no pill clips)
+    const topPills=place(element('div',null,'bb4-top-pills'),90,548,820,40);
     let portalShade=null;
     const closePortal=()=>{portalShade?.remove();portalShade=null;};
     const openPortalModal=(title,renderFn)=>{
@@ -382,18 +378,8 @@ export class M8UI {
     }
     this.content.append(topPills);
 
-    // Right Bang Bang 4VN Cream-Lavender Card (Login + Register switcher)
-    const card=place(element('section',null,'bb4-card bb4-auth-card'),604,116,352,442);
-    // Cute cartoon corner SVG stickers (bunny peeking top-right, mini pink tank bottom-left, star top-left, leaves bottom-right)
-    const deco=element('div',null,'bb4-card-deco');
-    deco.setAttribute('aria-hidden','true');
-    deco.innerHTML=`
-      <svg class="bb4-deco-star" viewBox="0 0 32 32"><path d="M16 2l4.1 8.5L29.5 12l-6.8 6.4 1.7 9.4L16 23.3 7.6 27.8l1.7-9.4L2.5 12l9.4-1.5z" fill="#ffd95e" stroke="#6a49a3" stroke-width="2.2" stroke-linejoin="round"/></svg>
-      <svg class="bb4-deco-bunny" viewBox="0 0 80 56"><ellipse cx="26" cy="18" rx="7" ry="15" transform="rotate(-12 26 18)" fill="#96efe3" stroke="#5b3d91" stroke-width="2.6"/><ellipse cx="52" cy="16" rx="7" ry="15" transform="rotate(14 52 16)" fill="#96efe3" stroke="#5b3d91" stroke-width="2.6"/><ellipse cx="26" cy="19" rx="3.4" ry="9" transform="rotate(-12 26 19)" fill="#ffd1dc"/><ellipse cx="52" cy="17" rx="3.4" ry="9" transform="rotate(14 52 17)" fill="#ffd1dc"/><ellipse cx="40" cy="39" rx="26" ry="16" fill="#96efe3" stroke="#5b3d91" stroke-width="2.6"/><circle cx="31" cy="36" r="3" fill="#2d2042"/><circle cx="49" cy="36" r="3" fill="#2d2042"/><ellipse cx="24" cy="41" rx="4" ry="2.3" fill="#ff9eb5"/><ellipse cx="56" cy="41" rx="4" ry="2.3" fill="#ff9eb5"/><path d="M36 41q4 4 8 0" fill="none" stroke="#5b3d91" stroke-width="2.2" stroke-linecap="round"/></svg>
-      <svg class="bb4-deco-tank" viewBox="0 0 74 44"><rect x="8" y="25" width="52" height="14" rx="7" fill="#d9718e" stroke="#5b3d91" stroke-width="2.4"/><path d="M18 14h26l8 11H12z" fill="#ff8fab" stroke="#5b3d91" stroke-width="2.4" stroke-linejoin="round"/><rect x="42" y="16" width="24" height="6" rx="3" fill="#ffb3c6" stroke="#5b3d91" stroke-width="2.2"/><circle cx="20" cy="32" r="3.2" fill="#ffe5ec"/><circle cx="34" cy="32" r="3.2" fill="#ffe5ec"/><circle cx="48" cy="32" r="3.2" fill="#ffe5ec"/></svg>
-      <svg class="bb4-deco-leaf" viewBox="0 0 46 34"><path d="M22 30C12 24 6 14 10 6c10 2 18 10 16 22z" fill="#8ee5b6" stroke="#456b5d" stroke-width="2.2"/><path d="M24 30c4-9 12-15 20-14-1 10-9 16-19 14z" fill="#63d19a" stroke="#456b5d" stroke-width="2.2"/></svg>
-    `;
-    card.append(deco);
+    // Centered Bang Bang Dark Frosted Mahogany-Crimson Glass Card
+    const card=place(element('section',null,'bb4-card bb4-auth-card'),313,94,374,432);
 
     const form=element('form',null,'m8-login bb4-form');
     this.loginFormNotice=element('div',null,'bb4-form-notice');
@@ -407,10 +393,10 @@ export class M8UI {
       this.loginShowPass=false;
 
       form.append(
-        element('div','CHÀO MỪNG BBer!','bb4-welcome'),
-        element('h2',isReg?'Đăng ký':'Đăng nhập','bb4-heading'),
+        element('div','BANG BANG DARK · HTML5','bb4-welcome'),
+        element('h2',isReg?'Tạo tài khoản mới':'Chào mừng trở lại','bb4-heading'),
       );
-      if(!isReg)form.append(element('p','Cùng trở lại đấu trường Bang Bang HTML5.','bb4-subtext'));
+      if(!isReg)form.append(element('p','Đăng nhập để tiếp tục vào đấu trường Bang Bang.','bb4-subtext'));
       form.append(this.loginFormNotice);
 
       this.loginUser=textInput(isReg?'':savedUser,{placeholder:isReg?'Từ 3 đến 32 ký tự':'Nhập tên tài khoản',maxLength:32});
