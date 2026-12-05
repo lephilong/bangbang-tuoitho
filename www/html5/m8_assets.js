@@ -3,7 +3,7 @@ import {nativeHudFrames,nativeHudFrameGeometry} from './m7_robo_hud.js';
 import {element,assetImage} from './m8_ui_helpers.js';
 import {M82MenuAnimations} from './m82_menu_animation.js';
 import {nativeTankHalo,nativePortraitViewport,skinQualityForTank} from './m83_tank_presentation.js';
-import {getFxMode,createPortraitFxRenderer} from './m83_portrait_fx.js';
+import {createPortraitFxRenderer} from './m83_portrait_fx.js';
 import {prepareM83BattleHalo} from './m83_battle_halo.js';
 import {fitSelectionPreview,selectionHeadIsSheet} from './m8132_selection_preview.js';
 import {loadPveCatalog} from './m81314_assets.js';
@@ -263,14 +263,14 @@ export class M8UIAssets {
     const halo=nativeTankHalo(this.presentation,tank||{},options);
     if(halo){
       host.dataset.nativeHaloId=String(halo.itemId);
-      if(animate&&size>=72)content.append(element('span',null,'m83-halo-aura'));
+      if(animate&&size>=56)content.append(element('span',null,'m83-halo-aura'));
       const bottom=makeSequence(halo.bottom,'m83-halo-bottom',halo.bottomAnchor);
       content.append(bottom.layer);
       if(haloBehindBody){
         const surface=makeSequence(halo.surface,'m83-halo-surface',halo.surfaceAnchor);
         content.append(surface.layer);host.dataset.haloLayer='behind-body';
       }
-    }else if(animate&&skinQuality>=2&&size>=72){
+    }else if(animate&&size>=56){
       content.append(element('span',null,'m83-halo-aura'));
     }
     const portrait=this.hud?.portraits?.[String(externalId)];
@@ -293,23 +293,22 @@ export class M8UIAssets {
         content.append(movie);movieHosts.push(movie);
       }else content.append(body.layer);
     } else if(portrait) {
-      const fxMode=getFxMode();
-      const image=assetImage(portrait.asset||portrait.source,'',animate&&size>=72&&fxMode!=='off'?'m8-portrait-bitmap m8-portrait-bitmap-animated':'m8-portrait-bitmap');
+      const image=assetImage(portrait.asset||portrait.source,'',animate&&size>=56?'m8-portrait-bitmap m8-portrait-bitmap-animated':'m8-portrait-bitmap');
       image.style.left=`${portrait.bitmapOffset?.[0]||0}px`;image.style.top=`${portrait.bitmapOffset?.[1]||0}px`;
       image.style.width=`${(portrait.asset||portrait.source)?.width||200}px`;
       image.style.height=`${(portrait.asset||portrait.source)?.height||200}px`;
       content.append(image);
-      if(animate&&size>=96&&fxMode!=='off'){
+      if(animate&&size>=72){
         if(skinQuality>=2)content.append(element('span',null,'m83-skin-spark'));
-        if(fxMode==='rich')content.append(element('span',null,'m83-skin-sweep'));
+        content.append(element('span',null,'m83-skin-sweep'));
       }
     }
     if(halo&&!haloBehindBody){const surface=makeSequence(halo.surface,'m83-halo-surface',halo.surfaceAnchor);content.append(surface.layer);}
-    const fxModeNow=getFxMode();
-    if(animate&&size>=96&&fxModeNow!=='off'){
+    const isGridCell=className.includes('m8-garage-cell-portrait')||className.includes('m8-select-tile');
+    if(animate&&size>=96&&!isGridCell){
       const fxCanvas=document.createElement('canvas');
       fxCanvas.width=200;fxCanvas.height=200;fxCanvas.className='m83-fx-canvas';
-      const drawFx=createPortraitFxRenderer(fxCanvas,{haloId:halo?.itemId||0,skinQuality,mode:fxModeNow});
+      const drawFx=createPortraitFxRenderer(fxCanvas,{haloId:halo?.itemId||0,skinQuality});
       const fxEntry={host,isFxCanvas:true,drawFx,begun,lastTick:-1};
       drawFx(0);entries.push(fxEntry);this.animations.add(fxEntry);this.schedule();
       content.append(fxCanvas);

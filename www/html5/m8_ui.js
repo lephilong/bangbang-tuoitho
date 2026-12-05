@@ -494,7 +494,16 @@ export class M8UI {
   }
   buildLobby() {
     this.lobbyKey='';
-    this.content.append(this.art('lobby.platform',0,0));
+    const ambient=element('div',null,'m83-lobby-ambient');
+    for(let i=0;i<14;i++){
+      const mote=element('span',null,'m83-lobby-mote');
+      mote.style.left=`${(i*73+40)%960}px`;
+      mote.style.top=`${(i*47+80)%470}px`;
+      mote.style.animationDelay=`${-(i*0.65).toFixed(2)}s`;
+      mote.style.animationDuration=`${(3.4+(i%4)*0.85).toFixed(2)}s`;
+      ambient.append(mote);
+    }
+    this.content.append(this.art('lobby.platform',0,0),ambient);
     const worldBoss=actionButton('',()=>this.navigate('worldboss'),{className:'m81330-worldboss-nav',testId:'m30-nav-worldboss',title:'Boss Thế Giới'});
     const bossIcon=this.assets.get('zh_CN/gui_summer/controls/main/worldBoss.png');
     if(bossIcon)worldBoss.append(assetImage(bossIcon,''));
@@ -727,7 +736,7 @@ export class M8UI {
       button.style.backgroundImage=`url("${this.assets.ui.assets[selected?'selection.tileSelected':'selection.tileUnselected'].url}")`;
       const level=Math.max(1,Math.min(11,Math.trunc(Number(tank.level)||1)));
       button.setAttribute('aria-label',`${this.assets.tankName(tank.tankId)} · Lv.${level}`);
-      button.append(this.assets.portraitForTank(tank,{size:96,animate:selected}));
+      button.append(this.assets.portraitForTank(tank,{size:96,animate:true,className:'m8-select-tile'}));
       // TileTankRenderer: TkLvSimImg, horizontalCenter=0, y=2, above AvatarView.
       const levelArt=this.assets.get(`chrome.tankLevel${level}`);
       if(levelArt)button.append(place(assetImage(levelArt,`Lv.${level}`,'m8135-selection-level'),(96-levelArt.width)/2,2,levelArt.width,levelArt.height));

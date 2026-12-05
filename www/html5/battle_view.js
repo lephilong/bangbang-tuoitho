@@ -24,7 +24,7 @@ import {NativeStatusPresentation, isNativeSpeedBuff} from './m72_status_presenta
 import {NativeSpeedTrail} from './m72_speed_trail.js';
 import {NativeCannonPresentation, remoteIronmanTimingAngle} from './m72_cannon_presentation.js';
 import {nativeHaloBuffVector, nativeHaloSample} from './m83_battle_halo.js';
-import {getFxMode, getBattleGlowSprite} from './m83_portrait_fx.js';
+import {getBattleGlowSprite} from './m83_portrait_fx.js';
 import {BattleRenderRecovery, battleReloadUrl} from './m84_battle_recovery.js';
 import {M86Postmatch} from './m86_postmatch.js';
 import {portalFrame} from './m89_pk_maps.js';
@@ -933,25 +933,21 @@ export class BattleView {
       if (Number(row.nFollowType) === 4) rotation = first.castRotation;
       if (staticNpc) rotation = 0; // NpcObject's AutoCenterLoader has no follow transform.
       const isHalo = buff.presentationSource === 'native-character-halo';
-      const fxMode = isHalo ? getFxMode() : 'off';
-      if (buff.secondarySkinAura && fxMode === 'off') continue;
       const baseAlpha = buff.secondarySkinAura ? alpha * 0.48 : alpha;
       const drawn = this.drawSequence(sequence, sample.index, position.x, position.y, rotation, baseAlpha,
         {autoCenter: true, ...(buff.secondarySkinAura ? {scaleX: 0.88, scaleY: 0.88, additive: true} : {})});
-      if (drawn && isHalo && !buff.secondarySkinAura && fxMode !== 'off') {
+      if (drawn && isHalo && !buff.secondarySkinAura) {
         const pulse = 1.04 + 0.045 * Math.sin(now * 0.0055 + (actor.objectId % 5));
         this.drawSequence(sequence, sample.index, position.x, position.y, rotation, alpha * 0.34,
           {autoCenter: true, scaleX: pulse, scaleY: pulse, additive: true});
-        if (fxMode === 'rich') {
-          const spark = getBattleGlowSprite(), zoom = this.camera.zoom;
-          for (let k = 0; k < 4; k++) {
-            const a = now * 0.0028 + k * (Math.PI / 2) + (actor.objectId % 7);
-            const sx = position.x + Math.cos(a) * 44;
-            const sy = position.y + Math.sin(a) * 28 - ((now * 0.018 + k * 7) % 14);
-            const pos = this.screenPoint(sx, sy);
-            this.surface.draw(spark, {sx: 0, sy: 0, sw: 32, sh: 32, x: pos.x, y: pos.y,
-              width: 16 * zoom, height: 16 * zoom, alpha: alpha * 0.72, additive: true});
-          }
+        const spark = getBattleGlowSprite(), zoom = this.camera.zoom;
+        for (let k = 0; k < 4; k++) {
+          const a = now * 0.0028 + k * (Math.PI / 2) + (actor.objectId % 7);
+          const sx = position.x + Math.cos(a) * 44;
+          const sy = position.y + Math.sin(a) * 28 - ((now * 0.018 + k * 7) % 14);
+          const pos = this.screenPoint(sx, sy);
+          this.surface.draw(spark, {sx: 0, sy: 0, sw: 32, sh: 32, x: pos.x, y: pos.y,
+            width: 16 * zoom, height: 16 * zoom, alpha: alpha * 0.78, additive: true});
         }
       }
       const drawKey = `buff:${key}:${buff.instanceId}:${buff.receivedAt}`;
