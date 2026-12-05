@@ -165,6 +165,28 @@ export class LobbyConnection {
 
   phase(name, message) { this.update({phase: name, message}); }
 
+  /** Send one C61 ping sample unless the client is hidden or loading scene textures. */
+  samplePing(channel = this.gate) {
+    if (!channel || channel.socket?.readyState !== WebSocket.OPEN) return false;
+    if (this.state?.play?.phase === 'loading') {
+      this.pingSentAt = 0;
+      return false;
+    }
+    this._pingHidden = Boolean(globalThis.document?.hidden);
+    this.pingSentAt = performance.now();
+    channel.send(encodeTick());
+    return true;
+  }
+
+  /** Record S1003 ping reply latency, discarding samples tainted by tab hide or scene decode. */
+  recordPingReply(packet) {
+    if (packet.msgId !== 1003 || !this.pingSentAt) return;
+    const rtt = Math.round(performance.now() - this.pingSentAt);
+    this.pingSentAt = 0;
+    if (this.state?.play?.phase === 'loading') return;
+    if (!this._pingHidden && !globalThis.document?.hidden) this.state.latencyMs = rtt;
+  }
+
   receive(packet, role, generation) {
     if (generation !== this.generation) return;
     const s = this.state;
@@ -178,11 +200,7 @@ export class LobbyConnection {
       const key = packet.containerType ?? packet.contType ?? packet.container;
       s.containers[key] = {count: packet.items?.length ?? packet.count ?? 0};
     }
-    if (packet.msgId === 1003 && this.pingSentAt) {
-      const rtt = Math.round(performance.now() - this.pingSentAt);
-      this.pingSentAt = 0;
-      if (!this._pingHidden && !globalThis.document?.hidden) s.latencyMs = rtt;
-    }
+    this.recordPingReply(packet);
     this.update();
   }
 
@@ -319,17 +337,17 @@ export class LobbyConnection {
         if (performance.now() - gate.lastReceived > 45000) { this.recover(new Error('Mất phản hồi từ server.')); return; }
         try {
           const now = performance.now();
-          if (!this.pingSentAt || (now - this.pingSentAt) >= 4000) {
-            this._pingHidden = Boolean(globalThis.document?.hidden);
-            this.pingSentAt = now;
+          if (this.state.play?.phase === 'loading') {
+            this.pingSentAt = 0;
             gate.send(encodeTick());
+          } else if (!this.pingSentAt || (now - this.pingSentAt) >= 4000) {
+            this.samplePing(gate);
           }
           chat.send(encodeChatHeartbeat());
         }
         catch (error) { this.recover(error); }
       }, 2500);
-      this._pingHidden = Boolean(globalThis.document?.hidden);
-      this.pingSentAt = performance.now(); gate.send(encodeTick());
+      this.samplePing(gate);
       chat.send(encodeChatHeartbeat());
       return true;
     } catch (error) {

@@ -54,11 +54,7 @@ export class M4Connection extends M3Connection {
       super.receive(packet, role, generation);
       return;
     }
-    if (packet.msgId === 1003 && this.pingSentAt) {
-      const rtt = Math.round(performance.now() - this.pingSentAt);
-      this.pingSentAt = 0;
-      if (!this._pingHidden && !globalThis.document?.hidden) this.state.latencyMs = rtt;
-    }
+    this.recordPingReply(packet);
     if (role === 'GATE') this.receivePlay(packet, generation);
     const s = this.state;
     s.packetCount += 1;
@@ -120,13 +116,24 @@ export class M4Connection extends M3Connection {
         message: 'Đang tải bản đồ và hình ảnh của đội hình…'};
       this.update();
       try {
+        // Discard any heartbeat sent before heavy scene texture decode starts.
+        this.pingSentAt = 0;
         const prepared = await this.prepareSceneAssets(scene, this.state.accountId);
         if (generation !== this.generation || scene !== this.state.play.scene) return null;
         this.sceneAssets = prepared;
         this.state.play.render = {phase: 'ready', supported: !!prepared.supported,
           message: prepared.message || ''};
         this.update();
-        return await super.enterScene();
+        const entered = await super.enterScene();
+        if (generation === this.generation && this.state.play?.phase === 'scene') {
+          this.pingSentAt = 0;
+          setTimeout(() => {
+            if (generation === this.generation && this.state.play?.phase === 'scene') {
+              this.samplePing(this.gate);
+            }
+          }, 150);
+        }
+        return entered;
       } catch (error) {
         // A stale asset failure must not reach M3's current-session action
         // catch and replace a newer scene/lobby message in the same generation.
