@@ -1,0 +1,35 @@
+# Bang Bang Tuổi Thơ — HTML5 Edition
+
+Phiên bản Bang Bang HTML5 + Python Server (`app.py`, `sixcube_server.py`, `multiplayer_battle.py`, `html5_bridge.py`) tối ưu cho cả chơi offline/LAN và triển khai VPS qua Cloudflare Tunnel.
+
+> **Lưu ý nhánh cũ:** Mã nguồn TypeScript + Colyseus + Canvas 2D trước đây được giữ nguyên tại nhánh [`legacy-ts-colyseus`](../../tree/legacy-ts-colyseus).
+
+## Tính năng chính
+
+- **Backend Python đa luồng + C API / SQLite WAL:**
+  - `server/app.py`: HTTP/1.1 keep-alive + `TCP_NODELAY`, phục vụ pre-compressed `.gz` (bao gồm Ruffle `.wasm` và catalog JSON), WebSocket bridge (`server/html5_bridge.py`), API đăng nhập/đăng ký, điểm danh, giftcode, vòng quay, VIP, bang hội, rank, bạn bè và PvE/World Boss.
+  - `server/sixcube_server.py` & `server/multiplayer_battle.py`: Mô phỏng Robo 5v5, AI ProV3 (`bot_elite.py`), bản đồ 101/19/20, kỹ năng đầy đủ của toàn bộ tank & skin (`A`, `S`, `SS`, `SSS`), vòng sáng (`halo`), tinh thể (`crystal`), quân hàm và tối ưu tick runtime (~15ms/tick cho 5v5).
+- **Client HTML5 (`www/html5/`):**
+  - Renderer WebGL2/WebGL + Canvas2D (`sprite_surface.js`, `battle_view.js`) 60 FPS với prewarm GPU texture, preloading Ruffle WASM (`m82_swf_player.js`, `m8_assets.js`), batching gói tin không nghẽn cuối trận (`m4.js`, `net.js`).
+  - Hiệu ứng skin & vòng sáng động ngoài sảnh/Gara/Postmatch (`m8_assets.js`, `m8.css`, `m8_garage.css`, `m812_halos.js`) và hòa trộn ánh sáng cộng (`additive`) + hiệu ứng thở cho skin PNG & vòng sáng kép trong trận (`m83_battle_halo.js`, `battle_view.js`).
+
+## Cấu trúc thư mục
+
+- `server/` — Máy chủ game Python (`app.py`, `sixcube_server.py`, `multiplayer_battle.py`, action handlers cho từng tank).
+- `www/html5/` — Client HTML5 ES modules, CSS, catalog cấu hình.
+- `www/html5/m81314_assets_catalog.json.gz`, `www/html5/m6_asset_catalog.json.gz` — Catalog nén sẵn (tránh vượt giới hạn kích thước file đơn của Git).
+
+> **Tài nguyên media dung lượng lớn (~3 GB):** Các thư mục sprite/atlas/SWF đã giải nén (`www/rez/`, `www/html5/assets*/`, `*.wasm`) và database runtime (`data/bangbang.sqlite3`) không đưa lên Git; đồng bộ trực tiếp từ gói cài đặt hoặc VPS khi triển khai.
+
+## Khởi chạy nhanh trên VPS / Linux
+
+1. Giải nén các catalog `.gz` trong `www/html5/` (nếu cần bản chưa nén) và đặt gói `www/rez/`, `www/html5/assets*/`, `data/bangbang.sqlite3`.
+2. Chạy server:
+   ```bash
+   python3 -I -B -X utf8 server/app.py --html5-local --native-port 49119 --port 3300 --bind 127.0.0.1
+   ```
+3. (Tùy chọn) Mở public qua Cloudflare Tunnel ổn định với IPv4 QUIC:
+   ```bash
+   cloudflared tunnel --no-autoupdate --protocol quic --edge-ip-version 4 run --token <TOKEN>
+   ```
+4. Hoặc trên Windows local: chạy `Choi_Ngay.bat`.
