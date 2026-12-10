@@ -34,9 +34,7 @@ class Store:
                 return {'success':False,'message':'Tài khoản đã bị xóa. Liên hệ quản trị local.'}
             user = db.execute('SELECT salt,pw FROM users WHERE username=?',(username,)).fetchone()
             if user is None:
-                salt = secrets.token_hex(8)
-                db.execute('INSERT INTO users VALUES (?,?,?,?)',
-                           (username,salt,hash_pw(password,salt),int(time.time())))
+                return {'success':False,'message':'Sai tài khoản hoặc mật khẩu. Hãy đăng ký nếu chưa có tài khoản.'}
             elif user['pw']!=hash_pw(password,user['salt']):
                 return {'success':False,'message':'Sai tài khoản hoặc mật khẩu.'}
             token,cookie = self._mint(db,username)

@@ -1,0 +1,49 @@
+.guild-war {
+  position: absolute;
+  inset: 20px;
+  color: #eee5ce;
+}
+
+.guild-war-panel { position: relative; }
+
+.guild-war-body {
+  padding: 24px;
+  height: 100%;
+  overflow-y: auto;
+  box-sizing: border-box;
+  font: 15px/1.5 Arial, sans-serif;
+  background: rgba(5, 22, 37, .94);
+  border-radius: 8px;
+}
+
+.guild-war-heading,
+.guild-war-result {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.guild-war h1 { font-size: 24px; color: #f0d891; margin: 0 0 16px; }
+.guild-war h2 { font-size: 18px; color: #f0d891; margin: 0 0 10px; }
+
+.guild-war-columns {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+}
+
+.guild-war-territory {
+  padding: 20px;
+  border: 1px solid #9d8350;
+  border-radius: 8px;
+  background-size: cover;
+  background-position: center;
+}
+
+.guild-war-roster { padding: 12px; }
+.guild-war-members { margin: 0 0 16px; padding-left: 24px; }
+.guild-war-members li { padding: 3px 0; }
+.guild-war button { margin: 3px 8px 3px 0; min-height: 36px; }
+.guild-war-history { margin-top: 20px; }
+.guild-war-result { padding: 6px 0; border-top: 1px solid #ffffff25; }

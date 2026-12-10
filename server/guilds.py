@@ -185,8 +185,7 @@ def join(db, g, target, tid, now, merit=0):
     target_state = state_for(db, target)
     if target_state['level'] < g['min_level']:
         raise ValueError('Nhân vật chưa đủ cấp vào Guild.')
-    # Ranked play is not implemented; characters have no earned ranked score.
-    if g['min_ladder'] > 0:
+    if not meets_rank(db, g, target):
         raise ValueError('Nhân vật chưa đạt điều kiện xếp hạng của Guild.')
     t = team(db, tid)
     if not t or t['guild'] != g['id']:
@@ -202,6 +201,11 @@ def join(db, g, target, tid, now, merit=0):
     db.execute('DELETE FROM guild_invites WHERE profile=?', (target,))
     a['joined_day'] = a['day']
     save_account(db, a, target)
+
+
+def meets_rank(db, guild, profile):
+    from ranked_matches import current_rating
+    return current_rating(db, profile) >= guild['min_ladder']
 
 
 def create(db, guild_name, team_name, now):
@@ -428,6 +432,13 @@ def move(db, g, first, dest, other, now):
 def mutate(db, state, mid, payload, online=()):
     """Return affected Guild, immediate packets and explicit cross-account events."""
     now, profile = int(time.time()), storage.profile_id()
+    if mid in (652, 653, 654, 665, 668, 669, 670, 778):
+        mine = member(db, profile)
+        if mine:
+            active = db.execute("SELECT 1 FROM guild_war_matches WHERE phase='active' AND (guild_a=? OR guild_b=?)",
+                                (mine['guild'], mine['guild'])).fetchone()
+            if active:
+                raise ValueError('Guild đang thi đấu. Hãy chờ kết quả trước khi đổi thành viên hoặc chức vụ.')
     r, packets, events = Reader(payload), [], {}
     if mid in DEFERRED or mid == 71:
         raise ValueError('Nhánh này chưa được mở trong bản Guild hiện tại.')
@@ -459,7 +470,7 @@ def mutate(db, state, mid, payload, online=()):
             r.end()
             if g['settings'] & 2:
                 raise ValueError('Guild đang đóng tuyển thành viên.')
-            if state['level'] < g['min_level'] or g['min_ladder'] > 0:
+            if state['level'] < g['min_level'] or not meets_rank(db, g, profile):
                 raise ValueError('Bạn chưa đạt điều kiện tuyển thành viên.')
             if g['settings'] & 1:
                 choices = teams(db, gid)

@@ -418,6 +418,9 @@ class MultiplayerGate:
                 state.pop('tank_selection', None)
                 humans[member['profile_id']] = state
             config = dict(room['config'], owner_id=room['owner_id'])
+            if config.get('guild_war_id'):
+                import guild_war
+                guild_war.validate_start(self.db, config['guild_war_id'], humans)
             started = self.battles.start(room['room_id'], config, humans, room['bots'])
             for member in room['members']:
                 if not member['connected']:

@@ -1890,6 +1890,8 @@ def _serve(bind="0.0.0.0", ready=None) -> None:
     initialize_acceleration()
     characters.initialize()
     guilds.initialize()
+    import guild_war
+    guild_war.initialize(recover=False)
     offline_mail.initialize()
     world_boss_store.initialize()
     ranked_matches.initialize()

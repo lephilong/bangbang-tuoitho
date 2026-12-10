@@ -699,6 +699,10 @@ class BattleService:
                 phase='finished' if match.arena.pk['finished'] else match.phase
                 if match.arena.pk['finished'] and not match.state['battle'].get('completed_recorded'):
                     settled,merged=ranked_matches.settle_shared(db,match.states,match.arena)
+                    war_id = (match.state.get('room') or {}).get('guild_war_id')
+                    if war_id:
+                        import guild_war
+                        guild_war.settle(db,war_id,match.states,match.arena)
                 states=settled or match.states
                 canonical=_serialization_view(match.state)
                 canonical['multiplayer_players']=[dict(object_id=match.objects[ident],camp=state['room']['camp'],state=state)
@@ -914,6 +918,9 @@ class BattleService:
                                  (_json(lobby),time.time_ns()//1000000,ident))
             self._db.execute('UPDATE multiplayer_matches SET phase=?,updated_ms=? WHERE room_id=?',
                              (phase,time.time_ns()//1000000,match.room_id))
+            if match.state['room'].get('guild_war_id'):
+                import guild_war
+                guild_war.cancel(self._db, match.state['room']['guild_war_id'])
             self._db.commit()
         except BaseException:
             self._db.rollback()

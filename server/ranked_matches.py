@@ -119,6 +119,15 @@ def _ensure_entry(db, season, ident, state, now):
     return _entry(db, season, ident)
 
 
+def current_rating(db, ident):
+    """Read current earned rank without migrating or writing during Guild queries."""
+    if not db.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='rank_seasons'").fetchone():
+        return INITIAL_RATING
+    season = max(season_number(), db.execute('SELECT COALESCE(MAX(id),1) FROM rank_seasons').fetchone()[0])
+    entry = _entry(db, season, ident)
+    return int(entry['rating']) if entry else INITIAL_RATING
+
+
 def brief(db, ident, now=None):
     current = maintain(db, now)
     old, previous = _entry(db, current, ident), _entry(db, current - 1, ident)

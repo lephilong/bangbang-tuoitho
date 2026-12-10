@@ -142,6 +142,14 @@ def _load_checkpoint(manifest, system):
     options = dict(separators=(',', ':'), ensure_ascii=False)
     if json.dumps(graph, **options) != json.dumps(expected, **options):
         raise NativeGeometryError('Native checkpoint startup graph self-test failed')
+    class BuffDictionary(dict):
+        pass
+    graph = module.encode_graph(BuffDictionary({(1, 500101): 123}), Decimal, NoShield, asdict)
+    expected_subclass = {'root': {'ref': 0}, 'nodes': [
+        ('dict', [({'ref': 1}, 123)]), ('tuple', [1, 500101])
+    ]}
+    if json.dumps(graph, **options) != json.dumps(expected_subclass, **options):
+        raise NativeGeometryError('Native checkpoint cannot safely encode buff dictionary subclasses')
     cycle = []
     cycle.append(cycle)
     try:

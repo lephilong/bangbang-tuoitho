@@ -107,6 +107,38 @@ def drain_packets(profile_id: int) -> list[tuple[int, bytes]]:
         return _pending_packets.pop(int(profile_id), [])
 
 
+def _chat_scope(profile_id, channel, room_id):
+    if channel == 'world':
+        return 'world'
+    if channel == 'guild':
+        import guilds
+        with storage.connection() as db:
+            mine = guilds.member(db, profile_id)
+        if mine is None:
+            raise ValueError('Bạn chưa tham gia Guild.')
+        return f"guild:{mine['guild']}"
+    if channel not in ('room', 'team'):
+        raise ValueError('Kênh chat không hợp lệ.')
+    from multiplayer_rooms import HUB
+    context = HUB.chat_context(profile_id)
+    if context is None:
+        with storage.connection() as db:
+            row = db.execute('SELECT state FROM worlds WHERE profile_id=?', (profile_id,)).fetchone()
+        room = (json.loads(row[0]).get('room') if row else None)
+        if not room or room.get('multiplayer'):
+            raise ValueError('Bạn không ở trong phòng này.')
+        own_room = room.get('room_id')
+        camp = room.get('camp')
+        # Solo/native room IDs are shared by accounts. Scope their chat by owner.
+        key = f'solo:{profile_id}:{own_room}'
+    else:
+        own_room, camp = context
+        key = f'room:{own_room}'
+    if type(room_id) is not int or room_id != own_room:
+        raise ValueError('Bạn không ở trong phòng này.')
+    return key if channel == 'room' else f'{key}:team:{camp}'
+
+
 def post_chat(profile_id: int, sender_name: str, channel: str, text: str, room_id: int | None = None) -> dict:
     global _chat_seq
     clean = " ".join(str(text or "").split()).strip()
@@ -114,13 +146,12 @@ def post_chat(profile_id: int, sender_name: str, channel: str, text: str, room_i
         raise ValueError("Nội dung chat không được để trống.")
     if len(clean) > 200:
         clean = clean[:200]
-    ch = channel if channel in ("world", "room", "team", "guild") else "world"
-    key = f"room:{int(room_id)}" if ch in ("room", "team") and room_id else "world"
+    key = _chat_scope(profile_id, channel, room_id)
     with _chat_lock:
         _chat_seq += 1
         msg = {
             "id": _chat_seq,
-            "channel": ch,
+            "channel": channel,
             "senderId": int(profile_id),
             "sender": str(sender_name or f"Player {profile_id}"),
             "text": clean,
@@ -131,9 +162,8 @@ def post_chat(profile_id: int, sender_name: str, channel: str, text: str, room_i
     return msg
 
 
-def get_chat(channel: str = "world", room_id: int | None = None, since: int = 0) -> dict:
-    ch = channel if channel in ("world", "room", "team", "guild") else "world"
-    key = f"room:{int(room_id)}" if ch in ("room", "team") and room_id else "world"
+def get_chat(channel: str = "world", room_id: int | None = None, since: int = 0, *, profile_id: int) -> dict:
+    key = _chat_scope(profile_id, channel, room_id)
     with _chat_lock:
         msgs = [m for m in _chat_channels.get(key, ()) if m["id"] > since]
         last_id = msgs[-1]["id"] if msgs else since

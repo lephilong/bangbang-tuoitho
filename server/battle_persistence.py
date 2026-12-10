@@ -119,6 +119,8 @@ def decode(text):
             out = built[index] = {}
             out.update((item(k),item(v)) for k,v in values)
         else:
+            if kind not in ('list', 'tuple', 'set'):
+                raise ValueError('Unsupported checkpoint container: ' + str(kind))
             factory = {'list':list,'tuple':tuple,'set':set}[kind]
             out = built[index] = factory(item(v) for v in values)
         return out

@@ -193,11 +193,13 @@ def detail(db, guild):
 
 def team_row(db, t):
     guild = g.guild(db,t['guild']); leader = g.state_for(db,t['leader']) if t['leader'] else {}
+    import guild_war
+    results = guild_war.team_results(db, t['id'])
     return dict(rank=0,team_id=t['id'],team_name=t['name'],team_level=t['level'],
                 team_leader=leader.get('name',''),team_leader_level=leader.get('level',0),
                 team_leader_mil_level=0,team_leader_vip=0,team_leader_super_vip=0,team_leader_vippoint=0,
                 team_glory=t['glory'],team_coin=t['coin'],team_merit=t['merit'],guild_name=guild['name'],
-                team_score=0,team_wins=0,team_loses=0,team_leader_yl=0,team_leader_iyy=0,
+                team_score=results['score'],team_wins=results['wins'],team_loses=results['loses'],team_leader_yl=0,team_leader_iyy=0,
                 team_leader_ihy=0,team_leader_bl=0,team_leader_iyb=0,team_leader_ihb=0)
 
 
@@ -207,10 +209,12 @@ def team_members(db, ident):
     rows = []
     for raw in db.execute('SELECT * FROM guild_members WHERE team=? ORDER BY profile', (ident,)):
         m = g.unpack_row(raw); s = g.state_for(db,m['profile'])
+        from ranked_matches import current_rating, section
+        rating = current_rating(db, m['profile'])
         rows.append(dict(char_uuid=s['char_uuid'],char_name=s['name'],char_level=s['level'],
                          char_oid=m['profile'],team_post=5 if t['leader']==m['profile'] else 0,
-                         team_name=t['name'],char_elo=0,team_merit=m['merit'],
-                         char_viptime=0,char_superviptime=0,char_vippoints=0,elo_section_id=0))
+                         team_name=t['name'],char_elo=rating,team_merit=m['merit'],
+                         char_viptime=0,char_superviptime=0,char_vippoints=0,elo_section_id=section(rating)['id']))
     return rows
 
 
@@ -231,11 +235,13 @@ def ranked_list(db, name, qs):
         records = [g.unpack_row(r) for r in db.execute('SELECT * FROM guild_teams ORDER BY id')]
         by_level = qs.get('s',['level'])[0] == 'level'
         if by_level: records.sort(key=lambda r:(-r['level'],r['id']))
+        else:
+            import guild_war
+            records.sort(key=lambda r:(-guild_war.team_results(db,r['id'])['score'],r['id']))
         rows = [team_row(db,t) for t in records]
         for rank,row in enumerate(rows,1):
-            # Competitive team matches are deferred. Do not invent a place,
-            # score or wins for the native s=place request.
-            row['rank'] = rank if by_level else 0
+            # Competitive positions follow committed Guild War results.
+            row['rank'] = rank
     return dict(amount=len(rows),datas=rows[(page-1)*size:page*size])
 
 
@@ -254,7 +260,7 @@ def http(name, qs):
                 guilds = [g.unpack_row(r) for r in db.execute('SELECT * FROM guilds ORDER BY id')]
                 if 'char' in qs:
                     profile = g.find_character(db, qs['char'][0]); s = g.state_for(db,profile)
-                    guilds = [x for x in guilds if not x['settings']&2 and s['level'] >= x['min_level'] and not x['min_ladder']]
+                    guilds = [x for x in guilds if not x['settings']&2 and s['level'] >= x['min_level'] and g.meets_rank(db,x,profile)]
                 result = dict(amount=len(guilds),datas=[list_row(db,x) for x in guilds[page*size:(page+1)*size]])
             elif name == 'cguildinfo.php':
                 guild = (g.guild(db,int(qs['gid'][0])) if 'gid' in qs else
@@ -262,7 +268,12 @@ def http(name, qs):
                 if guild is None: return b'', 'application/json; charset=utf-8'
                 result = detail(db,guild)
             elif name == 'cteamplace.php':
-                result = dict(rank=0,score=0,wins=0,loses=0)
+                import guild_war
+                tid = int(qs.get('tid',['0'])[0])
+                result = guild_war.team_results(db, tid)
+                ids = [r[0] for r in db.execute('SELECT id FROM guild_teams ORDER BY id')]
+                ids.sort(key=lambda ident:(-guild_war.team_results(db,ident)['score'],ident))
+                result['rank'] = ids.index(tid)+1 if tid in ids else 0
             else:
                 t = g.team(db,int(qs.get('tid',['0'])[0]))
                 if t is None: return b'', 'application/json; charset=utf-8'

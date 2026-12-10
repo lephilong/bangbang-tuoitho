@@ -21,6 +21,28 @@ Phiên bản Bang Bang HTML5 + Python Server (`app.py`, `sixcube_server.py`, `mu
 
 > **Tài nguyên media dung lượng lớn (~3 GB):** Các thư mục sprite/atlas/SWF đã giải nén (`www/rez/`, `www/html5/assets*/`, `*.wasm`) và database runtime (`data/bangbang.sqlite3`) không đưa lên Git; đồng bộ trực tiếp từ gói cài đặt hoặc VPS khi triển khai.
 
+## Chiến Guild Việt Dã (thử nghiệm)
+
+Trong sảnh, mở **Lãnh Thổ Chiến**. Năm thành viên cùng đội Guild đăng ký;
+chủ hội, phó hội hoặc đội trưởng chốt đội hình. Máy chủ ghép hai Guild riêng
+biệt vào bản đồ Việt Dã có sẵn, không thêm bot. Lịch thử nghiệm mở cả ngày.
+Chiếm cứ điểm đạt 1.000 điểm hoặc hết 10 phút để quyết định kết quả.
+
+Đội thắng giành lãnh thổ; hòa giữ chủ sở hữu hiện tại. Trận bị hủy hoặc máy
+chủ khởi động lại không đổi chủ đất và không tạo kết quả thắng/thua. Kết quả,
+điểm đội (thắng 3, hòa 1) và biên nhận từng người dùng cùng giao dịch SQLite
+với checkpoint trận. Tiền/vật phẩm thưởng chưa cấu hình trong đợt thử nghiệm.
+
+Các phép thử hồi quy chạy không cần dữ liệu người chơi thật:
+
+```bash
+python -m unittest discover -s tests -v
+```
+
+Khi triển khai thay đổi HTML5, cập nhật mọi cache-bust và meta
+`bb-runtime-build` trong `index.html`, tạo lại `.gz` cho từng tệp thay đổi
+và `index.html.gz`, rồi kiểm tra build thực nhận trên domain.
+
 ## Khởi chạy nhanh trên VPS / Linux
 
 1. Giải nén các catalog `.gz` trong `www/html5/` (nếu cần bản chưa nén) và đặt gói `www/rez/`, `www/html5/assets*/`, `data/bangbang.sqlite3`.

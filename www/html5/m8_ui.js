@@ -22,7 +22,7 @@ import {BOT_AI_OPTIONS,createRoomInvitationBanner} from './m81337_rooms_ui.js';
 const mapName=pkMapName;
 const busyPhases=new Set(['web','auth','gate','sync','reconnecting']);
 const screenNames={lobby:'Sảnh',hall:'Đấu trường',garage:'Tank',crystals:'Ngọc',inventory:'Túi đồ',
-  shop:'Cửa hàng',profile:'Hồ sơ',military:'Quân hàm',leaderboard:'Xếp hạng',guild:'Guild',companions:'Trợ thủ',mailbox:'Hòm thư',worldboss:'Boss Thế Giới',quests:'Nhiệm vụ',friends:'Bạn bè',events:'Phúc lợi',pve:'PvE đơn',room:'Phòng',selecting:'Chọn tank',loading:'Đang vào trận'};
+  shop:'Cửa hàng',profile:'Hồ sơ',military:'Quân hàm',leaderboard:'Xếp hạng',guild:'Guild',guildwar:'Lãnh Thổ Chiến',companions:'Trợ thủ',mailbox:'Hòm thư',worldboss:'Boss Thế Giới',quests:'Nhiệm vụ',friends:'Bạn bè',events:'Phúc lợi',pve:'PvE đơn',room:'Phòng',selecting:'Chọn tank',loading:'Đang vào trận'};
 export function outsideStageSize(screen){return screen==='loading'?{width:1000,height:618}:screen==='shop'?{width:1020,height:620}:['guild','hall','room'].includes(screen)?{width:1018,height:618}:{width:1000,height:600};}
 function place(node,x,y,width,height) {
   Object.assign(node.style,{position:'absolute',left:`${x}px`,top:`${y}px`});
@@ -214,6 +214,10 @@ export class M8UI {
       } else if(screen==='quests'||screen==='friends'){
         const {M8SocialUI}=await import('./m8_social_ui.js');if(this.screenToken!==token)return;
         this.controller=new M8SocialUI({host:this.content,client:this.client,assets:this.assets,mode:screen,onClose:()=>this.navigate('lobby'),onInvite:async id=>{await this.run(()=>this.client.inviteRoomPlayer(id,1));this.navigate('lobby');}});
+      } else if(screen==='guildwar'){
+        const {GuildWarUI}=await import('./guild_war_ui.js');if(this.screenToken!==token)return;
+        this.controller=new GuildWarUI({host:this.content,client:this.client,assets:this.assets,
+          onClose:()=>this.navigate('lobby'),onGuild:()=>this.navigate('guild')});
       } else if(screen==='worldboss'){
         this.controller=new M81330WorldBoss({host:this.content,client:this.client,assets:this.assets,run:this.run,
           onClose:()=>this.navigate('lobby'),onInventory:()=>this.navigate('inventory')});
@@ -503,12 +507,11 @@ export class M8UI {
       this.imageButton('lobby.league','Đấu xếp hạng · Ghép người chơi hoặc bot',()=>{this.hallKind='ranked';return this.navigate('hall');},488,237,{testId:'m813-lobby-ranked'}));
     // Literal Game360MainFrame coordinates from the pinned Main2edFactory.
     // Solo PvE is implemented: use Flash's active button, not the grey locked
-    // artwork. Deferred Guild War below deliberately retains its disabled art.
+    // artwork.
     this.content.append(this.imageButton('lobby.pve','PvE đơn',()=>this.navigate('pve'),668,100,
       {testId:'m81314-nav-pve'}));
-    for(const [key,label,x,y] of [['lobby.guildWarDisabled','Chiến Guild chưa mở',704,237]]) {
-      const button=this.imageButton(key,label,()=>{},x,y,{className:'m83-native-disabled'});button.disabled=true;this.content.append(button);
-    }
+    this.content.append(this.imageButton('lobby.guildWar','Lãnh Thổ Chiến · Việt Dã 5v5',
+      ()=>this.navigate('guildwar'),704,237,{testId:'guild-war-open',caption:true}));
     this.content.append(this.imageButton('lobby.shop','Cửa hàng',()=>this.navigate('shop'),747,397),
       this.imageButton('lobby.rank','Bảng xếp hạng',()=>this.navigate('leaderboard'),527,397,{testId:'m81-leaderboard'}),
       this.imageButton('lobby.guild','Guild',()=>this.navigate('guild'),637,397,{testId:'m8-nav-guild'}));

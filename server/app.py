@@ -233,6 +233,9 @@ class Handler(SimpleHTTPRequestHandler):
 
     def do_GET(self) -> None:
         path = urlparse(self.path).path
+        if path == '/api/guild-war':
+            import guild_war
+            return guild_war.handle(self, STORE)
         import admin_buff
         if path.startswith('/api/admin/'):
             return admin_buff.handle(self)
@@ -252,8 +255,13 @@ class Handler(SimpleHTTPRequestHandler):
             qs = parse_qs(urlparse(self.path).query)
             ch = (qs.get("channel") or ["world"])[0]
             rid = (qs.get("roomId") or [None])[0]
-            since = int((qs.get("since") or ["0"])[0] or 0)
-            return self._json(200, social_quests.get_chat(ch, int(rid) if rid and rid.isdigit() else None, since))
+            try:
+                import characters
+                ident = characters.for_username(session['username'])
+                since = max(0, int((qs.get("since") or ["0"])[0] or 0))
+                return self._json(200, social_quests.get_chat(ch, int(rid) if rid else None, since, profile_id=ident))
+            except ValueError as exc:
+                return self._json(400, {'success': False, 'message': str(exc)})
         if path == "/api/events/status":
             session = STORE.session_from_cookie(self._cookie())
             if not session:
@@ -374,6 +382,9 @@ class Handler(SimpleHTTPRequestHandler):
             import admin_buff
             return admin_buff.handle(self)
         self._drain_post_body()
+        if path == '/api/guild-war':
+            import guild_war
+            return guild_war.handle(self, STORE)
         if path in ('/api/bots/get','/api/bots/save'):
             session = STORE.session_from_cookie(self._cookie())
             if not session:
@@ -607,6 +618,8 @@ def main() -> None:
     characters.initialize()
     import guilds
     guilds.initialize()
+    import guild_war
+    guild_war.initialize()
     import offline_mail
     offline_mail.initialize()
     import world_boss_store
