@@ -90,3 +90,23 @@ BB_TEST_URL=https://bangbang.goltong.io.vn python tests/browser_pvp_hud.py
 Bài thử chủ động làm mất một phản hồi đổi gói để kiểm tra gửi lại, nên một
 `net::ERR_FAILED` dự kiến được tách khỏi lỗi thực tế. Kích thước mobile được
 mô phỏng trong trình duyệt; không thay thế kiểm tra trên thiết bị thật.
+
+## Hiệu ứng mặc định cho mọi tank
+
+Tank chưa dùng skin/vòng sáng đều có vòng sáng mặc định từ tài nguyên gốc,
+ở mọi cấp. Chân dung trong sảnh, kho và màn tải trận cùng dùng một quy tắc;
+trong trận, vòng sáng là lớp hiển thị riêng, không sửa buff/chỉ số hoặc trang bị.
+Skin và vòng sáng được trang bị vẫn có ưu tiên. Hình icon/preview yêu cầu
+`clearEffect` rõ ràng vẫn giữ nguyên để tránh che giao diện.
+
+Nhịp chuyển động dùng timeline 24 FPS có sẵn, các hạt phụ mặc định giới hạn
+16 hạt và 2 đốm chuyển động, canvas phụ tối đa khoảng 30 FPS. Chân dung ngoài
+màn hình không vẽ; các tank trong trận dùng chung atlas đã tải trước khi vào trận.
+Vòng mặc định trong trận chỉ vẽ một lớp gốc, không thêm lớp phát sáng chồng
+và các hạt phụ dành cho vòng sáng trang bị.
+
+```bash
+node tests/default_tank_fx.mjs
+BB_TEST_URL=https://bangbang.goltong.io.vn python tests/browser_default_tank_portraits.py
+BB_TEST_URL=https://bangbang.goltong.io.vn python tests/browser_default_tank_fx.py
+```

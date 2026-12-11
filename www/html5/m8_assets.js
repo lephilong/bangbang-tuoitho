@@ -263,6 +263,7 @@ export class M8UIAssets {
     const halo=nativeTankHalo(this.presentation,tank||{},options);
     if(halo){
       host.dataset.nativeHaloId=String(halo.itemId);
+      if(halo.defaultVisual)host.dataset.defaultFx='true';
       if(animate&&size>=56)content.append(element('span',null,'m83-halo-aura'));
       const bottom=makeSequence(halo.bottom,'m83-halo-bottom',halo.bottomAnchor);
       content.append(bottom.layer);
@@ -308,7 +309,7 @@ export class M8UIAssets {
     if(animate&&size>=96&&!isGridCell){
       const fxCanvas=document.createElement('canvas');
       fxCanvas.width=200;fxCanvas.height=200;fxCanvas.className='m83-fx-canvas';
-      const drawFx=createPortraitFxRenderer(fxCanvas,{haloId:halo?.itemId||0,skinQuality});
+      const drawFx=createPortraitFxRenderer(fxCanvas,{haloId:halo?.itemId||0,skinQuality,defaultVisual:!!halo?.defaultVisual});
       const fxEntry={host,isFxCanvas:true,drawFx,begun,lastTick:-1};
       drawFx(0);entries.push(fxEntry);this.animations.add(fxEntry);this.schedule();
       content.append(fxCanvas);

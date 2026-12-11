@@ -1,5 +1,6 @@
-/** Current TankLib InitTankAvatarProxy + AvatarLite. A missing custom halo is
- * not replaced by the master halo: the original item lookup also returns empty.
+/** Tank portrait presentation. Plain tanks reuse the existing master ring as
+ * default visual art; equipped skin/halo choices still take priority. No item,
+ * tank level or combat attribute is granted by this presentation fallback.
  */
 const SKIN_QUALITY_HALO=Object.freeze({5:5500004,4:5500005,3:5500002,2:5500007});
 export function skinQualityForTank(catalog,tank={},options={}) {
@@ -19,13 +20,12 @@ export function skinTierHaloItemId(catalog,tank={},options={}) {
 }
 export function nativeTankHalo(catalog,tank={},options={}) {
   if(options.clearEffect)return null;
-  const level=Number(tank.level??tank.tankLevel??options.level??1);
   const explicit=tank.haloId??tank.halo_id??options.haloId;
   const custom=Number(explicit??0);
-  const master=level===Number(catalog?.rules?.masterLevel)||Boolean(options.forceMasterHalo);
   const skinHalo=!custom&&!options.disableSkinHalo?skinTierHaloItemId(catalog,tank,options):0;
-  const id=custom||skinHalo||(master?Number(catalog?.rules?.masterHaloItemId):0);
-  return id?(catalog?.halos?.[String(id)]||null):null;
+  const id=custom||skinHalo||Number(catalog?.rules?.masterHaloItemId||7003002);
+  const halo=id?(catalog?.halos?.[String(id)]||null):null;
+  return halo&&!custom&&!skinHalo?{...halo,defaultVisual:true}:halo;
 }
 
 /** AvatarLite.addMcBody centers using LoaderInfo dimensions before adding the

@@ -52,7 +52,7 @@ export async function prepareM83BattleHalo(store, prepared, scene,
     const itemBuff = Number(extension.itemBuffIds?.[haloId]) || 0;
     if (itemBuff) required.add(itemBuff);
     if (skinBuff) required.add(skinBuff);
-    if (!itemBuff && !skinBuff && Number(character.tankLevel ?? character.other?.tankLevel ?? 5) >= 5) required.add(MASTER_BUFF);
+    if (!itemBuff && !skinBuff) required.add(MASTER_BUFF);
   }
   // Bind only szBuffSwf. Raw fields, canonical IDs, state and gameplay tables
   // remain the accepted M6 values. The immutable M6 JSON file is never edited.
@@ -89,9 +89,9 @@ export async function prepareM83BattleHalo(store, prepared, scene,
   return prepared;
 }
 
-/** A separate display vector, exactly as CTank.initBuff derives its children.
- * No level check here: the default ring requires native buff15001 in TankInfo.
- * A custom item from CHAR_BRIEF overrides it, including a missing-source item.
+/** A separate display vector. Plain tanks at every level reuse buff15001 art;
+ * this never inserts a gameplay buff into TankInfo or changes its attributes.
+ * Equipped custom/skin art takes priority over this default visual ring.
  */
 export function nativeHaloBuffVector(actor, state, prepared) {
   const vector = Object.values(actor?.buffs || {}), setup = prepared?.m83BattleHalo;
@@ -100,14 +100,14 @@ export function nativeHaloBuffVector(actor, state, prepared) {
   const shadow = type === 5 && Number(prepared.catalog.aiNPCs?.[String(actor.templateId)]?.nType) === 4;
   if (type !== 0 && !shadow) return vector;
   const parent = shadow ? state?.actors?.[String(actor.ownerId)] : actor;
-  const character = setup.byAccount[parent?.accountId];
+  if (!parent) return vector;
+  const character = setup.byAccount[parent.accountId];
   const customBuff = Number(setup.itemBuffIds[character?.haloId]) || Number(character?.skinBuff) || 0;
   if (!customBuff) {
-    const lv = Number(parent?.tankLevel ?? 5);
-    if (lv >= 5 && !vector.some(b => Number(b.templateId) === MASTER_BUFF)) {
+    if (!vector.some(b => Number(b.templateId) === MASTER_BUFF)) {
       return [...vector, {
         templateId: MASTER_BUFF, instanceId: null, casterId: parent.objectId,
-        receivedAt: actor.lastSnapshotAt, presentationSource: 'native-character-halo',
+        receivedAt: actor.lastSnapshotAt, presentationSource: 'default-tank-halo',
       }];
     }
     return vector;

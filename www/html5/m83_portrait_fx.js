@@ -60,7 +60,7 @@ export function getBattleGlowSprite() {
   return battleSparkCanvas;
 }
 
-export function createPortraitFxRenderer(canvas, {haloId = 0, skinQuality = 0} = {}) {
+export function createPortraitFxRenderer(canvas, {haloId = 0, skinQuality = 0, defaultVisual = false} = {}) {
   const ctx = canvas.getContext('2d');
   if (!ctx) return () => {};
   const {primary, accent} = paletteForTank({haloId, skinQuality});
@@ -68,7 +68,7 @@ export function createPortraitFxRenderer(canvas, {haloId = 0, skinQuality = 0} =
   const [ar, ag, ab] = accent;
   const mainSprite = glowSprite(primary, false);
   const starSprite = glowSprite(accent, true);
-  const hasTier = haloId > 0 || skinQuality >= 2;
+  const hasTier = (haloId > 0 && !defaultVisual) || skinQuality >= 2;
   const count = hasTier ? 24 : 16;
   const sparks = Array.from({length: count}, (_, i) => ({
     angle: (i / count) * Math.PI * 2,
