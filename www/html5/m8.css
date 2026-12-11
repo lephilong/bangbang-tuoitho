@@ -366,3 +366,9 @@ body :is(.m8-shell,.m81-settings,.m8-account) select option:disabled{background:
 .m8-vip-banner{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 12px;border-radius:8px;background:rgba(12,72,118,.9);border:1px solid rgba(255,215,102,.6)}
 .m8-vip-rank{font:bold 15px Tahoma,sans-serif;color:#ffe680}
 .m8-convert-dialog{display:flex;flex-direction:column;gap:10px}
+
+/* Welfare tabs share the native panel and scroll within its content area. */
+.m8-events-body > .m8-social-tabs{flex-wrap:wrap;gap:5px}
+.m8-events-body > .m8-social-tabs .m8-social-tab{min-width:100px;padding:6px 10px}
+.m8-event-reset{margin:0;font-size:11px}
+.m8-event-actions{display:flex;flex-direction:column;gap:6px;flex-shrink:0;align-items:stretch}

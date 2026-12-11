@@ -17,7 +17,10 @@ const PALETTES = {
 };
 
 function paletteForTank({haloId = 0, skinQuality = 0} = {}) {
-  if (haloId && PALETTES[`halo${haloId}`]) return PALETTES[`halo${haloId}`];
+  const halo=haloId&&PALETTES[`halo${haloId}`],skin=skinQuality>=2&&PALETTES[`skin${skinQuality}`];
+  // Preserve the skin's tier identity while the equipped halo supplies its accent.
+  if(halo&&skin)return {primary:skin.primary,accent:halo.primary};
+  if(halo)return halo;
   if (skinQuality >= 2 && PALETTES[`skin${skinQuality}`]) return PALETTES[`skin${skinQuality}`];
   return PALETTES.base;
 }
@@ -82,6 +85,12 @@ export function createPortraitFxRenderer(canvas, {haloId = 0, skinQuality = 0} =
     ctx.clearRect(0, 0, 200, 200);
     ctx.save();
     ctx.globalCompositeOperation = 'lighter';
+    if(skinQuality>=2){
+      const rays=Math.min(5,skinQuality+1),orbit=hasTier?78:65;
+      for(let i=0;i<rays;i++){const angle=t*.38+i*Math.PI*2/rays,sz=7+Math.sin(t*2+i)*2;
+        ctx.globalAlpha=.45+.2*Math.sin(t*1.6+i);
+        ctx.drawImage(starSprite,100+Math.cos(angle)*orbit-sz,132+Math.sin(angle)*orbit*.4-sz,sz*2,sz*2);}
+    }
 
     // 1. Expanding energy shockwave ring + counter-rotating arcane floor rings
     for (let w = 0; w < 2; w++) {

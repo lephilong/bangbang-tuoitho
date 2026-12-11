@@ -464,7 +464,7 @@ class Handler(SimpleHTTPRequestHandler):
             payload = self._read_json()
             import events_welfare
             try:
-                return self._json(200, events_welfare.convert_item(session["username"], str(payload.get("recipeId") or "")))
+                return self._json(200, events_welfare.convert_item(session["username"], str(payload.get("recipeId") or ""), payload.get("operationId")))
             except ValueError as exc:
                 return self._json(400, {"success": False, "message": str(exc)})
         if path == "/api/login":

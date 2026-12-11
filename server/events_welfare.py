@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 from datetime import datetime, timezone, timedelta
+import json
 import random
 import re
 import struct
@@ -121,6 +122,7 @@ def _vn_day() -> str:
 
 def initialize() -> None:
     with storage.connection(write=True) as db:
+        db.execute("CREATE TABLE IF NOT EXISTS bb_conversion_receipts (profile_id INTEGER NOT NULL, operation_id TEXT NOT NULL, recipe_id TEXT NOT NULL, result TEXT NOT NULL, created_at INTEGER NOT NULL, PRIMARY KEY(profile_id,operation_id))")
         db.execute(
             "CREATE TABLE IF NOT EXISTS bb_account_contact ("
             "username TEXT PRIMARY KEY,"
@@ -247,6 +249,7 @@ def get_status(username: str) -> dict:
     return {
         "success": True,
         "today": today,
+        "profileId": ident,
         "currency": {"cash": int(cur[0]), "golden": int(cur[1]), "silver": int(cur[2])},
         "giftcodes": giftcodes,
         "checkin": {
@@ -256,7 +259,7 @@ def get_status(username: str) -> dict:
             "canClaimToday": bool((not claimed_today) and next_day is not None),
         },
         "wheel": {
-            "slots": [{"id": s["id"], "label": s["label"], "color": s["color"]} for s in WHEEL_SLOTS],
+            "slots": [{"id": s["id"], "label": s["label"], "color": s["color"], "probability": s["weight"] / sum(x["weight"] for x in WHEEL_SLOTS)} for s in WHEEL_SLOTS],
             "freeLeft": free_left,
             "freePerDay": FREE_WHEEL_SPINS_PER_DAY,
             "paidCostGolden": PAID_SPIN_GOLDEN_COST,
@@ -445,7 +448,9 @@ def claim_vip_daily(username: str) -> dict:
     }
 
 
-def convert_item(username: str, recipe_id: str) -> dict:
+def convert_item(username: str, recipe_id: str, operation_id: str | None = None) -> dict:
+    if operation_id is not None and (not isinstance(operation_id, str) or not re.fullmatch(r"[A-Za-z0-9_-]{8,64}", operation_id)):
+        raise ValueError("Mã giao dịch không hợp lệ.")
     recipe = CONVERT_RECIPES.get(str(recipe_id or ""))
     if recipe is None:
         raise ValueError("Công thức quy đổi không tồn tại.")
@@ -453,6 +458,12 @@ def convert_item(username: str, recipe_id: str) -> dict:
     cost = recipe["cost"]
     rw = recipe["reward"]
     with storage.for_profile(ident), storage.connection(write=True) as db:
+        if operation_id is not None:
+            receipt = db.execute("SELECT recipe_id,result FROM bb_conversion_receipts WHERE profile_id=? AND operation_id=?", (ident, operation_id)).fetchone()
+            if receipt:
+                if receipt[0] != recipe_id:
+                    raise ValueError("Mã giao dịch đã dùng cho gói khác.")
+                return json.loads(receipt[1])
         wallet = cosmetic_shop.snapshot(db)
         cur = list(wallet.get("currency") or [0, 0, 0])
         if int(cur[0]) < cost["cash"]:
@@ -469,9 +480,12 @@ def convert_item(username: str, recipe_id: str) -> dict:
             gift=rw["gift"] - cost["gift"],
             thew=rw["thew"],
         )
+        result = {
+            "success": True,
+            "message": f"{recipe['title']} thành công: {_reward_text(**rw)}!",
+            "currency": cur_info,
+        }
+        if operation_id is not None:
+            db.execute("INSERT INTO bb_conversion_receipts VALUES (?,?,?,?,?)", (ident, operation_id, recipe_id, json.dumps(result, ensure_ascii=False), int(time.time())))
     social_quests.enqueue_packets(ident, packets)
-    return {
-        "success": True,
-        "message": f"{recipe['title']} thành công: {_reward_text(**rw)}!",
-        "currency": cur_info,
-    }
+    return result

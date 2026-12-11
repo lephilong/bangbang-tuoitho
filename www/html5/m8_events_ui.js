@@ -10,7 +10,9 @@ async function apiJson(url, options = {}) {
   });
   const data = await response.json().catch(() => ({}));
   if (!response.ok || data.success === false) {
-    throw new Error(data.message || `Lỗi máy chủ (${response.status}).`);
+    const error = new Error(data.message || `Lỗi máy chủ (${response.status}).`);
+    error.status = response.status;
+    throw error;
   }
   return data;
 }
@@ -20,6 +22,8 @@ const TABS = [
   ['checkin', 'Điểm danh 7 ngày'],
   ['wheel', 'Vòng quay'],
   ['vip', 'Phúc lợi VIP'],
+  ['quests', 'Nhiệm vụ'],
+  ['supplies', 'Tiếp tế'],
 ];
 
 export class M8EventsUI {
@@ -37,6 +41,9 @@ export class M8EventsUI {
     this.notice = '';
     this.noticeError = false;
     this.data = null;
+    this.quests = null;
+    this.pending = null;
+    this.confirmRecipe = null;
     this.codeInputValue = '';
 
     this.root = element('div', null, 'm8-social-overlay m8-events-overlay');
@@ -65,13 +72,17 @@ export class M8EventsUI {
     this.render();
     try {
       this.data = await apiJson('/api/events/status');
+      this.restoreConversion();
       this.onStatusChange?.(this.data);
     } catch (err) {
       this.notice = err.message;
       this.noticeError = true;
     } finally {
       this.busy = false;
-      if (!this.disposed) this.render();
+      if (!this.disposed) {
+        this.render();
+        if (this.tab === 'quests' && this.data) this.loadQuests();
+      }
     }
   }
 
@@ -166,24 +177,28 @@ export class M8EventsUI {
     const tabs = element('div', null, 'm8-social-tabs');
     for (const [key, label] of TABS) {
       const btn = actionButton(label, () => {
-        if (this.spinning) return;
+        if (this.busy || this.spinning) return;
         this.tab = key;
         this.notice = '';
-        this.render();
+        if (key === 'quests') this.loadQuests();
+        else this.render();
       }, {
         className: `m8-social-tab ${this.tab === key ? 'is-active primary' : ''}`,
         testId: `events-tab-${key}`,
+        disabled: this.busy || this.spinning,
       });
       tabs.append(btn);
     }
     body.append(tabs);
 
+    body.append(note(`Ngày ${this.data?.today || '…'} · Làm mới nhiệm vụ ngày và lượt miễn phí lúc 00:00 (giờ Việt Nam).`, 'm8-social-sub m8-event-reset'));
     if (this.notice) {
       body.append(note(this.notice, this.noticeError ? 'error m8-social-banner' : 'm8-social-ok m8-social-banner'));
     }
 
-    if (!this.data && this.busy) {
-      body.append(note('Đang tải dữ liệu phúc lợi…'));
+    if (!this.data) {
+      body.append(note(this.busy ? 'Đang tải dữ liệu phúc lợi…' : 'Chưa tải được dữ liệu phúc lợi.'));
+      if (!this.busy) body.append(actionButton('Tải lại', () => this.load()));
       return;
     }
 
@@ -191,6 +206,103 @@ export class M8EventsUI {
     else if (this.tab === 'checkin') this.renderCheckin(body);
     else if (this.tab === 'wheel') this.renderWheel(body);
     else if (this.tab === 'vip') this.renderVip(body);
+    else if (this.tab === 'quests') this.renderQuests(body);
+    else if (this.tab === 'supplies') this.renderSupplies(body);
+  }
+
+  async loadQuests() {
+    if (this.busy) return;
+    this.busy = true;
+    this.render();
+    try { this.quests = await apiJson('/api/quests'); }
+    catch (err) { this.notice = err.message; this.noticeError = true; }
+    finally { this.busy = false; this.render(); }
+  }
+
+  rewardPills(rewards, cost = false) {
+    const pills = element('div', null, 'm8-social-rewards');
+    for (const [key, label, style] of [['cash', 'Xu Vàng', 'cash'], ['golden', 'Xu Bạc', 'silver'], ['gift', 'Xu khóa', 'gift'], ['thew', 'Thể lực', 'thew']]) {
+      if (rewards?.[key]) pills.append(element('span', `${cost ? '−' : '+'}${numberText(rewards[key])} ${label}`, `m8-reward-pill is-${style}`));
+    }
+    return pills;
+  }
+
+  renderQuests(host) {
+    const list = element('div', null, 'm8-social-list');
+    if (!this.quests) {
+      list.append(note(this.busy ? 'Đang tải nhiệm vụ…' : 'Chưa tải được nhiệm vụ.'));
+      list.append(actionButton('Tải lại', () => this.loadQuests(), {disabled: this.busy}));
+    }
+    for (const q of this.quests?.quests || []) {
+      const card = element('article', null, `m8-social-card${q.claimed ? ' is-claimed' : q.ready ? ' is-ready' : ''}`);
+      card.dataset.questId = q.id;
+      const info = element('div', null, 'm8-social-card-info');
+      info.append(element('strong', q.title || q.name, 'm8-social-card-title'), element('div', `${q.daily ? 'Hằng ngày' : 'Một lần'} · ${q.progress} · ${q.desc || ''}`, 'm8-social-card-desc'), this.rewardPills(q.rewards));
+      card.append(info, actionButton(q.claimed ? 'Đã nhận' : q.ready ? 'Nhận thưởng' : 'Chưa hoàn thành', () => this.perform('/api/quests/claim', {questId: q.id}, async () => { this.quests = await apiJson('/api/quests'); }), {disabled: this.busy || !q.ready, className: q.ready ? 'primary' : '', testId: `events-quest-${q.id}`}));
+      list.append(card);
+    }
+    host.append(list);
+  }
+
+  conversionKey() { return `bb.events.convert.${this.data.profileId}`; }
+
+  restoreConversion() {
+    try {
+      const saved = JSON.parse(localStorage.getItem(this.conversionKey()) || 'null');
+      if (saved && typeof saved.operationId === 'string' && this.data.convertRecipes.some(r => r.id === saved.recipeId)) this.pending = saved;
+    } catch { /* Storage errors are handled before any purchase. */ }
+  }
+
+  async convert(recipe) {
+    if (this.busy || this.spinning) return;
+    try {
+      if (!this.pending) {
+        const pending = {recipeId: recipe.id, operationId: crypto.randomUUID()};
+        localStorage.setItem(this.conversionKey(), JSON.stringify(pending));
+        this.pending = pending;
+      }
+    } catch {
+      this.notice = 'Không lưu được giao dịch trên thiết bị. Hãy cho phép lưu trữ rồi thử lại.';
+      this.noticeError = true; this.render(); return;
+    }
+    this.busy = true; this.notice = ''; this.render();
+    try {
+      const result = await apiJson('/api/garage/convert', {method: 'POST', body: JSON.stringify(this.pending)});
+      localStorage.removeItem(this.conversionKey());
+      this.pending = null; this.confirmRecipe = null;
+      this.notice = result.message; this.noticeError = false;
+      this.data = await apiJson('/api/events/status');
+      this.onStatusChange?.(this.data);
+    } catch (err) {
+      if (err.status === 400) {
+        localStorage.removeItem(this.conversionKey()); this.pending = null;
+      }
+      this.notice = this.pending ? 'Chưa xác nhận được giao dịch. Gửi lại cùng yêu cầu để kiểm tra và hoàn tất; hệ thống chỉ tính phí một lần.' : err.message;
+      this.noticeError = true;
+    } finally { this.busy = false; this.render(); }
+  }
+
+  renderSupplies(host) {
+    const recipes = this.data?.convertRecipes || [];
+    const pendingRecipe = recipes.find(r => r.id === this.pending?.recipeId);
+    if (pendingRecipe) {
+      host.append(note(`Giao dịch đang chờ xác nhận: ${pendingRecipe.title}`, 'm8-social-banner'));
+      host.append(actionButton('Gửi lại yêu cầu này', () => this.convert(pendingRecipe), {disabled: this.busy, className: 'primary', testId: 'events-convert-retry'}));
+    }
+    const list = element('div', null, 'm8-social-list');
+    for (const r of recipes) {
+      const card = element('article', null, 'm8-social-card');
+      const info = element('div', null, 'm8-social-card-info');
+      info.append(element('strong', r.title, 'm8-social-card-title'), element('div', r.desc, 'm8-social-card-desc'), element('span', 'Chi phí', 'm8-social-card-desc'), this.rewardPills(r.cost, true), element('span', 'Nhận được', 'm8-social-card-desc'), this.rewardPills(r.reward));
+      const wallet = this.data.currency;
+      const affordable = wallet.cash >= r.cost.cash && wallet.golden >= r.cost.golden && wallet.silver >= r.cost.gift;
+      const actions = element('div', null, 'm8-event-actions');
+      if (this.confirmRecipe === r.id && !this.pending) {
+        actions.append(element('strong', 'Xác nhận đổi gói này?', 'm8-social-card-desc'), actionButton('Xác nhận đổi', () => this.convert(r), {disabled: this.busy || !affordable, className: 'primary', testId: `events-convert-confirm-${r.id}`}), actionButton('Hủy', () => { this.confirmRecipe = null; this.render(); }, {disabled: this.busy}));
+      } else actions.append(actionButton(affordable ? 'Đổi gói' : 'Chưa đủ tiền', () => { this.confirmRecipe = r.id; this.render(); }, {disabled: this.busy || !!this.pending || !affordable, testId: `events-convert-${r.id}`}));
+      card.append(info, actions); list.append(card);
+    }
+    host.append(list);
   }
 
   renderGiftcode(host) {
@@ -290,7 +402,8 @@ export class M8EventsUI {
 
     const prizeList = element('div', null, 'm8-wheel-prizes');
     for (const s of slots) {
-      const pill = element('span', s.label, 'm8-reward-pill is-progress');
+      const odds = new Intl.NumberFormat('vi-VN', {style: 'percent', maximumFractionDigits: 2}).format(s.probability || 0);
+      const pill = element('span', `${s.label} · ${odds}`, 'm8-reward-pill is-progress');
       pill.style.borderColor = s.color;
       prizeList.append(pill);
     }

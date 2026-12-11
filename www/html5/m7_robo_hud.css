@@ -184,3 +184,14 @@
 .m811-round-banner{position:absolute;top:23%;left:50%;transform:translateX(-50%);width:min(460px,70%);text-align:center;pointer-events:none;z-index:9}
 .m7-robo-hud .m811-round-banner img{display:block;max-width:100%;width:auto;height:auto;max-height:110px;margin:auto;object-fit:contain}
 .m811-round-caption{font:bold 20px Tahoma,Arial,sans-serif;color:#fff1a8;text-shadow:0 2px 3px #001c31;margin-top:10px}
+
+/* Keep native HUD art; improve vital and connection readability above it. */
+.m7-vital-label{color:#fff;font-size:11px;text-shadow:0 1px 2px #001729,0 -1px 2px #001729;letter-spacing:.1px;white-space:nowrap}
+.m7-self-info[data-health="low"] .m7-vital-hp{outline:1px solid #ffd068;box-shadow:0 0 5px #c98320}
+.m7-self-info[data-health="critical"] .m7-vital-hp{outline:2px solid #ff726b;box-shadow:0 0 8px #c73126}
+.m7-self-info[data-health="critical"] .m7-vital-hp .m7-vital-label{color:#fff4b8}
+.m7-skill[data-availability="ready"]{filter:drop-shadow(0 0 2px rgba(255,218,105,.7))}
+.m7-robo-hud .m7-skill[data-availability="offline"]{opacity:.55}
+.m7-skill:focus-visible{outline:2px solid #ffe9a7;outline-offset:4px}
+.m7-ping[data-quality="slow"]{color:#ffdc77}.m7-ping[data-quality="poor"],.m7-ping[data-quality="offline"]{color:#ff8f86}
+.m7-connection{position:absolute;top:88px;left:50%;transform:translateX(-50%);padding:7px 13px;border:1px solid #e7bd68;border-radius:5px;background:rgba(14,23,34,.94);color:#ffe1a0;font:bold 12px Tahoma,sans-serif;text-shadow:0 1px 2px #000;white-space:nowrap;pointer-events:none}

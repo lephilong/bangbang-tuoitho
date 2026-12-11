@@ -9,6 +9,9 @@ import {m81338VisualExternal} from './m81338_level_looks.js';
 
 // Layout and resource joins: evidence/hud_audit/hud_layout_contract.json.
 // This module only presents accepted native state. It has no network handle.
+const fullNumber = new Intl.NumberFormat('vi-VN', {maximumFractionDigits:0});
+const shortNumber = new Intl.NumberFormat('vi-VN', {notation:'compact',maximumFractionDigits:1});
+const vitalNumber = value => shortNumber.format(Math.ceil(Math.max(0,Number(value)||0)));
 const clamp = value => Math.max(0, Math.min(1, Number(value) || 0));
 const ratio = (value, maximum) => maximum > 0 ? clamp(value / maximum) : 0;
 const finite = value => value != null && Number.isFinite(Number(value));
@@ -280,6 +283,8 @@ export class RoboHud {
     this.system = this.make('div', 'm7-system');
     this.systemBg = this.image('m7-system-bg', this.system);
     this.ping = this.make('span', 'm7-ping', this.system);
+    this.connection = this.make('div','m7-connection');this.connection.hidden=true;
+    this.connection.setAttribute('role','status');this.connection.setAttribute('aria-live','polite');
     this.exit = this.button('m7-exit', 'Rời trận', this.system, () => this.onExit?.());
     this.exitImage = this.image('', this.exit);
     this.settings = this.button('m7-settings', 'Cài đặt', this.system, () => {
@@ -629,7 +634,11 @@ export class RoboHud {
     const kda = selfKdaView(state); text(this.kda, `${kda.kills}/${kda.deaths}/${kda.assists}`);
     this.bindImage(this.systemBg, 'top_right_bg'); this.bindImage(this.exitImage, 'system_exit');
     this.bindImage(this.settingsImage, 'system_set');
-    text(this.ping, finite(pingMs) ? `${Math.round(pingMs)}ms` : '');
+    const network = !connected ? 'offline' : !finite(pingMs) ? 'pending' : pingMs >= 400 ? 'poor' : pingMs >= 250 ? 'slow' : 'good';
+    this.root.dataset.connection=network;this.ping.dataset.quality=network;
+    text(this.ping, connected && finite(pingMs) ? `${Math.round(pingMs)}ms` : '—');
+    this.ping.title=!connected?'Đang kết nối lại máy chủ':finite(pingMs)?`Độ trễ: ${Math.round(pingMs)} ms`:'Đang đo độ trễ';
+    this.connection.hidden=connected;text(this.connection,connected?'':'Đang kết nối lại · Chờ máy chủ');
     this.exit.disabled = !this.onExit || !connected; this.exit.title = this.onExit ? 'Rời trận' : 'Rời trận chưa khả dụng';
     this.exit.hidden = !nativeBattleExitVisible(state);
     this.settings.disabled = !(this.onSettings || this.onSound || this.onFullscreen);
@@ -676,11 +685,21 @@ export class RoboHud {
   }
   updateVitals(self) {
     const hasMP = self.maxMp > 0; this.info.classList.toggle('m7-has-mp', hasMP);
+    this.info.dataset.health=self.hp<=0?'dead':ratio(self.hp,self.maxHp)<=.15?'critical':ratio(self.hp,self.maxHp)<=.3?'low':'normal';
     this.bindImage(this.hpWord, 'word_hp'); this.bindImage(this.mpWord, 'word_mp');
     this.bindImage(this.hp.fill, 'play_bar_l'); this.bindImage(this.mp.fill, 'img_mp_bar_bg');
     this.hp.clip.style.width = `${100 * ratio(self.hp, self.maxHp)}px`;
     this.mp.clip.style.width = `${100 * ratio(self.mp, self.maxMp)}px`;
-    text(this.hp.label, `${self.hp}/${self.maxHp}`); text(this.mp.label, `${self.mp}/${self.maxMp}`);
+    for(const [kind,view,value,maximum] of [['hp',this.hp,self.hp,self.maxHp],['mp',this.mp,self.mp,self.maxMp]]){
+      const max=Math.max(0,Number(maximum)||0),current=Math.min(max,Math.max(0,Number(value)||0));
+      const key=`${current}:${max}`;
+      if(view.valueKey===key)continue;
+      view.valueKey=key;
+      text(view.label,`${vitalNumber(current)} / ${vitalNumber(max)}`);
+      view.bar.setAttribute('role','progressbar');view.bar.setAttribute('aria-label',kind==='hp'?'Máu':'Năng lượng');
+      view.bar.setAttribute('aria-valuemin','0');view.bar.setAttribute('aria-valuemax',String(max));view.bar.setAttribute('aria-valuenow',String(current));
+      view.bar.title=`${kind==='hp'?'HP':'MP'}: ${fullNumber.format(current)} / ${fullNumber.format(max)}`;
+    }
     this.mp.bar.hidden = !hasMP; this.mpWord.hidden = !hasMP;
     const count = Number(self.lifeCount); const key = `${count}:${this.catalog?.schemaVersion}`;
     if (this.lifeKey !== key) {
@@ -699,6 +718,7 @@ export class RoboHud {
     node.button.style.left = `${row.x}px`; node.button.dataset.slot = row.slot;
     node.button.dataset.skillId = row.skill?.skillId ?? ''; node.button.dataset.key = row.key;
     node.button.disabled = !connected || !this.onCast || !row.availability.ready || row.passive;
+    node.button.dataset.availability=row.passive?'passive':row.locked?'locked':!connected?'offline':!node.button.disabled?'ready':row.availability.reason||'unavailable';
     const reasons = {unavailable: 'Chưa khả dụng', metadata: 'Chờ dữ liệu kỹ năng', mp: 'Không đủ năng lượng',
       cooldown: 'Đang hồi', control: 'Đang bị khóa', passive: 'Kỹ năng nội tại'};
     const label=`${row.key}: ${row.name}${reasons[row.availability.reason] ? ` · ${reasons[row.availability.reason]}` : ''}`;

@@ -334,9 +334,15 @@ export class M8UIAssets {
     if(this.raf||!this.enabled||!this.animations.size||document.hidden||this.menuAnimations.motion?.matches)return;
     this.raf=requestAnimationFrame(now=>{
       this.raf=0;
+      // Measure each host before any portrait writes, avoiding layout work per layer.
+      const visible=new Map();
+      for(const {host} of this.animations)if(!visible.has(host)){
+        const rect=host.isConnected&&host.getClientRects().length?host.getBoundingClientRect():null;
+        visible.set(host,!!rect&&rect.right>0&&rect.bottom>0&&rect.left<innerWidth&&rect.top<innerHeight);
+      }
       for(const entry of this.animations) {
         if(!entry.host.isConnected){this.animations.delete(entry);continue;}
-        if(document.hidden||!entry.host.getClientRects().length)continue;
+        if(document.hidden||!visible.get(entry.host))continue;
         if(entry.isFxCanvas){
           const tick=Math.floor((now-entry.begun)/33);
           if(tick!==entry.lastTick){entry.lastTick=tick;entry.drawFx(now-entry.begun);}

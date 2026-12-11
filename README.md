@@ -64,3 +64,27 @@ trận đã kết thúc hoặc sát thương Boss được ghi nhận trong ngà
 Lịch sử ngày trước không tự hoàn thành nhiệm vụ của ngày mới. Với các bản
 lưu PvE/Boss cũ chưa có dấu ngày, chơi và hoàn thành điều kiện một lần trong
 ngày hiện tại để cập nhật tiến độ. Mức thưởng và dữ liệu sở hữu không đổi.
+
+## HUD, skin và Phúc lợi (11/12/2026)
+
+HUD dùng hình gốc, hiển thị HP/MP rút gọn kèm giá trị đầy đủ khi trỏ chuột,
+viền cảnh báo máu thấp, màu ping và thông báo kết nối lại. Hiệu ứng chân dung
+phối màu cấp skin với vòng sáng đang trang bị; ngừng vẽ khi nằm ngoài màn hình.
+
+Phúc lợi có thêm Nhiệm vụ và Tiếp tế, dùng sáu nhiệm vụ và bốn công thức
+đã cấu hình. Giá và thưởng giữ nguyên. Vòng quay công bố tỷ lệ theo trọng số
+máy chủ. Nhiệm vụ ngày và lượt miễn phí làm mới lúc 00:00 giờ Việt Nam.
+API đổi gói nhận `operationId` tùy chọn; biên nhận và ví cùng commit trong SQLite.
+Giao diện lưu mã này theo nhân vật trước khi gửi, cho phép gửi lại sau mất
+phản hồi hoặc tải lại trang mà không thu phí lần hai. Luồng Gara cũ vẫn dùng được.
+
+Kiểm thử giao diện bằng Chrome/Playwright (tạo tài khoản QA riêng):
+
+```bash
+BB_TEST_URL=https://bangbang.goltong.io.vn python tests/browser_hud_events.py
+BB_TEST_URL=https://bangbang.goltong.io.vn python tests/browser_pvp_hud.py
+```
+
+Bài thử chủ động làm mất một phản hồi đổi gói để kiểm tra gửi lại, nên một
+`net::ERR_FAILED` dự kiến được tách khỏi lỗi thực tế. Kích thước mobile được
+mô phỏng trong trình duyệt; không thay thế kiểm tra trên thiết bị thật.
