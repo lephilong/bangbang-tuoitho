@@ -57,14 +57,14 @@ QUESTS = [
     {
         "id": "pve_explorer",
         "title": "Chinh phục Phụ Bản PvE",
-        "desc": "Hoàn thành ít nhất 1 ải PvE đơn để nhận thưởng.",
+        "desc": "Hoàn thành ít nhất 1 ải PvE đơn trong hôm nay để nhận thưởng.",
         "daily": True,
         "rewards": {"cash": 800, "gift": 1500, "golden": 500, "thew": 50},
     },
     {
         "id": "arena_boss",
         "title": "Chiến binh Đấu Trường & Boss",
-        "desc": "Tham gia tối thiểu 1 trận PK/Xếp hạng hoặc gây sát thương Boss Thế Giới.",
+        "desc": "Hoàn thành 1 trận PK/Xếp hạng hoặc gây sát thương Boss Thế Giới trong hôm nay.",
         "daily": True,
         "rewards": {"cash": 1200, "gift": 1000, "golden": 1500, "thew": 50},
     },
@@ -188,9 +188,14 @@ def sort_inventory(username: str, container_type: int) -> dict:
     return {"success": True, "count": len(raw_items), "message": f"Đã sắp xếp {len(raw_items)} vật phẩm."}
 
 
-def _quest_progress(db, ident: int) -> dict[str, tuple[bool, str]]:
-    tanks_count = db.execute("SELECT COUNT(*) FROM garage WHERE profile_id=?", (ident,)).fetchone()[0]
-    upgraded = db.execute("SELECT COUNT(*) FROM garage WHERE profile_id=? AND data LIKE '%\"strengthen_level\":%'", (ident,)).fetchone()[0]
+def _quest_progress(db, ident: int, *, day_key=None) -> dict[str, tuple[bool, str]]:
+    tanks = [json.loads(row[0]) for row in db.execute('SELECT data FROM garage WHERE profile_id=?', (ident,))]
+    tanks_count = len(tanks)
+    upgraded = any(int(tank.get('stth_level', 0)) > 0 or int(tank.get('level', 1)) > 1 for tank in tanks)
+    day_key = day_key or _vn_day_key()
+    day_start = datetime.fromisoformat(day_key).replace(tzinfo=VN_TZ)
+    start_ms = int(day_start.timestamp() * 1000)
+    end_ms = int((day_start + timedelta(days=1)).timestamp() * 1000)
     crystal_row = db.execute("SELECT value FROM settings WHERE name=?", (storage.setting_key("crystal_profile", ident),)).fetchone()
     has_crystal = False
     if crystal_row:
@@ -207,18 +212,16 @@ def _quest_progress(db, ident: int) -> dict[str, tuple[bool, str]]:
     if pve_row:
         try:
             pp = json.loads(pve_row[0])
-            has_pve = bool(pp.get("cities") or pp.get("cleared"))
+            clears = int(pp.get('clears', 0)) + sum(int(row.get('clears', 0))
+                for group in ('maps', 'hard_maps') for row in (pp.get(group) or {}).values())
+            has_pve = clears > 0 and pp.get('last_clear_day') == day_key
         except Exception:
             pass
-    wb_dmg = 0
-    try:
-        wb_row = db.execute("SELECT COALESCE(SUM(damage), 0) FROM world_boss_scores WHERE profile_id=?", (ident,)).fetchone()
-        wb_dmg = int(wb_row[0] or 0)
-    except Exception:
-        wb_dmg = 0
+    boss_day = db.execute('SELECT value FROM settings WHERE name=?', (f'quest_boss_day:{ident}',)).fetchone()
+    wb_dmg = bool(boss_day and json.loads(boss_day[0]) == day_key)
     played_matches = 0
     try:
-        mh_row = db.execute("SELECT COUNT(*) FROM match_history WHERE profile_id=?", (ident,)).fetchone()
+        mh_row = db.execute("SELECT COUNT(*) FROM match_history WHERE profile_id=? AND ended_ms>=? AND ended_ms<?", (ident, start_ms, end_ms)).fetchone()
         played_matches = int(mh_row[0] or 0) if mh_row else 0
     except Exception:
         played_matches = 0
@@ -242,7 +245,7 @@ def get_quests(username: str) -> dict:
                 "SELECT quest_id, day_key FROM bb_quest_claims WHERE profile_id=?", (ident,)
             ).fetchall()
         }
-        prog = _quest_progress(db, ident)
+        prog = _quest_progress(db, ident, day_key=day_key)
     rows = []
     for q in QUESTS:
         qid = q["id"]
@@ -258,7 +261,8 @@ def claim_quest(username: str, quest_id: str) -> dict:
     if q is None:
         raise ValueError("Nhiệm vụ không tồn tại.")
     ident = characters.for_username(username)
-    day_key = _vn_day_key() if q["daily"] else "once"
+    today = _vn_day_key()
+    day_key = today if q["daily"] else "once"
     with storage.for_profile(ident), storage.connection(write=True) as db:
         exists = db.execute(
             "SELECT 1 FROM bb_quest_claims WHERE profile_id=? AND quest_id=? AND day_key=?",
@@ -267,7 +271,7 @@ def claim_quest(username: str, quest_id: str) -> dict:
         if exists:
             db.rollback()
             raise ValueError("Bạn đã nhận thưởng nhiệm vụ này rồi.")
-        ready, _ = _quest_progress(db, ident).get(quest_id, (False, "0/1"))
+        ready, _ = _quest_progress(db, ident, day_key=today).get(quest_id, (False, "0/1"))
         if not ready:
             db.rollback()
             raise ValueError("Chưa hoàn thành điều kiện nhiệm vụ.")

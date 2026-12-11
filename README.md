@@ -55,3 +55,12 @@ và `index.html.gz`, rồi kiểm tra build thực nhận trên domain.
    cloudflared tunnel --no-autoupdate --protocol quic --edge-ip-version 4 run --token <TOKEN>
    ```
 4. Hoặc trên Windows local: chạy `Choi_Ngay.bat`.
+
+## Tiến độ nhiệm vụ theo trận (11/12/2026)
+
+Nhiệm vụ cường hóa đọc cấp `stth_level` thực của tank. Nhiệm vụ PvE nhận
+ngày thắng từ checkpoint được quyết toán; nhiệm vụ Đấu Trường/Boss chỉ tính
+trận đã kết thúc hoặc sát thương Boss được ghi nhận trong ngày Việt Nam.
+Lịch sử ngày trước không tự hoàn thành nhiệm vụ của ngày mới. Với các bản
+lưu PvE/Boss cũ chưa có dấu ngày, chơi và hoàn thành điều kiện một lần trong
+ngày hiện tại để cập nhật tiến độ. Mức thưởng và dữ liệu sở hữu không đổi.

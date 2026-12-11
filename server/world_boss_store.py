@@ -3,6 +3,7 @@
 HP uses integer thousandths, matching combat quantization. A run submits a
 cumulative total: reconnecting/retrying a checkpoint cannot count a hit twice.
 """
+from datetime import datetime, timezone, timedelta
 from collections import Counter
 from copy import deepcopy
 import struct
@@ -199,6 +200,10 @@ def checkpoint(db, state, arena):
             credit = min(delta, row['hp'])
             db.execute('UPDATE world_boss_runs SET submitted=? WHERE run=?', (max(total, submitted), run))
             if credit:
+                # Only credited damage completes today's quest; lifetime scores are not daily activity.
+                day = datetime.fromtimestamp(now / 1000, timezone(timedelta(hours=7))).date().isoformat()
+                db.execute('INSERT INTO settings(name,value) VALUES(?,?) ON CONFLICT(name) DO UPDATE SET value=excluded.value',
+                           (f'quest_boss_day:{storage.profile_id()}', json.dumps(day)))
                 row['hp'] -= credit
                 row['revision'] += 1
                 db.execute('UPDATE world_boss_rounds SET hp=?,revision=? WHERE id=?',

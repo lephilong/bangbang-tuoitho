@@ -1,4 +1,5 @@
 """Per-character solo chapter-one progress; rewards share the world-save transaction."""
+from datetime import datetime, timezone, timedelta
 from copy import deepcopy
 from collections import Counter
 import struct
@@ -143,6 +144,7 @@ def complete(db, state, arena):
         difficulty = balance['difficulty'] if balance is not None else 0
         current=map_progress(progress,arena.geometry.id,difficulty=difficulty)
         current['clears'] += 1
+        progress['last_clear_day'] = datetime.now(timezone(timedelta(hours=7))).date().isoformat()
         if difficulty:
             progress['hard_maps'][str(arena.geometry.id)] = current
         elif arena.geometry.id!=201:
