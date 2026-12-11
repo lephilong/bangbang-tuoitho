@@ -75,6 +75,8 @@ Phúc lợi có thêm Nhiệm vụ và Tiếp tế, dùng sáu nhiệm vụ và 
 đã cấu hình. Giá và thưởng giữ nguyên. Vòng quay công bố tỷ lệ theo trọng số
 máy chủ. Nhiệm vụ ngày và lượt miễn phí làm mới lúc 00:00 giờ Việt Nam.
 API đổi gói nhận `operationId` tùy chọn; biên nhận và ví cùng commit trong SQLite.
+Khi client đóng/reset socket trong lúc server gửi trả lời, server dọn phiên
+và lưu trạng thái như khi ngắt kết nối bình thường; lỗi IO khác vẫn được báo.
 Giao diện lưu mã này theo nhân vật trước khi gửi, cho phép gửi lại sau mất
 phản hồi hoặc tải lại trang mà không thu phí lần hai. Luồng Gara cũ vẫn dùng được.
 

@@ -1855,6 +1855,10 @@ def _client_handler(conn: socket.socket, addr) -> None:
 
                 checkpoint()
 
+    except (BrokenPipeError, ConnectionResetError, ConnectionAbortedError) as exc:
+        # A tab close/reconnect can race any reply or poll write. The finally
+        # block still checkpoints and releases the old session's resources.
+        log.info('[sixcube] %s [%s] peer disconnected during IO: %s', addr, role, type(exc).__name__)
     except Exception as exc:
         _record_error(addr,role,exc)
     finally:
