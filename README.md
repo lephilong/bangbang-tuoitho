@@ -291,3 +291,33 @@ node --test tests/battle_hud_chat.mjs tests/pvp_result_layout.mjs tests/pvp_sele
 
 Trang kiểm thử HUD có đủ mười tank, bản đồ nhỏ và chat API giả cục bộ; nhập
 `loiqa` để kiểm tra giữ bản nháp khi lỗi. Dữ liệu này chỉ thuộc tests.
+
+
+## Skin completion — 14 December 2026
+
+Build `bb-skin-completion-20261214j` restores Mikasa **Xạ Thủ Bóng Đêm**
+(10648 / item 2907813) and **Xe Bí Ngô II** (10701 / item 2905221).
+The guarded M821 sidecar supplies original geometry, portrait, projectile,
+skill/buff atlases, distance-indexed Mikasa rope (all 720 frames), and preload
+closures. The native portrait wrapper changes only its viewing rectangle; the
+source tag stream is byte-identical and contains no ActionScript tags.
+
+Pumpkin10701 uses its own 327xxx base kit and original 9002/9003 components.
+Its conflicting legacy skin-attribute row is **not** used to assign Fire Dance's
+648xxx skills. Server changes only enable the two exact owned permanent items
+and translate Mikasa presentation packets. Combat rows, balance and inventory
+remain unchanged. No database migration is required.
+
+Coverage: 91 tank manifests, 91 base appearances, 6 level appearances, 325 skin
+appearances; 340 ready skin-item rows. Four legacy item rows for Lạc Long Quân
+II/III and Nữ Thần Thời Gian II/III retain the existing level-token equipment
+flow (level 4/5), rather than becoming ordinary cosmetic item unlocks.
+Every referenced origin asset was SHA256 checked (5,733 existing files), and
+all nine new local asset files were pinned and decoded. Existing hitbody
+references use the previously verified native sound redirect.
+
+Validation: 89 Node tests, 57 Python tests, isolated staging C207 equip/persist/
+unequip for both skins, and browser preview of both portraits, bodies and
+sample effects. Coverage is a resource/link audit for all tanks, not a claim
+that every animation of every tank has been played against the reference.
+Adobe Flash runtime parity has not been measured.

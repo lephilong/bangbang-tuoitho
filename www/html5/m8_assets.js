@@ -1,3 +1,4 @@
+import {loadM821Skins,mergeM821Menus} from './m821_skin_completion.js';
 import {M7Assets} from './m7_assets.js';
 import {nativeHudFrames,nativeHudFrameGeometry} from './m7_robo_hud.js';
 import {element,assetImage} from './m8_ui_helpers.js';
@@ -182,6 +183,7 @@ export class M8UIAssets {
     await mergeM81338LevelLooksMenus(this,levelLooks.catalog,{
       'm8_garage_catalog.json':this.garageCatalogSha256,'m81319_tanks_catalog.json':this.m81319TanksSha256,
       'm81335_skins_catalog.json':skins35.sha256});
+    await mergeM821Menus(this,await loadM821Skins());
     // Flash's preload module already has its embedded artwork when the screen
     // opens. Decode its small fixed image set at UI startup as well, avoiding a
     // first loading frame containing tanks floating over an empty background.

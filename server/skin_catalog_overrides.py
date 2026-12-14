@@ -20,6 +20,7 @@ from copy import deepcopy
 import json
 import skin_catalog_m34
 import skin_catalog_m35
+import skin_catalog_m821
 
 SUPPORT_SETTING = 'skin_support_phase1'
 EFFECT_SETTING = 'skin_effect_maps'
@@ -111,7 +112,7 @@ def effective_settings(support, effects):
         if str(exterior) not in maps:
             maps[str(exterior)] = deepcopy(_EXPECTED_MAPS[exterior])
     # 865 has no separate skill/buff/scene/NPC mapping in the source.
-    return skin_catalog_m35.effective_settings(*skin_catalog_m34.effective_settings(result, maps))
+    return skin_catalog_m821.effective_settings(*skin_catalog_m35.effective_settings(*skin_catalog_m34.effective_settings(result, maps)))
 
 
 def item_matches(template_id, tank, exterior):
@@ -119,6 +120,8 @@ def item_matches(template_id, tank, exterior):
     if not skin_catalog_m34.item_matches(template_id, tank, exterior):
         return False
     if not skin_catalog_m35.item_matches(template_id, tank, exterior):
+        return False
+    if not skin_catalog_m821.item_matches(template_id, tank, exterior):
         return False
     allowed = APPROVED_ITEMS.get((int(tank), int(exterior)))
     return allowed is None or int(template_id) in allowed
@@ -141,6 +144,7 @@ def load(db):
                 raise ValueError(f'M33: vật phẩm skin {item} khác nguồn đã kiểm.')
     skin_catalog_m34.validate_source_rows(db)
     skin_catalog_m35.validate_source_rows(db)
+    skin_catalog_m821.validate_source_rows(db)
     return effective_settings(*values)
 
 

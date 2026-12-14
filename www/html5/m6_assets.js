@@ -1,3 +1,4 @@
+import {loadM821Skins,mergeM821Battle} from './m821_skin_completion.js';
 import {BattleAssets} from './battle_assets.js';
 import {loadNativeGuildCatalog, mergeNativeGuildCatalog, guildSceneManifests} from './m88_guild_assets.js';
 import {loadPKCatalog, mergePKCatalog} from './m89_pk_maps.js';
@@ -239,6 +240,7 @@ export class M6Assets extends BattleAssets {
               'm81336_magneto_fx_catalog.json':magnetoFx.sha256});
           }
         }
+        if(tanks)await mergeM821Battle(catalog,await loadM821Skins());
         if(pve)await loadLocalPveSupport(catalog,{
           'm6_asset_catalog.json':sha256,'m81314_assets_catalog.json':pve.sha256});
         Object.defineProperty(catalog, 'm6Hydrated', {value: true});

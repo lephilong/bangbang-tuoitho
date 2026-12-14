@@ -1,3 +1,4 @@
+import {loadM821Skins,mergeM821Hud} from './m821_skin_completion.js';
 import {M6Assets} from './m6_assets.js';
 import {isBattleMap as isPKMap} from './m810_modes.js';
 import {loadPveCatalog} from './m81314_assets.js';
@@ -138,6 +139,7 @@ export class M7Assets extends M6Assets {
       await mergeM81338LevelLooksHud(this.roboCatalog,levelLooks.catalog,{
         'm7_robo_ui_catalog.json':this.roboCatalogSha256,'m81319_tanks_catalog.json':tanks.sha256,
         'm81335_skins_catalog.json':skins35.sha256});
+      await mergeM821Hud(this.roboCatalog,await loadM821Skins());
       const inspect = value => {
         if (!value || typeof value !== 'object') return;
         if (value.lazyPages) for (const page of value.pages || []) this.roboLazyPages.add(page.url);
