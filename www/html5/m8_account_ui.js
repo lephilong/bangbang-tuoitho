@@ -110,7 +110,7 @@ export class M8AccountUI {
   constructor({host,client,catalog,assets,run,section='inventory',onNavigate=()=>{},onClose=()=>{},onSection=()=>{}}) {
     this.host=host;this.client=client;this.catalog=catalog||assets?.account||{};this.assets=assets;
     this.onNavigate=onNavigate;this.onClose=onClose;this.onSection=onSection;this.run=run||((task)=>task());this.section=SECTIONS[section]?section:'inventory';
-    this.bag=2;this.page=0;this.shopType=4;this.query='';this.selectedUuid=null;this.guildTab='overview';
+    this.bag=2;this.page=0;this.shopType='normal:1';this.query='';this.selectedUuid=null;this.guildTab='overview';
     this.pending=false;this.message='';this.messageError=false;this.confirmation=null;this.disposed=false;
     this.fields={};this.cache={};this.loading=new Set();this.epoch=0;
   }

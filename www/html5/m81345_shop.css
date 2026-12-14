@@ -21,3 +21,11 @@
 .m81345-shop-dialog-footer>.m84-native-button{position:relative!important;left:auto!important;top:auto!important;flex-shrink:0}
 .m81345-shop-dialog-footer .m84-button-label{font-size:13px!important}
 .m81345-shop-dialog-body .error{color:#a63f13!important}
+.m81345-shop-price{display:flex;align-items:center;justify-content:center;gap:3px;box-sizing:border-box;border-radius:4px;background:linear-gradient(#f5c8b5,#ffe5d4);font-size:14px}
+.m81345-shop-price>.m84-native-art{flex:none}
+.m815-shop-card-skin{box-sizing:border-box;pointer-events:none;border-style:solid;border-width:42px 9px 12px;border-image:var(--m815-card-art) 42 9 12 9 stretch;background:#fff6ec;background-clip:padding-box}
+.m815-compact-shop-card .m81345-shop-description{font:bold 11px/16px Tahoma,Arial,sans-serif;overflow-wrap:anywhere}
+.m815-compact-shop-card .m81345-shop-card-rule{font:10px/13px Tahoma,Arial,sans-serif}
+.m815-compact-shop-card .m81345-shop-price{font-size:13px}
+.m815-cosmetic-portrait{overflow:clip;isolation:isolate}
+.m815-cosmetic-portrait .m84-art-hit{display:block}

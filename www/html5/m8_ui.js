@@ -18,12 +18,13 @@ import {M81314Pve} from './m81314_pve.js';
 import {M81330WorldBoss} from './m81330_worldboss_ui.js';
 import {isWorldBossScene} from './m81330_protocol.js';
 import {BOT_AI_OPTIONS,createRoomInvitationBanner} from './m81337_rooms_ui.js';
+import {GARAGE_FRAME} from './m815_garage_shop_layout.js';
 
 const mapName=pkMapName;
 const busyPhases=new Set(['web','auth','gate','sync','reconnecting']);
 const screenNames={lobby:'Sảnh',hall:'Đấu trường',garage:'Tank',crystals:'Ngọc',inventory:'Túi đồ',
   shop:'Cửa hàng',profile:'Hồ sơ',military:'Quân hàm',leaderboard:'Xếp hạng',guild:'Guild',guildwar:'Lãnh Thổ Chiến',companions:'Trợ thủ',mailbox:'Hòm thư',worldboss:'Boss Thế Giới',quests:'Nhiệm vụ',friends:'Bạn bè',events:'Phúc lợi',pve:'PvE đơn',room:'Phòng',selecting:'Chọn tank',loading:'Đang vào trận'};
-export function outsideStageSize(screen){return screen==='loading'?{width:1000,height:618}:screen==='shop'?{width:1020,height:620}:['guild','hall','room'].includes(screen)?{width:1018,height:618}:{width:1000,height:600};}
+export function outsideStageSize(screen){return screen==='garage'?GARAGE_FRAME:screen==='loading'?{width:1000,height:618}:screen==='shop'?{width:1020,height:620}:['guild','hall','room'].includes(screen)?{width:1018,height:618}:{width:1000,height:600};}
 function place(node,x,y,width,height) {
   Object.assign(node.style,{position:'absolute',left:`${x}px`,top:`${y}px`});
   if(width!=null)node.style.width=`${width}px`;if(height!=null)node.style.height=`${height}px`;return node;
@@ -209,7 +210,7 @@ export class M8UI {
         if(this.screenToken!==token)return;
         const Constructor=screen==='garage'?module.M8Garage:module.M8Crystals;
         this.controller=new Constructor({host:this.content,client:this.client,
-          catalog:screen==='garage'?this.assets.garage:this.assets.crystals,assets:this.assets,run:this.run,onClose:()=>this.navigate('lobby'),onLevelUp:()=>this.menuAudio.effect('levelUp'),onStageSize:size=>{this.dialogStage=size;this.resize();}});
+          catalog:screen==='garage'?this.assets.garage:this.assets.crystals,assets:this.assets,run:this.run,onClose:()=>this.navigate('lobby'),onMilitary:()=>this.navigate('military'),onLevelUp:()=>this.menuAudio.effect('levelUp'),onStageSize:size=>{this.dialogStage=size;this.resize();}});
       } else if(screen==='companions'||screen==='pve'){
         const Constructor=screen==='pve'?M81314Pve:(await import('./m81314_companions.js')).M81314Companions;
         if(this.screenToken!==token)return;

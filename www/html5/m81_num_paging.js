@@ -36,6 +36,6 @@ export function renderNativePaging({assets,page,total,state={},onPage,label='Tra
     if(p===model.page)b.setAttribute('aria-current','page');
   });
   button('Trang sau','next',model.width-33,33,a['paging.btn_s2_next'],model.page+1,model.page===model.total-1);
-  nav.restoreFocus=()=>{if(focusKey!=null)(buttons.find(b=>b.dataset.pageFocus===focusKey&&!b.hidden)||buttons.find(b=>b.dataset.pageFocus===String(model.page)))?.focus();};
+  nav.restoreFocus=()=>{if(focusKey!=null)(buttons.find(b=>b.dataset.pageFocus===focusKey&&!b.hidden)||buttons.find(b=>b.dataset.pageFocus===String(model.page)))?.focus({preventScroll:true});};
   state.node=nav;return nav;
 }

@@ -1,9 +1,9 @@
 <!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><base href="/html5/"><title>Bang Bang · Layout fixture</title>
-<link rel="stylesheet" href="style.css"><link rel="stylesheet" href="battle.css"><link rel="stylesheet" href="m7_robo_hud.css"><link rel="stylesheet" href="m7_battle.css"><link rel="stylesheet" href="m8.css"><link rel="stylesheet" href="m84_flow.css"><link rel="stylesheet" href="m81330_worldboss.css"><link rel="stylesheet" href="m81337_rooms_ui.css">
+<link rel="stylesheet" href="style.css"><link rel="stylesheet" href="battle.css"><link rel="stylesheet" href="m7_robo_hud.css"><link rel="stylesheet" href="m7_battle.css"><link rel="stylesheet" href="m8.css"><link rel="stylesheet" href="m84_flow.css"><link rel="stylesheet" href="m81330_worldboss.css"><link rel="stylesheet" href="m81337_rooms_ui.css"><link rel="stylesheet" href="m8_garage.css"><link rel="stylesheet" href="m81_garage_wizard.css"><link rel="stylesheet" href="m8_account.css"><link rel="stylesheet" href="m81_native_panel.css"><link rel="stylesheet" href="m84_account_panels.css"><link rel="stylesheet" href="m82_account_shell.css"><link rel="stylesheet" href="m81345_shop.css">
 </head><body><script type="module">
 const mode=new URLSearchParams(location.search).get('mode');
 const check=()=>{
- const selectors=mode==='battle'?['.battle-stage','.m7-bottom','.m7-system','.m7-score','.m7-skill']:['[data-testid="m8-pvp"]','[data-testid="m81314-nav-pve"]','.m8-footer','.m84-native-chat','.m8-header','.m814-lobby-events','.m814-lobby-notice','.m84-chat-input','[data-testid="m8-logout"]'];
+ const selectors=mode==='garage'?['.m8-garage','[data-testid="m83-garage-close"]','.m81-num-paging','.m81-garage-wizard']:mode==='shop'?['.m8-account','.m84-shop-cards','.m81-account-paging-shop','[data-testid="shop-inventory"]']:mode==='battle'?['.battle-stage','.m7-bottom','.m7-system','.m7-score','.m7-skill']:['[data-testid="m8-pvp"]','[data-testid="m81314-nav-pve"]','.m8-footer','.m84-native-chat','.m8-header','.m814-lobby-events','.m814-lobby-notice','.m84-chat-input','[data-testid="m8-logout"]'];
  const clipped=[],missing=[],overlaps=[];
  for(const selector of selectors){const nodes=[...document.querySelectorAll(selector)];if(!nodes.length)missing.push(selector);for(const el of nodes){const r=el.getBoundingClientRect();if(r.left<-.8||r.top<-.8||r.right>innerWidth+.8||r.bottom>innerHeight+.8)clipped.push({selector,x:r.x,y:r.y,w:r.width,h:r.height});}}
  if(mode==='lobby')for(const [a,b] of [['.m84-chat-input','.m84-chat-log'],['.m84-chat-input','.m8-footer'],['.m84-chat-input','[data-testid="m8-nav-shop"]'],['.m814-lobby-notice','.m8-wallet'],['.m814-lobby-notice','.m814-lobby-events']]){
@@ -12,7 +12,8 @@ const check=()=>{
  }
  const mapping=document.body.dataset.aim?JSON.parse(document.body.dataset.aim):null;
  const aimCorrect=!mapping||Math.abs(mapping.point.x-mapping.camera.x)<.001&&Math.abs(mapping.point.y-mapping.camera.y)<.001;
- parent.postMessage({mode,viewport:[innerWidth,innerHeight],pass:!clipped.length&&!missing.length&&!overlaps.length&&aimCorrect,aimCorrect,clipped,missing,overlaps},location.origin);
+ const scrollTop=document.querySelector('.m8-stage')?.scrollTop||0;
+ parent.postMessage({mode,viewport:[innerWidth,innerHeight],pass:!clipped.length&&!missing.length&&!overlaps.length&&aimCorrect&&scrollTop===0,aimCorrect,scrollTop,clipped,missing,overlaps},location.origin);
 };
 try{
  if(mode==='battle'){
@@ -33,8 +34,13 @@ try{
   const {M8UI}=await import('./m8_ui.js');const {createMetaState}=await import('./m8_meta_state.js');
   const host=document.createElement('div');host.id='m8-shell';document.body.append(host);
   const meta=createMetaState();meta.character={accountId:1,name:'QA Layout',level:1,exp:100,thew:200,avatarId:2004401,currency:{cash:2464,silver:75050,golden:35700}};meta.tanks=[{uuid:'qa-tank',tankId:10000001,level:1,extFlag:2,containerType:0}];
-  const state={phase:'ready',accountId:1,meta,stages:{web:true},play:{phase:'lobby',busy:false},multiplayer:{invites:[],queue:{active:false}},flow:{roster:[]}};
-  const client={state,generation:1,lastClock:null};const ui=new M8UI({host,client,run:fn=>Promise.resolve().then(fn)});ui.state=state;await ui.ready;ui.update(state);ui.menuAudio.setPreferences({musicOn:false,effectsOn:false});
+  const state={phase:'ready',accountId:1,meta,stages:{web:true},play:{phase:'lobby',busy:false},multiplayer:{invites:[],queue:{active:false}},flow:{roster:[]},normalShop:{pending:null,revision:0},economy:{pending:null,revision:0}};
+  const client={state,generation:1,lastClock:null,publicQuery:()=>fetch('/__qa/normal-shop.json').then(r=>r.json())};const ui=new M8UI({host,client,run:fn=>Promise.resolve().then(fn)});ui.state=state;await ui.ready;
+  if(mode==='garage')meta.tanks=Object.keys(ui.assets.garage.tanks).slice(0,30).map((id,i)=>({uuid:'qa-'+id,tankId:Number(id),level:1,strengthenLevel:0,extFlag:i===0?2:0,selected:i===0,containerType:0}));
+  const sharedAvatar=Object.keys(ui.assets.accountPresentation.characters||{}).find(id=>ui.assets.chrome.avatars?.[id]);
+  if(sharedAvatar)meta.character.avatarId=Number(sharedAvatar);
+  ui.update(state);ui.menuAudio.setPreferences({musicOn:false,effectsOn:false});
+  if(['garage','shop'].includes(mode)){await ui.navigate(mode);if(mode==='shop')await ui.controller.queryServer('normalShop','capi/normalshopquery.php');}
  }
  await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));check();
 }catch(error){parent.postMessage({mode,error:error.stack},location.origin)}

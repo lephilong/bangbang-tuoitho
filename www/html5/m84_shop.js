@@ -2,6 +2,7 @@ import {element,nativeText,numberText,textInput,note} from './m8_ui_helpers.js';
 import {createNativePanel} from './m81_native_panel.js';
 import {at,panelArt,panelAsset,nativeLabel,nativeButton,createCharacterAppearance,characterAsset,decorationAsset,nativeCharacterBonus} from './m84_character.js';
 import {normalShopType,renderNormalShopGoods,renderNormalShopRecovery} from './m81345_shop_ui.js';
+import {fitShopPortrait} from './m815_garage_shop_layout.js';
 
 const P='zh_CN/gui_summer/controls/';
 export const SHOP_NATIVE_GEOMETRY=Object.freeze({size:[1020,620],avatar:[16,49,210,302],inside:[225,85,776,446],
@@ -58,8 +59,9 @@ export function renderNativeShop(ui,body,{purchaseState,previewAppearance,curren
     const state=purchaseState(ui.snapshot.meta,goods),name=nativeText(goods.name),card=at(element('article',null,'m84-shop-card'),index*250,0,250,380);
     card.dataset.goodsId=String(goods.goodsId);card.dataset.itemId=String(goods.itemId);
     card.append(panelArt(ui,P+'shop/bigGoodsCard.png',-2,-2));
-    const title=nativeLabel(name,10,13,230,24,{align:'center',className:'m84-shop-card-name'});title.title=name;card.append(title);
+    const title=nativeLabel(name,10,13,170,24,{align:'center',className:'m84-shop-card-name'});title.title=name;card.append(title);
     const asset=goods.containerType===4?characterAsset(ui,goods.itemId):decorationAsset(ui,goods.itemId,'icon');
+    const portrait=at(element('div',null,'m815-cosmetic-portrait'),8,41,228,240),fit=fitShopPortrait(asset);card.append(portrait);
     if(state.owned){
       // Preserve the existing HTML5 equip action as a transparent art hit area;
       // the current native 70M goods branch intentionally has no buy/repay row.
@@ -67,8 +69,8 @@ export function renderNativeShop(ui,body,{purchaseState,previewAppearance,curren
         disabled:state.equipped||!ui.canMutate(),testId:`shop-equip-${goods.itemId}`,className:'m84-native-button m84-art-hit',
         title:state.equipped?'Đang dùng':'Sử dụng '+name});
       equip.dataset.nativeSkin='true';equip.setAttribute('aria-label',state.equipped?'Đang dùng '+name:'Sử dụng '+name);
-      card.append(at(equip,37,41,asset?.width||180,asset?.height||240));if(asset)equip.append(panelArt(ui,asset));
-    }else if(asset)card.append(panelArt(ui,asset,37,41));
+      portrait.append(at(equip,fit.x,fit.y,fit.width,fit.height));if(asset)equip.append(panelArt(ui,asset,0,0,fit.width,fit.height));
+    }else if(asset)portrait.append(panelArt(ui,asset,fit.x,fit.y,fit.width,fit.height));
     const tryButton=nativeButton(ui,{skin:P+'title/button_view3_t.png',label:'Thử '+name,x:185,y:9,
       testId:'shop-try-'+goods.itemId,onClick:()=>{ui.shopPreview={...ui.shopPreview,[goods.containerType===4?'avatarId':'decorateId']:goods.itemId};ui.render();}});
     card.append(tryButton);

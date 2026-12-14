@@ -12,9 +12,10 @@ import { inventoryCount } from './m8_meta_state.js';
 import {M88TankLevelEffect,acknowledgedTankAdvance,prepareTankLevelEffect} from './m88_tank_level_fx.js';
 import {renderHaloDialog} from './m812_halos.js';
 import {TANK_SKIN_CLOSE_LAYOUT as SKIN_CLOSE} from './m81330_room_layout.js';
+import {GARAGE_FRAME} from './m815_garage_shop_layout.js';
 
 const GROUP = { 1: 'attack', 2: 'panzer', 3: 'assist', 4: 'panzer', 5: 'attack', 6: 'attack' };
-const GROUPS = [['all', 'Tất cả'], ['attack', 'Tấn công'], ['panzer', 'Phòng thủ'], ['assist', 'Hỗ trợ']];
+const GROUPS = [['all', 'Tất cả'], ['attack', 'Tấn công'], ['panzer', 'Phòng thủ'], ['assist', 'Hỗ trợ'],['rental','Thuê']];
 const STATS = [['iHp', 'HP'], ['iAttack', 'Công vật lý'], ['iEgAtk', 'Công năng lượng'],
   ['iArmor', 'Giáp'], ['iEgArmor', 'Kháng năng lượng'], ['iCentesis', 'Xuyên giáp'],
   ['iEgCtsis', 'Xuyên năng lượng'], ['iSpeed', 'Tốc độ']];
@@ -138,11 +139,12 @@ function retainArtwork(parent, next, records, animations) {
 }
 
 export class M8Garage {
-  constructor({ host, client, catalog, assets, run, onClose, onLevelUp=()=>{} }) {
+  constructor({ host, client, catalog, assets, run, onClose, onLevelUp=()=>{},onMilitary=()=>{} }) {
     this.host = host; this.client = client; this.catalog = catalog; this.assets = assets;
     this.run = run || ((task) => task());
     this.onClose=onClose||(()=>{});
     this.onLevelUp=onLevelUp;
+    this.onMilitary=onMilitary;
     this.selectedUuid = null; this.group = 'all'; this.page = 0;
     this.pending = false; this.status = ''; this.dialog = null; this.portraits = new Map(); this.disposed = false;
     this.tooltipCleanups = [];
@@ -270,7 +272,7 @@ export class M8Garage {
     this.activePortraits=new Set();this.pendingPortraits=[];
     const stage = element('section', null, 'm8-garage');
     stage.setAttribute('aria-label', 'Gara tank');
-    Object.assign(stage.style, { position: 'relative', width: '1000px', height: '600px', color: '#fff' });
+    Object.assign(stage.style, { position: 'relative',left:`${GARAGE_FRAME.x}px`,top:`${GARAGE_FRAME.y}px`, width: '1000px', height: '600px', color: '#fff' });
     stage.append(positioned(this.image('garage.background'), 0, -8), positioned(this.image('garage.title', 'Gara tank'), 409, -27));
     // A modal skin window owns its close control. Keeping the garage close
     // beneath its translucent backdrop exposes a second, displaced X.
@@ -323,11 +325,13 @@ export class M8Garage {
   renderList(stage) {
     GROUPS.forEach(([key, label], index) => {
       const chosen = this.group === key;
-      const button = this.nativeButton(`garage.${key}${chosen ? 'Active' : ''}`, label,
+      const artKey=key==='rental'?`garage.canRent${chosen?'Active':''}`:`garage.${key}${chosen ? 'Active' : ''}`;
+      const button = this.nativeButton(artKey, label,
         () => { this.group = key; this.page = 0; this.render(); });
       button.setAttribute('aria-pressed', String(chosen));
       Object.assign(button.style, { width: '72px', height: '35px' });
-      const labelAsset = this.ui(`garage.${key}${chosen ? 'Active' : ''}`);
+      const labelAsset = this.ui(artKey);
+      if(key==='rental')button.title='Tank thuê và trải nghiệm đang có';
       if (labelAsset && button.firstElementChild) positioned(button.firstElementChild,
         (72 - labelAsset.width) / 2, (35 - labelAsset.height) / 2, labelAsset.width, labelAsset.height);
       const background = this.ui(chosen ? 'garage.categoryActiveBackground' : 'garage.categoryBackground');
@@ -336,8 +340,8 @@ export class M8Garage {
     });
     const tanks = this.snapshot.meta.tanks.filter((tank) => {
       const base = this.catalog.tanks?.[tank.tankId];
-      return this.group === 'all' || GROUP[base?.classification] === this.group;
-    }).sort((a, b) => (this.catalog.tanks?.[a.tankId]?.sortValue ?? 0) - (this.catalog.tanks?.[b.tankId]?.sortValue ?? 0)
+      return this.group === 'all' || this.group==='rental'&&tank.containerType!==0 || GROUP[base?.classification] === this.group;
+    }).sort((a, b) => Number(Boolean(b.selected))-Number(Boolean(a.selected))||(this.catalog.tanks?.[a.tankId]?.sortValue ?? 0) - (this.catalog.tanks?.[b.tankId]?.sortValue ?? 0)
       || a.tankId - b.tankId || a.uuid.localeCompare(b.uuid));
     const cells = (this.assets.ui.layouts?.garage?.descriptors || []).filter((d) => /^frmTankCell\d+$/.test(d.id || ''));
     const pageSize = cells.length || 13;
@@ -422,7 +426,7 @@ export class M8Garage {
 
     this.wizardState ||= {};
     this.wizardPanel=renderGarageWizard({host:stage,catalog:this.catalog,assets:this.assets,tank,
-      stats:tankDisplayStats(this.catalog,tank),state:this.wizardState,onTab:()=>this.render()});
+      stats:tankDisplayStats(this.catalog,tank),state:this.wizardState,onTab:()=>this.render(),onMilitary:this.onMilitary});
     stage.append(positioned(this.image('garage.skinBackground'), 690, 420));
     const clock=this.client.lastClock,serverSeconds=clock?clock.packet.serverTimeSeconds+Math.max(0,performance.now()-clock.receivedAt)/1000:null;
     const skinState=nativeGarageSkinState(this.assets.presentation,this.catalog,tank,this.snapshot.meta,serverSeconds);
@@ -435,16 +439,16 @@ export class M8Garage {
       stage.append(positioned(prev,712,431,100,100));
     }
     [['A',2,836,424],['S',3,904,424],['SS',4,836,462],['SSS',5,904,462]].forEach(([label,quality,x,y])=>{
-      if(!skinState.qualities.has(quality))return;
+      const available=skinState.qualities.has(quality);
       const active=skinState.activeQualities.has(quality);
       const button=this.nativeButton(active?'garage.skinActive':'garage.skinInactive',`Trang phục ${label}`,
-        ()=>{this.skinQuality=quality;this.skinScroll=0;this.dialog='skins';this.render();},{testId:`garage-skin-quality-${label}`});
+        ()=>{this.skinQuality=quality;this.skinScroll=0;this.dialog='skins';this.render();},{testId:`garage-skin-quality-${label}`,disabled:!available});
       button.setAttribute('aria-pressed',String(active));
       const key=`garage.quality${label}${active?'':'Inactive'}`,icon=this.ui(key);
       if(icon)button.append(positioned(this.image(key), (66-icon.width)/2,(32-icon.height)/2,icon.width,icon.height));
       stage.append(positioned(button,x,y,66,32));
     });
-    if(skinState.frameTip)stage.append(textBlock(skinState.frameTip,706,541,270,{fontSize:'14px',fontWeight:'700',textAlign:'left'}));
+    if(skinState.frameTip){const preview=stage.querySelector('.m8-garage-skin-preview');if(preview)preview.title=skinState.frameTip;}
     stage.append(positioned(this.nativeButton('garage.skinButton', 'Chọn trang phục tank', () => { this.skinQuality=null;this.skinScroll=0;this.dialog = 'skins'; this.render(); },
       { disabled: tank.containerType !== 0, testId: 'garage-skins-open' }), 842, 501));
     if (!this.canMutate() && !this.pending) stage.append(textBlock('Về sảnh hoặc phòng chờ để đổi tank, nâng cấp và trang phục.', 705, 546, 265, { fontSize: '12px' }));

@@ -12,7 +12,7 @@ body>.shell{display:none}
 .m8-shell *{box-sizing:border-box}
 .m8-shell [hidden]{display:none!important}
 .m8-viewport{position:relative;flex:none;overflow:hidden;box-shadow:0 0 80px #12598f33}
-.m8-stage{position:absolute;left:0;top:0;width:1000px;height:600px;transform-origin:0 0;overflow:hidden;background:#063052;isolation:isolate}
+.m8-stage{position:absolute;left:0;top:0;width:1000px;height:600px;transform-origin:0 0;overflow:clip;background:#063052;isolation:isolate}
 .m8-content{position:absolute;inset:0;overflow:hidden}
 .m8-art{pointer-events:none;user-select:none;max-width:none}
 .m8-shell h1,.m8-shell h2,.m8-shell h3,.m8-shell p{margin:0}

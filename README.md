@@ -136,3 +136,24 @@ và hàm resize/input thật với dữ liệu QA cục bộ. Có kiểm tra bi�
 lấn và tọa độ ngắm ở các kích thước desktop, ngang và dọc. Trang này không
 kết nối tài khoản/game server thật; chỉ tải ảnh công khai còn thiếu từ domain
 của dự án và lưu vào cache cục bộ. Không thay thế kiểm thử một trận đầy đủ.
+
+## Gara và cửa hàng theo bố cục tham khảo (14/12/2026)
+
+Gara có vùng an toàn cho tiêu đề/nút đóng, năm bộ lọc (Thuê chỉ lọc tank thuê
+và trải nghiệm đang có), tank xuất chiến ở đầu danh sách, đủ bốn ô phẩm chất
+skin và bảng tám chỉ số theo loại sát thương thực của tank. Số liệu lấy từ
+catalog hiện tại; không tự thêm chỉ số cộng. Khung game dùng `overflow: clip`
+để hiệu ứng hoặc chuyển focus khi phân trang không cuộn lệch toàn bộ panel.
+
+Shop mở ở Đề cử. Nhóm Đề cử/Vật phẩm/Nguyên liệu/Trợ thủ có sáu vị trí mỗi
+trang; Tank/Skin/Thời trang/Trang trí giữ ba thẻ lớn. Thẻ nhỏ dùng lại viền
+gốc với ảnh, mô tả, biểu tượng tiền và nút mua; ảnh thời trang thu đúng tỷ lệ
+trong vùng riêng, không che giá hoặc nút. Số lượng, giá, quyền sở hữu và luồng
+xác nhận giao dịch vẫn dùng dữ liệu/kiểm tra máy chủ hiện có.
+
+```bash
+node --test tests/garage_shop_layout.mjs tests/lobby_hud_layout.mjs
+```
+
+Trang xem thử có thêm Gara tank/Cửa hàng, dùng catalog shop gốc làm dữ liệu QA
+cục bộ. Không gửi lệnh mua hay thay đổi nhân vật lên máy chủ thật.

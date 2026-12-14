@@ -1,5 +1,5 @@
 """Local-only layout preview. Public art is cached; game APIs are fixtures."""
-import argparse, gzip, json, mimetypes, urllib.request
+import argparse, gzip, hashlib, json, mimetypes, urllib.request
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import urlsplit
@@ -17,6 +17,10 @@ class Handler(BaseHTTPRequestHandler):
         self.end_headers(); self.wfile.write(body)
     def do_GET(self):
         path = urlsplit(self.path).path
+        if path=='/__qa/normal-shop.json':
+            raw=(ROOT.parent/'server/normal_shop_catalog.json').read_bytes()
+            data=json.loads(raw);data['revision']=hashlib.sha256(raw).hexdigest()
+            return self.send(json.dumps(data).encode())
         if path == '/api/chat':
             return self.send(json.dumps({'success': True, 'messages': [], 'lastId': 0}).encode())
         if path == '/api/events/status':

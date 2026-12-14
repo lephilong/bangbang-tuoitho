@@ -1,6 +1,7 @@
 /* Readonly TankWizardPanel. Geometry/art from the native garage, data from the
  * current base-tank catalog. No skin bonuses, weekly counters or mutation API. */
 import {element, assetImage} from './m8_ui_helpers.js';
+import {garageAttributeRows} from './m815_garage_shop_layout.js';
 export const GARAGE_WIZARD_GEOMETRY = Object.freeze({x:687,y:45,width:286,height:348});
 export const GARAGE_WIZARD_TABS = Object.freeze([
   ['summary','Mô tả','lbl_tank_dec_t','lbl_tank_dec_down_t'],
@@ -65,7 +66,7 @@ function richText(node,text,rich=true) {
     const span=element('span',run.text); if(run.color) span.style.color=run.color; node.append(span);
   }
 }
-export function renderGarageWizard({host,catalog,assets,tank,stats,tab,onTab,state={}}) {
+export function renderGarageWizard({host,catalog,assets,tank,stats,tab,onTab,onMilitary,state={}}) {
   const old=state.panel, active=typeof document!=='undefined'?document.activeElement:null;
   const focusKey=old?.contains?.(active)?active.dataset.wizardFocus:null;
   // TankWizardPanelProxy.initDiff hides Story/Tips for the Vietnamese client.
@@ -101,9 +102,12 @@ export function renderGarageWizard({host,catalog,assets,tank,stats,tab,onTab,sta
   const data=garageWizardData(catalog,tank,stats,assets?.panels?.wizardTanks?.[tank?.tankId]);
   if(!data) content.textContent='Chưa có dữ liệu tank.';
   else if(selected==='attribute') {
-    for(const row of data.rows) {
+    for(const row of garageAttributeRows(catalog.tanks[tank.tankId],stats)) {
       const line=element('div',null,'m81-wizard-stat');line.append(element('span',row.label),element('strong',row.value===null?'—':String(row.value)));content.append(line);
     }
+    const extra=element('div',null,'m815-wizard-extra');extra.append(element('span','Thuộc tính thêm'));
+    if(onMilitary){const button=element('button','QUÂN HÀM','m8-button m815-military-link');button.type='button';button.setAttribute('aria-label','Xem Quân hàm');button.onclick=onMilitary;extra.append(button);}
+    content.append(extra);
   } else if(selected==='summary') {
     content.hidden=true;
     const art=(key,x,y)=>{const asset=get(key);if(asset)panel.append(position(assetImage(asset,''),x,y,asset.width,asset.height));};

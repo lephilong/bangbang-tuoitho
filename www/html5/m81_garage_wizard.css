@@ -12,3 +12,8 @@
 .m81-wizard-stat { display:flex; justify-content:space-between; gap:8px; min-height:24px; }
 .m81-wizard-stat strong { font-family:Verdana,sans-serif; font-size:16px; }
 .m81-wizard-unavailable { color:#bdd2df; }
+.m81-wizard-content[aria-label="Chi tiết"]{padding:0 17px;overflow-x:hidden;font-family:Tahoma,Arial,sans-serif}
+.m81-wizard-stat{min-height:25px;align-items:center;font:bold 13px/25px Tahoma,Arial,sans-serif;white-space:nowrap}
+.m81-wizard-stat strong{font:bold 16px Verdana,Arial,sans-serif}
+.m815-wizard-extra{display:flex;align-items:center;justify-content:space-between;margin-top:9px;color:#ffdb74;font:bold 12px Tahoma,Arial,sans-serif}
+.m8-shell .m815-military-link{min-height:25px;padding:3px 8px;font-size:10px;background:linear-gradient(#ffbd55,#d87418);border-color:#ffe3a2}
