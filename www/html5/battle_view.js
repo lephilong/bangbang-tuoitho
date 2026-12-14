@@ -1,3 +1,4 @@
+import {BattleChat} from './m820_battle_chat.js';
 import {SpriteSurface, rendererPreference, saveRendererPreference} from './sprite_surface.js';
 import {createBattleGeometry} from './battle_geometry.js';
 import {BattleInput} from './battle_input.js';
@@ -127,8 +128,12 @@ export class BattleView {
     this.recovery = new BattleRenderRecovery({host: $('battle-panel'),
       onReload: () => { this.input.releaseAll(); window.location.replace(battleReloadUrl(window.location.href)); },
       onLeave: async () => { this.input.releaseAll(); await client.leaveRoom(); }});
+    this.battleChat=new BattleChat();
     this.roboHud = new RoboHud({host: $('robo-hud-host'),
       resolveFrameAsset: asset => this.store.resolveRoboFrameAsset(asset),
+      onChat: ({text,channel}) => {this.battleChat.setChannel(channel);this.battleChat.sync(this.client.state,this.client.combat,this.client.generation);return this.battleChat.send(text);},
+      onChatChannel: channel => this.battleChat.setChannel(channel),
+      onChatOpen: () => this.input.releaseAll('chat'),
       onCast: slot => this.input.castFromButton(slot),
       onSkillHover: slot => this.input.hoverSkill(slot),
       castAvailability: (slot, now) => this.input.castAvailability(slot, now),
@@ -217,6 +222,7 @@ export class BattleView {
   message(text) { $('battle-input-message').textContent = text; this.messageAt = performance.now(); }
 
   update(state) {
+    this.battleChat.sync(state,this.client.combat,this.client.generation);
     const render = state.play.render, inScene = ['loading', 'scene'].includes(state.play.phase);
     $('battle-panel').hidden = !inScene || (!render?.supported && render?.phase !== 'loading');
     if (render?.phase === 'error' || (render?.phase === 'ready' && !render.supported)) {
@@ -238,6 +244,7 @@ export class BattleView {
       this.resize();
     }
     if (!inScene) {
+      this.battleChat?.stop();
       this.recovery.clear(); this.error = null;
       this.setRoboActive(false); this.roboWorld.clear(); this.roboHud.clear();
       this.geometry = null; this.prepared = null; this.combatSeen = null;
@@ -1202,7 +1209,8 @@ export class BattleView {
       const room=this.client.state.play.room,practice=Number(state.mapId)===7&&isPracticeRoom(room);
       const remaining = clock && state.startedAt != null ? Math.max(0,
         ([30,40].includes(Number(state.mapId))?150:Number(this.prepared.map.raw.iTime)) - (Number(clock) / 1000 - state.startedAt)) : null;
-      this.roboHud.update({state, catalog: this.prepared.catalog, hudCatalog: this.prepared.roboHudCatalog,
+      this.battleChat.sync(this.client.state,state,this.client.generation);
+      this.roboHud.update({chatMessages:this.battleChat.messages,chatConnected:!!this.battleChat.key,state, catalog: this.prepared.catalog, hudCatalog: this.prepared.roboHudCatalog,
         now, selectedSlot:input.selectedSlot, keyBindings:this.input.inputOptions?.mapping, connected: this.client.state.phase === 'ready', spectator: this.spectator.snapshot(),
         killFeed: this.effects.feed, pingMs: this.client.state.latencyMs,
         practiceMode: practice, remainingSeconds: practice?null:['result','draw'].includes(state.deathRound?.phase)?0:remaining, serverTimeMs:clock, targetScore: practice?null:Number(this.prepared.map.raw.iWinParam),

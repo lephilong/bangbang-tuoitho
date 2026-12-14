@@ -200,3 +200,17 @@
 .m7-robo-hud[data-pve="true"] .m7-map-title{left:50%;top:0;transform:translateX(-50%);width:292px;max-width:32%;height:36px;box-sizing:border-box;padding:5px 16px;text-align:center;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;border:2px solid #9ca7ae;border-top:0;border-radius:0 0 24px 24px;background:linear-gradient(#313d46,#0d171d);font:bold 15px/22px Tahoma,Arial,sans-serif}
 .m7-robo-hud[data-pve="true"] .m7-kda{display:none}
 .m814-pve-clock{flex:none;color:#ffd86a;font:bold 12px Tahoma,Arial,sans-serif;white-space:nowrap}
+
+/* Short native frames reserve the minimap below the complete team roster. */
+.m7-roster-a{transform-origin:top left}.m7-roster-b{transform-origin:top right}
+.m7-battle-chat{left:4px;top:23px;width:310px;height:72px;font:12px/18px Tahoma,Arial,sans-serif;overflow:auto;scrollbar-width:thin;pointer-events:auto;overflow-wrap:anywhere}
+.m820-chat-line{margin:0;min-height:18px}.m820-chat-name{color:#64dcff}
+.m7-robo-hud .m820-chat-toggle{position:absolute;left:4px;top:98px;padding:3px 7px;border:1px solid #7c9daa;border-radius:3px;background:#123545d9;color:#e5fbff;font:11px/16px Tahoma,Arial,sans-serif}
+.m7-chat-input{left:80px;top:98px;bottom:auto;transform:none;width:326px;box-sizing:border-box;gap:4px;padding:3px 5px;background:#123545f2;border-color:#7c9daa;border-radius:3px;flex-wrap:wrap;z-index:10}
+.m7-chat-input input{flex:1;min-width:0;width:0;box-sizing:border-box;height:24px;font-size:12px;border-radius:2px}
+.m7-chat-input select{width:58px;height:24px;box-sizing:border-box;border:1px solid #68838b;background:#113443;color:#79e4ff;font:bold 12px Tahoma,Arial,sans-serif;pointer-events:auto}
+.m7-chat-input button{height:24px;padding:0 7px;font-weight:bold;color:#fff;background:#21617c;border-radius:2px}
+.m7-chat-error{flex-basis:100%;color:#ffd593;font:11px/16px Tahoma,Arial,sans-serif;white-space:normal;overflow-wrap:anywhere}
+.m7-chat-error:empty{display:none}
+.m7-chat-input button:disabled{opacity:.5}
+.m7-chat-input input:focus-visible,.m7-chat-input select:focus-visible,.m820-chat-toggle:focus-visible{outline:2px solid #ffe994;outline-offset:1px}

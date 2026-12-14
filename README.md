@@ -260,3 +260,25 @@ python -m unittest discover -s tests -q
 
 Trang kiểm tra cục bộ có ba tình huống kết quả PvP, Rank, ít người/hòa/không vật
 phẩm và sáu kích thước cửa sổ. Dữ liệu QA chỉ nằm trong tests, không đưa vào game.
+
+
+## HUD và chat trong trận (14/12/2026)
+
+HUD PvP có nút Chat [Enter], chọn Đội/Phòng, dùng API chat có xác thực giống
+sảnh. Không gửi lệnh native chưa được hỗ trợ. Mã chat lấy phòng ghép chung;
+quyền thành viên và phe do máy chủ kiểm tra. Gửi xong mới xóa nội dung, lỗi
+hiện ngay dưới ô nhập và giữ bản nháp. Không gửi lặp khi đang chờ. Đổi trận,
+đổi kênh, mất kết nối hoặc nhận kết quả sẽ hủy vòng đọc và bỏ phản hồi cũ.
+Nội dung chat được dựng bằng textContent. Enter mở chat, Escape đóng; mở chat
+nhả phím điều khiển tank. Nút chat cho phép thao tác bằng chuột.
+
+Ở khung trận thấp, hai cột tank được thu đồng đều để đủ năm người mỗi phe và
+không chồng bản đồ nhỏ; khung cao giữ khoảng cách native72px. Các phần máu,
+kỹ năng, điểm số, mục tiêu và thời gian vẫn dùng trạng thái máy chủ hiện có.
+
+```bash
+node --test tests/battle_hud_chat.mjs tests/pvp_result_layout.mjs tests/pvp_selection_loading.mjs tests/login_session_errors.mjs tests/random_room_protocol.mjs tests/garage_shop_layout.mjs tests/lobby_hud_layout.mjs
+```
+
+Trang kiểm thử HUD có đủ mười tank, bản đồ nhỏ và chat API giả cục bộ; nhập
+`loiqa` để kiểm tra giữ bản nháp khi lỗi. Dữ liệu này chỉ thuộc tests.
