@@ -43,6 +43,11 @@ export class NativeChannel {
         this.history.push(packet);
         if (this.history.length > 512) this.history.shift();
         this.lastReceived = performance.now();
+        if(this.role==='GATE'&&packet.type==='systemError'&&packet.requestId===54&&packet.errorId===3997
+            &&!this.history.some(item=>item.msgId===1008)){
+          this.failure=new Error(packet.params?.[0]||'Máy chủ từ chối mở nhân vật. Hãy đóng phiên game cũ rồi thử lại.');
+          this.failure.code='gate_bind_rejected';this.rejectWaiters(this.failure);return;
+        }
         this.onPacket(packet, this.role);
         for (const waiter of [...this.waiters]) waiter.check();
       }, () => {
@@ -69,6 +74,7 @@ export class NativeChannel {
       this.socket.onclose = event => {
         clearTimeout(timer);
         const error = this.failure || new Error(`${this.role}: kết nối đã đóng (${event.code}).`);
+        this.closedError=error;
         if (!ready) reject(error);
         this.rejectWaiters(error);
         this.resolveClosed();
@@ -78,11 +84,13 @@ export class NativeChannel {
   }
 
   send(frame) {
+    if(this.failure)throw this.failure;
     if (this.socket?.readyState !== WebSocket.OPEN) throw new Error(`${this.role}: kết nối chưa sẵn sàng.`);
     this.socket.send(frame);
   }
 
   until(predicate, description, timeout = PHASE_TIMEOUT) {
+    if(this.failure||this.closedError)return Promise.reject(this.failure||this.closedError);
     return new Promise((resolve, reject) => {
       const waiter = {timer: null, reject, check: () => {
         const result = predicate(this.history);

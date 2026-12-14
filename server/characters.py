@@ -20,6 +20,10 @@ _locks = {}
 _guard = threading.Lock()
 
 
+class CharacterAlreadyOnlineError(ValueError):
+    """Expected GATE refusal; the existing owner's lock stays untouched."""
+
+
 def _json(value):
     return json.dumps(value, ensure_ascii=False, separators=(',', ':'))
 
@@ -159,7 +163,7 @@ def acquire(ident, game_token=None):
     with _guard:
         lock = _locks.setdefault(ident, threading.Lock())
     if not lock.acquire(blocking=False):
-        raise ValueError('Nhân vật đang mở ở phiên khác. Hãy đóng phiên cũ trước.')
+        raise CharacterAlreadyOnlineError('Nhân vật đang mở ở phiên khác. Hãy đóng phiên cũ trước.')
     if game_token is not None:
         # An admin reset/delete may run after bind() but before this lock was
         # obtained.  It revokes native tokens while holding the same lock.

@@ -1855,6 +1855,15 @@ def _client_handler(conn: socket.socket, addr) -> None:
 
                 checkpoint()
 
+    except characters.CharacterAlreadyOnlineError as exc:
+        # Explain the expected C54 refusal before closing TCP. The HTML5
+        # bridge forwards this ordinary native tip before its close frame.
+        try:
+            mid, body = cosmetic_shop.tip(54, str(exc))
+            conn.sendall(_frame(mid, body))
+        except OSError:
+            pass
+        log.info('[sixcube] %s [%s] login refused: character already online', addr, role)
     except (BrokenPipeError, ConnectionResetError, ConnectionAbortedError) as exc:
         # A tab close/reconnect can race any reply or poll write. The finally
         # block still checkpoints and releases the old session's resources.

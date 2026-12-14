@@ -223,3 +223,17 @@ node --test tests/pvp_selection_loading.mjs tests/random_room_protocol.mjs tests
 Trang xem thử có Chọn tank và Tải trận PvP với mười nhân vật QA, gồm các giá trị
 tải 0/30/67/100 và chưa báo. Có kiểm tra thao tác tìm/chọn/chốt tank, chat cục
 bộ và biên/va chạm ở sáu kích thước từ 390×844 đến 1366×768.
+
+## Thông báo đăng nhập trùng phiên (14/12/2026)
+
+Khi nhân vật đã mở ở một phiên khác, GATE gửi thông báo native S1501 cho
+yêu cầu C54 trước khi đóng kết nối. HTML5 giữ thông báo này, hiển thị yêu cầu
+đóng phiên cũ thay vì thay bằng lỗi WebSocket 1011. Nếu thông báo đến trước
+khi client đăng ký chờ S1008, lần chờ đó cũng thất bại ngay với đúng lý do.
+Không chiếm phiên của người đang chơi và không làm yếu kiểm tra phiên/token.
+Các lỗi kết nối khác vẫn giữ thông báo riêng, không bị gán nhầm thành trùng phiên.
+
+```bash
+node --test tests/login_session_errors.mjs
+python -m unittest discover -s tests -q
+```
