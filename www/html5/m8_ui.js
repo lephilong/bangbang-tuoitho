@@ -317,7 +317,7 @@ export class M8UI {
   }
   syncPveRoomLock(){
     const locked=!!this.pveRoomController?.interactionLocked;
-    if(this.footer)this.footer.inert=outsideModalScreen(this.screen)||!!this.createShade||locked;
+    if(this.footer)this.footer.inert=outsideModalScreen(this.screen)||!!this.createShade||!!this.findShade||locked;
     if(this.exit)this.exit.disabled=busyPhases.has(this.state?.phase)||locked;
   }
   buildLogin() {
@@ -621,33 +621,41 @@ export class M8UI {
     const roomName=textInput('Tự động theo bản đồ');roomName.readOnly=true;roomName.title='Tên phòng được đặt tự động';
     roomName.setAttribute('aria-label','Tên phòng');roomName.className='m816-room-name';
     const nameField=place(field('Tên room',roomName),40,63,392,36);nameField.classList.add('m816-create-line');
-    const mapField=place(field('Bản đồ',this.pkMapSelect),40,111,392,36);mapField.classList.add('m816-create-line');
+    const mapField=field('Bản đồ',this.pkMapSelect);mapField.classList.add('m817-map-field');
+    const password=textInput('',{type:'password',maxLength:16,placeholder:'1–16 ký tự'});password.autocomplete='new-password';password.setAttribute('aria-label','Mật khẩu phòng');password.dataset.testid='room-create-password';
+    const enablePassword=element('input');enablePassword.type='checkbox';enablePassword.setAttribute('aria-label','Đặt mật khẩu phòng');
+    const passwordField=place(element('div',null,'m816-create-line m817-password-line'),40,111,392,36);
+    const passwordLabel=element('label');passwordLabel.append(enablePassword,element('span','Mật mã'));passwordField.append(passwordLabel,password);
+    let roomKind='random';
     const form=place(element('div',null,'m816-create-description'),174,166,278,252);
     const advanced=element('details',null,'m816-create-advanced');advanced.dataset.testid='room-advanced';
     advanced.append(element('summary','Tùy chỉnh bot'));
     const botForm=element('div',null,'m816-bot-form');advanced.append(botForm);
     const modes=[];let normalMap=this.pkMapSelect.value==='test_desert'?'pk_robo':this.pkMapSelect.value;
-    for(const [i,title] of ['Đấu tự do','Luyện tập'].entries()){
-      const b=place(actionButton(title,()=>{this.pkMapSelect.value=i?'test_desert':normalMap;syncMode();},
-        {className:'m816-create-mode',testId:i?'room-mode-practice':'room-mode-free'}),24,166+i*53,142,44);
+    for(const [i,title] of ['Ngẫu nhiên','Đấu tự do','Luyện tập'].entries()){
+      const b=place(actionButton(title,()=>{roomKind=['random','free','practice'][i];this.pkMapSelect.value=i===2?'test_desert':normalMap;syncMode();},
+        {className:'m816-create-mode',testId:['room-mode-random','room-mode-free','room-mode-practice'][i]}),24,166+i*53,142,44);
       b.append(element('span','➜','m816-mode-arrow'));modes.push(b);panel.content.append(b);
     }
     const modeNote=note('');modeNote.setAttribute('role','status');
     const normalBots={allies:this.allies.value,enemies:this.enemies.value,level:this.botLevel.value};
     let training=false;
     const syncMode=()=>{
-      const next=this.pkMapSelect.value==='test_desert';
+      const next=roomKind!=='random'&&this.pkMapSelect.value==='test_desert';
       if(next&&!training){normalBots.allies=this.allies.value;normalBots.enemies=this.enemies.value;normalBots.level=this.botLevel.value;}
       if(next){this.allies.value='0';this.enemies.value='5';this.botLevel.value='6';}
       else if(training){this.allies.value=normalBots.allies;this.enemies.value=normalBots.enemies;this.botLevel.value=normalBots.level;}
       training=next;if(!training)normalMap=this.pkMapSelect.value;
-      roomName.value=training?'Phòng test tank - Việt Dã':'Tự động theo bản đồ';
-      modes.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===Number(training))));
+      if(roomKind!=='random')roomKind=training?'practice':'free';
+      mapField.hidden=roomKind==='random';advanced.hidden=roomKind==='random';
+      enablePassword.disabled=training;password.disabled=training||!enablePassword.checked;
+      roomName.value=roomKind==='random'?'Phòng của '+(this.state.meta.character?.name||'bạn'):training?'Phòng test tank - Việt Dã':'Tự động theo bản đồ';
+      modes.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===['random','free','practice'].indexOf(roomKind))));
       for(const select of [this.allies,this.enemies,this.botLevel,this.botAI,this.botAIEnemies])select.disabled=training;
-      setText(modeNote,training?'5 tank Lv6 đứng yên, hồi sinh sau 5 giây. Không giới hạn giờ. Quân hàm, Guild và ngọc chọn riêng.'
+      setText(modeNote,roomKind==='random'?'Tạo đội tối đa 5 người, ghép đội đối thủ cùng số người. Máy chủ chọn bản đồ ngẫu nhiên. Chờ đủ thành viên sẵn sàng rồi bấm Vào game.':training?'5 tank Lv6 đứng yên, hồi sinh sau 5 giây. Không giới hạn giờ. Quân hàm, Guild và ngọc chọn riêng.'
         :'Tạo room tối đa 10 người, tự do chọn hai phe xanh đỏ. Mời bạn bè hoặc thêm bot để cùng đối chiến.');
     };
-    this.pkMapSelect.addEventListener('change',syncMode);syncMode();
+    this.pkMapSelect.addEventListener('change',syncMode);enablePassword.addEventListener('change',()=>{syncMode();if(!password.disabled)password.focus({preventScroll:true});});syncMode();
     const counts=element('div',null,'m81337-create-pair'),policies=element('div',null,'m81337-create-pair');
     counts.append(field('Số bot cùng đội',this.allies),field('Số bot đối thủ',this.enemies));
     policies.append(field('Loại bot cùng đội',this.botAI),field('Loại bot đối thủ',this.botAIEnemies));
@@ -655,17 +663,20 @@ export class M8UI {
     levels.append(field('Cấp tank của bot',this.botLevel),field('Quân hàm của bot',this.botMilitary));
     equipment.append(field('Guild: 1 chủ động, 4 bị động',this.botGuild),field('Ngọc đề cử của bot',this.botCrystals));
     this.pkMapSelect.setAttribute('aria-label','Chế độ và bản đồ');
-    botForm.append(counts,policies,levels,equipment);form.append(modeNote,advanced);
+    botForm.append(counts,policies,levels,equipment);form.append(mapField,modeNote,advanced);
     this.createConfirm=actionButton('Tạo phòng',()=>this.run(async()=>{
       const generation=this.client.generation,accountId=this.state.accountId,token=this.screenToken;
+      const access=enablePassword.checked&&!training?password.value:'';
+      if(enablePassword.checked&&!training&&!access){setText(modeNote,'Nhập mật khẩu phòng hoặc bỏ chọn Mật mã.');password.focus({preventScroll:true});return;}
+      if(roomKind==='random'){await this.client.createRoom({kind:'random',password:access});password.value='';return;}
       const saved=await this.client.saveBotSetup({mode:this.pkMapSelect.value,allies:Array(Number(this.allies.value)).fill(Number(this.botLevel.value)),
         enemies:Array(Number(this.enemies.value)).fill(Number(this.botLevel.value)),quanvu_execute_hint:!!this.state.play.setup?.quanvu_execute_hint,
         bot_guild:this.botGuild.value==='1',bot_crystals:this.botCrystals.value==='1',bot_military:this.botMilitary.value==='1',bot_ai:training?'legacy':this.botAI.value,
         bot_ai_allies:training?'legacy':this.botAI.value,bot_ai_enemies:training?'legacy':this.botAIEnemies.value});
       if(saved===null||generation!==this.client.generation||accountId!==this.state.accountId||token!==this.screenToken||this.createShade!==shade||this.state.phase!=='ready'||this.state.play.phase!=='lobby')return;
-      await this.client.createRoom();
+      await this.client.createRoom({kind:'free',password:access});password.value='';
     }),{className:'m816-create-submit',testId:'m8-create-room'});
-    panel.content.append(nameField,mapField,form,place(this.createConfirm,174,437,124,36));
+    panel.content.append(nameField,passwordField,form,place(this.createConfirm,174,437,124,36));
     shade.addEventListener('keydown',event=>{
       if(event.key==='Escape'){event.stopPropagation();close();}
       if(event.key==='Tab'){
@@ -674,7 +685,7 @@ export class M8UI {
         if(event.shiftKey&&document.activeElement===first){event.preventDefault();last?.focus({preventScroll:true});}
         else if(!event.shiftKey&&document.activeElement===last){event.preventDefault();first?.focus({preventScroll:true});}
       }
-    });this.content.append(shade);this.pkMapSelect.focus({preventScroll:true});
+    });this.content.append(shade);modes[0].focus({preventScroll:true});
   }
   updateHall() {return updateNativeHall(this);}
   buildRoom() {

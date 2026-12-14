@@ -1,3 +1,4 @@
+import {showRoomAccess} from './m817_room_access_ui.js';
 import {buildRankedPanel} from './m813_ranked.js';
 import {element,assetImage,textInput,setText} from './m8_ui_helpers.js';
 import {createNativePanel} from './m81_native_panel.js';
@@ -172,7 +173,7 @@ function createSidebar(ui){
 /** The maintained native server encodes its waiting room as state 0. */
 export function hallRoomAppearance(room){
   const full=room.playerCount>=room.maxPlayers,waiting=room.state===0||room.state===1;
-  return {waiting,joinable:waiting&&!full&&isPKMap(room.mapId),
+  return {waiting,joinable:waiting&&!full&&(isPKMap(room.mapId)||room.roomType===3),
     background:waiting?'roomlisttitle_wait_bk':'roomlisttitle_pairing_bk',
     status:waiting?(full?'list_status_waitting_disable_t':'list_status_waitting_t'):
       room.state===2?'list_status_pairing_t':'list_status_running_t'};
@@ -227,62 +228,42 @@ export function updateNativeHall(ui){
   ui.hallPrev.disabled=busy||ui.hallPage===0;ui.hallNext.disabled=busy||ui.hallPage+1>=pages;setText(ui.hallPageLabel,`Trang ${ui.hallPage+1}/${pages}`);
   ui.hallList.replaceChildren(...p.rooms.slice(ui.hallPage*8,ui.hallPage*8+8).map(room=>{
     const view=hallRoomAppearance(room),row=element('article',null,'m84-hall-row');row.dataset.roomId=String(room.roomId);row.append(art(ui,view.background));
-    for(const [text,x,w] of [[room.roomId,3,110],[room.name||'',144,171],[room.roomType===1?'Tự do':room.roomType===2?'So tài':'',323,60],
+    for(const [text,x,w] of [[room.roomId,3,110],[room.name||'',144,171],[room.roomType===3?'Ngẫu nhiên':room.roomType===1?'Tự do':room.roomType===2?'So tài':'',323,60],
       [mapName(room.mapId),391,120],[`${room.playerCount}/${room.maxPlayers}`,523,60]]){
       const node=label(text,x,3,w,22,'m84-hall-cell');node.title=String(text);row.append(node);
     }
+    if(room.locked)row.append(label('🔒',115,3,24,22,'m817-room-lock'));
     const status=get(ui,view.status);row.append(art(ui,view.status,385.5+259-status.width/2,2));
-    const join=button(ui,'roomlist_btn_join_t','Gia nhập đội '+room.roomId,()=>ui.run(()=>ui.client.joinRoom(room.roomId)),719,2,{testId:'m8-join-'+room.roomId});
+    const join=button(ui,'roomlist_btn_join_t','Gia nhập đội '+room.roomId,()=>room.locked?showRoomAccess(ui,{code:String(room.roomId)}):ui.run(()=>ui.client.joinRoom(room.roomId)),719,2,{testId:'m8-join-'+room.roomId});
     join.disabled=busy||queued||!view.joinable;row.append(join);return row;
   }));
 }
-export function showFindRoom(ui){
-  if(ui.findShade||ui.state.play.busy||ui.state.multiplayer?.queue.active)return;
-  const generation=ui.client.generation,accountId=ui.state.accountId,token=ui.screenToken;
-  const shade=at(element('div',null,'m81-create-shade'),0,0,1018,618);ui.findShade=shade;
-  for(const child of ui.content.children)child.inert=true;
-  const close=()=>{if(ui.state.play.busy)return;shade.remove();ui.findShade=null;for(const child of ui.content.children)child.inert=false;ui.findButton.focus();};
-  const panel=createNativePanel({assets:{...ui.assets.ui.assets,...ui.assets.panels.assets},kind:'box1',state:'CONFIRM',width:358,height:258,
-    close:{asset:'public.close',x:319,y:15,label:'Đóng'},onClose:close});
-  shade.setAttribute('role','dialog');shade.setAttribute('aria-modal','true');shade.setAttribute('aria-label','Tìm đội');shade.append(at(panel.root,330,180,358,258));
-  const input=at(textInput('',{maxLength:6,placeholder:'Mã phòng 6 chữ số'}),74,82,210,35);input.inputMode='numeric';input.setAttribute('aria-label','Mã phòng');input.dataset.testid='m84-find-room-id';
-  panel.content.append(label('Nhập mã phòng',74,55,210,23,'m84-flow-centered'),input);
-  const status=label('Vào chỗ trống hoặc thay một bot. Mỗi phe tối đa 5 người.',34,125,290,60,'m84-find-status');status.setAttribute('role','status');panel.content.append(status);
-  const confirm=button(ui,'button_window_green','Tìm và gia nhập',()=>ui.run(async()=>{
-    const code=input.value.trim();if(!/^[0-9]{6}$/.test(code)){setText(status,'Nhập mã phòng gồm 6 chữ số.');return;}
-    confirm.disabled=true;
-    try{
-      if(ui.findShade!==shade||ui.screenToken!==token||ui.client.generation!==generation||ui.state.accountId!==accountId||ui.state.play.phase!=='lobby')return;
-      await ui.client.joinRoomCode(code);
-    }catch(error){if(ui.findShade===shade)setText(status,error.message);throw error;
-    }finally{if(ui.findShade===shade)confirm.disabled=false;}
-  }),119,206,{icon:'title_confirm_green_t',testId:'m84-find-room-confirm'});
-  panel.content.append(confirm);shade.addEventListener('keydown',event=>{if(event.key==='Escape'){event.stopPropagation();close();}else if(event.key==='Enter'&&!confirm.disabled){event.preventDefault();confirm.click();}});
-  ui.content.append(shade);input.focus();
-}
+export function showFindRoom(ui){return showRoomAccess(ui);}
 function createRoomCard(ui,person,slot,camp,selfCamp,seat=null){
-  const managed=sharedWaitingRoom(ui.state),host=managed?.owner_id===ui.state.accountId,mutations=[];
-  const root=at(element('article',null,'m84-room-card'),NATIVE_ROOM_LAYOUT.columns[slot],NATIVE_ROOM_LAYOUT.rows[camp-1],158,159);
+  const managed=sharedWaitingRoom(ui.state),random=managed?.kind==='random',host=managed?.owner_id===ui.state.accountId,mutations=[];
+  const root=at(element('article',null,'m84-room-card'),NATIVE_ROOM_LAYOUT.columns[slot],NATIVE_ROOM_LAYOUT.rows[camp-1],158,random?318:159);
   root.dataset.camp=String(camp);root.dataset.slot=String(slot);root.dataset.accountId=person?String(person.accountId):'';
   if(seat){root.dataset.serverSlot=String(seat.slot);root.dataset.kind=seat.kind;}
   root.append(art(ui,camp===selfCamp?'pvp5v5_playerbox_blueteam':'pvp5v5_playerbox_redteam'),art(ui,'pvp5v5_playerbox'));
+  if(random){root.classList.add('m817-random-card');for(const frame of root.children)frame.style.height='318px';}
   if(!person){
-    const a=get(ui,'avatar_card_waitplayer_t');root.append(art(ui,'avatar_card_waitplayer_t',(158-a.width)/2,(159-a.height)/2));root.setAttribute('aria-label',`Phe ${camp} · Vị trí trống`);
-    if(host){const add=button(ui,'button_2_s_blue','Thêm bot phe '+camp,roomAction(ui,managed.room_id,()=>ui.client.addRoomBot(camp)),35,120,{testId:`room-add-bot-${seat.slot}`});
+    const a=get(ui,'avatar_card_waitplayer_t');root.append(art(ui,'avatar_card_waitplayer_t',(158-a.width)/2,((random?318:159)-a.height)/2));root.setAttribute('aria-label',`Phe ${camp} · Vị trí trống`);
+    if(host&&!random){const add=button(ui,'button_2_s_blue','Thêm bot phe '+camp,roomAction(ui,managed.room_id,()=>ui.client.addRoomBot(camp)),35,120,{testId:`room-add-bot-${seat.slot}`});
       add.append(element('span','+ Thêm bot','m81337-card-caption'));root.append(add);mutations.push(add);}
     return {root,mutations};
   }
   const own=person.accountId===ui.state.accountId,master=person.accountId===(managed?.owner_id||ui.state.flow.creatorAccountId);
-  if(own)root.append(art(ui,'pvp5v5_playerbox_myself'));
+  if(own&&!random)root.append(art(ui,'pvp5v5_playerbox_myself'));
   // The ten-slot room uses 158x159 native cards. The /small/300 art is
   // 255x288 (larger than this compact layout), so it must not replace this compact frame.
   // Retain the equipped ornament in the sidebar, profile and loading card.
   // CHAR_BRIEF.level is the character level. AvatarView takes tankLevel.
   const tank={...person,level:person.tankLevel||1};
-  const portrait=ui.assets.portraitForTank(tank,{size:100});root.append(at(portrait,29,51,100,100));
-  const namePresentation=roomNamePresentation(person,ui.assets,{compact:true});
-  root.append(art(ui,'avatar_card_name',13,39),
-    styleRoomPlayerName(label(person.name||'',...namePresentation.name,'m84-room-player-name'),namePresentation),levelBadge(ui,person.level,5,65));
+  const portrait=ui.assets.portraitForTank(tank,{size:random?140:100});root.append(random?at(portrait,9,145,140,140):at(portrait,29,51,100,100));
+  if(random){const head=ui.assets.get(ui.assets.chrome?.avatars?.[String(person.avatarId)]);if(head)root.append(at(assetImage(head,person.name),13,42,50,50));}
+  const namePresentation=roomNamePresentation(person,ui.assets,{compact:!random});
+  root.append(art(ui,'avatar_card_name',13,random?99:39),
+    styleRoomPlayerName(label(person.name||'',...namePresentation.name,'m84-room-player-name'),namePresentation),levelBadge(ui,person.level,random?78:5,random?42:65));
   if(namePresentation.vipAsset)root.append(at(assetImage(namePresentation.vipAsset,
     `${namePresentation.vipLevel>=100?'Super VIP':'VIP'} ${namePresentation.vipLevel%100}`,
     'm8-art m81331-room-vip'),...namePresentation.vip));
@@ -293,7 +274,7 @@ function createRoomCard(ui,person,slot,camp,selfCamp,seat=null){
       const remove=button(ui,'avatar_card_button_s',seat.kind==='bot'?'Xóa bot':'Mời '+person.name+' rời phòng',
         roomAction(ui,managed.room_id,()=>ui.client.removeRoomSeat(seat.slot,seat.account_id)),120,12,{icon:'avatar_card_ico_quit_s',testId:`room-remove-${seat.slot}`});
       root.append(remove);mutations.push(remove);
-      if(seat.kind==='human'){
+      if(seat.kind==='human'&&!random){
         const move=button(ui,'button_2_s_blue','Chuyển '+person.name+' sang phe '+(3-camp),
           roomAction(ui,managed.room_id,()=>ui.client.moveRoomPlayer(person.accountId,3-camp)),49,12,{width:64,height:24,testId:`room-move-${seat.account_id}`});
         move.append(element('span','Đổi phe','m81337-card-caption'));root.append(move);mutations.push(move);
@@ -306,13 +287,13 @@ function createRoomCard(ui,person,slot,camp,selfCamp,seat=null){
     }
   }
   root.append(info);
-  const ready=art(ui,'ready_s_t',19,114),owner=art(ui,'roommaster_t',19,119);root.append(ready,owner);
+  const ready=art(ui,'ready_s_t',19,random?270:114),owner=art(ui,'roommaster_t',19,random?276:119);root.append(ready,owner);
   if(!managed){
     const hand=button(ui,'button_interact','Tương tác',null,121,97);hand.setAttribute('aria-disabled','true');hand.title='Chưa có dữ liệu tương tác';root.append(hand);
     if(ui.state.flow.creatorAccountId===ui.state.accountId&&!own){const host=button(ui,'button_host','Chuyển chủ phòng',null,121,67);host.setAttribute('aria-disabled','true');root.append(host);}
   }
   if(seat?.kind==='bot')root.append(label(botAIName(managed.bot_ai_camps[String(camp)]),9,137,83,18,'m81337-room-bot-label'));
-  const ping=label('',95,137,58,18,'m84-room-ping');root.append(ping);
+  const ping=label('',95,random?296:137,58,18,'m84-room-ping');root.append(ping);
   return {root,person,portrait,ready,owner,ping,own,master,mutations};
 }
 export function buildNativeRoom(ui){
@@ -320,12 +301,16 @@ export function buildNativeRoom(ui){
   ui.roomClose=ui.imageButton('public.close','Rời phòng',()=>ui.run(()=>ui.client.leaveRoom()),978,15,{width:24,height:24,testId:'m81-room-close'});ui.content.append(ui.roomClose);
   ui.roomTitle=label('',425,22,168,24,'m84-room-title');ui.roomId=label('',103,55,76,22);
   ui.content.append(ui.roomTitle,art(ui,'title_teamnumber_t',35,54),art(ui,'label40x20',92,53),ui.roomId);
+  ui.roomPassword=button(ui,'button_2_blue','Mật khẩu phòng',()=>showRoomAccess(ui,{edit:true}),545,49,{testId:'room-password'});ui.roomPassword.append(label('Mật mã',0,2,96,24,'m84-flow-centered'));ui.content.append(ui.roomPassword);
   ui.roomPolicies=createRoomPolicies(ui);ui.roomCount=label('',197,55,220,22,'m81337-room-count');
   ui.content.append(ui.roomPolicies.root,ui.roomCount);
   ui.roomCards=at(element('section',null,'m84-room-roster'),0,0,808,399);ui.roomCards.setAttribute('aria-label','Đội hình hai phe');ui.content.append(ui.roomCards);
   ui.roomMap=at(assetImage(ui.assets.m3.maps[String(ui.state?.flow?.mapId)]?.preview,mapName(ui.state?.flow?.mapId)),509,433,168,100);ui.content.append(ui.roomMap,art(ui,'startgame_background_t',498,424));
+  ui.randomMap=label('BẢN ĐỒ NGẪU NHIÊN',509,433,168,100,'m817-random-map');ui.content.append(ui.randomMap);
+  ui.randomCancel=button(ui,'stoppair_button_t','Hủy ghép ngẫu nhiên',()=>ui.run(()=>ui.client.cancelRandomRoom()),688,440,{testId:'room-random-cancel'});ui.content.append(ui.randomCancel);
+  ui.randomStatus=label('',485,404,306,24,'m817-random-status');ui.content.append(ui.randomStatus);
   ui.readyButton=button(ui,'ready_button_t','Sẵn sàng',()=>ui.run(()=>{const self=ui.state.flow.roster.find(c=>c.accountId===ui.state.accountId);return ui.client.setReady(!self?.ready);}),688,440,{testId:'m8-ready'});
-  ui.startButton=button(ui,'startgame_button_t','Vào game',()=>ui.run(()=>ui.client.startMatch()),688,440,{testId:'m8-start'});
+  ui.startButton=button(ui,'startgame_button_t','Vào game',()=>ui.run(()=>sharedWaitingRoom(ui.state)?.kind==='random'?ui.client.queueRandomRoom():ui.client.startMatch()),688,440,{testId:'m8-start'});
   ui.ownerCancel=button(ui,'button_2_s_blue','Hủy sẵn sàng',()=>ui.run(()=>ui.client.setReady(false)),496,405,{testId:'m81-owner-cancel-ready'});
   ui.ownerCancel.append(label('Hủy sẵn sàng',0,2,86,22,'m84-cancel-label'));
   ui.changeCamp=button(ui,'button_2_blue','Đổi phe',()=>ui.run(()=>ui.client.changeRoomCamp()),595,404,{icon:'b2_changeteam_t',testId:'m82-change-camp'});
@@ -335,19 +320,24 @@ export function updateNativeRoom(ui){
   const s=ui.state,managed=sharedWaitingRoom(s),roster=managed?managed.seats.map(row=>roomPerson(s,row)).filter(Boolean):s.flow.roster;
   const self=roster.find(c=>c.accountId===s.accountId),selfCamp=self?.camp||1;
   const busy=!!s.play.busy||s.phase!=='ready',owner=(managed?.owner_id||s.flow.creatorAccountId)===s.accountId;
-  setText(ui.roomTitle,mapName(s.flow.mapId));setText(ui.roomId,String(s.play.room?.roomId||s.flow.roomId||''));
-  ui.roomPolicies?.update();setText(ui.roomCount,managed?`${managed.human_count} người · ${managed.bot_count} bot`:'');
-  ui.roomSidebar?.update();ui.changeCamp.disabled=busy||!isPKMap(s.flow.mapId);
+  const random=managed?.kind==='random',matching=!!managed?.matching;
+  setText(ui.roomTitle,random?'Bản đồ ngẫu nhiên':mapName(s.flow.mapId));setText(ui.roomId,String(s.play.room?.roomId||s.flow.roomId||''));
+  ui.roomPolicies?.update();ui.randomMap.hidden=!random;ui.roomMap.hidden=random;ui.randomStatus.hidden=!random;ui.randomCancel.hidden=!random||!matching||!owner;ui.randomCancel.disabled=busy;
+  setText(ui.randomStatus,matching?'Đang tìm đội đối thủ cùng số người…':'Đội ngẫu nhiên · tối đa 5 người');
+  ui.roomPassword.hidden=!managed;ui.roomPassword.disabled=busy||!owner||matching;ui.roomPassword.style.left=(random?650:545)+'px';
+  ui.roomPassword.setAttribute('aria-label',managed?.locked?'Đổi hoặc bỏ mật khẩu phòng':'Đặt mật khẩu phòng');ui.roomPassword.lastChild.textContent=managed?.locked?'🔒 Mật mã':'Mật mã';setText(ui.roomCount,managed?(random?`${managed.human_count}/5 người`:`${managed.human_count} người · ${managed.bot_count} bot`):'');
+  ui.roomSidebar?.update();ui.changeCamp.hidden=random;ui.changeCamp.disabled=busy||!isPKMap(s.flow.mapId);
   const preview=ui.assets.m3.maps[String(s.flow.mapId)]?.preview;
   if(preview&&ui.roomMap.getAttribute('src')!==preview.url)ui.roomMap.src=preview.url;
   ui.roomMap.alt=mapName(s.flow.mapId);
-  for(const camp of [1,2])for(let slot=0;slot<5;slot++){
+  for(const [key,card] of ui.nativeRoomCards){if(random&&key.startsWith('2:')){card.root.remove();ui.nativeRoomCards.delete(key);}}
+  for(const camp of (random?[1]:[1,2]))for(let slot=0;slot<5;slot++){
     const seat=managed?.seats.find(row=>row.slot===(camp-1)*5+slot);
     const person=managed?roomPerson(s,seat):roster.filter(c=>c.camp===camp)[slot],key=camp+':'+slot;
     // Readiness, latency and busy changes must not detach a running timeline.
     const appearance=JSON.stringify([person?.accountId,person?.name,person?.level,person?.tankId,person?.tankLevel,
       person?.externalId,person?.haloId,person?.decorateId,person?.vipLevel,selfCamp,s.flow.creatorAccountId,
-      managed?.room_id,managed?.owner_id,seat?.kind,managed?.bot_ai_camps[String(camp)]]);
+      managed?.room_id,managed?.kind,managed?.owner_id,seat?.kind,managed?.bot_ai_camps[String(camp)]]);
     let card=ui.nativeRoomCards.get(key);
     if(!card||card.appearance!==appearance){
       const next=createRoomCard(ui,person,slot,camp,selfCamp,seat);next.appearance=appearance;
@@ -356,13 +346,14 @@ export function updateNativeRoom(ui){
     }
     if(person){card.ready.hidden=card.master||!person.ready;card.owner.hidden=!card.master;
       card.ping.hidden=!card.own||!Number.isFinite(s.latencyMs);setText(card.ping,card.ping.hidden?'':`${s.latencyMs}ms`);}
-    for(const control of card.mutations||[])control.disabled=busy;
+    for(const control of card.mutations||[])control.disabled=busy||matching;
   }
   ui.roomCards.dataset.camp=String(selfCamp);
   const ready=get(ui,self?.ready?'cancelready_button_t':'ready_button_t');ui.readyButton.firstChild.src=ready.url;
   ui.readyButton.setAttribute('aria-label',self?.ready?'Hủy sẵn sàng':'Sẵn sàng');
-  ui.readyButton.hidden=owner&&!!self?.ready;ui.startButton.hidden=!owner||!self?.ready;
-  ui.ownerCancel.hidden=!owner||!self?.ready;ui.ownerCancel.disabled=busy;
-  ui.roomClose.disabled=busy;ui.readyButton.disabled=busy;ui.startButton.disabled=busy||!self?.ready||!owner||!!managed&&!roomCanStart(managed);
-  ui.startButton.title=managed&&!roomCanStart(managed)?'Mỗi phe cần có người hoặc bot; mọi người chơi cần sẵn sàng.':'Bắt đầu chọn tank';
+  ui.readyButton.hidden=matching||owner&&!!self?.ready;ui.startButton.hidden=matching||!owner||!self?.ready;
+  ui.ownerCancel.hidden=random||!owner||!self?.ready;ui.ownerCancel.disabled=busy;
+  ui.roomClose.disabled=busy;ui.readyButton.disabled=busy;ui.startButton.disabled=busy||!self?.ready||!owner||!!managed&&(random?!managed.seats.filter(row=>row.kind==='human').every(row=>row.ready&&row.connected):!roomCanStart(managed));
+  ui.startButton.setAttribute('aria-label',random?'Ghép đối thủ ngẫu nhiên':'Vào game');
+  ui.startButton.title=random?'Tìm đội cùng số người và chọn bản đồ ngẫu nhiên':managed&&!roomCanStart(managed)?'Mỗi phe cần có người hoặc bot; mọi người chơi cần sẵn sàng.':'Bắt đầu chọn tank';
 }

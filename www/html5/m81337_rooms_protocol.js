@@ -4,7 +4,7 @@ import {Reader,Writer} from './protocol.js';
 import {encodeFrame} from './sixcube.js';
 
 export const ROOMS_REQUEST=60006,ROOMS_REPLY=60007;
-export const ROOM_ACTIONS=Object.freeze(['status','subscribe','list','join','invite','accept','decline',
+export const ROOM_ACTIONS=Object.freeze(['status','subscribe','list','create','password','random_queue','random_cancel','join','invite','accept','decline',
   'team','kick','remove_bot','add_bot','bot_policy','ready','leave','rank_queue','rank_cancel']);
 const object=value=>value!==null&&typeof value==='object'&&!Array.isArray(value);
 const integer=(value,max=Number.MAX_SAFE_INTEGER)=>Number.isSafeInteger(value)&&value>=0&&value<=max;
@@ -20,7 +20,12 @@ function need(ok,message='Dữ liệu phòng chơi từ máy chủ không hợp 
 export function encodeRoomsRequest(action,request_id,values={}){
   need(ROOM_ACTIONS.includes(action)&&requestId(request_id)&&object(values),'Yêu cầu phòng chơi không hợp lệ.');
   const data={v:1,request_id,action};
-  if(action==='join'){
+  if(['create','join','password','accept'].includes(action)&&values.password!==undefined){
+    need(typeof values.password==='string'&&values.password.length<=16&&!/[\s\x00-\x20\x7f]/u.test(values.password),'Mật khẩu phòng cần 1–16 ký tự, không có khoảng trắng.');data.password=values.password;
+  }
+  if(action==='create'){need(['free','random'].includes(values.kind));data.kind=values.kind;}
+  else if(action==='password'){need(integer(values.revision)&&typeof values.password==='string');data.revision=values.revision;}
+  else if(action==='join'){
     const value=String(values.code??'').trim();need(code(value),'Nhập mã phòng gồm 6 chữ số.');data.code=value;
     if(values.camp!==undefined){need(camp(values.camp));data.camp=values.camp;}
   }else if(action==='invite'){
@@ -57,6 +62,8 @@ function validRoom(room){
       ||!id(room.owner_id)||!integer(room.revision)||!['waiting','selecting','battle'].includes(room.phase)
       ||typeof room.ranked!=='boolean'||!integer(room.map_id,0xffffffff)||!integer(room.room_type,255)
       ||!(integer(room.mode,0xffffffff)||text(room.mode,64))||!text(room.name,128)
+      ||room.kind!==undefined&&!['free','random','random_match'].includes(room.kind)
+      ||room.locked!==undefined&&typeof room.locked!=='boolean'||room.matching!==undefined&&typeof room.matching!=='boolean'
       ||!object(room.bot_ai_camps)||!ai(room.bot_ai_camps['1'])||!ai(room.bot_ai_camps['2'])
       ||!Array.isArray(room.seats)||room.seats.length!==10||!room.seats.every(validSeat)
       ||new Set(room.seats.map(row=>row.slot)).size!==10

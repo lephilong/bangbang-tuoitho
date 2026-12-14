@@ -3,7 +3,7 @@ import {ROOMS_REQUEST,encodeRoomsRequest,createRoomsState,applyRoomsReply,roomSe
 
 const allPhases=['lobby','room','selecting','loading','scene'];
 const actionsPhases=action=>['status','subscribe','list'].includes(action)?allPhases
-  :['join','accept','rank_queue','rank_cancel'].includes(action)?['lobby']
+  :['create','join','accept','rank_queue','rank_cancel'].includes(action)?['lobby']
     :action==='decline'?['lobby','room']:['room'];
 
 /** Shared-room metadata and commands. Only native packets move play.phase. */
@@ -50,7 +50,7 @@ export class M81337Connection extends M81332Connection{
       if(generation!==this.generation||accountId!==this.state.accountId)return null;
       if(packet.type==='systemError')throw new Error(packet.params?.join('\n')||'Máy chủ từ chối thao tác phòng.');
       if(!packet.rooms.ok){const error=new Error(packet.rooms.error.message);error.code=packet.rooms.error.code;throw error;}
-      if(['join','accept'].includes(action)&&packet.rooms.room){
+      if(['create','join','accept'].includes(action)&&packet.rooms.room){
         const roomId=packet.rooms.room.room_id;
         await gate.until(history=>history.find(p=>p.sequence>after&&p.type==='roomEntered'&&p.roomId===roomId),
           'xác nhận vào phòng từ máy chủ');
@@ -67,10 +67,10 @@ export class M81337Connection extends M81332Connection{
   }
   async ensureRoomSupport(){if(!this.state.multiplayer.received)await this.roomCommand('status');}
   requireNoRankQueue(){if(this.state.multiplayer.queue.active)throw new Error('Hủy tìm trận rank trước khi vào phòng thường.');}
-  async createRoom(){this.requireNoRankQueue();await this.ensureRoomSupport();return super.createRoom();}
+  async createRoom({kind='free',password=''}={}){this.requireNoRankQueue();await this.ensureRoomSupport();if(this.state.play.setup?.mode==='test_desert'&&kind==='free'){if(password)throw new Error('Luyện tập riêng không dùng mật khẩu.');return super.createRoom();}return this.roomCommand('create',{kind,password});}
   async quickJoinRoom(){this.requireNoRankQueue();await this.ensureRoomSupport();return super.quickJoinRoom();}
-  async joinRoom(roomId){this.requireNoRankQueue();await this.ensureRoomSupport();return super.joinRoom(roomId);}
-  async joinRoomCode(code,camp){this.requireNoRankQueue();await this.ensureRoomSupport();return this.roomCommand('join',{code,...(camp==null?{}:{camp})});}
+  async joinRoom(roomId,password=''){return this.joinRoomCode(String(roomId),undefined,password);}
+  async joinRoomCode(code,camp,password=''){this.requireNoRankQueue();await this.ensureRoomSupport();return this.roomCommand('join',{code,password,...(camp==null?{}:{camp})});}
   setReady(ready){return isManagedWaitingRoom(this.state.multiplayer,this.state.play)?this.roomCommand('ready',{ready:!!ready}):super.setReady(ready);}
   async leaveRoom(){
     if(!isManagedWaitingRoom(this.state.multiplayer,this.state.play))return super.leaveRoom();
@@ -99,7 +99,10 @@ export class M81337Connection extends M81332Connection{
   }
   setRoomBotAI(camp,bot_ai){const room=this.currentManagedRoom();return this.roomCommand('bot_policy',{camp,bot_ai,revision:room.revision});}
   inviteRoomPlayer(account_id,camp){this.currentManagedRoom();return this.roomCommand('invite',{account_id,camp});}
-  acceptRoomInvitation(invite_id){this.requireNoRankQueue();return this.roomCommand('accept',{invite_id});}
+  acceptRoomInvitation(invite_id,password=''){this.requireNoRankQueue();return this.roomCommand('accept',{invite_id,password});}
+  setRoomPassword(password){const room=this.currentManagedRoom();return this.roomCommand('password',{password,revision:room.revision});}
+  queueRandomRoom(){this.currentManagedRoom();return this.roomCommand('random_queue');}
+  cancelRandomRoom(){this.currentManagedRoom();return this.roomCommand('random_cancel');}
   declineRoomInvitation(invite_id){return this.roomCommand('decline',{invite_id});}
   async startRanked(){await this.ensureRoomSupport();return this.roomCommand('rank_queue');}
   cancelRanked(){return this.roomCommand('rank_cancel');}

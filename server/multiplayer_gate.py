@@ -148,7 +148,7 @@ class MultiplayerGate:
         config = deepcopy(room['config'])
         config.update(room_id=room['room_id'], camp=member['camp'], ready=int(seat['ready']),
                       owner_id=room['owner_id'], multiplayer=True, state=int(room['phase'] != 'waiting'),
-                      max_num=10, min_num=2, ob_num=0)
+                      max_num=room['config'].get('max_num', 10), min_num=2, ob_num=0)
         self.state.update(room=config, bots=deepcopy(room['bots']),
                           multiplayer_room_id=room['room_id'], multiplayer_object_id=member['object_id'])
         self.room_id = room['room_id']
@@ -184,7 +184,7 @@ class MultiplayerGate:
         _, rcbs = self._briefs(room)
         r = self.state['room']
         self.conn.sendall(self.wire.make_enter_room_ok(room_id=room['room_id'], create_id=room['owner_id'],
-            max_num=10, min_num=2, ob_num=0, name=r['name'], room_type=r['room_type'], mode=r['mode'],
+            max_num=r.get('max_num', 10), min_num=2, ob_num=0, name=r['name'], room_type=r['room_type'], mode=r['mode'],
             char_vec=rcbs, room_config=self.wire.serialize_room_config(r['map_id'])))
         self.room_revision = room['revision']
 
@@ -278,7 +278,7 @@ class MultiplayerGate:
         self.started_room = room['room_id']
         self.conn.settimeout(.004)
 
-    def _create(self, payload=None):
+    def _prepare_casual(self):
         self._refresh_profile()
         setup = bot_setup.load_setup(self.db)
         if setup['mode'].startswith('test'):
@@ -287,11 +287,19 @@ class MultiplayerGate:
         s['battle'] = None
         s['room'] = dict(room_id=0, camp=1, ready=1, room_type=2, map_id=19, mode=3, state=0)
         bot_setup.configure_room(s, self.db, setup=setup)
+        return s
+
+    def _create(self, payload=None):
+        s = self._prepare_casual()
+        if not s:return False
+        password = ''
         if payload is not None:
+            number = struct.unpack_from('<I', payload, 6)[0]
+            password = str(number) if number else ''
             name, _ = self.wire.characters.read_string(payload, 10)
             if name.strip():
                 s['room']['name'] = name.strip()[:80]
-        self.hub.create(self.profile, self.generation, s['room'], s['bots'])
+        self.hub.create(self.profile, self.generation, s['room'], s['bots'], password=password)
         return True
 
     def _solo_pve_room_change(self, payload):
@@ -550,7 +558,15 @@ class MultiplayerGate:
                         self.state.update(ranked_matches.brief(opened, self.profile))
                 self._refresh_profile(freeze=request['action'] == 'rank_queue')
                 bot = self._add_bot(request) if request['action'] == 'add_bot' else None
-                reply = self.hub.command(self.profile, self.generation, request, bot=bot)
+                prepared = None
+                if request['action'] == 'create':
+                    if request.get('kind') == 'random':
+                        prepared = dict(room=dict(map_id=19,mode=3,room_type=3,camp=1),bots=[])
+                    else:
+                        prepared = self._prepare_casual()
+                        if not prepared:raise ValueError('Phòng luyện tập dùng lối vào luyện tập riêng.')
+                reply = self.hub.command(self.profile, self.generation, request, bot=bot,
+                    config=prepared['room'] if prepared else None,bots=prepared['bots'] if prepared else None)
                 self._send([(REPLY, encode_reply(reply))])
                 self.poll(force=True)
             except (ValueError, KeyError) as exc:
@@ -569,7 +585,7 @@ class MultiplayerGate:
         try:
             if mid == 607:
                 rooms = [self.wire.serialize_room_info(room_id=r['room_id'], num=r['human_count'],
-                    max_num=10, map_id=r['map_id'], mode=r['mode'], state=0, is_validate=1,
+                    max_num=r['capacity'], map_id=0 if r['kind']=='random' else r['map_id'], mode=r['mode'], state=2 if r['matching'] else 0, is_validate=1, password=int(r['locked']),
                     room_type=r['room_type'], name=r['name']) for r in self.hub.list_rooms()]
                 self.conn.sendall(self.wire.make_hall_display_list(rooms=rooms))
                 return True
@@ -598,9 +614,9 @@ class MultiplayerGate:
                     raise ValueError('Yêu cầu vào phòng không hợp lệ.')
                 code = struct.unpack_from('<I', payload)[0]
                 if code:
-                    self.hub.join(self.profile, self.generation, str(code))
+                    self.hub.join(self.profile, self.generation, str(code), password=str(struct.unpack_from('<I', payload, 10)[0]) if struct.unpack_from('<I', payload, 10)[0] else '')
                 else:
-                    eligible = [r for r in self.hub.list_rooms() if r['human_count'] < 10]
+                    eligible = [r for r in self.hub.list_rooms() if r['human_count'] < r['capacity'] and not r['locked'] and not r['matching']]
                     joined = False
                     for candidate in eligible:
                         try:
@@ -620,7 +636,8 @@ class MultiplayerGate:
                     self._refresh_profile(freeze=True)
                     self.hub.enqueue_rank(self.profile, self.generation)
                 elif room:
-                    self.hub.begin_selection(self.profile, self.generation)
+                    if room['config'].get('random_team'):self.hub.random_queue(self.profile, self.generation)
+                    else:self.hub.begin_selection(self.profile, self.generation)
                 elif self.state.get('room'):
                     return False
                 else:
@@ -640,7 +657,8 @@ class MultiplayerGate:
                 if op == 1:
                     self._leave(forfeit=bool(self.started_room))
                 elif op == 24:
-                    self.hub.begin_selection(self.profile, self.generation)
+                    if room['config'].get('random_team'):self.hub.random_queue(self.profile, self.generation)
+                    else:self.hub.begin_selection(self.profile, self.generation)
                 else:
                     values = dict(v=1, request_id=uuid.uuid4().hex)
                     if op in (2, 3):

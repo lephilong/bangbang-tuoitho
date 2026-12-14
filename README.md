@@ -176,3 +176,26 @@ Trang xem thử thêm Tạo phòng/Phòng chờ PvP với dữ liệu cục bộ
 1280×800, 1366×768, 1000×600, 844×390, 508×848 và 390×844; cùng các thao tác
 chuyển chế độ, gửi cấu hình, sẵn sàng/hủy và đổi AI bot. Chưa thay thế kiểm
 thử một trận PvP nhiều người đầy đủ.
+
+## Ghép ngẫu nhiên và mật khẩu phòng (14/12/2026)
+
+Chế độ Ngẫu nhiên tạo đội 1–5 người cùng phe. Chủ đội bấm Vào game khi mọi
+thành viên sẵn sàng để ghép một đội khác có cùng số người; có thể hủy tìm.
+Máy chủ ghép hai đội dưới cùng khóa quản lý thành viên, chọn ngẫu nhiên một
+trong mười bản đồ PK đã hỗ trợ rồi chuyển cả hai đội vào bước chọn tank chung.
+Không dùng hàng chờ rank, không thay người bằng bot và không cộng/trừ điểm rank.
+Nếu chưa có đội phù hợp, phòng tiếp tục chờ đến khi chủ đội hủy hoặc thành viên
+rời phòng/mất kết nối. Thay đổi đội hình sẽ hủy lượt tìm hiện tại.
+
+Mật khẩu áp dụng lúc tạo phòng tự do/ngẫu nhiên, gia nhập bằng danh sách hoặc
+mã, và chấp nhận lời mời. Chủ phòng có thể đặt/đổi/bỏ mật khẩu ở phòng chờ.
+Mật khẩu có 1–16 ký tự không có khoảng trắng; để trống khi sửa sẽ mở khóa phòng.
+Máy chủ giữ bản băm PBKDF2 với salt ngẫu nhiên trong bộ nhớ; dữ liệu công khai
+chỉ có cờ khóa, không chứa mật khẩu hay hash. Năm lần nhập sai trong 30 giây sẽ
+tạm chặn thử tiếp. Lối vào native cũ cũng kiểm tra mật khẩu; gia nhập nhanh bỏ
+qua phòng khóa/đang ghép. Phòng luyện tập riêng vẫn dùng luồng hiện tại.
+
+```bash
+python -m unittest discover -s tests -q
+node --test tests/random_room_protocol.mjs tests/garage_shop_layout.mjs tests/lobby_hud_layout.mjs
+```

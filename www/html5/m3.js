@@ -77,7 +77,7 @@ export class M3Connection extends LobbyConnection {
         // this connection's explicit C607, and require its exact current shape.
         if (this.hallAfter == null || packet.sequence <= this.hallAfter) break;
         if (packet.trailingBytes) throw new Error('S1724 mới có phần đuôi chưa xác minh.');
-        p.rooms = packet.rooms.map(({password, ...room}) => room);
+        p.rooms = packet.rooms.map(({password, ...room}) => ({...room,locked:!!password}));
         p.hallReceived = true;
         this.hallAfter = null;
         break;

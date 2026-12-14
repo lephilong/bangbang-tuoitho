@@ -1,4 +1,4 @@
-import {element,actionButton,assetImage,selectInput,setText} from './m8_ui_helpers.js';
+import {element,actionButton,assetImage,selectInput,textInput,setText} from './m8_ui_helpers.js';
 import {isManagedWaitingRoom} from './m81337_rooms_protocol.js';
 import {ROOM_SIDEBAR_PLAYER_LAYOUT as SIDEBAR,roomOrnamentRect} from './m81330_room_layout.js';
 
@@ -7,7 +7,7 @@ export const botAIName=value=>value==='elite_v1'?'ProV3':'Bot gốc';
 export function sharedWaitingRoom(state){return isManagedWaitingRoom(state?.multiplayer,state?.play)?state.multiplayer.room:null;}
 export function roomCanStart(room){return !!room&&[1,2].every(camp=>room.seats.some(row=>row.camp===camp&&row.kind!=='empty'))
   &&room.seats.filter(row=>row.kind==='human').every(row=>row.ready&&row.connected);}
-export function campAcceptsHuman(room,camp){return !!room&&room.seats.some(row=>row.camp===camp&&row.kind!=='human');}
+export function campAcceptsHuman(room,camp){return !!room&&(!room.matching)&&(room.kind!=='random'||camp===1)&&room.seats.some(row=>row.camp===camp&&row.kind!=='human');}
 export function roomPerson(state,seat){
   if(!seat||seat.kind==='empty')return null;
   const native=state.flow.roster.find(row=>row.accountId===seat.account_id)||{};
@@ -91,7 +91,7 @@ export function createRoomsOnlineList(ui,list){
             {testId:'m84-sidebar-profile',className:'m81337-online-profile'}));
         }else if(owner&&!seat&&person.can_invite===true){
           const actions=at(element('div',null,'m81337-online-actions'),SIDEBAR.watch[0],SIDEBAR.watch[1],104,18);
-          for(const camp of [1,2]){
+          for(const camp of (room.kind==='random'?[1]:[1,2])){
             const title=`Mời ${character.name} vào phe ${camp}`;
             const invite=ui.imageButton('flow.button_2_s_blue',title,
               roomAction(ui,room.room_id,()=>ui.client.inviteRoomPlayer(person.account_id,camp)),(camp-1)*54,0,
@@ -123,7 +123,7 @@ export function createRoomPolicies(ui){
     label.append(element('span',`Bot phe ${camp}`),select);body.append(label);selectors.push({camp,select});
   }
   return {root,update(){
-    const room=sharedWaitingRoom(ui.state);root.hidden=!room;
+    const room=sharedWaitingRoom(ui.state);root.hidden=!room||room.kind==='random';
     for(const {camp,select} of selectors){
       select.value=room?.bot_ai_camps[String(camp)]||'legacy';
       select.disabled=uiBusy(ui)||!room||room.owner_id!==ui.state.accountId;
@@ -136,18 +136,19 @@ export function createRoomInvitationBanner(ui){
   const root=element('aside',null,'m81337-invitation');root.hidden=true;root.setAttribute('aria-label','Lời mời vào phòng');
   const title=element('strong','Lời mời chơi cùng'),message=element('p'),status=element('span',null,'m81337-invite-clock');
   const actions=element('div',null,'m81337-invite-actions');
-  let active=null,scope=null;
+  let active=null,scope=null,previousInvite=null;
+  const password=textInput('',{type:'password',maxLength:16,placeholder:'Mật khẩu phòng'});password.setAttribute('aria-label','Mật khẩu phòng được mời');password.autocomplete='off';password.className='m817-invite-password';
   const valid=(invite,renderScope)=>invite&&renderScope?.generation===ui.client.generation&&renderScope.accountId===ui.state?.accountId
     &&ui.state?.multiplayer.invites.some(row=>row.invite_id===invite.invite_id)
     &&invite.expires_at_ms>Date.now()+(ui.state.multiplayer.clockOffset||0);
-  const act=method=>()=>{const invite=active,renderScope=scope;return ui.run(()=>{if(valid(invite,renderScope))return ui.client[method](invite.invite_id);});};
+  const act=method=>()=>{const invite=active,renderScope=scope;return ui.run(()=>{if(valid(invite,renderScope))return ui.client[method](invite.invite_id,method==='acceptRoomInvitation'?password.value:undefined);});};
   const accept=actionButton('Vào phòng',act('acceptRoomInvitation'),{testId:'room-invite-accept'});
   const decline=actionButton('Từ chối',act('declineRoomInvitation'),{testId:'room-invite-decline'});
-  actions.append(accept,decline,status);root.append(title,message,actions);
+  actions.append(accept,decline,status);root.append(title,message,password,actions);
   return {root,update(){
     const state=ui.state,mp=state?.multiplayer,now=Date.now()+(mp?.clockOffset||0);
     const invites=(mp?.invites||[]).filter(row=>row.expires_at_ms>now);
-    active=invites[0]||null;scope={generation:ui.client.generation,accountId:state?.accountId};
+    active=invites[0]||null;if(active?.invite_id!==previousInvite){password.value='';previousInvite=active?.invite_id;}password.hidden=!active?.locked;scope={generation:ui.client.generation,accountId:state?.accountId};
     root.hidden=!active||state?.phase!=='ready'||!['lobby','room'].includes(state?.play.phase);
     if(root.hidden)return;
     setText(message,`${active.from_name} mời bạn vào phòng ${active.code} · Phe ${active.camp}.`);

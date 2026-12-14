@@ -16,6 +16,7 @@ import secrets
 import struct
 import threading
 import time
+from room_access import validate_password, password_record, password_matches
 
 REQUEST = 60006
 REPLY = 60007
@@ -30,15 +31,16 @@ POLICIES = ('legacy', 'elite_v1')
 _IDENTIFIER = re.compile(r'^[A-Za-z0-9_-]{1,64}$')
 _CODE = re.compile(r'^[0-9]{6}$')
 _FIELDS = {
-    'status': set(), 'subscribe': set(), 'online': set(), 'create': set(),
-    'join': {'code', 'camp'}, 'leave': set(), 'ready': {'ready'},
+    'status': set(), 'subscribe': set(), 'online': set(), 'list': set(), 'create': {'kind', 'password'},
+    'password': {'password', 'revision'}, 'random_queue': set(), 'random_cancel': set(),
+    'join': {'code', 'camp', 'password'}, 'leave': set(), 'ready': {'ready'},
     'team': {'camp', 'account_id', 'revision'},
     'kick': {'slot', 'expected_account_id', 'revision'},
     'remove_bot': {'slot', 'expected_account_id', 'revision'},
     'add_bot': {'camp', 'level', 'revision'},
     'bot_policy': {'camp', 'bot_ai', 'revision'},
     'invite': {'account_id', 'camp', 'revision'},
-    'accept': {'invite_id'}, 'decline': {'invite_id'},
+    'accept': {'invite_id', 'password'}, 'decline': {'invite_id'},
     'rank_queue': set(), 'rank_cancel': set(),
 }
 
@@ -78,6 +80,11 @@ def validate_request(value):
             or not _IDENTIFIER.fullmatch(value['request_id'])
             or set(value) - ({'v', 'request_id', 'action'} | _FIELDS[action])):
         raise ValueError('Invalid rooms-v1 envelope or fields')
+    if 'password' in value:validate_password(value['password'])
+    if action == 'password' and ('password' not in value or 'revision' not in value):
+        raise ValueError('Password and room revision are required')
+    if action == 'create' and value.get('kind', 'free') not in ('free', 'random'):
+        raise ValueError('Unknown room kind')
     if 'camp' in value and not _integer(value['camp'], 1, 2):
         raise ValueError('Camp must be 1 or 2')
     if 'account_id' in value and not _integer(value['account_id'], 1):
@@ -163,6 +170,7 @@ class RoomHub:
         self._membership = {}
         self._invites = {}
         self._queue = OrderedDict()
+        self._random_queue = OrderedDict()
         self._reservations = {}
         self._reserved = {}
         self._sequence = 0
@@ -221,6 +229,8 @@ class RoomHub:
                 self._emit(seat['account_id'], kind, room_id=room['room_id'], **data)
 
     def _changed(self, room, reason, actor_id=0, *, reset_ready=False):
+        if room.get('matching') and reason != 'random_queued':
+            self._random_queue.pop(room['room_id'], None);room['matching'] = False
         if reset_ready and room['phase'] == 'waiting':
             for seat in self._human_seats(room):
                 seat['ready'] = seat['account_id'] == room['owner_id']
@@ -236,6 +246,7 @@ class RoomHub:
     def _waiting(self, room, *, casual=False):
         _need(room['phase'] == 'waiting', 'room_started', 'Phòng đang chọn xe hoặc đang trong trận.')
         if casual:
+            _need(not room.get('matching'), 'random_matching', 'Hãy hủy ghép ngẫu nhiên trước khi đổi đội hình.')
             _need(not room['ranked'], 'ranked_locked', 'Đội hình đấu rank do server ghép.')
             _need(not room['config'].get('guild_war_id'), 'guild_war_locked', 'Đội hình Chiến Guild đã khóa.')
 
@@ -258,6 +269,9 @@ class RoomHub:
         return None
 
     def _join_slot(self, room, camp=None):
+        if room['config'].get('random_team'):
+            _need(camp in (None, 1), 'random_team_locked', 'Đội ngẫu nhiên chỉ có một phe, tối đa 5 người.')
+            camp = 1
         if camp is None:
             def weight(side):
                 seats = room['seats'][:5] if side == 1 else room['seats'][5:]
@@ -319,7 +333,8 @@ class RoomHub:
                       bot_ai_camps=policies, max_num=10, min_num=2, ob_num=0)
         return dict(room_id=code, code=str(code), owner_id=0, revision=1, phase='waiting',
                     ranked=bool(ranked), config=copied, seats=[None] * 10, locked=set(),
-                    selection_deadline=None, selection_id=None, start_claim=None, runtime_ids=None)
+                    selection_deadline=None, selection_id=None, start_claim=None, runtime_ids=None,
+                    access=None, matching=False)
 
     def _fill_bots(self, room, bots):
         for record in bots:
@@ -340,7 +355,8 @@ class RoomHub:
             self._sequence += 1
             peer = dict(profile_id=profile_id, generation=generation, public=_public(profile_id, public),
                         private=deepcopy(private or {}), status=str(status), connected=True,
-                        events=deque(), requests=OrderedDict(), sequence=self._sequence, needs_resync=False)
+                        events=deque(), requests=OrderedDict(), sequence=self._sequence, needs_resync=False,
+                        password_failures=list(old.get('password_failures', ())) if old else [])
             self._peers[profile_id] = peer
             room = self._rooms.get(self._membership.get(profile_id))
             if room:
@@ -420,11 +436,19 @@ class RoomHub:
             self._presence()
             return True
 
-    def create(self, profile_id, generation, config, bots=()):
+    def create(self, profile_id, generation, config, bots=(), *, kind='free', password=''):
         with self._guard:
             peer = self._peer(profile_id, generation)
             _need(self._available(peer), 'player_busy', 'Hãy rời phòng hoặc hàng chờ hiện tại trước.')
-            room = self._new_room(config)
+            _need(kind in ('free', 'random'), 'invalid_kind', 'Chế độ phòng không hợp lệ.')
+            access = password_record(password)
+            config = deepcopy(config)
+            config.pop('password', None)
+            if kind == 'random':
+                config.update(random_team=True, name='Phòng của '+peer['public']['name'], map_id=19, mode=3, room_type=3, camp=1)
+                bots = ()
+            room = self._new_room(config);room['access'] = access
+            if kind == 'random':room['config']['max_num'] = 5
             camp = config.get('camp', 1)
             _need(_integer(camp, 1, 2), 'invalid_camp', 'Phe chủ phòng không hợp lệ.')
             slot = 0 if camp == 1 else 5
@@ -478,7 +502,7 @@ class RoomHub:
             owner = self._peer(room['owner_id'])
             return self.begin_selection(owner['profile_id'], owner['generation'])
 
-    def join(self, profile_id, generation, code, camp=None):
+    def join(self, profile_id, generation, code, camp=None, password=''):
         with self._guard:
             peer = self._peer(profile_id, generation)
             _need(self._available(peer), 'player_busy', 'Bạn đang ở trong phòng, trận hoặc hàng chờ.')
@@ -486,6 +510,7 @@ class RoomHub:
             room = self._rooms.get(int(code))
             _need(room is not None and not room['ranked'], 'room_missing', 'Không tìm thấy phòng chơi thường này.')
             self._waiting(room, casual=True)
+            self._check_password(peer, room, password)
             slot = self._join_slot(room, camp)
             room['seats'][slot] = self._human(peer, slot)
             self._membership[profile_id] = room['room_id']
@@ -493,6 +518,7 @@ class RoomHub:
             return self._public_room(room)
 
     def _delete_room(self, room):
+        self._random_queue.pop(room['room_id'], None)
         self._rooms.pop(room['room_id'], None)
         for seat in self._human_seats(room):
             if self._membership.get(seat['account_id']) == room['room_id']:
@@ -527,7 +553,7 @@ class RoomHub:
             self._leave_waiting(profile_id, room)
 
     def _leave_waiting(self, profile_id, room, reason='left'):
-        if room['ranked'] or room['config'].get('guild_war_id'):
+        if room['ranked'] or room['config'].get('guild_war_id') or room['config'].get('random_match'):
             self.close_room(room['room_id'], reason='rank_waiting_cancelled')
         else:
             self._leave(profile_id, room, reason)
@@ -546,7 +572,7 @@ class RoomHub:
             if room is None:
                 return None
             room_id = room['room_id']
-            if (room['ranked'] or room['config'].get('guild_war_id')) and room['phase'] in ('waiting', 'selecting'):
+            if (room['ranked'] or room['config'].get('guild_war_id') or room['config'].get('random_match')) and room['phase'] in ('waiting', 'selecting'):
                 self.close_room(room_id, reason='rank_' + room['phase'] + '_cancelled')
                 return None
             if room['phase'] == 'selecting':
@@ -584,6 +610,13 @@ class RoomHub:
             seat['ready'] = request['ready']
             self._changed(room, 'ready', profile)
             return
+        if action == 'password':
+            self._owner(profile, room)
+            room['access'] = password_record(request['password'])
+            self._changed(room, 'password_changed', profile)
+            return
+        if room['config'].get('random_team'):
+            _need(action not in ('team', 'add_bot', 'remove_bot', 'bot_policy'), 'random_team_locked', 'Đội ngẫu nhiên giữ cùng phe và không thêm bot.')
         if action == 'team':
             target = request.get('account_id', profile)
             if target != profile:
@@ -653,9 +686,61 @@ class RoomHub:
         _need(invite is not None and invite['to_id'] == profile and invite['to_generation'] == generation
               and invite['expires'] > self._clock(), 'invite_expired', 'Lời mời đã hết hạn hoặc không thuộc phiên này.')
         if request['action'] == 'accept':
-            self.join(profile, generation, invite['code'], invite['camp'])
+            self.join(profile, generation, invite['code'], invite['camp'], request.get('password', ''))
         del self._invites[invite['invite_id']]
         self._emit(profile, 'invitation_changed', invite_id=invite['invite_id'])
+
+    def _check_password(self, peer, room, value):
+        if room.get('access') is None:return
+        now = self._clock()
+        failures = [t for t in peer.get('password_failures', ()) if now-t < 30]
+        peer['password_failures'] = failures
+        _need(len(failures) < 5, 'password_rate_limited', 'Nhập sai nhiều lần. Hãy thử lại sau 30 giây.')
+        if not password_matches(room['access'], value):
+            failures.append(now)
+            raise RoomError('password_required' if not value else 'password_wrong', 'Nhập mật khẩu phòng.' if not value else 'Mật khẩu phòng không đúng.')
+        peer['password_failures'] = []
+
+    def random_queue(self, profile_id, generation, *, cancel=False):
+        """Match ready parties of equal size under the membership lock, once.
+
+        Random is casual: no rank reservation, rating seed, bot substitution or
+        client map choice. The existing shared selection owns all later steps.
+        """
+        with self._guard:
+            self._peer(profile_id, generation)
+            room = self._room_for(profile_id)
+            self._owner(profile_id, room);self._waiting(room)
+            _need(room['config'].get('random_team'), 'random_required', 'Đây không phải đội ngẫu nhiên.')
+            if cancel:
+                self._random_queue.pop(room['room_id'], None);room['matching'] = False
+                self._changed(room, 'random_cancelled', profile_id);return
+            humans = self._human_seats(room)
+            _need(all(s['connected'] and s['ready'] for s in humans), 'players_not_ready', 'Hãy chờ tất cả thành viên sẵn sàng.')
+            if room.get('matching'):return
+            room['matching'] = True;self._random_queue[room['room_id']] = self._clock()
+            self._changed(room, 'random_queued', profile_id)
+            other = next((self._rooms[rid] for rid in self._random_queue
+                          if rid != room['room_id'] and rid in self._rooms
+                          and self._rooms[rid].get('matching')
+                          and len(self._human_seats(self._rooms[rid])) == len(humans)
+                          and all(s['ready'] and s['connected'] for s in self._human_seats(self._rooms[rid]))), None)
+            if other is None:return
+            config = dict(map_id=secrets.choice((1,4,17,18,19,20,21,34,35,36)), mode=3, room_type=2,
+                          random_match=True, name='Đối chiến ngẫu nhiên')
+            matched = self._new_room(config)
+            matched['owner_id'] = other['owner_id']
+            for camp, team in enumerate((other, room), 1):
+                for i, source in enumerate(self._human_seats(team)):
+                    seat = deepcopy(source);slot = (camp-1)*5+i
+                    seat.update(slot=slot,camp=camp,ready=True)
+                    matched['seats'][slot] = seat
+            # All validation and allocations precede the membership commit.
+            self._delete_room(other);self._delete_room(room)
+            self._rooms[matched['room_id']] = matched
+            for seat in self._human_seats(matched):self._membership[seat['account_id']] = matched['room_id']
+            owner = self._peers[matched['owner_id']]
+            self.begin_selection(owner['profile_id'], owner['generation'])
 
     def enqueue_rank(self, profile_id, generation):
         with self._guard:
@@ -790,6 +875,7 @@ class RoomHub:
             room = self._room_for(profile_id)
             self._owner(profile_id, room)
             self._waiting(room)
+            _need(not room['config'].get('random_team'), 'random_queue_required', 'Bấm tìm đối thủ để ghép ngẫu nhiên.')
             humans = self._human_seats(room)
             _need(any(room['seats'][:5]) and any(room['seats'][5:]), 'empty_team',
                   'Mỗi phe cần ít nhất một người hoặc bot để bắt đầu.')
@@ -919,7 +1005,9 @@ class RoomHub:
         return dict(room_id=room['room_id'], code=room['code'], owner_id=room['owner_id'],
                     revision=room['revision'], phase=room['phase'], ranked=room['ranked'],
                     map_id=config['map_id'], mode=config['mode'], name=config['name'],
-                    room_type=config['room_type'], bot_ai_camps=deepcopy(config['bot_ai_camps']),
+                    room_type=config['room_type'], locked=room.get('access') is not None,
+                    kind='random' if config.get('random_team') else 'random_match' if config.get('random_match') else 'free',
+                    matching=bool(room.get('matching')), capacity=5 if config.get('random_team') else 10, bot_ai_camps=deepcopy(config['bot_ai_camps']),
                     seats=seats, human_count=sum(s['kind'] == 'human' for s in seats),
                     bot_count=sum(s['kind'] == 'bot' for s in seats))
 
@@ -965,7 +1053,7 @@ class RoomHub:
     def list_rooms(self):
         with self._guard:
             return [self._public_room(room) for _, room in sorted(self._rooms.items())
-                    if room['phase'] == 'waiting' and not room['ranked'] and not room['config'].get('guild_war_id')]
+                    if room['phase'] == 'waiting' and not room['ranked'] and not room['config'].get('guild_war_id') and not room['config'].get('random_match')]
 
     def _sweep(self):
         now = self._clock()
@@ -1000,7 +1088,7 @@ class RoomHub:
                             can_invite=self._available(other) and account != profile)
                 online.append(item)
         invites = [{k: deepcopy(v) for k, v in inv.items() if k in
-                    ('invite_id', 'room_id', 'code', 'from_id', 'from_name', 'camp', 'expires_at_ms')}
+                    ('invite_id', 'room_id', 'code', 'from_id', 'from_name', 'camp', 'expires_at_ms')} | {'locked':self._rooms[inv['room_id']].get('access') is not None}
                    for inv in self._invites.values() if inv['to_id'] == profile and inv['to_generation'] == peer['generation']]
         queued = self._queue.get(profile)
         reserved = profile in self._reserved
@@ -1047,18 +1135,20 @@ class RoomHub:
                 return self._snapshot(peer, ident, action, previous['ok'], error)
             error = None
             try:
-                if action in ('status', 'subscribe', 'online'):
+                if action in ('status', 'subscribe', 'online', 'list'):
                     pass
                 elif action == 'create':
-                    self.create(profile_id, generation, config, bots or ())
+                    self.create(profile_id, generation, config, bots or (), kind=request.get('kind', 'free'), password=request.get('password', ''))
                 elif action == 'join':
-                    self.join(profile_id, generation, request['code'], request.get('camp'))
-                elif action in ('leave', 'ready', 'team', 'kick', 'remove_bot', 'add_bot', 'bot_policy'):
+                    self.join(profile_id, generation, request['code'], request.get('camp'), request.get('password', ''))
+                elif action in ('leave', 'ready', 'team', 'kick', 'remove_bot', 'add_bot', 'bot_policy', 'password'):
                     self._room_action(profile_id, request, bot=bot)
                 elif action == 'invite':
                     self._invite(profile_id, request)
                 elif action in ('accept', 'decline'):
                     self._invitation_action(profile_id, generation, request)
+                elif action in ('random_queue', 'random_cancel'):
+                    self.random_queue(profile_id, generation, cancel=action == 'random_cancel')
                 elif action == 'rank_queue':
                     self.enqueue_rank(profile_id, generation)
                 elif action == 'rank_cancel':
