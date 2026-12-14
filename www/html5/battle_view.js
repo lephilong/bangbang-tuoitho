@@ -36,6 +36,7 @@ import {PveBossHud} from './m81315_pve_hud.js';
 import {isPveMap} from './m81314_protocol.js';
 import {isWorldBossScene,WORLD_BOSS_MAP} from './m81330_protocol.js';
 import {drawWorldBossHud} from './m81330_worldboss_hud.js';
+import {fitNativeViewport,clientToStage} from './m814_viewport.js';
 import {nativeSequenceAdditive} from './m81332_visual_fixes.js';
 
 const $ = id => document.getElementById(id);
@@ -208,6 +209,7 @@ export class BattleView {
     $('close-result').onclick = () => this.postmatch.returnToLobby();
     this.resizeObserver = new ResizeObserver(() => this.resize());
     this.resizeObserver.observe($('battle-stage'));
+    this.resizeObserver.observe($('battle-panel'));
     this.drawSequence = this.drawSequence.bind(this);
     this.frame = this.frame.bind(this); this.raf = requestAnimationFrame(this.frame);
   }
@@ -271,9 +273,19 @@ export class BattleView {
   }
 
   resize() {
-    const rect = $('battle-stage').getBoundingClientRect();
+    const stage=$('battle-stage');
+    if(this.roboActive){
+      const panel=$('battle-panel'),layout=fitNativeViewport(panel.clientWidth,panel.clientHeight);
+      stage.style.width=`${layout.width}px`;stage.style.height=`${layout.height}px`;
+      stage.style.left=`${layout.x}px`;stage.style.top=`${layout.y}px`;
+      stage.style.transform=`scale(${layout.scale})`;stage.style.transformOrigin='0 0';
+    }else{
+      for(const name of ['width','height','left','top','transform','transform-origin'])stage.style.removeProperty(name);
+    }
+    const rect = stage.getBoundingClientRect();
     if (!(rect.width > 0 && rect.height > 0)) return;
-    this.width = rect.width; this.height = rect.height;
+    this.width = this.roboActive?stage.clientWidth:rect.width;
+    this.height = this.roboActive?stage.clientHeight:rect.height;
     const ratio = Math.min(devicePixelRatio || 1, 2);
     this.surface.resize(this.width, this.height, ratio);
     this.overlay.width = Math.round(this.width * ratio); this.overlay.height = Math.round(this.height * ratio);
@@ -290,8 +302,9 @@ export class BattleView {
 
   worldPoint(clientX, clientY) {
     const rect = this.canvas.getBoundingClientRect();
-    return {x: this.camera.x + (clientX - rect.left - this.width / 2 - this.shakeOffset.x) / this.camera.zoom,
-      y: this.camera.y + (clientY - rect.top - this.height / 2 - this.shakeOffset.y) / this.camera.zoom};
+    const point=clientToStage(clientX,clientY,rect,this.width,this.height);
+    return {x: this.camera.x + (point.x - this.width / 2 - this.shakeOffset.x) / this.camera.zoom,
+      y: this.camera.y + (point.y - this.height / 2 - this.shakeOffset.y) / this.camera.zoom};
   }
 
   screenPoint(x, y) { return {x: (x - this.camera.x) * this.camera.zoom + this.width / 2 + this.shakeOffset.x,

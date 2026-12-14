@@ -41,13 +41,14 @@ function scrollbar(ui,height,{green=false,onUp=null,onDown=null}={}){
   root.append(art(ui,prefix+'_bk',0,16,16,height-32),button(ui,prefix+'_up','Cuộn lên',onUp,0,0),
     button(ui,prefix+'_down','Cuộn xuống',onDown,0,height-18));return root;
 }
-function createChat(ui,isRoom){
+function createChat(ui,isRoom,{lobby=false}={}){
   const root=at(element('section',null,'m84-native-chat'),isRoom?9:10,401,464,150);
+  if(lobby){root.classList.add('m814-lobby-chat');root.style.removeProperty('top');root.style.removeProperty('left');root.style.height='160px';}
   root.setAttribute('aria-label','Khung chat');root.append(art(ui,'chatBk',0,-4,null,154));
   const channels=[['world','Tổng'],['room','Room'],['team','Team'],['guild','Guild']];
   let activeChannel=isRoom?'room':'world',lastId=0,disposed=false;
   const tabNodes=[];
-  const log=at(element('div',null,'m84-chat-log m8-chat-live-log'),30,26,398,80);log.setAttribute('role','log');
+  const log=at(element('div',null,'m84-chat-log m8-chat-live-log'),30,26,398,lobby?110:80);log.setAttribute('role','log');
   const chLabel=label(isRoom?'Room':'Thế giới',31,10,70,19,'m84-chat-channel');
   const syncTabs=()=>{
     tabNodes.forEach(({key,node,title})=>{
@@ -72,8 +73,8 @@ function createChat(ui,isRoom){
   ]){
     root.append(button(ui,key,text,act,10,y));
   }
-  root.append(log,at(scrollbar(ui,80,{onUp:()=>{log.scrollTop=Math.max(0,log.scrollTop-48);},onDown:()=>{log.scrollTop+=48;}}),428,26));
-  const inputWrap=at(element('form',null,'m84-chat-input m8-chat-live-form'),0,110,450,36);
+  root.append(log,at(scrollbar(ui,lobby?110:80,{onUp:()=>{log.scrollTop=Math.max(0,log.scrollTop-48);},onDown:()=>{log.scrollTop+=48;}}),428,26));
+  const inputWrap=at(element('form',null,'m84-chat-input m8-chat-live-form'),0,lobby?166:110,450,36);
   inputWrap.append(art(ui,'chatbghead',6,-3,null,39),art(ui,'chatbgmid',116,-3,280,39),art(ui,'chatbgtail',396,-3,null,39),chLabel);
   const input=at(textInput('',{placeholder:'Nhập chat rồi Enter...',maxLength:200}),110,6,238,26);
   input.className='m8-chat-live-input';input.dataset.testid='m8-chat-input';
@@ -90,7 +91,7 @@ function createChat(ui,isRoom){
     log.scrollTop=log.scrollHeight;
   };
   const poll=async()=>{
-    if(disposed||!root.isConnected)return;
+    if(disposed||!root.isConnected||root.hidden||root.inert)return;
     try{
       const roomId=ui.state?.play?.room?.roomId||'';
       const r=await fetch(`/api/chat?channel=${encodeURIComponent(activeChannel)}&roomId=${encodeURIComponent(roomId)}&since=${lastId}`,{credentials:'same-origin',cache:'no-store'});
@@ -103,17 +104,19 @@ function createChat(ui,isRoom){
   };
   inputWrap.onsubmit=async e=>{
     e.preventDefault();
-    const txt=input.value.trim();if(!txt)return;
-    input.value='';
+    const txt=input.value.trim();if(!txt||sendBtn.disabled)return;
+    sendBtn.disabled=true;
     try{
       const roomId=ui.state?.play?.room?.roomId||null;
       const r=await fetch('/api/chat',{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json'},body:JSON.stringify({channel:activeChannel,roomId,text:txt})});
       const d=await r.json();
-      if(d.success&&d.message){appendMsg(d.message);lastId=Math.max(lastId,d.message.id);}
-    }catch{}
+      if(d.success&&d.message){appendMsg(d.message);lastId=Math.max(lastId,d.message.id);if(input.value.trim()===txt)input.value='';}
+    }catch{}finally{sendBtn.disabled=false;}
   };
   syncTabs();setTimeout(poll,150);
   const timer=setInterval(()=>{if(!root.isConnected){disposed=true;clearInterval(timer);return;}poll();},2000);
+  root.disposeChat=()=>{disposed=true;clearInterval(timer);};
+  if(lobby){const welcome=element('div','Chào mừng đến Bang Bang — chúc bạn chơi vui!','m814-chat-welcome');log.append(welcome);}
   return root;
 }
 export {createChat as createNativeFlowChat};

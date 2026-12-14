@@ -4,6 +4,7 @@ body{margin:0;background:#030c1d;overflow:hidden}
 body>.shell{display:none}
 #m8-shell[hidden]{display:none!important}
 .m8-shell{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;z-index:1050;background:radial-gradient(circle at 50% 42%,#0c2b48 0%,#051526 68%,#020812 100%);font:14px "Segoe UI",Tahoma,Arial,sans-serif;color:#fff}
+.m8-shell:not([data-screen="login"]){background:#03070d}
 .m8-shell[data-screen="login"]{background:#ed8b27 url('./bb_dark_splash_bg.jpg') center center / cover no-repeat}
 .m8-shell[data-screen="login"]::before{position:absolute;inset:0;background:radial-gradient(circle at center,rgba(90,20,8,.10) 0,rgba(90,20,8,.04) 36%,rgba(66,15,4,.22) 100%);content:"";pointer-events:none}
 .m8-shell[data-screen="login"] .m8-viewport{box-shadow:none}
@@ -372,3 +373,33 @@ body :is(.m8-shell,.m81-settings,.m8-account) select option:disabled{background:
 .m8-events-body > .m8-social-tabs .m8-social-tab{min-width:100px;padding:6px 10px}
 .m8-event-reset{margin:0;font-size:11px}
 .m8-event-actions{display:flex;flex-direction:column;gap:6px;flex-shrink:0;align-items:stretch}
+
+/* Main lobby: native central controls, corner events and a persistent chat dock. */
+.m814-lobby-events{position:absolute;right:8px;top:34px;width:408px;height:64px;display:flex;gap:2px;pointer-events:auto}
+.m8-shell .m814-event-button{position:relative;flex:1;min-width:0;min-height:0;padding:0;border:0;border-radius:0;background:none;box-shadow:none;display:flex;align-items:center;flex-direction:column;justify-content:flex-start;color:#ffe27a;cursor:pointer}
+.m814-event-button svg{display:block;width:55px;height:40px;overflow:visible;filter:drop-shadow(0 2px 2px #130b00)}
+.m814-event-label{font:bold 10px/12px Tahoma,Arial,sans-serif;text-align:center;text-shadow:0 1px 2px #5e2903,1px 0 2px #5e2903;white-space:normal}
+.m814-event-button .bb4-welfare-dot{position:absolute;right:3px;top:0;width:13px;height:13px;border:2px solid #fff4cc;border-radius:50%;background:#eb4051;box-shadow:0 1px 3px #0008}
+.m814-lobby-sides{position:absolute;inset:0;z-index:12;pointer-events:none}
+.m814-lobby-sides>button{pointer-events:auto}
+.m8-shell .m814-boss-nav{left:auto;right:7px;top:212px;width:70px;height:80px;font-size:10px;line-height:13px}
+.m814-boss-nav img{width:50px;height:50px;object-fit:contain}
+.m814-vip-nav>span{position:absolute;left:0;top:37px;width:100%;font:bold 12px Tahoma,Arial,sans-serif;color:#ffda5b;text-shadow:0 2px 2px #68380b;text-align:center}
+.m814-vip-nav>svg{display:block;width:42px;height:40px;filter:drop-shadow(0 2px 2px #3d2108)}
+.m814-lobby-notice{padding:4px 16px;border:3px solid #b9c1ca;border-radius:20px;background:linear-gradient(#313a46,#080d16 55%,#252b32);box-shadow:inset 0 0 0 2px #5d6876,0 1px 2px #000;overflow:hidden;pointer-events:none;color:#ffe86f;font:bold 16px/22px Tahoma,Arial,sans-serif;text-shadow:0 2px 2px #000}
+.m814-lobby-notice>span{display:block;white-space:nowrap;text-align:center}
+.m814-lobby-notice.is-compact{padding:2px 9px;border-width:2px;font-size:11px;line-height:18px}
+.m814-lobby-notice.is-compact>span{overflow:hidden;text-overflow:ellipsis}
+.m814-lobby-warning{position:absolute;left:6px;bottom:218px;width:464px;max-height:44px;font:bold 11px/16px Tahoma,Arial,sans-serif;color:#fff;text-shadow:0 1px 2px #001327,1px 0 2px #001327}
+.m814-lobby-warning strong{color:#4bd8ff}
+.m8-shell .m814-lobby-chat{left:6px;bottom:50px;z-index:21}
+.m814-lobby-chat>.m8-art{height:164px}
+.m814-lobby-chat .m84-chat-log{height:110px!important;overflow:auto;pointer-events:auto}
+.m814-chat-welcome{font:bold 12px/18px Tahoma,Arial,sans-serif;color:#fff;text-shadow:0 1px 2px #000}
+.m814-lobby-chat .m84-flow-scrollbar{height:110px!important}
+.m8-shell .m814-lobby-chat .m84-chat-input{left:0;top:166px;width:var(--lobby-chat-input-width,210px)!important;height:30px!important;padding:2px 3px;display:flex;gap:4px;align-items:center;box-sizing:border-box;background:#0d5576;border:2px solid #e8faff;border-radius:16px}
+.m814-lobby-chat .m84-chat-input>.m8-art{display:none}
+.m8-shell .m814-lobby-chat .m84-chat-channel{position:static!important;flex:0 0 51px;width:51px!important;height:22px!important;line-height:22px;font-size:10px}
+.m8-shell .m814-lobby-chat .m8-chat-live-input{position:static!important;flex:1;min-width:0;width:0!important;height:22px!important;padding:2px 3px;border:0;border-radius:3px;font-size:11px}
+.m8-shell .m814-lobby-chat .m8-chat-send-btn{position:static!important;flex:0 0 30px;width:30px!important;height:22px!important;min-height:0;padding:0;font-size:10px;border:0;border-radius:10px;background:#239dca}
+@media(prefers-reduced-motion:reduce){.m83-lobby-mote{animation:none!important}}

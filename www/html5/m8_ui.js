@@ -1,4 +1,4 @@
-import {buildNativeHall,updateNativeHall,buildNativeRoom,updateNativeRoom} from './m84_flow.js';
+import {buildNativeHall,updateNativeHall,buildNativeRoom,updateNativeRoom,createNativeFlowChat} from './m84_flow.js';
 import {createSelectionTankInfo} from './m81_selection_info.js';
 import {createNativePanel} from './m81_native_panel.js';
 import {selectionTanks,SELECTION_CATEGORIES} from './m81_flow_layout.js';
@@ -27,6 +27,11 @@ export function outsideStageSize(screen){return screen==='loading'?{width:1000,h
 function place(node,x,y,width,height) {
   Object.assign(node.style,{position:'absolute',left:`${x}px`,top:`${y}px`});
   if(width!=null)node.style.width=`${width}px`;if(height!=null)node.style.height=`${height}px`;return node;
+}
+function lobbyIcon(name){
+  const ns='http://www.w3.org/2000/svg',art=document.createElementNS(ns,'svg');
+  art.setAttribute('viewBox','0 0 64 52');art.setAttribute('aria-hidden','true');
+  const use=document.createElementNS(ns,'use');use.setAttribute('href',`./m814_lobby_icons.svg#${name}`);art.append(use);return art;
 }
 
 export class M8UI {
@@ -58,6 +63,13 @@ export class M8UI {
     this.layout=layout;this.stage.style.width=`${layout.width}px`;this.stage.style.height=`${layout.height}px`;
     this.viewport.style.width=`${width}px`;this.viewport.style.height=`${height}px`;
     this.stage.style.transform=`scale(${layout.scale})`;
+    this.stage.style.left=`${layout.x}px`;this.stage.style.top=`${layout.y}px`;
+    this.stage.style.setProperty('--lobby-chat-input-width',`${Math.min(464,Math.max(210,layout.width-790))}px`);
+    if(this.lobbyNotice){
+      const compact=layout.height<780;
+      place(this.lobbyNotice,compact?280:188,compact?66:13,compact?300:624,compact?26:36);
+      this.lobbyNotice.classList.toggle('is-compact',compact);
+    }
     place(this.content,layout.panel.x,layout.panel.y,layout.panel.width,layout.panel.height);
     const under=this.underlayStage||{width:1000,height:600};
     place(this.underlay,(layout.width-under.width)/2,(layout.height-under.height)/2,under.width,under.height);
@@ -240,6 +252,8 @@ export class M8UI {
     this.footer.hidden=!['lobby','hall','room','pve'].includes(chromeScreen);this.footer.inert=modal||!!this.pveRoomController?.interactionLocked;
     if(this.exit){const label=chromeScreen==='room'?'Rời phòng':['hall','pve'].includes(chromeScreen)?'Về sảnh':'Đăng xuất';this.exit.setAttribute('aria-label',label);this.exit.title=label;}
     if(this.bottomBar)this.bottomBar.hidden=this.footer.hidden||!['lobby','pve'].includes(chromeScreen);
+    if(this.lobbyChat){this.lobbyChat.hidden=chromeScreen!=='lobby';this.lobbyChat.inert=modal;}
+    if(this.lobbySides){this.lobbySides.hidden=chromeScreen!=='lobby';this.lobbySides.inert=modal;}
     this.back.hidden=['hall','garage','inventory','military','crystals','guild','shop','profile','leaderboard'].includes(screen)||!['garage','crystals','inventory','shop','profile','military','leaderboard','guild','hall'].includes(screen);
     for(const node of this.footer.children)node.classList.toggle('selected',node.dataset.screen===screen);
   }
@@ -484,6 +498,10 @@ export class M8UI {
   }
   buildLobby() {
     this.lobbyKey='';
+    this.lobbyChat?.disposeChat?.();this.lobbyChat?.remove();
+    this.lobbyChat=createNativeFlowChat(this,false,{lobby:true});this.stage.append(this.lobbyChat);
+    this.lobbySides?.remove();this.lobbySides=element('div',null,'m814-lobby-sides');this.stage.append(this.lobbySides);
+    this.lobbyEvents?.remove();
     const ambient=element('div',null,'m83-lobby-ambient');
     for(let i=0;i<14;i++){
       const mote=element('span',null,'m83-lobby-mote');
@@ -497,40 +515,52 @@ export class M8UI {
     const worldBoss=actionButton('',()=>this.navigate('worldboss'),{className:'m81330-worldboss-nav',testId:'m30-nav-worldboss',title:'Boss Thế Giới'});
     const bossIcon=this.assets.get('zh_CN/gui_summer/controls/main/worldBoss.png');
     if(bossIcon)worldBoss.append(assetImage(bossIcon,''));
-    worldBoss.append(element('span','Boss Thế Giới'));this.content.append(worldBoss);
+    worldBoss.append(element('span','Boss Thế Giới'));worldBoss.classList.add('m814-boss-nav');this.lobbySides.append(worldBoss);
     this.lobbyPortrait=place(actionButton('',()=>this.navigate('garage'),{className:'m83-lobby-avatar',testId:'m83-lobby-avatar',title:'Đổi tank'}),182,153,200,200);this.lobbyPortrait.setAttribute('aria-label','Đổi tank');this.content.append(this.lobbyPortrait);
     this.content.append(this.art('lobby.tankNameBackground',158,96));
     this.lobbyTankName=place(element('h2',null,'m8-lobby-tank-name'),203,97,133,29);this.content.append(this.lobbyTankName);
     this.lobbyTankLevel=place(element('span',null,'m83-lobby-tank-level'),165,100);this.content.append(this.lobbyTankLevel);
     this.content.append(this.imageButton('lobby.switchTank','Đổi tank',()=>this.navigate('garage'),342,96,{testId:'m8-switch-tank'}),
-      this.imageButton('lobby.pvp','Đấu trường PK',()=>{this.hallKind='normal';return this.navigate('hall');},452,100,{testId:'m8-pvp'}),
-      this.imageButton('lobby.league','Đấu xếp hạng · Ghép người chơi hoặc bot',()=>{this.hallKind='ranked';return this.navigate('hall');},488,237,{testId:'m813-lobby-ranked'}));
+      this.imageButton('lobby.pvp','Đấu trường PK',()=>{this.hallKind='normal';return this.navigate('hall');},452,100,{testId:'m8-pvp'}));
+    this.lobbySides.append(this.imageButton('lobby.league','Đấu xếp hạng · Ghép người chơi hoặc bot',()=>{this.hallKind='ranked';return this.navigate('hall');},6,225,{width:88,height:53,testId:'m813-lobby-ranked'}));
     // Literal Game360MainFrame coordinates from the pinned Main2edFactory.
     // Solo PvE is implemented: use Flash's active button, not the grey locked
     // artwork.
     this.content.append(this.imageButton('lobby.pve','PvE đơn',()=>this.navigate('pve'),668,100,
       {testId:'m81314-nav-pve'}));
     this.content.append(this.imageButton('lobby.guildWar','Lãnh Thổ Chiến · Việt Dã 5v5',
-      ()=>this.navigate('guildwar'),704,237,{testId:'guild-war-open',caption:true}));
+      ()=>this.navigate('guildwar'),704,237,{testId:'guild-war-open'}));
     this.content.append(this.imageButton('lobby.shop','Cửa hàng',()=>this.navigate('shop'),747,397),
       this.imageButton('lobby.rank','Bảng xếp hạng',()=>this.navigate('leaderboard'),527,397,{testId:'m81-leaderboard'}),
       this.imageButton('lobby.guild','Guild',()=>this.navigate('guild'),637,397,{testId:'m8-nav-guild'}));
     if(this.assets.get('lobby.shopCover'))this.content.append(this.art('lobby.shopCover',801,418));
-    const welfareBar=place(element('nav',null,'bb4-lobby-welfare'),18,452,492,50);
+    const welfareBar=element('nav',null,'m814-lobby-events');this.lobbyEvents=welfareBar;
     welfareBar.setAttribute('aria-label','Phúc lợi và Sự kiện');
     this.welfareButtons={};
-    for(const [tab,label,cls,tid] of [
-      ['giftcode','Giftcode','is-giftcode','m8-lobby-giftcode'],
-      ['checkin','Điểm Danh','is-checkin','m8-lobby-checkin'],
-      ['wheel','Vòng Quay','is-wheel','m8-lobby-wheel'],
-      ['vip','VIP Phúc Lợi','is-vip','m8-lobby-vip'],
+    for(const [tab,label,icon,tid] of [
+      ['quests','Quà trưởng thành','growth','m814-lobby-quests'],
+      ['giftcode','Quà tân thủ','gift','m8-lobby-giftcode'],
+      ['wheel','Vòng Quay','wheel','m8-lobby-wheel'],
+      ['supplies','Tiếp tế','supplies','m814-lobby-supplies'],
+      ['checkin','Điểm Danh','daily','m8-lobby-checkin'],
+      ['vip','VIP Phúc Lợi','vip','m8-lobby-vip'],
     ]){
-      const btn=actionButton(label,()=>{this.eventsTab=tab;this.navigate('events');},{className:`bb4-welfare-pill ${cls}`,testId:tid});
+      const btn=actionButton('',()=>{this.eventsTab=tab;this.navigate('events');},{className:'m814-event-button',testId:tid,title:label});
+      btn.setAttribute('aria-label',label);
+      btn.append(lobbyIcon(icon),element('span',label,'m814-event-label'));
       const dot=element('span',null,'bb4-welfare-dot');dot.hidden=true;btn.append(dot);
       this.welfareButtons[tab]={btn,dot};
       welfareBar.append(btn);
     }
-    this.content.append(welfareBar);
+    this.header.append(welfareBar);
+    const vip=place(actionButton('',()=>{this.eventsTab='vip';this.navigate('events');},{className:'m8-image-button m814-vip-nav',testId:'m814-lobby-vip-side',title:'Phúc lợi VIP'}),10,165,42,40);
+    vip.setAttribute('aria-label','Phúc lợi VIP');vip.append(lobbyIcon('diamond'),element('span','VIP'));this.lobbySides.append(vip);
+    const notice=place(element('div',null,'m814-lobby-notice'),188,13,624,36);
+    this.lobbyNotice=notice;
+    notice.setAttribute('aria-label','Thông báo sảnh');notice.append(element('span','Chào mừng đến Bang Bang — chúc bạn chơi vui!'));this.content.append(notice);
+    const warning=element('p',null,'m814-lobby-warning');
+    warning.append(element('strong','⚠ CẢNH BÁO: '),document.createTextNode('Không chia sẻ mật khẩu hoặc truy cập link nhận tank, xu và giftcode không rõ nguồn gốc.'));this.lobbySides.append(warning);
+    this.resize();
     this.refreshLobbyEventsBadge();
   }
   async refreshLobbyEventsBadge(){
@@ -798,5 +828,5 @@ export class M8UI {
     }catch(error){close(false);throw error;}
   }
   snapshot(){return {screen:this.screen,loaded:!!this.loaded,portraitAnimations:this.assets.animations.size,audio:this.menuAudio.snapshot()};}
-  dispose(){this.closeSettings?.(false);this.menuAudio.dispose();this.selectionExtras?.dispose();this.selectionInfo?.dispose();clearInterval(this.clock);this.resizeObserver.disconnect();this.controller?.dispose();this.pvePageController?.dispose();this.pveRoomController?.dispose();this.loadingView?.dispose();this.assets.dispose();}
+  dispose(){this.closeSettings?.(false);this.lobbyChat?.disposeChat?.();this.lobbyChat?.remove();this.menuAudio.dispose();this.selectionExtras?.dispose();this.selectionInfo?.dispose();clearInterval(this.clock);this.resizeObserver.disconnect();this.controller?.dispose();this.pvePageController?.dispose();this.pveRoomController?.dispose();this.loadingView?.dispose();this.assets.dispose();}
 }

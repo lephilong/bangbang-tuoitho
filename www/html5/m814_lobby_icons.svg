@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="gold" x2="0" y2="1"><stop stop-color="#fff1a2"/><stop offset=".45" stop-color="#ffcf45"/><stop offset="1" stop-color="#c96808"/></linearGradient>
+    <linearGradient id="red" x2="0" y2="1"><stop stop-color="#ffb0a4"/><stop offset="1" stop-color="#b8203c"/></linearGradient>
+    <linearGradient id="green" x2="0" y2="1"><stop stop-color="#b9ff9d"/><stop offset="1" stop-color="#278459"/></linearGradient>
+  </defs>
+  <symbol id="gift" viewBox="0 0 64 52">
+    <path fill="url(#red)" stroke="#fff2ad" stroke-width="2" d="M12 21h41v26H12zM8 16h49v11H8z"/>
+    <path fill="url(#gold)" stroke="#8d4612" d="M28 16h9v31h-9z"/>
+    <path fill="none" stroke="#ffe18a" stroke-width="4" d="M31 16C9 17 14-1 25 7l7 9c17-25 26 4 0 0"/>
+    <path fill="#fff5b5" d="m8 5 2 4 5 1-5 2-2 4-1-4-5-2 5-1zM55 28l2 4 5 1-5 2-2 4-1-4-5-2 5-1z"/>
+  </symbol>
+  <symbol id="growth" viewBox="0 0 64 52">
+    <path fill="url(#gold)" stroke="#734716" stroke-width="2" d="M8 24h49v23H8zM13 15h39v13H13z"/>
+    <path fill="url(#red)" stroke="#ffe18a" d="M26 16h12v31H26z"/>
+    <path fill="url(#gold)" stroke="#fff4b2" stroke-width="2" d="m32 1 5 10 11 2-8 8 2 11-10-5-10 5 2-11-8-8 11-2z"/>
+    <path fill="#fff8c9" d="m51 4 2 5 6 1-6 2-2 5-2-5-5-2 5-1z"/>
+  </symbol>
+  <symbol id="wheel" viewBox="0 0 64 52">
+    <circle cx="32" cy="26" r="23" fill="url(#gold)" stroke="#fff4b3" stroke-width="2"/>
+    <path fill="url(#red)" d="M32 6a20 20 0 0 1 20 20H32zM32 26v20a20 20 0 0 1-20-20z"/>
+    <path fill="url(#green)" d="M32 6v20H12A20 20 0 0 1 32 6zM32 26h20a20 20 0 0 1-20 20z"/>
+    <path stroke="#fff7ad" stroke-width="2" d="m18 12 28 28M18 40l28-28M32 6v40M12 26h40"/>
+    <circle cx="32" cy="26" r="6" fill="url(#gold)" stroke="#fff6b8"/>
+    <path fill="url(#gold)" stroke="#fff7bd" stroke-width="2" d="m26 0 6 13L38 0z"/>
+  </symbol>
+  <symbol id="daily" viewBox="0 0 64 52">
+    <path fill="#fff8d6" stroke="#ffe188" stroke-width="2" d="M10 10h44v37H10z"/>
+    <path fill="url(#red)" d="M10 10h44v12H10z"/>
+    <path fill="none" stroke="#e6aa40" stroke-width="4" d="M21 5v13M43 5v13"/>
+    <path fill="none" stroke="#439a56" stroke-linecap="round" stroke-linejoin="round" stroke-width="6" d="m21 32 8 7 16-17"/>
+    <path fill="url(#gold)" stroke="#fff7c8" d="m52 0 3 7 8 2-8 3-3 8-3-8-8-3 8-2z"/>
+  </symbol>
+  <symbol id="supplies" viewBox="0 0 64 52">
+    <path fill="url(#green)" stroke="#fff0a2" stroke-width="2" d="m7 23 25-8 25 8v23H7z"/>
+    <path fill="url(#gold)" stroke="#8c5d21" d="M27 20h10v26H27zM7 27h50v7H7z"/>
+    <path fill="url(#gold)" stroke="#fff2a2" stroke-width="2" d="m12 12 11-7 7 11-11 7zM38 4l13 5-5 13-13-5z"/>
+    <path fill="#fff7bf" d="m32 0 2 5 6 1-6 2-2 5-2-5-5-2 5-1z"/>
+  </symbol>
+  <symbol id="vip" viewBox="0 0 64 52">
+    <path fill="url(#gold)" stroke="#fff5b4" stroke-width="2" d="m7 13 13 9L32 7l12 15 13-9-6 29H13z"/>
+    <path fill="url(#red)" stroke="#fff7bb" d="m32 19 8 9-8 10-8-10z"/>
+    <path fill="url(#gold)" stroke="#fff2ad" stroke-width="2" d="M13 42h38v6H13z"/>
+    <circle cx="7" cy="12" r="3" fill="#fff0aa"/><circle cx="57" cy="12" r="3" fill="#fff0aa"/>
+  </symbol>
+  <symbol id="diamond" viewBox="0 0 64 52">
+    <path fill="url(#gold)" stroke="#fff7c4" stroke-width="2" stroke-linejoin="round" d="m7 17 12-12h26l12 12-25 30z"/>
+    <path fill="#fff0a2" stroke="#e7a43d" d="m7 17 25 30-10-30 10-12 10 12-10 30 25-30z"/>
+    <path fill="none" stroke="#fff9d2" stroke-width="2" d="M7 17h50M22 17 19 5M42 17l3-12"/>
+  </symbol>
+</svg>

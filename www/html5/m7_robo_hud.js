@@ -6,12 +6,16 @@ import {bindNativeSkillTooltip} from './m85_tank_ui.js';
 import {modeScoreView} from './m810_objectives.js';
 import {isDeathMap,deathBannerView} from './m811_death.js';
 import {m81338VisualExternal} from './m81338_level_looks.js';
+import {isPveMap} from './m81314_protocol.js';
 
 // Layout and resource joins: evidence/hud_audit/hud_layout_contract.json.
 // This module only presents accepted native state. It has no network handle.
 const fullNumber = new Intl.NumberFormat('vi-VN', {maximumFractionDigits:0});
 const shortNumber = new Intl.NumberFormat('vi-VN', {notation:'compact',maximumFractionDigits:1});
-const vitalNumber = value => shortNumber.format(Math.ceil(Math.max(0,Number(value)||0)));
+const vitalNumber = value => {
+  const number=Math.ceil(Math.max(0,Number(value)||0));
+  return number<100000?String(number):shortNumber.format(number);
+};
 const clamp = value => Math.max(0, Math.min(1, Number(value) || 0));
 const ratio = (value, maximum) => maximum > 0 ? clamp(value / maximum) : 0;
 const finite = value => value != null && Number.isFinite(Number(value));
@@ -280,6 +284,7 @@ export class RoboHud {
     this.objective = this.make('div', 'm7-objective');
     this.objectiveText = this.make('span', 'm7-objective-text', this.objective);
     this.kda = this.make('span', 'm7-kda', this.objective);
+    this.pveClock=this.make('span','m814-pve-clock',this.objective);this.pveClock.hidden=true;
     this.system = this.make('div', 'm7-system');
     this.systemBg = this.image('m7-system-bg', this.system);
     this.ping = this.make('span', 'm7-ping', this.system);
@@ -599,6 +604,10 @@ export class RoboHud {
     if (this.last?.state !== state) { this.clear(); }
     this.last = options; this.catalog = hudCatalog; this.root.hidden = false;
     this.root.dataset.dead = String(!!self.dead || self.hp <= 0);
+    const pve=Number(state.roomType)===4&&isPveMap(state.mapId);
+    this.root.dataset.pve=String(pve);this.pveClock.hidden=!pve;
+    text(this.pveClock,timeText(remainingSeconds));
+    this.pveClock.setAttribute('aria-label',`Thời gian còn lại: ${timeText(remainingSeconds)}`);
     text(this.title, options.mapTitle || catalog?.maps?.[String(state.mapId)]?.name || '');
     this.scoreA.classList.toggle('m7-score-allied', self.camp === 1);
     this.scoreB.classList.toggle('m7-score-allied', self.camp === 2);
@@ -695,7 +704,7 @@ export class RoboHud {
       const key=`${current}:${max}`;
       if(view.valueKey===key)continue;
       view.valueKey=key;
-      text(view.label,`${vitalNumber(current)} / ${vitalNumber(max)}`);
+      text(view.label,`${vitalNumber(current)}/${vitalNumber(max)}`);
       view.bar.setAttribute('role','progressbar');view.bar.setAttribute('aria-label',kind==='hp'?'Máu':'Năng lượng');
       view.bar.setAttribute('aria-valuemin','0');view.bar.setAttribute('aria-valuemax',String(max));view.bar.setAttribute('aria-valuenow',String(current));
       view.bar.title=`${kind==='hp'?'HP':'MP'}: ${fullNumber.format(current)} / ${fullNumber.format(max)}`;
@@ -877,8 +886,9 @@ export class RoboHud {
       text(this.honorName, value.name); text(this.honorTip, value.tip);
       // These spans have no padding/width constraint, so bounds measure only
       // the actual localized text. One layout read per cue, never per frame.
-      const layout = nativeHonorLayout(this.honorName.getBoundingClientRect().width,
-        this.honorTip.getBoundingClientRect().width);
+      const scale=this.root.getBoundingClientRect().width/(this.width||this.root.clientWidth)||1;
+      const layout = nativeHonorLayout(this.honorName.getBoundingClientRect().width/scale,
+        this.honorTip.getBoundingClientRect().width/scale);
       this.honor.style.width = `${layout.width}px`;
       this.honorName.style.left = `${layout.nameX}px`; this.honorTip.style.left = `${layout.tipX}px`;
       this.honorCurrent.layout = layout;

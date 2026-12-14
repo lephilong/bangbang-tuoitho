@@ -110,3 +110,29 @@ node tests/default_tank_fx.mjs
 BB_TEST_URL=https://bangbang.goltong.io.vn python tests/browser_default_tank_portraits.py
 BB_TEST_URL=https://bangbang.goltong.io.vn python tests/browser_default_tank_fx.py
 ```
+
+## Sảnh và HUD theo bố cục tham khảo (14/12/2026)
+
+Sảnh có khung chat Tổng/Room/Team/Guild ở góc trái dưới, dùng API chat hiện có.
+Cụm phúc lợi chuyển lên phía trên bên phải; VIP, League và Boss nằm ở hai bên,
+giữ nguyên các chức năng đang có. Icon phúc lợi SVG được vẽ mới, không phải bộ
+icon gốc của bản tham khảo. Thanh thông báo dùng bố cục gọn khi chiều cao thấp
+để không đè lên ví hoặc sự kiện.
+
+Desktop giữ kích thước điều khiển gốc. Khi cửa sổ nhỏ hơn khung 1000×600,
+toàn bộ khung thu nhỏ đồng đều và căn giữa, có khoảng trống ở hai bên hoặc
+trên/dưới. HUD, minimap, tooltip và tọa độ ngắm dùng cùng hệ tọa độ; logic
+chiến đấu và camera theo dõi không thay đổi. Các panel lớn hơn dùng kích
+thước tối thiểu riêng. HP/MP dưới 100.000 hiển thị số đầy đủ trong thanh máu.
+
+```bash
+node --test tests/lobby_hud_layout.mjs
+python -m unittest discover -s tests -v
+python tests/preview_lobby_hud.py
+```
+
+Trang kiểm tra tại `http://127.0.0.1:3417/__qa/index.html` dùng M8UI, RoboHud
+và hàm resize/input thật với dữ liệu QA cục bộ. Có kiểm tra biên, vùng chồng
+lấn và tọa độ ngắm ở các kích thước desktop, ngang và dọc. Trang này không
+kết nối tài khoản/game server thật; chỉ tải ảnh công khai còn thiếu từ domain
+của dự án và lưu vào cache cục bộ. Không thay thế kiểm thử một trận đầy đủ.

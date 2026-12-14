@@ -195,3 +195,8 @@
 .m7-skill:focus-visible{outline:2px solid #ffe9a7;outline-offset:4px}
 .m7-ping[data-quality="slow"]{color:#ffdc77}.m7-ping[data-quality="poor"],.m7-ping[data-quality="offline"]{color:#ff8f86}
 .m7-connection{position:absolute;top:88px;left:50%;transform:translateX(-50%);padding:7px 13px;border:1px solid #e7bd68;border-radius:5px;background:rgba(14,23,34,.94);color:#ffe1a0;font:bold 12px Tahoma,sans-serif;text-shadow:0 1px 2px #000;white-space:nowrap;pointer-events:none}
+.m7-objective{width:240px;min-width:0;max-width:calc(50% - 260px)}
+.m7-robo-hud[data-pve="true"] .m7-score{display:none}
+.m7-robo-hud[data-pve="true"] .m7-map-title{left:50%;top:0;transform:translateX(-50%);width:292px;max-width:32%;height:36px;box-sizing:border-box;padding:5px 16px;text-align:center;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;border:2px solid #9ca7ae;border-top:0;border-radius:0 0 24px 24px;background:linear-gradient(#313d46,#0d171d);font:bold 15px/22px Tahoma,Arial,sans-serif}
+.m7-robo-hud[data-pve="true"] .m7-kda{display:none}
+.m814-pve-clock{flex:none;color:#ffd86a;font:bold 12px Tahoma,Arial,sans-serif;white-space:nowrap}
