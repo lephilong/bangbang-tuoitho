@@ -38,6 +38,7 @@ import {isWorldBossScene,WORLD_BOSS_MAP} from './m81330_protocol.js';
 import {drawWorldBossHud} from './m81330_worldboss_hud.js';
 import {fitNativeViewport,clientToStage} from './m814_viewport.js';
 import {nativeSequenceAdditive} from './m81332_visual_fixes.js';
+import {nativeBuffVisualStart} from './m823_skill_buff.js';
 
 const $ = id => document.getElementById(id);
 const clamp = (value, low, high) => Math.max(low, Math.min(high, value));
@@ -936,16 +937,18 @@ export class BattleView {
       const sequence = resourceSequence(this.store, row.resources.szBuffSwf);
       if (!sequence) continue;
       const key = `${actor.objectId}:${actor.lifeEpoch}:${buff.templateId}`;
-      if (!this.buffFirstSeen.has(key)) {
+      const previous=this.buffFirstSeen.get(key);
+      const first=nativeBuffVisualStart(actor,buff,previous);
+      if (!previous||first.restarted) {
         let castRotation = 0;
         if (!staticNpc && Number(row.nFollowType) === 4) {
           const caster = this.client.combat.actors[String(buff.casterId)] || this.client.combat.objects[String(buff.casterId)];
           if (caster) { const from = visualPosition(caster, now); castRotation = angle(from.x, from.y, position.x, position.y); }
         }
-        this.buffFirstSeen.set(key, {at: buff.receivedAt ?? now, castRotation});
+        first.castRotation=castRotation;
         this.store.loadResource(row.resources.szBuffSwf).catch(() => {});
       }
-      const first = this.buffFirstSeen.get(key);
+      this.buffFirstSeen.set(key,first);
       const nativeHalo = nativeHaloSample(sequence, first, this.effects.normalClock.sample(now));
       const sample = nativeHalo || timelineSample(sequence.frames.length, now - first.at, sequence.frameMs, true);
       let rotation = Number(row.nFollowType) === 1 ? facing : Number(row.nFollowType) === 2 ? cannon : 0;

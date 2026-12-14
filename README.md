@@ -341,3 +341,29 @@ exercise reached the actual app login with normal and unavailable canvas
 contexts, and showed recovery controls for a failed UI catalog. Menu→battle,
 concurrent menu/battle and repeat-menu ordering passed. These tests do not use
 or control the user's browser, keyboard or mouse.
+
+## Skill buff replay — 14 December 2026
+
+Build `bb-skill-buff-20261214l` corrects the attached skill movie lifecycle.
+When S1559 removes a buff and S1558 adds it again before the next rendered
+frame, the previous template-keyed cache kept playing the released movie.
+The renderer now reads the existing instance-aware presentation journal:
+removing the final reference and adding another starts a fresh movie;
+overlapping references and S1581 timer updates preserve ongoing playback.
+This changes presentation only, without changing native packets or combat data.
+
+Verified cases cover Iron Man's Tia Tan Ra (363301), Groot's Suc Manh Thien
+Nhien (416401), and Kakashi's Loi Thiet Dao (330402). The shared correction
+also applies to other attached buff movies. The 52 original SWF effects in
+these three base kits match BangBang_Offline commit
+`c1cf0f2bec9a35ee16066c47800703027d9b80e2` byte for byte; its three action
+handlers and shared skin-effect module also match the current project.
+The original TankLib CTank uses one reference-counted AutoCenterLoader per
+buff template, released only when the final reference is removed.
+
+Validation: 109 Node tests passed, including 13 replay regressions using the
+actual combat reducer and BattleView draw method. A separate new headless
+browser rendered all three original atlases and verified fresh source frame1
+after remove/add, with no page errors. It did not attach to the user's browser.
+This release uses source/runtime-contract comparison and replay fixtures;
+it does not claim a fresh live reference match or full skill-by-skill pixel parity.
