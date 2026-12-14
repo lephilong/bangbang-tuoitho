@@ -17,3 +17,33 @@
 .m84-cancel-label{font-size:10px;text-align:center;line-height:20px}
 .m84-find-status{font:12px/18px Tahoma,Arial,sans-serif;text-align:center;white-space:normal}
 .m84-native-chat button[aria-disabled=true],.m84-native-sidebar button[aria-disabled=true],.m84-room-card button[aria-disabled=true]{cursor:default}
+/* Room creation follows the native two-column dialog. Keep advanced bot
+ * settings reachable inside its own scroll area, never beyond the frame. */
+.m816-create-panel{font:13px Tahoma,Arial,sans-serif}
+.m816-create-line{display:flex;align-items:center;gap:12px;margin:0;color:#fff;font-weight:bold;text-shadow:0 1px 2px #27779d}
+.m816-create-line>span{flex:0 0 65px;text-transform:uppercase;font-size:11px}
+.m816-create-line>input,.m816-create-line>select{box-sizing:border-box;min-width:0;width:315px;height:35px;border:3px solid #f9eee3;outline:1px solid #599cb3;border-radius:20px;background:linear-gradient(#94d1e8,#1387b4);color:white;padding:3px 12px;font:bold 13px Tahoma,Arial,sans-serif}
+.m816-create-line option{background:#126f94;color:white}
+.m816-create-mode.m8-button{box-sizing:border-box;padding:0 26px 0 8px;border:2px solid #87d9f4;border-radius:9px;background:linear-gradient(#8bd7f2,#169acd 48%,#3fb5df);box-shadow:inset 0 0 5px #fff8;color:white;font:bold 14px Tahoma,Arial,sans-serif;text-shadow:0 1px 2px #19638b}
+.m816-create-mode[aria-pressed=true]{background:linear-gradient(#fff5a1,#ffa726 48%,#ff8b19);border-color:#ffe8a3;box-shadow:0 0 5px #c08b49,inset 0 0 6px white}
+.m816-mode-arrow{position:absolute;right:9px;top:9px;font-size:20px}
+.m816-create-description{box-sizing:border-box;padding:12px;overflow:auto;overscroll-behavior:contain;border:2px solid #80a8b8;border-radius:6px;background:#fff7ef;color:#89521e;scrollbar-width:thin}
+.m816-create-description>.m8-note{margin:0 0 14px;font:bold 16px/1.5 Tahoma,Arial,sans-serif;color:inherit}
+.m816-create-advanced{border-top:1px solid #dec9b6;font:12px/1.4 Tahoma,Arial,sans-serif}
+.m816-create-advanced summary{padding:9px 0;cursor:pointer;font-weight:bold;color:#146f91}
+.m816-bot-form .m81337-create-pair{gap:9px}
+.m816-bot-form .m8-field{display:block;margin:0 0 9px;font:11px/1.4 Tahoma,Arial,sans-serif;color:#614224}
+.m816-bot-form select{display:block;box-sizing:border-box;width:100%;height:28px;margin-top:4px;padding:2px;border:1px solid #8eb5c7;border-radius:4px;background:#fff;color:#224b64;font:11px Tahoma,Arial,sans-serif}
+.m816-create-submit.m8-button{padding:0;border:3px solid #f5fff0;border-radius:24px;background:linear-gradient(#d8f89c,#98d53b 55%,#74bb1a);box-shadow:0 0 0 1px #91b999,inset 0 0 5px #eaffbf;color:white;text-transform:uppercase;font:bold 12px Tahoma,Arial,sans-serif;text-shadow:0 1px 2px #5d8526}
+.m816-flow-chat .m84-chat-log{pointer-events:auto;overflow:auto}
+.m8-shell .m816-flow-chat .m84-chat-input{top:160px!important;left:0!important;box-sizing:border-box;width:230px!important;height:30px!important;display:flex;align-items:center;gap:3px;padding:2px 3px;background:linear-gradient(#168cba,#066287);border:2px solid white;border-radius:16px}
+.m816-flow-chat .m84-chat-input>.m8-art{display:none}
+.m8-shell .m816-flow-chat .m84-chat-channel{position:static!important;flex:0 0 44px;width:44px!important;height:20px!important;font-size:10px;line-height:20px}
+.m8-shell .m816-flow-chat .m8-chat-live-input{position:static!important;flex:1;min-width:0;width:0!important;height:22px!important;padding:1px 3px;border:0;font-size:11px}
+.m8-shell .m816-flow-chat .m8-chat-send-btn{position:static!important;flex:0 0 28px;width:28px!important;height:22px!important;min-height:0;padding:0;border:0;border-radius:12px;background:#239dca;font-size:10px}
+.m81337-room-count{padding:0;text-align:left!important}
+.m81337-room-policies.m816-room-policies{display:block;left:650px;top:49px;width:141px;height:28px;z-index:5}
+.m816-room-policies summary{box-sizing:border-box;height:28px;padding:5px 9px;cursor:pointer;border:1px solid #83d9ed;border-radius:18px;color:white;background:linear-gradient(#62c3e5,#078bb8);font:bold 11px Tahoma,Arial,sans-serif;text-align:center}
+.m816-room-policy-body{position:absolute;right:0;top:32px;box-sizing:border-box;width:245px;padding:12px;border:2px solid #a1e7fa;border-radius:8px;background:#087ca5;box-shadow:0 3px 10px #00374baa}
+.m816-room-policy-body label{display:flex;justify-content:space-between;margin:0 0 8px}
+.m816-room-policy-body label:last-child{margin-bottom:0}

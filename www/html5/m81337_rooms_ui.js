@@ -112,13 +112,15 @@ export function createRoomsOnlineList(ui,list){
 }
 
 export function createRoomPolicies(ui){
-  const root=element('div',null,'m81337-room-policies'),selectors=[];
+  const root=element('details',null,'m81337-room-policies m816-room-policies'),selectors=[];
+  root.append(element('summary','Tùy chỉnh bot'));
+  const body=element('div',null,'m816-room-policy-body');root.append(body);
   for(const camp of [1,2]){
     const label=element('label'),select=selectInput(BOT_AI_OPTIONS,'legacy',`Loại bot phe ${camp}`);
     select.dataset.testid=`room-bot-ai-${camp}`;
     select.addEventListener('change',()=>{const room=sharedWaitingRoom(ui.state),policy=select.value;
       if(room)return roomAction(ui,room.room_id,()=>ui.client.setRoomBotAI(camp,policy))();});
-    label.append(element('span',`Bot phe ${camp}`),select);root.append(label);selectors.push({camp,select});
+    label.append(element('span',`Bot phe ${camp}`),select);body.append(label);selectors.push({camp,select});
   }
   return {root,update(){
     const room=sharedWaitingRoom(ui.state);root.hidden=!room;

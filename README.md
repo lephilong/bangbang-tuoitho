@@ -157,3 +157,22 @@ node --test tests/garage_shop_layout.mjs tests/lobby_hud_layout.mjs
 
 Trang xem thử có thêm Gara tank/Cửa hàng, dùng catalog shop gốc làm dữ liệu QA
 cục bộ. Không gửi lệnh mua hay thay đổi nhân vật lên máy chủ thật.
+
+## Tạo phòng và phòng chờ PvP (14/12/2026)
+
+Hộp tạo đội dùng bố cục hai cột, nút chế độ lớn, bản đồ ở trên và mô tả bên
+phải. Tùy chỉnh bot có vùng cuộn riêng, giữ đủ số lượng, AI từng phe, cấp,
+quân hàm, Guild và ngọc. Chuyển luyện tập rồi quay lại sẽ khôi phục số bot
+đã chọn. Tên phòng được máy chủ đặt theo bản đồ; hai lựa chọn hiện có là
+đấu tự do và luyện tập. Chưa bổ sung ghép ngẫu nhiên hay mật khẩu phòng.
+
+Phòng chờ giữ mười ô tank theo hai hàng năm ô, khung bản đồ, danh sách online
+và các lệnh phòng thật. Cấu hình AI chuyển vào nút mở rộng trên đầu phòng;
+hủy sẵn sàng nằm cạnh đổi phe. Chat có vùng lịch sử đầy đủ và ô nhập ở thanh
+dưới, không chồng lên menu. Hộp tạo đội khóa menu bên dưới và giữ focus bàn
+phím trong hộp; focus không cuộn lệch sân khấu.
+
+Trang xem thử thêm Tạo phòng/Phòng chờ PvP với dữ liệu cục bộ. Kiểm tra tại
+1280×800, 1366×768, 1000×600, 844×390, 508×848 và 390×844; cùng các thao tác
+chuyển chế độ, gửi cấu hình, sẵn sàng/hủy và đổi AI bot. Chưa thay thế kiểm
+thử một trận PvP nhiều người đầy đủ.

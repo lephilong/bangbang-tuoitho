@@ -43,12 +43,13 @@ function scrollbar(ui,height,{green=false,onUp=null,onDown=null}={}){
 }
 function createChat(ui,isRoom,{lobby=false}={}){
   const root=at(element('section',null,'m84-native-chat'),isRoom?9:10,401,464,150);
+  if(!lobby)root.classList.add('m816-flow-chat');
   if(lobby){root.classList.add('m814-lobby-chat');root.style.removeProperty('top');root.style.removeProperty('left');root.style.height='160px';}
   root.setAttribute('aria-label','Khung chat');root.append(art(ui,'chatBk',0,-4,null,154));
   const channels=[['world','Tổng'],['room','Room'],['team','Team'],['guild','Guild']];
   let activeChannel=isRoom?'room':'world',lastId=0,disposed=false;
   const tabNodes=[];
-  const log=at(element('div',null,'m84-chat-log m8-chat-live-log'),30,26,398,lobby?110:80);log.setAttribute('role','log');
+  const log=at(element('div',null,'m84-chat-log m8-chat-live-log'),30,26,398,lobby?110:116);log.setAttribute('role','log');
   const chLabel=label(isRoom?'Room':'Thế giới',31,10,70,19,'m84-chat-channel');
   const syncTabs=()=>{
     tabNodes.forEach(({key,node,title})=>{
@@ -73,7 +74,7 @@ function createChat(ui,isRoom,{lobby=false}={}){
   ]){
     root.append(button(ui,key,text,act,10,y));
   }
-  root.append(log,at(scrollbar(ui,lobby?110:80,{onUp:()=>{log.scrollTop=Math.max(0,log.scrollTop-48);},onDown:()=>{log.scrollTop+=48;}}),428,26));
+  root.append(log,at(scrollbar(ui,lobby?110:116,{onUp:()=>{log.scrollTop=Math.max(0,log.scrollTop-48);},onDown:()=>{log.scrollTop+=48;}}),428,26));
   const inputWrap=at(element('form',null,'m84-chat-input m8-chat-live-form'),0,lobby?166:110,450,36);
   inputWrap.append(art(ui,'chatbghead',6,-3,null,39),art(ui,'chatbgmid',116,-3,280,39),art(ui,'chatbgtail',396,-3,null,39),chLabel);
   const input=at(textInput('',{placeholder:'Nhập chat rồi Enter...',maxLength:200}),110,6,238,26);
@@ -319,13 +320,13 @@ export function buildNativeRoom(ui){
   ui.roomClose=ui.imageButton('public.close','Rời phòng',()=>ui.run(()=>ui.client.leaveRoom()),978,15,{width:24,height:24,testId:'m81-room-close'});ui.content.append(ui.roomClose);
   ui.roomTitle=label('',425,22,168,24,'m84-room-title');ui.roomId=label('',103,55,76,22);
   ui.content.append(ui.roomTitle,art(ui,'title_teamnumber_t',35,54),art(ui,'label40x20',92,53),ui.roomId);
-  ui.roomPolicies=createRoomPolicies(ui);ui.roomCount=label('',650,55,141,22,'m81337-room-count');
+  ui.roomPolicies=createRoomPolicies(ui);ui.roomCount=label('',197,55,220,22,'m81337-room-count');
   ui.content.append(ui.roomPolicies.root,ui.roomCount);
   ui.roomCards=at(element('section',null,'m84-room-roster'),0,0,808,399);ui.roomCards.setAttribute('aria-label','Đội hình hai phe');ui.content.append(ui.roomCards);
   ui.roomMap=at(assetImage(ui.assets.m3.maps[String(ui.state?.flow?.mapId)]?.preview,mapName(ui.state?.flow?.mapId)),509,433,168,100);ui.content.append(ui.roomMap,art(ui,'startgame_background_t',498,424));
   ui.readyButton=button(ui,'ready_button_t','Sẵn sàng',()=>ui.run(()=>{const self=ui.state.flow.roster.find(c=>c.accountId===ui.state.accountId);return ui.client.setReady(!self?.ready);}),688,440,{testId:'m8-ready'});
   ui.startButton=button(ui,'startgame_button_t','Vào game',()=>ui.run(()=>ui.client.startMatch()),688,440,{testId:'m8-start'});
-  ui.ownerCancel=button(ui,'button_2_s_blue','Hủy sẵn sàng',()=>ui.run(()=>ui.client.setReady(false)),687,528,{testId:'m81-owner-cancel-ready'});
+  ui.ownerCancel=button(ui,'button_2_s_blue','Hủy sẵn sàng',()=>ui.run(()=>ui.client.setReady(false)),496,405,{testId:'m81-owner-cancel-ready'});
   ui.ownerCancel.append(label('Hủy sẵn sàng',0,2,86,22,'m84-cancel-label'));
   ui.changeCamp=button(ui,'button_2_blue','Đổi phe',()=>ui.run(()=>ui.client.changeRoomCamp()),595,404,{icon:'b2_changeteam_t',testId:'m82-change-camp'});
   ui.roomSidebar=createSidebar(ui);ui.content.append(ui.readyButton,ui.startButton,ui.ownerCancel,ui.changeCamp,createChat(ui,true),ui.roomSidebar.root);
