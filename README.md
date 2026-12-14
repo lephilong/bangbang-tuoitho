@@ -91,25 +91,34 @@ Bài thử chủ động làm mất một phản hồi đổi gói để kiểm 
 `net::ERR_FAILED` dự kiến được tách khỏi lỗi thực tế. Kích thước mobile được
 mô phỏng trong trình duyệt; không thay thế kiểm tra trên thiết bị thật.
 
-## Hiệu ứng mặc định cho mọi tank
+## Hiệu ứng skin và vòng sáng gốc
 
-Tank chưa dùng skin/vòng sáng đều có vòng sáng mặc định từ tài nguyên gốc,
-ở mọi cấp. Chân dung trong sảnh, kho và màn tải trận cùng dùng một quy tắc;
-trong trận, vòng sáng là lớp hiển thị riêng, không sửa buff/chỉ số hoặc trang bị.
-Skin và vòng sáng được trang bị vẫn có ưu tiên. Hình icon/preview yêu cầu
-`clearEffect` rõ ràng vẫn giữ nguyên để tránh che giao diện.
+Skin dùng animation thân, đạn, kỹ năng và hiệu ứng trong bộ tài nguyên gốc.
+Vòng sáng là trang bị riêng; không tự lắp vòng theo màu/bậc skin. Khi chưa
+trang bị vòng sáng, hiệu ứng master chỉ hiện ở cấp tank6, theo quy tắc `LEVEL=6`
+trong danh mục nguồn. Các lớp này chỉ phục vụ hiển thị, không sửa buff hay chỉ số.
 
-Nhịp chuyển động dùng timeline 24 FPS có sẵn, các hạt phụ mặc định giới hạn
-16 hạt và 2 đốm chuyển động, canvas phụ tối đa khoảng 30 FPS. Chân dung ngoài
-màn hình không vẽ; các tank trong trận dùng chung atlas đã tải trước khi vào trận.
-Vòng mặc định trong trận chỉ vẽ một lớp gốc, không thêm lớp phát sáng chồng
-và các hạt phụ dành cho vòng sáng trang bị.
+Chân dung và vòng sáng chạy timeline gốc24FPS. Đã bỏ các hạt sáng, nhấp nhô,
+quét sáng và tăng độ sáng bằng CSS/canvas được thêm chung cho nhiều skin.
+Trong trận mỗi movie vòng sáng được vẽ một lần, giữ tỷ lệ và alpha nguyên gốc;
+không tự thu vòng skin phụ hay vẽ thêm một lớp ánh sáng chồng lên bản gốc.
+`clearEffect` tắt lớp vòng sáng; vòng đã trang bị được ưu tiên hơn master.
+Tùy chọn giảm chuyển động của thiết bị vẫn được tôn trọng.
 
 ```bash
+node --test tests/skin_fx_presentation.mjs
 node tests/default_tank_fx.mjs
-BB_TEST_URL=https://bangbang.goltong.io.vn python tests/browser_default_tank_portraits.py
-BB_TEST_URL=https://bangbang.goltong.io.vn python tests/browser_default_tank_fx.py
 ```
+
+Kiểm tra danh mục:323 ngoại hình skin sẵn sàng,10.314 tham chiếu tài nguyên,
+5.380 tệp nguồn/atlas trên máy chủ đều tồn tại và khớp dung lượng. Hai skin
+Xạ Thủ Bóng Đêm (Mikasa) và Xe Bí Ngô II vẫn chưa có đầy đủ binding đã xác minh;
+không mở cờ hỗ trợ hay thay hình giả. Các ngoại hình theo cấp của Lạc Long Quân
+và Nữ Thần Thời Gian dùng lựa chọn riêng đã có, không phải vật phẩm skin mới.
+
+Trang QA `tests/skin_fx_preview.html` xem các bậc skin bằng tài nguyên thật.
+Nút phát animation chỉ dành cho trang QA để kiểm tra khi trình duyệt đang
+bật giảm chuyển động; không đổi cài đặt hệ điều hành hay hành vi game thật.
 
 ## Sảnh và HUD theo bố cục tham khảo (14/12/2026)
 

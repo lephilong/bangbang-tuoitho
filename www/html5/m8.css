@@ -82,19 +82,6 @@ body :is(.m8-shell,.m81-settings,.m8-account) select option:disabled{background:
 .m8-portrait{position:relative;display:inline-block;flex:none;overflow:hidden;pointer-events:none;vertical-align:middle;contain:layout paint;user-select:none}
 .m8-portrait-content{position:absolute;left:0;top:0;width:200px;height:200px;transform-origin:0 0}
 .m8-portrait-layer,.m8-portrait-bitmap{position:absolute;left:0;top:0;max-width:none;background-repeat:no-repeat;image-rendering:auto}
-@keyframes bbPortraitIdle{0%,100%{transform:translate3d(0,1px,0) scale(.995) rotate(-.7deg);filter:drop-shadow(0 4px 12px rgba(95,220,255,.35)) brightness(1)}50%{transform:translate3d(0,-7.5px,0) scale(1.038) rotate(1deg);filter:drop-shadow(0 12px 22px rgba(255,225,115,.65)) brightness(1.09)}}
-@keyframes bbSkinIdleGold{0%,100%{transform:translate3d(0,1px,0) scale(.995) rotate(-.7deg);filter:drop-shadow(0 0 12px rgba(255,195,45,.52)) brightness(1.02)}50%{transform:translate3d(0,-8px,0) scale(1.042) rotate(1.1deg);filter:drop-shadow(0 0 26px rgba(255,225,100,.92)) brightness(1.12)}}
-@keyframes bbSkinIdleCyan{0%,100%{transform:translate3d(0,1px,0) scale(.995) rotate(-.7deg);filter:drop-shadow(0 0 12px rgba(45,210,255,.55)) brightness(1.02)}50%{transform:translate3d(0,-8px,0) scale(1.042) rotate(1.1deg);filter:drop-shadow(0 0 26px rgba(100,240,255,.95)) brightness(1.12)}}
-@keyframes bbSkinIdleViolet{0%,100%{transform:translate3d(0,1px,0) scale(.995) rotate(-.8deg);filter:drop-shadow(0 0 14px rgba(215,90,255,.58)) brightness(1.03)}50%{transform:translate3d(0,-8.5px,0) scale(1.045) rotate(1.1deg);filter:drop-shadow(0 0 28px rgba(240,130,255,.96)) brightness(1.14)}}
-@keyframes bbSkinIdleOrange{0%,100%{transform:translate3d(0,1px,0) scale(.995) rotate(-.8deg);filter:drop-shadow(0 0 15px rgba(255,145,20,.62)) brightness(1.03)}50%{transform:translate3d(0,-8.5px,0) scale(1.048) rotate(1.2deg);filter:drop-shadow(0 0 30px rgba(255,185,55,.98)) brightness(1.15)}}
-@keyframes bbHaloAuraSpin{0%{transform:translate(-50%,-50%) rotate(0deg) scale(.94);opacity:.55}50%{transform:translate(-50%,-50%) rotate(180deg) scale(1.08);opacity:.92}100%{transform:translate(-50%,-50%) rotate(360deg) scale(.94);opacity:.55}}
-@keyframes bbHaloSurfaceGlow{0%,100%{filter:brightness(1.02) drop-shadow(0 0 6px var(--bb-halo-glow,rgba(120,220,255,.42)))}50%{filter:brightness(1.22) drop-shadow(0 0 15px var(--bb-halo-glow,rgba(120,220,255,.85)))}}
-@keyframes bbSkinSparkPulse{0%{transform:translate(-50%,-50%) scale(.88) rotate(0deg);opacity:.38}50%{transform:translate(-50%,-50%) scale(1.08) rotate(180deg);opacity:.78}100%{transform:translate(-50%,-50%) scale(.88) rotate(360deg);opacity:.38}}
-.m8-portrait-bitmap-animated{animation:bbPortraitIdle 2.3s ease-in-out infinite;will-change:transform,filter}
-.m8-portrait[data-skin-quality="2"] .m8-portrait-bitmap-animated{animation-name:bbSkinIdleGold}
-.m8-portrait[data-skin-quality="3"] .m8-portrait-bitmap-animated{animation-name:bbSkinIdleCyan}
-.m8-portrait[data-skin-quality="4"] .m8-portrait-bitmap-animated{animation-name:bbSkinIdleViolet}
-.m8-portrait[data-skin-quality="5"] .m8-portrait-bitmap-animated{animation-name:bbSkinIdleOrange}
 .m8-portrait[data-native-halo-id="5500002"],.m8-portrait[data-native-halo-id="7003002"]{--bb-halo-glow:rgba(70,210,255,.82);--bb-halo-rgb:70,210,255}
 .m8-portrait[data-native-halo-id="5500004"]{--bb-halo-glow:rgba(255,145,30,.88);--bb-halo-rgb:255,145,30}
 .m8-portrait[data-native-halo-id="5500005"]{--bb-halo-glow:rgba(210,90,255,.85);--bb-halo-rgb:210,90,255}
@@ -104,17 +91,9 @@ body :is(.m8-shell,.m81-settings,.m8-account) select option:disabled{background:
 .m8-portrait[data-skin-quality="5"]:not([data-native-halo-id]){--bb-halo-rgb:255,155,35}
 .m8-portrait[data-skin-quality="3"]:not([data-native-halo-id]){--bb-halo-rgb:65,205,255}
 .m8-portrait[data-skin-quality="2"]:not([data-native-halo-id]){--bb-halo-rgb:255,210,60}
-.m83-halo-surface.m83-halo-animated{mix-blend-mode:screen;animation:bbHaloSurfaceGlow 1.7s ease-in-out infinite;will-change:filter}
-.m83-halo-bottom.m83-halo-animated{animation:bbHaloSurfaceGlow 2.2s ease-in-out infinite;will-change:filter}
-.m83-halo-aura{position:absolute;left:50%;top:58%;width:168px;height:112px;border-radius:50%;pointer-events:none;background:radial-gradient(ellipse at center,rgba(var(--bb-halo-rgb,90,210,255),.42) 0%,rgba(var(--bb-halo-rgb,90,210,255),.16) 44%,rgba(var(--bb-halo-rgb,90,210,255),0) 70%);mix-blend-mode:screen;animation:bbHaloAuraSpin 4.6s linear infinite;will-change:transform,opacity}
-.m83-skin-spark{position:absolute;left:50%;top:48%;width:176px;height:176px;border-radius:50%;pointer-events:none;mix-blend-mode:screen;background:radial-gradient(circle at 30% 30%,rgba(255,255,255,.32) 0%,rgba(var(--bb-halo-rgb,255,200,90),.24) 24%,transparent 52%),radial-gradient(circle at 72% 66%,rgba(var(--bb-halo-rgb,255,200,90),.28) 0%,transparent 48%);animation:bbSkinSparkPulse 3.4s linear infinite;will-change:transform,opacity}
-@keyframes bbSkinSweep{0%{transform:translate(-50%,-50%) rotate(25deg) translateX(-125px);opacity:0}22%{opacity:.68}52%{transform:translate(-50%,-50%) rotate(25deg) translateX(125px);opacity:0}100%{transform:translate(-50%,-50%) rotate(25deg) translateX(125px);opacity:0}}
 @keyframes bbLobbyMote{0%{transform:translate3d(0,18px,0) scale(.5);opacity:0}25%{opacity:.85}75%{opacity:.7}100%{transform:translate3d(14px,-55px,0) scale(1.15);opacity:0}}
-.m83-fx-canvas{position:absolute;left:0;top:0;width:200px;height:200px;pointer-events:none;mix-blend-mode:screen;z-index:2}
-.m83-skin-sweep{position:absolute;left:50%;top:48%;width:58px;height:156px;border-radius:50%;pointer-events:none;mix-blend-mode:screen;background:linear-gradient(90deg,transparent,rgba(255,255,255,.55),transparent);filter:blur(4px);animation:bbSkinSweep 2.4s ease-in-out infinite;will-change:transform,opacity}
 .m83-lobby-ambient{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:1}
 .m83-lobby-mote{position:absolute;width:8px;height:8px;border-radius:50%;background:radial-gradient(circle,#fff 0%,rgba(130,235,255,.85) 45%,transparent 75%);box-shadow:0 0 10px rgba(130,235,255,.8);animation:bbLobbyMote 4s ease-in-out infinite;will-change:transform,opacity}
-@media (prefers-reduced-motion:reduce){.m8-portrait-bitmap-animated,.m83-halo-surface.m83-halo-animated,.m83-halo-bottom.m83-halo-animated,.m83-halo-aura,.m83-skin-spark,.m83-skin-sweep,.m83-lobby-mote{animation:none}}
 .m8-lobby-tank-name{text-align:center;font-size:21px!important;text-shadow:0 2px 3px #041d38;color:#ffffd9;white-space:nowrap}
 .m8-lobby-tank-stats{text-align:center;color:#f7e9a1;font-weight:bold;text-shadow:0 1px 3px #000}
 .m8-robo-intro{padding:10px 18px;background:linear-gradient(90deg,#052c48cc,#052c4811);border-left:3px solid #55d4f1}
@@ -415,3 +394,4 @@ body :is(.m8-shell,.m81-settings,.m8-account) select option:disabled{background:
 .m8-selection-window{width:504px}
 .m818-selection-title{font:bold 25px/32px Tahoma,Arial,sans-serif;color:#fff400;text-align:center;white-space:nowrap}
 .m818-selection-skin{box-sizing:border-box;border:1px solid #1b79b4;border-radius:4px;background:linear-gradient(#49add1,#1785b1);padding:2px 5px;font:12px/18px Tahoma,Arial,sans-serif;color:white;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;pointer-events:none}
+@media (prefers-reduced-motion:reduce){.m83-lobby-mote{animation:none}}

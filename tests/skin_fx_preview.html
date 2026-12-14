@@ -1,0 +1,29 @@
+<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><base href="/html5/"><title>Bang Bang · Kiểm tra skin gốc</title>
+<link rel="stylesheet" href="m8.css"><style>body{margin:0;background:#072238;color:white;font:14px Arial}header{padding:16px}select{max-width:95%;padding:8px}main{display:flex;flex-wrap:wrap;gap:16px;padding:16px}article{width:220px;padding:12px;border:1px solid #5194b2;border-radius:8px;background:#174563}h2{font-size:14px;margin:0 0 12px}small{display:block;margin-top:12px}.preview{height:210px;position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden}.m8-portrait{flex-shrink:0}output{display:block;padding:12px;white-space:pre-wrap}</style></head><body><header>Kiểm tra tài nguyên skin gốc <select aria-label="Tank"><option>Đang tải…</option></select> <label><input type="checkbox" aria-label="Phát animation mẫu"> Phát animation mẫu (chỉ kiểm thử)</label></header><main></main><output role="status">Đang tải danh mục…</output>
+<script type="module">
+import {M8UIAssets} from './m8_assets.js';
+const assets=new M8UIAssets(),select=document.querySelector('select'),main=document.querySelector('main'),report=document.querySelector('output');let portraits=[];
+try{
+ await assets.load();select.replaceChildren();
+ const originalMotion=assets.menuAnimations.motion;
+ document.querySelector('input').onchange=event=>{
+  assets.menuAnimations.motion=event.target.checked?{matches:false}:originalMotion;
+  assets.onPortraitMotion();assets.menuAnimations.refresh();
+ };
+ const tanks=Object.entries(assets.garage.tanks).filter(([id])=>assets.garage.skins.some(skin=>skin.tankId===Number(id)&&skin.ready));
+ for(const[id,tank]of tanks){const option=document.createElement('option');option.value=id;option.textContent=tank.name;select.append(option);}
+ const render=()=>{
+  portraits.forEach(p=>p.dispose());portraits=[];main.replaceChildren();
+  const tankId=Number(select.value),base=assets.garage.levels[`${tankId}:1`],skins=assets.garage.skins.filter(skin=>skin.tankId===tankId&&skin.ready);
+  const candidates=assets.presentation.skinCandidates[tankId]||[];
+  const choices=[{externalId:base.externalId||base.defaultExternal,quality:0},...[2,3,4,5].map(quality=>{const candidate=candidates.find(row=>row.quality===quality&&skins.some(skin=>skin.externalId===row.externalId));return candidate;}).filter(Boolean)];
+  for(const choice of choices.filter(choice=>assets.hud.portraits[choice.externalId])){const card=document.createElement('article'),title=document.createElement('h2'),view=document.createElement('div'),detail=document.createElement('small');
+   title.textContent=choice.quality?`${assets.garage.items[choice.itemId]?.name||'Skin'} · bậc ${choice.quality}`:'Ngoại hình gốc';view.className='preview';
+   const portrait=assets.createPortrait(choice.externalId,{size:160,tank:{tankId,level:1,externalId:0,haloId:0},preferNative:true});portraits.push(portrait);view.append(portrait);
+   detail.textContent=`Ngoại hình ${choice.externalId} · vòng sáng ${portrait.dataset.nativeHaloId||'không'}`;card.append(title,view,detail);main.append(card);
+  }
+  report.textContent=JSON.stringify({tankId,previews:choices.length,halos:portraits.map(p=>p.dataset.nativeHaloId||null),extraParticleCanvases:main.querySelectorAll('.m83-fx-canvas').length},null,2);
+ };
+ select.onchange=render;render();
+}catch(error){report.textContent=error.stack||error.message;document.body.dataset.failed='true';}
+</script></body></html>

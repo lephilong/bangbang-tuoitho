@@ -4,22 +4,7 @@
 import {NATIVE_EFFECT_TICK_MS} from './m83_effect_timeline.js';
 
 const MASTER_BUFF = 15001;
-const SKIN_QUALITY_BUFF = Object.freeze({5: 15004, 4: 15005, 3: 15002, 2: 15007});
 const uint = value => Number.isInteger(value) && value >= 0 && value <= 0xffffffff;
-function skinBuffForCharacter(presentation, character) {
-  const ext = Number(character?.externalId ?? character?.other?.externalId ?? 0);
-  const tid = character?.tankId ?? character?.other?.tankId;
-  if (!ext || !presentation?.skinCandidates) return 0;
-  const lists = tid != null ? [presentation.skinCandidates[String(tid)] || []] : Object.values(presentation.skinCandidates);
-  let best = 0;
-  for (const rows of lists) {
-    for (const row of rows || []) {
-      if (Number(row.externalId) === ext && (row.quality || 0) > best) best = row.quality;
-    }
-  }
-  return SKIN_QUALITY_BUFF[best] || 0;
-}
-
 function aborted(store, generation) {
   if (generation !== store.sceneGeneration)
     throw new DOMException('Tài nguyên vòng sáng thuộc trận trước đã đóng.', 'AbortError');
@@ -30,13 +15,9 @@ export async function prepareM83BattleHalo(store, prepared, scene,
   {catalogUrl = './m83_battle_halo_catalog.json'} = {}) {
   if (!prepared?.supported) return prepared;
   const generation = store.sceneGeneration;
-  const [response, presRes] = await Promise.all([
-    fetch(catalogUrl, {cache: 'default', signal: store.abortController?.signal}),
-    fetch('./m83_presentation_catalog.json', {cache: 'default', signal: store.abortController?.signal}).catch(() => null),
-  ]);
-  if (!response.ok) throw new Error('Không tải được tài nguyên vòng sáng của tank.');
-  const extension = await response.json();
-  const presentation = presRes && presRes.ok ? await presRes.json().catch(() => null) : null;
+  const response=await fetch(catalogUrl, {cache:'default',signal:store.abortController?.signal});
+  if(!response.ok)throw new Error('Không tải được tài nguyên vòng sáng của tank.');
+  const extension=await response.json();
   aborted(store, generation);
   if (extension.schemaVersion !== 1 || extension.consumer !== 'CTank/AutoCenterLoader'
       || extension.stageFps !== 24 || !extension.buffs?.[MASTER_BUFF])
@@ -47,12 +28,11 @@ export async function prepareM83BattleHalo(store, prepared, scene,
     const haloId = character.haloId ?? character.other?.haloId ?? 0;
     if (!uint(accountId) || !uint(haloId) || Object.hasOwn(byAccount, accountId))
       throw new Error('Đội hình có thông tin vòng sáng không hợp lệ.');
-    const skinBuff = skinBuffForCharacter(presentation, character);
-    byAccount[accountId] = {haloId, skinBuff};
+    const tankLevel=Number(character.tankLevel??character.other?.tankLevel??0);
+    byAccount[accountId] = {haloId, tankLevel};
     const itemBuff = Number(extension.itemBuffIds?.[haloId]) || 0;
     if (itemBuff) required.add(itemBuff);
-    if (skinBuff) required.add(skinBuff);
-    if (!itemBuff && !skinBuff) required.add(MASTER_BUFF);
+    if (!haloId && tankLevel===6) required.add(MASTER_BUFF);
   }
   // Bind only szBuffSwf. Raw fields, canonical IDs, state and gameplay tables
   // remain the accepted M6 values. The immutable M6 JSON file is never edited.
@@ -89,9 +69,9 @@ export async function prepareM83BattleHalo(store, prepared, scene,
   return prepared;
 }
 
-/** A separate display vector. Plain tanks at every level reuse buff15001 art;
- * this never inserts a gameplay buff into TankInfo or changes its attributes.
- * Equipped custom/skin art takes priority over this default visual ring.
+/** Presentation only: explicit halo equipment overrides the level6 master.
+ * A skin's source animation remains in its native body/effects. Receiving a
+ * real native buff always keeps that authoritative vector intact.
  */
 export function nativeHaloBuffVector(actor, state, prepared) {
   const vector = Object.values(actor?.buffs || {}), setup = prepared?.m83BattleHalo;
@@ -102,29 +82,16 @@ export function nativeHaloBuffVector(actor, state, prepared) {
   const parent = shadow ? state?.actors?.[String(actor.ownerId)] : actor;
   if (!parent) return vector;
   const character = setup.byAccount[parent.accountId];
-  const customBuff = Number(setup.itemBuffIds[character?.haloId]) || Number(character?.skinBuff) || 0;
-  if (!customBuff) {
-    if (!vector.some(b => Number(b.templateId) === MASTER_BUFF)) {
-      return [...vector, {
-        templateId: MASTER_BUFF, instanceId: null, casterId: parent.objectId,
-        receivedAt: actor.lastSnapshotAt, presentationSource: 'default-tank-halo',
-      }];
-    }
-    return vector;
-  }
-  const result = vector.filter(buff => Number(buff.templateId) !== MASTER_BUFF);
-  if (!result.some(buff => Number(buff.templateId) === customBuff)) result.push({
-    templateId: customBuff, instanceId: null, casterId: parent.objectId,
-    receivedAt: actor.lastSnapshotAt, presentationSource: 'native-character-halo',
+  const customBuff=Number(setup.itemBuffIds[character?.haloId])||0;
+  const level=Number(parent.tankLevel??character?.tankLevel??0);
+  const master=!character?.haloId&&level===6;
+  if(!customBuff&&!master)return vector;
+  const wanted=customBuff||MASTER_BUFF;
+  const result=customBuff?vector.filter(buff=>Number(buff.templateId)!==MASTER_BUFF):[...vector];
+  if(!result.some(buff=>Number(buff.templateId)===wanted))result.push({
+    templateId:wanted,instanceId:null,casterId:parent.objectId,receivedAt:actor.lastSnapshotAt,
+    presentationSource:customBuff?'native-character-halo':'native-level6-halo',
   });
-  const skinBuff = Number(character?.skinBuff) || 0;
-  if (skinBuff && skinBuff !== customBuff && !result.some(buff => Number(buff.templateId) === skinBuff)) {
-    result.push({
-      templateId: skinBuff, instanceId: null, casterId: parent.objectId,
-      receivedAt: actor.lastSnapshotAt, presentationSource: 'native-character-halo',
-      secondarySkinAura: true,
-    });
-  }
   return result;
 }
 
