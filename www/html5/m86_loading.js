@@ -1,3 +1,5 @@
+import {LOADING_FRAME,playerLoadingDisplay,resourceLoadingPercent,chatRoomId,loadingPortraitRect} from './m818_pvp_presentation.js';
+import {nativePortraitViewport} from './m83_tank_presentation.js';
 /* Native NewBattlePlayerLoadingFrame / PlayerLoadingProxy presentation.
  * Layout and artwork come from the original preload module. No fake readiness,
  * equipment, rank, reward, bot progress or additional loading delay is created.
@@ -98,7 +100,7 @@ export function preloadLoadingRoster(assets,state) {
 export class M86LoadingView {
   constructor(ui) {
     this.ui=ui;this.assets=ui.assets;this.bars=new Map();this.cleanups=[];this.cardCleanups=[];
-    this.root=at(element('section',null,'m86-loading'),0,0,1000,618);
+    this.root=at(element('section',null,'m86-loading'),LOADING_FRAME.x,LOADING_FRAME.y,1000,618);
     this.root.setAttribute('aria-label','Đang tải trận');ui.content.append(this.root);
     this.root.append(this.art('loading.background',-300,-74.5),this.art('loading.shadow',-300,-174.5));
     const vs=this.assets.get('loading.versus');
@@ -108,7 +110,7 @@ export class M86LoadingView {
     this.enemy.hidden=true;this.enemy.setAttribute('aria-label','Đối thủ PvE');this.root.append(this.enemy);
     this.map=at(element('img',null,'m81-loading-map'),432,13.5,136,136);this.map.alt='Bản đồ';
     this.title=at(element('span',null,'m86-loading-map-title'),370,152.5,260,22);
-    this.statusBox=at(element('div',null,'m86-loading-status-box'),370,404,260,72);
+    this.statusBox=at(element('div',null,'m86-loading-status-box'),443,357,114,110);
     this.status=element('div',null,'m86-loading-status');this.status.setAttribute('role','status');
     this.globalTrack=element('div',null,'m86-loading-global-track');
     this.globalFill=element('div',null,'m86-loading-global-fill');
@@ -132,7 +134,7 @@ export class M86LoadingView {
     this.chat.onsubmit=async e=>{
       e.preventDefault();const txt=input.value.trim();if(!txt)return;input.value='';
       try{
-        const rid=this.ui?.state?.play?.room?.roomId||null;
+        const rid=chatRoomId(this.ui.state);
         const r=await fetch('/api/chat',{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json'},body:JSON.stringify({channel:rid?'room':'world',roomId:rid,text:txt})});
         const d=await r.json();
         if(d.success&&d.message){this.chatToast.hidden=false;setText(this.chatToast,`${d.message.sender}: ${d.message.text}`);}
@@ -159,12 +161,15 @@ export class M86LoadingView {
       const [x,y]=solo&&camp===selfCamp&&i===0?[125,205]:LOADING_CAMP_POSITIONS[camp][i],model=loadingCardModel(c,selfCamp,catalog,ranks,this.assets.account.guildSkills);
       const card=at(element('article',null,'m8-loading-player m86-loading-player'),x,y,235,190);
       card.dataset.accountId=String(c.accountId);card.dataset.camp=String(camp);card.dataset.self=String(c.accountId===state.accountId);
-      const border=this.centered(model.borderKey,117.5,95);if(border)card.append(border);
+      const border=this.centered(model.borderKey,117.5,95);if(border){border.classList.add('m818-loading-border');card.append(border);}
       if(c.accountId===state.accountId)card.append(this.art('loading.selfHexagon',-3,-3,null,null,true));
       card.append(this.art('loading.hexagon',0,0,null,null,true));
       const decoration=this.centered(model.decorationKey,117.5,95);if(decoration){decoration.dataset.loadingDecoration=String(c.decorateId);card.append(decoration);}
-      const tank=this.assets.portraitForTank(model.tank,{size:160,preferNative:true});
-      card.append(at(tank,38,4,160,160));this.cardCleanups.push(()=>tank.dispose?.());
+      const tank=this.assets.portraitForTank(model.tank,{size:200,preferNative:true});
+      const bounds=nativePortraitViewport(this.assets.presentation?.portraits?.[String(this.assets.tankExternal(model.tank))]);
+      const fit=loadingPortraitRect(bounds),clip=at(element('span',null,'m818-loading-portrait'),17.5,5,200,136);
+      Object.assign(tank.style,{transformOrigin:'0 0',transform:`scale(${fit.scale})`});
+      clip.append(at(tank,fit.x,fit.y,200,200));card.append(clip);this.cardCleanups.push(()=>tank.dispose?.());
       card.append(this.art('loading.progressTrack',51.5,166,null,null,true));
       const progress=at(element('div',null,'m81-loading-progress'),52.5,167,0,14);
       progress.setAttribute('role','progressbar');progress.setAttribute('aria-label','Tiến độ tải của '+c.name);
@@ -211,13 +216,14 @@ export class M86LoadingView {
       }
     }
     const load=flow.localLoad;
-    const localPct=load?.stage==='ready'?100:load?.stage==='graphics'?90:load?.stage==='waiting-server'?100:load?.total>0?Math.min(98,Math.max(8,Math.round(100*(load.completed||0)/load.total))):12;
+    const localPct=resourceLoadingPercent(load);
     for(const [id,row] of this.bars) {
       const value=loadingProgress(flow,id);
-      const isSelf=id===state.accountId;
-      const pct=value.loaded!=null?value.loaded:(isSelf?localPct:Math.min(100,localPct+10));
-      row.progress.style.width=`${Math.round(130*pct/100)}px`;
-      row.progress.setAttribute('aria-valuenow',String(pct));setText(row.label,`${pct}%`);
+      const display=playerLoadingDisplay(flow,id);
+      row.progress.style.width=`${display.width}px`;
+      if(display.value==null){row.progress.removeAttribute('aria-valuenow');row.progress.setAttribute('aria-valuetext','Chờ máy chủ báo tiến độ');}
+      else {row.progress.setAttribute('aria-valuenow',String(display.value));row.progress.removeAttribute('aria-valuetext');}
+      setText(row.label,display.label);
       if(row.ping)setText(row.ping,value.delay!=null?`${value.delay}ms`:(Number.isFinite(state.latencyMs)?`${state.latencyMs}ms`:''));
     }
     const map=this.assets.loadingPresentation?.maps?.[flow.mapId];
@@ -226,9 +232,9 @@ export class M86LoadingView {
     this.map.hidden=!mapAsset;setText(this.title,pve?.title||map?.name||(flow.mapId===19?'Robo':`Bản đồ ${flow.mapId??''}`));
     const stage={catalog:'Đang đọc dữ liệu trận…',assets:'Đang tải tài nguyên trận…',interface:'Đang chuẩn bị trận…',graphics:'Đang dựng hiệu ứng GPU…',
       'waiting-server':'Đang đồng bộ phòng…',ready:'Sẵn sàng vào trận',error:'Không tải được trận'}[load?.stage]||'Đang chuẩn bị trận…';
-    const counter=(load?.completed!=null&&load?.total>0&&!load?.error)?` (${localPct}% · ${load.completed}/${load.total})`:` (${localPct}%)`;
+    const counter=(load?.completed!=null&&load?.total>0&&!load?.error)?` (${load.completed}/${load.total})`:localPct==null?'':` (${localPct}%)`;
     setText(this.status,load?.error?stage+'\n'+load.error:stage+counter);
-    if(this.globalFill)this.globalFill.style.width=`${localPct}%`;
+    if(this.globalFill)this.globalFill.style.width=`${localPct??0}%`;
     this.status.classList.toggle('m86-loading-error',!!load?.error);
     this.status.title=load?.completed!=null?`${load.completed} / ${load.total} tài nguyên đã tải và kiểm tra`:'';
     this.exit.disabled=!!state.play.busy;

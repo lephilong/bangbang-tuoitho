@@ -1,4 +1,5 @@
 import {showRoomAccess} from './m817_room_access_ui.js';
+import {chatRoomId} from './m818_pvp_presentation.js';
 import {buildRankedPanel} from './m813_ranked.js';
 import {element,assetImage,textInput,setText} from './m8_ui_helpers.js';
 import {createNativePanel} from './m81_native_panel.js';
@@ -42,15 +43,16 @@ function scrollbar(ui,height,{green=false,onUp=null,onDown=null}={}){
   root.append(art(ui,prefix+'_bk',0,16,16,height-32),button(ui,prefix+'_up','Cuộn lên',onUp,0,0),
     button(ui,prefix+'_down','Cuộn xuống',onDown,0,height-18));return root;
 }
-function createChat(ui,isRoom,{lobby=false}={}){
+function createChat(ui,isRoom,{lobby=false,selection=false}={}){
   const root=at(element('section',null,'m84-native-chat'),isRoom?9:10,401,464,150);
-  if(!lobby)root.classList.add('m816-flow-chat');
+  if(selection){root.classList.add('m818-selection-chat');at(root,224,470,557,129);}
+  else if(!lobby)root.classList.add('m816-flow-chat');
   if(lobby){root.classList.add('m814-lobby-chat');root.style.removeProperty('top');root.style.removeProperty('left');root.style.height='160px';}
-  root.setAttribute('aria-label','Khung chat');root.append(art(ui,'chatBk',0,-4,null,154));
+  root.setAttribute('aria-label','Khung chat');root.append(selection?at(assetImage(ui.assets.get('selection.chatExpanded'),''),0,0,557,129):art(ui,'chatBk',0,-4,null,154));
   const channels=[['world','Tổng'],['room','Room'],['team','Team'],['guild','Guild']];
   let activeChannel=isRoom?'room':'world',lastId=0,disposed=false;
   const tabNodes=[];
-  const log=at(element('div',null,'m84-chat-log m8-chat-live-log'),30,26,398,lobby?110:116);log.setAttribute('role','log');
+  const log=at(element('div',null,'m84-chat-log m8-chat-live-log'),selection?8:30,selection?8:26,selection?527:398,selection?78:lobby?110:116);log.setAttribute('role','log');
   const chLabel=label(isRoom?'Room':'Thế giới',31,10,70,19,'m84-chat-channel');
   const syncTabs=()=>{
     tabNodes.forEach(({key,node,title})=>{
@@ -61,13 +63,13 @@ function createChat(ui,isRoom,{lobby=false}={}){
     });
     setText(chLabel,activeChannel==='room'?'Room':activeChannel==='team'?'Team':activeChannel==='guild'?'Guild':'Thế giới');
   };
-  channels.forEach(([key,text],i)=>{
+  if(!selection)channels.forEach(([key,text],i)=>{
     const tab=button(ui,key===activeChannel?'chat_channel_select':'chat_channel_item',text,()=>{
       activeChannel=key;lastId=0;log.replaceChildren();syncTabs();poll();
     },31+i*71,1,{testId:`m8-chat-tab-${key}`});
     tab.append(label(text,0,1,69,24,'m84-chat-tab-label'));tabNodes.push({key,node:tab,title:text});root.append(tab);
   });
-  for(const [key,y,text,act] of [
+  if(!selection)for(const [key,y,text,act] of [
     ['chat_clear',27,'Xóa chat',()=>{log.replaceChildren();}],
     ['chat_up',47,'Cuộn lên',()=>{log.scrollTop=Math.max(0,log.scrollTop-48);}],
     ['chat_down',67,'Cuộn xuống',()=>{log.scrollTop+=48;}],
@@ -75,13 +77,14 @@ function createChat(ui,isRoom,{lobby=false}={}){
   ]){
     root.append(button(ui,key,text,act,10,y));
   }
-  root.append(log,at(scrollbar(ui,lobby?110:116,{onUp:()=>{log.scrollTop=Math.max(0,log.scrollTop-48);},onDown:()=>{log.scrollTop+=48;}}),428,26));
-  const inputWrap=at(element('form',null,'m84-chat-input m8-chat-live-form'),0,lobby?166:110,450,36);
-  inputWrap.append(art(ui,'chatbghead',6,-3,null,39),art(ui,'chatbgmid',116,-3,280,39),art(ui,'chatbgtail',396,-3,null,39),chLabel);
+  root.append(log,at(scrollbar(ui,selection?78:lobby?110:116,{onUp:()=>{log.scrollTop=Math.max(0,log.scrollTop-48);},onDown:()=>{log.scrollTop+=48;}}),selection?535:428,selection?8:26));
+  const inputWrap=at(element('form',null,'m84-chat-input m8-chat-live-form'),selection?8:0,selection?93:lobby?166:110,selection?541:450,selection?29:36);
+  if(!selection)inputWrap.append(art(ui,'chatbghead',6,-3,null,39),art(ui,'chatbgmid',116,-3,280,39),art(ui,'chatbgtail',396,-3,null,39),chLabel);
   const input=at(textInput('',{placeholder:'Nhập chat rồi Enter...',maxLength:200}),110,6,238,26);
   input.className='m8-chat-live-input';input.dataset.testid='m8-chat-input';
-  const sendBtn=at(element('button','Gửi','m8-button primary m8-chat-send-btn'),354,6,54,26);
+  const sendBtn=at(element('button','Gửi','m8-button primary m8-chat-send-btn'),selection?470:354,selection?0:6,selection?71:54,selection?29:26);
   sendBtn.type='submit';sendBtn.dataset.testid='m8-chat-send';
+  if(selection){at(input,0,0,465,27);sendBtn.textContent='';sendBtn.setAttribute('aria-label','Gửi');sendBtn.append(assetImage(ui.assets.get('selection.send'),''));}
   inputWrap.append(input,sendBtn);root.append(inputWrap);
   const appendMsg=m=>{
     const line=element('div',null,'m8-chat-line');
@@ -95,7 +98,7 @@ function createChat(ui,isRoom,{lobby=false}={}){
   const poll=async()=>{
     if(disposed||!root.isConnected||root.hidden||root.inert)return;
     try{
-      const roomId=ui.state?.play?.room?.roomId||'';
+      const roomId=chatRoomId(ui.state)||'';
       const r=await fetch(`/api/chat?channel=${encodeURIComponent(activeChannel)}&roomId=${encodeURIComponent(roomId)}&since=${lastId}`,{credentials:'same-origin',cache:'no-store'});
       if(!r.ok)return;
       const d=await r.json();
@@ -109,7 +112,7 @@ function createChat(ui,isRoom,{lobby=false}={}){
     const txt=input.value.trim();if(!txt||sendBtn.disabled)return;
     sendBtn.disabled=true;
     try{
-      const roomId=ui.state?.play?.room?.roomId||null;
+      const roomId=chatRoomId(ui.state);
       const r=await fetch('/api/chat',{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json'},body:JSON.stringify({channel:activeChannel,roomId,text:txt})});
       const d=await r.json();
       if(d.success&&d.message){appendMsg(d.message);lastId=Math.max(lastId,d.message.id);if(input.value.trim()===txt)input.value='';}

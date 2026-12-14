@@ -4,7 +4,7 @@
 import {element,actionButton,assetImage,selectInput,nativeText} from './m8_ui_helpers.js';
 import {createNativePanel} from './m81_native_panel.js';
 
-export const SELECTION_EXTRAS_GEOMETRY=Object.freeze({frame:[457,437,183,67],crystal:[512,445,112,22],guild:[404,435,50,50],switch:[405,485,49,21],popup:[157,448,350,132]});
+export const SELECTION_EXTRAS_GEOMETRY=Object.freeze({frame:[457,387,183,67],crystal:[512,395,112,22],guild:[404,385,50,50],switch:[405,435,49,21],popup:[157,398,350,132]});
 export function selectionExtrasModel(snapshot,catalog={}) {
   const tank=(snapshot?.meta?.tanks||[]).find(t=>t.containerType===0&&t.tankId===snapshot?.play?.selection?.selectedTankId)||null;
   const boards=Object.values(snapshot?.crystals?.boards||{}).sort((a,b)=>a.boardId-b.boardId);
@@ -60,11 +60,15 @@ class SelectionExtras {
     const model=this.model,disabled=this.pending||!model.mutable,content=[],epoch=this.epoch;
     const current=()=>!this.disposed&&epoch===this.epoch;
     const bg=this.picture('zh_CN/gui_summer/controls/pvp/extra_func_BG.png',SELECTION_EXTRAS_GEOMETRY.frame);if(bg)content.push(bg);
-    const label=this.picture('zh_CN/gui_summer/controls/pvp/extra_func_crystal_t.png',[464,449]);
-    if(label)content.push(label);else content.push(at(element('span','Tinh thể','m82-selection-crystal-label'),[458,432,130,16]));
+    const label=this.picture('zh_CN/gui_summer/controls/pvp/extra_func_crystal_t.png',[464,399]);
+    if(label)content.push(label);else content.push(at(element('span','Tinh thể','m82-selection-crystal-label'),[458,382,130,16]));
     const select=selectInput(model.boards.map(board=>({value:board.boardId,label:nativeText(board.name)||`Bảng ${board.boardId}`})),model.boardId,'Bảng tinh thể của tank đang chọn');
     select.dataset.testid='selection-crystal-board';select.dataset.selectionExtrasFocus='crystal';select.disabled=disabled||!model.tank||!model.boards.length;
     select.addEventListener('change',()=>{if(!current())return;const boardId=Number(select.value),tankUuid=model.tank?.uuid;this.mutate(()=>this.client.setSelectionCrystal(boardId,tankUuid));});content.push(at(select,SELECTION_EXTRAS_GEOMETRY.crystal));
+    const external=model.tank&&this.assets.tankExternal(model.tank);
+    const skin=this.assets.garage?.skins?.find(row=>row.tankId===model.tank?.tankId&&row.externalId===external);
+    const skinName=nativeText(this.assets.garage?.items?.[skin?.itemId]?.name)||'Skin mặc định';
+    const skinLabel=at(element('span',skinName,'m818-selection-skin'),[464,423,164,22]);skinLabel.title=skinName;content.push(skinLabel);
     const open=()=>{if(!current()||disabled||!model.guildOpen)return;this.open=!this.open;this.render();};
     const skill=actionButton('',open,{disabled:disabled||!model.guildOpen,className:'m82-selection-guild-icon',testId:'selection-guild-current'});
     skill.dataset.selectionExtrasFocus='guild';skill.setAttribute('aria-label',!model.guildOpen?'Kỹ năng Guild chưa mở':model.current?nativeText(model.current.name):'Kỹ năng Guild');skill.title=!model.guildOpen?'Tham gia Guild và mở ô kỹ năng chủ động để sử dụng':model.current?`${nativeText(model.current.name)} · Cấp ${model.current.nLevel}`:'Chọn kỹ năng Guild';
@@ -73,7 +77,7 @@ class SelectionExtras {
     else if(!model.current?.icon)skill.textContent='Guild';content.push(at(skill,SELECTION_EXTRAS_GEOMETRY.guild));
     const button=actionButton('',open,{disabled:disabled||!model.guildOpen,className:'m82-selection-guild-switch',testId:'selection-guild-switch'});button.dataset.selectionExtrasFocus='switch';button.setAttribute('aria-label','Đổi kỹ năng Guild');button.setAttribute('aria-expanded',String(this.open));
     const switchArt=this.assets.ui?.assets?.['selection.switchSkill'];if(switchArt)button.append(assetImage(switchArt));else button.textContent='Đổi';content.push(at(button,SELECTION_EXTRAS_GEOMETRY.switch));
-    if(this.notice){const status=at(element('div',this.notice,'m82-selection-extra-status'),[232,512,400,36]);status.setAttribute('role','status');content.push(status);}
+    if(this.notice){const status=at(element('div',this.notice,'m82-selection-extra-status'),[458,423,170,32]);status.setAttribute('role','status');content.push(status);}
     if(this.open){
       const popup=at(element('div',null,'m82-selection-guild-popup'),SELECTION_EXTRAS_GEOMETRY.popup);popup.setAttribute('role','group');popup.setAttribute('aria-label','Chọn kỹ năng Guild');
       const frame=createNativePanel({assets:this.assets.panels.assets,kind:'box3',state:'LIGHT_BG',width:350,height:148});popup.append(at(frame.root,[0,-8]));

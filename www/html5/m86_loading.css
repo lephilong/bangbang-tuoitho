@@ -40,3 +40,11 @@
 .m86-loading-chat-send{background:linear-gradient(#2fc2eb,#0c75a8);border:1px solid #a8ebff;border-radius:5px;color:#fff;font:700 11px Tahoma,Arial,sans-serif;cursor:pointer;padding:0}
 .m86-loading-chat-send:hover{filter:brightness(1.12)}
 .m86-loading-chat-toast{text-align:center;font:700 12px/22px Tahoma,Arial,sans-serif;color:#ffe680;background:rgba(3,22,45,.82);border-radius:6px;text-shadow:0 1px 2px #000;padding:0 10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* Leave the native Vs/map/cards unobscured. This column fits between the
+ * inner hexagons, even in a complete 5v5 roster. */
+.m86-loading-status-box{background:none;border:0;box-shadow:none;border-radius:0;padding:4px;gap:9px}
+.m86-loading-status{font-size:11px;font-weight:normal;line-height:17px;overflow-wrap:anywhere}
+.m86-loading-global-track{height:6px;box-sizing:border-box}
+.m86-loading-global-fill{transition:none;width:0}
+.m818-loading-portrait{display:block;overflow:hidden;pointer-events:none}
+.m86-loading-player>.m86-loading-vip-name{text-shadow:none;filter:drop-shadow(0 1px 1px #000)}

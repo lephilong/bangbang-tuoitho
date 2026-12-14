@@ -199,3 +199,27 @@ qua phòng khóa/đang ghép. Phòng luyện tập riêng vẫn dùng luồng hi
 python -m unittest discover -s tests -q
 node --test tests/random_room_protocol.mjs tests/garage_shop_layout.mjs tests/lobby_hud_layout.mjs
 ```
+
+## Chọn tank và tải trận PvP (14/12/2026)
+
+Màn chọn tank dùng hàng bản đồ/tinh thể/kỹ năng Guild/xuất chiến ở ngay trên
+khung chat gốc. Lưới giữ năm cột, cuộn dọc, tìm tên và lọc vai trò; không còn
+thanh cuộn ngang thừa. Hiển thị năm vị trí mỗi phe, phe mình ở trái, phe địch
+dùng dấu hỏi theo bản tham khảo. Vị trí trống không tạo thêm người chơi.
+Thẻ xem trước được giữ khi chỉ thay đổi trạng thái chốt tank, tránh khởi động
+lại animation. Skin hiện tại là thông tin đọc, không thêm lệnh đổi skin.
+
+Màn tải giữ bản đồ, chữ Vs và bố cục mười thẻ lục giác từ preload gốc. Có vùng
+an toàn cho viền rank ở cửa sổ hẹp; trạng thái tải nằm trong khoảng giữa hai
+phe. Phần trăm từng người chỉ lấy S1709, thiếu báo cáo hiển thị dấu chờ; tiến
+độ tài nguyên máy mình dùng số đã tải/tổng thực. Không tự gán tiến độ cho bot
+hay đối thủ và không kéo dài thời gian tải. Chat dùng mã trận chung sau khi
+hai đội ngẫu nhiên được ghép, thay vì mã đội chờ cũ.
+
+```bash
+node --test tests/pvp_selection_loading.mjs tests/random_room_protocol.mjs tests/garage_shop_layout.mjs tests/lobby_hud_layout.mjs
+```
+
+Trang xem thử có Chọn tank và Tải trận PvP với mười nhân vật QA, gồm các giá trị
+tải 0/30/67/100 và chưa báo. Có kiểm tra thao tác tìm/chọn/chốt tank, chat cục
+bộ và biên/va chạm ở sáu kích thước từ 390×844 đến 1366×768.

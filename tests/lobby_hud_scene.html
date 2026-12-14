@@ -1,15 +1,16 @@
 <!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><base href="/html5/"><title>Bang Bang · Layout fixture</title>
 <link rel="stylesheet" href="style.css"><link rel="stylesheet" href="battle.css"><link rel="stylesheet" href="m7_robo_hud.css"><link rel="stylesheet" href="m7_battle.css"><link rel="stylesheet" href="m8.css"><link rel="stylesheet" href="m84_flow.css"><link rel="stylesheet" href="m81330_worldboss.css"><link rel="stylesheet" href="m81337_rooms_ui.css"><link rel="stylesheet" href="m8_garage.css"><link rel="stylesheet" href="m81_garage_wizard.css"><link rel="stylesheet" href="m8_account.css"><link rel="stylesheet" href="m81_native_panel.css"><link rel="stylesheet" href="m84_account_panels.css"><link rel="stylesheet" href="m82_account_shell.css"><link rel="stylesheet" href="m81345_shop.css">
-</head><body><script type="module">
+<link rel="stylesheet" href="m86_loading.css"><link rel="stylesheet" href="m82_selection_extras.css"><link rel="stylesheet" href="m81_selection_info.css"></head><body><script type="module">
 const mode=new URLSearchParams(location.search).get('mode');
 const check=()=>{
- const selectors=mode==='create'?['.m816-create-panel','.m816-create-description','[data-testid="m8-create-room"]','[data-testid="room-mode-free"]','[data-testid="room-mode-practice"]']:mode==='access'?['[data-testid="room-access-password"]','[data-testid="m84-find-room-confirm"]']:['room','random'].includes(mode)?['.m84-room-card','.m84-native-chat','.m84-chat-input','.m8-footer','[data-testid="m8-ready"]','.m84-native-sidebar']:mode==='garage'?['.m8-garage','[data-testid="m83-garage-close"]','.m81-num-paging','.m81-garage-wizard']:mode==='shop'?['.m8-account','.m84-shop-cards','.m81-account-paging-shop','[data-testid="shop-inventory"]']:mode==='battle'?['.battle-stage','.m7-bottom','.m7-system','.m7-score','.m7-skill']:['[data-testid="m8-pvp"]','[data-testid="m81314-nav-pve"]','.m8-footer','.m84-native-chat','.m8-header','.m814-lobby-events','.m814-lobby-notice','.m84-chat-input','[data-testid="m8-logout"]'];
+ const selectors=mode==='selection'?['.m8-selection-roster','.m8-selection-grid','.m818-selection-chat','.m84-chat-input','[data-testid="m8-confirm"]','[data-testid="m8-cancel-selection"]']:mode==='loading'?['.m86-loading-player','.m818-loading-border','.m86-loading-status-box','.m86-loading-chat','[data-testid="m8-leave-loading"]']:mode==='create'?['.m816-create-panel','.m816-create-description','[data-testid="m8-create-room"]','[data-testid="room-mode-free"]','[data-testid="room-mode-practice"]']:mode==='access'?['[data-testid="room-access-password"]','[data-testid="m84-find-room-confirm"]']:['room','random'].includes(mode)?['.m84-room-card','.m84-native-chat','.m84-chat-input','.m8-footer','[data-testid="m8-ready"]','.m84-native-sidebar']:mode==='garage'?['.m8-garage','[data-testid="m83-garage-close"]','.m81-num-paging','.m81-garage-wizard']:mode==='shop'?['.m8-account','.m84-shop-cards','.m81-account-paging-shop','[data-testid="shop-inventory"]']:mode==='battle'?['.battle-stage','.m7-bottom','.m7-system','.m7-score','.m7-skill']:['[data-testid="m8-pvp"]','[data-testid="m81314-nav-pve"]','.m8-footer','.m84-native-chat','.m8-header','.m814-lobby-events','.m814-lobby-notice','.m84-chat-input','[data-testid="m8-logout"]'];
  const clipped=[],missing=[],overlaps=[];
  for(const selector of selectors){const nodes=[...document.querySelectorAll(selector)];if(!nodes.length)missing.push(selector);for(const el of nodes){const r=el.getBoundingClientRect();if(r.left<-.8||r.top<-.8||r.right>innerWidth+.8||r.bottom>innerHeight+.8)clipped.push({selector,x:r.x,y:r.y,w:r.width,h:r.height});}}
  if(['lobby','room','random'].includes(mode))for(const [a,b] of [['.m84-chat-input','.m84-chat-log'],['.m84-chat-input','.m8-footer'],['.m84-chat-input','[data-testid="m8-nav-shop"]'],['.m814-lobby-notice','.m8-wallet'],['.m814-lobby-notice','.m814-lobby-events']]){
   const ar=document.querySelector(a)?.getBoundingClientRect(),br=document.querySelector(b)?.getBoundingClientRect();
   if(ar&&br&&Math.min(ar.right,br.right)-Math.max(ar.left,br.left)>.8&&Math.min(ar.bottom,br.bottom)-Math.max(ar.top,br.top)>.8)overlaps.push([a,b]);
  }
+ if(mode==='selection')for(const [a,b] of [['.m8-selection-grid','.m818-selection-chat'],['[data-testid="m8-confirm"]','.m818-selection-chat'],['[data-testid="m8-cancel-selection"]','.m818-selection-chat']]){const ar=document.querySelector(a)?.getBoundingClientRect(),br=document.querySelector(b)?.getBoundingClientRect();if(ar&&br&&Math.min(ar.right,br.right)>Math.max(ar.left,br.left)+.8&&Math.min(ar.bottom,br.bottom)>Math.max(ar.top,br.top)+.8)overlaps.push([a,b]);}
  const mapping=document.body.dataset.aim?JSON.parse(document.body.dataset.aim):null;
  const aimCorrect=!mapping||Math.abs(mapping.point.x-mapping.camera.x)<.001&&Math.abs(mapping.point.y-mapping.camera.y)<.001;
  const scrollTop=document.querySelector('.m8-stage')?.scrollTop||0;
@@ -40,6 +41,17 @@ try{
   const sharedAvatar=Object.keys(ui.assets.accountPresentation.characters||{}).find(id=>ui.assets.chrome.avatars?.[id]);
   if(sharedAvatar)meta.character.avatarId=Number(sharedAvatar);
   ui.update(state);ui.menuAudio.setPreferences({musicOn:false,effectsOn:false});
+  if(['selection','loading'].includes(mode)){
+    meta.tanks=Object.keys(ui.assets.garage.tanks).filter(id=>!ui.assets.garage.tanks[id].deferred).slice(0,30).map((id,i)=>({uuid:'qa-'+id,tankId:Number(id),level:1,extFlag:i===0?2:0,containerType:0}));
+    state.play.phase=mode==='selection'?'selecting':'loading';state.play.room={roomId:123456,roomType:2,mapId:19};
+    const roster=Array.from({length:10},(_,i)=>({accountId:i+1,name:i?'QA '+(i+1):'QA Layout',level:36,vipLevel:6,avatarId:meta.character.avatarId,tankId:meta.tanks[i%meta.tanks.length].tankId,tankLevel:1,camp:i<5?1:2,ready:true,preEloSection:1,decorateId:2900001}));
+    state.flow={roster,mapId:19,roomType:2,roomId:123456,creatorAccountId:1,lockedAccountIds:[2,3,4,5,6,7,8,9,10],selection:{deadlineAt:Date.now()+60000,remainingSeconds:60},localLoad:{stage:'assets',completed:24,total:80},nativeLoads:{1:{loaded:30,delay:51},2:{loaded:100},3:{loaded:67},4:{loaded:0}}};
+    state.play.selection={selectedTankId:meta.tanks[0].tankId,sceneId:123456};
+    client.snapshot=()=>state;
+    client.selectTank=async tankId=>{state.play.selection.selectedTankId=tankId;roster[0].tankId=tankId;ui.updateSelection();};
+    client.confirmTank=async()=>{state.flow.lockedAccountIds.push(1);ui.updateSelection();};
+    await ui.navigate(state.play.phase);ui.renderCurrent();
+  }
   if(mode==='create'){await ui.navigate('hall');ui.showCreateRoom();}
   if(['room','random'].includes(mode)){
     const person={accountId:1,name:'QA Layout',level:1,tankId:10000001,tankLevel:1,camp:1,ready:false};

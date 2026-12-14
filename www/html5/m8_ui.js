@@ -1,3 +1,4 @@
+import {SELECTION_LAYOUT as SELECT,LOADING_FRAME,selectionRosterSlots} from './m818_pvp_presentation.js';
 import {buildNativeHall,updateNativeHall,buildNativeRoom,updateNativeRoom,createNativeFlowChat} from './m84_flow.js';
 import {createSelectionTankInfo} from './m81_selection_info.js';
 import {createNativePanel} from './m81_native_panel.js';
@@ -24,7 +25,7 @@ const mapName=pkMapName;
 const busyPhases=new Set(['web','auth','gate','sync','reconnecting']);
 const screenNames={lobby:'Sảnh',hall:'Đấu trường',garage:'Tank',crystals:'Ngọc',inventory:'Túi đồ',
   shop:'Cửa hàng',profile:'Hồ sơ',military:'Quân hàm',leaderboard:'Xếp hạng',guild:'Guild',guildwar:'Lãnh Thổ Chiến',companions:'Trợ thủ',mailbox:'Hòm thư',worldboss:'Boss Thế Giới',quests:'Nhiệm vụ',friends:'Bạn bè',events:'Phúc lợi',pve:'PvE đơn',room:'Phòng',selecting:'Chọn tank',loading:'Đang vào trận'};
-export function outsideStageSize(screen){return screen==='garage'?GARAGE_FRAME:screen==='loading'?{width:1000,height:618}:screen==='shop'?{width:1020,height:620}:['guild','hall','room'].includes(screen)?{width:1018,height:618}:{width:1000,height:600};}
+export function outsideStageSize(screen){return screen==='garage'?GARAGE_FRAME:screen==='loading'?LOADING_FRAME:screen==='shop'?{width:1020,height:620}:['guild','hall','room'].includes(screen)?{width:1018,height:618}:{width:1000,height:600};}
 function place(node,x,y,width,height) {
   Object.assign(node.style,{position:'absolute',left:`${x}px`,top:`${y}px`});
   if(width!=null)node.style.width=`${width}px`;if(height!=null)node.style.height=`${height}px`;return node;
@@ -179,7 +180,7 @@ export class M8UI {
     if(modal&&previousScreen==='pve'){
       this.pvePageController=this.controller;this.controller=null;
     }
-    this.controller?.dispose();this.controller=null;this.loadingView?.dispose();this.loadingView=null;this.selectionInfo?.dispose();this.selectionInfo=null;this.selectionExtras?.dispose();this.selectionExtras=null;this.selectionTileCleanups=[];this.createShade=null;this.createConfirm=null;this.findShade=null;
+    this.controller?.dispose();this.controller=null;this.loadingView?.dispose();this.loadingView=null;this.selectionInfo?.dispose();this.selectionInfo=null;this.selectionExtras?.dispose();this.selectionExtras=null;this.selectionTileCleanups=[];for(const card of this.selectionRosterCards?.values()||[])card.preview?.dispose?.();this.selectionRosterCards=null;this.selectionChat?.disposeChat?.();this.selectionChat=null;this.createShade=null;this.createConfirm=null;this.findShade=null;
     if(modal&&['lobby','hall','room','pve'].includes(previousScreen)){
       this.modalReturnFocus=document.activeElement;
       this.underlayStage=outsideStageSize(previousScreen);this.underlayScreen=previousScreen;
@@ -702,13 +703,15 @@ export class M8UI {
   }
   updateRoom() {return this.state?.play.room?.roomType===4?this.pveRoomController?.update(this.state):updateNativeRoom(this);}
   buildSelection() {
+    this.selectionRosterCards=new Map();
     this.content.append(this.art('selection.background',-8,-8));
     this.selectionLeft=place(element('div',null,'m8-selection-roster'),2,36,178,490);
     this.selectionRight=place(element('div',null,'m8-selection-roster'),820,36,178,490);
     this.selectionClock=place(element('strong','60','m8-selection-clock'),257,23,142,30);
     this.selectionEnemyClock=place(element('strong','60','m8-selection-clock'),604,22,142,30);
+    this.content.append(place(element('strong','Chọn tank xuất chiến','m818-selection-title'),352,17,300,32));
     this.content.append(this.art('selection.allyArrow',213,24),this.art('selection.enemyArrow',737,24),this.selectionEnemyClock,
-      place(element('strong','Đội bạn','m81-selection-team-label'),0,1,204,26),place(element('strong','Đối thủ','m81-selection-team-label'),796,1,204,26));
+      place(element('strong','Ta','m81-selection-team-label'),0,1,204,26),place(element('strong','Địch','m81-selection-team-label'),796,1,204,26));
     this.selectionCategory=4;this.selectionCategories=[];
     for(const [i,category] of SELECTION_CATEGORIES.entries()){
       const button=this.imageButton('selection.'+category.key+(category.id===4?'Active':''),category.label,()=>{this.selectionCategory=category.id;this.selectionGridKey='';this.selectionGrid.scrollTop=0;this.updateSelection();},234+i*93,59,{testId:'m81-selection-category-'+category.id});
@@ -716,18 +719,18 @@ export class M8UI {
     }
     this.selectionSearch=place(textInput('',{placeholder:'Tìm tank…',maxLength:40}),610,61,154,27);
     this.selectionSearch.dataset.testid='m8-selection-search';this.selectionSearch.oninput=()=>{this.selectionGridKey='';this.updateSelection();};
-    this.selectionGrid=place(element('div',null,'m8-selection-grid'),238,104,526,296);
+    this.selectionGrid=place(element('div',null,'m8-selection-grid'),...SELECT.grid);
     this.selectionWindow=element('div',null,'m8-selection-window');this.selectionGrid.append(this.selectionWindow);
     this.selectionGrid.onscroll=()=>this.renderSelectionTiles();
-    this.selectionMap=place(assetImage(this.assets.m3.maps[String(this.state?.flow?.mapId)]?.preview,mapName(this.state?.flow?.mapId)),230,438,152,68);
-    this.content.append(this.selectionMap,this.art('selection.mapCover',222,430),this.art('selection.battleAttributes',392,428));
+    this.selectionMap=place(assetImage(this.assets.m3.maps[String(this.state?.flow?.mapId)]?.preview,mapName(this.state?.flow?.mapId)),...SELECT.map);
+    this.content.append(this.selectionMap,this.art('selection.mapCover',...SELECT.mapCover),this.art('selection.battleAttributes',...SELECT.attributes));
     this.selectionDetail=element('div',null,'sr-only');
-    this.confirm=this.imageButton('selection.confirm','Xác nhận',()=>this.run(()=>this.client.confirmTank()),641,442,
+    this.confirm=this.imageButton('selection.confirm','Xuất chiến',()=>this.run(()=>this.client.confirmTank()),...SELECT.confirm,
       {testId:'m8-confirm'});
     this.confirmLabel=place(assetImage(this.assets.ui.assets['selection.confirmed'],''),15,8,106,36);this.confirm.append(this.confirmLabel);
-    this.cancel=place(actionButton('Về sảnh',()=>this.run(()=>this.client.leaveRoom()),{testId:'m8-cancel-selection'}),640,516,136,32);
-    this.content.append(this.selectionLeft,this.selectionRight,this.selectionClock,this.selectionSearch,this.selectionGrid,this.selectionDetail,this.confirm,this.cancel,
-      place(note('Lựa chọn chỉ dùng cho trận này.'),240,530,350,26));
+    this.cancel=place(actionButton('Về sảnh',()=>this.run(()=>this.client.leaveRoom()),{testId:'m8-cancel-selection',className:'m818-selection-leave'}),...SELECT.leave);
+    this.content.append(this.selectionLeft,this.selectionRight,this.selectionClock,this.selectionSearch,this.selectionGrid,this.selectionDetail,this.confirm,this.cancel);
+    this.selectionChat=createNativeFlowChat(this,true,{selection:true});this.content.append(this.selectionChat);
     this.selectionInfo=createSelectionTankInfo({host:this.content,assets:this.assets});this.selectionTileCleanups=[];
     this.selectionExtras=createSelectionExtras({host:this.content,client:this.client,assets:this.assets,run:this.run});
     this.selectionGridKey='';
@@ -755,23 +758,36 @@ export class M8UI {
     const rosterKey=JSON.stringify([s.flow.roster,s.flow.lockedAccountIds]);
     if(rosterKey!==this.lastKey) {
       this.lastKey=rosterKey;
-      const ownCamp=s.flow.roster.find(c=>c.accountId===s.accountId)?.camp||1;
-      for(const [camp,host] of [[ownCamp,this.selectionLeft],[3-ownCamp,this.selectionRight]]) {
-        host.replaceChildren(...s.flow.roster.filter(c=>c.camp===camp).map(c=>{
-          const card=element('article',null,'m8-selection-player');
-          card.style.backgroundImage=`url("${this.assets.ui.assets[c.accountId===s.accountId?'selection.selfPlayer':camp===1?'selection.bluePlayer':'selection.redPlayer'].url}")`;
-          const head=this.assets.selectionHeadForTank(c,{animate:true});
-          if(head){head.classList.add('m81-selection-head');card.append(place(head,0,0));}
-          else {card.dataset.headFallback='native-swf-or-missing';card.append(place(this.assets.portraitForTank(c,{size:98}),40,0,98,98));}
-          card.append(place(element('strong',c.name),2,74,174,22));
-          if(s.flow.lockedAccountIds.includes(c.accountId)){const cover=this.art('selection.gridCover',0,0);card.append(cover,place(element('span','✓ Đã chốt','m81-selection-locked'),12,33,154,25));}
-          return card;
-        }));
+      const lockedIds=new Set(s.flow.lockedAccountIds);
+      const groups=selectionRosterSlots(s.flow.roster,s.accountId);
+      for(const [side,host] of [[0,this.selectionLeft],[1,this.selectionRight]])for(const row of groups[side]){
+        const c=row.person,key=side+':'+row.slot;
+        const appearance=JSON.stringify([row.opponent,c?.accountId,c?.name,c?.tankId,c?.tankLevel,c?.externalId,c?.haloId]);
+        let card=this.selectionRosterCards.get(key);
+        if(!card||card.appearance!==appearance){
+          const root=element('article',null,'m8-selection-player');
+          root.dataset.side=side?'opponent':'ally';root.dataset.accountId=c?String(c.accountId):'';
+          root.setAttribute('aria-label',!c?'Vị trí trống':row.opponent?'Đối thủ · Tank chưa công bố':c.name);
+          root.style.backgroundImage=`url("${this.assets.ui.assets[c?.accountId===s.accountId?'selection.selfPlayer':side?'selection.redPlayer':'selection.bluePlayer'].url}")`;
+          let preview=null;
+          if(c&&!row.opponent){
+            preview=this.assets.selectionHeadForTank(c,{animate:true});
+            if(preview){preview.classList.add('m81-selection-head');root.append(place(preview,0,0));}
+            else {preview=this.assets.portraitForTank(c,{size:74});root.append(place(preview,52,0,74,74));}
+          }else root.append(place(element('span',c?'?':'—','m818-selection-unknown'),60,5,58,60));
+          root.append(place(element('strong',!c?'—':row.opponent?'???':c.name),2,74,174,22));
+          const cover=this.art('selection.gridCover',0,0);root.append(cover);
+          const next={root,preview,cover,appearance};
+          if(card){card.preview?.dispose?.();card.root.replaceWith(root);}else host.append(root);
+          this.selectionRosterCards.set(key,next);card=next;
+        }
+        card.cover.hidden=row.opponent||!c||!lockedIds.has(c.accountId);
+        card.root.dataset.locked=String(!!c&&lockedIds.has(c.accountId));
       }
     }
     for(const {button,category} of this.selectionCategories){button.firstChild.src=this.assets.ui.assets['selection.'+category.key+(category.id===this.selectionCategory?'Active':'')].url;button.setAttribute('aria-pressed',String(category.id===this.selectionCategory));}
     const confirmAsset=this.assets.ui.assets[locked?'selection.alreadyOn':'selection.confirmed'];this.confirmLabel.src=confirmAsset.url;Object.assign(this.confirmLabel.style,{left:(136-confirmAsset.width)/2+'px',top:(58-confirmAsset.height)/2-3+'px',width:confirmAsset.width+'px',height:confirmAsset.height+'px'});
-    this.confirm.disabled=disabled;this.cancel.disabled=!!s.play.busy;this.updateCountdown();
+    this.confirm.setAttribute('aria-label',locked?'Đã xuất chiến':'Xuất chiến');this.confirm.disabled=disabled;this.cancel.disabled=!!s.play.busy;this.updateCountdown();
   }
   renderSelectionTiles() {
     if(this.screen!=='selecting'||!this.selectionItems)return;
