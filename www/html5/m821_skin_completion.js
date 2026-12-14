@@ -47,7 +47,11 @@ export async function mergeM821Menus(ui,extra){
   Object.assign(ui.garage.skinAttributes,structuredClone(extra.ui.skinAttributes));
   const rows=new Map(extra.ui.skins.map(r=>[r.itemId,r]));ui.garage.skins=ui.garage.skins.map(r=>rows.has(r.itemId)?structuredClone(rows.get(r.itemId)):r);
   Object.assign(ui.presentation.portraits,structuredClone(extra.ui.nativePortraits));
-  Object.assign(ui.pve.bindings.appearances,structuredClone(extra.bindings.appearances));
+  // loadPveCatalog caches this source object for the later battle load too.
+  // Keep menu additions local: otherwise menu-first startup changes the exact
+  // preimage that mergeM821Battle must verify before accepting either skin.
+  ui.pve={...ui.pve,bindings:{...ui.pve.bindings,
+    appearances:{...ui.pve.bindings.appearances,...structuredClone(extra.bindings.appearances)}}};
   for(const[k,a]of Object.entries(extra.assets))ui.resources.set(k,structuredClone(a));
   ui.m821Skins=M821_SKIN_SHA256;return ui;
 }

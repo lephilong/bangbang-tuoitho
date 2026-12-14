@@ -224,8 +224,9 @@ const client = new M8Connection(state => {
   if (renderTimer != null) return;
   renderTimer = setTimeout(() => { renderTimer = null; render(queuedState); }, 80);
 }, async(scene, accountId, progress) => {
+  const view=ensureBattleView();
   const prepared=await battleAssets.prepareScene(scene, accountId, progress);
-  return battleView.prepareSceneGraphics(prepared,scene,progress);
+  return view.prepareSceneGraphics(prepared,scene,progress);
 });
 render(client.snapshot());
 const run = async action => {
@@ -233,12 +234,20 @@ const run = async action => {
   try { return await action(); }
   catch (error) { if (client.state.play === play) { play.error = error.message; client.update(); } }
 };
-battleView = new BattleView(client, battleAssets, run);
+// Login and the lobby do not require a battle canvas. A driver/context failure
+// is reported through the existing scene-load error path when entering battle.
+function ensureBattleView() {
+  if(battleView)return battleView;
+  const view=new BattleView(client,battleAssets,run);
+  battleView=view;
+  view.onOpenSettings=()=>outsideUI?.showSettings();
+  if(outsideUI?.loaded)view.postmatch.setUI(outsideUI);
+  view.update(client.snapshot());
+  return view;
+}
 client.prepareDynamicAssets = packet => battleAssets.preparePacket(packet);
-battleView.update(client.snapshot());
 outsideUI = new M8UI({host: byId('m8-shell'), client, run, getBattleView: () => battleView});
-outsideUI.ready.then(()=>{if(outsideUI.loaded)battleView.postmatch.setUI(outsideUI);});
-battleView.onOpenSettings=()=>outsideUI.showSettings();
+outsideUI.ready.then(()=>{if(outsideUI.loaded)battleView?.postmatch.setUI(outsideUI);});
 outsideUI.update(client.snapshot());
 byId('login-form').addEventListener('submit', event => {
   event.preventDefault();
@@ -293,14 +302,14 @@ const diagnostics = Object.freeze({snapshot: () => client.snapshot()});
 Object.defineProperty(window, 'bbM2', {value: diagnostics, writable: false});
 Object.defineProperty(window, 'bbM3', {value: diagnostics, writable: false});
 const battleDiagnostics = Object.freeze({snapshot: () => ({
-  ...client.snapshot(), view: battleView.snapshot(),
+  ...client.snapshot(), view: battleView?.snapshot() || {rendererInitialized:false},
 })});
 Object.defineProperty(window, 'bbM4', {value: battleDiagnostics, writable: false});
 Object.defineProperty(window, 'bbM5', {value: battleDiagnostics, writable: false});
 Object.defineProperty(window, 'bbM6', {value: battleDiagnostics, writable: false});
 Object.defineProperty(window, 'bbM7', {value: battleDiagnostics, writable: false});
 Object.defineProperty(window, 'bbM8', {value: Object.freeze({snapshot: () => ({
-  ...client.snapshot(), ui: outsideUI.snapshot(), view: battleView.snapshot(),
+  ...client.snapshot(), ui: outsideUI.snapshot(), view: battleView?.snapshot() || {rendererInitialized:false},
 })}), writable: false});
 Promise.all([fetch('./tank_catalog.json', {cache: 'default'}), fetch('./m3_asset_catalog.json', {cache: 'default'})])
   .then(async responses => {

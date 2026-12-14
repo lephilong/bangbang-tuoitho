@@ -321,3 +321,23 @@ unequip for both skins, and browser preview of both portraits, bodies and
 sample effects. Coverage is a resource/link audit for all tanks, not a claim
 that every animation of every tank has been played against the reference.
 Adobe Flash runtime parity has not been measured.
+
+
+## Startup recovery — 14 December 2026
+
+Build `bb-boot-recovery-20261214k` fixes a menu-first loading regression:
+M821 menu geometry was inserted into the shared cached PvE catalog, changing
+M821 battle guard preimages and rejecting `appearances/10648` on first scene
+load. Menu geometry now uses a local copy while source hashes/guards stay intact.
+
+Battle canvases are created on first scene preparation, so unavailable graphics
+contexts cannot prevent the login/lobby from loading. Scene graphics errors
+still use the normal scene-load rejection path. The dependency-free startup
+watchdog exposes module/catalog failures and a reload button; successful UI
+completion clears the splash only after chrome and navigation succeed.
+
+Validation: 96 Node tests and 57 Python tests passed. A separate Node DOM runtime
+exercise reached the actual app login with normal and unavailable canvas
+contexts, and showed recovery controls for a failed UI catalog. Menu→battle,
+concurrent menu/battle and repeat-menu ordering passed. These tests do not use
+or control the user's browser, keyboard or mouse.

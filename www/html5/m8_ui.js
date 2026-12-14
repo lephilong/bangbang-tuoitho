@@ -55,8 +55,14 @@ export class M8UI {
     this.viewport.append(this.stage);host.replaceChildren(this.viewport);
     this.resizeObserver=new ResizeObserver(()=>this.resize());this.resizeObserver.observe(host);this.resize();
     this.content.append(element('h1','BANG BANG','m8-boot-title'),note('Đang tải giao diện…','m8-boot-note'));
-    this.ready=this.assets.load().then(()=>{this.loaded=true;document.getElementById('m8-boot-splash')?.remove();this.buildChrome();this.navigate(this.state?.phase==='ready'?'lobby':'login');this.update(this.state);})
-      .catch(error=>{this.status.textContent=error.message;this.content.append(actionButton('Tải lại',()=>location.reload()));});
+    this.ready=this.assets.load().then(()=>{
+      this.loaded=true;this.buildChrome();this.navigate(this.state?.phase==='ready'?'lobby':'login');this.update(this.state);
+      if(window.bbBoot)window.bbBoot.complete();else document.getElementById('m8-boot-splash')?.remove();
+    }).catch(error=>{
+      this.loaded=false;this.status.textContent=error.message;
+      this.content.append(actionButton('Tải lại',()=>location.reload()));
+      if(window.bbBoot)window.bbBoot.fail(error);else document.getElementById('m8-boot-splash')?.remove();
+    });
     this.clock=setInterval(()=>this.updateCountdown(),200);
   }
   resize() {
