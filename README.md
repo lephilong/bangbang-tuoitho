@@ -237,3 +237,26 @@ Các lỗi kết nối khác vẫn giữ thông báo riêng, không bị gán nh
 node --test tests/login_session_errors.mjs
 python -m unittest discover -s tests -q
 ```
+
+
+## Giao diện kết quả PvP (14/12/2026)
+
+Khung PvpBroadFrame 977×618 dùng tài nguyên gốc, bảng mười người ở góc trái
+trên, chat Tổng/Room/Team/Guild ở dưới, phần thưởng và tank nổi bật ở bên phải.
+Dòng người chơi giữ tên, tank, huy chương và K/D/A; Elo chỉ xuất hiện ở Rank.
+Thưởng Bạc, EXP, vật phẩm và danh hiệu giữ nguyên dữ liệu quyết toán máy chủ.
+Vật phẩm có hơn năm loại được phân trang; trường hợp không có thưởng giữ ô trống.
+Animation tank nổi bật được thu vào vùng riêng để không che tên và huy chương.
+
+Hộp kết quả đo kích thước logic của battle-stage, tránh thu nhỏ hai lần khi
+cửa sổ hẹp. Chat ngừng polling khi đóng/trở về sảnh; không cập nhật nút đã tháo.
+Nút Thoát/Về giữ luồng C613 và chờ máy chủ xác nhận, có khóa nhấn lặp và thử lại
+khi lỗi. Luồng phần thưởng PvE và hoạt cảnh vinh danh được giữ nguyên.
+
+```bash
+node --test tests/pvp_result_layout.mjs tests/pvp_selection_loading.mjs tests/login_session_errors.mjs tests/random_room_protocol.mjs tests/garage_shop_layout.mjs tests/lobby_hud_layout.mjs
+python -m unittest discover -s tests -q
+```
+
+Trang kiểm tra cục bộ có ba tình huống kết quả PvP, Rank, ít người/hòa/không vật
+phẩm và sáu kích thước cửa sổ. Dữ liệu QA chỉ nằm trong tests, không đưa vào game.

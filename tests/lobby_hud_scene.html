@@ -1,9 +1,9 @@
 <!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><base href="/html5/"><title>Bang Bang · Layout fixture</title>
 <link rel="stylesheet" href="style.css"><link rel="stylesheet" href="battle.css"><link rel="stylesheet" href="m7_robo_hud.css"><link rel="stylesheet" href="m7_battle.css"><link rel="stylesheet" href="m8.css"><link rel="stylesheet" href="m84_flow.css"><link rel="stylesheet" href="m81330_worldboss.css"><link rel="stylesheet" href="m81337_rooms_ui.css"><link rel="stylesheet" href="m8_garage.css"><link rel="stylesheet" href="m81_garage_wizard.css"><link rel="stylesheet" href="m8_account.css"><link rel="stylesheet" href="m81_native_panel.css"><link rel="stylesheet" href="m84_account_panels.css"><link rel="stylesheet" href="m82_account_shell.css"><link rel="stylesheet" href="m81345_shop.css">
-<link rel="stylesheet" href="m86_loading.css"><link rel="stylesheet" href="m82_selection_extras.css"><link rel="stylesheet" href="m81_selection_info.css"></head><body><script type="module">
+<link rel="stylesheet" href="m86_loading.css"><link rel="stylesheet" href="m82_selection_extras.css"><link rel="stylesheet" href="m81_selection_info.css"><link rel="stylesheet" href="m86_postmatch.css"></head><body><script type="module">
 const mode=new URLSearchParams(location.search).get('mode');
 const check=()=>{
- const selectors=mode==='selection'?['.m8-selection-roster','.m8-selection-grid','.m818-selection-chat','.m84-chat-input','[data-testid="m8-confirm"]','[data-testid="m8-cancel-selection"]']:mode==='loading'?['.m86-loading-player','.m818-loading-border','.m86-loading-status-box','.m86-loading-chat','[data-testid="m8-leave-loading"]']:mode==='create'?['.m816-create-panel','.m816-create-description','[data-testid="m8-create-room"]','[data-testid="room-mode-free"]','[data-testid="room-mode-practice"]']:mode==='access'?['[data-testid="room-access-password"]','[data-testid="m84-find-room-confirm"]']:['room','random'].includes(mode)?['.m84-room-card','.m84-native-chat','.m84-chat-input','.m8-footer','[data-testid="m8-ready"]','.m84-native-sidebar']:mode==='garage'?['.m8-garage','[data-testid="m83-garage-close"]','.m81-num-paging','.m81-garage-wizard']:mode==='shop'?['.m8-account','.m84-shop-cards','.m81-account-paging-shop','[data-testid="shop-inventory"]']:mode==='battle'?['.battle-stage','.m7-bottom','.m7-system','.m7-score','.m7-skill']:['[data-testid="m8-pvp"]','[data-testid="m81314-nav-pve"]','.m8-footer','.m84-native-chat','.m8-header','.m814-lobby-events','.m814-lobby-notice','.m84-chat-input','[data-testid="m8-logout"]'];
+ const selectors=mode?.startsWith('result')?['.m819-result-roster','.m819-result-chat','.m819-result-chat .m84-chat-input','.m86-result-reward','.m86-result-featured','[data-testid="postmatch-return-lobby"]','[data-testid="postmatch-exit"]']:mode==='selection'?['.m8-selection-roster','.m8-selection-grid','.m818-selection-chat','.m84-chat-input','[data-testid="m8-confirm"]','[data-testid="m8-cancel-selection"]']:mode==='loading'?['.m86-loading-player','.m818-loading-border','.m86-loading-status-box','.m86-loading-chat','[data-testid="m8-leave-loading"]']:mode==='create'?['.m816-create-panel','.m816-create-description','[data-testid="m8-create-room"]','[data-testid="room-mode-free"]','[data-testid="room-mode-practice"]']:mode==='access'?['[data-testid="room-access-password"]','[data-testid="m84-find-room-confirm"]']:['room','random'].includes(mode)?['.m84-room-card','.m84-native-chat','.m84-chat-input','.m8-footer','[data-testid="m8-ready"]','.m84-native-sidebar']:mode==='garage'?['.m8-garage','[data-testid="m83-garage-close"]','.m81-num-paging','.m81-garage-wizard']:mode==='shop'?['.m8-account','.m84-shop-cards','.m81-account-paging-shop','[data-testid="shop-inventory"]']:mode==='battle'?['.battle-stage','.m7-bottom','.m7-system','.m7-score','.m7-skill']:['[data-testid="m8-pvp"]','[data-testid="m81314-nav-pve"]','.m8-footer','.m84-native-chat','.m8-header','.m814-lobby-events','.m814-lobby-notice','.m84-chat-input','[data-testid="m8-logout"]'];
  const clipped=[],missing=[],overlaps=[];
  for(const selector of selectors){const nodes=[...document.querySelectorAll(selector)];if(!nodes.length)missing.push(selector);for(const el of nodes){const r=el.getBoundingClientRect();if(r.left<-.8||r.top<-.8||r.right>innerWidth+.8||r.bottom>innerHeight+.8)clipped.push({selector,x:r.x,y:r.y,w:r.width,h:r.height});}}
  if(['lobby','room','random'].includes(mode))for(const [a,b] of [['.m84-chat-input','.m84-chat-log'],['.m84-chat-input','.m8-footer'],['.m84-chat-input','[data-testid="m8-nav-shop"]'],['.m814-lobby-notice','.m8-wallet'],['.m814-lobby-notice','.m814-lobby-events']]){
@@ -11,6 +11,7 @@ const check=()=>{
   if(ar&&br&&Math.min(ar.right,br.right)-Math.max(ar.left,br.left)>.8&&Math.min(ar.bottom,br.bottom)-Math.max(ar.top,br.top)>.8)overlaps.push([a,b]);
  }
  if(mode==='selection')for(const [a,b] of [['.m8-selection-grid','.m818-selection-chat'],['[data-testid="m8-confirm"]','.m818-selection-chat'],['[data-testid="m8-cancel-selection"]','.m818-selection-chat']]){const ar=document.querySelector(a)?.getBoundingClientRect(),br=document.querySelector(b)?.getBoundingClientRect();if(ar&&br&&Math.min(ar.right,br.right)>Math.max(ar.left,br.left)+.8&&Math.min(ar.bottom,br.bottom)>Math.max(ar.top,br.top)+.8)overlaps.push([a,b]);}
+ if(mode?.startsWith('result'))for(const [a,b] of [['.m819-result-roster','.m819-result-chat'],['.m819-result-chat .m84-chat-input','[data-testid="postmatch-exit"]'],['.m86-result-reward','.m86-result-featured']]){const ar=document.querySelector(a)?.getBoundingClientRect(),br=document.querySelector(b)?.getBoundingClientRect();if(ar&&br&&Math.min(ar.right,br.right)>Math.max(ar.left,br.left)+.8&&Math.min(ar.bottom,br.bottom)>Math.max(ar.top,br.top)+.8)overlaps.push([a,b]);}
  const mapping=document.body.dataset.aim?JSON.parse(document.body.dataset.aim):null;
  const aimCorrect=!mapping||Math.abs(mapping.point.x-mapping.camera.x)<.001&&Math.abs(mapping.point.y-mapping.camera.y)<.001;
  const scrollTop=document.querySelector('.m8-stage')?.scrollTop||0;
@@ -51,6 +52,24 @@ try{
     client.selectTank=async tankId=>{state.play.selection.selectedTankId=tankId;roster[0].tankId=tankId;ui.updateSelection();};
     client.confirmTank=async()=>{state.flow.lockedAccountIds.push(1);ui.updateSelection();};
     await ui.navigate(state.play.phase);ui.renderCurrent();
+  }
+  if(mode?.startsWith('result')){
+    document.querySelector('#m8-shell').hidden=true;
+    const {M86Postmatch}=await import('./m86_postmatch.js');
+    const ids=Object.keys(ui.assets.garage.tanks).filter(id=>!ui.assets.garage.tanks[id].deferred).slice(0,10).map(Number);
+    const count=mode==='result_empty'?2:10;
+    const roster=Array.from({length:count},(_,i)=>({accountId:i+1,name:i?'QA '+(i+1):'QA Layout',level:36,avatarId:meta.character.avatarId,tankId:ids[i%ids.length],tankLevel:1,camp:i<count/2?1:2}));
+    state.play.phase='scene';state.play.room={roomId:123456};state.flow={roster};
+    const itemIds=Object.keys(ui.assets.garage.items).slice(0,12).map(Number);
+    const actors=roster.map((c,i)=>({...c,stats:[i%3,i%4,90-i,2+i,0,0,0,0,0,0,i?0:150,i?0:200],oldElo:1000,newElo:mode==='result_rank'?1150:1000,coins:[{type:0,value:200}],exp:[{type:0,value:150}],items:i||mode==='result_empty'?[]:itemIds.map(templateId=>({templateId,count:3})),teamMerit:0}));
+    const result={sceneId:123456,sceneUuid:'result-layout-qa',mapId:19,roomType:mode==='result_rank'?9:2,battleTime:143,winCamp:mode==='result_empty'?0:1,actors,escaped:[],kdaId:mode==='result_empty'?0:1,killerId:mode==='result_empty'?0:count,assisterId:mode==='result_empty'?0:1,victoryMvpId:mode==='result_empty'?0:1};
+    const resultHost=document.createElement('div');Object.assign(resultHost.style,{position:'fixed',inset:'0',zIndex:'100',background:'#083149'});document.body.append(resultHost);
+    client.closeResult=async()=>{state.play.phase='lobby';document.body.dataset.resultClosed='true';setTimeout(()=>postmatch.reset(),80);};client.refreshHall=async()=>{};
+    const postmatch=new M86Postmatch({host:resultHost,client});postmatch.setUI(ui);
+    postmatch.show({result,selfAccountId:1,characters:roster});postmatch.flow.cancelAfter();postmatch.flow.setPhase('results');
+    new ResizeObserver(check).observe(resultHost);
+    // Expose only deterministic fixture checks as DOM text, no live account.
+    const report=document.createElement('output');report.id='result-fixture-report';report.hidden=true;report.textContent=JSON.stringify({rows:document.querySelectorAll('.m86-result-player').length,rewards:actors[0].items.length});document.body.append(report);
   }
   if(mode==='create'){await ui.navigate('hall');ui.showCreateRoom();}
   if(['room','random'].includes(mode)){

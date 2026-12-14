@@ -43,9 +43,10 @@ function scrollbar(ui,height,{green=false,onUp=null,onDown=null}={}){
   root.append(art(ui,prefix+'_bk',0,16,16,height-32),button(ui,prefix+'_up','Cuộn lên',onUp,0,0),
     button(ui,prefix+'_down','Cuộn xuống',onDown,0,height-18));return root;
 }
-function createChat(ui,isRoom,{lobby=false,selection=false}={}){
+function createChat(ui,isRoom,{lobby=false,selection=false,postmatch=false}={}){
   const root=at(element('section',null,'m84-native-chat'),isRoom?9:10,401,464,150);
-  if(selection){root.classList.add('m818-selection-chat');at(root,224,470,557,129);}
+  if(postmatch){root.classList.add('m819-result-chat','m816-flow-chat');at(root,25,402,464,150);}
+  else if(selection){root.classList.add('m818-selection-chat');at(root,224,470,557,129);}
   else if(!lobby)root.classList.add('m816-flow-chat');
   if(lobby){root.classList.add('m814-lobby-chat');root.style.removeProperty('top');root.style.removeProperty('left');root.style.height='160px';}
   root.setAttribute('aria-label','Khung chat');root.append(selection?at(assetImage(ui.assets.get('selection.chatExpanded'),''),0,0,557,129):art(ui,'chatBk',0,-4,null,154));
@@ -109,14 +110,15 @@ function createChat(ui,isRoom,{lobby=false,selection=false}={}){
   };
   inputWrap.onsubmit=async e=>{
     e.preventDefault();
-    const txt=input.value.trim();if(!txt||sendBtn.disabled)return;
+    const txt=input.value.trim();if(!txt||sendBtn.disabled||disposed||!root.isConnected)return;
     sendBtn.disabled=true;
     try{
       const roomId=chatRoomId(ui.state);
       const r=await fetch('/api/chat',{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json'},body:JSON.stringify({channel:activeChannel,roomId,text:txt})});
       const d=await r.json();
+      if(disposed||!root.isConnected)return;
       if(d.success&&d.message){appendMsg(d.message);lastId=Math.max(lastId,d.message.id);if(input.value.trim()===txt)input.value='';}
-    }catch{}finally{sendBtn.disabled=false;}
+    }catch{}finally{if(!disposed&&root.isConnected)sendBtn.disabled=false;}
   };
   syncTabs();setTimeout(poll,150);
   const timer=setInterval(()=>{if(!root.isConnected){disposed=true;clearInterval(timer);return;}poll();},2000);
