@@ -40,7 +40,14 @@ def _json(value):
 
 @lru_cache(maxsize=1)
 def catalog():
-    return json.loads(Path(__file__).with_name('netzone_events_catalog.json').read_text(encoding='utf-8'))
+    value = json.loads(Path(__file__).with_name('netzone_events_catalog.json').read_text(encoding='utf-8'))
+    extra_path = Path(__file__).with_name('netzone_meta_catalog.json')
+    if extra_path.is_file():
+        extra = json.loads(extra_path.read_text(encoding='utf-8'))
+        value['items'].update(extra['items'])
+        value['eggInfo'].update(extra['eggInfo'])
+        value['displayNames'].update(extra.get('displayNames', {}))
+    return value
 
 
 def initialize():
@@ -89,7 +96,9 @@ def _available(db):
     # checked-in public source; no arbitrary ID from a request is ever granted.
     for key, row in source['items'].items():
         cont, maximum = int(row['nContType']), int(row['iStackMax'])
-        if cont not in (2, 3) or not 1 <= maximum <= MAX_INT:
+        if cont not in (2, 3):
+            continue  # Other native consumers keep their existing grant guards.
+        if not 1 <= maximum <= MAX_INT:
             raise RewardError('catalog_invalid', 'Vật phẩm sự kiện chưa khớp ngăn túi.')
         ident = int(key)
         available['item:' + key] = dict(key='item:' + key, kind='item', id=ident,
@@ -138,7 +147,7 @@ def _growth_kind(quest_id):
     raise RewardError('quest_unknown', 'Mốc quà không tồn tại.')
 
 
-def _missions(db, ident, today):
+def ranked_results(db, ident, today):
     start = datetime.fromisoformat(today).replace(tzinfo=VN)
     lower, upper = int(start.timestamp() * 1000), int((start + timedelta(days=1)).timestamp() * 1000)
     matches = {}
@@ -149,6 +158,11 @@ def _missions(db, ident, today):
                 matches[row['match_uuid']] = summary.get('outcome') == 'win'
     for row in db.execute('SELECT match_uuid,win FROM bb_lucky_matches WHERE profile_id=? AND day_key=?', (ident, today)):
         matches[row['match_uuid']] = bool(row['win'])
+    return matches
+
+
+def _missions(db, ident, today):
+    matches = ranked_results(db,ident,today)
     daily = db.execute('SELECT chat,bought FROM bb_lucky_daily WHERE profile_id=? AND day_key=?', (ident, today)).fetchone()
     claims = {r[0] for r in db.execute('SELECT mission FROM bb_lucky_claims WHERE profile_id=? AND day_key=?', (ident, today))}
     progress = dict(login=1, ranked=len(matches), wins=sum(matches.values()), chat=int(daily['chat']) if daily else 0)
@@ -180,10 +194,10 @@ def _status(db, ident, state, available):
         missions=missions, bought=bought, ticketPrice=source['ticketPrice'], ticketLimit=source['ticketLimit'], exchangePrice=source['exchangePrice'],
         eggs=[dict(itemId=i, name=source['items'][str(i)]['szName'], **source['eggInfo'][str(i)]) for i in source['eggIds']],
         prizes=prizes, history=history, growth=growth,
-        bag=[dict(itemId=int(k), name='Vé Vòng Quay' if int(k)==TICKET else 'Vé VP' if int(k)==VP else row['szName'], count=_count(bags, int(k))) for k,row in source['items'].items() if int(k) in (TICKET, VP, 2005023, 2005024) or k in source['eggInfo'] or int(k) in {e['fragmentId'] for e in source['eggInfo'].values()}],
+        bag=[dict(itemId=int(k), name='Vé Vòng Quay' if int(k)==TICKET else 'Vé VP' if int(k)==VP else row['szName'], count=_count(bags, int(k))) for k,row in source['items'].items() if int(k) in (TICKET, VP, 2005023, 2005024,2010007) or k in source['eggInfo'] or int(k) in {e['fragmentId'] for e in source['eggInfo'].values()}],
         ownedTanks=sorted(owned), rules=dict(wheel='12 ô có xác suất bằng nhau: 1/12 mỗi ô.',
             egg='90%: 1–5 mảnh; 5%: Tank LV1; 5%: nguyên liệu/Bạc. Nếu đã có Tank vĩnh viễn, nhánh Tank nhận 5 mảnh. Các lựa chọn trong mỗi nhóm có xác suất bằng nhau.',
-            craft='100 mảnh đổi Tank LV1 vĩnh viễn; không trừ mảnh nếu đã sở hữu.'))
+            craft='100 mảnh đổi Tank vĩnh viễn theo cấp của thẻ trong công thức. Không trừ mảnh nếu đã sở hữu.'))
 
 
 def status(username):
@@ -220,7 +234,7 @@ def _intent(payload):
     action = payload.get('action')
     fields = {'spin': {'count'}, 'buy': {'count', 'payment'}, 'exchange': {'count', 'itemId'},
               'mission': {'missionId'}, 'growth': {'questId'}, 'open': {'itemId'}, 'craft': {'itemId'}}
-    if action not in fields or set(payload) != {'operationId', 'action'} | fields[action]:
+    if not isinstance(action,str) or action not in fields or set(payload) != {'operationId', 'action'} | fields[action]:
         raise RewardError('intent_invalid', 'Thao tác sự kiện không hợp lệ.')
     value = {k:v for k,v in payload.items() if k != 'operationId'}
     if 'count' in value and (type(value['count']) is not int or not 1 <= value['count'] <= (10 if action == 'spin' else 100 if action == 'buy' else 255) or action == 'spin' and value['count'] not in (1,10)):
@@ -283,7 +297,7 @@ def _open(db, item_id, available):
     source, bags = catalog(), inventory.load(db)
     if _count(bags, item_id) < 1:
         raise RewardError('insufficient_items', 'Bạn chưa có trứng này.')
-    if item_id in (2005023, 2005024):
+    if item_id in (2005023, 2005024,2010007):
         import shop_boxes
         box = normal_shop.catalog()['boxes'][str(item_id)]
         item = next(i for i in bags['2'] if i['template_id']==item_id and not i.get('life_time'))
@@ -360,7 +374,9 @@ def perform(username, payload):
                     info = source['eggInfo'].get(str(intent['itemId']))
                     if not info:
                         raise RewardError('egg_unknown','Tank không thuộc danh mục đổi mảnh.')
-                    value = _plan(db, [_reward('tank',info['tankId'],1)], available, [(info['fragmentId'],100)])
+                    import netzone_meta
+                    recipe=next((r for r in netzone_meta.catalog()['conversions'] if r.get('nTankId')==info['tankId'] and r.get('nItemId1')==info['fragmentId'] and r.get('iCount1')==100),None)
+                    value=netzone_meta._conversion_plan(db,recipe,1,available) if recipe else _plan(db,[_reward('tank',info['tankId'],1)],available,[(info['fragmentId'],100)])
                 packets = mail_rewards.commit_plan(db,state,value)
                 receipt = dict(operationId=operation,profileId=ident,intent=intent,awards=awards,outcome=outcome,
                     rewards=[_public_reward(r,available) for r in value['rewards']],createdAt=int(time.time()))

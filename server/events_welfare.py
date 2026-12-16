@@ -211,6 +211,8 @@ def get_status(username: str) -> dict:
         ).fetchall()
         claimed_days = {int(r[0]) for r in checkin_rows}
         claimed_today = any(r[1] == today for r in checkin_rows)
+        if db.execute("SELECT 1 FROM sqlite_master WHERE name='bb_month_signin'").fetchone():
+            claimed_today = claimed_today or bool(db.execute('SELECT 1 FROM bb_month_signin WHERE profile_id=? AND month_key=? AND day=?',(ident,today[:7],int(today[8:10]))).fetchone())
         next_day = next((d["day"] for d in CHECKIN_DAYS if d["day"] not in claimed_days), None)
 
         wheel_row = db.execute(
@@ -308,6 +310,13 @@ def redeem_giftcode(username: str, code: str) -> dict:
 
 
 def claim_checkin(username: str) -> dict:
+    with storage.connection() as db:
+        monthly = bool(db.execute("SELECT 1 FROM sqlite_master WHERE name='bb_month_signin'").fetchone())
+    if monthly:
+        import netzone_meta
+        result=netzone_meta.perform(username,dict(action='signin',operationId='legacy-signin-'+_vn_day()))
+        cur=result['status']['currency']
+        return dict(success=True,day=result['status']['signin']['count'],message='Điểm danh tháng thành công.',currency=dict(cash=cur[0],golden=cur[1],silver=cur[2]))
     ident = characters.for_username(username)
     today = _vn_day()
     with storage.for_profile(ident), storage.connection(write=True) as db:

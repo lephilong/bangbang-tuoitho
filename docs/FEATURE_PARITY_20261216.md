@@ -15,13 +15,13 @@ Chuẩn giao diện: Netzone. Bổ sung thao tác và khả năng đọc từ CF
 | HUD/bảng G/chat/tín hiệu | Đợt hiện tại cập nhật và kiểm tra | Tiếp tục các bản đồ, trạng thái chết/quan sát |
 | Kỹ năng 91 tank và 325 skin | Có catalog/tài nguyên và triển khai trước đó | Chưa xác nhận từng kỹ năng bằng trận trực tiếp cho mọi tank |
 | Giftcode | Có API, chống nhận lặp theo tài khoản | Đối chiếu giao diện gốc và lịch mã mới |
-| Điểm danh 7 ngày | Có API, mốc ngày và giờ Việt Nam | Đối chiếu lịch riêng với nguồn tham khảo |
+| Điểm danh tháng | M832: lịch gốc 42 ô, mốc 5/12/21, migration và chống nhận trùng API cũ/mới | Quy luật chu kỳ 7 ngày được công bố; chưa xác minh máy chủ riêng |
 | Vòng quay 23 trứng | M831: khung/hiệu ứng gốc, 12 ô, quay 1/10, 23 trứng đổi bằng Vé VP; 4 nhiệm vụ, mua vé, quỹ chung/lịch sử, mở trứng/đổi 100 mảnh; biên nhận chống trừ lặp | Xác suất riêng của Netzone không công khai. Máy chủ này công bố 12 ô đồng xác suất; xem chi tiết M831 |
-| VIP | Có kích hoạt/quà hằng ngày bằng tiền game | Khác bảng phúc lợi máy chủ tham khảo; cần đối chiếu riêng |
-| Tiếp tế/đổi vật phẩm | Có API/biên nhận chống tính phí lặp; đã nối cửa vào | Đối chiếu thêm công thức và tài nguyên hiển thị |
+| VIP | M832: khung gốc, cấp/expiry thật, trang đặc quyền, khóa nạp giống Netzone hiện tại; giữ phúc lợi cũ | Nạp thật chưa mở tại nguồn tham khảo |
+| Tiếp tế/đổi vật phẩm | M832: 146 công thức gốc, dùng chung giao dịch; kiểm tra trên template thật | Tiếp tục nhánh tiêu thụ vật phẩm khác |
 | Quà trưởng thành | M831: khung gốc và 58 mốc lấy từ dữ liệu Netzone; cấp nhân vật/tank/trợ thủ/lực chiến; kiểm tra tiến trình máy chủ, nhận một lần | Nút Netzone hiện không mở bảng; giao diện khôi phục theo descriptor gốc. Chưa mở phần nạp hằng ngày |
-| Lửa trại | Nút chưa mở | Thiếu luật thời gian, điều kiện, phần thưởng và API |
-| Cửa hàng thần bí | Nút chưa mở | Thiếu lịch làm mới, hàng hóa, hạn mua và API |
+| Lửa trại | M832: đổi Củi, 11 trứng, 4 mốc chung, nhiệm vụ 10 trận, mở 4 rương; đã kiểm tra dữ liệu thật | Theo dõi kỳ đặt lại hàng ngày |
+| Cửa hàng thần bí | M832: 6 ô, kỳ giờ, tồn kho chung, mua 1 lần/ô/người, biên nhận | Pool/xác suất xoay riêng Netzone chưa công bố |
 | Nạp tiền | Chưa mở | Cần nhà cung cấp và cấu hình thanh toán thật |
 | Nhiệm vụ/thư/bạn bè | Có module và API | Kiểm thử/đối chiếu từng tác vụ trong đợt tiếp theo |
 | Guild/Lãnh thổ chiến/quân hàm | Có module riêng | Cần kịch bản nhiều tài khoản để đối chiếu đầy đủ |

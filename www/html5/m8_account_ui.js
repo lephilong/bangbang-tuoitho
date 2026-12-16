@@ -313,6 +313,7 @@ export class M8AccountUI {
       detail.append(note(nativeText(cosmetic?.description||definition.description||'')),note(`Số lượng: ${numberText(selected.count)}`));
       appendNormalShopBoxAction(this,detail,selected,this.bag);
       if(EVENT_ITEMS.eggInfo[selected.templateId]||[3205528,8400008].includes(selected.templateId)||Object.values(EVENT_ITEMS.eggInfo).some(e=>e.fragmentId===selected.templateId))detail.append(this.button('Mở Vòng Quay / Túi sự kiện',()=>this.onEvent(),{testId:'inventory-event-bag'}));
+      if([3205525,3205526,2001513,2001515,2001517,2001519].includes(selected.templateId))detail.append(this.button('Dùng tại Lửa trại / Mở rương',()=>this.onEvent('bonfire'),{testId:'inventory-bonfire'}));
       if(this.bag===2&&selected.templateId===2600002){
         const input=this.input('renameCharacter','',{maxLength:12,placeholder:'Tên mới (1–12 ký tự)'});
         input.setAttribute('aria-label','Tên nhân vật mới');input.dataset.testid='rename-character-name';

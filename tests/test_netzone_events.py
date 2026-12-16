@@ -118,8 +118,8 @@ class NativeEventTests(FoundationFixture):
         self.assertEqual(self.count(info['fragmentId']),5)
         self.assertIn('5 mảnh',r['status']['rules']['egg'])
 
-    def test_both_helper_eggs_keep_native_stack_reference_and_open(self):
-        for ident in (2005023,2005024):
+    def test_reviewed_helper_and_groot_boxes_keep_native_reference(self):
+        for ident in (2005023,2005024,2010007):
             self.grant(ident,1)
             with patch.object(events.secrets,'randbelow',side_effect=lambda n:n-1):
                 result=self.act('open',itemId=ident)

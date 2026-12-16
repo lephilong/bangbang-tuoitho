@@ -20,7 +20,7 @@ async function apiJson(url, options = {}) {
 
 const TABS = [
   ['giftcode', 'Giftcode'],
-  ['checkin', 'Điểm danh 7 ngày'],
+  ['checkin', 'Điểm danh tháng'],
   ['wheel', 'Vòng quay'],
   ['growth', 'Quà trưởng thành'],
   ['vip', 'Phúc lợi VIP'],
@@ -185,7 +185,7 @@ export class M8EventsUI {
     for (const [key, label] of TABS) {
       const btn = actionButton(label, () => {
         if (!this.current()||this.busy || this.spinning) return;
-        if(this.onNativeEvent&&['wheel','growth'].includes(key))return this.onNativeEvent(key);
+        if(this.onNativeEvent&&['wheel','growth','checkin'].includes(key))return this.onNativeEvent(key==='checkin'?'signin':key);
         this.tab = key;
         this.notice = '';
         if (key === 'quests') this.loadQuests();

@@ -49,8 +49,8 @@ export class M824Lobby{
     for(const node of this.root.querySelectorAll('[data-native-id="cvsOverTimeTip"]'))node.hidden=true;
     for(const[id,name]of [['btnQuest','quest'],['btnGambling','gambling']]){const button=this.query(id);if(!button)continue;const movie=document.createElement('iframe');movie.src=`./assets_m824/${name}.html?v=bb-reference-ui-20261216n`;movie.title=name==='quest'?'Nhiệm vụ':'Vòng quay';movie.setAttribute('sandbox','allow-scripts');movie.tabIndex=-1;Object.assign(movie.style,{width:'50px',height:'50px',border:'0',pointerEvents:'none'});movie.onload=()=>this.syncMovies();button.replaceChildren(movie);Object.assign(button._native.description.properties,{width:50,height:50});this.movies.push(movie);}
     // These reference events have no matching server rules yet.
-    for(const[id,label]of [['btnBonfire','Lửa trại'],['btnMysteriousStore','Cửa hàng thần bí'],['btnCharge','Nạp tiền']]){const button=this.query(id);if(button){button.disabled=true;button.title=label+' — Chưa mở';button.setAttribute('aria-label',button.title);}}
-    const convert=this.query('btnConvertItem');if(convert){convert.disabled=false;convert.dataset.testid='m830-open-supplies';convert.title='Đổi vật phẩm và tiếp tế';convert.setAttribute('aria-label',convert.title);}
+    for(const[id,label]of [['btnCharge','Nạp tiền']]){const button=this.query(id);if(button){button.disabled=true;button.title=label+' — Chưa mở';button.setAttribute('aria-label',button.title);}}
+    const convert=this.query('btnConvertItem');if(convert){convert.disabled=false;convert.dataset.testid='m830-open-supplies';convert.title='Đổi vật phẩm và mảnh Tank';convert.setAttribute('aria-label',convert.title);}
     const tests={btnPvp:'m8-pvp',btnPvE:'m81314-nav-pve',btnSwitch:'m8-switch-tank',btnTank:'m8-nav-garage',btnShop:'m8-nav-shop',btnPackage:'m8-nav-inventory',btnCrystal:'m8-nav-crystals',btnHelper:'m81314-nav-companions',btnWorldBoss:'m30-nav-worldboss',btnSystemSet:'m8-settings',btnBack:'m8-logout'};
     const labels={btnPvp:'Đấu trường PvP',btnPvE:'Phụ bản PvE',btnSwitch:'Đổi tank',btnTank:'Tank',btnShop:'Cửa hàng',btnPackage:'Túi đồ',btnCrystal:'Tinh thể',btnHelper:'Trợ thủ',btnWorldBoss:'Boss Thế Giới',btnSystemSet:'Cài đặt',btnBack:'Đăng xuất',btnAddCash:'Nhận tiếp tế',btnAddGift:'Nhận tiếp tế',btnAddGold:'Nhận tiếp tế'};
     for(const node of this.root.querySelectorAll('button[data-native-id]')){const id=node.dataset.nativeId;if(tests[id])node.dataset.testid=tests[id];if(labels[id]){node.title=labels[id];node.setAttribute('aria-label',labels[id]);}}
@@ -77,6 +77,11 @@ export class M824Lobby{
     if(!data)return;
     const entries={imgVnLuck:data.tickets>0||data.missions?.some(q=>!q.claimed&&q.progress>=q.need),imgGrowthGift:data.growth?.some(q=>!q.claimed&&q.progress>=q.need)};
     for(const [id,visible] of Object.entries(entries)){const node=this.query(id);if(node)node.hidden=!visible;}
+  }
+  syncMetaEvents(data){
+    if(!data?.signin||!data?.bonfire)return;
+    const entries={imgDailyReward:!data.signin.signed.includes(data.signin.day),imgBonfireTip:data.bonfire.stages.some(q=>!q.claimed&&data.bonfire.total>=q.need)};
+    for(const[id,visible]of Object.entries(entries)){const node=this.query(id);if(node)node.hidden=!visible;}
   }
   action(id,node){
     const ui=this.ui;

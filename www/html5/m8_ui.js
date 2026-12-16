@@ -72,7 +72,7 @@ export class M8UI {
   }
   resize() {
     const width=this.host.clientWidth||innerWidth,height=this.host.clientHeight||innerHeight;
-    const native=this.dialogStage||outsideStageSize(this.screen),layout=flashOutsideLayout(width,height,native,(['garage','shop','hall','room','selecting'].includes(this.screen)||this.screen==='events'&&['wheel','growth'].includes(this.eventsTab))?1.125:1);
+    const native=this.dialogStage||outsideStageSize(this.screen),layout=flashOutsideLayout(width,height,native,(['garage','shop','hall','room','selecting'].includes(this.screen)||this.screen==='events')?1.125:1);
     this.layout=layout;this.stage.style.width=`${layout.width}px`;this.stage.style.height=`${layout.height}px`;
     this.viewport.style.width=`${width}px`;this.viewport.style.height=`${height}px`;
     this.stage.style.transform=`scale(${layout.scale})`;
@@ -163,7 +163,7 @@ export class M8UI {
     this.nativeLobby=new M824Lobby(this,this.m824Catalog);this.resize();
   }
 
-  async navigate(screen) {
+  async navigate(screen, refresh=false) {
     if(!this.loaded)return;
     if(this.state?.play.phase==='room'&&this.pveRoomController?.interactionLocked
         &&screen!=='room'&&this.state?.phase==='ready')return;
@@ -174,7 +174,7 @@ export class M8UI {
       if(this.state.play.phase==='room'&&['garage','crystals','inventory','shop','profile','military','leaderboard','guild','companions','pve','mailbox','quests','friends','events'].includes(screen)) {}
       else return;
     }
-    if(this.screen===screen)return;
+    if(this.screen===screen&&!refresh)return;
     const previousScreen=this.screen,modal=outsideModalScreen(screen);
     if(!modal&&screen!=='room'&&(previousScreen==='room'||this.underlayScreen==='room'))disposeRoomCards(this);
     if(this.pveRoomController&&!modal&&screen!=='room'){
@@ -236,12 +236,15 @@ export class M8UI {
         const {M81329Mailbox}=await import('./m81329_mail_ui.js');if(this.screenToken!==token)return;
         this.controller=new M81329Mailbox({host:this.content,client:this.client,assets:this.assets,onClose:()=>this.navigate('lobby')});
       } else if(screen==='events'){
-        if(['wheel','growth'].includes(this.eventsTab)){
+        if(['bonfire','mystery','signin','conversions','vip','vip_privileges'].includes(this.eventsTab)){
+          const {M832Meta}=await import('./m832_meta.js');if(this.screenToken!==token)return;
+          this.controller=new M832Meta({host:this.content,client:this.client,assets:this.assets,mode:this.eventsTab,onClose:()=>this.navigate('lobby'),onStageSize:size=>{this.dialogStage=size;this.resize();},onMode:mode=>{this.eventsTab=mode;this.navigate('events',true);},onStatusChange:data=>this.nativeLobby?.syncMetaEvents?.(data)});
+        }else if(['wheel','growth'].includes(this.eventsTab)){
           const {M831Events}=await import('./m831_events.js');if(this.screenToken!==token)return;
           this.controller=new M831Events({host:this.content,client:this.client,assets:this.assets,mode:this.eventsTab,onClose:()=>this.navigate('lobby'),onStageSize:size=>{this.dialogStage=size;this.resize();},onStatusChange:data=>this.nativeLobby?.syncNativeEvents(data)});
         }else{
           const {M8EventsUI}=await import('./m8_events_ui.js');if(this.screenToken!==token)return;
-          this.controller=new M8EventsUI({host:this.content,client:this.client,assets:this.assets,initialTab:this.eventsTab||'giftcode',onClose:()=>this.navigate('lobby'),onStatusChange:data=>this.syncLobbyEventsBadge(data),onNativeEvent:tab=>{this.eventsTab=tab;this.navigate('events');}});
+          this.controller=new M8EventsUI({host:this.content,client:this.client,assets:this.assets,initialTab:this.eventsTab||'giftcode',onClose:()=>this.navigate('lobby'),onStatusChange:data=>this.syncLobbyEventsBadge(data),onNativeEvent:tab=>{this.eventsTab=tab;this.navigate('events',true);}});
         }
       } else if(screen==='quests'||screen==='friends'){
         const {M8SocialUI}=await import('./m8_social_ui.js');if(this.screenToken!==token)return;
@@ -257,7 +260,7 @@ export class M8UI {
         const {M8AccountUI}=await import('./m8_account_ui.js');if(this.screenToken!==token)return;
         const accountReturn=previousScreen==='worldboss'?'worldboss':'lobby';
         this.controller=new M8AccountUI({host:this.content,client:this.client,catalog:this.assets.account,
-          assets:this.assets,run:this.run,section:screen,onNavigate:next=>this.navigate(next),onClose:()=>this.navigate(accountReturn),onEvent:()=>{this.eventsTab='wheel';this.navigate('events');},onSection:section=>{this.screen=section;this.menuAudio.setScreen(section,this.state?.play?.phase);this.host.dataset.screen=section;this.resize();this.updateChrome(section);}});
+          assets:this.assets,run:this.run,section:screen,onNavigate:next=>this.navigate(next),onClose:()=>this.navigate(accountReturn),onEvent:mode=>{this.eventsTab=mode||'wheel';this.navigate('events');},onSection:section=>{this.screen=section;this.menuAudio.setScreen(section,this.state?.play?.phase);this.host.dataset.screen=section;this.resize();this.updateChrome(section);}});
       }
     } catch(error){if(token===this.screenToken)this.content.append(note(error.message,'error'));}
     if(this.state)this.renderCurrent();
@@ -568,7 +571,7 @@ export class M8UI {
       ['checkin','Điểm Danh','daily','m8-lobby-checkin'],
       ['vip','VIP Phúc Lợi','vip','m8-lobby-vip'],
     ]){
-      const btn=actionButton('',()=>{this.eventsTab=tab;this.navigate('events');},{className:'m814-event-button',testId:tid,title:label});
+      const btn=actionButton('',()=>{this.eventsTab=tab;this.navigate('events',true);},{className:'m814-event-button',testId:tid,title:label});
       btn.setAttribute('aria-label',label);
       btn.append(lobbyIcon(icon),element('span',label,'m814-event-label'));
       const dot=element('span',null,'bb4-welfare-dot');dot.hidden=true;btn.append(dot);
@@ -589,11 +592,12 @@ export class M8UI {
   async refreshLobbyEventsBadge(){
     const generation=this.client.generation,account=this.state.accountId;
     try{
-      const [r,nativeResponse]=await Promise.all([fetch('/api/events/status',{credentials:'same-origin',cache:'no-store'}),fetch('/api/netzone-events/status',{credentials:'same-origin',cache:'no-store'})]);
+      const [r,nativeResponse,metaResponse]=await Promise.all([fetch('/api/events/status',{credentials:'same-origin',cache:'no-store'}),fetch('/api/netzone-events/status',{credentials:'same-origin',cache:'no-store'}),fetch('/api/netzone-meta/status',{credentials:'same-origin',cache:'no-store'})]);
       if(nativeResponse.ok){const nativeData=await nativeResponse.json();if(nativeData.success&&generation===this.client.generation&&account===this.state.accountId)this.nativeLobby?.syncNativeEvents(nativeData);}
       if(!r.ok)return;
       const data=await r.json();
       if(data?.success&&generation===this.client.generation&&account===this.state.accountId)this.syncLobbyEventsBadge(data);
+      if(metaResponse.ok){const metaData=await metaResponse.json();if(metaData.success&&generation===this.client.generation&&account===this.state.accountId)this.nativeLobby?.syncMetaEvents(metaData);}
     }catch(_e){}
   }
   syncLobbyEventsBadge(data){
