@@ -15,7 +15,7 @@ export function postmatchLayout(width,height,kind='results'){
   const pve=kind==='pve',results=kind==='results';
   const frame={width:pve?1000:results?977:550,height:pve?600:results?618:400};
   const safeWidth=pve?1000:results?977:850,safeHeight=pve?600:results?618:560;
-  return {...frame,scale:Math.min(1,Math.max(0,(width-12)/safeWidth),Math.max(0,(height-12)/safeHeight))};
+  return {...frame,scale:Math.min(results?1.125:1,Math.max(0,(width-12)/safeWidth),Math.max(0,(height-12)/safeHeight))};
 }
 
 export function resultPortraitFit(bounds,width=200,height=164){

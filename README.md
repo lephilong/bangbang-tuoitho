@@ -516,3 +516,43 @@ stored native Window timer functions were called with the chat instance as this.
 Default timer wrappers now preserve the Window receiver, with a regression test.
 No backend or combat rules change. Browser checks use new isolated headless
 sessions without controlling the user's browser, mouse or keyboard.
+
+
+## Netzone PvP settlement — 16 December 2026
+
+Build `bb-netzone-result-20261216r` uses the published original
+ResultPvpBroadFrame, ResultPvpAllPlayerRender, ResultPvpBriefFrame,
+ResultTankShowFrame, ColorProgressFrame and HonnorItem descriptors. The local
+catalog records source URLs and hashes for 71 bitmap bindings. The two teams
+retain their separate native bands; lists exceeding five players scroll within
+their own band. A draw never displays a fabricated winner stamp. Server-selected
+team MVP badges are distinct from the overall KDA award used by the honor movie.
+
+The featured tank preserves accepted scene appearance (including an explicitly
+unequipped halo) for the matching account and tank. Its original animated
+portrait fits below the tank name. Reward quantities, XP, rating changes and
+honors come from native settlement data. Five original reward boxes support
+bounded paging when the server awards more than five items. No rewards or
+balances are calculated or applied optimistically by this presentation.
+
+A fresh isolated CF4VN session reached its real PvP settlement. Its readable
+reward-source labels and prominent player row inform the additional reward bar
+labels, full breakdown tooltips and self highlight. Netzone remains the primary
+layout and asset reference; source descriptors supply its settlement comparison.
+Native victory/defeat and honor timelines remain unchanged, including PvE.
+The full native input skin replaces the cramped result chat input. Room/team
+chat continues through the authenticated local API with existing stale-session,
+acknowledgement and draft preservation guards.
+
+Both exit controls use the existing server-confirmed C613 path back to the lobby.
+This server closes the match room at settlement exit; a return-to-room action or
+returned-player counter is not fabricated. Existing unsupported buy/report/friend
+controls are hidden. Back/exit cannot submit a duplicate request and remain
+retryable after a real error. Responsive scaling follows Netzone's 1.125 maximum
+and scales only once within the battle stage.
+
+Validation covers the Node suite, original asset hashes, combat appearance,
+authoritative medals, reward paging and twenty browser cases (win, loss, draw,
+rank across five viewports), plus two isolated staging accounts completing the
+native match and returning after settlement. All browser work uses fresh
+headless sessions without controlling the user's desktop or live game session.

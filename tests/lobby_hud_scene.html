@@ -78,10 +78,10 @@ try{
     state.play.phase='scene';state.play.room={roomId:123456};state.flow={roster};
     const itemIds=Object.keys(ui.assets.garage.items).slice(0,12).map(Number);
     const actors=roster.map((c,i)=>({...c,stats:[i%3,i%4,90-i,2+i,0,0,0,0,0,0,i?0:150,i?0:200],oldElo:1000,newElo:mode==='result_rank'?1150:1000,coins:[{type:0,value:200}],exp:[{type:0,value:150}],items:i||mode==='result_empty'?[]:itemIds.map(templateId=>({templateId,count:3})),teamMerit:0}));
-    const result={sceneId:123456,sceneUuid:'result-layout-qa',mapId:19,roomType:mode==='result_rank'?9:2,battleTime:143,winCamp:mode==='result_empty'?0:1,actors,escaped:[],kdaId:mode==='result_empty'?0:1,killerId:mode==='result_empty'?0:count,assisterId:mode==='result_empty'?0:1,victoryMvpId:mode==='result_empty'?0:1};
+    const result={sceneId:123456,sceneUuid:'result-layout-qa',mapId:19,roomType:mode==='result_rank'?9:2,battleTime:143,winCamp:mode==='result_empty'?0:mode==='result_lose'?2:1,actors,escaped:[],kdaId:mode==='result_empty'?0:1,killerId:mode==='result_empty'?0:count,assisterId:mode==='result_empty'?0:1,victoryMvpId:mode==='result_empty'?0:1};
     const resultHost=document.createElement('div');Object.assign(resultHost.style,{position:'fixed',inset:'0',zIndex:'100',background:'#083149'});document.body.append(resultHost);
     client.closeResult=async()=>{state.play.phase='lobby';document.body.dataset.resultClosed='true';setTimeout(()=>postmatch.reset(),80);};client.refreshHall=async()=>{};
-    const postmatch=new M86Postmatch({host:resultHost,client});postmatch.setUI(ui);
+    const postmatch=new M86Postmatch({host:resultHost,client});postmatch.setUI(ui);window.__fixturePostmatch=postmatch;
     postmatch.show({result,selfAccountId:1,characters:roster});postmatch.flow.cancelAfter();postmatch.flow.setPhase('results');
     new ResizeObserver(check).observe(resultHost);
     // Expose only deterministic fixture checks as DOM text, no live account.

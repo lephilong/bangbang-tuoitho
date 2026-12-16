@@ -68,12 +68,20 @@
 .m86-result-featured .m86-feature-player-name{font-size:18px}
 .m819-result-chat .m8-image-button{position:absolute;display:block;min-width:0;min-height:0;margin:0;padding:0;background:transparent;border:0;border-radius:0;box-shadow:none;cursor:pointer}
 .m819-result-chat .m8-image-button>img:first-child{display:block;width:100%;height:100%;max-width:none;max-height:none}
-.m819-result-chat .m84-chat-input{top:160px!important;left:0!important;box-sizing:border-box;width:230px!important;height:30px!important;display:flex;align-items:center;gap:3px;padding:2px 3px;background:linear-gradient(#168cba,#066287);border:2px solid white;border-radius:16px}
-.m819-result-chat .m84-chat-channel{position:static!important;flex:0 0 44px;width:44px!important;height:20px!important;font-size:10px;line-height:20px}
-.m819-result-chat .m8-chat-live-input{position:static!important;flex:1;min-width:0;width:0!important;height:22px!important;padding:1px 3px;border:0;font-size:11px;background:#074e70;color:#fff;border-radius:3px}
-.m819-result-chat .m8-chat-send-btn{position:static!important;flex:0 0 28px;width:28px!important;height:22px!important;min-height:0;padding:0;border:0;border-radius:12px;background:#239dca;color:white;font-size:10px;cursor:pointer}
-.m819-result-chat .m84-chat-log{font:bold 12px/18px Tahoma,Arial,sans-serif;color:#fff}
-.m819-result-chat .m84-chat-input>.m8-art{display:none}
 .m819-result-chat button:focus-visible,.m819-result-chat input:focus-visible{outline:2px solid #fff29a;outline-offset:1px}
 
 .m86-postmatch[data-pvp=true] .m86-result-summary{color:#238eb6;text-shadow:none}
+
+.m828-result-native .native-text{overflow:hidden;text-overflow:ellipsis;line-height:20px}
+.m828-result-native [data-native-id=lblTankName]{color:#ffcf33;text-shadow:1px 1px #bb3f00,-1px -1px #bb3f00}
+.m828-result-native [data-native-id=lblCharName]{text-align:center}
+.m828-result-native .is-self [data-native-id=lblPlayerName],.m828-result-native .is-self [data-native-id=lblBattleData]{color:#fff600!important}
+.m828-result-summary{text-align:center;font:700 11px/14px Arial,sans-serif;color:#effbff;background:#064b6e;border-radius:5px}
+.m828-item-fallback{font:11px/14px Arial,sans-serif;white-space:normal;overflow:hidden;text-align:center;color:white}
+.m819-result-chat .m84-chat-input{height:38px;margin:0;background:transparent;border:0}
+.m819-result-chat .m8-chat-live-input{background:transparent;color:white;border:0;padding:3px 0;box-sizing:border-box;font:12px Arial,sans-serif;box-shadow:none;outline:none}
+.m819-result-chat .m8-chat-live-input::placeholder{color:#c3edff;opacity:.9}
+.m819-result-chat .m8-chat-send-btn{margin:0;padding:0;border:0;background:transparent;box-shadow:none;min-width:0;min-height:0;border-radius:0}
+.m819-result-chat .m8-chat-send-btn img{width:100%;height:100%;display:block}
+.m819-result-chat .m84-chat-channel{font:700 12px/19px Arial,sans-serif;color:white;text-shadow:0 1px #125a7a}
+.m819-result-chat .m84-chat-log{font:bold 12px/18px Tahoma,Arial,sans-serif;color:#fff}

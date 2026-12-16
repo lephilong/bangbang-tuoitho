@@ -48,7 +48,7 @@ function scrollbar(ui,height,{green=false,onUp=null,onDown=null}={}){
 }
 function createChat(ui,isRoom,{lobby=false,selection=false,postmatch=false}={}){
   const root=at(element('section',null,'m84-native-chat'),isRoom?9:10,401,464,150);
-  if(postmatch){root.classList.add('m819-result-chat','m816-flow-chat');at(root,25,402,464,150);}
+  if(postmatch){root.classList.add('m819-result-chat','m816-flow-chat');at(root,35,407,464,203);}
   else if(selection){root.classList.add('m818-selection-chat');at(root,...SELECTION_LAYOUT.chat);}
   else if(!lobby)root.classList.add('m816-flow-chat');
   if(lobby){root.classList.add('m814-lobby-chat');root.style.removeProperty('top');root.style.removeProperty('left');root.style.height='160px';}
@@ -84,7 +84,7 @@ function createChat(ui,isRoom,{lobby=false,selection=false,postmatch=false}={}){
     root.append(button(ui,key,text,act,10,y));
   }
   root.append(log,at(scrollbar(ui,selection?34:lobby?110:116,{onUp:()=>{log.scrollTop=Math.max(0,log.scrollTop-48);},onDown:()=>{log.scrollTop+=48;}}),selection?535:428,selection?8:26));
-  const inputWrap=at(element('form',null,'m84-chat-input m8-chat-live-form'),selection?8:0,selection?43:lobby?166:110,selection?541:450,selection?29:36);
+  const inputWrap=at(element('form',null,'m84-chat-input m8-chat-live-form'),selection?8:0,selection?43:lobby?166:postmatch?167:110,selection?541:450,selection?29:36);
   if(!selection)inputWrap.append(art(ui,'chatbghead',6,-3,null,39),art(ui,'chatbgmid',116,-3,280,39),art(ui,'chatbgtail',396,-3,null,39),chLabel);
   const input=at(textInput('',{placeholder:'Nhập chat rồi Enter...',maxLength:200}),110,6,238,26);
   input.className='m8-chat-live-input';input.dataset.testid='m8-chat-input';

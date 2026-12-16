@@ -1,9 +1,7 @@
-import {PVP_RESULT_LAYOUT as RESULT,resultTeamRows,postmatchLayout,resultPortraitFit} from './m819_pvp_result_layout.js';
-import {createNativeFlowChat} from './m84_flow.js';
-import {nativePortraitViewport} from './m83_tank_presentation.js';
+import {postmatchLayout} from './m819_pvp_result_layout.js';
+import {renderNetzonePvpResult} from './m828_result.js';
 import {element, assetImage, nativeText} from './m8_ui_helpers.js';
 import {M8UIAssets} from './m8_assets.js';
-import {characterProgress} from './m83_chrome.js';
 import {pveResultModel,renderPveResults,renderPveEvaluation,preloadPveResultArt,PVE_RESULT_BITMAPS} from './m81314_result.js';
 
 const finite = value => Number.isFinite(Number(value)) ? Number(value) : 0;
@@ -123,6 +121,12 @@ export function postmatchModel(combat, state = {}, assets = null) {
       tankLevel:id(other.tankLevel||brief.tankLevel||1), level:id(other.tankLevel||brief.tankLevel||1),
       externalId:id(other.externalId||brief.externalId), haloId:id(other.haloId||brief.haloId),
       skinFrameType:id(other.skinFrameType||brief.skinFrameType)};
+    const sceneActor=Object.values(combat.actors||{}).find(row=>id(row.accountId)===accountId&&id(row.tankId)===tank.tankId);
+    if(sceneActor){
+      if(id(sceneActor.externalId))tank.externalId=id(sceneActor.externalId);
+      if(sceneActor.haloId!=null)tank.haloId=id(sceneActor.haloId);
+      if(id(sceneActor.tankLevel))tank.level=tank.tankLevel=id(sceneActor.tankLevel);
+    }
     return {...actor,accountId,tank,name:nativeText(player.name||brief.name||own.name||`Người chơi ${accountId}`),
       level:id(player.level??brief.level??own.level), avatarId:id(player.avatarId??brief.avatarId??own.avatarId),
       tankName:nativeText(assets?.tankName?.(tank.tankId)||`Tank ${tank.tankId}`),
@@ -387,7 +391,7 @@ export class M86Postmatch {
   }
   clearStage() {
     if(this.raf)cancelAnimationFrame(this.raf);this.raf=0;
-    this.resultChat?.disposeChat?.();this.resultChat=null;
+    this.resultChat?.disposeChat?.();this.resultChat=null;this.resultNative?.dispose();this.resultNative=null;
     for(const node of this.disposables)node.dispose?.();this.disposables=[];
     this.stage.replaceChildren();this.players=[];this.medals=[];this.titleFrame=null;this.titleFrameIndex=-1;
     delete this.stage.dataset.pvePage;
@@ -553,146 +557,7 @@ export class M86Postmatch {
   }
   renderResults() {
     if(this.flow.model.soloPve)return renderPveResults(this);
-    const model=this.flow.model,stage=this.stage;
-    const kda=this.asset('results.kdaLabel'),elo=this.asset('results.eloLabel');
-    const ranked=id(model.result.roomType)===9;
-    this.root.style.setProperty('--pvp-result-background',`url("${this.ui?.assets?.get?.('lobby.background')?.url||''}")`);
-    stage.append(this.art('results.background',0,0,RESULT.width,RESULT.height),this.art('results.roster',14,35),
-      this.art('results.kdaShade',309,36,116,360),this.art('results.playerLabel',141,12),
-      this.art(kda,366.5-(kda?.width||0)/2,19-(kda?.height||0)/2));
-    if(ranked)stage.append(this.art(elo,486-(elo?.width||0),13));
-    this.renderResultRoster(ranked);
-    this.renderReward();this.renderFeatured();
-    const chatUI=Object.create(this.ui);
-    Object.defineProperty(chatUI,'state',{get:()=>this.client.state});
-    this.resultChat=createNativeFlowChat(chatUI,true,{postmatch:true});stage.append(this.resultChat);
-    stage.append(this.nativeButton({key:'results.exitSkin',label:'Thoát về sảnh',x:585,y:563,width:70,height:47,testId:'postmatch-exit'}),
-      this.nativeButton({key:'results.backSkin',word:'results.backWord',label:'Về sảnh',x:715,y:562,width:116,height:47,testId:'postmatch-return-lobby'}));
-    const minutes=Math.floor(finite(model.result.battleTime)/60),seconds=Math.floor(finite(model.result.battleTime)%60);
-    stage.append(text(`${model.outcomeText} · ${minutes}:${String(seconds).padStart(2,'0')}`,266,568,230,22,'m86-result-summary'));
-  }
-  renderResultRoster(ranked) {
-    const model=this.flow.model,list=at(element('div',null,'m86-result-team m819-result-roster'),...RESULT.roster);
-    list.setAttribute('role','table');list.setAttribute('aria-label','Thống kê hai đội');
-    const rows=resultTeamRows(model.teams.own,model.teams.enemy);
-    for(const {player,own,y,height} of rows){
-      const row=at(element('div',null,`m86-result-player${player.accountId===model.selfAccountId?' is-self':''}`),0,y,490,height);
-      row.dataset.accountId=String(player.accountId);row.dataset.camp=String(player.camp);row.setAttribute('role','row');
-      row.setAttribute('aria-label',`${player.name} · ${own?'Đội bạn':'Đội địch'} · ${player.kills}/${player.deaths}/${player.assists}`);
-      row.append(this.portrait(player.tank,3,2,30));
-      const name=text(player.name,66,7,165,22,'m86-result-player-name');name.title=`${player.name} · ${player.tankName}`;
-      row.append(name);
-      const awards=settlementAwards(model.result,player.accountId);
-      awards.forEach((award,i)=>row.append(this.art(`medal.${award.kind}`,232+i*18,7,18,18,award.label)));
-      row.append(text(`${player.kills}/${player.deaths}/${player.assists}`,293,7,116,22,'m86-result-kda'),this.art('results.cutline',0,height-1,490,1));
-      if(ranked){
-        row.append(text(player.elo,412,3,72,19,'m86-result-elo'));
-        if(player.eloDelta)row.append(text(`${player.eloDelta>0?'+':''}${player.eloDelta}`,412,21,72,14,`m86-result-elo-delta ${player.eloDelta<0?'negative':''}`));
-      }
-      if(player.escaped){row.classList.add('is-escaped');row.title='Đã rời trận';}
-      list.append(row);
-    }
-    if(id(model.result.winCamp)){
-      const winners=rows.filter(row=>id(row.player.camp)===id(model.result.winCamp));
-      if(winners.length){const stampY=(winners[0].y+winners.at(-1).y+winners.at(-1).height)/2-51;
-        list.append(this.art('results.winStamp',163,Math.max(0,stampY),101,102,'Đội chiến thắng'));}
-    }
-    this.stage.append(list);
-  }
-  renderReward() {
-    const model=this.flow.model,reward=model.rewards,host=at(element('section',null,'m86-result-reward'),...RESULT.reward);
-    host.setAttribute('aria-label','Phần thưởng từ server');
-    const bg=this.asset('results.rewardBackground');host.append(this.art(bg,7,0,450,319),
-      this.art('results.expHeader',11,7),this.art('results.rewardShadow',17,69),this.art('results.rewardHeading',191,59));
-    const character=this.client.state.meta?.character,chrome=this.ui?.assets?.chrome;
-    if(character&&chrome) {
-      const progress=characterProgress(character,chrome),current=this.ui.assets.get(`chrome.charLevel${progress.level}`),next=this.ui.assets.get(`chrome.charLevel${progress.level+1}`);
-      if(current)host.append(this.art(current,3,15,64,32));if(next)host.append(this.art(next,395,15,64,32));
-      const fill=this.asset('results.expFill'),fraction=progress.need>0?Math.max(0,Math.min(1,progress.exp/progress.need)):1;
-      if(fill){
-        const clip=at(element('span',null,'m86-native-exp-progress'),64,34,fill.width*Math.round(fraction*100)/100,fill.height);
-        clip.style.overflow='hidden';clip.append(this.art(fill));host.append(clip);
-      }
-      const percent=progress.need>0?(progress.exp*100/progress.need).toFixed(2):'100.00';
-      if(progress.need>=0)host.append(text(percent,145,16,48,25,'m86-result-exp-rate'),text('%',188,16,16,25,'m86-result-exp-divider'));
-      const currentExp=text(progress.need<0?'MAX':progress.exp,201,17,49,24,'m86-result-exp-number current');
-      const nextExp=text(progress.need<0?'MAX':progress.need,257,17,49,24,'m86-result-exp-number next');
-      for(const number of [currentExp,nextExp]) {
-        number.title=number.textContent;
-        // Keep the native49px field; long server values stay fully legible.
-        number.style.fontSize=`${Math.min(12,49/(Math.max(1,number.textContent.length)*.62))}px`;
-      }
-      host.append(currentExp,nextExp,text('/',250,16,7,25,'m86-result-exp-divider'));
-    }
-    const items=at(element('div',null,'m86-reward-items'),12,89,438,82);
-    const pages=Math.max(1,Math.ceil(reward.items.length/5));let page=0;
-    let pager=null,previous=null,next=null;
-    const renderItems=()=>{
-      items.replaceChildren();items.dataset.page=String(page+1);
-      // Native settlement shows five empty original boxes for an empty vector.
-      // Additional server rewards use pages; every item remains accessible.
-      for(let index=0;index<5;index++) {
-        const item=reward.items[page*5+index],slot=at(element('div',null,'m86-reward-item'),index*87.6,0,87.6,82);
-        const box=this.asset('results.itemBox'),boxWidth=78,boxHeight=boxWidth*(box?.height||87)/(box?.width||94);
-        slot.append(this.art(box,(87.6-boxWidth)/2,5,boxWidth,boxHeight));
-        if(item) {
-          const def=this.ui?.assets?.garage?.items?.[String(item.templateId)]||{},icon=this.ui?.assets?.get?.(def.icon);
-          if(icon)slot.append(this.art(icon,11.8,8,64,64,nativeText(def.name||`Vật phẩm ${item.templateId}`)));
-          else slot.append(text(nativeText(def.name||`#${item.templateId}`),6,20,76,38,'m86-reward-item-label'));
-          slot.append(text(`×${item.count}`,8,57,67,20,'m86-reward-item-count'));
-          slot.title=`${nativeText(def.name||`Vật phẩm ${item.templateId}`)} ×${item.count}`;slot.dataset.templateId=String(item.templateId);
-        }
-        items.append(slot);
-      }
-      if(pager){pager.textContent=`${page+1}/${pages}`;previous.disabled=page===0;next.disabled=page===pages-1;}
-    };
-    if(pages>1) {
-      previous=at(element('button','‹','m86-reward-page'),337,57,25,25);
-      next=at(element('button','›','m86-reward-page'),420,57,25,25);
-      pager=text('',363,61,54,20,'m86-reward-page-number');pager.setAttribute('aria-live','polite');
-      for(const [button,label,step] of [[previous,'Trang vật phẩm trước',-1],[next,'Trang vật phẩm sau',1]]) {
-        button.type='button';button.setAttribute('aria-label',label);
-        button.addEventListener('click',()=>{page=Math.max(0,Math.min(pages-1,page+step));renderItems();});
-      }
-      host.append(previous,pager,next);
-    }
-    renderItems();host.append(items);
-    for(const [kind,labelKey,y,total,segments] of [
-      ['coins','results.coinLabel',190,reward.coins,reward.coinSegments],
-      ['exp','results.expLabel',243,reward.exp,reward.expSegments],
-    ]) {
-      const label=this.asset(labelKey);host.append(this.art(label,38,y-(label?.height||0)/2),text(total,343,y-9,100,25,'m86-reward-total'));
-      const progress=at(element('div',null,'m86-reward-progress'),29,y+11,416,30);progress.dataset.reward=kind;
-      let left=3;
-      for(const segment of segments) {
-        const width=410*segment.fraction;
-        progress.append(this.art(`results.progress.${segment.color}`,left,3,width,24),
-          text(`${segment.label?segment.label+' ':''}+${segment.value}`,left,3,width,24,'m86-reward-segment'));
-        left+=width;
-      }
-      progress.append(this.art('results.progressBackground',0,0,416,30));host.append(progress);
-    }
-    const merit=this.asset('results.meritLabel');host.append(this.art(merit,38,300-(merit?.height||0)/2),text(reward.teamMerit,343,290,100,25,'m86-reward-total'));
-    this.stage.append(host);
-  }
-  renderFeatured() {
-    const model=this.flow.model,player=model.featured,host=at(element('section',null,'m86-result-featured'),507,330,460,216);
-    const background=this.asset('results.featureBackground');host.setAttribute('aria-label','Tank nổi bật');
-    host.append(this.art(background,(460-(background?.width||448))/2,(216-(background?.height||209))/2));
-    if(player) {
-      const portrait=this.portrait(player.tank,0,0,200),bounds=nativePortraitViewport(this.portraits.presentation?.portraits?.[String(this.portraits.tankExternal(player.tank))]);
-      const fit=resultPortraitFit(bounds),clip=at(element('span',null,'m819-feature-portrait'),23,43,200,164);
-      Object.assign(portrait.style,{left:fit.x+'px',top:fit.y+'px',transformOrigin:'0 0',transform:`scale(${fit.scale})`});clip.append(portrait);
-      host.append(clip,text(player.tankName,23,22,218,30,'m86-feature-tank-name'),
-        text(player.name,253,95,192,34,'m86-feature-player-name'));
-      const awards=settlementAwards(model.result,player.accountId).filter(award=>award.kind!=='destroyer');
-      awards.forEach((award,index)=>{
-        const x=250+index*67,bg=this.asset('featured.labelBackground'),word=this.asset(`featured.word.${award.kind}`),medal=this.asset(`featured.medal.${award.kind}`);
-        host.append(this.art(bg,x+(67-(bg?.width||0))/2,67),this.art(word,x+(67-(word?.width||0))/2,69),
-          this.art(medal,x+34.5-(medal?.width||0)/2,23,null,null,award.label));
-      });
-    }else host.append(text('Không có danh hiệu trong trận này',230,88,215,54,'m86-feature-empty'));
-    this.stage.append(host);
+    this.resultNative=renderNetzonePvpResult(this);
   }
   async returnToLobby() {
     this.releaseInput();const generation=this.client.generation,pve=!!this.flow.model?.soloPve;
