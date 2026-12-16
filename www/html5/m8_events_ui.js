@@ -22,18 +22,20 @@ const TABS = [
   ['giftcode', 'Giftcode'],
   ['checkin', 'Điểm danh 7 ngày'],
   ['wheel', 'Vòng quay'],
+  ['growth', 'Quà trưởng thành'],
   ['vip', 'Phúc lợi VIP'],
   ['quests', 'Nhiệm vụ'],
   ['supplies', 'Tiếp tế'],
 ];
 
 export class M8EventsUI {
-  constructor({host, client, assets = null, initialTab = 'giftcode', onClose = () => {}, onStatusChange = null}) {
+  constructor({host, client, assets = null, initialTab = 'giftcode', onClose = () => {}, onStatusChange = null, onNativeEvent = null}) {
     this.host = host;
     this.client = client;
     this.assets = assets;
     this.tab = TABS.some(([k]) => k === initialTab) ? initialTab : 'giftcode';
     this.onClose = onClose;
+    this.onNativeEvent = onNativeEvent;
     this.onStatusChange = onStatusChange;
     this.disposed = false;
     this.generation=client.generation;this.accountId=client.state?.accountId;this.abort=new AbortController();
@@ -183,6 +185,7 @@ export class M8EventsUI {
     for (const [key, label] of TABS) {
       const btn = actionButton(label, () => {
         if (!this.current()||this.busy || this.spinning) return;
+        if(this.onNativeEvent&&['wheel','growth'].includes(key))return this.onNativeEvent(key);
         this.tab = key;
         this.notice = '';
         if (key === 'quests') this.loadQuests();

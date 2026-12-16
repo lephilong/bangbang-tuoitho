@@ -70,8 +70,13 @@ export class M824Lobby{
   }
   syncEvents(data){
     if(!data)return;
-    const entries={imgDailyReward:!!data.checkin?.canClaimToday,imgVnLuck:(data.wheel?.freeLeft||0)>0,imgGrowthGift:false};
+    const entries={imgDailyReward:!!data.checkin?.canClaimToday};
     for(const[id,visible]of Object.entries(entries)){const node=this.query(id);if(node)node.hidden=!visible;}
+  }
+  syncNativeEvents(data){
+    if(!data)return;
+    const entries={imgVnLuck:data.tickets>0||data.missions?.some(q=>!q.claimed&&q.progress>=q.need),imgGrowthGift:data.growth?.some(q=>!q.claimed&&q.progress>=q.need)};
+    for(const [id,visible] of Object.entries(entries)){const node=this.query(id);if(node)node.hidden=!visible;}
   }
   action(id,node){
     const ui=this.ui;

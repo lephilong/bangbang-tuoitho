@@ -1,0 +1,41 @@
+.m831-event-surface{position:absolute;inset:0;font:13px Arial,sans-serif;color:#fff;isolation:isolate}
+.m831-native [hidden]{display:none!important}.m831-native .native-button:disabled{cursor:default;filter:grayscale(.7);opacity:.6}.m831-native .native-button>span{position:absolute;inset:0;display:grid;place-items:center;font-weight:bold;color:#ffd13b}
+.m831-native .m831-notice{z-index:3;background:#462113e8;border:1px solid #f9c275;border-radius:6px;color:#ffe5a9;display:flex;align-items:center;padding:3px 6px;box-sizing:border-box;overflow:auto;font-size:11px;line-height:13px;white-space:normal;pointer-events:auto}.m831-native .m831-notice:empty{display:none}.m831-native .m831-notice.is-error{background:#8a2222;color:#fff}
+.m831-button{font:bold 12px Arial,sans-serif!important;color:#fff4ca!important;background:linear-gradient(#b44b22,#6b2718)!important;border:1px solid #f8c45f!important;border-radius:5px!important;padding:5px 10px!important;cursor:pointer;min-width:0!important;min-height:0!important;box-sizing:border-box!important;white-space:normal!important}.m831-button:disabled{opacity:.5;cursor:default}.m831-button:focus-visible{outline:2px solid #fff;outline-offset:2px}.m831-button[aria-pressed=true]{background:linear-gradient(#dfa833,#a05b11)!important}
+.m831-lucky .m831-tasks{background:transparent!important;border:0!important;text-decoration:underline;padding:0!important;color:#ffdf69!important;font-size:14px!important;z-index:2}
+.m831-history{font:bold 13px/21px Arial,sans-serif;white-space:nowrap;overflow:hidden;pointer-events:auto}.m831-history>div{overflow:hidden;text-overflow:ellipsis;color:#ffe9be}
+.m831-prize-border{position:absolute;inset:-1px;width:82px;height:82px;pointer-events:none}.m831-movie{position:absolute;pointer-events:none}
+.m831-rules{font:bold 12px/15px Arial,sans-serif;color:#ffe44a;text-align:center;white-space:normal;pointer-events:auto}.m831-tools{display:flex;gap:8px}.m831-tools .m831-button{flex:1;padding:3px!important;font-size:11px!important}
+.m831-lucky .m831-mission [data-native-id=lblItemName]{left:-22px!important;top:63px!important;width:285px!important;height:16px!important;font-size:12px!important;line-height:16px!important;text-align:left!important}.m831-lucky .m831-mission [data-native-id=btnConvert]{top:36px!important}
+.m831-shade{position:absolute;inset:0;z-index:20;background:#000b;display:grid;place-items:center;pointer-events:auto}.m831-dialog{position:relative;width:540px;max-width:85%;max-height:510px;box-sizing:border-box;overflow:auto;padding:22px 24px;background:linear-gradient(#96371f,#54221c);border:3px solid #ffc96d;border-radius:14px;box-shadow:0 10px 50px #000b;color:#fff4d4;font:14px/1.5 Arial,sans-serif;pointer-events:auto}.m831-dialog h2{margin:0 55px 12px 0;font-size:21px;color:#ffd56c}.m831-dialog p{margin:12px 0;white-space:normal;overflow-wrap:anywhere}.m831-dialog ul{padding-left:20px;font-size:12px}.m831-dialog .m831-dialog-close{position:absolute;right:12px;top:12px}.m831-dialog input,.m831-dialog select{background:#361814;color:#ffeccc;border:1px solid #e2a464;border-radius:5px;padding:7px;min-height:28px;font-size:15px}.m831-dialog input{width:100px}.m831-dialog select{margin-top:12px}.m831-dialog .m831-total{font-weight:bold;color:#ffdf71}
+.m831-receipt-items{display:flex;flex-wrap:wrap;gap:12px;margin:15px 0}.m831-receipt-items>div{display:flex;align-items:center;gap:5px;max-width:210px}.m831-receipt-items img{width:48px;height:48px;object-fit:contain}.m831-receipt-items span{font-size:12px}.m831-bag-tabs{display:flex;gap:8px}.m831-event-bag{display:flex;flex-direction:column;gap:8px}.m831-bag-row{display:flex;align-items:center;gap:9px;padding:6px;background:#38100d77;border-radius:7px}.m831-bag-row img{width:44px;height:44px;object-fit:contain}.m831-bag-row>span{flex:1;font-size:13px}.m831-bag-row .m831-button{flex-shrink:0}
+.m831-growth-list{display:flex!important;flex-direction:column;overflow:auto!important;gap:5px;scrollbar-width:thin;scrollbar-color:#dfaa53 #59251c;pointer-events:auto!important}.m831-growth-list>.native-node{flex:none}.m831-growth-tabs{display:flex;flex-direction:column;gap:10px}.m831-growth-tabs .m831-button{min-height:40px!important}.m831-growth-rewards{display:flex;gap:10px;align-items:flex-start;pointer-events:auto}.m831-growth-rewards>div{position:relative;flex:0 0 76px;min-width:0;text-align:center;background:#003144aa;border:1px solid #7cb7b9;border-radius:7px;box-sizing:border-box}.m831-growth-rewards img{width:50px;height:50px;object-fit:contain;margin:auto}.m831-growth-rewards span{position:absolute;right:2px;top:34px;color:#fff;text-shadow:1px 1px #000;font-weight:bold;font-size:11px}.m831-growth-rewards small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:10px/17px Arial,sans-serif;color:#ffe799}.m831-growth-summary{font:11px Arial,sans-serif;color:#21404c}
+
+/* Published Netzone lucky layout refinements. */
+.m831-lucky [data-component="SlotItemGrid"],.m831-lucky [data-native-id="frmRoulette"]{overflow:visible!important}
+.m831-lucky [data-native-id="cpWinningInfo"]{overflow:auto!important;scrollbar-width:none;pointer-events:auto;font:bold 13px/20px Tahoma;color:#fff;text-shadow:0 1px 2px #6d190c}
+.m831-lucky [data-native-id="cpWinningInfo"] div{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.m831-lucky [data-component="SlotItemGrid"] [data-native-id="lblItemName"]{max-width:86px;white-space:nowrap;text-overflow:ellipsis;overflow:hidden!important;font:bold 12px/20px Tahoma;text-shadow:1px 1px 2px black,-1px -1px 2px black}
+.m831-lucky [data-native-id="lblItemCount"]{font:bold 12px/20px Tahoma;color:white}
+.m831-lucky button:disabled{filter:grayscale(1);cursor:default}
+.m831-lucky [data-native-id="btnConvert"]{width:70px!important;height:30px!important}
+.m831-lucky [data-native-id="btnConvert"] img{width:100%;height:auto}
+.m831-lucky [data-native-id="lblItemCount"]{left:122px!important;top:194px!important;width:158px!important;text-align:center}
+.m831-lucky [data-component="RandStepConvertFrame"] [data-native-id="lblItemName"]{width:147px!important;overflow:hidden!important;text-overflow:ellipsis;white-space:nowrap;font-size:13px!important}
+.m831-lucky [data-component="RandStepConvertFrame"] [data-native-id="lblNum"]{left:10px!important;top:46px!important;width:56px!important;text-align:center;font:bold 12px Tahoma;color:white;text-shadow:1px 1px 2px black}
+.m831-lucky [data-native-id="numPaging"]{width:236px!important;left:535px!important}
+.m831-lucky [data-native-id="numPaging"] [data-native-id="btnNextPage"]{left:207px!important}
+.m831-lucky [data-native-id="numPaging"] [data-native-id="lblNum"]{pointer-events:none}
+.m831-lucky [data-native-type="RadioButton"]{width:70px!important;height:42px!important;top:223px!important}
+.m831-lucky [data-native-id="rbtOne"]{left:122px!important}
+.m831-lucky [data-native-id="rbtTen"]{left:205px!important}
+.m831-lucky [data-native-type="RadioButton"] img{left:16px!important}
+.m831-lucky [data-native-type="RadioButton"] span{position:absolute;left:38px;top:13px;color:#ffd441;text-shadow:1px 1px 2px #a30;font:bold 15px Tahoma}
+.m831-lucky .m831-prize-border{position:absolute;left:7px;top:5px;width:74px;height:74px;pointer-events:none}
+.m831-lucky [data-component="SlotItemGrid"] [data-native-id="lblItemName"]{left:2px!important;text-align:center;text-shadow:1px 1px 2px #000,0 0 4px #000,-1px -1px 2px #000}
+.m831-lucky [data-component="RandStepConvertFrame"] [data-native-id="lblItemName"]{top:63px!important;left:-20px!important;width:135px!important}
+.m831-lucky [data-component="RandStepConvertFrame"] [data-native-id="lblItemCnt"]{line-height:21px}
+.m831-lucky [data-native-id="frmNewItem"] [data-native-id="imgItem"]{left:7px!important;top:2px!important;width:62px!important}
+.m831-lucky [data-native-id="lblActTime"]{left:618px!important;width:210px!important;white-space:nowrap;overflow:hidden!important;text-overflow:ellipsis;font-size:13px!important}
+
+.m831-lucky [data-native-type="RadioButton"] span{right:auto;bottom:auto;display:block}

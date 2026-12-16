@@ -16,10 +16,10 @@ Chuẩn giao diện: Netzone. Bổ sung thao tác và khả năng đọc từ CF
 | Kỹ năng 91 tank và 325 skin | Có catalog/tài nguyên và triển khai trước đó | Chưa xác nhận từng kỹ năng bằng trận trực tiếp cho mọi tank |
 | Giftcode | Có API, chống nhận lặp theo tài khoản | Đối chiếu giao diện gốc và lịch mã mới |
 | Điểm danh 7 ngày | Có API, mốc ngày và giờ Việt Nam | Đối chiếu lịch riêng với nguồn tham khảo |
-| Vòng quay | Có API và xác suất thật theo bảng hiện tại | Bản 23 trứng tank của Netzone chưa được chuyển nguyên bộ |
+| Vòng quay 23 trứng | M831: khung/hiệu ứng gốc, 12 ô, quay 1/10, 23 trứng đổi bằng Vé VP; 4 nhiệm vụ, mua vé, quỹ chung/lịch sử, mở trứng/đổi 100 mảnh; biên nhận chống trừ lặp | Xác suất riêng của Netzone không công khai. Máy chủ này công bố 12 ô đồng xác suất; xem chi tiết M831 |
 | VIP | Có kích hoạt/quà hằng ngày bằng tiền game | Khác bảng phúc lợi máy chủ tham khảo; cần đối chiếu riêng |
 | Tiếp tế/đổi vật phẩm | Có API/biên nhận chống tính phí lặp; đã nối cửa vào | Đối chiếu thêm công thức và tài nguyên hiển thị |
-| Quà trưởng thành | Cửa vào nhiệm vụ hiện có | Chưa có lịch mốc cấp gốc độc lập |
+| Quà trưởng thành | M831: khung gốc và 58 mốc lấy từ dữ liệu Netzone; cấp nhân vật/tank/trợ thủ/lực chiến; kiểm tra tiến trình máy chủ, nhận một lần | Nút Netzone hiện không mở bảng; giao diện khôi phục theo descriptor gốc. Chưa mở phần nạp hằng ngày |
 | Lửa trại | Nút chưa mở | Thiếu luật thời gian, điều kiện, phần thưởng và API |
 | Cửa hàng thần bí | Nút chưa mở | Thiếu lịch làm mới, hàng hóa, hạn mua và API |
 | Nạp tiền | Chưa mở | Cần nhà cung cấp và cấu hình thanh toán thật |
@@ -28,7 +28,7 @@ Chuẩn giao diện: Netzone. Bổ sung thao tác và khả năng đọc từ CF
 | PvE/Boss thế giới/trợ thủ | Có module/tài nguyên và vòng đời riêng | Tiếp tục đối chiếu phần thưởng, giao diện và từng chế độ |
 | Sự kiện theo mùa/nạp tích lũy/ưu đãi | Chưa có bằng chứng hoàn chỉnh | Cần đối chiếu từng lịch/luật; không thay bằng phần thưởng giả |
 
-Ưu tiên tiếp theo: giao diện/luật điểm danh và quà trưởng thành; vòng quay
-23 trứng; cửa hàng thần bí; lửa trại; sau đó các nhánh Guild/PvE/Boss và sự
+Ưu tiên tiếp theo: giao diện/luật điểm danh; cửa hàng thần bí; lửa trại;
+sau đó các nhánh Guild/PvE/Boss và sự
 kiện theo mùa. Chỉ mở tính năng khi thao tác, xác nhận, phần thưởng và nhận lại
 sau mất kết nối đã kiểm thử. Dữ liệu kiểm thử dùng tài khoản/môi trường riêng.

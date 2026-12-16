@@ -3,6 +3,7 @@ import {renderNativeShop} from './m84_shop.js';
 import {NETZONE_SHOP_ART} from './m825_shop_art.js';
 import {clearShopVisuals,renderShopTankPreview} from './m825_shop_preview.js';
 import {openNormalShopPurchase} from './m81345_shop_ui.js';
+import {EVENT_ITEMS} from './m831_event_items.js';
 import {renderCosmeticInventory} from './m84_inventory.js';
 import {renderAccountPaging,ACCOUNT_PAGER_GEOMETRY} from './m81_account_paging.js';
 import {renderGuildMove} from './m81_guild_move.js';
@@ -110,9 +111,9 @@ function makeTable(headers,rows) {
 }
 
 export class M8AccountUI {
-  constructor({host,client,catalog,assets,run,section='inventory',onNavigate=()=>{},onClose=()=>{},onSection=()=>{}}) {
+  constructor({host,client,catalog,assets,run,section='inventory',onNavigate=()=>{},onClose=()=>{},onSection=()=>{},onEvent=()=>{}}) {
     this.host=host;this.client=client;this.catalog=catalog||assets?.account||{};this.assets=assets;
-    this.onNavigate=onNavigate;this.onClose=onClose;this.onSection=onSection;this.run=run||((task)=>task());this.section=SECTIONS[section]?section:'inventory';
+    this.onEvent=onEvent;this.onNavigate=onNavigate;this.onClose=onClose;this.onSection=onSection;this.run=run||((task)=>task());this.section=SECTIONS[section]?section:'inventory';
     this.bag=2;this.page=0;this.shopType='normal:1';this.query='';this.selectedUuid=null;this.guildTab='overview';
     this.pending=false;this.message='';this.messageError=false;this.confirmation=null;this.disposed=false;
     this.fields={};this.cache={};this.loading=new Set();this.epoch=0;
@@ -311,6 +312,7 @@ export class M8AccountUI {
       else {const shopIcon=normalShopIcon(normalShopOffer(this,selected.templateId)?.icon,title,'m8-account-item-preview',125,130);if(shopIcon)detail.append(shopIcon);}
       detail.append(note(nativeText(cosmetic?.description||definition.description||'')),note(`Số lượng: ${numberText(selected.count)}`));
       appendNormalShopBoxAction(this,detail,selected,this.bag);
+      if(EVENT_ITEMS.eggInfo[selected.templateId]||[3205528,8400008].includes(selected.templateId)||Object.values(EVENT_ITEMS.eggInfo).some(e=>e.fragmentId===selected.templateId))detail.append(this.button('Mở Vòng Quay / Túi sự kiện',()=>this.onEvent(),{testId:'inventory-event-bag'}));
       if(this.bag===2&&selected.templateId===2600002){
         const input=this.input('renameCharacter','',{maxLength:12,placeholder:'Tên mới (1–12 ký tự)'});
         input.setAttribute('aria-label','Tên nhân vật mới');input.dataset.testid='rename-character-name';

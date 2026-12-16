@@ -164,6 +164,8 @@ def post_chat(profile_id: int, sender_name: str, channel: str, text: str, room_i
         clean = clean[:200]
     peer = _private_peer(profile_id, recipient_id) if channel == 'private' else None
     key = _private_scope(profile_id, peer['id']) if peer else _chat_scope(profile_id, channel, room_id)
+    import netzone_events
+    netzone_events.record_chat(profile_id, clean, channel)
     with _chat_lock:
         _chat_seq += 1
         msg = {
