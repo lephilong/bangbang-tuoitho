@@ -2,10 +2,10 @@ import {sharedWaitingRoom,roomCanStart} from './m81337_rooms_ui.js';
 export function roomLaunchReadiness(room){
  if(!room)return {canStart:true,ready:0,total:0,reason:'Bắt đầu chọn tank'};
  const humans=room.seats.filter(s=>s.kind==='human'),peers=humans.filter(s=>s.account_id!==room.owner_id);
- const connected=humans.length>0&&humans.every(s=>s.connected),ready=peers.every(s=>s.ready);
+ const pending=humans.some(s=>s.result_pending),connected=humans.length>0&&humans.every(s=>s.connected),ready=peers.every(s=>s.ready);
  const teams=room.kind==='random'||[1,2].every(c=>room.seats.some(s=>s.camp===c&&s.kind!=='empty'));
- return {canStart:!room.matching&&connected&&ready&&teams,ready:humans.filter(s=>s.account_id===room.owner_id||s.ready).length,total:humans.length,
-  reason:room.matching?'Đang ghép đối thủ':!connected?'Đang chờ thành viên kết nối lại':!ready?'Chờ các thành viên sẵn sàng':!teams?'Mỗi phe cần có người hoặc bot':room.kind==='random'?'Ghép đội đối thủ cùng số người':'Bắt đầu chọn tank'};
+ return {canStart:!room.matching&&!pending&&connected&&ready&&teams,ready:humans.filter(s=>!s.result_pending&&(s.account_id===room.owner_id||s.ready)).length,total:humans.length,
+  reason:pending?'Chờ thành viên đóng kết quả trận':room.matching?'Đang ghép đối thủ':!connected?'Đang chờ thành viên kết nối lại':!ready?'Chờ các thành viên sẵn sàng':!teams?'Mỗi phe cần có người hoặc bot':room.kind==='random'?'Ghép đội đối thủ cùng số người':'Bắt đầu chọn tank'};
 }
 export async function launchWaitingRoom(ui){
  const generation=ui.client.generation,account=ui.state.accountId,before=sharedWaitingRoom(ui.state),id=before?.room_id;

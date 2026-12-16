@@ -42,6 +42,7 @@ _FIELDS = {
     'invite': {'account_id', 'camp', 'revision'},
     'accept': {'invite_id', 'password'}, 'decline': {'invite_id'},
     'rank_queue': set(), 'rank_cancel': set(),
+    'result_close': {'scene_id','scene_uuid'},
 }
 
 
@@ -89,6 +90,10 @@ def validate_request(value):
         raise ValueError('Camp must be 1 or 2')
     if 'account_id' in value and not _integer(value['account_id'], 1):
         raise ValueError('Invalid account ID')
+    if action == 'result_close' and not _integer(value.get('scene_id'),1):
+        raise ValueError('A completed scene ID is required')
+    if action == 'result_close' and (not isinstance(value.get('scene_uuid'),str) or not re.fullmatch(r'[0-9a-f]{32}',value['scene_uuid'])):
+        raise ValueError('A completed match UUID is required')
     if 'revision' in value and not _integer(value['revision'], 1):
         raise ValueError('Invalid room revision')
     if action == 'join' and (not isinstance(value.get('code'), str) or not _CODE.fullmatch(value['code'])):
@@ -607,6 +612,7 @@ class RoomHub:
             self._revision(room, request['revision'])
         if action == 'ready':
             seat = next(s for s in self._human_seats(room) if s['account_id'] == profile)
+            _need(not seat.get('result_pending'), 'result_pending', 'Hãy đóng kết quả trận trước khi sẵn sàng.')
             seat['ready'] = request['ready']
             self._changed(room, 'ready', profile)
             return
@@ -716,7 +722,7 @@ class RoomHub:
                 self._random_queue.pop(room['room_id'], None);room['matching'] = False
                 self._changed(room, 'random_cancelled', profile_id);return
             humans = self._human_seats(room)
-            _need(all(s['connected'] and s['ready'] for s in humans), 'players_not_ready', 'Hãy chờ tất cả thành viên sẵn sàng.')
+            _need(all(s['connected'] and s['ready'] and not s.get('result_pending') for s in humans), 'players_not_ready', 'Hãy chờ tất cả thành viên sẵn sàng.')
             if room.get('matching'):return
             room['matching'] = True;self._random_queue[room['room_id']] = self._clock()
             self._changed(room, 'random_queued', profile_id)
@@ -879,7 +885,7 @@ class RoomHub:
             humans = self._human_seats(room)
             _need(any(room['seats'][:5]) and any(room['seats'][5:]), 'empty_team',
                   'Mỗi phe cần ít nhất một người hoặc bot để bắt đầu.')
-            _need(all(s['connected'] and s['ready'] for s in humans), 'players_not_ready',
+            _need(all(s['connected'] and s['ready'] and not s.get('result_pending') for s in humans), 'players_not_ready',
                   'Hãy chờ tất cả người chơi sẵn sàng.')
             _need(type(seconds) in (int, float) and 1 <= seconds <= 60, 'invalid_deadline', 'Thời gian chọn xe không hợp lệ.')
             room.update(phase='selecting', selection_deadline=self._clock() + seconds,
@@ -974,6 +980,8 @@ class RoomHub:
             room = self._rooms.get(room_id)
             if room is None:
                 return None
+            if room['phase']=='waiting':return self._public_room(room)
+            _need(room['phase']=='battle','room_phase','Phòng chưa kết thúc trận.')
             room.update(phase='waiting', selection_deadline=None, selection_id=None, start_claim=None,
                         locked=set(), runtime_ids=None)
             for seat in list(self._human_seats(room)):
@@ -981,9 +989,25 @@ class RoomHub:
                     self._leave(seat['account_id'], room, 'disconnected')
                     if room_id not in self._rooms:
                         return None
-            self._changed(room, 'battle_ended', reset_ready=True)
+            for seat in self._human_seats(room):
+                seat['result_pending']=True;seat['ready']=False
+            self._changed(room, 'battle_ended')
             self._broadcast(room, 'battle_ended')
             return self._public_room(room)
+
+    def return_result(self,profile_id,generation):
+        """The GATE verified settlement; preserve seats while peers view results."""
+        with self._guard:
+            self._peer(profile_id,generation)
+            room=self._room_for(profile_id)
+            _need(not room['ranked'] and not room['config'].get('guild_war_id'),'result_room_closed','Phòng này kết thúc sau trận.')
+            if room['phase']=='battle':self.end_battle(room['room_id'])
+            self._waiting(room)
+            seat=next(s for s in self._human_seats(room) if s['account_id']==profile_id)
+            if seat.get('result_pending'):
+                seat['result_pending']=False;seat['ready']=profile_id==room['owner_id']
+                self._changed(room,'result_returned',profile_id)
+            return self._room_data(room)
 
     def _runtime_ids(self, room):
         seats = [s for s in room['seats'] if s]
@@ -997,9 +1021,9 @@ class RoomHub:
         for slot, seat in enumerate(room['seats']):
             common = dict(slot=slot, camp=1 if slot < 5 else 2, kind='empty', account_id=0,
                           name='', level=0, avatar_id=0, tank_id=0, tank_level=0, external_id=0,
-                          ready=False, connected=False)
+                          ready=False, connected=False, result_pending=False)
             if seat:
-                common.update(seat['public'], kind=seat['kind'], ready=seat['ready'], connected=seat['connected'])
+                common.update(seat['public'], kind=seat['kind'], ready=seat['ready'], connected=seat['connected'],result_pending=bool(seat.get('result_pending')))
             seats.append(common)
         config = room['config']
         return dict(room_id=room['room_id'], code=room['code'], owner_id=room['owner_id'],

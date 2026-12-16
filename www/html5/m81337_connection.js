@@ -40,6 +40,16 @@ export class M81337Connection extends M81332Connection{
     }
     super.receive(packet,role,generation);
   }
+  closeResult(){
+    if(!this.state.multiplayer?.room)return super.closeResult();
+    if(!this.combat?.result)throw new Error('Chưa nhận kết quả trận từ máy chủ.');
+    const generation=this.generation,scene_id=this.combat.sceneId,scene_uuid=this.combat.result.sceneUuid;
+    return this.action('result',['scene'],async gate=>{
+      const result=await this.roomRequest(gate,generation,'result_close',{scene_id,scene_uuid});
+      if(generation===this.generation)this.state.play.message=result?.room?'Đã về phòng. Chờ thành viên đóng kết quả và sẵn sàng cho trận tiếp.':'Trận đã kết thúc. Có thể ghép trận mới.';
+      return result;
+    });
+  }
   async roomRequest(gate,generation,action,values={}){
     const request_id=globalThis.crypto.randomUUID(),accountId=this.state.accountId,after=gate.sequence;
     const frame=encodeRoomsRequest(action,request_id,values);

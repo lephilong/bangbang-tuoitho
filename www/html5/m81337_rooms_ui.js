@@ -6,7 +6,7 @@ export const BOT_AI_OPTIONS=Object.freeze([{value:'legacy',label:'Bot gốc'},{v
 export const botAIName=value=>value==='elite_v1'?'ProV3':'Bot gốc';
 export function sharedWaitingRoom(state){return isManagedWaitingRoom(state?.multiplayer,state?.play)?state.multiplayer.room:null;}
 export function roomCanStart(room){return !!room&&[1,2].every(camp=>room.seats.some(row=>row.camp===camp&&row.kind!=='empty'))
-  &&room.seats.filter(row=>row.kind==='human').every(row=>row.ready&&row.connected);}
+  &&room.seats.filter(row=>row.kind==='human').every(row=>row.ready&&row.connected&&!row.result_pending);}
 export function campAcceptsHuman(room,camp){return !!room&&(!room.matching)&&(room.kind!=='random'||camp===1)&&room.seats.some(row=>row.camp===camp&&row.kind!=='human');}
 export function roomPerson(state,seat){
   if(!seat||seat.kind==='empty')return null;

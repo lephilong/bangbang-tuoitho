@@ -12,7 +12,7 @@ Chuẩn: giao diện và hành vi quan sát trực tiếp tại Netzone; bảng 
 | Giftcode/nhiệm vụ/thư/bạn bè/menu vào sự kiện | M833/v1 đã phát hành và kiểm tra 54 file HTTP + đăng nhập. 156 nhiệm vụ và bạn bè/chặn hoạt động; M834 đã phát hành: giftcode qua thư, khung thư gốc và 23 mục hoạt động; 51 file HTTP + đăng nhập công khai đã qua |
 | Guild/quân hàm/lãnh thổ và quyền nhiều tài khoản | Chờ kiểm tra và sửa các nhánh còn thiếu |
 | PvE/Boss/trợ thủ/nâng cấp và phần thưởng | Chờ kiểm tra và sửa các nhánh còn thiếu |
-| PvP/lobby/rematch/quan sát/tái kết nối | Đang đối chiếu và sửa “về phòng” sau trận / chơi tiếp, sau đó quan sát và tái kết nối |
+| PvP/lobby/rematch/quan sát/tái kết nối | M835 đã kiểm tra hai người chơi thật: về cùng phòng có mật khẩu, chờ người còn xem kết quả, chơi trận thứ hai; 120 Python/166 JS. Tiếp tục kiểm tra quan sát và tái kết nối |
 | Tank/skin/kỹ năng/tài nguyên | Chờ kiểm tra toàn catalog và các khác biệt có bằng chứng |
 | Kiểm tra tổng thể, phát hành, HTTP/cache/đăng nhập | Thực hiện sau mỗi bản và cuối đợt |
 

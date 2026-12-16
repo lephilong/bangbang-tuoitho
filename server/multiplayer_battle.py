@@ -151,6 +151,7 @@ class Match:
 
 class BattleService:
     def __init__(self):
+        self._scene_sequence=uuid.uuid4().int&0x7fffffff
         self.matches = {}
         self.membership = {}
         self._commands = queue.Queue(maxsize=2048)
@@ -163,6 +164,12 @@ class BattleService:
         self._mail_lock = threading.Lock()
         self._mailboxes = {}
         self._statuses = {}
+
+    def _fresh_scene_id(self):
+        active={m.arena.scene_id for m in self.matches.values()}
+        while True:
+            self._scene_sequence=(self._scene_sequence+1)%0x7fffffff or 1
+            if self._scene_sequence not in active:return self._scene_sequence
 
     def _ensure(self):
         with self._guard:
@@ -411,7 +418,7 @@ class BattleService:
             raise ValueError('Mỗi phe phải có từ 1 đến 5 người/bot.')
         match_uuid=uuid.uuid4().hex
         now_ms=time.time_ns()//1000000
-        scene_id=int(config.get('scene_id',room_id))
+        scene_id=self._fresh_scene_id()
         battle=dict(scene_id=scene_id,room_id=room_id,map_id=room['map_id'],loaded=0,
                     entered=False,shared=True,match_uuid=match_uuid,match_started_at=now_ms//1000)
         policies=dict(room.get('bot_ai_camps') or {
@@ -876,6 +883,8 @@ class BattleService:
         self._clear_mailbox(match,profile)
         self.membership.pop(profile,None)
         self._retire_mailbox(match,profile)
+        if len(match.left)==len(match.states) and match.arena.pk['finished']:
+            self.matches.pop(match.room_id,None)
         # The caller refreshes its session/primary tank from this projection;
         # offline expiry already has a durable clean lobby without a GATE.
         return projected

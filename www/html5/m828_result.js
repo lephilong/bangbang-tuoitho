@@ -77,8 +77,8 @@ export function renderNetzonePvpResult(view){
  native.mountDetached(inputSkin,form,{width:464,height:38});
  at(input,121,7,210,26);at(send,344,7,30,25);at(channel,33,10,52,19);send.replaceChildren(assetImage(sendSkin,'Gửi'));send.setAttribute('aria-label','Gửi');
  form.append(channel,input,send);input.setAttribute('aria-label','Chat tổng kết trận');form.style.width='464px';
- for(const [id,testId,label] of [['btnBack','postmatch-return-lobby','Về sảnh'],['btnExit','postmatch-exit','Thoát về sảnh']]){
-  const button=q(id);button.dataset.testid=testId;button.title=label;button.setAttribute('aria-label',label);button.onclick=()=>view.returnToLobby();
+ for(const [id,testId,label] of [['btnBack','postmatch-return-room','Về phòng'],['btnExit','postmatch-exit','Thoát về sảnh']]){
+  const button=q(id);button.dataset.testid=testId;button.title=label;button.setAttribute('aria-label',label);button.onclick=()=>view.returnToLobby(id==='btnBack');
  }
  const time=number(model.result.battleTime),summary=element('div',`${model.outcomeText} · ${Math.floor(time/60)}:${String(Math.floor(time%60)).padStart(2,'0')}`,'m828-result-summary');
  summary.setAttribute('role','status');view.stage.append(at(summary,510,548,450,14));

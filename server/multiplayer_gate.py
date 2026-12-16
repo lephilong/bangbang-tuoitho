@@ -472,6 +472,49 @@ class MultiplayerGate:
         self.hub.detach(self.profile, self.generation)
         self._clear_local(battle_exit=was_battle)
 
+    def _close_result(self,scene_id,match_uuid):
+        status=self.battles.status(self.profile) if self.started_room else None
+        previous=self.state.get('last_result_close') or {}
+        if status is None:
+            if previous.get('scene_id')!=scene_id or previous.get('match_uuid')!=match_uuid:raise ValueError('Không có kết quả trận cần đóng.')
+            room=self._room()
+            if room and room['phase']!='waiting':raise ValueError('Phòng đã bắt đầu lượt mới; kết quả cũ không thay đổi lượt mới.')
+            self._send([(1017,b'')])
+            if room:self._send_room(room)
+            return
+        if status['scene_id']!=scene_id or status.get('match_uuid')!=match_uuid or not status['finished']:
+            raise ValueError('Trận chưa kết thúc hoặc mã kết quả đã thay đổi.')
+        room=self._room()
+        keep=bool(room and room.get('kind','free')=='free' and not room['ranked'] and not room['config'].get('guild_war_id'))
+        if not keep:
+            self._leave(forfeit=False)
+            self.state['last_result_close']=dict(scene_id=scene_id,match_uuid=match_uuid,room_id=None)
+            self.checkpoint()
+            return
+        projected=self.battles.leave(self.profile,forfeit=False)
+        if projected:self.state.update(projected)
+        self._restore_primary();self.state['battle']=None
+        for key in ('multiplayer_object_id','multiplayer_players','multiplayer_left'):self.state.pop(key,None)
+        self.started_room=self.selection_room=self.selection_key=None;self.room_revision=None
+        old_members={m['profile_id'] for m in room['members']};old_room_id=room['room_id']
+        try:room=self.hub.return_result(self.profile,self.generation)
+        except RoomError:
+            self._clear_local(battle_exit=True)
+            self.state['last_result_close']=dict(scene_id=scene_id,match_uuid=match_uuid,room_id=None);self.checkpoint()
+            return
+        for profile in old_members-{m['profile_id'] for m in room['members']}:
+            self._retire_completed_peer(profile,old_room_id)
+        self._apply_room(room)
+        self.state['last_result_close']=dict(scene_id=scene_id,match_uuid=match_uuid,room_id=room['room_id'])
+        self.checkpoint()
+        self._send([(1707,struct.pack('<IIIII',0,scene_id,self.profile,2,0))]+ranked_matches.update_packets(self.state)+[(1017,b'')])
+        self._send_room(room);self._refresh_profile()
+
+    def _retire_completed_peer(self,profile,room_id):
+        status=self.battles.status(profile)
+        if status and status['finished'] and status['room_id']==room_id:
+            self.battles.leave(profile,forfeit=False)
+
     def poll(self, *, force=False):
         if not self.enabled:
             return
@@ -553,6 +596,11 @@ class MultiplayerGate:
             try:
                 request = decode_request(payload)
                 self._register()
+                if request['action']=='result_close':
+                    self._close_result(request['scene_id'],request['scene_uuid'])
+                    reply=self.hub.snapshot(self.profile,self.generation,action='result_close',request_id=request['request_id'])
+                    self._send([(REPLY,encode_reply(reply))]);self.poll(force=True)
+                    return True
                 if request['action'] == 'rank_queue' and self.state.get('room') is None:
                     with storage.connection(write=True) as opened:
                         self.state.update(ranked_matches.brief(opened, self.profile))
@@ -567,6 +615,8 @@ class MultiplayerGate:
                         if not prepared:raise ValueError('Phòng luyện tập dùng lối vào luyện tập riêng.')
                 reply = self.hub.command(self.profile, self.generation, request, bot=bot,
                     config=prepared['room'] if prepared else None,bots=prepared['bots'] if prepared else None)
+                if reply['ok'] and request['action']=='kick' and reply.get('room'):
+                    self._retire_completed_peer(request['expected_account_id'],reply['room']['room_id'])
                 self._send([(REPLY, encode_reply(reply))])
                 self.poll(force=True)
             except (ValueError, KeyError) as exc:
@@ -708,7 +758,7 @@ class MultiplayerGate:
                     if mid != 613 and (len(payload) < 4 or struct.unpack_from('<I', payload)[0] != status['scene_id']):
                         raise ValueError('Mã trận cần rời không khớp.')
                     self._leave(forfeit=bool(status and not status['finished']))
-                elif room['phase'] == 'selecting':
+                elif room['phase'] == 'selecting' and mid!=613:
                     self._leave()
             elif mid == 603:
                 self.conn.sendall(self.wire.make_room_map(room['map_id']))

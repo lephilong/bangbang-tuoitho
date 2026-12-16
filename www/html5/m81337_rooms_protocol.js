@@ -5,7 +5,7 @@ import {encodeFrame} from './sixcube.js';
 
 export const ROOMS_REQUEST=60006,ROOMS_REPLY=60007;
 export const ROOM_ACTIONS=Object.freeze(['status','subscribe','list','create','password','random_queue','random_cancel','join','invite','accept','decline',
-  'team','kick','remove_bot','add_bot','bot_policy','ready','leave','rank_queue','rank_cancel']);
+  'team','kick','remove_bot','add_bot','bot_policy','ready','leave','rank_queue','rank_cancel','result_close']);
 const object=value=>value!==null&&typeof value==='object'&&!Array.isArray(value);
 const integer=(value,max=Number.MAX_SAFE_INTEGER)=>Number.isSafeInteger(value)&&value>=0&&value<=max;
 const id=value=>integer(value,0xffffffff)&&value>0;
@@ -44,6 +44,7 @@ export function encodeRoomsRequest(action,request_id,values={}){
     if(action==='add_bot'){need(integer(values.level,6)&&values.level>=1);data.level=values.level;}
     if(action==='bot_policy'){need(ai(values.bot_ai));data.bot_ai=values.bot_ai;}
   }else if(action==='ready'){need(typeof values.ready==='boolean');data.ready=values.ready;}
+  else if(action==='result_close'){need(id(values.scene_id)&&typeof values.scene_uuid==='string'&&/^[0-9a-f]{32}$/.test(values.scene_uuid));data.scene_id=values.scene_id;data.scene_uuid=values.scene_uuid;}
   return encodeFrame(ROOMS_REQUEST,new Writer().string(JSON.stringify(data)).finish());
 }
 
@@ -54,7 +55,7 @@ function validSeat(row){
   return id(row.account_id)&&text(row.name,128)&&integer(row.level,255)
     &&integer(row.avatar_id,0xffffffff)&&integer(row.tank_id,0xffffffff)
     &&integer(row.tank_level,255)&&integer(row.external_id,0xffffffff)
-    &&boolean(row.ready)&&typeof row.connected==='boolean';
+    &&boolean(row.ready)&&typeof row.connected==='boolean'&&(row.result_pending===undefined||typeof row.result_pending==='boolean');
 }
 function validRoom(room){
   if(room===null)return true;

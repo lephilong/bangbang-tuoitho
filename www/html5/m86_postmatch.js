@@ -559,10 +559,11 @@ export class M86Postmatch {
     if(this.flow.model.soloPve)return renderPveResults(this);
     this.resultNative=renderNetzonePvpResult(this);
   }
-  async returnToLobby() {
+  async returnToLobby(keepRoom=false) {
     this.releaseInput();const generation=this.client.generation,pve=!!this.flow.model?.soloPve;
     return this.flow.returnToLobby(async()=>{
       await this.client.closeResult();
+      if(!keepRoom&&generation===this.client.generation&&this.client.state.phase==='ready'&&this.client.state.play.phase==='room')await this.client.leaveRoom();
       if(generation===this.client.generation&&this.client.state.phase==='ready'&&this.client.state.play.phase==='lobby'){
         if(pve){
           // app.js batches state rendering by 80 ms. Apply the ACKed snapshot
