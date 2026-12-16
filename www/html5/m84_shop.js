@@ -95,15 +95,15 @@ export function renderNativeShop(ui,body,{purchaseState,previewAppearance,curren
   if(!rows.length)body.append(at(note('Không tìm thấy vật phẩm.'),250,160,700,28));
   renderNormalShopRecovery(ui,body,{shop:true});
   }
-  const showSearch=()=>{ui.shopSearchOpen=true;ui.render();ui.host.querySelector('[data-account-field="shop-search"]')?.focus();};
+  const showSearch=()=>ui.host.querySelector('[data-account-field="shop-search"]')?.focus();
   body.addEventListener('keydown',event=>{if(event.key==='/'&&!['INPUT','TEXTAREA'].includes(event.target.tagName)){event.preventDefault();showSearch();}});
   const searchButton=ui.button('Tìm tên vật phẩm',showSearch,{testId:'shop-search-open',className:'m84-screen-reader-action'});
   searchButton.setAttribute('aria-keyshortcuts','/');body.append(searchButton);
-  if(ui.shopSearchOpen){
-    const box=at(element('div',null,'m84-shop-search'),540,97,440,34);box.setAttribute('role','search');
+  {
+    const box=at(element('div',null,'m84-shop-search m825-shop-search'),542,101,328,28);box.setAttribute('role','search');
     const input=textInput(ui.query,{placeholder:'Tìm theo tên…',maxLength:80});input.dataset.accountField='shop-search';input.setAttribute('aria-label','Tìm vật phẩm');
     input.addEventListener('input',()=>{ui.query=input.value;ui.page=0;ui.render();});
-    const close=()=>{ui.shopSearchOpen=false;ui.query='';ui.page=0;ui.render();ui.host.querySelector('[data-testid="shop-filter-all"]')?.focus();};
-    box.append(input,ui.button('Đóng',close,{testId:'shop-search-close'}));box.addEventListener('keydown',event=>{if(event.key==='Escape'){event.stopPropagation();event.preventDefault();close();}});body.append(box);
+    const close=()=>{ui.query='';ui.page=0;ui.render();ui.host.querySelector('[data-account-field="shop-search"]')?.focus();};
+    box.append(input,ui.button('×',close,{testId:'shop-search-close',title:'Xóa tìm kiếm'}));box.addEventListener('keydown',event=>{if(event.key==='Escape'){event.stopPropagation();event.preventDefault();close();}});body.append(box);
   }
 }

@@ -69,7 +69,7 @@ export class M8UI {
   }
   resize() {
     const width=this.host.clientWidth||innerWidth,height=this.host.clientHeight||innerHeight;
-    const native=this.dialogStage||outsideStageSize(this.screen),layout=flashOutsideLayout(width,height,native);
+    const native=this.dialogStage||outsideStageSize(this.screen),layout=flashOutsideLayout(width,height,native,['garage','shop'].includes(this.screen)?1.125:1);
     this.layout=layout;this.stage.style.width=`${layout.width}px`;this.stage.style.height=`${layout.height}px`;
     this.viewport.style.width=`${width}px`;this.viewport.style.height=`${height}px`;
     this.stage.style.transform=`scale(${layout.scale})`;

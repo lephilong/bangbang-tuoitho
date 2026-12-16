@@ -1,5 +1,8 @@
 import {createCharacterAppearance} from './m84_character.js';
 import {renderNativeShop} from './m84_shop.js';
+import {NETZONE_SHOP_ART} from './m825_shop_art.js';
+import {clearShopVisuals,renderShopTankPreview} from './m825_shop_preview.js';
+import {openNormalShopPurchase} from './m81345_shop_ui.js';
 import {renderCosmeticInventory} from './m84_inventory.js';
 import {renderAccountPaging,ACCOUNT_PAGER_GEOMETRY} from './m81_account_paging.js';
 import {renderGuildMove} from './m81_guild_move.js';
@@ -123,7 +126,7 @@ export class M8AccountUI {
     if(this.disposed)return;
     const identity=String(snapshot?.meta?.character?.accountId||snapshot?.accountId||'');
     if(this.identity!==identity||this.connectionGeneration!==this.client.generation){this.economyDialog?.dispose();this.identity=identity;this.connectionGeneration=this.client.generation;
-      this.epoch++;this.guildMemberView=null;this.guildApplicationView=null;this.accountPagerStates={};this.rankKind='stars';this.rankPages=1;this.recruitEdits={};this.queryTickets={};this.shopPreview={};this.inventoryDetails=false;this.inventoryMore=false;this.guildPage=0;this.guildJoinable=false;this.profileIdentity=null;this.rankPage=0;this.cache={};this.loading.clear();this.confirmation=null;this.fields={};this.pending=false;this.message='';}
+      this.epoch++;this.guildMemberView=null;this.guildApplicationView=null;this.accountPagerStates={};this.rankKind='stars';this.rankPages=1;this.recruitEdits={};this.queryTickets={};this.shopPreview={};this.shopTankPreview=null;this.inventoryDetails=false;this.inventoryMore=false;this.guildPage=0;this.guildJoinable=false;this.profileIdentity=null;this.rankPage=0;this.cache={};this.loading.clear();this.confirmation=null;this.fields={};this.pending=false;this.message='';}
     if(this.snapshot?.meta?.character?.avatarId!==snapshot?.meta?.character?.avatarId||this.snapshot?.meta?.character?.decorateId!==snapshot?.meta?.character?.decorateId)this.shopPreview={};
     this.snapshot=snapshot;
     this.economyDialog?.update(snapshot);
@@ -157,7 +160,7 @@ export class M8AccountUI {
       onComplete:receipt=>{if(!this.disposed){this.message=economyReceiptText(receipt);this.messageError=false;this.inventoryDetails=false;this.render();}},
       onClose:()=>{this.economyDialog=null;}});
   }
-  ui(key){return this.assets?.get?.(key)||this.assets?.ui?.assets?.[key]||null;}
+  ui(key){return NETZONE_SHOP_ART[String(key).split('/').at(-1)]||this.assets?.get?.(key)||this.assets?.ui?.assets?.[key]||null;}
   image(asset,alt='',className=''){const value=typeof asset==='string'?this.ui(asset)||this.assets?.get?.(asset):asset;return this.assets?.menuArt?this.assets.menuArt(value,alt,className):assetImage(value,alt,className);}
   itemDefinition(item){return this.assets?.garage?.items?.[item.templateId]||normalShopOffer(this,item.templateId)||{};}
   cosmetic(itemId){return (this.catalog.cosmetics||[]).find(row=>row.itemId===Number(itemId));}
@@ -225,6 +228,8 @@ export class M8AccountUI {
   }
   render() {
     if(this.disposed||!this.snapshot)return;
+    clearShopVisuals(this);
+    if(this.section!=='shop')this.shopTankPreview=null;
     this.profileCompanionTooltip?.reset();
     const focus=document.activeElement?.dataset?.accountField;
     const selection=focus?[document.activeElement.selectionStart,document.activeElement.selectionEnd]:null;
@@ -263,6 +268,7 @@ export class M8AccountUI {
     status.classList.add('m8-account-status');status.setAttribute('aria-live','polite');if(!nativePanel||this.message)panel.append(status);shell.append(nativePanel?.root||panel);
     const previousConfirmation=this.renderedConfirmation;let modal=null;
     if(this.confirmation){const background=nativePanel?.root||panel;background.inert=true;modal=this.renderConfirmation();shell.append(modal);}
+    else if(this.shopTankPreview){modal=renderShopTankPreview(this,offer=>openNormalShopPurchase(this,offer));if(modal){(nativePanel?.root||panel).inert=true;shell.append(modal);}}
     this.host.replaceChildren(shell);body.scrollTop=scroll;modal?.restoreScroll?.();
     if(!this.confirmation&&previousConfirmation?.epoch===this.epoch&&previousConfirmation.returnFocus)this.host.querySelector(`[data-testid="${previousConfirmation.returnFocus}"]`)?.focus({preventScroll:true});
     this.renderedConfirmation=this.confirmation;
@@ -494,5 +500,5 @@ export class M8AccountUI {
     const ask=createCommonAsk({assets:this.assets,message:[value.title,value.detail].filter(Boolean).join('\n'),...buttons,label:value.title,onCancel:cancel});
     const overlay=element('div',null,'m8-account-modal');overlay.append(ask.root);overlay.initialFocus=ask.initialFocus;return overlay;
   }
-  dispose(){this.economyDialog?.dispose();this.disposed=true;this.epoch++;this.confirmation=null;this.loading.clear();this.profileCompanionTooltip?.dispose();this.profileCompanionTooltip=null;this.host.replaceChildren();}
+  dispose(){clearShopVisuals(this);this.shopTankPreview=null;this.economyDialog?.dispose();this.disposed=true;this.epoch++;this.confirmation=null;this.loading.clear();this.profileCompanionTooltip?.dispose();this.profileCompanionTooltip=null;this.host.replaceChildren();}
 }

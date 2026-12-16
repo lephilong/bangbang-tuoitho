@@ -5,7 +5,7 @@ export function shopPageLayout(rows,tab,page=0){
   const pages=Math.max(1,Math.ceil(rows.length/pageSize));
   page=Math.max(0,Math.min(pages-1,Math.trunc(Number(page)||0)));
   return {compact,pageSize,pages,page,items:rows.slice(page*pageSize,(page+1)*pageSize),
-    cells:Array.from({length:pageSize},(_,i)=>({x:i%3*250,y:compact?Math.floor(i/3)*192:0,width:compact?246:250,height:compact?184:380}))};
+    cells:Array.from({length:pageSize},(_,i)=>({x:i%3*250,y:compact?Math.floor(i/3)*190:0,width:250,height:compact?190:380}))};
 }
 export function garageAttributeRows(base,stats){
   const energy=Number(base?.type)!==1;

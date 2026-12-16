@@ -13,8 +13,8 @@ import {M88TankLevelEffect,acknowledgedTankAdvance,prepareTankLevelEffect} from 
 import {renderHaloDialog} from './m812_halos.js';
 import {TANK_SKIN_CLOSE_LAYOUT as SKIN_CLOSE} from './m81330_room_layout.js';
 import {GARAGE_FRAME} from './m815_garage_shop_layout.js';
+import {garageTankList} from './m825_menu_model.js';
 
-const GROUP = { 1: 'attack', 2: 'panzer', 3: 'assist', 4: 'panzer', 5: 'attack', 6: 'attack' };
 const GROUPS = [['all', 'Tất cả'], ['attack', 'Tấn công'], ['panzer', 'Phòng thủ'], ['assist', 'Hỗ trợ'],['rental','Thuê']];
 const STATS = [['iHp', 'HP'], ['iAttack', 'Công vật lý'], ['iEgAtk', 'Công năng lượng'],
   ['iArmor', 'Giáp'], ['iEgArmor', 'Kháng năng lượng'], ['iCentesis', 'Xuyên giáp'],
@@ -157,6 +157,7 @@ export class M8Garage {
     const identity=snapshot?.accountId??snapshot?.meta?.character?.accountId??null;
     if(identity!==this.identity||this.connectionGeneration!==this.client.generation) {
       this.epoch++;this.identity=identity;this.connectionGeneration=this.client.generation;
+      this.query='';this.sort='native';this.group='all';this.page=0;
       this.releaseLevelEffect();
     }
     this.snapshot = snapshot;
@@ -266,6 +267,7 @@ export class M8Garage {
   render() {
     if (this.disposed || !this.snapshot?.meta) return;
     const focusId=this.host.contains(document.activeElement)?document.activeElement?.dataset?.testid:null;
+    const selection=focusId==='garage-search'?[document.activeElement.selectionStart,document.activeElement.selectionEnd]:null;
     for(const dispose of this.tooltipCleanups)dispose();this.tooltipCleanups=[];
     // AvatarLite keeps the loaded MovieClip when its path has not changed.
     // Reuse portrait DOM across state/UI refreshes to retain the native clock.
@@ -320,9 +322,14 @@ export class M8Garage {
     else if(!skinPanel&&!focusNode&&focusId==='garage-dialog-close')
       focusNode=controls.find(node=>node.dataset.testid==='garage-skins-open');
     focusNode?.focus({preventScroll:true});
+    if(selection&&focusNode?.setSelectionRange)focusNode.setSelectionRange(...selection);
   }
 
   renderList(stage) {
+    const search=element('input',null,'m825-garage-search');search.type='search';search.value=this.query||'';search.maxLength=80;search.placeholder='Tìm tank…';search.setAttribute('aria-label','Tìm tank theo tên hoặc mã');search.dataset.testid='garage-search';
+    search.oninput=()=>{this.query=search.value;this.page=0;this.render();};search.onkeydown=e=>{if(e.key==='Escape'){e.stopPropagation();this.query='';this.page=0;this.render();}};
+    stage.append(positioned(search,18,10,205,26));
+    const sort=actionButton(this.sort==='level'?'Cấp giảm dần':'Thứ tự gốc',()=>{this.sort=this.sort==='level'?'native':'level';this.page=0;this.render();},{className:'m825-garage-sort',testId:'garage-sort',title:'Đổi thứ tự tank'});sort.setAttribute('aria-pressed',String(this.sort==='level'));stage.append(positioned(sort,228,10,105,26));
     GROUPS.forEach(([key, label], index) => {
       const chosen = this.group === key;
       const artKey=key==='rental'?`garage.canRent${chosen?'Active':''}`:`garage.${key}${chosen ? 'Active' : ''}`;
@@ -338,11 +345,7 @@ export class M8Garage {
       if (background) button.style.background = `url("${background.url}") center/72px 35px no-repeat`;
       stage.append(positioned(button, 18 + index * 70, 42, 72, 35));
     });
-    const tanks = this.snapshot.meta.tanks.filter((tank) => {
-      const base = this.catalog.tanks?.[tank.tankId];
-      return this.group === 'all' || this.group==='rental'&&tank.containerType!==0 || GROUP[base?.classification] === this.group;
-    }).sort((a, b) => Number(Boolean(b.selected))-Number(Boolean(a.selected))||(this.catalog.tanks?.[a.tankId]?.sortValue ?? 0) - (this.catalog.tanks?.[b.tankId]?.sortValue ?? 0)
-      || a.tankId - b.tankId || a.uuid.localeCompare(b.uuid));
+    const tanks = garageTankList(this.snapshot.meta.tanks,this.catalog,{group:this.group,query:this.query,sort:this.sort,name:t=>this.name(t)});
     const cells = (this.assets.ui.layouts?.garage?.descriptors || []).filter((d) => /^frmTankCell\d+$/.test(d.id || ''));
     const pageSize = cells.length || 13;
     const pages = Math.max(1, Math.ceil(tanks.length / pageSize));
@@ -381,6 +384,7 @@ export class M8Garage {
     this.pager=renderNativePaging({assets:this.assets,page:this.page,total:pages,state:this.pagingState,
       onPage:page=>{this.page=page;this.render();}});
     stage.append(this.pager);
+    const count=textBlock(`${tanks.length} tank · Trang ${this.page+1}/${pages}`,365,576,260,{fontSize:'11px',textAlign:'center'});count.classList.add('m825-garage-count');stage.append(count);
   }
 
   renderTank(stage, tank) {

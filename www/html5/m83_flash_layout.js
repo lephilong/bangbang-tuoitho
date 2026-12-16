@@ -6,10 +6,12 @@ import {fitNativeViewport} from './m814_viewport.js';
 export const FLASH_WORLD_MIN = Object.freeze({width:1000,height:600});
 export const FLASH_MENU = Object.freeze({width:760,height:46,right:0,bottom:4});
 
-export function flashOutsideLayout(width,height,panel=FLASH_WORLD_MIN) {
+export function flashOutsideLayout(width,height,panel=FLASH_WORLD_MIN,maximumScale=1) {
   width=Math.max(1,Number(width)||1);height=Math.max(1,Number(height)||1);
   const panelWidth=Math.max(1,Number(panel.width)||1000),panelHeight=Math.max(1,Number(panel.height)||600);
-  const fitted=fitNativeViewport(width,height,{width:Math.max(1000,panelWidth),height:Math.max(600,panelHeight)});
+  maximumScale=Math.max(1,Math.min(1.125,Number(maximumScale)||1));
+  const fitted=fitNativeViewport(width/maximumScale,height/maximumScale,{width:Math.max(1000,panelWidth),height:Math.max(600,panelHeight)});
+  fitted.scale*=maximumScale;fitted.x*=maximumScale;fitted.y*=maximumScale;
   const {scale,width:worldWidth,height:worldHeight}=fitted;
   return {...fitted,
     panel:{x:(worldWidth-panelWidth)/2,y:(worldHeight-panelHeight)/2,width:panelWidth,height:panelHeight},

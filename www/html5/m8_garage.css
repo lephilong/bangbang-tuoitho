@@ -35,13 +35,13 @@
 
 /* M8.5: active MouseHintBase/SkillTipWindow logical dimensions and text runs.
    Tahoma is the served VI_VN font mapping. Every rich run is a text node. */
-.m8-garage .m85-skill-tooltip {
+:is(.m8-garage,.m8-account) .m85-skill-tooltip {
   position:absolute;z-index:30;box-sizing:border-box;width:252px;
   padding:10px 5px 16px;border:0;border-radius:6px;background:rgba(0,0,0,.8);
   color:#ccc;font:12px/16px Tahoma,Arial,sans-serif;max-height:560px;
   overflow-y:auto;scrollbar-width:thin;white-space:normal;pointer-events:auto;
 }
-.m8-garage .m85-skill-tooltip[hidden] { display:none; }
+:is(.m8-garage,.m8-account) .m85-skill-tooltip[hidden] { display:none; }
 .m85-skill-tooltip-title { color:#fff;font-size:14px;font-weight:bold;line-height:20px; }
 .m85-skill-tooltip-cooldown { color:#21ac16;font-weight:bold; }
 .m85-skill-tooltip-mp { color:#529ee4;font-weight:bold; }
@@ -116,3 +116,8 @@
 }
 .m812-halo-unlock-btn:hover:not(:disabled) { filter: brightness(1.1); }
 .m812-halo-unlock-btn:disabled { opacity: .6; cursor: not-allowed; }
+
+.m8-garage .m825-garage-search{padding:3px 8px;border:1px solid #8de7ff;border-radius:5px;background:#096192;color:#fff;font:12px Tahoma,Arial,sans-serif;min-height:0}
+.m8-garage .m825-garage-search::placeholder{color:#d2edff}
+.m8-garage .m825-garage-sort{padding:0 4px;border:1px solid #8de7ff;border-radius:5px;background:linear-gradient(#36b8da,#0874aa);font:11px Tahoma,Arial,sans-serif;color:#fff;min-height:0;box-shadow:none}
+.m8-garage .m825-garage-sort[aria-pressed=true]{color:#ffe483;border-color:#ffda7a}

@@ -403,3 +403,38 @@ checks cover five lobby viewport sizes plus navigation, private chat rendering
 and HUD layout. Staging HTTP checks exercise authenticated private-chat access.
 All browser checks use separate headless sessions, without controlling the
 user's browser, mouse or keyboard.
+
+
+## Netzone garage and shop — 16 December 2026
+
+Build `bb-netzone-garage-shop-20261216o` follows the currently opened Netzone
+garage and shop tabs, checked in a separate authenticated headless browser.
+The garage retains native hexagonal cells, animated selection, skill tooltips,
+upgrade/skin/halo windows and the source information panel. Garage and shop
+now magnify to 1.125 on large windows, matching the reference menu scale, and
+shrink uniformly on small windows. Added name/ID search (with Vietnamese
+accent folding), original/level sorting and a result/page count. Selection and
+search do not change the equipped tank.
+
+Shop tank/skin cards now use the existing native animated portraits and the
+three source skill icons. Compact item cards use the published Netzone
+254x194 bitmap at the native 250x190 cell geometry, with the original small
+buy button. Three public bitmap imports are hash recorded in m825_shop_art.js.
+References: https://netzone.id.vn/ and its published HTML5 client/UI catalog.
+Supplemental convenience controls include visible search, permanent ownership
+labels and a larger tank/skin preview with basic level-1 stats and skill tips.
+
+The enlarged preview performs no purchase or equip request. Its transaction
+button opens the existing server quote/confirmation flow. The Xu Khoa filter
+now uses the actual selected gift-currency payment key for its displayed price
+and the initial transaction selection. Prices, offers, rewards and payment
+protocol remain the existing server catalog; no backend changes are included.
+Temporary portraits/tooltips are disposed on rerender, section and account
+changes, and closing the shop. No complete parity of shop stock, promotions
+or all game systems with either reference is claimed.
+
+Validation: 128 Node tests; ten menu/viewport browser cases, all shop tab routes,
+search/sort, owned badges, skill tooltips, enlarged preview and opening/cancelling
+the transaction dialog. Preview/navigation checks sent no mutation requests.
+Production publication is verified against the release file hashes, with an
+isolated authenticated staging login and menu check before release.
