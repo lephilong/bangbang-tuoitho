@@ -15,7 +15,7 @@ import {renderGuildCreate} from './m81_guild_create.js';
 import {renderNativeShopConfirmation} from './m81_shop_confirmation.js';
 import {renderGuildDonation} from './m81_guild_donation.js';
 import {renderNativeMilitary} from './m81_military.js';
-import {renderNativeGuild} from './m81_guild_view.js';
+import {renderNetzoneGuild} from './m836_guild.js';
 import {createNativePanel} from './m81_native_panel.js';
 import {createCommonAsk} from './m82_common_ask.js';
 import {M81332EconomyDialog,economyProtection,economyReceiptText} from './m81332_economy_ui.js';
@@ -111,9 +111,9 @@ function makeTable(headers,rows) {
 }
 
 export class M8AccountUI {
-  constructor({host,client,catalog,assets,run,section='inventory',onNavigate=()=>{},onClose=()=>{},onSection=()=>{},onEvent=()=>{}}) {
+  constructor({host,client,catalog,assets,run,section='inventory',onNavigate=()=>{},onClose=()=>{},onSection=()=>{},onEvent=()=>{},onSettings=()=>{}}) {
     this.host=host;this.client=client;this.catalog=catalog||assets?.account||{};this.assets=assets;
-    this.onEvent=onEvent;this.onNavigate=onNavigate;this.onClose=onClose;this.onSection=onSection;this.run=run||((task)=>task());this.section=SECTIONS[section]?section:'inventory';
+    this.onSettings=onSettings;this.onEvent=onEvent;this.onNavigate=onNavigate;this.onClose=onClose;this.onSection=onSection;this.run=run||((task)=>task());this.section=SECTIONS[section]?section:'inventory';
     this.bag=2;this.page=0;this.shopType='normal:1';this.query='';this.selectedUuid=null;this.guildTab='overview';
     this.pending=false;this.message='';this.messageError=false;this.confirmation=null;this.disposed=false;
     this.fields={};this.cache={};this.loading=new Set();this.epoch=0;
@@ -130,6 +130,7 @@ export class M8AccountUI {
       this.epoch++;this.guildMemberView=null;this.guildApplicationView=null;this.accountPagerStates={};this.rankKind='stars';this.rankPages=1;this.recruitEdits={};this.queryTickets={};this.shopPreview={};this.shopTankPreview=null;this.inventoryDetails=false;this.inventoryMore=false;this.guildPage=0;this.guildJoinable=false;this.profileIdentity=null;this.rankPage=0;this.cache={};this.loading.clear();this.confirmation=null;this.fields={};this.pending=false;this.message='';}
     if(this.snapshot?.meta?.character?.avatarId!==snapshot?.meta?.character?.avatarId||this.snapshot?.meta?.character?.decorateId!==snapshot?.meta?.character?.decorateId)this.shopPreview={};
     this.snapshot=snapshot;
+    this.guildNativeUpdate?.();
     this.economyDialog?.update(snapshot);
     const signature=[snapshot?.meta?.revision,snapshot?.account?.revision,snapshot?.companions?.revision,snapshot?.economy?.revision,snapshot?.normalShop?.revision,
       snapshot?.phase,snapshot?.play?.phase,identity,this.client.generation].join('|');
@@ -228,6 +229,7 @@ export class M8AccountUI {
     else this.render();
   }
   render() {
+    this.guildNativeDispose?.();this.guildNativeDispose=null;
     if(this.disposed||!this.snapshot)return;
     clearShopVisuals(this);
     if(this.section!=='shop')this.shopTankPreview=null;
@@ -264,7 +266,7 @@ export class M8AccountUI {
     else if(this.section==='profile')renderPublicProfile(this,body);
     else if(this.section==='leaderboard')renderLeaderboard(this,body);
     else if(this.section==='military')renderNativeMilitary(this,body);
-    else renderNativeGuild(this,body);
+    else renderNetzoneGuild(this,body);
     panel.append(body);const status=note(this.message||(!this.canMutate()&&!this.pending?'Về sảnh hoặc phòng chờ để thay đổi vật phẩm và Guild.':''),this.messageError?'error':'');
     status.classList.add('m8-account-status');status.setAttribute('aria-live','polite');if(!nativePanel||this.message)panel.append(status);shell.append(nativePanel?.root||panel);
     const previousConfirmation=this.renderedConfirmation;let modal=null;
@@ -399,7 +401,7 @@ export class M8AccountUI {
     if(rows.length)list.append(makeTable(['Guild','Cấp / Thành viên',''],rows.map(row=>[`${row.guild_name}\n${row.guild_notice||''}`,`${row.guild_level} · ${row.guild_number}/${row.guild_maxnum}`,
       this.button(row.auto_join?'Tham gia':'Xin vào',()=>this.confirm(row.auto_join?'Tham gia Guild':'Xin vào Guild',`${row.guild_name} · yêu cầu cấp ${row.guild_level_limit}.`,
         ()=>this.client.guildAction('apply',{guildId:row.guild_id,inviter:'',fast:0}),{success:row.auto_join?'Đã tham gia Guild.':'Đã gửi đơn xin vào Guild.'}),
-        {disabled:!this.canMutate()||Number(this.snapshot.meta?.character?.level||0)<Number(row.guild_level_limit)||Number(row.guild_ladder_limit)>0,testId:`guild-join-${row.guild_id}`})])));
+        {disabled:!this.canMutate()||Number(this.snapshot.meta?.character?.level||0)<Number(row.guild_level_limit),testId:`guild-join-${row.guild_id}`})])));
     else if(!this.loading.has('guildList'))list.append(note('Chưa có Guild phù hợp.'));
     const pages=Math.max(1,Math.ceil(Number(data?.amount||0)/10)),pager=element('div',null,'m8-account-pager');
     const page=this.guildPage||0;const go=delta=>{this.guildPage=Math.max(0,Math.min(pages-1,page+delta));this.loadSection();};
@@ -503,5 +505,5 @@ export class M8AccountUI {
     const ask=createCommonAsk({assets:this.assets,message:[value.title,value.detail].filter(Boolean).join('\n'),...buttons,label:value.title,onCancel:cancel});
     const overlay=element('div',null,'m8-account-modal');overlay.append(ask.root);overlay.initialFocus=ask.initialFocus;return overlay;
   }
-  dispose(){clearShopVisuals(this);this.shopTankPreview=null;this.economyDialog?.dispose();this.disposed=true;this.epoch++;this.confirmation=null;this.loading.clear();this.profileCompanionTooltip?.dispose();this.profileCompanionTooltip=null;this.host.replaceChildren();}
+  dispose(){this.guildNativeDispose?.();this.guildNativeDispose=null;clearShopVisuals(this);this.shopTankPreview=null;this.economyDialog?.dispose();this.disposed=true;this.epoch++;this.confirmation=null;this.loading.clear();this.profileCompanionTooltip?.dispose();this.profileCompanionTooltip=null;this.host.replaceChildren();}
 }

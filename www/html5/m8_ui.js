@@ -273,7 +273,7 @@ export class M8UI {
         const {M8AccountUI}=await import('./m8_account_ui.js');if(this.screenToken!==token)return;
         const accountReturn=previousScreen==='worldboss'?'worldboss':'lobby';
         this.controller=new M8AccountUI({host:this.content,client:this.client,catalog:this.assets.account,
-          assets:this.assets,run:this.run,section:screen,onNavigate:next=>this.navigate(next),onClose:()=>this.navigate(accountReturn),onEvent:mode=>{this.eventsTab=mode||'wheel';this.navigate('events');},onSection:section=>{this.screen=section;this.menuAudio.setScreen(section,this.state?.play?.phase);this.host.dataset.screen=section;this.resize();this.updateChrome(section);}});
+          assets:this.assets,run:this.run,section:screen,onSettings:()=>this.showSettings(),onNavigate:next=>this.navigate(next),onClose:()=>this.navigate(accountReturn),onEvent:mode=>{this.eventsTab=mode||'wheel';this.navigate('events');},onSection:section=>{this.screen=section;this.menuAudio.setScreen(section,this.state?.play?.phase);this.host.dataset.screen=section;this.resize();this.updateChrome(section);}});
       }
     } catch(error){if(token===this.screenToken)this.content.append(note(error.message,'error'));}
     if(this.state)this.renderCurrent();

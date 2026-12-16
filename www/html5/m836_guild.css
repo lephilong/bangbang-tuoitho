@@ -1,0 +1,20 @@
+.m836-guild{color:#fff;font:13px Arial,sans-serif;text-align:left}
+.m836-guild .native-input{color:#fff}
+.m836-guild .native-node[hidden]{display:none!important}
+.m836-guild [data-native-id=canvas3]{overflow:auto}
+.m836-guild .m8-account-card{margin:0;padding:8px;border:0;background:transparent;box-shadow:none;min-width:0}
+.m836-guild .m8-account-table{width:100%;border-collapse:collapse;font-size:12px;table-layout:auto}
+.m836-guild .m8-account-table th{padding:7px 5px;background:#0879a8;text-align:left;color:white}
+.m836-guild .m8-account-table td{padding:5px;border-bottom:1px solid #76bbd2;overflow-wrap:anywhere;color:#fff}
+.m836-guild .m8-account-table tbody tr:nth-child(even){background:#1b7296}
+.m836-guild .m8-button{min-height:24px;padding:3px 7px;font-size:12px}
+.m836-guild .m8-account-card>input{width:270px;max-width:65%;color:#143b55;background:#eaf7ff;padding:4px}
+.m836-guild .m8-note{margin:6px 0;white-space:pre-line;color:inherit}
+.m836-guild-player{position:relative;height:66px;border-bottom:1px solid #236e8f;padding:5px;box-sizing:border-box;overflow:hidden;color:#fff}
+.m836-guild-player strong,.m836-guild-player span{display:block;max-width:163px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:12px}
+.m836-guild-player .m8-button{position:absolute;right:5px;bottom:2px;min-height:18px;height:18px;font-size:10px;padding:0 5px}
+.m836-guild-player strong,.m836-guild-player span{padding-left:40px;box-sizing:border-box}
+.m836-guild [data-native-id=lstPlayer]>p{padding:10px;font-size:12px}
+.m836-guild .m824-chat-log{color:#eee}
+.m836-guild-management{color:white}
+.m81-guild-root>.m8-account-status{top:6px;bottom:auto;left:35px;right:auto;max-width:370px;min-height:0;padding:2px 7px;font-size:12px;color:#17465b;background:#d9f4ff;border-radius:4px;white-space:normal}
