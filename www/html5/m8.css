@@ -396,3 +396,9 @@ body :is(.m8-shell,.m81-settings,.m8-account) select option:disabled{background:
 .m818-selection-title{font:bold 25px/32px Tahoma,Arial,sans-serif;color:#fff400;text-align:center;white-space:nowrap}
 .m818-selection-skin{box-sizing:border-box;border:1px solid #1b79b4;border-radius:4px;background:linear-gradient(#49add1,#1785b1);padding:2px 5px;font:12px/18px Tahoma,Arial,sans-serif;color:white;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;pointer-events:none}
 @media (prefers-reduced-motion:reduce){.m83-lobby-mote{animation:none}}
+
+.m8-selection-window{width:496px}
+.m827-selection-summary{box-sizing:border-box;padding:3px 8px;border:1px solid #47b9d9;border-radius:5px;background:#07658d;color:#fff2ae;font:12px/18px Arial,sans-serif;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.m827-selection-unknown,.m827-selection-skin-frame{pointer-events:none}
+.m827-selection-skin-frame{z-index:2}
+.m8-select-tank:focus-visible{outline:2px solid #fff195;outline-offset:-2px}

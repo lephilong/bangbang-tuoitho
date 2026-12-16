@@ -3,7 +3,7 @@ import {chatRoomId} from './m818_pvp_presentation.js';
 // Same authenticated chat API as the lobby. Room/team membership is checked
 // by the server; a scene change cancels reads and discards late responses.
 export class BattleChat {
-  constructor({request=(...args)=>fetch(...args),schedule=setTimeout,cancel=clearTimeout}={}){
+  constructor({request=(...args)=>fetch(...args),schedule=(...args)=>globalThis.setTimeout(...args),cancel=(...args)=>globalThis.clearTimeout(...args)}={}){
     Object.assign(this,{request,schedule,cancel});this.channel='team';this.key=null;
     this.epoch=0;this.messages=[];this.since=0;this.pending=false;
   }

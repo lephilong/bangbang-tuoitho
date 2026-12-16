@@ -9,6 +9,8 @@ import {element,assetImage,actionButton,setText,nativeText} from './m8_ui_helper
 import {isPveMap} from './m81314_protocol.js';
 import {RESULT_ART} from './m81316_result_art.js';
 import {isWorldBossScene,WORLD_BOSS_MAP} from './m81330_protocol.js';
+import {SELECTION_LOADING_ART} from './m827_art.js';
+import {nativeLoadingClockFrame,loadingWaitSummary,sendLoadingChat} from './m827_loading.js';
 
 const at=(node,x,y,w,h)=>{Object.assign(node.style,{position:'absolute',left:`${x}px`,top:`${y}px`});
   if(w!=null)node.style.width=`${w}px`;if(h!=null)node.style.height=`${h}px`;return node;};
@@ -104,18 +106,21 @@ export class M86LoadingView {
     this.root.setAttribute('aria-label','Đang tải trận');ui.content.append(this.root);
     this.root.append(this.art('loading.background',-300,-74.5),this.art('loading.shadow',-300,-174.5));
     const vs=this.assets.get('loading.versus');
-    this.root.append(this.art('loading.versus',(1000-vs.width)/2,(618-vs.height)/2));
+    this.clock=at(document.createElement('iframe'),431,240,138,138);this.clock.src=SELECTION_LOADING_ART.clock.url+'?v='+SELECTION_LOADING_ART.clock.sha256;this.clock.title='Đồng hồ tải trận';this.clock.tabIndex=-1;this.clock.setAttribute('sandbox','allow-scripts');this.clock.className='m827-loading-clock';this.clockStartedAt=performance.now();
+    const syncClock=()=>{const visible=!document.hidden&&!this.disposed&&this.root.isConnected&&!this.root.closest('[hidden]');this.clock.contentWindow?.postMessage({type:'bbdark:visibility',visible},'*');if(visible)this.clock.contentWindow?.postMessage({nativeFrame:nativeLoadingClockFrame(performance.now()-this.clockStartedAt)},'*');};
+    this.clock.onload=syncClock;this.onVisibility=syncClock;document.addEventListener('visibilitychange',syncClock);this.clockTimer=setInterval(syncClock,1000);
+    this.root.append(this.clock,this.art('loading.versus',(1000-vs.width)/2,(618-vs.height)/2));
     this.roster=element('div',null,'m86-loading-roster');this.root.append(this.roster);
     this.enemy=at(element('section',null,'m86-loading-pve-enemy'),610,185,330,295);
     this.enemy.hidden=true;this.enemy.setAttribute('aria-label','Đối thủ PvE');this.root.append(this.enemy);
     this.map=at(element('img',null,'m81-loading-map'),432,13.5,136,136);this.map.alt='Bản đồ';
     this.title=at(element('span',null,'m86-loading-map-title'),370,152.5,260,22);
-    this.statusBox=at(element('div',null,'m86-loading-status-box'),443,357,114,110);
+    this.statusBox=at(element('div',null,'m86-loading-status-box'),443,390,114,118);
     this.status=element('div',null,'m86-loading-status');this.status.setAttribute('role','status');
     this.globalTrack=element('div',null,'m86-loading-global-track');
     this.globalFill=element('div',null,'m86-loading-global-fill');
     this.globalTrack.append(this.globalFill);
-    this.statusBox.append(this.status,this.globalTrack);
+    this.playersReady=element('div',null,'m827-loading-ready');this.playersReady.setAttribute('aria-live','polite');this.statusBox.append(this.status,this.globalTrack,this.playersReady);
     this.exit=at(actionButton('Về sảnh',()=>ui.run(()=>ui.client.leaveRoom()),{className:'m86-loading-exit',testId:'m8-leave-loading'}),450,518,100,28);
     this.exit.title='Rời trận đang tải và về sảnh';
     this.root.append(this.map,this.title,this.statusBox,this.exit);
@@ -124,22 +129,16 @@ export class M86LoadingView {
     for(const [key,x,w] of [['flow.chatbghead',0,110],['flow.chatbgmid',110,322],['flow.chatbgtail',432,24]]) {
       const a=this.assets.get(key);if(a)this.chat.append(this.art(key,x,0,w,38));
     }
-    const channel=at(element('span','Phòng','m86-loading-chat-channel'),8,6,85,22);
+    this.chatChannel='team';const channel=at(actionButton('Phe ta',()=>{this.chatChannel=this.chatChannel==='team'?'room':'team';channel.textContent=this.chatChannel==='team'?'Phe ta':'Phòng';channel.setAttribute('aria-label',this.chatChannel==='team'?'Đang chat phe ta; bấm để chat cả phòng':'Đang chat cả phòng; bấm để chat phe ta');},{className:'m86-loading-chat-channel',testId:'loading-chat-channel',title:'Chuyển giữa chat phe ta và cả phòng'}),8,6,85,22);
+    channel.setAttribute('aria-label','Đang chat phe ta; bấm để chat cả phòng');
     const input=at(element('input',null,'m86-loading-chat-input'),112,8,266,22);
     input.placeholder='Nhập chat rồi Enter...';input.maxLength=180;input.setAttribute('aria-label','Chat phòng chờ');
     input.dataset.testid='m86-loading-chat-input';
     const sendBtn=at(element('button',null,'m86-loading-chat-send'),384,7,38,24);
-    sendBtn.type='submit';sendBtn.title='Gửi tin nhắn';sendBtn.textContent='Gửi';
+    sendBtn.type='submit';sendBtn.title='Gửi tin nhắn';sendBtn.textContent='Gửi';sendBtn.dataset.testid='loading-chat-send';this.input=input;this.sendButton=sendBtn;
     this.chatToast=at(element('div',null,'m86-loading-chat-toast'),272,550,456,22);this.chatToast.hidden=true;
-    this.chat.onsubmit=async e=>{
-      e.preventDefault();const txt=input.value.trim();if(!txt)return;input.value='';
-      try{
-        const rid=chatRoomId(this.ui.state);
-        const r=await fetch('/api/chat',{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json'},body:JSON.stringify({channel:rid?'room':'world',roomId:rid,text:txt})});
-        const d=await r.json();
-        if(d.success&&d.message){this.chatToast.hidden=false;setText(this.chatToast,`${d.message.sender}: ${d.message.text}`);}
-      }catch{}
-    };
+    input.oninput=()=>input.setCustomValidity('');input.onkeydown=e=>{e.stopPropagation();if(e.key==='Enter'&&e.isComposing)e.preventDefault();};
+    this.chat.onsubmit=e=>{e.preventDefault();return sendLoadingChat(this);};
     this.chat.append(channel,input,sendBtn);this.root.append(this.chatToast,this.chat);
   }
   art(key,x,y,w,h,card=false) {
@@ -217,6 +216,7 @@ export class M86LoadingView {
     }
     const load=flow.localLoad;
     const localPct=resourceLoadingPercent(load);
+    setText(this.playersReady,loadingWaitSummary(flow).label);
     for(const [id,row] of this.bars) {
       const value=loadingProgress(flow,id);
       const display=playerLoadingDisplay(flow,id);
@@ -240,5 +240,5 @@ export class M86LoadingView {
     this.exit.disabled=!!state.play.busy;
   }
   snapshot(){return {players:this.bars.size,nativeProgress:Object.fromEntries([...this.bars].map(([id,r])=>[id,r.progress.getAttribute('aria-valuenow')]))};}
-  dispose(){for(const cleanup of [...this.cardCleanups,...this.cleanups])cleanup();this.cardCleanups=[];this.cleanups=[];this.bars.clear();this.root.remove();}
+  dispose(){this.disposed=true;clearInterval(this.clockTimer);document.removeEventListener('visibilitychange',this.onVisibility);for(const cleanup of [...this.cardCleanups,...this.cleanups])cleanup();this.cardCleanups=[];this.cleanups=[];this.bars.clear();this.root.remove();}
 }

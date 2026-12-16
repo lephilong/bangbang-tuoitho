@@ -1,11 +1,12 @@
 /* Native 1000x600 selection coordinates. Loading reserves the original card
  * borders outside its middle canvas when a narrow viewport scales the stage. */
 export const SELECTION_LAYOUT=Object.freeze({
-  grid:[238,104,526,276],map:[230,392,152,68],mapCover:[222,384],attributes:[392,382],
-  confirm:[641,392],leave:[650,450,118,18],chat:[224,470,557,129],
+  grid:[238,104,526,296],map:[230,438,152,68],mapCover:[222,430],attributes:[392,432],
+  confirm:[641,442],leave:[650,501,118,18],chat:[223,521,557,79],
 });
 export const LOADING_FRAME=Object.freeze({width:1060,height:660,x:30,y:20});
 export const chatRoomId=state=>state?.multiplayer?.room?.room_id||state?.play?.room?.roomId||null;
+export const selectionRosterTank=person=>({...person,level:person.tankLevel||1});
 
 /** Fit a fixed native movie viewport, never its changing animation frames. */
 export function loadingPortraitRect(bounds){

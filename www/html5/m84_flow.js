@@ -1,5 +1,5 @@
 import {showRoomAccess} from './m817_room_access_ui.js';
-import {chatRoomId} from './m818_pvp_presentation.js';
+import {chatRoomId,SELECTION_LAYOUT} from './m818_pvp_presentation.js';
 import {createNetzoneRandomCard} from './m826_room_ui.js';
 import {ROOM_ART} from './m826_room_art.js';
 import {roomLaunchReadiness,launchWaitingRoom} from './m826_room_state.js';
@@ -49,16 +49,16 @@ function scrollbar(ui,height,{green=false,onUp=null,onDown=null}={}){
 function createChat(ui,isRoom,{lobby=false,selection=false,postmatch=false}={}){
   const root=at(element('section',null,'m84-native-chat'),isRoom?9:10,401,464,150);
   if(postmatch){root.classList.add('m819-result-chat','m816-flow-chat');at(root,25,402,464,150);}
-  else if(selection){root.classList.add('m818-selection-chat');at(root,224,470,557,129);}
+  else if(selection){root.classList.add('m818-selection-chat');at(root,...SELECTION_LAYOUT.chat);}
   else if(!lobby)root.classList.add('m816-flow-chat');
   if(lobby){root.classList.add('m814-lobby-chat');root.style.removeProperty('top');root.style.removeProperty('left');root.style.height='160px';}
-  root.setAttribute('aria-label','Khung chat');root.append(selection?at(assetImage(ui.assets.get('selection.chatExpanded'),''),0,0,557,129):art(ui,'chatBk',0,-4,null,154));
+  root.setAttribute('aria-label','Khung chat');root.append(selection?at(assetImage(ui.assets.get('selection.chatBackground'),''),0,0,557,79):art(ui,'chatBk',0,-4,null,154));
   const channels=[['world','Tổng'],['room','Room'],['team','Team'],['guild','Guild']];
   let activeChannel=isRoom?'room':'world',lastId=0,disposed=false,revision=0,polling=null;
   const seen=new Set(),account=ui.state.accountId,generation=ui.client.generation,roomAtOpen=chatRoomId(ui.state);
   const current=()=>!disposed&&root.isConnected&&generation===ui.client.generation&&account===ui.state.accountId&&roomAtOpen===chatRoomId(ui.state);
   const tabNodes=[];
-  const log=at(element('div',null,'m84-chat-log m8-chat-live-log'),selection?8:30,selection?8:26,selection?527:398,selection?78:lobby?110:116);log.setAttribute('role','log');
+  const log=at(element('div',null,'m84-chat-log m8-chat-live-log'),selection?8:30,selection?8:26,selection?527:398,selection?28:lobby?110:116);log.setAttribute('role','log');
   const chLabel=label(isRoom?'Room':'Thế giới',31,10,70,19,'m84-chat-channel');
   const syncTabs=()=>{
     tabNodes.forEach(({key,node,title})=>{
@@ -83,8 +83,8 @@ function createChat(ui,isRoom,{lobby=false,selection=false,postmatch=false}={}){
   ]){
     root.append(button(ui,key,text,act,10,y));
   }
-  root.append(log,at(scrollbar(ui,selection?78:lobby?110:116,{onUp:()=>{log.scrollTop=Math.max(0,log.scrollTop-48);},onDown:()=>{log.scrollTop+=48;}}),selection?535:428,selection?8:26));
-  const inputWrap=at(element('form',null,'m84-chat-input m8-chat-live-form'),selection?8:0,selection?93:lobby?166:110,selection?541:450,selection?29:36);
+  root.append(log,at(scrollbar(ui,selection?34:lobby?110:116,{onUp:()=>{log.scrollTop=Math.max(0,log.scrollTop-48);},onDown:()=>{log.scrollTop+=48;}}),selection?535:428,selection?8:26));
+  const inputWrap=at(element('form',null,'m84-chat-input m8-chat-live-form'),selection?8:0,selection?43:lobby?166:110,selection?541:450,selection?29:36);
   if(!selection)inputWrap.append(art(ui,'chatbghead',6,-3,null,39),art(ui,'chatbgmid',116,-3,280,39),art(ui,'chatbgtail',396,-3,null,39),chLabel);
   const input=at(textInput('',{placeholder:'Nhập chat rồi Enter...',maxLength:200}),110,6,238,26);
   input.className='m8-chat-live-input';input.dataset.testid='m8-chat-input';

@@ -48,3 +48,9 @@
 .m86-loading-global-fill{transition:none;width:0}
 .m818-loading-portrait{display:block;overflow:hidden;pointer-events:none}
 .m86-loading-player>.m86-loading-vip-name{text-shadow:none;filter:drop-shadow(0 1px 1px #000)}
+
+.m827-loading-clock{border:0;pointer-events:none;z-index:0;background:transparent;color-scheme:dark}
+.m86-loading-roster{position:relative;z-index:1}
+.m827-loading-ready{font:11px/16px Arial,sans-serif;text-align:center;color:#bce8ff;white-space:normal}
+.m86-loading-chat .m86-loading-chat-channel{padding:0;border:0;border-radius:4px;background:transparent;box-shadow:none;min-width:0;min-height:0;font:700 12px/22px Arial,sans-serif;color:#d4f5ff}
+.m86-loading-chat .m86-loading-chat-channel:hover{background:#ffffff20}

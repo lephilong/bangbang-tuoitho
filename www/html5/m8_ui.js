@@ -1,4 +1,4 @@
-import {SELECTION_LAYOUT as SELECT,LOADING_FRAME,selectionRosterSlots} from './m818_pvp_presentation.js';
+import {SELECTION_LAYOUT as SELECT,LOADING_FRAME,selectionRosterSlots,selectionRosterTank} from './m818_pvp_presentation.js';
 import {buildNativeHall,updateNativeHall,buildNativeRoom,updateNativeRoom,createNativeFlowChat,disposeRoomCards} from './m84_flow.js';
 import {createSelectionTankInfo} from './m81_selection_info.js';
 import {createNativePanel} from './m81_native_panel.js';
@@ -22,6 +22,8 @@ import {BOT_AI_OPTIONS,createRoomInvitationBanner} from './m81337_rooms_ui.js';
 import {GARAGE_FRAME} from './m815_garage_shop_layout.js';
 import {M824Lobby,loadM824LobbyCatalog} from './m824_lobby.js';
 import {createNetzoneRoomForm} from './m826_room_ui.js';
+import {SELECTION_LOADING_ART} from './m827_art.js';
+import {nativeGarageSkinState} from './m83_tank_presentation.js';
 
 const mapName=pkMapName;
 const busyPhases=new Set(['web','auth','gate','sync','reconnecting']);
@@ -70,7 +72,7 @@ export class M8UI {
   }
   resize() {
     const width=this.host.clientWidth||innerWidth,height=this.host.clientHeight||innerHeight;
-    const native=this.dialogStage||outsideStageSize(this.screen),layout=flashOutsideLayout(width,height,native,['garage','shop','hall','room'].includes(this.screen)?1.125:1);
+    const native=this.dialogStage||outsideStageSize(this.screen),layout=flashOutsideLayout(width,height,native,['garage','shop','hall','room','selecting'].includes(this.screen)?1.125:1);
     this.layout=layout;this.stage.style.width=`${layout.width}px`;this.stage.style.height=`${layout.height}px`;
     this.viewport.style.width=`${width}px`;this.viewport.style.height=`${height}px`;
     this.stage.style.transform=`scale(${layout.scale})`;
@@ -191,7 +193,7 @@ export class M8UI {
     if(modal&&previousScreen==='pve'){
       this.pvePageController=this.controller;this.controller=null;
     }
-    this.controller?.dispose();this.controller=null;this.loadingView?.dispose();this.loadingView=null;this.selectionInfo?.dispose();this.selectionInfo=null;this.selectionExtras?.dispose();this.selectionExtras=null;this.selectionTileCleanups=[];for(const card of this.selectionRosterCards?.values()||[])card.preview?.dispose?.();this.selectionRosterCards=null;this.selectionChat?.disposeChat?.();this.selectionChat=null;this.createNativeFrame?.dispose();this.createNativeFrame=null;this.createShade=null;this.createConfirm=null;this.findShade=null;
+    this.controller?.dispose();this.controller=null;this.loadingView?.dispose();this.loadingView=null;this.selectionInfo?.dispose();this.selectionInfo=null;this.selectionExtras?.dispose();this.selectionExtras=null;for(const cleanup of this.selectionTileCleanups||[])cleanup();this.selectionTileCleanups=[];for(const portrait of this.selectionWindow?.querySelectorAll('.m8-portrait')||[])portrait.dispose?.();this.selectionWindow=null;for(const card of this.selectionRosterCards?.values()||[])card.preview?.dispose?.();this.selectionRosterCards=null;this.selectionChat?.disposeChat?.();this.selectionChat=null;this.createNativeFrame?.dispose();this.createNativeFrame=null;this.createShade=null;this.createConfirm=null;this.findShade=null;
     if(modal&&['lobby','hall','room','pve'].includes(previousScreen)){
       this.modalReturnFocus=document.activeElement;
       this.underlayStage=outsideStageSize(previousScreen);this.underlayScreen=previousScreen;
@@ -729,13 +731,20 @@ export class M8UI {
       this.selectionCategories.push({button,category});this.content.append(button);
     }
     this.selectionSearch=place(textInput('',{placeholder:'Tìm tank…',maxLength:40}),610,61,154,27);
-    this.selectionSearch.dataset.testid='m8-selection-search';this.selectionSearch.oninput=()=>{this.selectionGridKey='';this.updateSelection();};
+    this.selectionSearch.dataset.testid='m8-selection-search';this.selectionSearch.setAttribute('aria-label','Tìm tank theo tên hoặc mã');this.selectionSearch.oninput=()=>{this.selectionGridKey='';this.updateSelection();};
     this.selectionGrid=place(element('div',null,'m8-selection-grid'),...SELECT.grid);
     this.selectionWindow=element('div',null,'m8-selection-window');this.selectionGrid.append(this.selectionWindow);
     this.selectionGrid.onscroll=()=>this.renderSelectionTiles();
+    this.selectionGrid.onkeydown=event=>{
+      if(!['ArrowLeft','ArrowRight','ArrowUp','ArrowDown','Home','End'].includes(event.key)||event.target.disabled)return;
+      const index=this.selectionItems?.findIndex(t=>String(t.tankId)===event.target.dataset.tankId);if(index==null||index<0)return;
+      event.preventDefault();const delta={ArrowLeft:-1,ArrowRight:1,ArrowUp:-5,ArrowDown:5},next=event.key==='Home'?0:event.key==='End'?this.selectionItems.length-1:Math.max(0,Math.min(this.selectionItems.length-1,index+delta[event.key]));
+      const top=Math.floor(next/5)*100;if(top<this.selectionGrid.scrollTop)this.selectionGrid.scrollTop=top;else if(top+96>this.selectionGrid.scrollTop+296)this.selectionGrid.scrollTop=top+96-296;
+      this.renderSelectionTiles();this.selectionWindow.querySelector(`[data-tank-id="${this.selectionItems[next]?.tankId}"]`)?.focus({preventScroll:true});
+    };
     this.selectionMap=place(assetImage(this.assets.m3.maps[String(this.state?.flow?.mapId)]?.preview,mapName(this.state?.flow?.mapId)),...SELECT.map);
     this.content.append(this.selectionMap,this.art('selection.mapCover',...SELECT.mapCover),this.art('selection.battleAttributes',...SELECT.attributes));
-    this.selectionDetail=element('div',null,'sr-only');
+    this.selectionDetail=place(element('div',null,'m827-selection-summary'),230,406,548,26);this.selectionDetail.setAttribute('role','status');
     this.confirm=this.imageButton('selection.confirm','Xuất chiến',()=>this.run(()=>this.client.confirmTank()),...SELECT.confirm,
       {testId:'m8-confirm'});
     this.confirmLabel=place(assetImage(this.assets.ui.assets['selection.confirmed'],''),15,8,106,36);this.confirm.append(this.confirmLabel);
@@ -760,11 +769,11 @@ export class M8UI {
     if(gridKey!==this.selectionGridKey) {
       this.selectionGridKey=gridKey;
       this.selectionItems=selectionTanks(s.meta.tanks,this.assets.garage,this.selectionCategory,query);
-      this.selectionWindow.style.height=`${Math.ceil(this.selectionItems.length/5)*102}px`;
+      this.selectionWindow.style.height=`${Math.ceil(this.selectionItems.length/5)*100}px`;
       if(this.selectionQuery!==query){this.selectionQuery=query;this.selectionGrid.scrollTop=0;}
       this.selectionTileKey='';this.renderSelectionTiles();
       const selected=s.meta.tanks.find(t=>t.tankId===selection.selectedTankId);
-      this.selectionDetail.replaceChildren(element('div',`${this.assets.tankName(selection.selectedTankId)}\nLv.${selected?.level||1}${locked?' · Đã chốt':''}`));
+      this.selectionDetail.textContent=`${this.assets.tankName(selection.selectedTankId)} · Lv.${selected?.level||1}${locked?' · Đã xuất chiến':''} · ${this.selectionItems.length} tank`;
     }
     const rosterKey=JSON.stringify([s.flow.roster,s.flow.lockedAccountIds]);
     if(rosterKey!==this.lastKey) {
@@ -782,11 +791,12 @@ export class M8UI {
           root.style.backgroundImage=`url("${this.assets.ui.assets[c?.accountId===s.accountId?'selection.selfPlayer':side?'selection.redPlayer':'selection.bluePlayer'].url}")`;
           let preview=null;
           if(c&&!row.opponent){
-            preview=this.assets.selectionHeadForTank(c,{animate:true});
+            const appearanceTank=selectionRosterTank(c);
+            preview=this.assets.selectionHeadForTank(appearanceTank,{animate:true});
             if(preview){preview.classList.add('m81-selection-head');root.append(place(preview,0,0));}
-            else {preview=this.assets.portraitForTank(c,{size:74});root.append(place(preview,52,0,74,74));}
-          }else root.append(place(element('span',c?'?':'—','m818-selection-unknown'),60,5,58,60));
-          root.append(place(element('strong',!c?'—':row.opponent?'???':c.name),2,74,174,22));
+            else {preview=this.assets.portraitForTank(appearanceTank,{size:74});root.append(place(preview,52,0,74,74));}
+          }else if(row.opponent)root.append(place(assetImage(SELECTION_LOADING_ART.unknown,'Tank đối thủ chưa công bố','m827-selection-unknown'),56,6,67,67));
+          root.append(place(element('strong',row.opponent?'???':!c?'':c.name),2,74,174,22));
           const cover=this.art('selection.gridCover',0,0);root.append(cover);
           const next={root,preview,cover,appearance};
           if(card){card.preview?.dispose?.();card.root.replaceWith(root);}else host.append(root);
@@ -804,20 +814,23 @@ export class M8UI {
     if(this.screen!=='selecting'||!this.selectionItems)return;
     const s=this.state,selectedId=s.play.selection?.selectedTankId;
     const disabled=!!s.play.busy||s.flow.lockedAccountIds.includes(s.accountId);
-    const firstRow=Math.max(0,Math.floor(this.selectionGrid.scrollTop/102)-1);
+    const firstRow=Math.max(0,Math.floor(this.selectionGrid.scrollTop/100)-1);
     const start=firstRow*5,end=Math.min(this.selectionItems.length,(firstRow+5)*5);
     const key=`${this.selectionGridKey}|${start}:${end}`;if(key===this.selectionTileKey)return;this.selectionTileKey=key;
     for(const cleanup of this.selectionTileCleanups||[])cleanup();this.selectionTileCleanups=[];
+    for(const portrait of this.selectionWindow.querySelectorAll('.m8-portrait'))portrait.dispose?.();
     this.selectionWindow.replaceChildren(...this.selectionItems.slice(start,end).map((tank,offset)=>{
       const index=start+offset,selected=tank.tankId===selectedId;
       const button=actionButton('',()=>this.run(()=>this.client.selectTank(tank.tankId)),
         {disabled,className:'m8-select-tank'+(selected?' selected':''),title:this.assets.tankName(tank.tankId),testId:'m8-select-'+tank.tankId});
       button.dataset.tankId=String(tank.tankId);button.setAttribute('aria-pressed',String(selected));
-      place(button,index%5*102,Math.floor(index/5)*102,96,96);
+      place(button,index%5*100,Math.floor(index/5)*100,96,96);
       button.style.backgroundImage=`url("${this.assets.ui.assets[selected?'selection.tileSelected':'selection.tileUnselected'].url}")`;
       const level=Math.max(1,Math.min(11,Math.trunc(Number(tank.level)||1)));
       button.setAttribute('aria-label',`${this.assets.tankName(tank.tankId)} · Lv.${level}`);
       button.append(this.assets.portraitForTank(tank,{size:96,animate:true,className:'m8-select-tile'}));
+      const skin=nativeGarageSkinState(this.assets.presentation,this.assets.garage,tank,s.meta,null),frame=tank.skinFrameType||(skin.activeQualities.size>=3&&skin.activeQualities.has(5)?2:skin.activeQualities.size>=2?1:0);
+      if(frame===1||frame===2)button.append(place(assetImage(SELECTION_LOADING_ART[frame===2?'orange':'purple'],'','m827-selection-skin-frame'),0,0,96,96));
       // TileTankRenderer: TkLvSimImg, horizontalCenter=0, y=2, above AvatarView.
       const levelArt=this.assets.get(`chrome.tankLevel${level}`);
       if(levelArt)button.append(place(assetImage(levelArt,`Lv.${level}`,'m8135-selection-level'),(96-levelArt.width)/2,2,levelArt.width,levelArt.height));

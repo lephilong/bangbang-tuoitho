@@ -474,3 +474,45 @@ password, bot/practice selection, start/queue/cancel and readiness controls.
 The real application boot reaches login without page errors. Staging checks
 exercise multiple isolated accounts before publication. All browsers are new
 headless sessions and never control the user's browser, keyboard or mouse.
+
+
+## Netzone tank selection and PvP loading — 16 December 2026
+
+Build `bb-netzone-prebattle-20261216q` aligns the 296px tank grid, lower map,
+Guild/crystal controls, confirm button and compact 79px chat with Netzone's
+published SelectTankFrameNew layout. Imported original unknown-opponent and
+purple/orange tile artwork retain hashes in m827_art.js. Existing equipped skin
+rules choose the frame; no skin ownership or skill mechanics are changed.
+Search folds Vietnamese accents and class filters include native subclasses.
+Arrow/Home/End keys move focus through the virtual grid without selecting or
+confirming a tank. Selection/confirmation still use normal server acknowledgements.
+The selection roster now resolves tankLevel instead of character level, fixing
+empty heads when a level-36 character owns a lower-level tank.
+
+PvP loading uses the original self-contained battle-clock canvas movie,
+sandboxed locally with no external dependency. Its source animation frame follows
+elapsed seconds, independently of loading percentage. It pauses when the loader
+or document is hidden. Player bars and the ready-player count use native S1709
+progress; local verified asset counts stay in their separate global bar. Missing
+peer progress remains unknown, even when all local resources have loaded.
+Loading chat defaults to the player's team and can switch to the whole room.
+Drafts clear only after successful acknowledgement, duplicate sends are blocked,
+and stale scene/account replies cannot repaint a later session. Failed sends
+retain the draft and show a recoverable error.
+
+References: https://netzone.id.vn/ and its published client/UI catalog and
+https://netzone.id.vn/menu-movies/battle-clock/. A newly created locked reference
+room with only the supplied account could not start the match; no other players
+were invited. Selection/loading comparison therefore uses the published native
+layout/runtime and local fixture renders, plus real two-account staging tests.
+No fresh live CF4VN selection/loading comparison or complete parity is claimed;
+keyboard/search/readiness convenience follows the accepted secondary direction.
+
+Validation: 142 Node tests, ten selection/loading viewport browser cases,
+search/keyboard/lock controls, unknown progress and original asset hashes. Actual
+application boot and staging selection/loading are checked before publication.
+Real browser entry also exposed an existing BattleChat timer receiver error:
+stored native Window timer functions were called with the chat instance as this.
+Default timer wrappers now preserve the Window receiver, with a regression test.
+No backend or combat rules change. Browser checks use new isolated headless
+sessions without controlling the user's browser, mouse or keyboard.
