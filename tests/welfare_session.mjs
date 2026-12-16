@@ -5,6 +5,7 @@ import {M8EventsUI} from '../www/html5/m8_events_ui.js';
 const fixture=()=>Object.assign(Object.create(M8EventsUI.prototype),{generation:3,accountId:1,root:{isConnected:true},client:{generation:3,state:{accountId:1,phase:'ready'}},abort:new AbortController(),busy:false,spinning:false,notice:'',render(){}});
 test('native event entrances reach their completed handlers and currency shortcuts keep supplies',()=>{
  for(const key of ['btnAddCash','btnAddGift','btnAddGold'])assert.equal(WELFARE_ROUTES[key],'supplies');
+ assert.equal(WELFARE_ROUTES.btnActCenter,'activities');assert.equal(WELFARE_ROUTES.btnActPrize,'giftcode');
  assert.equal(WELFARE_ROUTES.btnConvertItem,'conversions');assert.equal(WELFARE_ROUTES.btnDailyReward,'signin');assert.equal(WELFARE_ROUTES.btnVnLuck,'wheel');assert.equal(WELFARE_ROUTES.btnBonfire,'bonfire');assert.equal(WELFARE_ROUTES.btnMysteriousStore,'mystery');
 });
 test('event requests belong to one connected account and generation',()=>{

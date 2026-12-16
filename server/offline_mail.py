@@ -394,6 +394,32 @@ def counts(db):
     return dict(unread=int(row[0] or 0), pending=int(row[1] or 0))
 
 
+def deliver_system(db,profile_id,subject,body,rewards,request_id):
+    """Trusted reward engines only; no HTTP payload can authorize this path."""
+    if not db.in_transaction:raise RuntimeError('System delivery requires an existing transaction')
+    if not isinstance(request_id,str) or not _ID.fullmatch(request_id):raise RewardError('request_id_invalid','Mã gửi quà hệ thống không hợp lệ.')
+    target=recipient(db,profile_id)
+    payload=canonical(dict(recipient=dict(id=profile_id,name=target['name']),subject=subject,body=body,rewards=rewards));payload_hash=digest(payload)
+    previous=send_receipt(db,request_id,payload_hash)
+    if previous:return previous
+    checked=mail_rewards.normalize(rewards,mail_rewards.catalog(db))
+    cleanup(db,profile_id=profile_id);_make_room(db,profile_id)
+    if db.execute('SELECT count(*) FROM offline_mail_v1 WHERE profile_id=?',(profile_id,)).fetchone()[0]>=MAIL_CAPACITY:
+        raise RewardError('mailbox_full','Hòm thư đã đầy. Nhận quà và dọn thư rồi đổi lại mã; mã chưa bị sử dụng.')
+    ident,now='mail-'+uuid.uuid4().hex,int(time.time())
+    db.execute('INSERT INTO offline_mail_v1(id,profile_id,recipient,subject,body,rewards,created_at) VALUES(?,?,?,?,?,?,?)',
+               (ident,profile_id,json_text(target),payload['subject'],payload['body'],json_text(checked),now))
+    db.execute('INSERT INTO offline_mail_send_v1(request_id,payload_hash,mail_id,created_at,profile_id,recipient) VALUES(?,?,?,?,?,?)',
+               (request_id,payload_hash,ident,now,profile_id,json_text(target)))
+    return dict(mail_id=ident,request_id=request_id,recipient=target,status='pending',duplicate=False,created_at=now)
+
+
+def _gift_bonus(db,mail_id,profile_id):
+    if db is None or not db.execute("SELECT 1 FROM sqlite_master WHERE name='bb_giftcode_mail_bonus'").fetchone():return None
+    row=db.execute('SELECT thew FROM bb_giftcode_mail_bonus WHERE mail_id=? AND profile_id=?',(mail_id,profile_id)).fetchone()
+    return int(row[0]) if row else None
+
+
 def packet(value):
     raw = json_text(dict(v=VERSION, **value)).encode('utf-8')
     if len(raw) > MAX_REPLY_BYTES:
@@ -463,9 +489,11 @@ def _mail(db, ident):
     return row
 
 
-def detail(row):
+def detail(row,db=None):
+    bonus=_gift_bonus(db,row['id'],row['profile_id'])
     return dict(id=row['id'], recipient=json.loads(row['recipient']), subject=row['subject'],
-                body=row['body'], sender=SENDER, rewards=json.loads(row['rewards']),
+                body=row['body'], sender='Hệ thống Bang Bang' if bonus is not None else SENDER, rewards=json.loads(row['rewards']),
+                stamina_bonus=bonus or 0,
                 created_at=row['created_at'], read=row['read_at'] is not None,
                 claimed=row['claimed_at'] is not None, claimed_at=row['claimed_at'],
                 expires_at=row['claimed_at'] + CLAIM_RETENTION_SECONDS if row['claimed_at'] is not None else None,
@@ -499,7 +527,7 @@ def apply(state, body, db):
             values = list(db.execute('SELECT * FROM offline_mail_v1 WHERE profile_id=?' + suffix +
                                      ' ORDER BY created_at DESC,id DESC LIMIT ? OFFSET ?',
                                      (storage.profile_id(), request['limit'], offset)))
-            response.update(rows=[dict(id=row['id'], subject=row['subject'], sender=SENDER,
+            response.update(rows=[dict(id=row['id'], subject=row['subject'], sender='Hệ thống Bang Bang' if _gift_bonus(db,row['id'],row['profile_id']) is not None else SENDER,
                                        created_at=row['created_at'], read=row['read_at'] is not None,
                                        claimed=row['claimed_at'] is not None,
                                        claimed_at=row['claimed_at'],
@@ -537,10 +565,19 @@ def apply(state, body, db):
                         response['already_claimed'] = True
                     else:
                         _require_lobby(state)
+                        bonus=_gift_bonus(db,row['id'],storage.profile_id()) or 0
+                        stamina=None
+                        if bonus:
+                            import pve_stamina
+                            stamina=pve_stamina.snapshot(db)
+                            if stamina['thew']>pve_stamina.MAX_THEW-bonus:raise RewardError('stamina_overflow','Thể lực vượt giới hạn native; toàn bộ quà được giữ trong thư.')
                         value = mail_rewards.plan(db, storage.profile_id(), json.loads(row['rewards']))
                         native = mail_rewards.commit_plan(db, state, value)
+                        if bonus:
+                            stamina=dict(stamina,thew=stamina['thew']+bonus);pve_stamina._save(db,stamina);native.append(pve_stamina.notify(stamina))
                         receipt = dict(version=1, profile_id=storage.profile_id(),
                                        rewards=mail_rewards.bare(value['rewards']),
+                                       stamina_bonus=bonus,
                                        tank_uuids=[t['uuid'] for _, t in value['new_tanks']])
                         db.execute('UPDATE offline_mail_v1 SET claimed_at=?,claim_receipt=? '
                                    'WHERE id=? AND profile_id=? AND claimed_at IS NULL',
@@ -551,7 +588,7 @@ def apply(state, body, db):
                 db.execute('UPDATE offline_mail_v1 SET read_at=COALESCE(read_at,?) WHERE id=? AND profile_id=?',
                            (now, row['id'], storage.profile_id()))
                 current = _mail(db, row['id'])
-                response['mail'] = detail(current)
+                response['mail'] = detail(current,db)
                 if action == 'claim':
                     removed = _make_room(db, storage.profile_id(), MAIL_CAPACITY)
                     if row['id'] in removed:

@@ -234,10 +234,16 @@ export class M8UI {
         }else this.controller=new Constructor({host:this.content,client:this.client,assets:this.assets,
           catalog:this.assets.pve,run:this.run,onClose:()=>this.navigate('lobby')});
       } else if(screen==='mailbox'){
-        const {M81329Mailbox}=await import('./m81329_mail_ui.js');if(this.screenToken!==token)return;
-        this.controller=new M81329Mailbox({host:this.content,client:this.client,assets:this.assets,onClose:()=>this.navigate('lobby')});
+        const {M834Mailbox}=await import('./m834_mailbox.js');if(this.screenToken!==token)return;
+        this.controller=new M834Mailbox({host:this.content,client:this.client,assets:this.assets,onClose:()=>this.navigate('lobby'),onStageSize:size=>{this.dialogStage=size;this.resize();}});
       } else if(screen==='events'){
-        if(['bonfire','mystery','signin','conversions','vip','vip_privileges'].includes(this.eventsTab)){
+        if(this.eventsTab==='activities'){
+          const {M834Activities}=await import('./m834_activities.js');if(this.screenToken!==token)return;
+          this.controller=new M834Activities({host:this.content,client:this.client,assets:this.assets,onClose:()=>this.navigate('lobby'),onStageSize:size=>{this.dialogStage=size;this.resize();},onNavigate:route=>{if(route==='hall')this.navigate('hall');else{this.eventsTab=route;this.navigate('events',true);}}});
+        }else if(this.eventsTab==='giftcode'){
+          const {M834Gifts}=await import('./m834_gifts.js');if(this.screenToken!==token)return;
+          this.controller=new M834Gifts({host:this.content,client:this.client,assets:this.assets,onClose:()=>this.navigate('lobby'),onStageSize:size=>{this.dialogStage=size;this.resize();},onMailbox:()=>this.navigate('mailbox')});
+        }else if(['bonfire','mystery','signin','conversions','vip','vip_privileges'].includes(this.eventsTab)){
           const {M832Meta}=await import('./m832_meta.js');if(this.screenToken!==token)return;
           this.controller=new M832Meta({host:this.content,client:this.client,assets:this.assets,mode:this.eventsTab,onClose:()=>this.navigate('lobby'),onStageSize:size=>{this.dialogStage=size;this.resize();},onMode:mode=>{this.eventsTab=mode;this.navigate('events',true);},onStatusChange:data=>this.nativeLobby?.syncMetaEvents?.(data)});
         }else if(['wheel','growth'].includes(this.eventsTab)){

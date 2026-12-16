@@ -133,6 +133,7 @@ export class M81329Mailbox{
         if(icon)row.append(assetImage(icon,reward.name));
         row.append(element('span',reward.name),element('b',`× ${numberText(reward.quantity)}`));rewards.append(row);
       }
+      if(mail.stamina_bonus)rewards.append(element('li','Thể lực × '+numberText(mail.stamina_bonus)));
       detail.append(header,letter,rewards,element('p',mailLifetime(mail,now),'m81329-mail-policy'));
     }else detail.append(element('p',this.pending==='read'?'Đang mở thư…':'Chọn một lá thư để xem và nhận quà.','m81329-mail-empty'));
     const bottom=element('div',null,'m81329-mail-bottom');bottom.append(

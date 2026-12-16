@@ -264,6 +264,12 @@ class Handler(SimpleHTTPRequestHandler):
                                                            recipient_id=int(recipient) if recipient else None))
             except ValueError as exc:
                 return self._json(400, {'success': False, 'message': str(exc)})
+        if path == '/api/netzone-gifts/status':
+            session=STORE.session_from_cookie(self._cookie())
+            if not session:return self._json(401,dict(success=False,message='Chưa đăng nhập.'))
+            import netzone_gifts
+            try:return self._json(200,netzone_gifts.status(session['username']))
+            except ValueError as exc:return self._json(400,dict(success=False,message=str(exc)))
         if path == '/api/netzone-social/status':
             session=STORE.session_from_cookie(self._cookie())
             if not session:return self._json(401,dict(success=False,message='Chưa đăng nhập.'))
@@ -442,6 +448,12 @@ class Handler(SimpleHTTPRequestHandler):
                 cookie = result.pop("cookie")
                 return self._json(200, result, set_cookie=cookie)
             return self._json(200, result, clear_cookie=True)
+        if path == '/api/netzone-gifts/action':
+            session=STORE.session_from_cookie(self._cookie())
+            if not session:return self._json(401,dict(success=False,message='Chưa đăng nhập.'))
+            import netzone_gifts
+            try:return self._json(200,netzone_gifts.perform(session['username'],self._read_json()))
+            except ValueError as exc:return self._json(400,dict(success=False,message=str(exc),code=getattr(exc,'code','gift_invalid')))
         if path == '/api/netzone-social/action':
             session=STORE.session_from_cookie(self._cookie())
             if not session:return self._json(401,dict(success=False,message='Chưa đăng nhập.'))
@@ -697,6 +709,8 @@ def main() -> None:
     netzone_meta.initialize()
     import netzone_quests
     netzone_quests.initialize()
+    import netzone_gifts
+    netzone_gifts.initialize()
     if args.enable_admin_buff:
         import admin_buff
         key_path = admin_buff.enable(args.admin_key_file)

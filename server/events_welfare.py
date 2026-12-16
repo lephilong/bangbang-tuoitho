@@ -278,6 +278,11 @@ def get_status(username: str) -> dict:
 
 
 def redeem_giftcode(username: str, code: str) -> dict:
+    with storage.connection() as db:
+        deliveries=bool(db.execute("SELECT 1 FROM sqlite_master WHERE name='bb_giftcode_delivery'").fetchone())
+    if deliveries:
+        import netzone_gifts
+        return netzone_gifts.legacy_redeem(username,code)
     clean = re.sub(r"\s+", "", str(code or "")).upper()
     if clean not in GIFTCODES:
         raise ValueError("Mã Giftcode không hợp lệ hoặc đã hết hạn.")
