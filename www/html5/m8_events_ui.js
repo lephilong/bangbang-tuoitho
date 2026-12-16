@@ -1,5 +1,6 @@
 import {element, actionButton, note, numberText, textInput} from './m8_ui_helpers.js';
 import {createNativePanel} from './m81_native_panel.js';
+import {welfareSessionCurrent} from './m830_welfare.js';
 
 async function apiJson(url, options = {}) {
   const response = await fetch(url, {
@@ -35,6 +36,7 @@ export class M8EventsUI {
     this.onClose = onClose;
     this.onStatusChange = onStatusChange;
     this.disposed = false;
+    this.generation=client.generation;this.accountId=client.state?.accountId;this.abort=new AbortController();
     this.busy = false;
     this.spinning = false;
     this.wheelAngle = 0;
@@ -60,22 +62,25 @@ export class M8EventsUI {
     this.load();
   }
 
-  update() {}
+  current(){return welfareSessionCurrent(this);}
+  request(url,options={}){return apiJson(url,{...options,signal:this.abort.signal});}
+  update() {if(!this.current())this.dispose();}
 
   dispose() {
     this.disposed = true;
-    this.host.replaceChildren();
+    this.abort.abort();
+    this.root.remove();
   }
 
   async load() {
     this.busy = true;
     this.render();
     try {
-      this.data = await apiJson('/api/events/status');
+      const data=await this.request('/api/events/status');if(!this.current())return;this.data=data;
       this.restoreConversion();
       this.onStatusChange?.(this.data);
     } catch (err) {
-      this.notice = err.message;
+      if(!this.current())return;this.notice = err.message;
       this.noticeError = true;
     } finally {
       this.busy = false;
@@ -87,19 +92,19 @@ export class M8EventsUI {
   }
 
   async perform(url, payload, after = null) {
-    if (this.busy || this.spinning) return;
+    if (!this.current()||this.busy || this.spinning) return;
     this.busy = true;
     this.notice = '';
     this.render();
     try {
-      const res = await apiJson(url, {method: 'POST', body: JSON.stringify(payload || {})});
-      this.notice = res.message || 'Thành công!';
+      const res = await this.request(url, {method: 'POST', body: JSON.stringify(payload || {})});
+      if(!this.current())return;this.notice = res.message || 'Thành công!';
       this.noticeError = false;
       if (after) await after(res);
-      this.data = await apiJson('/api/events/status');
+      const data=await this.request('/api/events/status');if(!this.current())return;this.data=data;
       this.onStatusChange?.(this.data);
     } catch (err) {
-      this.notice = err.message;
+      if(!this.current())return;this.notice = err.message;
       this.noticeError = true;
     } finally {
       this.busy = false;
@@ -108,15 +113,15 @@ export class M8EventsUI {
   }
 
   async spinWheel() {
-    if (this.busy || this.spinning) return;
+    if (!this.current()||this.busy || this.spinning) return;
     this.spinning = true;
     this.notice = 'Đang quay thưởng…';
     this.noticeError = false;
     this.render();
     try {
-      const res = await apiJson('/api/wheel/spin', {method: 'POST', body: '{}'});
-      const idx = Number(res.slotIndex) || 0;
-      const sliceDeg = 360 / 8;
+      const res = await this.request('/api/wheel/spin', {method: 'POST', body: '{}'});
+      if(!this.current())return;const idx = Number(res.slotIndex) || 0;
+      const sliceDeg = 360 / Math.max(1,this.data?.wheel?.slots?.length||8);
       // Align chosen slice top-center under pointer (0deg = top)
       const targetMod = (360 - (idx * sliceDeg + sliceDeg / 2) + 360) % 360;
       const currentMod = ((this.wheelAngle % 360) + 360) % 360;
@@ -127,13 +132,13 @@ export class M8EventsUI {
         wheelEl.style.transform = `rotate(${this.wheelAngle}deg)`;
       }
       await new Promise(r => setTimeout(r, 1450));
-      if (this.disposed) return;
+      if (!this.current()) return;
       this.notice = res.message || 'Quay thành công!';
       this.noticeError = false;
-      this.data = await apiJson('/api/events/status');
+      const data=await this.request('/api/events/status');if(!this.current())return;this.data=data;
       this.onStatusChange?.(this.data);
     } catch (err) {
-      this.notice = err.message;
+      if(!this.current())return;this.notice = err.message;
       this.noticeError = true;
     } finally {
       this.spinning = false;
@@ -171,13 +176,13 @@ export class M8EventsUI {
   }
 
   render() {
-    if (this.disposed) return;
+    if (!this.current()) return;
     const body = this.buildShell();
 
     const tabs = element('div', null, 'm8-social-tabs');
     for (const [key, label] of TABS) {
       const btn = actionButton(label, () => {
-        if (this.busy || this.spinning) return;
+        if (!this.current()||this.busy || this.spinning) return;
         this.tab = key;
         this.notice = '';
         if (key === 'quests') this.loadQuests();
@@ -211,10 +216,10 @@ export class M8EventsUI {
   }
 
   async loadQuests() {
-    if (this.busy) return;
+    if (!this.current()||this.busy) return;
     this.busy = true;
     this.render();
-    try { this.quests = await apiJson('/api/quests'); }
+    try { const data=await this.request('/api/quests');if(this.current())this.quests=data; }
     catch (err) { this.notice = err.message; this.noticeError = true; }
     finally { this.busy = false; this.render(); }
   }
@@ -238,7 +243,7 @@ export class M8EventsUI {
       card.dataset.questId = q.id;
       const info = element('div', null, 'm8-social-card-info');
       info.append(element('strong', q.title || q.name, 'm8-social-card-title'), element('div', `${q.daily ? 'Hằng ngày' : 'Một lần'} · ${q.progress} · ${q.desc || ''}`, 'm8-social-card-desc'), this.rewardPills(q.rewards));
-      card.append(info, actionButton(q.claimed ? 'Đã nhận' : q.ready ? 'Nhận thưởng' : 'Chưa hoàn thành', () => this.perform('/api/quests/claim', {questId: q.id}, async () => { this.quests = await apiJson('/api/quests'); }), {disabled: this.busy || !q.ready, className: q.ready ? 'primary' : '', testId: `events-quest-${q.id}`}));
+      card.append(info, actionButton(q.claimed ? 'Đã nhận' : q.ready ? 'Nhận thưởng' : 'Chưa hoàn thành', () => this.perform('/api/quests/claim', {questId: q.id}, async () => { this.quests = await this.request('/api/quests'); }), {disabled: this.busy || !q.ready, className: q.ready ? 'primary' : '', testId: `events-quest-${q.id}`}));
       list.append(card);
     }
     host.append(list);
@@ -254,7 +259,7 @@ export class M8EventsUI {
   }
 
   async convert(recipe) {
-    if (this.busy || this.spinning) return;
+    if (!this.current()||this.busy || this.spinning) return;
     try {
       if (!this.pending) {
         const pending = {recipeId: recipe.id, operationId: crypto.randomUUID()};
@@ -267,13 +272,14 @@ export class M8EventsUI {
     }
     this.busy = true; this.notice = ''; this.render();
     try {
-      const result = await apiJson('/api/garage/convert', {method: 'POST', body: JSON.stringify(this.pending)});
-      localStorage.removeItem(this.conversionKey());
+      const result = await this.request('/api/garage/convert', {method: 'POST', body: JSON.stringify(this.pending)});
+      if(!this.current())return;localStorage.removeItem(this.conversionKey());
       this.pending = null; this.confirmRecipe = null;
       this.notice = result.message; this.noticeError = false;
-      this.data = await apiJson('/api/events/status');
+      const data=await this.request('/api/events/status');if(!this.current())return;this.data=data;
       this.onStatusChange?.(this.data);
     } catch (err) {
+      if(!this.current())return;
       if (err.status === 400) {
         localStorage.removeItem(this.conversionKey()); this.pending = null;
       }
@@ -327,7 +333,7 @@ export class M8EventsUI {
       top.append(element('span', g.code, 'm8-social-badge is-once'), element('span', g.title, 'm8-social-card-title'));
       info.append(top, element('div', g.desc, 'm8-social-card-desc'));
       const pills = element('div', null, 'm8-social-rewards');
-      if (g.cash) pills.append(element('span', `+${numberText(g.cash)} Xu`, 'm8-reward-pill is-cash'));
+      if (g.cash) pills.append(element('span', `+${numberText(g.cash)} Xu Vàng`, 'm8-reward-pill is-cash'));
       if (g.gift) pills.append(element('span', `+${numberText(g.gift)} Xu khóa`, 'm8-reward-pill is-gift'));
       if (g.golden) pills.append(element('span', `+${numberText(g.golden)} Xu Bạc`, 'm8-reward-pill is-silver'));
       if (g.thew) pills.append(element('span', `+${numberText(g.thew)} Thể lực`, 'm8-reward-pill is-thew'));
@@ -351,7 +357,7 @@ export class M8EventsUI {
       card.append(element('div', d.label, 'm8-checkin-day'));
       const pills = element('div', null, 'm8-checkin-rewards');
       pills.append(
-        element('span', `+${numberText(d.cash)} Xu`, 'm8-reward-pill is-cash'),
+        element('span', `+${numberText(d.cash)} Xu Vàng`, 'm8-reward-pill is-cash'),
         element('span', `+${numberText(d.golden)} Xu Bạc`, 'm8-reward-pill is-silver'),
         element('span', `+${numberText(d.gift)} Xu khóa`, 'm8-reward-pill is-gift'),
         element('span', `+${numberText(d.thew)} Thể lực`, 'm8-reward-pill is-thew'),
@@ -433,13 +439,13 @@ export class M8EventsUI {
       const d = t.daily;
       const pills = element('div', null, 'm8-social-rewards');
       pills.append(
-        element('span', `Mỗi ngày: +${numberText(d.cash)} Xu`, 'm8-reward-pill is-cash'),
+        element('span', `Mỗi ngày: +${numberText(d.cash)} Xu Vàng`, 'm8-reward-pill is-cash'),
         element('span', `+${numberText(d.gift)} Xu khóa`, 'm8-reward-pill is-gift'),
         element('span', `+${numberText(d.golden)} Xu Bạc`, 'm8-reward-pill is-silver'),
         element('span', `+${numberText(d.thew)} Thể lực`, 'm8-reward-pill is-thew'),
       );
       info.append(pills);
-      const btnText = unlocked ? 'Đã kích hoạt' : t.costCash === 0 ? 'Kích hoạt Miễn Phí' : `Kích hoạt (${numberText(t.costCash)} Xu)`;
+      const btnText = unlocked ? 'Đã kích hoạt' : t.costCash === 0 ? 'Kích hoạt Miễn Phí' : `Kích hoạt (${numberText(t.costCash)} Xu Vàng)`;
       const btn = actionButton(btnText, () => this.perform('/api/vip/activate', {level: t.level}), {
         disabled: this.busy || unlocked,
         className: unlocked ? '' : 'primary',

@@ -1,3 +1,4 @@
+import {TEAM_SIGNALS} from './m829_battle_hud.js';
 import {BattleChat} from './m820_battle_chat.js';
 import {SpriteSurface, rendererPreference, saveRendererPreference} from './sprite_surface.js';
 import {createBattleGeometry} from './battle_geometry.js';
@@ -134,6 +135,7 @@ export class BattleView {
       resolveFrameAsset: asset => this.store.resolveRoboFrameAsset(asset),
       onChat: ({text,channel}) => {this.battleChat.setChannel(channel);this.battleChat.sync(this.client.state,this.client.combat,this.client.generation);return this.battleChat.send(text);},
       onChatChannel: channel => this.battleChat.setChannel(channel),
+      onSignal: kind => {this.battleChat.sync(this.client.state,this.client.combat,this.client.generation);return this.battleChat.send(TEAM_SIGNALS[kind],{channel:'team'});},
       onChatOpen: () => this.input.releaseAll('chat'),
       onCast: slot => this.input.castFromButton(slot),
       onSkillHover: slot => this.input.hoverSkill(slot),
@@ -1201,7 +1203,7 @@ export class BattleView {
         ([30,40].includes(Number(state.mapId))?150:Number(this.prepared.map.raw.iTime)) - (Number(clock) / 1000 - state.startedAt)) : null;
       this.battleChat.sync(this.client.state,state,this.client.generation);
       this.roboHud.update({renderFps:this.fpsMeter.value,chatMessages:this.battleChat.messages,chatConnected:!!this.battleChat.key,state, catalog: this.prepared.catalog, hudCatalog: this.prepared.roboHudCatalog,
-        now, selectedSlot:input.selectedSlot, keyBindings:this.input.inputOptions?.mapping, connected: this.client.state.phase === 'ready', spectator: this.spectator.snapshot(),
+        now, roomId:this.client.state.play.room?.roomId??this.client.state.flow?.roomId, selectedSlot:input.selectedSlot, keyBindings:this.input.inputOptions?.mapping, connected: this.client.state.phase === 'ready', spectator: this.spectator.snapshot(),
         killFeed: this.effects.feed, pingMs: this.client.state.latencyMs,
         practiceMode: practice, remainingSeconds: practice?null:['result','draw'].includes(state.deathRound?.phase)?0:remaining, serverTimeMs:clock, targetScore: practice?null:Number(this.prepared.map.raw.iWinParam),
         mapTitle: pkMapName(state.mapId,room), objectiveText: pkObjectiveText(state.mapId,room),

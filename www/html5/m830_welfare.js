@@ -1,0 +1,2 @@
+export const WELFARE_ROUTES=Object.freeze({btnDailyReward:'checkin',btnGrowthGift:'quests',btnVnLuck:'wheel',btnGambling:'wheel',btnVip:'vip',btnActPrize:'giftcode',btnActCenter:'giftcode',btnConvertItem:'supplies',btnAddCash:'supplies',btnAddGift:'supplies',btnAddGold:'supplies'});
+export function welfareSessionCurrent(view){return !view.disposed&&view.root.isConnected&&view.client.generation===view.generation&&view.client.state?.accountId===view.accountId&&view.client.state?.phase==='ready';}

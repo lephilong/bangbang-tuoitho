@@ -1,3 +1,4 @@
+import {NetzoneBattleHud,TEAM_SIGNALS} from './m829_battle_hud.js';
 import {battleRosterLayout} from './m820_battle_chat.js';
 import {NATIVE_KEYCAPS} from './m81_native_keycaps.js';
 import {cooldownView} from './combat_state.js';
@@ -329,7 +330,7 @@ export class RoboHud {
     this.signals = ['atk', 'bak', 'mst'].map((kind, index) => {
       const labels = ['Tấn công', 'Rút lui', 'Tập hợp'];
       const button = this.button(`m7-signal m7-signal-${kind}`, labels[index], this.root,
-        () => this.onSignal?.(kind));
+        () => this.sendSignal(kind));
       return {kind, button, image: this.image('', button)};
     });
     this.relive = this.make('div', 'm7-relive'); this.relive.hidden = true;
@@ -352,7 +353,7 @@ export class RoboHud {
     this.chatSend = this.button('', 'Gửi tin', this.chatForm); this.chatSend.type = 'submit'; text(this.chatSend, 'Gửi');
     this.chatError=this.make('span','m7-chat-error',this.chatForm);this.chatError.setAttribute('role','status');
     this.listen(this.chatForm,'pointerdown',event=>{event.stopPropagation();this.onChatOpen?.();});
-    this.listen(this.chatForm,'keydown',event=>event.stopPropagation());
+    this.listen(this.chatForm,'keydown',event=>{event.stopPropagation();if(event.key==='Enter'&&event.isComposing)event.preventDefault();});
     this.listen(this.chatForm, 'submit', async event => {
       event.preventDefault(); event.stopPropagation();
       const content = this.chatInput.value.trim(),channel=this.chatChannel.value,revision=this.chatRevision||0;
@@ -375,11 +376,20 @@ export class RoboHud {
     if(this.document.defaultView?.addEventListener)
       this.listen(this.document.defaultView,'blur',()=>this.clearSkillHover());
     this.listen(this.document,'visibilitychange',()=>{if(this.document.hidden)this.clearSkillHover();});
+    this.netzoneHud=new NetzoneBattleHud(this);
   }
 
+  async sendSignal(kind){
+    if(!TEAM_SIGNALS[kind]||!this.onSignal||!this.chatAvailable()||this.signalSending)return false;
+    const attempt={state:this.last.state,revision:this.chatRevision||0};this.signalAttempt=attempt;this.signalSending=true;
+    const current=()=>this.signalAttempt===attempt&&this.last?.state===attempt.state&&(this.chatRevision||0)===attempt.revision;
+    try{const sent=await this.onSignal(kind);if(current()&&sent!==false){this.signalNotice={text:`Đã báo phe ta: ${TEAM_SIGNALS[kind]}`,at:performance.now()};return true;}return false;}
+    catch(error){if(current())this.signalNotice={text:error.message||'Chưa gửi được tín hiệu. Hãy thử lại.',at:performance.now()};return false;}
+    finally{if(this.signalAttempt===attempt){this.signalAttempt=null;this.signalSending=false;}}
+  }
   chatAvailable(){return !!this.onChat&&!!this.last?.connected&&this.last?.chatConnected!==false&&!this.last?.state?.result;}
   openChat(){
-    this.onChatOpen?.();this.chatForm.hidden=false;this.chatToggle.setAttribute('aria-expanded','true');
+    this.netzoneHud?.hide();this.onChatOpen?.();this.chatForm.hidden=false;this.chatToggle.setAttribute('aria-expanded','true');
     const available=this.chatAvailable();this.chatInput.disabled=!available;this.chatSend.disabled=!available||!!this.chatSending;
     this.chatInput.placeholder=available?'Nhập tin nhắn…':'Chat tạm ngắt kết nối';
     text(this.chatError,available?'':'Chat tạm ngắt. Hãy đợi kết nối máy chủ.');
@@ -711,14 +721,15 @@ export class RoboHud {
     this.skillRows.forEach((row, index) => this.updateSkill(this.skills[index], row, connected && !self.dead && !state.result));
     this.updateBuffs(self, catalog, now);
     this.signals.forEach(({kind, button, image}) => {
-      this.bindImage(image, `btn_signal_${kind}`); button.disabled = !this.onSignal || !connected;
+      this.bindImage(image, `btn_signal_${kind}`); button.disabled = !this.onSignal || !connected || !this.chatAvailable() || !!this.signalSending;
       button.title = `${{atk: 'Tấn công', bak: 'Rút lui', mst: 'Tập hợp'}[kind]}${this.onSignal ? '' : ' — tín hiệu chưa được kết nối'}`;
     });
     this.updateFeed(state, catalog, killFeed, now);
     this.updateRelive(state, catalog, self, killFeed, spectator, now);
     this.updateChat(chatMessages);this.chatToggle.disabled=!!state.result;this.chatToggle.setAttribute('aria-expanded',String(!this.chatForm.hidden));
     if(!this.chatForm.hidden){this.chatInput.disabled=!this.chatAvailable();this.chatSend.disabled=!this.chatAvailable()||!!this.chatSending;}
-    text(this.status, options.message || ''); this.status.hidden = !options.message;
+    const notice=this.signalNotice&&now-this.signalNotice.at<2500?this.signalNotice.text:'';text(this.status,options.message||notice);this.status.hidden=!(options.message||notice);
+    this.netzoneHud?.sync();
   }
   updateVitals(self) {
     const hasMP = self.maxMp > 0; this.info.classList.toggle('m7-has-mp', hasMP);
@@ -988,6 +999,7 @@ export class RoboHud {
     this.chatLog.scrollTop=this.chatLog.scrollHeight;
   }
   clear() {
+    this.netzoneHud?.hide();this.signalAttempt=null;this.signalSending=false;this.signalNotice=null;
     this.clearSkillHover();this.chatRevision=(this.chatRevision||0)+1;this.chatInput.value='';text(this.chatError,'');
     this.root.hidden = true; this.last = null; this.rows.forEach(row => this.releaseNode(row.button)); this.rows.clear();
     this.hideAnnouncement(); this.honorHistory = [];
@@ -1021,5 +1033,5 @@ export class RoboHud {
         receivedAt: drawnBuff?.receivedAt, durationMs: drawnBuff?.durationMs,
         expiresAt: drawnBuff?.expiresAt, drawnAt})), missingAssets: [...this.missing]};
   }
-  destroy() { this.rosterResize?.disconnect();this.clear(); this.listeners.forEach(([node, type, fn]) => node.removeEventListener(type, fn)); this.listeners = []; this.root.remove(); }
+  destroy() { this.rosterResize?.disconnect();this.clear();this.netzoneHud?.dispose(); this.listeners.forEach(([node, type, fn]) => node.removeEventListener(type, fn)); this.listeners = []; this.root.remove(); }
 }

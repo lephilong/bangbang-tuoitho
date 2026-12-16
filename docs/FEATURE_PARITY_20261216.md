@@ -1,0 +1,34 @@
+# Đối chiếu tính năng Bang Bang — 16/12/2026
+
+Chuẩn giao diện: Netzone. Bổ sung thao tác và khả năng đọc từ CF4VN.
+Đây là sổ theo dõi triển khai; “có mã” không đồng nghĩa đã giống hoàn toàn.
+
+| Nhóm | Hiện trạng | Cần tiếp tục |
+|---|---|---|
+| Đăng nhập/khôi phục kết nối | Đã có và đã kiểm tra màn hình đăng nhập công khai | Theo dõi lỗi kết nối thực tế |
+| Sảnh/menu, chat riêng | Đã cập nhật Netzone, có API kiểm tra thành viên | Đối chiếu thêm menu theo từng tài khoản |
+| Gara/tank/skin | Đã cập nhật khung, tìm kiếm, xem trước và trang bị | Kiểm thử từng skin trong trận với nguồn tham khảo |
+| Cửa hàng/túi đồ/tinh thể | Có giao dịch máy chủ và xác nhận | Tiếp tục đối chiếu toàn bộ nhánh nâng cấp |
+| Tạo phòng/mật khẩu/ngẫu nhiên/chờ | Đã kiểm tra hai tài khoản và hủy ghép | Kiểm thử nhiều tài khoản đồng thời |
+| Chọn tank/tải trận | Đã cập nhật Netzone, kiểm tra vào trận thật | Theo dõi mạng chậm và nhiều skin |
+| Kết quả PvP | Đã cập nhật bố cục gốc, kiểm tra kết thúc/về sảnh | Trở lại phòng cũ cần thay đổi vòng đời máy chủ |
+| HUD/bảng G/chat/tín hiệu | Đợt hiện tại cập nhật và kiểm tra | Tiếp tục các bản đồ, trạng thái chết/quan sát |
+| Kỹ năng 91 tank và 325 skin | Có catalog/tài nguyên và triển khai trước đó | Chưa xác nhận từng kỹ năng bằng trận trực tiếp cho mọi tank |
+| Giftcode | Có API, chống nhận lặp theo tài khoản | Đối chiếu giao diện gốc và lịch mã mới |
+| Điểm danh 7 ngày | Có API, mốc ngày và giờ Việt Nam | Đối chiếu lịch riêng với nguồn tham khảo |
+| Vòng quay | Có API và xác suất thật theo bảng hiện tại | Bản 23 trứng tank của Netzone chưa được chuyển nguyên bộ |
+| VIP | Có kích hoạt/quà hằng ngày bằng tiền game | Khác bảng phúc lợi máy chủ tham khảo; cần đối chiếu riêng |
+| Tiếp tế/đổi vật phẩm | Có API/biên nhận chống tính phí lặp; đã nối cửa vào | Đối chiếu thêm công thức và tài nguyên hiển thị |
+| Quà trưởng thành | Cửa vào nhiệm vụ hiện có | Chưa có lịch mốc cấp gốc độc lập |
+| Lửa trại | Nút chưa mở | Thiếu luật thời gian, điều kiện, phần thưởng và API |
+| Cửa hàng thần bí | Nút chưa mở | Thiếu lịch làm mới, hàng hóa, hạn mua và API |
+| Nạp tiền | Chưa mở | Cần nhà cung cấp và cấu hình thanh toán thật |
+| Nhiệm vụ/thư/bạn bè | Có module và API | Kiểm thử/đối chiếu từng tác vụ trong đợt tiếp theo |
+| Guild/Lãnh thổ chiến/quân hàm | Có module riêng | Cần kịch bản nhiều tài khoản để đối chiếu đầy đủ |
+| PvE/Boss thế giới/trợ thủ | Có module/tài nguyên và vòng đời riêng | Tiếp tục đối chiếu phần thưởng, giao diện và từng chế độ |
+| Sự kiện theo mùa/nạp tích lũy/ưu đãi | Chưa có bằng chứng hoàn chỉnh | Cần đối chiếu từng lịch/luật; không thay bằng phần thưởng giả |
+
+Ưu tiên tiếp theo: giao diện/luật điểm danh và quà trưởng thành; vòng quay
+23 trứng; cửa hàng thần bí; lửa trại; sau đó các nhánh Guild/PvE/Boss và sự
+kiện theo mùa. Chỉ mở tính năng khi thao tác, xác nhận, phần thưởng và nhận lại
+sau mất kết nối đã kiểm thử. Dữ liệu kiểm thử dùng tài khoản/môi trường riêng.

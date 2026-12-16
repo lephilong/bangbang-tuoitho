@@ -30,7 +30,7 @@ try{
     const response=await fetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({text,channel,roomId:123})});const data=await response.json();
     messages.push(data.message);hud.updateChat(messages);return true;
   }});hud.last={connected:true,chatConnected:true,state:{},now:0};hud.root.hidden=false;hud.root.style.background='linear-gradient(135deg,#143842,#0b1d30)';hud.title.textContent='PvP — Robo';
-  hud.catalog=await (await fetch('./m7_robo_ui_catalog.json')).json();hud.paintModeScore(null,1);hud.clock.textContent='14:59';hud.scoreA.textContent='0';hud.scoreB.textContent='0';hud.target.textContent='50';
+  window.__fixtureHud=hud;hud.onSignal=async kind=>{document.body.dataset.lastSignal=kind;return true;};hud.last.state={sceneId:7,mapId:19,selfObjectId:1,actors:Object.fromEntries(Array.from({length:10},(_,i)=>[i+1,{objectId:i+1,accountId:i+1,camp:i<5?1:2,name:i?'QA '+(i+1):'QA Layout'}])),stats:Object.fromEntries(Array.from({length:10},(_,i)=>[i+1,{stats:[i%3,i,2*i,1]}]))};hud.last.roomId=123456;hud.catalog=await (await fetch('./m7_robo_ui_catalog.json')).json();hud.paintModeScore(null,1);hud.clock.textContent='14:59';hud.scoreA.textContent='0';hud.scoreB.textContent='0';hud.target.textContent='50';
   hud.bindImage(hud.systemBg,'top_right_bg');hud.bindImage(hud.exitImage,'system_exit');hud.bindImage(hud.settingsImage,'system_set');hud.ping.textContent='51ms';
   hud.updateVitals({hp:3666,maxHp:3666,mp:150,maxMp:150,lifeCount:3});
   hud.renderFps.textContent='60 FPS';hud.objectiveText.textContent='Mục tiêu: 50';hud.kda.textContent='0 / 0 / 0';
@@ -45,7 +45,7 @@ try{
   }
   const mini=document.createElement('img');mini.className='m820-fixture-minimap';mini.src=hud.catalog.maps['19'].minimap.url;Object.assign(mini.style,{position:'absolute',left:'0',bottom:'11px',width:'200px',height:'200px'});hud.root.prepend(mini);
   const view=Object.assign(Object.create(BattleView.prototype),{canvas,overlay,context:overlay.getContext('2d'),surface:{resize(){}},roboActive:true,roboCamera:new RoboCamera(),geometry:{width:2400,height:2400},camera:{x:500,y:300,zoom:1},client:{state:{play:{scene:null}}},roboHud:hud,shakeOffset:{x:0,y:0}});
-  view.resize();hud.layoutRosters();new ResizeObserver(()=>{view.resize();hud.layoutRosters();check()}).observe(document.querySelector('#battle-panel'));
+  view.resize();hud.layoutRosters();hud.netzoneHud.sync();new ResizeObserver(()=>{view.resize();hud.layoutRosters();hud.netzoneHud.sync();check()}).observe(document.querySelector('#battle-panel'));
   const p=view.worldPoint(canvas.getBoundingClientRect().left+canvas.getBoundingClientRect().width/2,canvas.getBoundingClientRect().top+canvas.getBoundingClientRect().height/2);
   document.body.dataset.aim=JSON.stringify({point:p,camera:view.camera});
  }else{

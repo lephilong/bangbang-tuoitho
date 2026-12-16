@@ -582,11 +582,12 @@ export class M8UI {
     this.refreshLobbyEventsBadge();
   }
   async refreshLobbyEventsBadge(){
+    const generation=this.client.generation,account=this.state.accountId;
     try{
       const r=await fetch('/api/events/status',{credentials:'same-origin',cache:'no-store'});
       if(!r.ok)return;
       const data=await r.json();
-      if(data?.success)this.syncLobbyEventsBadge(data);
+      if(data?.success&&generation===this.client.generation&&account===this.state.accountId)this.syncLobbyEventsBadge(data);
     }catch(_e){}
   }
   syncLobbyEventsBadge(data){

@@ -556,3 +556,46 @@ authoritative medals, reward paging and twenty browser cases (win, loss, draw,
 rank across five viewports), plus two isolated staging accounts completing the
 native match and returning after settlement. All browser work uses fresh
 headless sessions without controlling the user's desktop or live game session.
+
+
+## Netzone in-battle HUD and welfare connections — 16 December 2026
+
+Build `bb-netzone-battle-20261216s` adds the original GamePlayerScoreFrame
+and the in-battle native chat skin from Netzone. A fresh isolated reference
+session reached the real battle and G score panel. The 500x420 score frame uses
+accepted local S1561 stats, groups own/enemy teams, retains local total-kill
+units, shows missing stats as unknown and displays battle LV only on base maps.
+Hold the native remappable G action, or toggle the accessible score button.
+Releasing the held key, Escape, blur, opening chat/settings, a scene change,
+reconnect or settlement closes the panel. Native key collisions are rejected.
+
+The original skill/HP/MP/score/minimap art and camera/input transforms remain.
+Chat uses the original 456x43 Netzone input at the native bottom anchor, so it
+no longer covers team portraits. Enter opens it; IME composition cannot submit.
+Source animation, actual HP/MP, cooldown, buff and network state stay authoritative.
+Cooldown numbers gain contrast/size, while existing actual FPS, readable vitals
+and self-row contrast follow the accepted CF4VN direction. The objective bar
+reserves the actual score-frame width before allocating FPS/objective/KDA space.
+
+Native Z/X/C bindings and the three original signal buttons now send Tấn công,
+Rút lui and Tập hợp through the authenticated team channel. They preserve the
+selected text-chat channel; a room-chat selection never makes a team signal
+public. Duplicate in-flight sends are blocked, malformed acknowledgements do
+not clear a draft and late replies do not repaint a replaced scene/session.
+
+The supported Đổi vật phẩm entrance is enabled and all three currency plus
+buttons now open Tiếp tế rather than an unrelated quest page. Welfare pages
+bind requests to the current account/generation, cancel disposed requests and
+ignore late acknowledgements. Conversion receipts retain their existing retry
+semantics. Currency labels consistently distinguish Xu Vàng from Xu Bạc.
+No economy rules, reward tables, combat rules or database schema are changed.
+Lửa trại, Cửa hàng thần bí and real-money payment remain unopened until their
+rules and end-to-end implementation exist; unrelated rewards are not substituted.
+
+Validation: Node tests for live stat projection, key remapping/collisions,
+header geometry, private signals, native bitmap hashes and welfare session
+isolation; browser viewport/chat/score tests; real isolated staging PvP and
+welfare transactions. Full-game parity is tracked separately in
+`docs/FEATURE_PARITY_20261216.md`; existing modules are not evidence of complete
+live reference parity. Browser work uses new headless sessions and never
+controls the user's desktop or their production account.

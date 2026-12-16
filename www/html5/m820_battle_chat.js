@@ -42,18 +42,19 @@ export class BattleChat {
       if(this.key&&epoch===this.epoch)this.timer=this.schedule(()=>this.poll(epoch),2000);
     }
   }
-  async send(content){
+  async send(content,{channel=this.channel}={}){
     const text=String(content||'').trim();
     if(!this.key)throw new Error('Chat tạm ngắt. Hãy đợi kết nối máy chủ.');
+    if(!['team','room'].includes(channel))throw new Error('Kênh chat không hợp lệ.');
     if(this.pending)throw new Error('Đang gửi tin nhắn trước.');
     if(!text)return false;
     if(text.length>200)throw new Error('Tin nhắn tối đa 200 ký tự.');
-    const epoch=this.epoch,channel=this.channel,roomId=this.roomId;this.pending=true;
+    const epoch=this.epoch,roomId=this.roomId;this.pending=true;
     try{
       const response=await this.request('/api/chat',{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json'},body:JSON.stringify({channel,roomId,text})});
       const data=await response.json();
       if(epoch!==this.epoch)return false;
-      if(!response.ok||!data.success||!data.message)throw new Error(data.message||'Chưa gửi được tin nhắn. Hãy thử lại.');
+      if(!response.ok||!data.success||!Number.isSafeInteger(data.message?.id)||data.message.id<=0||data.message.channel!==channel||typeof data.message.text!=='string')throw new Error(typeof data.message==='string'?data.message:'Chưa gửi được tin nhắn. Hãy thử lại.');
       this.append([data.message],false);return true;
     }catch(error){if(epoch!==this.epoch)return false;throw error;}
     finally{if(epoch===this.epoch)this.pending=false;}

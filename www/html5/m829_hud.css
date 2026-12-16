@@ -1,0 +1,27 @@
+/* Native Netzone HUD art, plus readable controls observed in CF4VN. All
+   coordinates are logical battle-stage pixels; BattleView owns scaling. */
+.m7-robo-hud[data-pve=false] .m7-map-title{max-width:calc(50% - 180px);height:21px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.m7-robo-hud .m829-match-bar{left:50%;top:auto;bottom:105px;transform:translateX(-50%);width:456px;height:43px;padding:0;border:0;border-radius:0;background:none;display:block;box-sizing:border-box;z-index:12}
+.m829-chat-skin{position:absolute;inset:0;pointer-events:none}
+.m7-robo-hud .m829-match-bar input{position:absolute;left:114px;top:8px;width:231px;height:27px;padding:0 4px 0 10px;border:0;border-radius:0;background:transparent;color:white;font:13px Tahoma,Arial,sans-serif;box-sizing:border-box;outline:none}
+.m7-robo-hud .m829-match-bar input::placeholder{color:#d4f2ff;opacity:.85}
+.m7-robo-hud .m829-match-bar select{appearance:none;position:absolute;left:6px;top:8px;width:100px;height:27px;padding:0 19px 0 16px;border:0;background:transparent;color:#fff;text-shadow:1px 1px 2px #00324c;font:700 11px/26px Tahoma,Arial,sans-serif;text-align:center;box-sizing:border-box}
+.m7-robo-hud .m829-match-bar select option{background:#073653;color:white}
+.m7-robo-hud .m829-match-bar button{position:absolute;left:345px;top:8px;width:30px;height:27px;padding:0;border:0;background-color:transparent;background-size:25px 16px;background-repeat:no-repeat;background-position:center}
+.m7-robo-hud .m829-match-bar .m7-chat-error:not(:empty){position:absolute;left:0;top:46px;width:456px;max-height:36px;overflow:auto;box-sizing:border-box;padding:4px 8px;background:#432217f2;border:1px solid #daac65;border-radius:4px;pointer-events:auto}
+.m7-robo-hud .m829-match-bar input:focus-visible,.m7-robo-hud .m829-match-bar select:focus-visible{outline:2px solid #fff09d;outline-offset:1px}
+.m7-robo-hud .m829-scores-toggle{position:absolute;left:94px;top:98px;padding:3px 7px;border:1px solid #7c9daa;border-radius:3px;background:#123545d9;color:#e5fbff;font:11px/16px Tahoma,Arial,sans-serif}
+.m7-robo-hud .m829-scores-toggle[aria-expanded=true]{background:#176382;color:#fff2a2;border-color:#f1d874}
+.m7-robo-hud .m829-scores-toggle:focus-visible{outline:2px solid #ffe994}
+.m829-scores{position:absolute;left:50%;top:50%;width:500px;height:420px;transform:translate(-50%,-50%);z-index:15;pointer-events:none;font-family:Tahoma,Arial,sans-serif}
+.m829-scores .native-text{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.m829-scores [role=table]{scrollbar-width:thin;scrollbar-color:#b7ccd7 #151c24}
+.m829-score-row{display:grid;grid-template-columns:5fr repeat(5,3fr);height:20px;line-height:20px;font:12px/20px Tahoma,Arial,sans-serif;background:#000;color:#fff}
+.m829-score-row:nth-child(even){background:#151515}
+.m829-score-row>span{overflow:hidden;white-space:nowrap;text-overflow:ellipsis;text-align:center}
+.m829-score-row>span:nth-child(2),.m829-score-row>span:nth-child(3){color:#4dff5e}
+.m829-score-row>span:nth-child(4){color:#fff16a}.m829-score-row>span:nth-child(5){color:#ff8b8b}
+.m829-score-row.is-self{box-shadow:inset 3px 0 #ffdc57}.m829-score-row.is-self>span:first-child{color:#fff17b;font-weight:bold}
+.m7-robo-hud .m829-scores-close{position:absolute;right:13px;top:12px;width:24px;height:24px;border:1px solid #7199ac;border-radius:4px;background:#174051;color:#fff;font:20px/22px Arial,sans-serif;pointer-events:auto}
+.m7-robo-hud .m7-skill-time{font-size:17px;line-height:24px;text-shadow:0 1px 3px #000,1px 0 3px #000,-1px 0 3px #000}
+.m7-robo-hud .m7-hud-status{bottom:112px}

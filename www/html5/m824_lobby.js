@@ -2,6 +2,7 @@ import {M824NativeUI} from './m824_native_ui.js';
 import {selectedPrimaryTank} from './m8_meta_state.js';
 import {assetImage} from './m8_ui_helpers.js';
 import {chatRoomId} from './m818_pvp_presentation.js';
+import {WELFARE_ROUTES} from './m830_welfare.js';
 
 export const M824_CATALOG_SHA256='7a564abdb2d0ed51a42a37c4f96cb5d6b1f7ff86df3ef87cda3a984b2fd2e6b0';
 export async function loadM824LobbyCatalog(){
@@ -48,7 +49,8 @@ export class M824Lobby{
     for(const node of this.root.querySelectorAll('[data-native-id="cvsOverTimeTip"]'))node.hidden=true;
     for(const[id,name]of [['btnQuest','quest'],['btnGambling','gambling']]){const button=this.query(id);if(!button)continue;const movie=document.createElement('iframe');movie.src=`./assets_m824/${name}.html?v=bb-reference-ui-20261216n`;movie.title=name==='quest'?'Nhiệm vụ':'Vòng quay';movie.setAttribute('sandbox','allow-scripts');movie.tabIndex=-1;Object.assign(movie.style,{width:'50px',height:'50px',border:'0',pointerEvents:'none'});movie.onload=()=>this.syncMovies();button.replaceChildren(movie);Object.assign(button._native.description.properties,{width:50,height:50});this.movies.push(movie);}
     // These reference events have no matching server rules yet.
-    for(const[id,label]of [['btnBonfire','Lửa trại'],['btnMysteriousStore','Cửa hàng thần bí'],['btnConvertItem','Đổi vật phẩm'],['btnCharge','Nạp tiền']]){const button=this.query(id);if(button){button.disabled=true;button.title=label+' — Chưa mở';button.setAttribute('aria-label',button.title);}}
+    for(const[id,label]of [['btnBonfire','Lửa trại'],['btnMysteriousStore','Cửa hàng thần bí'],['btnCharge','Nạp tiền']]){const button=this.query(id);if(button){button.disabled=true;button.title=label+' — Chưa mở';button.setAttribute('aria-label',button.title);}}
+    const convert=this.query('btnConvertItem');if(convert){convert.disabled=false;convert.dataset.testid='m830-open-supplies';convert.title='Đổi vật phẩm và tiếp tế';convert.setAttribute('aria-label',convert.title);}
     const tests={btnPvp:'m8-pvp',btnPvE:'m81314-nav-pve',btnSwitch:'m8-switch-tank',btnTank:'m8-nav-garage',btnShop:'m8-nav-shop',btnPackage:'m8-nav-inventory',btnCrystal:'m8-nav-crystals',btnHelper:'m81314-nav-companions',btnWorldBoss:'m30-nav-worldboss',btnSystemSet:'m8-settings',btnBack:'m8-logout'};
     const labels={btnPvp:'Đấu trường PvP',btnPvE:'Phụ bản PvE',btnSwitch:'Đổi tank',btnTank:'Tank',btnShop:'Cửa hàng',btnPackage:'Túi đồ',btnCrystal:'Tinh thể',btnHelper:'Trợ thủ',btnWorldBoss:'Boss Thế Giới',btnSystemSet:'Cài đặt',btnBack:'Đăng xuất',btnAddCash:'Nhận tiếp tế',btnAddGift:'Nhận tiếp tế',btnAddGold:'Nhận tiếp tế'};
     for(const node of this.root.querySelectorAll('button[data-native-id]')){const id=node.dataset.nativeId;if(tests[id])node.dataset.testid=tests[id];if(labels[id]){node.title=labels[id];node.setAttribute('aria-label',labels[id]);}}
@@ -68,16 +70,15 @@ export class M824Lobby{
   }
   syncEvents(data){
     if(!data)return;
-    const entries={imgDailyReward:!!data.checkin?.canClaimToday,imgVnLuck:(data.wheel?.freeLeft||0)>0,imgGrowthGift:(data.giftcodes||[]).some(g=>!g.claimed)};
+    const entries={imgDailyReward:!!data.checkin?.canClaimToday,imgVnLuck:(data.wheel?.freeLeft||0)>0,imgGrowthGift:false};
     for(const[id,visible]of Object.entries(entries)){const node=this.query(id);if(node)node.hidden=!visible;}
   }
   action(id,node){
     const ui=this.ui;
-    const routes={btnSwitch:'garage',btnTank:'garage',btnPvp:'hall',btnPvE:'pve',btnShop:'shop',btnRank:'leaderboard',btnSocial:'leaderboard',btnCorps:'guild',btnCorpsWar:'guildwar',btnWorldBoss:'worldboss',btnQuest:'quests',btnDailyQuest:'quests',btnHandBook:'quests',btnHelper:'companions',btnCrystal:'crystals',btnPackage:'inventory',btnFriend:'friends',btnMilitaryRank:'military',btnCharge:'quests',btnAddCash:'quests',btnAddGift:'quests',btnAddGold:'quests'};
+    if(WELFARE_ROUTES[id]){ui.eventsTab=WELFARE_ROUTES[id];return ui.navigate('events');}
+    const routes={btnSwitch:'garage',btnTank:'garage',btnPvp:'hall',btnPvE:'pve',btnShop:'shop',btnRank:'leaderboard',btnSocial:'leaderboard',btnCorps:'guild',btnCorpsWar:'guildwar',btnWorldBoss:'worldboss',btnQuest:'quests',btnDailyQuest:'quests',btnHandBook:'quests',btnHelper:'companions',btnCrystal:'crystals',btnPackage:'inventory',btnFriend:'friends',btnMilitaryRank:'military'};
     if(routes[id]){if(id==='btnPvp')ui.hallKind='normal';return ui.navigate(routes[id]);}
     if(id==='btnLeague'){ui.hallKind='ranked';return ui.navigate('hall');}
-    const events={btnDailyReward:'checkin',btnGrowthGift:'quests',btnVnLuck:'wheel',btnGambling:'wheel',btnVip:'vip',btnActPrize:'giftcode',btnActCenter:'giftcode'};
-    if(events[id]){ui.eventsTab=events[id];return ui.navigate('events');}
     if(id==='btnSystemSet')return ui.showSettings();
     if(id==='btnBack')return ui.run(()=>ui.client.logout());
   }

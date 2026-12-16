@@ -1,3 +1,4 @@
+@import url('./m829_hud.css?v=bb-netzone-battle-20261216s');
 /* Exact native GamePlayFrame anchors; visual art is original SWF/fileList data. */
 .m7-robo-hud { position:absolute; inset:0; z-index:5; pointer-events:none; overflow:visible;
   color:#fff; font:12px Tahoma,Arial,sans-serif; line-height:normal; user-select:none; text-align:left; }
