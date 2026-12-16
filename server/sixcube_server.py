@@ -496,6 +496,9 @@ def _template_batch(frames: list[bytes], state=None) -> bytes:
         with storage.connection() as db:
             rank_stars = military_rank.stars(db)
             thew_profile = pve_stamina.snapshot(db)
+            if state is not None:
+                import character_progress
+                character_progress.sync(db,state)
         if state is not None:
             state['military_star'] = rank_stars
     if appearance is not None and state is not None:
@@ -660,6 +663,9 @@ def _client_handler(conn: socket.socket, addr) -> None:
             else:
                 import social_quests
                 extra = social_quests.drain_packets(session_state['char_id'])
+                if any(mid==1016 for mid,_ in extra):
+                    import character_progress
+                    character_progress.sync(world_db,session_state)
                 pkts = list(offline_mail.changed_packets(world_db, include_extension=mail_extension)) + extra
                 if pkts:
                     data = b''.join(_frame(mid, body) for mid, body in pkts)

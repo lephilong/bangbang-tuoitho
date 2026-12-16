@@ -214,5 +214,6 @@ def login_payload(mid, body, state):
         import inventory
         with storage.connection() as db:
             struct.pack_into('<H', head, 118, inventory.grocery_capacity(db)-45)
-        return bytes(head) + pstr(state['name']) + pstr(state['char_uuid']) + body[end:]
+        import character_progress
+        return character_progress.login_payload(bytes(head) + pstr(state['name']) + pstr(state['char_uuid']) + body[end:],state)
     return body

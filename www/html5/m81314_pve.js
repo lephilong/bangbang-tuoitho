@@ -434,6 +434,11 @@ export class M81314Pve {
     if (!(city.flags & 8) && previous) return `Cần hoàn thành “${previous.name}” trước.`;
     return 'Điều kiện mở màn chưa được máy chủ xác nhận.';
   }
+  focusQuest(mapId) {
+    const normal=pveNormalMapId(mapId),card=this.cards.find(row=>row.mapId===normal);if(!card||this.pending)return;
+    this.chapter=card.chapter;this.chapterChosen=true;this.difficulty=normal===mapId?0:1;this.selectedMapId=normal;this.dialogOpen=false;
+    this.notice='Nhiệm vụ: '+card.name+(this.difficulty?' (Khó offline)':'');this.render();
+  }
   chooseChapter(chapter) {
     if (this.pending || !Number.isInteger(chapter) || chapter < 1 || chapter > 9) return;
     if (chapter !== this.chapter) { this.hideTip(); this.pointerStation = null; this.dismissedTipMapId = null; }

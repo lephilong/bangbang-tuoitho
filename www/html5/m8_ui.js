@@ -176,6 +176,7 @@ export class M8UI {
     }
     if(this.screen===screen&&!refresh)return;
     const previousScreen=this.screen,modal=outsideModalScreen(screen);
+    if(screen!==this.screen)this.legacyQuests=false;
     if(!modal&&screen!=='room'&&(previousScreen==='room'||this.underlayScreen==='room'))disposeRoomCards(this);
     if(this.pveRoomController&&!modal&&screen!=='room'){
       this.pveRoomController.dispose();this.pveRoomController=null;
@@ -246,7 +247,13 @@ export class M8UI {
           const {M8EventsUI}=await import('./m8_events_ui.js');if(this.screenToken!==token)return;
           this.controller=new M8EventsUI({host:this.content,client:this.client,assets:this.assets,initialTab:this.eventsTab||'giftcode',onClose:()=>this.navigate('lobby'),onStatusChange:data=>this.syncLobbyEventsBadge(data),onNativeEvent:tab=>{this.eventsTab=tab;this.navigate('events',true);}});
         }
-      } else if(screen==='quests'||screen==='friends'){
+      } else if(screen==='quests'&&!this.legacyQuests){
+        const {M833Quests}=await import('./m833_quests.js');if(this.screenToken!==token)return;
+        this.controller=new M833Quests({host:this.content,client:this.client,assets:this.assets,onClose:()=>this.navigate('lobby'),onStageSize:size=>{this.dialogStage=size;this.resize();},onLegacy:()=>{this.legacyQuests=true;this.navigate('quests',true);},onNavigate:async(target,mapId)=>{await this.navigate(['pve','garage','companions','profile'].includes(target)?target:'hall');if(target==='pve')this.controller?.focusQuest?.(mapId);}});
+      } else if(screen==='friends'){
+        const {M833Friends}=await import('./m833_friends.js');if(this.screenToken!==token)return;
+        this.controller=new M833Friends({host:this.content,client:this.client,assets:this.assets,onClose:()=>this.navigate('lobby'),onStageSize:size=>{this.dialogStage=size;this.resize();},onWhisper:async peer=>{await this.navigate('lobby');this.nativeLobby?.choosePeer(peer);},onInvite:async id=>{await this.run(()=>this.client.inviteRoomPlayer(id,1));}});
+      } else if(screen==='quests'){
         const {M8SocialUI}=await import('./m8_social_ui.js');if(this.screenToken!==token)return;
         this.controller=new M8SocialUI({host:this.content,client:this.client,assets:this.assets,mode:screen,onClose:()=>this.navigate('lobby'),onInvite:async id=>{await this.run(()=>this.client.inviteRoomPlayer(id,1));this.navigate('lobby');}});
       } else if(screen==='guildwar'){

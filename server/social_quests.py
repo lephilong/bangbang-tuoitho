@@ -77,6 +77,7 @@ def _vn_day_key() -> str:
 
 def initialize() -> None:
     with storage.connection(write=True) as db:
+        db.execute('CREATE TABLE IF NOT EXISTS bb_relation_blocks(profile_id INTEGER NOT NULL,blocked_id INTEGER NOT NULL,created_at INTEGER NOT NULL,PRIMARY KEY(profile_id,blocked_id))')
         db.execute(
             "CREATE TABLE IF NOT EXISTS bb_quest_claims ("
             "profile_id INTEGER NOT NULL,"
@@ -143,6 +144,8 @@ def _private_peer(profile_id: int, recipient_id: int) -> dict:
     if type(recipient_id) is not int or not 0 < recipient_id <= 0xffffffff or recipient_id == profile_id:
         raise ValueError('Hãy chọn người nhận tin nhắn riêng.')
     with storage.connection() as db:
+        if _blocked(db,profile_id,recipient_id):
+            raise ValueError('Không thể chat riêng giữa hai tài khoản đang chặn nhau.')
         row = db.execute('SELECT c.username,w.state FROM characters c LEFT JOIN worlds w ON w.profile_id=c.profile_id WHERE c.profile_id=?', (recipient_id,)).fetchone()
         if row is None or account_lifecycle.blocked(db, row[0]):
             raise ValueError('Người chơi không tồn tại.')
@@ -153,6 +156,19 @@ def _private_peer(profile_id: int, recipient_id: int) -> dict:
 def _private_scope(profile_id: int, recipient_id: int) -> str:
     a, b = sorted((profile_id, recipient_id))
     return f'private:{a}:{b}'
+
+
+def _blocked(db,first,second):
+    if not db.execute("SELECT 1 FROM sqlite_master WHERE name='bb_relation_blocks'").fetchone():return False
+    return bool(db.execute('SELECT 1 FROM bb_relation_blocks WHERE (profile_id=? AND blocked_id=?) OR (profile_id=? AND blocked_id=?)',(first,second,second,first)).fetchone())
+
+
+def _hidden_peers(profile_id,mutual=False):
+    with storage.connection() as db:
+        if not db.execute("SELECT 1 FROM sqlite_master WHERE name='bb_relation_blocks'").fetchone():return set()
+        rows={r[0] for r in db.execute('SELECT blocked_id FROM bb_relation_blocks WHERE profile_id=?',(profile_id,))}
+        if mutual:rows.update(r[0] for r in db.execute('SELECT profile_id FROM bb_relation_blocks WHERE blocked_id=?',(profile_id,)))
+        return rows
 
 
 def post_chat(profile_id: int, sender_name: str, channel: str, text: str, room_id: int | None = None, *, recipient_id: int | None = None) -> dict:
@@ -195,6 +211,8 @@ def get_chat(channel: str = "world", room_id: int | None = None, since: int = 0,
     with _chat_lock:
         msgs = [m for m in _chat_channels.get(key, ()) if m["id"] > since]
         last_id = msgs[-1]["id"] if msgs else since
+    hidden=_hidden_peers(profile_id,channel=='private')
+    if hidden:msgs=[m for m in msgs if m['senderId'] not in hidden and (channel!='private' or m.get('recipientId') not in hidden)]
     return {"success": True, "messages": msgs[-50:], "lastId": last_id,
             **({'selfId': profile_id} if channel == 'private' else {})}
 
@@ -370,7 +388,7 @@ def search_players(username: str, query: str = "") -> dict:
         }
         rows = db.execute(
             "SELECT c.profile_id, c.username, w.state FROM characters c "
-            "JOIN worlds w ON w.profile_id=c.profile_id ORDER BY c.profile_id DESC LIMIT 100"
+            "JOIN worlds w ON w.profile_id=c.profile_id ORDER BY c.profile_id DESC"
         ).fetchall()
         results = []
         for pid, uname, wstate in rows:
@@ -389,7 +407,7 @@ def search_players(username: str, query: str = "") -> dict:
             })
             if len(results) >= 25:
                 break
-    return {"success": True, "players": results}
+    return {"success": True, "players": results, "profileId": ident}
 
 
 def add_friend(username: str, friend_id: int) -> dict:
@@ -401,6 +419,7 @@ def add_friend(username: str, friend_id: int) -> dict:
         row = db.execute("SELECT username FROM characters WHERE profile_id=?", (fid,)).fetchone()
         if not row or account_lifecycle.blocked(db, row[0]):
             raise ValueError("Người chơi không tồn tại.")
+        if _blocked(db,ident,fid):raise ValueError('Bỏ chặn trước khi thêm bạn.')
         db.execute("INSERT OR IGNORE INTO bb_friends VALUES (?,?,?)", (ident, fid, int(time.time())))
     return {"success": True, "message": "Đã thêm vào danh sách bạn bè."}
 

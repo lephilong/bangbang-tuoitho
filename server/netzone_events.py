@@ -47,6 +47,9 @@ def catalog():
         value['items'].update(extra['items'])
         value['eggInfo'].update(extra['eggInfo'])
         value['displayNames'].update(extra.get('displayNames', {}))
+    quest_path=Path(__file__).with_name('netzone_quests_catalog.json')
+    if quest_path.is_file():
+        extra=json.loads(quest_path.read_text(encoding='utf-8'));value['items'].update(extra['items'])
     return value
 
 
@@ -126,10 +129,10 @@ def _growth_rewards(q):
 
 
 def _growth_progress(db, state, bags):
-    import boosters
+    import boosters,character_progress
     tanks = [json.loads(r[0]) for r in db.execute('SELECT data FROM garage WHERE profile_id=?', (storage.profile_id(),))]
     pets = [p for p in bags.get('5', []) if p.get('count', 0) > 0 and (not p.get('life_time') or p['life_time'] > time.time())]
-    return {'character': int(state['level']),
+    return {'character': character_progress.snapshot(db,state)['level'],
             'tank': max((int(t.get('level', 1)) for t in tanks if not t.get('cont_type')), default=0),
             'pet_level': max((int(p['level']) for p in pets), default=0),
             'pet_power': max((boosters.attributes(p)['score'] for p in pets), default=0)}

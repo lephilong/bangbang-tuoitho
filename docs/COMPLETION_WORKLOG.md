@@ -9,7 +9,7 @@ Chuẩn: giao diện và hành vi quan sát trực tiếp tại Netzone; bảng 
 | Lửa trại, cửa hàng thần bí, điểm danh tháng | M832 đã phát hành; HTTP 376 file và màn hình đăng nhập công khai đã qua |
 | VIP/đặc quyền, đổi vật phẩm | M832 đã phát hành; HTTP 376 file và màn hình đăng nhập công khai đã qua |
 | Quà/túi/mở hộp và toàn bộ trứng tank | M832: đã có consumer cho 91 loại tank; kiểm tra template thật |
-| Giftcode/nhiệm vụ/thư/bạn bè/menu vào sự kiện | Đang đối chiếu MainQuestesFrame và các nhánh PvE/xếp hạng Netzone |
+| Giftcode/nhiệm vụ/thư/bạn bè/menu vào sự kiện | M833/v1 đã phát hành và kiểm tra 54 file HTTP + đăng nhập. 156 nhiệm vụ và bạn bè/chặn hoạt động; giftcode/thư đang đối chiếu M834 |
 | Guild/quân hàm/lãnh thổ và quyền nhiều tài khoản | Chờ kiểm tra và sửa các nhánh còn thiếu |
 | PvE/Boss/trợ thủ/nâng cấp và phần thưởng | Chờ kiểm tra và sửa các nhánh còn thiếu |
 | PvP/lobby/rematch/quan sát/tái kết nối | Chờ kiểm tra và sửa vòng đời còn thiếu |
