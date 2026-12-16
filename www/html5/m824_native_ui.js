@@ -2,14 +2,14 @@
 // Runtime assets are local; actions are supplied by our existing game client.
 const M=url=>url,K=css=>css,Qi=e=>`${Number(e)||0}px`,qe=e=>e&&typeof e==='object'?undefined:e,gn=(tag,classes)=>Object.assign(document.createElement(tag),{className:classes});
 export class M824NativeUI {
-        constructor(e, t, i = () => {}) {
+        constructor(e, t, i = () => {}, options = {}) {
             Object.assign(this, {
                 host: e,
                 catalog: t,
-                onAction: i
+                onAction: i, fixedLayout: !!options.fixed
             }), this.nodes = new Map, this.unsupported = new Map, this.images = new Map, this.logicalImages = new Set(t.logicalImages || []), this.channel = 2, this.chat = [], this.state = null;
             for (let [a, s] of Object.entries(t.bitmaps)) this.images.set(a, s);
-            this.root = this.component("Game360MainFrame"), e.replaceChildren(this.root), this.root.style.inset = "0", this.root.style.width = "100%", this.root.style.height = "100%", this.resizeObserver = new ResizeObserver(() => this.layout()), this.resizeObserver.observe(e), this.layout()
+            this.root = this.component(options.component || "Game360MainFrame"), e.replaceChildren(this.root), this.root.style.inset = "0", this.root.style.width = "100%", this.root.style.height = "100%", this.resizeObserver = new ResizeObserver(() => this.layout()), this.resizeObserver.observe(e), this.layout()
         }
         image(e) {
             if (typeof e == "string" && /\.(png|jpe?g|webp)$/i.test(e)) {
@@ -178,6 +178,7 @@ export class M824NativeUI {
             return p
         }
         layout() {
+            if(this.disposed)return;
             this.layoutFrame || (this.layoutFrame = requestAnimationFrame(() => {
                 this.layoutFrame = 0, this.layoutNow()
             }))
@@ -260,7 +261,7 @@ export class M824NativeUI {
                     (d.scaleX != null || d.scaleY != null) && D.push(`scale(${d.scaleX??1},${d.scaleY??1})`), r.style.transform = D.join(" "), r.style.transformOrigin = "0 0";
                     for (let F of r.children) s(F, f, b, m === "VBox" || m === "HBox" || !!r._native.flowLayout)
                 },
-                n = e ? Math.min(1.125, this.host.clientWidth / 1e3, this.host.clientHeight / 600) : this.scale || 1;
+                n = this.fixedLayout ? 1 : e ? Math.min(1.125, this.host.clientWidth / 1e3, this.host.clientHeight / 600) : this.scale || 1;
             this.scale = n, e && s(this.root, this.host.clientWidth / n, this.host.clientHeight / n);
             for (let [r, o] of t) s(r, o.width, o.height);
             this.root.style.transform = `scale(${n})`, this.afterLayout?.()
@@ -270,6 +271,7 @@ export class M824NativeUI {
                 this.detachedRoots.delete(e), e.remove()
             }
         }
+        dispose(){this.disposed=true;this.resizeObserver.disconnect();cancelAnimationFrame(this.layoutFrame);this.root.remove();}
         bindText(e, t) {
             let i = this.nodes.get(e);
             i && (i.textContent = String(t ?? ""))

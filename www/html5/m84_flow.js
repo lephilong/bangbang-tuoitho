@@ -1,7 +1,10 @@
 import {showRoomAccess} from './m817_room_access_ui.js';
 import {chatRoomId} from './m818_pvp_presentation.js';
+import {createNetzoneRandomCard} from './m826_room_ui.js';
+import {ROOM_ART} from './m826_room_art.js';
+import {roomLaunchReadiness,launchWaitingRoom} from './m826_room_state.js';
 import {buildRankedPanel} from './m813_ranked.js';
-import {element,assetImage,textInput,setText} from './m8_ui_helpers.js';
+import {element,assetImage,textInput,setText,actionButton} from './m8_ui_helpers.js';
 import {createNativePanel} from './m81_native_panel.js';
 import {isBattleMap as isPKMap,isBattleMode as isPKMode,battleMapName as pkMapName} from './m810_modes.js';
 import {ROOM_SIDEBAR_PLAYER_LAYOUT as SIDEBAR,roomOrnamentRect,roomNamePresentation,styleRoomPlayerName} from './m81330_room_layout.js';
@@ -51,7 +54,9 @@ function createChat(ui,isRoom,{lobby=false,selection=false,postmatch=false}={}){
   if(lobby){root.classList.add('m814-lobby-chat');root.style.removeProperty('top');root.style.removeProperty('left');root.style.height='160px';}
   root.setAttribute('aria-label','Khung chat');root.append(selection?at(assetImage(ui.assets.get('selection.chatExpanded'),''),0,0,557,129):art(ui,'chatBk',0,-4,null,154));
   const channels=[['world','Tổng'],['room','Room'],['team','Team'],['guild','Guild']];
-  let activeChannel=isRoom?'room':'world',lastId=0,disposed=false;
+  let activeChannel=isRoom?'room':'world',lastId=0,disposed=false,revision=0,polling=null;
+  const seen=new Set(),account=ui.state.accountId,generation=ui.client.generation,roomAtOpen=chatRoomId(ui.state);
+  const current=()=>!disposed&&root.isConnected&&generation===ui.client.generation&&account===ui.state.accountId&&roomAtOpen===chatRoomId(ui.state);
   const tabNodes=[];
   const log=at(element('div',null,'m84-chat-log m8-chat-live-log'),selection?8:30,selection?8:26,selection?527:398,selection?78:lobby?110:116);log.setAttribute('role','log');
   const chLabel=label(isRoom?'Room':'Thế giới',31,10,70,19,'m84-chat-channel');
@@ -66,7 +71,7 @@ function createChat(ui,isRoom,{lobby=false,selection=false,postmatch=false}={}){
   };
   if(!selection)channels.forEach(([key,text],i)=>{
     const tab=button(ui,key===activeChannel?'chat_channel_select':'chat_channel_item',text,()=>{
-      activeChannel=key;lastId=0;log.replaceChildren();syncTabs();poll();
+      activeChannel=key;lastId=0;revision++;seen.clear();log.replaceChildren();syncTabs();poll();
     },31+i*71,1,{testId:`m8-chat-tab-${key}`});
     tab.append(label(text,0,1,69,24,'m84-chat-tab-label'));tabNodes.push({key,node:tab,title:text});root.append(tab);
   });
@@ -88,6 +93,8 @@ function createChat(ui,isRoom,{lobby=false,selection=false,postmatch=false}={}){
   if(selection){at(input,0,0,465,27);sendBtn.textContent='';sendBtn.setAttribute('aria-label','Gửi');sendBtn.append(assetImage(ui.assets.get('selection.send'),''));}
   inputWrap.append(input,sendBtn);root.append(inputWrap);
   const appendMsg=m=>{
+    if(!Number.isSafeInteger(m?.id)||seen.has(m.id)||m.channel!==activeChannel||typeof m.sender!=='string'||typeof m.text!=='string')return;
+    seen.add(m.id);while(seen.size>512)seen.delete(seen.values().next().value);
     const line=element('div',null,'m8-chat-line');
     const tag=element('span',`[${m.channel==='room'?'Room':m.channel==='team'?'Team':m.channel==='guild'?'Guild':'Tổng'}] `,'m8-chat-tag');
     const who=element('strong',`${m.sender}: `,'m8-chat-sender');
@@ -97,32 +104,36 @@ function createChat(ui,isRoom,{lobby=false,selection=false,postmatch=false}={}){
     log.scrollTop=log.scrollHeight;
   };
   const poll=async()=>{
-    if(disposed||!root.isConnected||root.hidden||root.inert)return;
+    if(!current()||root.hidden||root.inert||polling===revision)return;
+    const ticket=revision;polling=ticket;
     try{
       const roomId=chatRoomId(ui.state)||'';
       const r=await fetch(`/api/chat?channel=${encodeURIComponent(activeChannel)}&roomId=${encodeURIComponent(roomId)}&since=${lastId}`,{credentials:'same-origin',cache:'no-store'});
       if(!r.ok)return;
       const d=await r.json();
-      if(disposed||!root.isConnected)return;
+      if(!current()||ticket!==revision)return;
       for(const m of d.messages||[])appendMsg(m);
       if(d.lastId>lastId)lastId=d.lastId;
-    }catch{}
+    }catch{}finally{if(polling===ticket)polling=null;}
   };
   inputWrap.onsubmit=async e=>{
     e.preventDefault();
-    const txt=input.value.trim();if(!txt||sendBtn.disabled||disposed||!root.isConnected)return;
+    const txt=input.value.trim();if(!txt||sendBtn.disabled||!current())return;
+    const ticket=revision;
     sendBtn.disabled=true;
     try{
       const roomId=chatRoomId(ui.state);
       const r=await fetch('/api/chat',{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json'},body:JSON.stringify({channel:activeChannel,roomId,text:txt})});
       const d=await r.json();
-      if(disposed||!root.isConnected)return;
-      if(d.success&&d.message){appendMsg(d.message);lastId=Math.max(lastId,d.message.id);if(input.value.trim()===txt)input.value='';}
-    }catch{}finally{if(!disposed&&root.isConnected)sendBtn.disabled=false;}
+      if(!current()||ticket!==revision)return;
+      if(!r.ok||!d.success)throw new Error(d.message||'Chưa gửi được tin nhắn.');
+      if(d.message){appendMsg(d.message);if(input.value.trim()===txt)input.value='';}
+    }catch(error){if(current()&&ticket===revision){input.setCustomValidity(error.message||'Chưa gửi được tin nhắn.');input.reportValidity();}}finally{if(!disposed&&root.isConnected)sendBtn.disabled=false;}
   };
+  input.oninput=()=>input.setCustomValidity('');
   syncTabs();setTimeout(poll,150);
   const timer=setInterval(()=>{if(!root.isConnected){disposed=true;clearInterval(timer);return;}poll();},2000);
-  root.disposeChat=()=>{disposed=true;clearInterval(timer);};
+  root.disposeChat=()=>{disposed=true;revision++;clearInterval(timer);};
   if(lobby){const welcome=element('div','Chào mừng đến Bang Bang — chúc bạn chơi vui!','m814-chat-welcome');log.append(welcome);}
   return root;
 }
@@ -246,10 +257,11 @@ export function updateNativeHall(ui){
 export function showFindRoom(ui){return showRoomAccess(ui);}
 function createRoomCard(ui,person,slot,camp,selfCamp,seat=null){
   const managed=sharedWaitingRoom(ui.state),random=managed?.kind==='random',host=managed?.owner_id===ui.state.accountId,mutations=[];
+  if(random)return createNetzoneRandomCard(ui,person,slot,host,seat);
   const root=at(element('article',null,'m84-room-card'),NATIVE_ROOM_LAYOUT.columns[slot],NATIVE_ROOM_LAYOUT.rows[camp-1],158,random?318:159);
   root.dataset.camp=String(camp);root.dataset.slot=String(slot);root.dataset.accountId=person?String(person.accountId):'';
   if(seat){root.dataset.serverSlot=String(seat.slot);root.dataset.kind=seat.kind;}
-  root.append(art(ui,camp===selfCamp?'pvp5v5_playerbox_blueteam':'pvp5v5_playerbox_redteam'),art(ui,'pvp5v5_playerbox'));
+  root.append(art(ui,camp===1?'pvp5v5_playerbox_blueteam':'pvp5v5_playerbox_redteam'),art(ui,'pvp5v5_playerbox'));
   if(random){root.classList.add('m817-random-card');for(const frame of root.children)frame.style.height='318px';}
   if(!person){
     const a=get(ui,'avatar_card_waitplayer_t');root.append(art(ui,'avatar_card_waitplayer_t',(158-a.width)/2,((random?318:159)-a.height)/2));root.setAttribute('aria-label',`Phe ${camp} · Vị trí trống`);
@@ -299,43 +311,50 @@ function createRoomCard(ui,person,slot,camp,selfCamp,seat=null){
   }
   if(seat?.kind==='bot')root.append(label(botAIName(managed.bot_ai_camps[String(camp)]),9,137,83,18,'m81337-room-bot-label'));
   const ping=label('',95,random?296:137,58,18,'m84-room-ping');root.append(ping);
-  return {root,person,portrait,ready,owner,ping,own,master,mutations};
+  return {root,person,portrait,ready,owner,ping,own,master,mutations,dispose(){portrait?.dispose?.();}};
 }
+export function disposeRoomCards(ui){for(const card of ui.nativeRoomCards?.values()||[])card.dispose?.();ui.nativeRoomCards?.clear();}
 export function buildNativeRoom(ui){
+  disposeRoomCards(ui);
   ui.roomKey='';ui.nativeRoomCards=new Map();ui.content.append(ui.art('room.background',0,0));
   ui.roomClose=ui.imageButton('public.close','Rời phòng',()=>ui.run(()=>ui.client.leaveRoom()),978,15,{width:24,height:24,testId:'m81-room-close'});ui.content.append(ui.roomClose);
   ui.roomTitle=label('',425,22,168,24,'m84-room-title');ui.roomId=label('',103,55,76,22);
+  ui.roomId=at(actionButton('',async()=>{try{await navigator.clipboard.writeText(String(ui.state.multiplayer?.room?.code||ui.state.play.room?.roomId||''));ui.roomId.title='Đã sao chép mã phòng';}catch{ui.roomId.title='Mã phòng: '+ui.roomId.textContent;}},{testId:'room-copy-code',className:'m826-room-code',title:'Sao chép mã phòng'}),103,55,90,22);
   ui.content.append(ui.roomTitle,art(ui,'title_teamnumber_t',35,54),art(ui,'label40x20',92,53),ui.roomId);
   ui.roomPassword=button(ui,'button_2_blue','Mật khẩu phòng',()=>showRoomAccess(ui,{edit:true}),545,49,{testId:'room-password'});ui.roomPassword.append(label('Mật mã',0,2,96,24,'m84-flow-centered'));ui.content.append(ui.roomPassword);
   ui.roomPolicies=createRoomPolicies(ui);ui.roomCount=label('',197,55,220,22,'m81337-room-count');
   ui.content.append(ui.roomPolicies.root,ui.roomCount);
   ui.roomCards=at(element('section',null,'m84-room-roster'),0,0,808,399);ui.roomCards.setAttribute('aria-label','Đội hình hai phe');ui.content.append(ui.roomCards);
-  ui.roomMap=at(assetImage(ui.assets.m3.maps[String(ui.state?.flow?.mapId)]?.preview,mapName(ui.state?.flow?.mapId)),509,433,168,100);ui.content.append(ui.roomMap,art(ui,'startgame_background_t',498,424));
-  ui.randomMap=label('BẢN ĐỒ NGẪU NHIÊN',509,433,168,100,'m817-random-map');ui.content.append(ui.randomMap);
+  ui.roomMap=at(assetImage(ui.assets.m3.maps[String(ui.state?.flow?.mapId)]?.preview,mapName(ui.state?.flow?.mapId)),509,433,168,100);ui.roomMapFrame=art(ui,'startgame_background_t',498,424);ui.content.append(ui.roomMapFrame,ui.roomMap);
+  ui.randomMap=at(assetImage(ROOM_ART.map,'Bản đồ ngẫu nhiên','m826-random-map'),509,433,168,100);ui.content.append(ui.randomMap);
   ui.randomCancel=button(ui,'stoppair_button_t','Hủy ghép ngẫu nhiên',()=>ui.run(()=>ui.client.cancelRandomRoom()),688,440,{testId:'room-random-cancel'});ui.content.append(ui.randomCancel);
   ui.randomStatus=label('',485,404,306,24,'m817-random-status');ui.content.append(ui.randomStatus);
   ui.readyButton=button(ui,'ready_button_t','Sẵn sàng',()=>ui.run(()=>{const self=ui.state.flow.roster.find(c=>c.accountId===ui.state.accountId);return ui.client.setReady(!self?.ready);}),688,440,{testId:'m8-ready'});
-  ui.startButton=button(ui,'startgame_button_t','Vào game',()=>ui.run(()=>sharedWaitingRoom(ui.state)?.kind==='random'?ui.client.queueRandomRoom():ui.client.startMatch()),688,440,{testId:'m8-start'});
+  ui.startButton=button(ui,'startgame_button_t','Vào game',()=>ui.run(()=>launchWaitingRoom(ui)),688,440,{testId:'m8-start'});
   ui.ownerCancel=button(ui,'button_2_s_blue','Hủy sẵn sàng',()=>ui.run(()=>ui.client.setReady(false)),496,405,{testId:'m81-owner-cancel-ready'});
   ui.ownerCancel.append(label('Hủy sẵn sàng',0,2,86,22,'m84-cancel-label'));
   ui.changeCamp=button(ui,'button_2_blue','Đổi phe',()=>ui.run(()=>ui.client.changeRoomCamp()),595,404,{icon:'b2_changeteam_t',testId:'m82-change-camp'});
   ui.roomSidebar=createSidebar(ui);ui.content.append(ui.readyButton,ui.startButton,ui.ownerCancel,ui.changeCamp,createChat(ui,true),ui.roomSidebar.root);
+  ui.roomLaunchHint=label('',495,538,296,18,'m826-launch-hint');ui.roomLaunchHint.setAttribute('role','status');ui.content.append(ui.roomLaunchHint);
 }
 export function updateNativeRoom(ui){
   const s=ui.state,managed=sharedWaitingRoom(s),roster=managed?managed.seats.map(row=>roomPerson(s,row)).filter(Boolean):s.flow.roster;
   const self=roster.find(c=>c.accountId===s.accountId),selfCamp=self?.camp||1;
   const busy=!!s.play.busy||s.phase!=='ready',owner=(managed?.owner_id||s.flow.creatorAccountId)===s.accountId;
   const random=managed?.kind==='random',matching=!!managed?.matching;
+  const readiness=roomLaunchReadiness(managed);
+  setText(ui.roomLaunchHint,readiness.reason);
   setText(ui.roomTitle,random?'Bản đồ ngẫu nhiên':mapName(s.flow.mapId));setText(ui.roomId,String(s.play.room?.roomId||s.flow.roomId||''));
   ui.roomPolicies?.update();ui.randomMap.hidden=!random;ui.roomMap.hidden=random;ui.randomStatus.hidden=!random;ui.randomCancel.hidden=!random||!matching||!owner;ui.randomCancel.disabled=busy;
   setText(ui.randomStatus,matching?'Đang tìm đội đối thủ cùng số người…':'Đội ngẫu nhiên · tối đa 5 người');
   ui.roomPassword.hidden=!managed;ui.roomPassword.disabled=busy||!owner||matching;ui.roomPassword.style.left=(random?650:545)+'px';
-  ui.roomPassword.setAttribute('aria-label',managed?.locked?'Đổi hoặc bỏ mật khẩu phòng':'Đặt mật khẩu phòng');ui.roomPassword.lastChild.textContent=managed?.locked?'🔒 Mật mã':'Mật mã';setText(ui.roomCount,managed?(random?`${managed.human_count}/5 người`:`${managed.human_count} người · ${managed.bot_count} bot`):'');
+  ui.roomPassword.setAttribute('aria-label',managed?.locked?'Đổi hoặc bỏ mật khẩu phòng':'Đặt mật khẩu phòng');ui.roomPassword.lastChild.textContent=managed?.locked?'🔒 Mật mã':'Mật mã';setText(ui.roomCount,managed?`Sẵn sàng ${readiness.ready}/${readiness.total} · ${managed.human_count} người${random?' / 5':` · ${managed.bot_count} bot`}`:'');
+  ui.roomMapFrame.src=random?ROOM_ART.frame.url:get(ui,'startgame_background_t').url;
   ui.roomSidebar?.update();ui.changeCamp.hidden=random;ui.changeCamp.disabled=busy||!isPKMap(s.flow.mapId);
   const preview=ui.assets.m3.maps[String(s.flow.mapId)]?.preview;
   if(preview&&ui.roomMap.getAttribute('src')!==preview.url)ui.roomMap.src=preview.url;
   ui.roomMap.alt=mapName(s.flow.mapId);
-  for(const [key,card] of ui.nativeRoomCards){if(random&&key.startsWith('2:')){card.root.remove();ui.nativeRoomCards.delete(key);}}
+  for(const [key,card] of ui.nativeRoomCards){if(random&&key.startsWith('2:')){card.dispose?.();card.root.remove();ui.nativeRoomCards.delete(key);}}
   for(const camp of (random?[1]:[1,2]))for(let slot=0;slot<5;slot++){
     const seat=managed?.seats.find(row=>row.slot===(camp-1)*5+slot);
     const person=managed?roomPerson(s,seat):roster.filter(c=>c.camp===camp)[slot],key=camp+':'+slot;
@@ -346,19 +365,20 @@ export function updateNativeRoom(ui){
     let card=ui.nativeRoomCards.get(key);
     if(!card||card.appearance!==appearance){
       const next=createRoomCard(ui,person,slot,camp,selfCamp,seat);next.appearance=appearance;
-      if(card)card.root.replaceWith(next.root);else ui.roomCards.append(next.root);
+      if(card){card.dispose?.();card.root.replaceWith(next.root);}else ui.roomCards.append(next.root);
       ui.nativeRoomCards.set(key,next);card=next;
     }
     if(person){card.ready.hidden=card.master||!person.ready;card.owner.hidden=!card.master;
       card.ping.hidden=!card.own||!Number.isFinite(s.latencyMs);setText(card.ping,card.ping.hidden?'':`${s.latencyMs}ms`);}
+    card.updateState?.();
     for(const control of card.mutations||[])control.disabled=busy||matching;
   }
   ui.roomCards.dataset.camp=String(selfCamp);
   const ready=get(ui,self?.ready?'cancelready_button_t':'ready_button_t');ui.readyButton.firstChild.src=ready.url;
   ui.readyButton.setAttribute('aria-label',self?.ready?'Hủy sẵn sàng':'Sẵn sàng');
-  ui.readyButton.hidden=matching||owner&&!!self?.ready;ui.startButton.hidden=matching||!owner||!self?.ready;
-  ui.ownerCancel.hidden=random||!owner||!self?.ready;ui.ownerCancel.disabled=busy;
-  ui.roomClose.disabled=busy;ui.readyButton.disabled=busy;ui.startButton.disabled=busy||!self?.ready||!owner||!!managed&&(random?!managed.seats.filter(row=>row.kind==='human').every(row=>row.ready&&row.connected):!roomCanStart(managed));
+  ui.readyButton.hidden=matching||owner;ui.startButton.hidden=matching||!owner;
+  ui.ownerCancel.hidden=true;
+  ui.roomClose.disabled=busy;ui.readyButton.disabled=busy;ui.startButton.disabled=busy||!owner||!readiness.canStart;
   ui.startButton.setAttribute('aria-label',random?'Ghép đối thủ ngẫu nhiên':'Vào game');
-  ui.startButton.title=random?'Tìm đội cùng số người và chọn bản đồ ngẫu nhiên':managed&&!roomCanStart(managed)?'Mỗi phe cần có người hoặc bot; mọi người chơi cần sẵn sàng.':'Bắt đầu chọn tank';
+  ui.startButton.title=readiness.reason;
 }
