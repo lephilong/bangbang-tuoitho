@@ -39,6 +39,7 @@ import {drawWorldBossHud} from './m81330_worldboss_hud.js';
 import {fitNativeViewport,clientToStage} from './m814_viewport.js';
 import {nativeSequenceAdditive} from './m81332_visual_fixes.js';
 import {nativeBuffVisualStart} from './m823_skill_buff.js';
+import {RenderFrameRate} from './m824_runtime_metrics.js';
 
 const $ = id => document.getElementById(id);
 const clamp = (value, low, high) => Math.max(low, Math.min(high, value));
@@ -106,7 +107,7 @@ export class BattleView {
         this.shake.trigger(type, owner, this.client.combat?.selfObjectId, now);
       });
     this.sceneItems = new SceneItemRenderer(store, resource => resourceSequence(store, resource));
-    this.frameTimes = []; this.drawTimes = []; this.frames = 0; this.lastFrameAt = null;
+    this.frameTimes = []; this.drawTimes = []; this.frames = 0; this.lastFrameAt = null;this.fpsMeter=new RenderFrameRate();
     this.lastHudAt = 0; this.resultSeen = null; this.error = null; this.animationStart = 0;
     this.positions = new Map(); this.buffFirstSeen = new Map(); this.bodyTimelines = new Map(); this.metrics = {};
     this.nativeBodies = new Map(); this.skillNames = null;
@@ -343,7 +344,7 @@ export class BattleView {
       this.roboCamera.reset(); this.roboWorld.clear(); this.roboHud.clear(); this.roboInputLife = null;
       this.audio.stopAll(); this.shake.reset(); this.linkFrames.clear();
       this.drawnResources.clear();
-      this.frameTimes = []; this.drawTimes = []; this.frames = 0; this.lastFrameAt = null;
+      this.frameTimes = []; this.drawTimes = []; this.frames = 0; this.lastFrameAt = null;this.fpsMeter.reset();
     }
     // Freeze the final rendered battlefield behind the native honors. A real
     // resize still renders once at the finished timestamp. S1708 redelivery
@@ -490,6 +491,7 @@ export class BattleView {
       } finally {
         if (this.roboActive) this.store.endRoboHudFrame();
       }
+      this.fpsMeter.sample(now);
       if (this.lastFrameAt != null && now - this.lastFrameAt < 1000) this.frameTimes.push(now - this.lastFrameAt);
       this.lastFrameAt = now; this.frames += 1; this.drawTimes.push(performance.now() - begun);
       if (this.frameTimes.length > 1200) this.frameTimes.shift();
@@ -1198,7 +1200,7 @@ export class BattleView {
       const remaining = clock && state.startedAt != null ? Math.max(0,
         ([30,40].includes(Number(state.mapId))?150:Number(this.prepared.map.raw.iTime)) - (Number(clock) / 1000 - state.startedAt)) : null;
       this.battleChat.sync(this.client.state,state,this.client.generation);
-      this.roboHud.update({chatMessages:this.battleChat.messages,chatConnected:!!this.battleChat.key,state, catalog: this.prepared.catalog, hudCatalog: this.prepared.roboHudCatalog,
+      this.roboHud.update({renderFps:this.fpsMeter.value,chatMessages:this.battleChat.messages,chatConnected:!!this.battleChat.key,state, catalog: this.prepared.catalog, hudCatalog: this.prepared.roboHudCatalog,
         now, selectedSlot:input.selectedSlot, keyBindings:this.input.inputOptions?.mapping, connected: this.client.state.phase === 'ready', spectator: this.spectator.snapshot(),
         killFeed: this.effects.feed, pingMs: this.client.state.latencyMs,
         practiceMode: practice, remainingSeconds: practice?null:['result','draw'].includes(state.deathRound?.phase)?0:remaining, serverTimeMs:clock, targetScore: practice?null:Number(this.prepared.map.raw.iWinParam),

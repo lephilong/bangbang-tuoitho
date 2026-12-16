@@ -139,14 +139,31 @@ def _chat_scope(profile_id, channel, room_id):
     return key if channel == 'room' else f'{key}:team:{camp}'
 
 
-def post_chat(profile_id: int, sender_name: str, channel: str, text: str, room_id: int | None = None) -> dict:
+def _private_peer(profile_id: int, recipient_id: int) -> dict:
+    if type(recipient_id) is not int or not 0 < recipient_id <= 0xffffffff or recipient_id == profile_id:
+        raise ValueError('Hãy chọn người nhận tin nhắn riêng.')
+    with storage.connection() as db:
+        row = db.execute('SELECT c.username,w.state FROM characters c LEFT JOIN worlds w ON w.profile_id=c.profile_id WHERE c.profile_id=?', (recipient_id,)).fetchone()
+        if row is None or account_lifecycle.blocked(db, row[0]):
+            raise ValueError('Người chơi không tồn tại.')
+        state = json.loads(row[1]) if row[1] else {}
+    return {'id': recipient_id, 'name': state.get('name') or row[0]}
+
+
+def _private_scope(profile_id: int, recipient_id: int) -> str:
+    a, b = sorted((profile_id, recipient_id))
+    return f'private:{a}:{b}'
+
+
+def post_chat(profile_id: int, sender_name: str, channel: str, text: str, room_id: int | None = None, *, recipient_id: int | None = None) -> dict:
     global _chat_seq
     clean = " ".join(str(text or "").split()).strip()
     if not clean:
         raise ValueError("Nội dung chat không được để trống.")
     if len(clean) > 200:
         clean = clean[:200]
-    key = _chat_scope(profile_id, channel, room_id)
+    peer = _private_peer(profile_id, recipient_id) if channel == 'private' else None
+    key = _private_scope(profile_id, peer['id']) if peer else _chat_scope(profile_id, channel, room_id)
     with _chat_lock:
         _chat_seq += 1
         msg = {
@@ -157,17 +174,27 @@ def post_chat(profile_id: int, sender_name: str, channel: str, text: str, room_i
             "text": clean,
             "ts": int(time.time()),
         }
+        if peer:
+            msg.update(recipientId=peer['id'], recipient=peer['name'])
         buf = _chat_channels.setdefault(key, deque(maxlen=100))
         buf.append(msg)
+        if peer:
+            for participant in (profile_id, peer['id']):
+                _chat_channels.setdefault(f'private-inbox:{participant}', deque(maxlen=100)).append(msg)
     return msg
 
 
-def get_chat(channel: str = "world", room_id: int | None = None, since: int = 0, *, profile_id: int) -> dict:
-    key = _chat_scope(profile_id, channel, room_id)
+def get_chat(channel: str = "world", room_id: int | None = None, since: int = 0, *, profile_id: int, recipient_id: int | None = None) -> dict:
+    if channel == 'private':
+        peer = _private_peer(profile_id, recipient_id) if recipient_id is not None else None
+        key = _private_scope(profile_id, peer['id']) if peer else f'private-inbox:{profile_id}'
+    else:
+        key = _chat_scope(profile_id, channel, room_id)
     with _chat_lock:
         msgs = [m for m in _chat_channels.get(key, ()) if m["id"] > since]
         last_id = msgs[-1]["id"] if msgs else since
-    return {"success": True, "messages": msgs[-50:], "lastId": last_id}
+    return {"success": True, "messages": msgs[-50:], "lastId": last_id,
+            **({'selfId': profile_id} if channel == 'private' else {})}
 
 
 def sort_inventory(username: str, container_type: int) -> dict:

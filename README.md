@@ -367,3 +367,39 @@ browser rendered all three original atlases and verified fresh source frame1
 after remove/add, with no page errors. It did not attach to the user's browser.
 This release uses source/runtime-contract comparison and replay fixtures;
 it does not claim a fresh live reference match or full skill-by-skill pixel parity.
+
+
+## Netzone lobby and private chat — 16 December 2026
+
+Build `bb-reference-ui-20261216n` uses Netzone as the main lobby reference.
+The imported public component catalog contains 20 components and 321 bitmap
+references (311 unique images). Three self-contained native canvas movies
+supply the winter platform, quest and wheel artwork. Files are served locally;
+no reference login, account state, payment destination or analytics is included.
+Sources: https://netzone.id.vn/ and its published HTML5 client/assets. CF4VN
+(https://cf4vn.bar/play/) informs the compact FPS indicator in the battle HUD.
+
+The adapter connects native lobby buttons to this project's existing garage,
+shop, inventory, PvP/PvE, guild, events and social controllers. It retains actual
+account currencies/tanks. Scaling and chat input width follow the available
+viewport; animated background art pauses behind dialogs and in hidden tabs.
+Bonfire, mysterious store, payment and item conversion are marked unavailable until
+matching server rules exist. This release does not claim complete parity of
+these events, every menu or every tank skill with either reference.
+
+Private chat supports a friend/recent-recipient picker, reply selection and
+unread indicators. The authenticated server chooses sender identity and stores
+messages under participant pair/inbox keys; other accounts cannot read the
+conversation. Like existing chat, history is in memory (100 per scope, latest
+50 per response) and clears on worker restart. No database migration is needed.
+Channel changes, hidden lobbies and account changes invalidate stale requests;
+POST acknowledgements do not advance the GET cursor. Text uses DOM textContent.
+Quick phrases prefill the input and require the normal send action.
+
+The battle FPS counter measures completed renders over a recent one-second
+window, resetting on scene changes or long gaps. Combat rules and resources
+are unchanged. Validation: 121 Node tests, 63 Python tests; headless browser
+checks cover five lobby viewport sizes plus navigation, private chat rendering
+and HUD layout. Staging HTTP checks exercise authenticated private-chat access.
+All browser checks use separate headless sessions, without controlling the
+user's browser, mouse or keyboard.

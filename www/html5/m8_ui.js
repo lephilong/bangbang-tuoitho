@@ -20,6 +20,7 @@ import {M81330WorldBoss} from './m81330_worldboss_ui.js';
 import {isWorldBossScene} from './m81330_protocol.js';
 import {BOT_AI_OPTIONS,createRoomInvitationBanner} from './m81337_rooms_ui.js';
 import {GARAGE_FRAME} from './m815_garage_shop_layout.js';
+import {M824Lobby,loadM824LobbyCatalog} from './m824_lobby.js';
 
 const mapName=pkMapName;
 const busyPhases=new Set(['web','auth','gate','sync','reconnecting']);
@@ -55,7 +56,8 @@ export class M8UI {
     this.viewport.append(this.stage);host.replaceChildren(this.viewport);
     this.resizeObserver=new ResizeObserver(()=>this.resize());this.resizeObserver.observe(host);this.resize();
     this.content.append(element('h1','BANG BANG','m8-boot-title'),note('Đang tải giao diện…','m8-boot-note'));
-    this.ready=this.assets.load().then(()=>{
+    this.ready=this.assets.load().then(async()=>{
+      this.m824Catalog=await loadM824LobbyCatalog();
       this.loaded=true;this.buildChrome();this.navigate(this.state?.phase==='ready'?'lobby':'login');this.update(this.state);
       if(window.bbBoot)window.bbBoot.complete();else document.getElementById('m8-boot-splash')?.remove();
     }).catch(error=>{
@@ -154,7 +156,8 @@ export class M8UI {
     this.footer.append(place(this.settings,686,10,26,26),this.exit);
     this.bottomBar=element('div',null,'m81-bottom-bar');
     this.bottomBarMiddle=this.art('chrome.bar_02',38,0,{width:923,height:64});this.bottomBarRight=this.art('chrome.bar_03',961,0);
-    this.bottomBar.append(this.art('chrome.bar_01',0,0),this.bottomBarMiddle,this.bottomBarRight);this.stage.insertBefore(this.bottomBar,this.footer);this.resize();
+    this.bottomBar.append(this.art('chrome.bar_01',0,0),this.bottomBarMiddle,this.bottomBarRight);this.stage.insertBefore(this.bottomBar,this.footer);
+    this.nativeLobby=new M824Lobby(this,this.m824Catalog);this.resize();
   }
 
   async navigate(screen) {
@@ -254,6 +257,8 @@ export class M8UI {
   }
   updateChrome(screen){
     const modal=outsideModalScreen(screen),chromeScreen=modal?this.underlayScreen:screen;
+    this.nativeLobby?.setVisible(chromeScreen==='lobby',modal);
+    this.stage.classList.toggle('m824-lobby-stage',chromeScreen==='lobby');
     this.header.hidden=chromeScreen!=='lobby';this.header.inert=modal;
     // RoomFrame.PVE uses the same native bottom toolbar coordinates as PK.
     // Only the chapter/lobby view retains the wide outside bottom dock.
@@ -505,6 +510,7 @@ export class M8UI {
     this.content.append(card);
   }
   buildLobby() {
+    if(this.nativeLobby){this.lobbyChat?.disposeChat?.();this.lobbyChat?.remove();this.lobbySides?.remove();this.nativeLobby.setVisible(true);this.nativeLobby.update(this.state);this.refreshLobbyEventsBadge();return;}
     this.lobbyKey='';
     this.lobbyChat?.disposeChat?.();this.lobbyChat?.remove();
     this.lobbyChat=createNativeFlowChat(this,false,{lobby:true});this.stage.append(this.lobbyChat);
@@ -580,6 +586,7 @@ export class M8UI {
     }catch(_e){}
   }
   syncLobbyEventsBadge(data){
+    this.nativeLobby?.syncEvents(data);
     if(!this.welfareButtons||!data)return;
     const hasGift=(data.giftcodes||[]).some(g=>!g.claimed);
     const hasCk=Boolean(data.checkin?.canClaimToday);
@@ -591,6 +598,7 @@ export class M8UI {
     if(this.welfareButtons.vip)this.welfareButtons.vip.dot.hidden=!hasVip;
   }
   updateLobby() {
+    if(this.nativeLobby){this.nativeLobby.update(this.state);return;}
     const tank=selectedPrimaryTank(this.state.meta),key=JSON.stringify(tank);
     if(this.lobbyKey===key)return;this.lobbyKey=key;
     this.lobbyPortrait.replaceChildren(this.assets.portraitForTank(tank,{size:200,animate:true}));
@@ -885,5 +893,5 @@ export class M8UI {
     }catch(error){close(false);throw error;}
   }
   snapshot(){return {screen:this.screen,loaded:!!this.loaded,portraitAnimations:this.assets.animations.size,audio:this.menuAudio.snapshot()};}
-  dispose(){this.closeSettings?.(false);this.lobbyChat?.disposeChat?.();this.lobbyChat?.remove();this.menuAudio.dispose();this.selectionExtras?.dispose();this.selectionInfo?.dispose();clearInterval(this.clock);this.resizeObserver.disconnect();this.controller?.dispose();this.pvePageController?.dispose();this.pveRoomController?.dispose();this.loadingView?.dispose();this.assets.dispose();}
+  dispose(){this.nativeLobby?.dispose();this.closeSettings?.(false);this.lobbyChat?.disposeChat?.();this.lobbyChat?.remove();this.menuAudio.dispose();this.selectionExtras?.dispose();this.selectionInfo?.dispose();clearInterval(this.clock);this.resizeObserver.disconnect();this.controller?.dispose();this.pvePageController?.dispose();this.pveRoomController?.dispose();this.loadingView?.dispose();this.assets.dispose();}
 }

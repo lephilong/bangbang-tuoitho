@@ -259,7 +259,9 @@ class Handler(SimpleHTTPRequestHandler):
                 import characters
                 ident = characters.for_username(session['username'])
                 since = max(0, int((qs.get("since") or ["0"])[0] or 0))
-                return self._json(200, social_quests.get_chat(ch, int(rid) if rid else None, since, profile_id=ident))
+                recipient = (qs.get('recipientId') or [None])[0]
+                return self._json(200, social_quests.get_chat(ch, int(rid) if rid else None, since, profile_id=ident,
+                                                           recipient_id=int(recipient) if recipient else None))
             except ValueError as exc:
                 return self._json(400, {'success': False, 'message': str(exc)})
         if path == "/api/events/status":
@@ -491,7 +493,8 @@ class Handler(SimpleHTTPRequestHandler):
             try:
                 ident = characters.for_username(session["username"])
                 rid = payload.get("roomId")
-                msg = social_quests.post_chat(ident, session["username"], str(payload.get("channel") or "world"), str(payload.get("text") or ""), int(rid) if rid else None)
+                msg = social_quests.post_chat(ident, session["username"], str(payload.get("channel") or "world"), str(payload.get("text") or ""), int(rid) if rid else None,
+                                              recipient_id=payload.get('recipientId'))
                 return self._json(200, {"success": True, "message": msg})
             except ValueError as exc:
                 return self._json(400, {"success": False, "message": str(exc)})

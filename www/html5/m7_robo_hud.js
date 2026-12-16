@@ -285,6 +285,7 @@ export class RoboHud {
     this.roundImage=this.image('',this.roundBanner);this.roundCaption=this.make('div','m811-round-caption',this.roundBanner);
     this.roundBanner.setAttribute('aria-live','polite');
     this.objective = this.make('div', 'm7-objective');
+    this.renderFps=this.make('span','m824-render-fps',this.objective);this.renderFps.title='Số khung hình đang vẽ mỗi giây';
     this.objectiveText = this.make('span', 'm7-objective-text', this.objective);
     this.kda = this.make('span', 'm7-kda', this.objective);
     this.pveClock=this.make('span','m814-pve-clock',this.objective);this.pveClock.hidden=true;
@@ -643,6 +644,8 @@ export class RoboHud {
     text(this.objectiveText, (options.objectiveText || (finite(targetScore) ? `Mục tiêu: ${targetScore}` : ''))+
       (modeScore?.detail?` · ${modeScore.detail}`:''));
     this.objectiveText.title = this.objectiveText.textContent;
+    const fps=options.renderFps;text(this.renderFps,finite(fps)&&fps>0?`${Math.round(fps)} FPS`:'— FPS');
+    this.renderFps.dataset.quality=!finite(fps)?'pending':fps<25?'low':fps<45?'fair':'good';
     const deathArt=catalog.deathPresentation?.resources;
     for(let camp=1;camp<=2;camp++)for(let index=0;index<2;index++){
       const image=this.deathTrophies[camp-1][index];

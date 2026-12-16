@@ -1,3 +1,4 @@
+@import url('./m824_lobby.css?v=bb-reference-ui-20261216n');
 /* Original Flash coordinates, native menu artwork and responsive downscaling.
    Shared appearance/lifecycle fixes are supplied by the M8.3 presentation code. */
 body{margin:0;background:#030c1d;overflow:hidden}
