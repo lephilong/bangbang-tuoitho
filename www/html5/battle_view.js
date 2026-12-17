@@ -43,6 +43,7 @@ import {nativeSequenceAdditive} from './m81332_visual_fixes.js';
 import {nativeBuffVisualStart} from './m823_skill_buff.js';
 import {RenderFrameRate} from './m824_runtime_metrics.js';
 import {m845BodyClock,pruneM845BodyClocks} from './m845_nested_body.js';
+import {m846BodyClock,m846FramePlacement} from './m846_skin_effects.js';
 
 const $ = id => document.getElementById(id);
 const clamp = (value, low, high) => Math.max(low, Math.min(high, value));
@@ -746,7 +747,8 @@ export class BattleView {
       ? derived.mode === 'cannon-nested' ? cannonClock.childElapsed : rootElapsed : elapsed;
     if (cannonClock) submitted.clock = cannonClock;
     const layers = derived.layers?.length ? derived.layers : [{...derived, name: part.kind}];
-    const nestedBody=part.kind==='body'?m845BodyClock(this,derived,bodyState,now):null;
+    const nestedBody=part.kind==='body'?(m845BodyClock(this,derived,bodyState,now)
+      ||m846BodyClock(this,derived,bodyState,now)):null;
     if(nestedBody)submitted.nestedTimeline=nestedBody;
     let bodyTimeline = null;
     if (derived.mode === 'body-layers' && derived.animation?.nativeEndExclusive && !bodyState.native) {
@@ -794,6 +796,10 @@ export class BattleView {
         if (fireIndex < animation.fireFrames.length) index = animation.fireFrames[fireIndex];
       }
       const frame = frames[index];
+      if(nestedBody?.nativeAffine){
+        placement=m846FramePlacement(derived,layer,frame,rotation);
+        if(!placement)continue;
+      }
       const asset = frame?.asset || (frame?.assetIndex != null ? (layer.assets || derived.assets)?.[frame.assetIndex] : null)
         || layer.asset || derived.asset;
       const drawn = !!frame && this.drawFrame(asset, frame, x, y, rotation, alpha, placement,

@@ -1,0 +1,40 @@
+[
+  {
+    "logical": "zh_CN/tank/body/gangtiexia_pf06_body.swf",
+    "sha256": "d62ba2b06ef4bc5847ee00653864ca51b5478be481f92f2b2095b6aa8915fd12",
+    "bitmaps": 14,
+    "rectangularBitmapShapes": 14,
+    "fillTypes": [
+      65
+    ]
+  },
+  {
+    "logical": "zh_CN/tank/body/nangua_pf02_body.swf",
+    "sha256": "795724937a27220bd7b5c1a3f48e20339c6c269aecfe38bef68c15ed7f4e3759",
+    "bitmaps": 26,
+    "rectangularBitmapShapes": 26,
+    "fillTypes": [
+      65
+    ]
+  },
+  {
+    "logical": "zh_CN/tank/body/heibao_pf01_body.swf",
+    "sha256": "07706d1e5bf45a9de12d4879e4471fb1a49c2ea3c7262ffd42e989c9d83bc210",
+    "bitmaps": 17,
+    "rectangularBitmapShapes": 17,
+    "fillTypes": [
+      65,
+      67
+    ]
+  },
+  {
+    "logical": "zh_CN/tank/body/niumo_body_pf02.swf",
+    "sha256": "05362fd1cd8c7886b20292c784eaedcfc405721eed45ef1c68d706303b357cd7",
+    "bitmaps": 12,
+    "rectangularBitmapShapes": 12,
+    "fillTypes": [
+      65,
+      67
+    ]
+  }
+]

@@ -3,8 +3,14 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import {createHash} from 'node:crypto';
 import {M845_BODY_SOURCE_SHA,M845_CATALOG_SHA,isM845Body,loadM845NestedBody,mergeM845NestedBody} from '../www/html5/m845_nested_body.js';
-const bytes=fs.readFileSync(new URL('../www/html5/m845_nested_body_catalog.json',import.meta.url));
+const bytes=fs.readFileSync(new URL('../www/html5/m846_groot_rotation_catalog.json',import.meta.url));
 const extra=JSON.parse(bytes);
+
+test('the previously published catalog remains available to already-open game tabs',()=>{
+  const historical=fs.readFileSync(new URL('../www/html5/m845_nested_body_catalog.json',import.meta.url));
+  assert.equal(createHash('sha256').update(historical).digest('hex'),
+    'ab9f0d3a8b34829aeada82ddfbf5ccd84e9cff9f55dd536be91594c35f65b78b');
+});
 
 test('source-derived composite pages match their published hashes and bounds',()=>{
   assert.equal(createHash('sha256').update(bytes).digest('hex'),M845_CATALOG_SHA);

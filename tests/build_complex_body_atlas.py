@@ -33,9 +33,9 @@ def atlas(group,frames):
     metadata=[]
     for i,(ref,bbox,empty) in enumerate(refs):
         page,x,y,w,h=placements[ref]
-        metadata.append({'sx':x,'sy':y,'w':w,'h':h,'offsetX':VP[0]+bbox[0],'offsetY':VP[1]+bbox[1],'sourceFrame':i+1,'empty':empty,'asset':assets[page]})
+        metadata.append({'sx':x,'sy':y,'w':w,'h':h,'offsetX':VP[0]+bbox[0]-(10 if group=='shadow' else 0),'offsetY':VP[1]+bbox[1]-(9 if group=='shadow' else 0),'sourceFrame':i+1,'empty':empty,'asset':assets[page]})
     return {'name':group,'asset':assets[0],'assets':assets,'frames':metadata,'sourceFrameCount':len(frames),
-      'placement':{'a':1,'b':0,'c':0,'d':1,'x':0,'y':0},'nativeClock':'stage' if group in ('leaves','glow') else 'static' if group in ('shadow','base') else 'body',
+      'placement':{'a':1,'b':0,'c':0,'d':1,'x':10 if group=='shadow' else 0,'y':9 if group=='shadow' else 0},'nativeClock':'stage' if group in ('leaves','glow') else 'static' if group in ('shadow','base') else 'body',
       'nativeBlend':'add' if group=='masked-add' else 'normal'}
 
 async def main():
@@ -72,7 +72,7 @@ async def main():
     derived['asset']=layers[1]['asset']
     catalog={'schemaVersion':1,'sourceSha256':BODY_SHA,'logical':'zh_CN/tank/body/shuren_pf01_body.swf','stageFps':24,
       'sourceIndependentClips':{'11':20,'12':20,'13':20,'14':40,'29':25},'sourceBodyClip':{'id':36,'frames':100},'derived':derived}
-    data=json.dumps(catalog,ensure_ascii=False,separators=(',',':')).encode();(REPO/'www/html5/m845_nested_body_catalog.json').write_bytes(data)
+    data=json.dumps(catalog,ensure_ascii=False,separators=(',',':')).encode();(REPO/'www/html5/m846_groot_rotation_catalog.json').write_bytes(data)
     print(json.dumps({'frames':sum(COUNTS.values()),'catalogSha256':hashlib.sha256(data).hexdigest(),'assets':len(derived['assets']),'encodedBytes':sum(a['bytes'] for a in derived['assets']),'decodedBytes':sum(a['width']*a['height']*4 for a in derived['assets'])}))
 
 if __name__=='__main__':asyncio.run(main())

@@ -5,7 +5,7 @@ import {BattleView} from '../www/html5/battle_view.js';
 import {NativeEffectClock,NATIVE_EFFECT_TICK_MS} from '../www/html5/m83_effect_timeline.js';
 import {pruneM845BodyClocks} from '../www/html5/m845_nested_body.js';
 
-const extra=JSON.parse(fs.readFileSync(new URL('../www/html5/m845_nested_body_catalog.json',import.meta.url)));
+const extra=JSON.parse(fs.readFileSync(new URL('../www/html5/m846_groot_rotation_catalog.json',import.meta.url)));
 function fixture(){
   const frames=[],view={bodyTimelines:new Map(),nestedBodyStarts:new Map(),effects:{normalClock:new NativeEffectClock()},
     store:{recordMissing(){}},drawFrame:(asset,frame,x,y,rotation,alpha,placement,additive)=>{

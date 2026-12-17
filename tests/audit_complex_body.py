@@ -104,7 +104,7 @@ window.showCase=async(i,mode,group)=>{
   await player.ruffle(1).load({data,swfFileName:file+'.swf',autoplay:'on',unmuteOverlay:'hidden',splashScreen:false,contextMenu:'off',allowScriptAccess:false,allowNetworking:'none',openUrlMode:'deny',wmode:'transparent',letterbox:'off',scale:'showAll',salign:'LT',forceScale:true,forceAlign:true,logLevel:'error'});
   await new Promise(r=>setTimeout(r,150));
  }else{
-  const after=mode.startsWith('after'),d=after&&c.kind==='body'?(await(await fetch('/html5/m845_nested_body_catalog.json')).json()).derived:c.derived;
+  const after=mode.startsWith('after'),d=after&&c.kind==='body'?(await(await fetch('/html5/m846_groot_rotation_catalog.json')).json()).derived:c.derived;
   const canvas=document.createElement('canvas');canvas.width=w;canvas.height=h;host.append(canvas);const images=new Map();
   for(const layer of d.layers)for(const a of layer.assets||[layer.asset]){if(!a||images.has(a.url))continue;const img=new Image();img.src=a.url;await img.decode();images.set(a.url,img);}
   if(after){

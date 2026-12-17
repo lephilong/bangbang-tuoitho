@@ -1,0 +1,226 @@
+[
+  {
+    "key": "shadow-0",
+    "backend": "canvas",
+    "nativeCenter": [
+      127.80355528215766,
+      130.06975055214122
+    ],
+    "htmlCenter": [
+      127.80312198228926,
+      130.06543937868545
+    ],
+    "centerError": 0.0043328934145233965,
+    "passed": true
+  },
+  {
+    "key": "shadow-0",
+    "backend": "webgl",
+    "nativeCenter": [
+      127.80355528215766,
+      130.06975055214122
+    ],
+    "htmlCenter": [
+      127.80312198228926,
+      130.06543937868545
+    ],
+    "centerError": 0.0043328934145233965,
+    "passed": true
+  },
+  {
+    "key": "shadow-45",
+    "backend": "canvas",
+    "nativeCenter": [
+      120.11913375123638,
+      125.48166154683143
+    ],
+    "htmlCenter": [
+      110.83058184376331,
+      129.92021279327113
+    ],
+    "centerError": 10.294558451196094,
+    "passed": false
+  },
+  {
+    "key": "shadow-45",
+    "backend": "webgl",
+    "nativeCenter": [
+      120.11913375123638,
+      125.48166154683143
+    ],
+    "htmlCenter": [
+      110.83050821347328,
+      129.92076655660594
+    ],
+    "centerError": 10.294863654686734,
+    "passed": false
+  },
+  {
+    "key": "shadow-90",
+    "backend": "canvas",
+    "nativeCenter": [
+      117.9302494478588,
+      116.80355528215766
+    ],
+    "htmlCenter": [
+      98.93456062131455,
+      117.80312198228926
+    ],
+    "centerError": 19.021969603143365,
+    "passed": false
+  },
+  {
+    "key": "shadow-90",
+    "backend": "webgl",
+    "nativeCenter": [
+      117.9302494478588,
+      116.80355528215766
+    ],
+    "htmlCenter": [
+      98.93456062131455,
+      117.80312198228926
+    ],
+    "centerError": 19.021969603143365,
+    "passed": false
+  },
+  {
+    "key": "shadow-135",
+    "backend": "canvas",
+    "nativeCenter": [
+      122.51833845316858,
+      109.11913375123636
+    ],
+    "htmlCenter": [
+      99.07978720672887,
+      100.83058184376331
+    ],
+    "centerError": 24.86092872872725,
+    "passed": false
+  },
+  {
+    "key": "shadow-135",
+    "backend": "webgl",
+    "nativeCenter": [
+      122.51833845316858,
+      109.11913375123636
+    ],
+    "htmlCenter": [
+      99.07923344339405,
+      100.83050821347328
+    ],
+    "centerError": 24.861475357759765,
+    "passed": false
+  },
+  {
+    "key": "shadow-180",
+    "backend": "canvas",
+    "nativeCenter": [
+      131.19644471784235,
+      106.9302494478588
+    ],
+    "htmlCenter": [
+      111.19687801771074,
+      88.93456062131455
+    ],
+    "centerError": 26.904042159772626,
+    "passed": false
+  },
+  {
+    "key": "shadow-180",
+    "backend": "webgl",
+    "nativeCenter": [
+      131.19644471784235,
+      106.9302494478588
+    ],
+    "htmlCenter": [
+      111.19687801771074,
+      88.93456062131455
+    ],
+    "centerError": 26.904042159772626,
+    "passed": false
+  },
+  {
+    "key": "shadow-225",
+    "backend": "canvas",
+    "nativeCenter": [
+      138.88086624876368,
+      111.51833845316862
+    ],
+    "htmlCenter": [
+      128.16941815623667,
+      89.07978720672887
+    ],
+    "centerError": 24.864104694881007,
+    "passed": false
+  },
+  {
+    "key": "shadow-225",
+    "backend": "webgl",
+    "nativeCenter": [
+      138.88086624876368,
+      111.51833845316862
+    ],
+    "htmlCenter": [
+      128.16949178652672,
+      89.07923344339405
+    ],
+    "centerError": 24.86457271923153,
+    "passed": false
+  },
+  {
+    "key": "shadow-270",
+    "backend": "canvas",
+    "nativeCenter": [
+      141.06975055214122,
+      120.19644471784235
+    ],
+    "htmlCenter": [
+      140.06543937868545,
+      101.19687801771074
+    ],
+    "centerError": 19.02609197197044,
+    "passed": false
+  },
+  {
+    "key": "shadow-270",
+    "backend": "webgl",
+    "nativeCenter": [
+      141.06975055214122,
+      120.19644471784235
+    ],
+    "htmlCenter": [
+      140.06543937868545,
+      101.19687801771074
+    ],
+    "centerError": 19.02609197197044,
+    "passed": false
+  },
+  {
+    "key": "shadow-315",
+    "backend": "canvas",
+    "nativeCenter": [
+      136.48166154683142,
+      127.88086624876367
+    ],
+    "htmlCenter": [
+      139.92021279327113,
+      118.16941815623669
+    ],
+    "centerError": 10.302225911337706,
+    "passed": false
+  },
+  {
+    "key": "shadow-315",
+    "backend": "webgl",
+    "nativeCenter": [
+      136.48166154683142,
+      127.88086624876367
+    ],
+    "htmlCenter": [
+      139.92076655660594,
+      118.16949178652672
+    ],
+    "centerError": 10.302341346220487,
+    "passed": false
+  }
+]

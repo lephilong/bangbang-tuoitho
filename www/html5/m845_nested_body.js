@@ -1,7 +1,8 @@
 // One source-audited composite. Descendant clips stay independent of the
 // SwfBodyStateProxy-controlled parent; masks/filters are baked per depth group.
 export const M845_BODY_SOURCE_SHA='568dae39787bf5fb72d14febe7c82c4dcf14890d88eb8cb428b0b7b4affac1a4';
-export const M845_CATALOG_SHA='ab9f0d3a8b34829aeada82ddfbf5ccd84e9cff9f55dd536be91594c35f65b78b';
+export const M845_CATALOG_FILE='m846_groot_rotation_catalog.json';
+export const M845_CATALOG_SHA='17086689e8add64516fd73d0160730629ca05b80f3661e028045147727ffdaca';
 const LOGICAL='zh_CN/tank/body/shuren_pf01_body.swf';
 const GROUPS=[['shadow',1,'static','normal'],['base',1,'static','normal'],['leaves',40,'stage','normal'],
   ['masked-add',100,'body','add'],['glow',25,'stage','normal'],['masked-top',100,'body','normal']];
@@ -20,7 +21,7 @@ export function isM845Body(d){
     });
 }
 
-export async function loadM845NestedBody(url=`./m845_nested_body_catalog.json?v=${M845_CATALOG_SHA}`){
+export async function loadM845NestedBody(url=`./${M845_CATALOG_FILE}?v=${M845_CATALOG_SHA}`){
   if(!loading)loading=(async()=>{
     const response=await fetch(url,{cache:'default'});
     if(!response.ok)throw Error('Không tải được clip con của thân tank.');
@@ -38,15 +39,22 @@ export function mergeM845NestedBody(catalog,extra){
       || extra.sourceSha256!==M845_BODY_SOURCE_SHA || !isM845Body(extra.derived))
     throw Error('Cấu trúc clip con của thân tank chưa khớp nguồn.');
   if(catalog.m845NestedBody===M845_CATALOG_SHA)return catalog;
-  const oldAssets=new Map(),newAssets=new Map(images(extra.derived).map(a=>[a.url,a]));
-  const matches=d=>d?.sourceSha256===M845_BODY_SOURCE_SHA;
-  for(const source of Object.values(catalog.assets||{}))if(source.sha256===M845_BODY_SOURCE_SHA){
+  replaceNativeBodySource(catalog,M845_BODY_SOURCE_SHA,extra.derived);
+  catalog.m845NestedBody=M845_CATALOG_SHA;
+  return catalog;
+}
+
+/** Callers supply their own exact-source allowlist and verified catalog. */
+export function replaceNativeBodySource(catalog,sourceSha,derived){
+  const oldAssets=new Map(),newAssets=new Map(images(derived).map(a=>[a.url,a]));
+  const matches=d=>d?.sourceSha256===sourceSha;
+  for(const source of Object.values(catalog.assets||{}))if(source.sha256===sourceSha){
     for(const asset of images(source.derived))oldAssets.set(asset.url,asset);
-    source.derived=extra.derived;
+    source.derived=derived;
   }
   for(const appearance of Object.values(catalog.appearances||{}))if(matches(appearance.body?.derived)){
     for(const asset of images(appearance.body.derived))if(!newAssets.has(asset.url))oldAssets.set(asset.url,asset);
-    appearance.body.derived=extra.derived;
+    appearance.body.derived=derived;
   }
   const seen=new WeakSet();
   const update=value=>{
@@ -61,12 +69,15 @@ export function mergeM845NestedBody(catalog,extra){
     for(const v of Object.values(value))if(v&&typeof v==='object')update(v);
   };
   update(catalog.dependencyManifests);
-  catalog.m845NestedBody=M845_CATALOG_SHA;
   return catalog;
 }
 
 export function m845BodyClock(view,d,bodyState,now){
   if(!isM845Body(d))return null;
+  return sourceBodyClock(view,bodyState,now);
+}
+
+export function sourceBodyClock(view,bodyState,now){
   const tick=view.effects.normalClock.sample(now),key=bodyState.key;
   const generation=bodyState.native?.generation??0;
   const states=view.nestedBodyStarts ||= new Map();

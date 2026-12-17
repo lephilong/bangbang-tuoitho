@@ -1,0 +1,179 @@
+{
+  "passed": true,
+  "scope": "Original source timelines with local AS3 driver, pinned offline Ruffle; not Adobe Flash or live game server",
+  "sources": [
+    {
+      "logical": "zh_CN/tank/body/shuren_pf01_body.swf",
+      "sha256": "568dae39787bf5fb72d14febe7c82c4dcf14890d88eb8cb428b0b7b4affac1a4",
+      "bodyFrames": 100,
+      "steps": [
+        {
+          "operation": "before",
+          "tree": "body=1|40=8|25=8"
+        },
+        {
+          "operation": "gotoAndStop(99)",
+          "tree": "body=99|40=8|25=8"
+        },
+        {
+          "operation": "gotoAndStop(0)",
+          "tree": "body=1|40=8|25=8"
+        },
+        {
+          "operation": "gotoAndStop(1)",
+          "tree": "body=1|40=8|25=8"
+        },
+        {
+          "operation": "gotoAndStop(50)",
+          "tree": "body=50|40=8|25=8"
+        },
+        {
+          "operation": "gotoAndStop(0)",
+          "tree": "body=1|40=8|25=8"
+        }
+      ],
+      "resumedTree": "body=1|40=9|25=9",
+      "rewindRetainsDescendants": true,
+      "descendantsContinueAfterResume": true
+    },
+    {
+      "logical": "zh_CN/tank/body/gangtiexia_pf06_body.swf",
+      "sha256": "d62ba2b06ef4bc5847ee00653864ca51b5478be481f92f2b2095b6aa8915fd12",
+      "bodyFrames": 1,
+      "steps": [
+        {
+          "operation": "before",
+          "tree": "body=1|12=5"
+        },
+        {
+          "operation": "gotoAndStop(1)",
+          "tree": "body=1|12=5"
+        },
+        {
+          "operation": "gotoAndStop(0)",
+          "tree": "body=1|12=5"
+        },
+        {
+          "operation": "gotoAndStop(1)",
+          "tree": "body=1|12=5"
+        },
+        {
+          "operation": "gotoAndStop(1)",
+          "tree": "body=1|12=5"
+        },
+        {
+          "operation": "gotoAndStop(0)",
+          "tree": "body=1|12=5"
+        }
+      ],
+      "resumedTree": "body=1|12=6",
+      "rewindRetainsDescendants": true,
+      "descendantsContinueAfterResume": true
+    },
+    {
+      "logical": "zh_CN/tank/body/nangua_pf02_body.swf",
+      "sha256": "795724937a27220bd7b5c1a3f48e20339c6c269aecfe38bef68c15ed7f4e3759",
+      "bodyFrames": 1,
+      "steps": [
+        {
+          "operation": "before",
+          "tree": "body=1|24=5"
+        },
+        {
+          "operation": "gotoAndStop(1)",
+          "tree": "body=1|24=5"
+        },
+        {
+          "operation": "gotoAndStop(0)",
+          "tree": "body=1|24=5"
+        },
+        {
+          "operation": "gotoAndStop(1)",
+          "tree": "body=1|24=5"
+        },
+        {
+          "operation": "gotoAndStop(1)",
+          "tree": "body=1|24=5"
+        },
+        {
+          "operation": "gotoAndStop(0)",
+          "tree": "body=1|24=5"
+        }
+      ],
+      "resumedTree": "body=1|24=6",
+      "rewindRetainsDescendants": true,
+      "descendantsContinueAfterResume": true
+    },
+    {
+      "logical": "zh_CN/tank/body/heibao_pf01_body.swf",
+      "sha256": "07706d1e5bf45a9de12d4879e4471fb1a49c2ea3c7262ffd42e989c9d83bc210",
+      "bodyFrames": 16,
+      "steps": [
+        {
+          "operation": "before",
+          "tree": "body=1|8=5"
+        },
+        {
+          "operation": "gotoAndStop(15)",
+          "tree": "body=15|8=5"
+        },
+        {
+          "operation": "gotoAndStop(0)",
+          "tree": "body=1|8=5"
+        },
+        {
+          "operation": "gotoAndStop(1)",
+          "tree": "body=1|8=5"
+        },
+        {
+          "operation": "gotoAndStop(8)",
+          "tree": "body=8|8=5"
+        },
+        {
+          "operation": "gotoAndStop(0)",
+          "tree": "body=1|8=5"
+        }
+      ],
+      "resumedTree": "body=1|8=6",
+      "rewindRetainsDescendants": true,
+      "descendantsContinueAfterResume": true
+    },
+    {
+      "logical": "zh_CN/tank/body/niumo_body_pf02.swf",
+      "sha256": "05362fd1cd8c7886b20292c784eaedcfc405721eed45ef1c68d706303b357cd7",
+      "bodyFrames": 16,
+      "steps": [
+        {
+          "operation": "before",
+          "tree": "body=1|20=5"
+        },
+        {
+          "operation": "gotoAndStop(15)",
+          "tree": "body=15|20=5"
+        },
+        {
+          "operation": "gotoAndStop(0)",
+          "tree": "body=1|20=5"
+        },
+        {
+          "operation": "gotoAndStop(1)",
+          "tree": "body=1|20=5"
+        },
+        {
+          "operation": "gotoAndStop(8)",
+          "tree": "body=8|20=5"
+        },
+        {
+          "operation": "gotoAndStop(0)",
+          "tree": "body=1|20=5"
+        }
+      ],
+      "resumedTree": "body=1|20=6",
+      "rewindRetainsDescendants": true,
+      "descendantsContinueAfterResume": true
+    }
+  ],
+  "pageErrors": [],
+  "externalBrowserRequestsBlocked": true,
+  "probeCodeSha256": "974138ef909cb653140c4ae3cd78de9ce0794bc8b08a29ea3d1b90db03ce9dfd"
+}

@@ -17,6 +17,7 @@ import {loadM81336TimegoddessFx,mergeM81336TimegoddessFx} from './m81336_timegod
 import {loadM81336MagnetoFx,mergeM81336MagnetoFx} from './m81336_magneto_fx.js';
 import {loadM81338LevelLooks,mergeM81338LevelLooksBattle,m81338VisualExternal} from './m81338_level_looks.js';
 import {loadM845NestedBody,mergeM845NestedBody} from './m845_nested_body.js';
+import {hasM846BodySource,loadM846SkinEffects,mergeM846SkinEffects} from './m846_skin_effects.js';
 
 /** Restore shared descriptors without copying atlas frame arrays per consumer. */
 export function hydrateM6Catalog(catalog) {
@@ -246,6 +247,7 @@ export class M6Assets extends BattleAssets {
           'm6_asset_catalog.json':sha256,'m81314_assets_catalog.json':pve.sha256});
         if(catalog.assets?.['zh_CN/tank/body/shuren_pf01_body.swf'])
           mergeM845NestedBody(catalog,await loadM845NestedBody());
+        if(hasM846BodySource(catalog))mergeM846SkinEffects(catalog,await loadM846SkinEffects());
         Object.defineProperty(catalog, 'm6Hydrated', {value: true});
         if (generation === this.catalogGeneration) {
           this.catalog = catalog; this.catalogSha256 = sha256; this.catalogBytes = bytes.byteLength;

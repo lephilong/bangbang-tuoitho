@@ -1,0 +1,478 @@
+{
+  "manifest": {
+    "build": "bb-rotation-skins-20261217ai",
+    "files": [
+      {
+        "path": "www/html5/assets_m846/08c16e9b38120e5cebe78969168e1d9a91b68d7c1209219ed22ec31417a9c22c.png",
+        "sha256": "08c16e9b38120e5cebe78969168e1d9a91b68d7c1209219ed22ec31417a9c22c"
+      },
+      {
+        "path": "www/html5/assets_m846/5a6e938826fad551a32d36e1a37bc5bc72744cfd64e8218bc59954f61b305fa7.png",
+        "sha256": "5a6e938826fad551a32d36e1a37bc5bc72744cfd64e8218bc59954f61b305fa7"
+      },
+      {
+        "path": "www/html5/assets_m846/63d24a0088e0c1db1e3b71157e8fd405562269c3309fe85323c47caa13058ad3.png",
+        "sha256": "63d24a0088e0c1db1e3b71157e8fd405562269c3309fe85323c47caa13058ad3"
+      },
+      {
+        "path": "www/html5/assets_m846/69663d8c31674ace8a931410bf4116b0ca626a693874d3e742f422a88f85e34f.png",
+        "sha256": "69663d8c31674ace8a931410bf4116b0ca626a693874d3e742f422a88f85e34f"
+      },
+      {
+        "path": "www/html5/assets_m846/748b1a5a05da70c7260907e7cd01d9ba83a798262c2ece982c07b240fde9da24.png",
+        "sha256": "748b1a5a05da70c7260907e7cd01d9ba83a798262c2ece982c07b240fde9da24"
+      },
+      {
+        "path": "www/html5/assets_m846/8e55a9c822cfb373b34820c2708ac2b001cbeb081f831a0e3e7b2cb9d4251c4d.png",
+        "sha256": "8e55a9c822cfb373b34820c2708ac2b001cbeb081f831a0e3e7b2cb9d4251c4d"
+      },
+      {
+        "path": "www/html5/assets_m846/99abb947e6568633b5970aa308555c6dcf150c8dc87460e1ad6359a27ded4c17.png",
+        "sha256": "99abb947e6568633b5970aa308555c6dcf150c8dc87460e1ad6359a27ded4c17"
+      },
+      {
+        "path": "www/html5/assets_m846/b6ab310e405ceafdbe1366bc0cba70255fbb7c7b7219fe77c25df5a5b0b982c6.png",
+        "sha256": "b6ab310e405ceafdbe1366bc0cba70255fbb7c7b7219fe77c25df5a5b0b982c6"
+      },
+      {
+        "path": "www/html5/assets_m846/b758962f42c2bbba8c622568ff48cc5138ad6402d0040c114e5cfe928f22c5cd.png",
+        "sha256": "b758962f42c2bbba8c622568ff48cc5138ad6402d0040c114e5cfe928f22c5cd"
+      },
+      {
+        "path": "www/html5/assets_m846/bb64f84c7a80d827507d4f1a64097276d2612a39344169f07363719f84832f8c.png",
+        "sha256": "bb64f84c7a80d827507d4f1a64097276d2612a39344169f07363719f84832f8c"
+      },
+      {
+        "path": "www/html5/assets_m846/d6c37c43c7921eb66b121c67821f5e0d9d663b3f0053d01b6f71f17e0d45b086.png",
+        "sha256": "d6c37c43c7921eb66b121c67821f5e0d9d663b3f0053d01b6f71f17e0d45b086"
+      },
+      {
+        "path": "www/html5/assets_m846/f8cf517834e35f15c55472b94b92ea321f25635b3418a4e15bd78be5ef731689.png",
+        "sha256": "f8cf517834e35f15c55472b94b92ea321f25635b3418a4e15bd78be5ef731689"
+      },
+      {
+        "path": "www/html5/battle_view.js",
+        "sha256": "2f3f93240d6c011bb9dee1dd415c4246e77ee4bfa50f1903521fda9bdd7ae65e"
+      },
+      {
+        "path": "www/html5/index.html",
+        "sha256": "9ed24353c59c159c274a11ef6249f49a266ec5f31f30454f6dd7c029b184fc69"
+      },
+      {
+        "path": "www/html5/m6_assets.js",
+        "sha256": "f90526f639b6bd2593ebcc5e3d13b953afdafe4106c23d315e3449d0ade7e80a"
+      },
+      {
+        "path": "www/html5/m845_nested_body.js",
+        "sha256": "63a6206ab73aa16d93d292d539533c4ba28d02120157ca0ea0d9728254095991"
+      },
+      {
+        "path": "www/html5/m846_groot_rotation_catalog.json",
+        "sha256": "17086689e8add64516fd73d0160730629ca05b80f3661e028045147727ffdaca"
+      },
+      {
+        "path": "www/html5/m846_skin_effects.js",
+        "sha256": "6cf02241a14da67a755babaffd1bfbc6b1d17e3df52e332d34a8df2b9a30ba24"
+      },
+      {
+        "path": "www/html5/m846_skin_effects_catalog.json",
+        "sha256": "32beda7235587bca7ed304a973e6b497b32121236e9cbaea39b841d492153895"
+      }
+    ]
+  },
+  "deploy": {
+    "mode": "deploy",
+    "build": "bb-rotation-skins-20261217ai",
+    "backup": "/srv/bb-html5/backups/before-rotation-skins-deploy-20261217T104303Z",
+    "httpVerifiedFiles": 19,
+    "frontendOnly": true,
+    "serverRestarted": false,
+    "healthy": true
+  },
+  "publicHttp": {
+    "url": "https://bangbang.goltong.io.vn/html5/",
+    "build": "bb-rotation-skins-20261217ai",
+    "publicIndexUpdated": true,
+    "healthy": true,
+    "files": [
+      {
+        "path": "www/html5/assets_m846/08c16e9b38120e5cebe78969168e1d9a91b68d7c1209219ed22ec31417a9c22c.png",
+        "sha256Verified": true
+      },
+      {
+        "path": "www/html5/assets_m846/5a6e938826fad551a32d36e1a37bc5bc72744cfd64e8218bc59954f61b305fa7.png",
+        "sha256Verified": true
+      },
+      {
+        "path": "www/html5/assets_m846/63d24a0088e0c1db1e3b71157e8fd405562269c3309fe85323c47caa13058ad3.png",
+        "sha256Verified": true
+      },
+      {
+        "path": "www/html5/assets_m846/69663d8c31674ace8a931410bf4116b0ca626a693874d3e742f422a88f85e34f.png",
+        "sha256Verified": true
+      },
+      {
+        "path": "www/html5/assets_m846/748b1a5a05da70c7260907e7cd01d9ba83a798262c2ece982c07b240fde9da24.png",
+        "sha256Verified": true
+      },
+      {
+        "path": "www/html5/assets_m846/8e55a9c822cfb373b34820c2708ac2b001cbeb081f831a0e3e7b2cb9d4251c4d.png",
+        "sha256Verified": true
+      },
+      {
+        "path": "www/html5/assets_m846/99abb947e6568633b5970aa308555c6dcf150c8dc87460e1ad6359a27ded4c17.png",
+        "sha256Verified": true
+      },
+      {
+        "path": "www/html5/assets_m846/b6ab310e405ceafdbe1366bc0cba70255fbb7c7b7219fe77c25df5a5b0b982c6.png",
+        "sha256Verified": true
+      },
+      {
+        "path": "www/html5/assets_m846/b758962f42c2bbba8c622568ff48cc5138ad6402d0040c114e5cfe928f22c5cd.png",
+        "sha256Verified": true
+      },
+      {
+        "path": "www/html5/assets_m846/bb64f84c7a80d827507d4f1a64097276d2612a39344169f07363719f84832f8c.png",
+        "sha256Verified": true
+      },
+      {
+        "path": "www/html5/assets_m846/d6c37c43c7921eb66b121c67821f5e0d9d663b3f0053d01b6f71f17e0d45b086.png",
+        "sha256Verified": true
+      },
+      {
+        "path": "www/html5/assets_m846/f8cf517834e35f15c55472b94b92ea321f25635b3418a4e15bd78be5ef731689.png",
+        "sha256Verified": true
+      },
+      {
+        "path": "www/html5/battle_view.js",
+        "sha256Verified": true
+      },
+      {
+        "path": "www/html5/index.html",
+        "buildVerified": true
+      },
+      {
+        "path": "www/html5/m6_assets.js",
+        "sha256Verified": true
+      },
+      {
+        "path": "www/html5/m845_nested_body.js",
+        "sha256Verified": true
+      },
+      {
+        "path": "www/html5/m846_groot_rotation_catalog.json",
+        "sha256Verified": true
+      },
+      {
+        "path": "www/html5/m846_skin_effects.js",
+        "sha256Verified": true
+      },
+      {
+        "path": "www/html5/m846_skin_effects_catalog.json",
+        "sha256Verified": true
+      }
+    ]
+  },
+  "stagingBrowser": {
+    "passed": true,
+    "results": [
+      {
+        "name": "Iron Man",
+        "tankId": 10000001,
+        "externalId": 10126,
+        "scenePrepared": true,
+        "pages": 3,
+        "pagesLoaded": true,
+        "integrityChecks": 166,
+        "checks": [
+          {
+            "label": "Cũ",
+            "backend": "Canvas2D",
+            "distinctRenderedFrames": 1
+          },
+          {
+            "label": "Mới",
+            "backend": "Canvas2D",
+            "distinctRenderedFrames": 12
+          },
+          {
+            "label": "Cũ",
+            "backend": "WebGL",
+            "distinctRenderedFrames": 1
+          },
+          {
+            "label": "Mới",
+            "backend": "WebGL",
+            "distinctRenderedFrames": 12
+          }
+        ]
+      },
+      {
+        "name": "Bí Ngô Vương",
+        "tankId": 10000052,
+        "externalId": 10605,
+        "scenePrepared": true,
+        "pages": 3,
+        "pagesLoaded": true,
+        "integrityChecks": 346,
+        "checks": [
+          {
+            "label": "Cũ",
+            "backend": "Canvas2D",
+            "distinctRenderedFrames": 1
+          },
+          {
+            "label": "Mới",
+            "backend": "Canvas2D",
+            "distinctRenderedFrames": 24
+          },
+          {
+            "label": "Cũ",
+            "backend": "WebGL",
+            "distinctRenderedFrames": 1
+          },
+          {
+            "label": "Mới",
+            "backend": "WebGL",
+            "distinctRenderedFrames": 24
+          }
+        ]
+      },
+      {
+        "name": "Black Panther",
+        "tankId": 10000100,
+        "externalId": 10698,
+        "scenePrepared": true,
+        "pages": 3,
+        "pagesLoaded": true,
+        "integrityChecks": 516,
+        "checks": [
+          {
+            "label": "Cũ",
+            "backend": "Canvas2D",
+            "distinctRenderedFrames": 1
+          },
+          {
+            "label": "Mới",
+            "backend": "Canvas2D",
+            "distinctRenderedFrames": 8
+          },
+          {
+            "label": "Cũ",
+            "backend": "WebGL",
+            "distinctRenderedFrames": 1
+          },
+          {
+            "label": "Mới",
+            "backend": "WebGL",
+            "distinctRenderedFrames": 8
+          }
+        ]
+      },
+      {
+        "name": "Ngưu Ma Vương",
+        "tankId": 10000103,
+        "externalId": 10706,
+        "scenePrepared": true,
+        "pages": 3,
+        "pagesLoaded": true,
+        "integrityChecks": 684,
+        "checks": [
+          {
+            "label": "Cũ",
+            "backend": "Canvas2D",
+            "distinctRenderedFrames": 1
+          },
+          {
+            "label": "Mới",
+            "backend": "Canvas2D",
+            "distinctRenderedFrames": 10
+          },
+          {
+            "label": "Cũ",
+            "backend": "WebGL",
+            "distinctRenderedFrames": 1
+          },
+          {
+            "label": "Mới",
+            "backend": "WebGL",
+            "distinctRenderedFrames": 10
+          }
+        ]
+      }
+    ],
+    "historicalCatalogPreserved": true,
+    "grootShadowPlacement": [
+      10,
+      9
+    ],
+    "integrityFailures": 0,
+    "mode": "staging",
+    "startup": {
+      "build": "bb-rotation-skins-20261217ai",
+      "screen": "login",
+      "splashCleared": true
+    },
+    "pageErrors": [],
+    "isolatedHeadlessBrowser": true,
+    "existingBrowserSessionUsed": false,
+    "authenticatedAccountUsed": false,
+    "scope": "Actual deployed renderer and assets; synthetic presentation times, not reference-server combat"
+  },
+  "publicBrowser": {
+    "passed": true,
+    "results": [
+      {
+        "name": "Iron Man",
+        "tankId": 10000001,
+        "externalId": 10126,
+        "scenePrepared": true,
+        "pages": 3,
+        "pagesLoaded": true,
+        "integrityChecks": 166,
+        "checks": [
+          {
+            "label": "Cũ",
+            "backend": "Canvas2D",
+            "distinctRenderedFrames": 1
+          },
+          {
+            "label": "Mới",
+            "backend": "Canvas2D",
+            "distinctRenderedFrames": 12
+          },
+          {
+            "label": "Cũ",
+            "backend": "WebGL",
+            "distinctRenderedFrames": 1
+          },
+          {
+            "label": "Mới",
+            "backend": "WebGL",
+            "distinctRenderedFrames": 12
+          }
+        ]
+      },
+      {
+        "name": "Bí Ngô Vương",
+        "tankId": 10000052,
+        "externalId": 10605,
+        "scenePrepared": true,
+        "pages": 3,
+        "pagesLoaded": true,
+        "integrityChecks": 346,
+        "checks": [
+          {
+            "label": "Cũ",
+            "backend": "Canvas2D",
+            "distinctRenderedFrames": 1
+          },
+          {
+            "label": "Mới",
+            "backend": "Canvas2D",
+            "distinctRenderedFrames": 24
+          },
+          {
+            "label": "Cũ",
+            "backend": "WebGL",
+            "distinctRenderedFrames": 1
+          },
+          {
+            "label": "Mới",
+            "backend": "WebGL",
+            "distinctRenderedFrames": 24
+          }
+        ]
+      },
+      {
+        "name": "Black Panther",
+        "tankId": 10000100,
+        "externalId": 10698,
+        "scenePrepared": true,
+        "pages": 3,
+        "pagesLoaded": true,
+        "integrityChecks": 516,
+        "checks": [
+          {
+            "label": "Cũ",
+            "backend": "Canvas2D",
+            "distinctRenderedFrames": 1
+          },
+          {
+            "label": "Mới",
+            "backend": "Canvas2D",
+            "distinctRenderedFrames": 8
+          },
+          {
+            "label": "Cũ",
+            "backend": "WebGL",
+            "distinctRenderedFrames": 1
+          },
+          {
+            "label": "Mới",
+            "backend": "WebGL",
+            "distinctRenderedFrames": 8
+          }
+        ]
+      },
+      {
+        "name": "Ngưu Ma Vương",
+        "tankId": 10000103,
+        "externalId": 10706,
+        "scenePrepared": true,
+        "pages": 3,
+        "pagesLoaded": true,
+        "integrityChecks": 684,
+        "checks": [
+          {
+            "label": "Cũ",
+            "backend": "Canvas2D",
+            "distinctRenderedFrames": 1
+          },
+          {
+            "label": "Mới",
+            "backend": "Canvas2D",
+            "distinctRenderedFrames": 10
+          },
+          {
+            "label": "Cũ",
+            "backend": "WebGL",
+            "distinctRenderedFrames": 1
+          },
+          {
+            "label": "Mới",
+            "backend": "WebGL",
+            "distinctRenderedFrames": 10
+          }
+        ]
+      }
+    ],
+    "historicalCatalogPreserved": true,
+    "grootShadowPlacement": [
+      10,
+      9
+    ],
+    "integrityFailures": 0,
+    "mode": "domain",
+    "startup": {
+      "build": "bb-rotation-skins-20261217ai",
+      "screen": "login",
+      "splashCleared": true
+    },
+    "pageErrors": [],
+    "isolatedHeadlessBrowser": true,
+    "existingBrowserSessionUsed": false,
+    "authenticatedAccountUsed": false,
+    "scope": "Actual deployed renderer and assets; synthetic presentation times, not reference-server combat"
+  },
+  "tests": {
+    "javascriptPassed": 209,
+    "pixelComparisons": 316,
+    "pixelWithinThreshold": 284,
+    "pixelUnverified": 32,
+    "grootComparisons": 64,
+    "parentSources": 5,
+    "parentRewindCases": 25,
+    "temporaryStageStopped": true
+  }
+}
