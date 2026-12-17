@@ -1,6 +1,6 @@
 # M840 — đối chiếu luật sự kiện với client và bảng của dự án
 
-Build: `bb-original-events-20261217ab`.
+Build cuối: `bb-original-events-20261217ac` (phần xử lý thưởng phát hành trong `ab`).
 
 Ưu tiên yêu cầu mới: source ActionScript/SWF và bảng cùng dự án. Không gọi dữ liệu Netzone đã chuyển thể là luật máy chủ Bang Bang gốc. Bảng trong dự án cũng có các dòng đã Việt hóa/gia hạn đến 2036; đây không phải bằng chứng có source máy chủ thương mại nguyên bản.
 
@@ -41,3 +41,5 @@ Kiểm tra staging bằng tài khoản QA/database riêng; kiểm tra production
 Bộ kiểm tra local: **133 Python, 179 JavaScript**, không lỗi.
 
 Staging đã qua cả 12 tháng, cả 10 hộp với template/consumer thật, EXP với CHAR_BASIC thật và nhận qua hai API dùng chung biên nhận; ngưỡng Lửa trại 9→10. Trình duyệt headless QA đã nhận/mở quà, tải lại giữ đúng số dư, bốn viewport, không lỗi JS/asset. Production đã phát hành 9 file, có bản sao SQLite/code và health tốt; 5 file frontend công khai xác minh SHA-256.
+
+Bản giao diện cuối `ac`: nút mở hộp nằm trong hàng tiêu đề lịch, không đè lên các rương mốc. Có kiểm tra vị trí so với nhãn tháng, thao tác nhận/mở thật và cả bốn viewport. Cập nhật nóng 2 file, không khởi động lại game; frontend công khai xác minh SHA-256 và health tốt.

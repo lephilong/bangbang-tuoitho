@@ -20,7 +20,7 @@ export class M832Meta extends M831Events{
   this.extraMovies=[];this.nativeCards=[];
   if(this.mode==='bonfire')this.initBonfire();
   else if(this.mode==='mystery'){this.hide('btnUnlockBuy');this.hide('effectUnlockBuy');this.q('btnRefeshGoodsList').setAttribute('aria-label','Làm mới cửa hàng');this.countdownTimer=setInterval(()=>this.countdown(),1000);}
-  else if(this.mode==='signin'){for(const id of ['btnDoubleSignin','btnBecomeVip','swfSignin'])this.hide(id);this.q('btnSignin').dataset.testid='meta-signin';this.signinPacks=at(this.button('Mở quà điểm danh',()=>this.showPacks(),'meta-signin-packs'),24,10,180,24);this.root.append(this.signinPacks);}
+  else if(this.mode==='signin'){for(const id of ['btnDoubleSignin','btnBecomeVip','swfSignin'])this.hide(id);this.q('btnSignin').dataset.testid='meta-signin';this.signinPacks=at(this.button('Mở quà điểm danh',()=>this.showPacks(),'meta-signin-packs'),50,64,165,24);this.root.append(this.signinPacks);}
   else if(this.mode==='conversions'){this.convertTab='btnMeterial';this.convertPage=0;}
   else if(this.mode==='vip'){this.native.applyState(this.root,'first',false);for(const id of ['lblLeftVipDay','lblVipTodayPoint','csvVipAdd','csvNextVip','btnMoreVip','swfGetVipLvReward'])this.hide(id);const b=this.q('btnBuyVip');b.disabled=true;b.title='Chưa mở nạp VIP — cùng trạng thái Netzone';this.q('btnVipPrivilege').dataset.testid='meta-vip-privileges';}
   else if(this.mode==='vip_privileges'){this.vipIndex=1;for(const id of ['btnMoreVip','vipLvAward1'])this.hide(id);}
