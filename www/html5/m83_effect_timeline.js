@@ -18,7 +18,8 @@ export class NativeEffectClock {
     // boundaries; it does not make a source frame advance early in practice.
     const slot = Math.floor(Math.max(0, now - this.origin) / this.tickMs + 1e-9);
     if (slot > this.slot) {
-      const step = Math.min(2, slot - this.slot);
+      // ProcessManager.processNormal runs once; only processExact catches up.
+      const step = 1;
       this.droppedTicks += Math.max(0, slot - this.slot - step);
       this.slot = slot; this.tick += step;
     }
