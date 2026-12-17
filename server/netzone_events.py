@@ -211,7 +211,8 @@ def _status(db, ident, state, available):
         growth.append(dict(id=q['nQuestId'], name=q['szName'], description=q['szDesc'], kind=kind,
             need=need, progress=min(need, progress[kind]), claimed=q['nQuestId'] in claimed,
             active=_growth_active(q,progress['character'],time.time()), rewards=_growth_public_rewards(q,available)))
-    prizes = [dict(r, probability=r['weight'] / sum(p['weight'] for p in source['prizes'])) for r in source['prizes']]
+    weights=_prize_weights(source['prizes'])
+    prizes = [dict(r, probability=w/sum(weights)) for r,w in zip(source['prizes'],weights)]
     history = [dict(r) for r in db.execute('SELECT name,slot,amount,created_at FROM bb_lucky_history ORDER BY id DESC LIMIT 20')]
     owned = {int(r[0]) for r in db.execute('SELECT tank_id FROM garage WHERE profile_id=? AND json_extract(data,\'$.cont_type\')=0', (ident,))}
     return dict(success=True, profileId=ident, dayKey=today, tickets=_count(bags, TICKET), vp=_count(bags, VP),
@@ -220,7 +221,7 @@ def _status(db, ident, state, available):
         eggs=[dict(itemId=i, name=source['items'][str(i)]['szName'], **source['eggInfo'][str(i)]) for i in source['eggIds']],
         prizes=prizes, history=history, growth=growth,
         bag=[dict(itemId=int(k), name='Vé Vòng Quay' if int(k)==TICKET else 'Vé VP' if int(k)==VP else row['szName'], count=_count(bags, int(k))) for k,row in source['items'].items() if int(k) in (TICKET, VP, 2005023, 2005024,2010007) or k in source['eggInfo'] or int(k) in {e['fragmentId'] for e in source['eggInfo'].values()}],
-        ownedTanks=sorted(owned), rules=dict(wheel='12 ô có xác suất bằng nhau: 1/12 mỗi ô.',
+        ownedTanks=sorted(owned), rules=dict(wheel='Xác suất theo trọng số cấu hình máy chủ; xem tỷ lệ từng ô bên dưới.',
             egg='90%: 1–5 mảnh; 5%: Tank LV1; 5%: nguyên liệu/Bạc. Nếu đã có Tank vĩnh viễn, nhánh Tank nhận 5 mảnh. Các lựa chọn trong mỗi nhóm có xác suất bằng nhau.',
             craft='100 mảnh đổi Tank vĩnh viễn theo cấp của thẻ trong công thức. Không trừ mảnh nếu đã sở hữu.'))
 
@@ -291,8 +292,26 @@ def _slot_reward(prize, fund):
         fund if kind == 'jackpot' else prize['quantity'])
 
 
+def _prize_weights(prizes):
+    weights=[p.get('weight') for p in prizes]
+    if (len(prizes)!=12 or any(p.get('slot')!=i for i,p in enumerate(prizes))
+            or any(type(w) is not int or w<0 for w in weights)
+            or not 0<sum(weights)<=MAX_INT):
+        raise RewardError('wheel_config','Cấu hình trọng số vòng quay không hợp lệ; vé được giữ nguyên.')
+    return weights
+
+
+def _draw_slot(weights):
+    roll=secrets.randbelow(sum(weights))
+    for slot,weight in enumerate(weights):
+        if roll<weight:return slot
+        roll-=weight
+    raise RewardError('wheel_config','Không chọn được ô thưởng; vé được giữ nguyên.')
+
+
 def _spin(db, count, available):
     source, bags = catalog(), inventory.load(db)
+    weights=_prize_weights(source['prizes'])
     if _count(bags, TICKET) < count:
         raise RewardError('insufficient_tickets', 'Không đủ Vé Vòng Quay. Nhận vé từ nhiệm vụ hoặc mua vé trước.')
     fund = db.execute('SELECT amount FROM bb_lucky_fund WHERE id=1').fetchone()[0]
@@ -300,13 +319,14 @@ def _spin(db, count, available):
         raise RewardError('fund_overflow', 'Quỹ đã đạt giới hạn; vé được giữ nguyên.')
     # Conservative capacity proof BEFORE drawing: enough room/wallet headroom
     # for every slot repeated count times. A full bag cannot reroll rare drops.
-    worst = [_slot_reward(p, fund + count * 50) for p in source['prizes']]
-    worst = [dict(r, quantity=r['quantity'] * (1 if p['kind']=='jackpot' else count)) for r,p in zip(worst,source['prizes'])]
+    reachable=[p for p,w in zip(source['prizes'],weights) if w]
+    worst = [_slot_reward(p, fund + count * 50) for p in reachable]
+    worst = [dict(r, quantity=r['quantity'] * (1 if p['kind']=='jackpot' else count)) for r,p in zip(worst,reachable)]
     _plan(db, _rewards(worst), available, [(TICKET, count)])
     awards, grants = [], []
     for _ in range(count):
         fund += 50
-        slot = secrets.randbelow(12)
+        slot = _draw_slot(weights)
         prize = source['prizes'][slot]
         reward = _slot_reward(prize, fund)
         grants.append(reward)
