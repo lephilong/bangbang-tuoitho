@@ -279,7 +279,7 @@ export class M8UIAssets {
     const sequence=portrait&&(portrait.animation||this.hud.effects?.[portrait.effect]);
     if(sequence) {
       const native=this.presentation?.portraits?.[String(externalId)];
-      const viewport=animate&&size>=140&&(preferNative||native?.requiresNativeTimeline||sequence.mode==='independent-layers')?nativePortraitViewport(native):null;
+      const viewport=animate&&(preferNative||native?.requiresNativeTimeline||size>=140&&sequence.mode==='independent-layers')?nativePortraitViewport(native):null;
       const body=makeSequence(sequence,'m83-body-fallback',viewport?[0,0]:(portrait.bitmapOffset||[0,0]));
       if(viewport){
         const fallback=element('span',null,'m83-native-body-fallback');fallback.append(body.layer);

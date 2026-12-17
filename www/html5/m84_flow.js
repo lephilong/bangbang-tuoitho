@@ -276,7 +276,7 @@ function createRoomCard(ui,person,slot,camp,selfCamp,seat=null){
   // Retain the equipped ornament in the sidebar, profile and loading card.
   // CHAR_BRIEF.level is the character level. AvatarView takes tankLevel.
   const tank={...person,level:person.tankLevel||1};
-  const portrait=ui.assets.portraitForTank(tank,{size:random?140:100});root.append(random?at(portrait,9,145,140,140):at(portrait,29,51,100,100));
+  const portrait=ui.assets.portraitForTank(tank,{size:random?140:100,preferNative:true});root.append(random?at(portrait,9,145,140,140):at(portrait,29,51,100,100));
   if(random){const head=ui.assets.get(ui.assets.chrome?.avatars?.[String(person.avatarId)]);if(head)root.append(at(assetImage(head,person.name),13,42,50,50));}
   const namePresentation=roomNamePresentation(person,ui.assets,{compact:!random});
   root.append(art(ui,'avatar_card_name',13,random?99:39),

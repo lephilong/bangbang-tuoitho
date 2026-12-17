@@ -23,7 +23,7 @@ export function createNetzoneRandomCard(ui,person,slot,host,seat){
   const vip=roomNamePresentation(person,ui.assets);q('imgVipLevel').hidden=!vip.vipAsset;if(vip.vipAsset){native.setImage(q('imgVipLevel'),vip.vipAsset);at(q('imgVipLevel'),...vip.vip);Object.assign(q('imgVipLevel')._native.description.properties,{x:vip.vip[0],y:vip.vip[1],width:vip.vip[2],height:vip.vip[3]});}
   const head=ui.assets.get(ui.assets.chrome?.avatars?.[String(person.avatarId)]);q('imgHead').replaceChildren(...(head?[assetImage(head,person.name)]:[]));
   const badge=ui.assets.get('chrome.charLevel'+person.level);q('cvsCharLevel').replaceChildren(...(badge?[assetImage(badge,'Cấp '+person.level)]:[]));
-  const tank={...person,level:person.tankLevel||1};portrait=ui.assets.portraitForTank(tank,{size:140,animate:true});native.root.append(at(portrait,9,125,140,140));
+  const tank={...person,level:person.tankLevel||1};portrait=ui.assets.portraitForTank(tank,{size:140,animate:true,preferNative:true});native.root.append(at(portrait,9,125,140,140));
   q('lblTankName').textContent=nativeText(ui.assets.garage.items[ui.assets.garage.skins.find(s=>s.externalId===person.externalId&&s.tankId===person.tankId)?.itemId]?.name||ui.assets.tankName(person.tankId));q('lblTankName').title=q('lblTankName').textContent;Object.assign(q('lblTankName')._native.description.properties,{x:41,width:105,height:22});
   const tankLevel=ui.assets.get('tank.level'+tank.level)||ui.assets.get('chrome.tankLevel'+tank.level);q('imgTankLevel').replaceChildren(...(tankLevel?[assetImage(tankLevel,'Lv.'+tank.level)]:[]));
   const ornament=ui.assets.accountPresentation?.decorations?.[String(person.decorateId)],key=roomOrnamentKey(ornament,'normal'),art=key&&ui.assets.get(key),rect=roomOrnamentRect(art,'normal');

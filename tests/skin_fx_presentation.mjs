@@ -17,6 +17,14 @@ function preview(externalId,tank,options={}){
   const entries=[];const assets={presentation,hud:{portraits:{[externalId]:{asset:{url:'/original.png',width:200,height:200}}}},animations:new Set(),drawPortrait:entry=>entries.push(entry),schedule(){}};
   return {host:M8UIAssets.prototype.createPortrait.call(assets,externalId,{tank,animate:true,...options}),entries,assets};
 }
+for(const preferNative of [false,true])test(`small room portraits preserve required native child timelines (preferNative=${preferNative})`,()=>{
+ const id=10667,calls=[];
+ const assets={presentation,hud:{portraits:{[id]:{animation:{frames:[{}],frameMs:1000/24}}}},animations:new Set(),drawPortrait(){},schedule(){},
+  menuAnimations:{image(asset,alt,cls,options){calls.push({asset,options});return new Node('span');}}};
+ M8UIAssets.prototype.createPortrait.call(assets,id,{size:100,animate:true,preferNative,clearEffect:true});
+ assert.equal(calls.length,1,'A small CSS size cannot replace required native masks/child playback');
+ assert.equal(calls[0].asset.logical,presentation.portraits[id].logical);
+});
 for(const quality of [2,3,4,5])test(`skin tier ${quality} preserves its source body without equipping a halo`,()=>{
   const [tankId,rows]=Object.entries(presentation.skinCandidates).find(([,rows])=>rows.some(row=>row.quality===quality));
   const skin=rows.find(row=>row.quality===quality),{host}=preview(skin.externalId,{tankId:Number(tankId),level:1,externalId:0,haloId:0});
