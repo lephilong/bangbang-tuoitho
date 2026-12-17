@@ -1,0 +1,41 @@
+<!doctype html><meta charset="utf-8"><base href="/html5/"><main></main><script type="module">
+import {SpriteSurface} from './sprite_surface.js';
+import {nativeStaticFilter,nativeRenderableFilter} from './m72_status_presentation.js';
+const identity=[1,0,0,0,0,0,1,0,0,0,0,0,1,0,0,0,0,0,1,0];
+try{
+ const fixture=await(await fetch('./__qa_m848_stone_fixture.json')).json();
+ const decode=hex=>[16,8,0,24].map(s=>(parseInt(hex,16)>>>s)&255);
+ const input=fixture.source.map(decode),expected=fixture.convolution.map(decode);
+ const image=document.createElement('canvas');image.width=image.height=5;
+ const data=image.getContext('2d').createImageData(5,5);data.data.set(input.flat());image.getContext('2d').putImageData(data,0,0);
+ const pass=nativeRenderableFilter(nativeStaticFilter(2));if(!pass.complete||!pass.convolution)throw Error('Stone filter chain missing');
+ const results=[];
+ for(const forceCanvas of [true,false]){
+  const canvas=document.createElement('canvas');document.querySelector('main').append(canvas);const s=new SpriteSurface(canvas,{forceCanvas});s.resize(5,5,1);
+  if(s.backend!==(forceCanvas?'Canvas2D':'WebGL'))throw Error('Wrong backend');
+  const pixels=()=>{if(s.gl)s.gl.finish();const c=document.createElement('canvas');c.width=c.height=5;c.getContext('2d').drawImage(s.canvas,0,0);return c.getContext('2d').getImageData(0,0,5,5).data;};
+  const draw=()=>s.draw(image,{sw:5,sh:5,x:2.5,y:2.5,bitmapSmoothing:false});
+  s.clear();s.withColorMatrix(pass.matrix,draw,{key:'shared',convolution:pass.convolution});const after=pixels();let maximumError=0;
+  for(let i=0;i<25;i++)for(let ch=0;ch<3;ch++){
+   const e=expected[i][0]*expected[i][3]/255+[9,14,18][ch]*(1-expected[i][3]/255);
+   maximumError=Math.max(maximumError,Math.abs(after[i*4+ch]-e));
+  }
+  if(maximumError>4)throw Error(s.backend+' Adobe convolution fixture differs '+maximumError);
+  s.clear();s.withColorMatrix(pass.matrix,()=>s.draw(image,{sw:5,sh:5,x:1.5,y:2.5,bitmapSmoothing:false}),
+   {key:'edge',convolution:pass.convolution});const cropped=pixels();let edgeError=0;
+  for(let y=0;y<5;y++)for(let x=0;x<4;x++)for(let ch=0;ch<3;ch++)
+   edgeError=Math.max(edgeError,Math.abs(cropped[(y*5+x)*4+ch]-after[(y*5+x+1)*4+ch]));
+  if(edgeError>1)throw Error('Offscreen convolution neighbor was clipped '+edgeError);
+  s.clear();s.withColorMatrix(identity,draw,{key:'shared'});const restored=pixels();let resetError=0;
+  for(let i=0;i<25;i++)for(let ch=0;ch<3;ch++){
+   const e=input[i][ch]*input[i][3]/255+[9,14,18][ch]*(1-input[i][3]/255);
+   resetError=Math.max(resetError,Math.abs(restored[i*4+ch]-e));
+  }
+  if(resetError>2)throw Error('Convolution leaked into the next plain filter');
+  const stats=s.colorFilters.snapshot();if(stats.convolutionPasses!==2||stats.failures||stats.gpuReadbacks)throw Error('Wrong filter pipeline stats');
+  results.push({backend:s.backend,maximumAdobePixelError:maximumError,maximumResetPixelError:resetError,maximumViewportEdgeError:edgeError,stats});
+  s.dispose();if(s.gl)s.gl.getExtension('WEBGL_lose_context')?.loseContext();
+ }
+ window.qaResult={passed:true,scope:'Actual shader/Canvas convolution versus Adobe Flash synthetic RGBA control; no game account',results};
+}catch(e){window.qaResult={passed:false,error:e.stack};}
+</script>

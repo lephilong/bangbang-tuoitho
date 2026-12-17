@@ -912,7 +912,7 @@ export class BattleView {
           const filter = nativeStatus?.[`${component}Filter`];
           const pass=nativeRenderableFilter(filter);
           if (pass) {
-            const result = this.surface.withColorMatrix(pass.matrix, () => draw(1), {alpha, key: `${lifeKey}:${component}`});
+            const result = this.surface.withColorMatrix(pass.matrix, () => draw(1), {alpha,key:`${lifeKey}:${component}`,convolution:pass.convolution});
             row.nativeStatus.drawn[component] = result.drawn && result.applied;
             row.nativeStatus.applied[component] = result.applied ? pass.kind : null;
           } else draw(alpha);

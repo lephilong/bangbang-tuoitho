@@ -1,6 +1,7 @@
 // Only these three source-audited trees may use the depth/clock compositor.
 import {replaceNativeBodySource,sourceBodyClock} from './m845_nested_body.js';
-export const M847_CATALOG_SHA='66e9b8130b51f7b2a38f30e180479911487292f41ea8ee6e19336f571cbeed81';
+export const M847_CATALOG_FILE='m848_native_body_catalog.json';
+export const M847_CATALOG_SHA='431afae5d0d493a23ca9a2e0ce087fefd4a817de1faca584ea2fab7c75e9b0b1';
 const sources=new Map([
  ['2f672e0bed4067a1899d2d459e40172dfdc0d15d54dae713139ca9ac752d6a3e',['leishen_pf03_body.swf',15,
   [[0,17,'body','normal'],[1,16,'stage','normal'],[3,1,'static','normal'],[4,15,'stage','normal'],[6,15,'stage','normal'],[8,50,'stage','invert'],[12,50,'stage','invert']]]],
@@ -25,7 +26,7 @@ export function hasM847BodySource(catalog){
  return [...sources].some(([sha,[name]])=>catalog.assets?.['zh_CN/tank/body/'+name]?.sha256===sha);
 }
 let loading;
-export async function loadM847BodyTimelines(url='./m847_complex_body_catalog.json?v='+M847_CATALOG_SHA){
+export async function loadM847BodyTimelines(url='./'+M847_CATALOG_FILE+'?v='+M847_CATALOG_SHA){
  if(!loading)loading=(async()=>{
   const response=await fetch(url,{cache:'default'});
   if(!response.ok)throw Error('Không tải được timeline thân tank.');

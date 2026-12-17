@@ -10,9 +10,11 @@ export const NATIVE_STATIC_MATRICES = Object.freeze({
 });
 export const NATIVE_STONE_SOURCE = Object.freeze({matrixX: 3, matrixY: 3,
   matrix: Object.freeze([-2, -1, -1, 0, 1, 0, 1, 2]), divisor: 5, bias: 100,
+  // Adobe Flash 32.0.0.465: ConvolutionFilter's constructor pads to X * Y.
+  resolvedMatrix:Object.freeze([-2,-1,-1,0,1,0,1,2,0]),
   preserveAlpha: true, clamp: true,
   grayMatrix: Object.freeze([1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 1, 0]),
-  rendererReady: false, unresolved: 'native-3x3-convolution-has-eight-coefficients'});
+  rendererReady:true,unresolved:null});
 
 export function isNativeSpeedBuff(row) {
   // BuffTool.isSpeedBuff + CTank.addBuff: do not infer from name, ID or value.
@@ -26,19 +28,18 @@ export function isNativeStaticBuff(row) {
 
 export function nativeStaticFilter(showType) {
   showType = Number(showType) || 0;
-  if (showType === 2) return {showType, kind: 'stone', rendererReady: false,
-    matrix: null, partialMatrix:NATIVE_STONE_SOURCE.grayMatrix,partialKind:'stone-gray-only',
-    source: NATIVE_STONE_SOURCE, unresolved: NATIVE_STONE_SOURCE.unresolved};
+  if (showType === 2) return {showType, kind: 'stone', rendererReady:true,
+    matrix:NATIVE_STONE_SOURCE.grayMatrix,convolution:NATIVE_STONE_SOURCE,
+    source:NATIVE_STONE_SOURCE,unresolved:null};
   const kind = showType === 3 ? 'freeze' : showType === 7 ? 'golden' : 'none';
   return {showType: kind === 'none' ? 0 : showType, kind, rendererReady: true,
     matrix: NATIVE_STATIC_MATRICES[kind] || null, unresolved: null};
 }
 
-// The final gray pass is verified; the convolution chain is still incomplete.
+// Preserve the source filter-list order: convolution, then ColorMatrix gray.
 export function nativeRenderableFilter(filter){
-  if(filter?.rendererReady&&filter.matrix)return {matrix:filter.matrix,kind:filter.kind,complete:true};
-  if(filter?.kind==='stone'&&filter.partialMatrix===NATIVE_STONE_SOURCE.grayMatrix)
-    return {matrix:filter.partialMatrix,kind:'stone-gray-only',complete:false};
+  if(filter?.rendererReady&&filter.matrix)return {matrix:filter.matrix,kind:filter.kind,complete:true,
+    ...(filter.convolution?{convolution:filter.convolution}:{})};
   return null;
 }
 

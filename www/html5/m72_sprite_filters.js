@@ -13,7 +13,35 @@ export function colorMatrixPixel(pixel, matrix, out = new Uint8ClampedArray(4)) 
   return out;
 }
 
-export function colorGroupBounds(commands, ratio, viewWidth, viewHeight) {
+export function nativeConvolutionKernel(filter){
+  if(filter?.matrixX!==3||filter.matrixY!==3||filter.preserveAlpha!==true||filter.clamp!==true
+    ||!Number.isFinite(filter.divisor)||filter.divisor===0||!Number.isFinite(filter.bias)
+    ||filter.resolvedMatrix?.length!==9||!filter.resolvedMatrix.every(Number.isFinite))
+    throw new TypeError('A verified finite 3 by 3 clamp/preserve-alpha convolution is required');
+  return filter.resolvedMatrix;
+}
+
+/** Straight RGBA compatibility path; neighbors always read the unchanged source.
+ * Flash truncates the convolution color result; alpha is copied from the center. */
+export function nativeConvolutionImage(data,width,height,filter){
+  const kernel=nativeConvolutionKernel(filter),out=new Uint8ClampedArray(data.length);
+  if(!Number.isInteger(width)||!Number.isInteger(height)||width<1||height<1||data.length!==width*height*4)
+    throw new TypeError('Convolution dimensions must match the RGBA buffer');
+  for(let y=0;y<height;y++)for(let x=0;x<width;x++){
+    const at=(y*width+x)*4;let r=0,g=0,b=0;
+    if(!data[at+3])continue;
+    for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++){
+      const i=(Math.min(height-1,Math.max(0,y+dy))*width+Math.min(width-1,Math.max(0,x+dx)))*4;
+      const k=kernel[(dy+1)*3+dx+1];
+      if(data[i+3]){r+=data[i]*k;g+=data[i+1]*k;b+=data[i+2]*k;}
+    }
+    out[at]=Math.floor(r/filter.divisor+filter.bias);out[at+1]=Math.floor(g/filter.divisor+filter.bias);
+    out[at+2]=Math.floor(b/filter.divisor+filter.bias);out[at+3]=data[at+3];
+  }
+  return out;
+}
+
+export function colorGroupBounds(commands, ratio, viewWidth, viewHeight,viewportPadding=0) {
   let left = Infinity, top = Infinity, right = -Infinity, bottom = -Infinity;
   for (const {options: o} of commands) {
     const cos = Math.cos(o.rotation), sin = Math.sin(o.rotation);
@@ -26,9 +54,10 @@ export function colorGroupBounds(commands, ratio, viewWidth, viewHeight) {
   }
   // Color matrices have no spatial radius. Clipping to the viewport neither
   // loses neighboring samples nor changes any visible filtered pixel.
-  left = Math.max(0, Math.floor(left * ratio)); top = Math.max(0, Math.floor(top * ratio));
-  right = Math.min(Math.ceil(viewWidth * ratio), Math.ceil(right * ratio));
-  bottom = Math.min(Math.ceil(viewHeight * ratio), Math.ceil(bottom * ratio));
+  const minimum=viewportPadding?-viewportPadding:0;
+  left = Math.max(minimum, Math.floor(left * ratio)); top = Math.max(minimum, Math.floor(top * ratio));
+  right = Math.min(Math.ceil(viewWidth * ratio)+viewportPadding, Math.ceil(right * ratio));
+  bottom = Math.min(Math.ceil(viewHeight * ratio)+viewportPadding, Math.ceil(bottom * ratio));
   if (![left, top, right, bottom].every(Number.isFinite) || right <= left || bottom <= top) return null;
   return {x: left / ratio, y: top / ratio, width: (right - left) / ratio,
     height: (bottom - top) / ratio, pixelWidth: right - left, pixelHeight: bottom - top, ratio};
@@ -47,11 +76,23 @@ const fragmentSource = `
   precision mediump float;
   #endif
   varying vec2 v_uv; uniform sampler2D u_image; uniform float u_alpha;
+  uniform float u_convolution; uniform vec3 u_kernel0;uniform vec3 u_kernel1;uniform vec3 u_kernel2;
+  uniform float u_divisor;uniform float u_bias;uniform vec2 u_texel;uniform vec4 u_sampleBounds;
   uniform vec4 u_row0; uniform vec4 u_row1; uniform vec4 u_row2; uniform vec4 u_row3;
   uniform vec4 u_offset;
+  vec3 sourceAt(vec2 offset){
+    vec4 p=texture2D(u_image,clamp(v_uv+offset*u_texel,u_sampleBounds.xy,u_sampleBounds.zw));
+    return p.a>0.0?p.rgb/p.a:vec3(0.0);
+  }
   void main() {
     vec4 premult = texture2D(u_image, v_uv);
     vec4 rgba = vec4(premult.a > 0.0 ? premult.rgb / premult.a : vec3(0.0), premult.a);
+    if(u_convolution>0.5){
+      vec3 sum=sourceAt(vec2(-1.0,1.0))*u_kernel0.x+sourceAt(vec2(0.0,1.0))*u_kernel0.y+sourceAt(vec2(1.0,1.0))*u_kernel0.z
+        +sourceAt(vec2(-1.0,0.0))*u_kernel1.x+rgba.rgb*u_kernel1.y+sourceAt(vec2(1.0,0.0))*u_kernel1.z
+        +sourceAt(vec2(-1.0,-1.0))*u_kernel2.x+sourceAt(vec2(0.0,-1.0))*u_kernel2.y+sourceAt(vec2(1.0,-1.0))*u_kernel2.z;
+      rgba.rgb=floor(clamp(sum/u_divisor+vec3(u_bias),0.0,1.0)*255.0+0.0001)/255.0;
+    }
     vec4 filtered = clamp(vec4(dot(u_row0, rgba), dot(u_row1, rgba),
       dot(u_row2, rgba), dot(u_row3, rgba)) + u_offset, 0.0, 1.0);
     gl_FragColor = vec4(filtered.rgb * filtered.a, filtered.a) * u_alpha;
@@ -62,7 +103,7 @@ export class NativeColorFilterRenderer {
     this.surface = surface; this.passes = 0; this.framePasses = 0; this.failures = 0;
     this.canvasPixelReads = 0; this.cacheHits = 0; this.frame = 0;
     this.cache = new Map(); this.cacheBytes = 0; this.imageIds = new WeakMap(); this.nextImageId = 1;
-    this.target = null; this.program = null; this.lastError = null;
+    this.target = null; this.program = null; this.lastError = null;this.convolutionPasses=0;
   }
 
   beginFrame() {
@@ -73,21 +114,25 @@ export class NativeColorFilterRenderer {
   snapshot() {
     return {backend: this.surface.gl ? 'WebGL' : 'Canvas2D', passes: this.passes,
       framePasses: this.framePasses, failures: this.failures, lastError: this.lastError,
-      gpuReadbacks: 0, canvasPixelReads: this.canvasPixelReads, cacheHits: this.cacheHits,
+      gpuReadbacks: 0, convolutionPasses:this.convolutionPasses,canvasPixelReads: this.canvasPixelReads, cacheHits: this.cacheHits,
       cacheEntries: this.cache.size, targetBytes: this.target
         ? this.target.width * this.target.height * 4 : this.cacheBytes};
   }
 
-  render(commands, matrix, {alpha = 1, key = ''} = {}) {
+  render(commands, matrix, {alpha = 1, key = '',convolution=null} = {}) {
     if (!Array.isArray(matrix) || matrix.length !== 20 || matrix.some(value => !Number.isFinite(value)))
       throw new TypeError('A finite native 4 by 5 color matrix is required');
     const surface = this.surface;
-    const bounds = colorGroupBounds(commands, surface.pixelRatio || 1, surface.width, surface.height);
+    if(convolution)nativeConvolutionKernel(convolution);
+    // A visible edge pixel still needs its neighbor just outside the viewport.
+    // Keep that halo, while clamping only at the actual sprite-group bounds.
+    const bounds = colorGroupBounds(commands, surface.pixelRatio || 1, surface.width, surface.height,convolution?1:0);
     if (!bounds || alpha <= 0 || surface.lost) return {drawn: false, applied: false, backend: surface.backend};
     try {
-      if (surface.gl) this.renderGL(commands, matrix, bounds, alpha);
-      else this.renderCanvas(commands, matrix, bounds, alpha, key);
+      if (surface.gl) this.renderGL(commands, matrix, bounds, alpha,convolution);
+      else this.renderCanvas(commands, matrix, bounds, alpha, key,convolution);
       this.passes += 1; this.framePasses += 1;
+      if(convolution)this.convolutionPasses+=1;
       return {drawn: true, applied: true, backend: surface.backend};
     } catch (error) {
       this.failures += 1; this.lastError = String(error.message || error);
@@ -117,7 +162,8 @@ export class NativeColorFilterRenderer {
       gl.linkProgram(program);
       if (!gl.getProgramParameter(program, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(program));
       this.position = gl.getAttribLocation(program, 'a_position'); this.uv = gl.getAttribLocation(program, 'a_uv');
-      this.uniforms = Object.fromEntries(['u_view', 'u_image', 'u_alpha', 'u_row0', 'u_row1', 'u_row2', 'u_row3', 'u_offset']
+      this.uniforms = Object.fromEntries(['u_view', 'u_image', 'u_alpha', 'u_row0', 'u_row1', 'u_row2', 'u_row3', 'u_offset',
+        'u_convolution','u_kernel0','u_kernel1','u_kernel2','u_divisor','u_bias','u_texel','u_sampleBounds']
         .map(name => [name, gl.getUniformLocation(program, name)]));
       this.program = program;
     } catch (error) {
@@ -165,7 +211,7 @@ export class NativeColorFilterRenderer {
     gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA); gl.clearColor(0.035, 0.055, 0.07, 1);
   }
 
-  renderGL(commands, matrix, bounds, alpha) {
+  renderGL(commands, matrix, bounds, alpha,convolution) {
     const s = this.surface, gl = s.gl;
     this.initializeGL(); const target = this.targetFor(bounds.pixelWidth, bounds.pixelHeight);
     try {
@@ -185,6 +231,14 @@ export class NativeColorFilterRenderer {
       gl.vertexAttribPointer(this.uv, 2, gl.FLOAT, false, 16, 8);
       gl.uniform2f(this.uniforms.u_view, s.width, s.height); gl.uniform1i(this.uniforms.u_image, 0);
       gl.uniform1f(this.uniforms.u_alpha, alpha);
+      gl.uniform1f(this.uniforms.u_convolution,convolution?1:0);
+      if(convolution){
+        for(let i=0;i<3;i++)gl.uniform3f(this.uniforms['u_kernel'+i],...convolution.resolvedMatrix.slice(i*3,i*3+3));
+        gl.uniform1f(this.uniforms.u_divisor,convolution.divisor);gl.uniform1f(this.uniforms.u_bias,convolution.bias/255);
+        gl.uniform2f(this.uniforms.u_texel,1/target.width,1/target.height);
+        gl.uniform4f(this.uniforms.u_sampleBounds,.5/target.width,
+          1-(bounds.pixelHeight-.5)/target.height,(bounds.pixelWidth-.5)/target.width,1-.5/target.height);
+      }
       for (let row = 0; row < 4; row++) gl.uniform4f(this.uniforms[`u_row${row}`], ...matrix.slice(row * 5, row * 5 + 4));
       gl.uniform4f(this.uniforms.u_offset, matrix[4] / 255, matrix[9] / 255, matrix[14] / 255, matrix[19] / 255);
       gl.bindTexture(gl.TEXTURE_2D, target.texture); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
@@ -199,8 +253,9 @@ export class NativeColorFilterRenderer {
     } finally { this.restoreGL(); }
   }
 
-  signature(commands, matrix, bounds) {
+  signature(commands, matrix, bounds,convolution) {
     const values = [bounds.pixelWidth, bounds.pixelHeight, bounds.ratio, ...matrix];
+    if(convolution)values.push('convolution',...convolution.resolvedMatrix,convolution.divisor,convolution.bias);
     for (const {image, options: o} of commands) {
       if (!this.imageIds.has(image)) this.imageIds.set(image, this.nextImageId++);
       values.push(this.imageIds.get(image), o.sx, o.sy, o.sw, o.sh, o.x - bounds.x, o.y - bounds.y,
@@ -216,8 +271,8 @@ export class NativeColorFilterRenderer {
     this.cacheBytes -= entry.bytes; entry.canvas.width = entry.canvas.height = 1; this.cache.delete(key);
   }
 
-  renderCanvas(commands, matrix, bounds, alpha, key) {
-    const s = this.surface, signature = this.signature(commands, matrix, bounds);
+  renderCanvas(commands, matrix, bounds, alpha, key,convolution) {
+    const s = this.surface, signature = this.signature(commands, matrix, bounds,convolution);
     let entry = this.cache.get(key);
     if (entry && entry.signature === signature) this.cacheHits += 1;
     else {
@@ -245,6 +300,7 @@ export class NativeColorFilterRenderer {
       }
       const pixels = context.getImageData(0, 0, canvas.width, canvas.height); this.canvasPixelReads += 1;
       const data = pixels.data, pixel = new Uint8ClampedArray(4);
+      if(convolution)data.set(nativeConvolutionImage(data,canvas.width,canvas.height,convolution));
       for (let i = 0; i < data.length; i += 4) {
         pixel[0] = data[i]; pixel[1] = data[i + 1]; pixel[2] = data[i + 2]; pixel[3] = data[i + 3];
         colorMatrixPixel(pixel, matrix, pixel); data.set(pixel, i);

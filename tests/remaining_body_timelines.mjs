@@ -4,8 +4,12 @@ import fs from 'node:fs';
 import {createHash} from 'node:crypto';
 import {BattleView} from '../www/html5/battle_view.js';
 import {NativeEffectClock,NATIVE_EFFECT_TICK_MS} from '../www/html5/m83_effect_timeline.js';
-import {isM847Body,mergeM847BodyTimelines,M847_CATALOG_SHA,m847LayerPlacement,loadM847BodyTimelines} from '../www/html5/m847_body_timelines.js';
-const bytes=fs.readFileSync(new URL('../www/html5/m847_complex_body_catalog.json',import.meta.url)),extra=JSON.parse(bytes);
+import {isM847Body,mergeM847BodyTimelines,M847_CATALOG_SHA,M847_CATALOG_FILE,m847LayerPlacement,loadM847BodyTimelines} from '../www/html5/m847_body_timelines.js';
+const bytes=fs.readFileSync(new URL('../www/html5/'+M847_CATALOG_FILE,import.meta.url)),extra=JSON.parse(bytes);
+test('already-open M847 tabs retain their published immutable catalog',()=>{
+ const raw=fs.readFileSync(new URL('../www/html5/m847_complex_body_catalog.json',import.meta.url));
+ assert.equal(createHash('sha256').update(raw).digest('hex'),'66e9b8130b51f7b2a38f30e180479911487292f41ea8ee6e19336f571cbeed81');
+});
 for(const b of extra.bindings)test(b.logical+': held parent retains independent phases and authored per-pose matrices',()=>{
  const submitted=[],view={bodyTimelines:new Map(),nestedBodyStarts:new Map(),effects:{normalClock:new NativeEffectClock()},
  store:{recordMissing(){}},drawFrame:(asset,frame,x,y,rotation,alpha,placement,blend)=>{

@@ -1,0 +1,58 @@
+"""Rebuild the three source trees from verified Adobe captures and original bitmaps."""
+import argparse,asyncio,hashlib,json,shutil
+from pathlib import Path
+import build_m847_complex as b
+REPO=Path(__file__).resolve().parent.parent
+parser=argparse.ArgumentParser(description=__doc__)
+parser.add_argument('--captures',type=Path,required=True)
+parser.add_argument('--source-root',type=Path,default=REPO/'.work/m846/source')
+parser.add_argument('--output',type=Path,default=REPO/'.work/m848/native-groups')
+parser.add_argument('--write',action='store_true');args=parser.parse_args()
+captures=args.captures.resolve();manifest=json.loads((captures/'group-captures.json').read_bytes())
+assert manifest['projectorSha256']=='9d51df0c26e9ec4717a3da2e184cde831ca139d49e4a7c2f9e26028f8c4dfa52'
+assert manifest['quality']=='MEDIUM' and manifest['sourceSnapshotsScriptFree']
+assert manifest['privateDesktop'] and not manifest['desktopSwitched'] and not manifest['inputInjected']
+b.OUT=args.output.resolve();b.OUT.mkdir(parents=True,exist_ok=True);b.GENERATED=b.OUT/'generated';b.GENERATED.mkdir(exist_ok=True)
+b.SOURCE=args.source_root.resolve();b.ASSET_DEST=b.OUT/'assets';b.CATALOG_OUT=b.OUT/'m848_native_body_catalog.json'
+# Missing native captures are a hard error; this builder never falls back to Ruffle.
+b.HTML='<!doctype html><script>window.ready=true;window.show=()=>{throw Error("Missing Adobe source capture")}</script>'
+by_key={}
+for c in manifest['cases']:
+ key=c['id'].removeprefix('group-');png=captures/(c['id']+'.png')
+ assert hashlib.sha256(png.read_bytes()).hexdigest()==c['pngSha256']
+ by_key[key]=c;shutil.copyfile(png,b.GENERATED/(key+'.png'))
+asyncio.run(b.main())
+snapshots=list(b.OUT.glob('s*.swf'));assert len(snapshots)==292
+for file in snapshots:
+ assert hashlib.sha256(file.read_bytes()).hexdigest()==by_key[file.stem]['sourceSnapshotSha256'],file.name
+catalog=json.loads(b.CATALOG_OUT.read_bytes())
+for binding in catalog['bindings']:
+ binding['derived']['tool']='Adobe Flash 32.0.0.465 MEDIUM source group rasters + original bitmaps/affine, no replacement art'
+def rewrite(value):
+ if isinstance(value,dict):
+  if value.get('url','').startswith('/html5/assets_m847/'):
+   old=REPO/'www'/value['url'].lstrip('/')
+   if not old.is_file():value['url']=value['url'].replace('/assets_m847/','/assets_m848/')
+  for v in value.values():rewrite(v)
+ elif isinstance(value,list):
+  for v in value:rewrite(v)
+rewrite(catalog);raw=json.dumps(catalog,ensure_ascii=False,separators=(',',':')).encode();b.CATALOG_OUT.write_bytes(raw)
+published=REPO/'www/html5/m848_native_body_catalog.json'
+if args.write and published.is_file():
+ assert published.read_bytes()==raw,'Published catalogs are immutable; use a new revision filename for different source pixels'
+assets={a['url']:a for binding in catalog['bindings'] for a in binding['derived']['assets']}
+for url,asset in assets.items():
+ png=b.ASSET_DEST/(asset['sha256']+'.png')
+ assert hashlib.sha256(png.read_bytes()).hexdigest()==asset['sha256']
+ if args.write and '/assets_m848/' in url:
+  target=(REPO/'www'/url.lstrip('/')).resolve()
+  assert target.is_relative_to(REPO/'www/html5/assets_m848')
+  target.parent.mkdir(exist_ok=True);target.write_bytes(png.read_bytes())
+if args.write:published.write_bytes(raw)
+result={'sourceSnapshotsRegeneratedAndHashMatched':292,'directBitmapFrames':135,
+ 'quality':'MEDIUM','catalogSha256':hashlib.sha256(raw).hexdigest(),
+ 'pages':len(assets),'newPages':sum('/assets_m848/' in u for u in assets),
+ 'encodedBytes':sum(a['bytes'] for a in assets.values()),
+ 'decodedBytes':sum(a['width']*a['height']*4 for a in assets.values())}
+(b.OUT/'source-regeneration-proof.json').write_text(json.dumps(result,indent=2),encoding='utf-8')
+print(json.dumps(result))

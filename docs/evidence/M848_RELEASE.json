@@ -1,0 +1,68 @@
+{
+  "release": {
+    "mode": "deploy",
+    "build": "bb-native-filters-20261217ak",
+    "backup": "/srv/bb-html5/backups/before-native-filters-deploy-20261217T122818Z",
+    "httpVerifiedFiles": 11,
+    "frontendOnly": true,
+    "serverRestarted": false,
+    "healthy": true
+  },
+  "domainVerification": {
+    "url": "https://bangbang.goltong.io.vn/html5/",
+    "build": "bb-native-filters-20261217ak",
+    "publicIndexUpdated": true,
+    "healthy": true,
+    "files": [
+      {
+        "path": "www/html5/assets_m848/0fd427209c34f8d6c2e748fd961f37a18c7e0bf4d52d940be70caf5d40566b3c.png",
+        "sha256Verified": true
+      },
+      {
+        "path": "www/html5/assets_m848/7f5d662bca9f63ad89e3d345327a8e41657cea3bd0f2720207c3b5a7d36ad1fc.png",
+        "sha256Verified": true
+      },
+      {
+        "path": "www/html5/assets_m848/d266906a1bcaba0094c7b43f3c9f542ed862371b4aa26f4d51c40e86fee68759.png",
+        "sha256Verified": true
+      },
+      {
+        "path": "www/html5/assets_m848/f260ee6804c6f5d82260311a209d8f9b497e12564a9b5ada59fb0f361a975665.png",
+        "sha256Verified": true
+      },
+      {
+        "path": "www/html5/battle_view.js",
+        "sha256Verified": true
+      },
+      {
+        "path": "www/html5/index.html",
+        "buildVerified": true
+      },
+      {
+        "path": "www/html5/m72_sprite_filters.js",
+        "sha256Verified": true
+      },
+      {
+        "path": "www/html5/m72_status_presentation.js",
+        "sha256Verified": true
+      },
+      {
+        "path": "www/html5/m847_body_timelines.js",
+        "sha256Verified": true
+      },
+      {
+        "path": "www/html5/m848_native_body_catalog.json",
+        "sha256Verified": true
+      },
+      {
+        "path": "www/html5/sprite_surface.js",
+        "sha256Verified": true
+      }
+    ]
+  },
+  "javascriptTests": 223,
+  "stagingStopped": true,
+  "backendChanged": false,
+  "productionAccountUsed": false,
+  "existingBrowserSessionUsed": false
+}

@@ -103,12 +103,12 @@ export class SpriteSurface {
     try { return draw(); } finally { this.transform = old; }
   }
 
-  withColorMatrix(matrix, draw, {alpha = 1, key = ''} = {}) {
+  withColorMatrix(matrix, draw, {alpha = 1, key = '',convolution=null} = {}) {
     if (this.groupCapture) throw new Error('Nested native color filters are not supported');
     const commands = []; this.groupCapture = commands;
     try { draw(); } finally { this.groupCapture = null; }
     this.colorFilters ??= new NativeColorFilterRenderer(this);
-    return this.colorFilters.render(commands, matrix, {alpha, key});
+    return this.colorFilters.render(commands, matrix, {alpha, key,convolution});
   }
 
   initializeGL() {

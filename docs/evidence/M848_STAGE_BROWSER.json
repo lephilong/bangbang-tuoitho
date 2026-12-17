@@ -1,0 +1,161 @@
+{
+  "scene": {
+    "passed": true,
+    "results": [
+      {
+        "name": "Thor",
+        "tankId": 10000039,
+        "externalId": 10193,
+        "scenePrepared": true,
+        "pages": 5,
+        "pagesLoaded": true,
+        "integrityChecks": 159,
+        "checks": [
+          {
+            "label": "Cũ",
+            "backend": "Canvas2D",
+            "distinctRenderedFrames": 1
+          },
+          {
+            "label": "Mới",
+            "backend": "Canvas2D",
+            "distinctRenderedFrames": 101
+          },
+          {
+            "label": "Cũ",
+            "backend": "WebGL",
+            "distinctRenderedFrames": 1
+          },
+          {
+            "label": "Mới",
+            "backend": "WebGL",
+            "distinctRenderedFrames": 101
+          }
+        ]
+      },
+      {
+        "name": "Ichigo",
+        "tankId": 10000064,
+        "externalId": 10608,
+        "scenePrepared": true,
+        "pages": 4,
+        "pagesLoaded": true,
+        "integrityChecks": 337,
+        "checks": [
+          {
+            "label": "Cũ",
+            "backend": "Canvas2D",
+            "distinctRenderedFrames": 1
+          },
+          {
+            "label": "Mới",
+            "backend": "Canvas2D",
+            "distinctRenderedFrames": 1
+          },
+          {
+            "label": "Cũ",
+            "backend": "WebGL",
+            "distinctRenderedFrames": 1
+          },
+          {
+            "label": "Mới",
+            "backend": "WebGL",
+            "distinctRenderedFrames": 1
+          }
+        ]
+      },
+      {
+        "name": "Edwina Knight",
+        "tankId": 10000066,
+        "externalId": 10612,
+        "scenePrepared": true,
+        "pages": 7,
+        "pagesLoaded": true,
+        "integrityChecks": 505,
+        "checks": [
+          {
+            "label": "Cũ",
+            "backend": "Canvas2D",
+            "distinctRenderedFrames": 1
+          },
+          {
+            "label": "Mới",
+            "backend": "Canvas2D",
+            "distinctRenderedFrames": 101
+          },
+          {
+            "label": "Cũ",
+            "backend": "WebGL",
+            "distinctRenderedFrames": 1
+          },
+          {
+            "label": "Mới",
+            "backend": "WebGL",
+            "distinctRenderedFrames": 101
+          }
+        ]
+      }
+    ],
+    "historicalCatalogPreserved": true,
+    "grootShadowPlacement": [
+      10,
+      9
+    ],
+    "integrityFailures": 0,
+    "mode": "staging",
+    "startup": {
+      "build": "bb-native-filters-20261217ak",
+      "screen": "login",
+      "splashCleared": true
+    },
+    "pageErrors": [],
+    "isolatedHeadlessBrowser": true,
+    "existingBrowserSessionUsed": false,
+    "authenticatedAccountUsed": false,
+    "scope": "Actual deployed renderer and assets; synthetic presentation times, not reference-server combat"
+  },
+  "pipeline": {
+    "passed": true,
+    "scope": "Actual shader/Canvas convolution versus Adobe Flash synthetic RGBA control; no game account",
+    "results": [
+      {
+        "backend": "Canvas2D",
+        "maximumAdobePixelError": 1.6666666666666714,
+        "maximumResetPixelError": 0.8235294117647101,
+        "maximumViewportEdgeError": 0,
+        "stats": {
+          "backend": "Canvas2D",
+          "passes": 3,
+          "framePasses": 1,
+          "failures": 0,
+          "lastError": null,
+          "gpuReadbacks": 0,
+          "convolutionPasses": 2,
+          "canvasPixelReads": 3,
+          "cacheHits": 0,
+          "cacheEntries": 2,
+          "targetBytes": 200
+        }
+      },
+      {
+        "backend": "WebGL",
+        "maximumAdobePixelError": 1.6666666666666714,
+        "maximumResetPixelError": 0.8235294117647101,
+        "maximumViewportEdgeError": 0,
+        "stats": {
+          "backend": "WebGL",
+          "passes": 3,
+          "framePasses": 1,
+          "failures": 0,
+          "lastError": null,
+          "gpuReadbacks": 0,
+          "convolutionPasses": 2,
+          "canvasPixelReads": 0,
+          "cacheHits": 0,
+          "cacheEntries": 0,
+          "targetBytes": 1024
+        }
+      }
+    ]
+  }
+}
