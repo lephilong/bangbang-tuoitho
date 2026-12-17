@@ -1,0 +1,192 @@
+{
+  "build": "bb-filter-timelines-20261217aj",
+  "catalogSha256": "66e9b8130b51f7b2a38f30e180479911487292f41ea8ee6e19336f571cbeed81",
+  "sourceGroupSnapshots": 292,
+  "directBitmapFrames": 135,
+  "pages": 16,
+  "encodedBytes": 760394,
+  "decodedBytes": 5708360,
+  "sources": [
+    {
+      "logical": "zh_CN/tank/body/leishen_pf03_body.swf",
+      "sha256": "2f672e0bed4067a1899d2d459e40172dfdc0d15d54dae713139ca9ac752d6a3e",
+      "bodyClip": 58,
+      "parentFrames": 15,
+      "layers": [
+        {
+          "depth": 0,
+          "clock": "body",
+          "blend": "normal",
+          "frames": 17,
+          "directBitmapFrames": 17
+        },
+        {
+          "depth": 1,
+          "clock": "stage",
+          "blend": "normal",
+          "frames": 16,
+          "directBitmapFrames": 16
+        },
+        {
+          "depth": 3,
+          "clock": "static",
+          "blend": "normal",
+          "frames": 1,
+          "directBitmapFrames": 1
+        },
+        {
+          "depth": 4,
+          "clock": "stage",
+          "blend": "normal",
+          "frames": 15,
+          "directBitmapFrames": 15
+        },
+        {
+          "depth": 6,
+          "clock": "stage",
+          "blend": "normal",
+          "frames": 15,
+          "directBitmapFrames": 15
+        },
+        {
+          "depth": 8,
+          "clock": "stage",
+          "blend": "invert",
+          "frames": 50,
+          "directBitmapFrames": 0
+        },
+        {
+          "depth": 12,
+          "clock": "stage",
+          "blend": "invert",
+          "frames": 50,
+          "directBitmapFrames": 0
+        }
+      ]
+    },
+    {
+      "logical": "zh_CN/tank/body/sishen_pf01_body.swf",
+      "sha256": "1131cff6f4485b854f09ba15c8f104914e8d1e4e0739f40c7feb271ef91b4499",
+      "bodyClip": 43,
+      "parentFrames": 17,
+      "layers": [
+        {
+          "depth": 0,
+          "clock": "body",
+          "blend": "normal",
+          "frames": 17,
+          "directBitmapFrames": 17
+        },
+        {
+          "depth": 1,
+          "clock": "stage",
+          "blend": "normal",
+          "frames": 18,
+          "directBitmapFrames": 18
+        },
+        {
+          "depth": 3,
+          "clock": "static",
+          "blend": "normal",
+          "frames": 1,
+          "directBitmapFrames": 1
+        },
+        {
+          "depth": 5,
+          "clock": "body",
+          "blend": "normal",
+          "frames": 17,
+          "directBitmapFrames": 0
+        }
+      ]
+    },
+    {
+      "logical": "zh_CN/tank/body/shouwang_pf01_body.swf",
+      "sha256": "bdeae9d215eaa4e7b82550483bc16e1c8323ab09497b48ab52a0540efd2990e7",
+      "bodyClip": 75,
+      "parentFrames": 1,
+      "layers": [
+        {
+          "depth": 0,
+          "clock": "static",
+          "blend": "normal",
+          "frames": 1,
+          "directBitmapFrames": 1
+        },
+        {
+          "depth": 1,
+          "clock": "stage",
+          "blend": "normal",
+          "frames": 8,
+          "directBitmapFrames": 8
+        },
+        {
+          "depth": 3,
+          "clock": "stage",
+          "blend": "normal",
+          "frames": 8,
+          "directBitmapFrames": 8
+        },
+        {
+          "depth": 5,
+          "clock": "static",
+          "blend": "normal",
+          "frames": 1,
+          "directBitmapFrames": 1
+        },
+        {
+          "depth": 7,
+          "clock": "stage",
+          "blend": "normal",
+          "frames": 50,
+          "directBitmapFrames": 0
+        },
+        {
+          "depth": 11,
+          "clock": "stage",
+          "blend": "normal",
+          "frames": 40,
+          "directBitmapFrames": 0
+        },
+        {
+          "depth": 15,
+          "clock": "stage",
+          "blend": "normal",
+          "frames": 16,
+          "directBitmapFrames": 16
+        },
+        {
+          "depth": 17,
+          "clock": "stage",
+          "blend": "normal",
+          "frames": 24,
+          "directBitmapFrames": 24
+        },
+        {
+          "depth": 19,
+          "clock": "stage",
+          "blend": "normal",
+          "frames": 16,
+          "directBitmapFrames": 16
+        },
+        {
+          "depth": 21,
+          "clock": "stage",
+          "blend": "normal",
+          "frames": 24,
+          "directBitmapFrames": 24
+        }
+      ]
+    }
+  ],
+  "heldParentNativeDistinctImagesInFirst50Ticks": [
+    50,
+    1,
+    50
+  ],
+  "limitations": [
+    "Offline Ruffle, not Adobe Flash/reference game",
+    "First 50 tick combinations and sampled poses/headings, not every LCM phase combination",
+    "Ichigo independent 18-frame child repeats the same picture; no synthetic movement"
+  ]
+}

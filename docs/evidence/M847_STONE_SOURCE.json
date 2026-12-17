@@ -1,0 +1,52 @@
+{
+  "sourceSwf": "TankLib.dat",
+  "sourceSwfSha256": "a7cd29e8edac47f15c19ba2febece888c298550051b30eb69f65978c28695056",
+  "class": "asBasic.view.GUITools",
+  "exportedClassSha256": "0bbfc1c8c37f24a465ce8054b426613448c75fe7ba7bdbbef5270e824b445d82",
+  "authoredConvolutionExpression": "new ConvolutionFilter(3,3,[-2,-1,0 - 1,0,1,0,1,2],5,100)",
+  "evaluatedMatrix": [
+    -2,
+    -1,
+    -1,
+    0,
+    1,
+    0,
+    1,
+    2
+  ],
+  "grayMatrix": [
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0
+  ],
+  "filterOrder": [
+    "ConvolutionFilter",
+    "getGrayFilter()"
+  ],
+  "localProbe": {
+    "value": "control=a059593d,source=a059593d,gray=a0595959|-2,-1,-1,0,1,0,1,2|5|100|true|true|640a0a3d,78330b3b,8c59093c,a0830a3d,b4aa0a3b,6e09333c,8231313d,965a313b,aa82313c,beaa323c,780b593b,8c31593c,a059593d,b4825a3b,c8a95a3c,820a813d,9631813b,aa5a823c,be82823c,d2aa823b,8c09a93c,a031ab3d,b45aaa3b,c882a93c,dcaaaa3c",
+    "runtime": "offline Ruffle AVM2"
+  },
+  "validZeroKernelWithBias100IgnoredByOfflineRuntime": true,
+  "verifiedOnAdobeFlash": false,
+  "deployedPass": "stone-gray-only",
+  "convolutionRendererReady": false,
+  "documentation": "https://airsdk.dev/reference/actionscript/3.0/flash/filters/ConvolutionFilter.html"
+}

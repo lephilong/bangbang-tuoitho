@@ -44,7 +44,7 @@ def state(tags,target):
         elif k==28:result.pop(struct.unpack_from('<H',p)[0],None)
     return result
 
-def parse_shape(kind,p,bitmaps):
+def parse_shape(kind,p,bitmaps,corner_tolerance=.0001):
     bounds,pos=rect(p,2);count=p[pos];pos+=1
     if count==255:count=struct.unpack_from('<H',p,pos)[0];pos+=2
     fills=[]
@@ -77,7 +77,8 @@ def parse_shape(kind,p,bitmaps):
     corners=[(m['a']*x+m['c']*y+m['x'],m['b']*x+m['d']*y+m['y']) for x,y in [(0,0),(w,0),(w,h),(0,h)]]
     expected=[min(x for x,y in corners),max(x for x,y in corners),min(y for x,y in corners),max(y for x,y in corners)]
     assert max(abs(x-y) for x,y in zip(bounds,expected))<.051,(bounds,expected)
-    assert set((round(x,4),round(y,4)) for x,y in points)<=set((round(x,4),round(y,4)) for x,y in corners),'Bitmap is clipped to a nonrectangular shape'
+    assert all(any(abs(x-u)<=corner_tolerance and abs(y-v)<=corner_tolerance for u,v in corners)
+      for x,y in points),'Bitmap is clipped to a nonrectangular shape'
     return fill
 
 def pack(name,images):

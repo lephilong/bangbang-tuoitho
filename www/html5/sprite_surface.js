@@ -232,23 +232,23 @@ export class SpriteSurface {
   }
 
   draw(image, {sx = 0, sy = 0, sw, sh, x, y, width = sw, height = sh,
-    rotation = 0, alpha = 1, flipX = false, flipY = false, additive = false, matrix = null, bitmapSmoothing}) {
+    rotation = 0, alpha = 1, flipX = false, flipY = false, additive = false, matrix = null, bitmapSmoothing,invert=false}) {
     if (!image || !sw || !sh || !width || !height || alpha <= 0 || this.lost) return;
     x = x * this.transform.scale + this.transform.x; y = y * this.transform.scale + this.transform.y;
     width *= this.transform.scale; height *= this.transform.scale;
     const options = {sx, sy, sw, sh, x, y, width, height, rotation, alpha, flipX, flipY, additive, matrix,
-      ...(bitmapSmoothing===false?{bitmapSmoothing:false}:{})};
+      ...(bitmapSmoothing===false?{bitmapSmoothing:false}:{}),...(invert?{invert:true}:{})};
     if (this.groupCapture) { this.groupCapture.push({image, options}); return; }
     this.drawTransformed(image, options);
   }
 
   drawTransformed(image, {sx, sy, sw, sh, x, y, width, height,
-    rotation, alpha, flipX, flipY, additive, matrix, bitmapSmoothing}) {
+    rotation, alpha, flipX, flipY, additive, matrix, bitmapSmoothing,invert=false}) {
     this.drawCalls += 1;
     if (!this.gl) {
       const c = this.context; c.save(); c.globalAlpha = alpha;
       if(bitmapSmoothing===false)c.imageSmoothingEnabled=false;
-      c.globalCompositeOperation = additive ? 'lighter' : 'source-over';
+      c.globalCompositeOperation = invert?'difference':additive ? 'lighter' : 'source-over';
       c.translate(x, y);
       if (matrix) c.transform(...matrix, 0, 0); else c.rotate(rotation);
       c.scale(flipX ? -1 : 1, flipY ? -1 : 1);
@@ -282,7 +282,8 @@ export class SpriteSurface {
       gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.NEAREST);
     }
     try{
-      gl.blendFunc(gl.ONE, additive ? gl.ONE : gl.ONE_MINUS_SRC_ALPHA);
+      if(invert)gl.blendFuncSeparate(gl.ONE_MINUS_DST_COLOR,gl.ONE_MINUS_SRC_ALPHA,gl.ONE,gl.ONE_MINUS_SRC_ALPHA);
+      else gl.blendFunc(gl.ONE, additive ? gl.ONE : gl.ONE_MINUS_SRC_ALPHA);
       gl.uniform1f(this.alphaUniform, alpha);
       gl.bufferSubData(gl.ARRAY_BUFFER, 0, vertices); this.vertexUpdates += 1;
       gl.drawArrays(gl.TRIANGLES, 0, 6);

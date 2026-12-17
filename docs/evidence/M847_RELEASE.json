@@ -1,0 +1,121 @@
+{
+  "release": {
+    "mode": "deploy",
+    "build": "bb-filter-timelines-20261217aj",
+    "backup": "/srv/bb-html5/backups/before-filter-timelines-deploy-20261217T114142Z",
+    "httpVerifiedFiles": 24,
+    "frontendOnly": true,
+    "serverRestarted": false,
+    "healthy": true
+  },
+  "public": {
+    "url": "https://bangbang.goltong.io.vn/html5/",
+    "build": "bb-filter-timelines-20261217aj",
+    "publicIndexUpdated": true,
+    "healthy": true,
+    "files": [
+      {
+        "path": "www/html5/assets_m847/02ebbc8c4f7555fdb77300244e3f79da5976193989eaeedf6238cffd3f34239d.png",
+        "sha256Verified": true
+      },
+      {
+        "path": "www/html5/assets_m847/175d016339c45447168fd37b02167764c530958ec481fef399eb6211a5a31a38.png",
+        "sha256Verified": true
+      },
+      {
+        "path": "www/html5/assets_m847/480f5f0bd13caf016698bcd4aba806a2e3355aeeae4693af904fd3f7dc794322.png",
+        "sha256Verified": true
+      },
+      {
+        "path": "www/html5/assets_m847/48ceb7d67d24fe104aaa1ac0fa8a8a7969b5c09308cd0bbb2c43e4b2079fa317.png",
+        "sha256Verified": true
+      },
+      {
+        "path": "www/html5/assets_m847/4d5378274dc8e1da9838d20344d508307aafeaafcf50a474e42c55cf1418519d.png",
+        "sha256Verified": true
+      },
+      {
+        "path": "www/html5/assets_m847/70ae2c13373c3190a1f7771b2d67e4b8a248945a33ff6e8c3fb7c79cb88356ed.png",
+        "sha256Verified": true
+      },
+      {
+        "path": "www/html5/assets_m847/7e6f5f3111edfca6ab8fa00f109083c861af42c7028659ac4f46e21200c00918.png",
+        "sha256Verified": true
+      },
+      {
+        "path": "www/html5/assets_m847/a75fe3b119813c98a856910b88c5a908789bf523ba1144de83808584670b95f4.png",
+        "sha256Verified": true
+      },
+      {
+        "path": "www/html5/assets_m847/aafbb3dc0b0205e7c1df6f1f9076145c093f3993dc7d7cbb461c0e8be6e41c0d.png",
+        "sha256Verified": true
+      },
+      {
+        "path": "www/html5/assets_m847/b6bbad6baf6309aaa1bfca0fe28959acf84dd91272cac78811668644f5c4f200.png",
+        "sha256Verified": true
+      },
+      {
+        "path": "www/html5/assets_m847/c0db834d49398335552d32205a6cc51827267d509153f4818bccd20a0814f0ae.png",
+        "sha256Verified": true
+      },
+      {
+        "path": "www/html5/assets_m847/ce72df61497c7308c583d1b1111176adbfc5d79a2cafb978fc9955174d18fce3.png",
+        "sha256Verified": true
+      },
+      {
+        "path": "www/html5/assets_m847/d0f1f58f0a8fba8c87bb0a37d222ff89accc6cfa086440eb4f97e645e620406a.png",
+        "sha256Verified": true
+      },
+      {
+        "path": "www/html5/assets_m847/d3a77404371c28660beef1f12d315309c5265654e4ae272e83be4d7fe1e152ef.png",
+        "sha256Verified": true
+      },
+      {
+        "path": "www/html5/assets_m847/e44affbd0ab1458a260ce38262be5e8a1d516456ac6809d3ded0a1b21c657106.png",
+        "sha256Verified": true
+      },
+      {
+        "path": "www/html5/assets_m847/fe2aac49a93be0e3ac42c0d3bd0bd00ce449475ad3e6c059a1bcbf5c3a6e45be.png",
+        "sha256Verified": true
+      },
+      {
+        "path": "www/html5/battle_view.js",
+        "sha256Verified": true
+      },
+      {
+        "path": "www/html5/index.html",
+        "buildVerified": true
+      },
+      {
+        "path": "www/html5/m6_assets.js",
+        "sha256Verified": true
+      },
+      {
+        "path": "www/html5/m72_sprite_filters.js",
+        "sha256Verified": true
+      },
+      {
+        "path": "www/html5/m72_status_presentation.js",
+        "sha256Verified": true
+      },
+      {
+        "path": "www/html5/m847_body_timelines.js",
+        "sha256Verified": true
+      },
+      {
+        "path": "www/html5/m847_complex_body_catalog.json",
+        "sha256Verified": true
+      },
+      {
+        "path": "www/html5/sprite_surface.js",
+        "sha256Verified": true
+      }
+    ]
+  },
+  "stagingStopped": true,
+  "productionHealthy": true,
+  "javascriptTests": 219,
+  "pythonBackendChanged": false,
+  "productionAccountUsed": false,
+  "existingBrowserSessionUsed": false
+}

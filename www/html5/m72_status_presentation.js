@@ -27,10 +27,19 @@ export function isNativeStaticBuff(row) {
 export function nativeStaticFilter(showType) {
   showType = Number(showType) || 0;
   if (showType === 2) return {showType, kind: 'stone', rendererReady: false,
-    matrix: null, source: NATIVE_STONE_SOURCE, unresolved: NATIVE_STONE_SOURCE.unresolved};
+    matrix: null, partialMatrix:NATIVE_STONE_SOURCE.grayMatrix,partialKind:'stone-gray-only',
+    source: NATIVE_STONE_SOURCE, unresolved: NATIVE_STONE_SOURCE.unresolved};
   const kind = showType === 3 ? 'freeze' : showType === 7 ? 'golden' : 'none';
   return {showType: kind === 'none' ? 0 : showType, kind, rendererReady: true,
     matrix: NATIVE_STATIC_MATRICES[kind] || null, unresolved: null};
+}
+
+// The final gray pass is verified; the convolution chain is still incomplete.
+export function nativeRenderableFilter(filter){
+  if(filter?.rendererReady&&filter.matrix)return {matrix:filter.matrix,kind:filter.kind,complete:true};
+  if(filter?.kind==='stone'&&filter.partialMatrix===NATIVE_STONE_SOURCE.grayMatrix)
+    return {matrix:filter.partialMatrix,kind:'stone-gray-only',complete:false};
+  return null;
 }
 
 /** TankInfo.m_buffVec preserves server vector/insertion order. An integer-keyed

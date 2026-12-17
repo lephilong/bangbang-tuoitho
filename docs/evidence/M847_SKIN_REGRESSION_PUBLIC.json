@@ -1,0 +1,146 @@
+{
+  "passed": true,
+  "results": [
+    {
+      "name": "Iron Man",
+      "tankId": 10000001,
+      "externalId": 10126,
+      "scenePrepared": true,
+      "pages": 3,
+      "pagesLoaded": true,
+      "integrityChecks": 166,
+      "checks": [
+        {
+          "label": "Cũ",
+          "backend": "Canvas2D",
+          "distinctRenderedFrames": 1
+        },
+        {
+          "label": "Mới",
+          "backend": "Canvas2D",
+          "distinctRenderedFrames": 12
+        },
+        {
+          "label": "Cũ",
+          "backend": "WebGL",
+          "distinctRenderedFrames": 1
+        },
+        {
+          "label": "Mới",
+          "backend": "WebGL",
+          "distinctRenderedFrames": 12
+        }
+      ]
+    },
+    {
+      "name": "Bí Ngô Vương",
+      "tankId": 10000052,
+      "externalId": 10605,
+      "scenePrepared": true,
+      "pages": 3,
+      "pagesLoaded": true,
+      "integrityChecks": 346,
+      "checks": [
+        {
+          "label": "Cũ",
+          "backend": "Canvas2D",
+          "distinctRenderedFrames": 1
+        },
+        {
+          "label": "Mới",
+          "backend": "Canvas2D",
+          "distinctRenderedFrames": 24
+        },
+        {
+          "label": "Cũ",
+          "backend": "WebGL",
+          "distinctRenderedFrames": 1
+        },
+        {
+          "label": "Mới",
+          "backend": "WebGL",
+          "distinctRenderedFrames": 24
+        }
+      ]
+    },
+    {
+      "name": "Black Panther",
+      "tankId": 10000100,
+      "externalId": 10698,
+      "scenePrepared": true,
+      "pages": 3,
+      "pagesLoaded": true,
+      "integrityChecks": 516,
+      "checks": [
+        {
+          "label": "Cũ",
+          "backend": "Canvas2D",
+          "distinctRenderedFrames": 1
+        },
+        {
+          "label": "Mới",
+          "backend": "Canvas2D",
+          "distinctRenderedFrames": 8
+        },
+        {
+          "label": "Cũ",
+          "backend": "WebGL",
+          "distinctRenderedFrames": 1
+        },
+        {
+          "label": "Mới",
+          "backend": "WebGL",
+          "distinctRenderedFrames": 8
+        }
+      ]
+    },
+    {
+      "name": "Ngưu Ma Vương",
+      "tankId": 10000103,
+      "externalId": 10706,
+      "scenePrepared": true,
+      "pages": 3,
+      "pagesLoaded": true,
+      "integrityChecks": 684,
+      "checks": [
+        {
+          "label": "Cũ",
+          "backend": "Canvas2D",
+          "distinctRenderedFrames": 1
+        },
+        {
+          "label": "Mới",
+          "backend": "Canvas2D",
+          "distinctRenderedFrames": 10
+        },
+        {
+          "label": "Cũ",
+          "backend": "WebGL",
+          "distinctRenderedFrames": 1
+        },
+        {
+          "label": "Mới",
+          "backend": "WebGL",
+          "distinctRenderedFrames": 10
+        }
+      ]
+    }
+  ],
+  "historicalCatalogPreserved": true,
+  "grootShadowPlacement": [
+    10,
+    9
+  ],
+  "integrityFailures": 0,
+  "mode": "public",
+  "startup": {
+    "build": "bb-filter-timelines-20261217aj",
+    "screen": "login",
+    "splashCleared": true
+  },
+  "pageErrors": [],
+  "isolatedHeadlessBrowser": true,
+  "existingBrowserSessionUsed": false,
+  "authenticatedAccountUsed": false,
+  "scope": "Actual deployed renderer and assets; synthetic presentation times, not reference-server combat"
+}

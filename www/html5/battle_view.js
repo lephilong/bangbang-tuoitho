@@ -22,7 +22,7 @@ import {RoboWorld} from './m7_robo_world.js';
 import {NativeBodyDisplay} from './m71_body_display.js';
 import {nativeSkillPresentation} from './m7_skill_presentation.js';
 import {M7SkillNames} from './m7_skill_names.js';
-import {NativeStatusPresentation, isNativeSpeedBuff} from './m72_status_presentation.js';
+import {NativeStatusPresentation, isNativeSpeedBuff,nativeRenderableFilter} from './m72_status_presentation.js';
 import {NativeSpeedTrail} from './m72_speed_trail.js';
 import {NativeCannonPresentation, remoteIronmanTimingAngle} from './m72_cannon_presentation.js';
 import {nativeHaloBuffVector} from './m83_battle_halo.js';
@@ -43,6 +43,7 @@ import {nativeSequenceAdditive} from './m81332_visual_fixes.js';
 import {nativeBuffVisualStart} from './m823_skill_buff.js';
 import {RenderFrameRate} from './m824_runtime_metrics.js';
 import {m845BodyClock,pruneM845BodyClocks} from './m845_nested_body.js';
+import {m847BodyClock,m847LayerPlacement} from './m847_body_timelines.js';
 import {m846BodyClock,m846FramePlacement} from './m846_skin_effects.js';
 
 const $ = id => document.getElementById(id);
@@ -582,7 +583,8 @@ export class BattleView {
     const drawX = pos.x * transform.scale + transform.x, drawY = pos.y * transform.scale + transform.y;
     if (drawX < -radius || drawY < -radius || drawX > this.width + radius || drawY > this.height + radius) return false;
     this.surface.draw(image, {sx: frame.sx, sy: frame.sy, sw: frame.w, sh: frame.h,
-      x: pos.x, y: pos.y, width: drawWidth * zoom, height: drawHeight * zoom, matrix, alpha, additive,
+      x: pos.x, y: pos.y, width: drawWidth * zoom, height: drawHeight * zoom, matrix, alpha,
+      additive:additive===true,...(additive==='invert'?{invert:true}:{}),
       // Native SWF bitmap fills 0x42/0x43 explicitly disable interpolation.
       // Older descriptors have no fill tag and retain their established path.
       ...([0x42,0x43].includes(frame.sourceFillType)?{bitmapSmoothing:false}:{})});
@@ -748,7 +750,7 @@ export class BattleView {
     if (cannonClock) submitted.clock = cannonClock;
     const layers = derived.layers?.length ? derived.layers : [{...derived, name: part.kind}];
     const nestedBody=part.kind==='body'?(m845BodyClock(this,derived,bodyState,now)
-      ||m846BodyClock(this,derived,bodyState,now)):null;
+      ||m846BodyClock(this,derived,bodyState,now)||m847BodyClock(this,derived,bodyState,now)):null;
     if(nestedBody)submitted.nestedTimeline=nestedBody;
     let bodyTimeline = null;
     if (derived.mode === 'body-layers' && derived.animation?.nativeEndExclusive && !bodyState.native) {
@@ -796,6 +798,11 @@ export class BattleView {
         if (fireIndex < animation.fireFrames.length) index = animation.fireFrames[fireIndex];
       }
       const frame = frames[index];
+      if(nestedBody?.sourceDepths){
+        placement=m847LayerPlacement(layer,
+          bodyState.native?.frame??bodyTimeline?.layerIndex(derived.animation.nativeEndExclusive)??0,rotation,frame);
+        if(!placement)continue;
+      }
       if(nestedBody?.nativeAffine){
         placement=m846FramePlacement(derived,layer,frame,rotation);
         if(!placement)continue;
@@ -803,7 +810,7 @@ export class BattleView {
       const asset = frame?.asset || (frame?.assetIndex != null ? (layer.assets || derived.assets)?.[frame.assetIndex] : null)
         || layer.asset || derived.asset;
       const drawn = !!frame && this.drawFrame(asset, frame, x, y, rotation, alpha, placement,
-        !!nestedBody&&layer.nativeBlend==='add');
+        nestedBody&&layer.nativeBlend==='invert'?'invert':!!nestedBody&&layer.nativeBlend==='add');
       submitted.frames.push({layer: layer.name || part.kind, index, drawn});
       submitted.drawn ||= drawn;
     }
@@ -903,10 +910,11 @@ export class BattleView {
         const row = this.positions.get(actor.objectId);
         const filtered = (component, draw) => {
           const filter = nativeStatus?.[`${component}Filter`];
-          if (filter?.rendererReady && filter.matrix) {
-            const result = this.surface.withColorMatrix(filter.matrix, () => draw(1), {alpha, key: `${lifeKey}:${component}`});
+          const pass=nativeRenderableFilter(filter);
+          if (pass) {
+            const result = this.surface.withColorMatrix(pass.matrix, () => draw(1), {alpha, key: `${lifeKey}:${component}`});
             row.nativeStatus.drawn[component] = result.drawn && result.applied;
-            row.nativeStatus.applied[component] = result.applied ? filter.kind : null;
+            row.nativeStatus.applied[component] = result.applied ? pass.kind : null;
           } else draw(alpha);
         };
         const drawTrail = drawAlpha => {
