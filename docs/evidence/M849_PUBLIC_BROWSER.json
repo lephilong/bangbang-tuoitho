@@ -1,0 +1,115 @@
+{
+  "passed": true,
+  "results": [
+    {
+      "name": "Thor",
+      "tankId": 10000039,
+      "externalId": 10193,
+      "scenePrepared": true,
+      "pages": 5,
+      "pagesLoaded": true,
+      "integrityChecks": 159,
+      "checks": [
+        {
+          "label": "Cũ",
+          "backend": "Canvas2D",
+          "distinctRenderedFrames": 1
+        },
+        {
+          "label": "Mới",
+          "backend": "Canvas2D",
+          "distinctRenderedFrames": 101
+        },
+        {
+          "label": "Cũ",
+          "backend": "WebGL",
+          "distinctRenderedFrames": 1
+        },
+        {
+          "label": "Mới",
+          "backend": "WebGL",
+          "distinctRenderedFrames": 101
+        }
+      ]
+    },
+    {
+      "name": "Ichigo",
+      "tankId": 10000064,
+      "externalId": 10608,
+      "scenePrepared": true,
+      "pages": 4,
+      "pagesLoaded": true,
+      "integrityChecks": 337,
+      "checks": [
+        {
+          "label": "Cũ",
+          "backend": "Canvas2D",
+          "distinctRenderedFrames": 1
+        },
+        {
+          "label": "Mới",
+          "backend": "Canvas2D",
+          "distinctRenderedFrames": 1
+        },
+        {
+          "label": "Cũ",
+          "backend": "WebGL",
+          "distinctRenderedFrames": 1
+        },
+        {
+          "label": "Mới",
+          "backend": "WebGL",
+          "distinctRenderedFrames": 1
+        }
+      ]
+    },
+    {
+      "name": "Edwina Knight",
+      "tankId": 10000066,
+      "externalId": 10612,
+      "scenePrepared": true,
+      "pages": 7,
+      "pagesLoaded": true,
+      "integrityChecks": 505,
+      "checks": [
+        {
+          "label": "Cũ",
+          "backend": "Canvas2D",
+          "distinctRenderedFrames": 1
+        },
+        {
+          "label": "Mới",
+          "backend": "Canvas2D",
+          "distinctRenderedFrames": 101
+        },
+        {
+          "label": "Cũ",
+          "backend": "WebGL",
+          "distinctRenderedFrames": 1
+        },
+        {
+          "label": "Mới",
+          "backend": "WebGL",
+          "distinctRenderedFrames": 101
+        }
+      ]
+    }
+  ],
+  "historicalCatalogPreserved": true,
+  "grootShadowPlacement": [
+    10,
+    9
+  ],
+  "integrityFailures": 0,
+  "mode": "public",
+  "startup": {
+    "build": "bb-bitmap-sampling-20261217al",
+    "screen": "login",
+    "splashCleared": true
+  },
+  "pageErrors": [],
+  "isolatedHeadlessBrowser": true,
+  "existingBrowserSessionUsed": false,
+  "authenticatedAccountUsed": false,
+  "scope": "Actual deployed renderer and assets; synthetic presentation times, not reference-server combat"
+}

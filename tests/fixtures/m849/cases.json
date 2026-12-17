@@ -1,0 +1,41 @@
+{
+  "source": "Adobe Flash 32.0.0.465 MEDIUM; frozen original source display list, runtime rotation/filter API",
+  "cases": [
+    {
+      "file": "m846-s0-b1-t5-r225-none.png",
+      "sha256": "3c907654fbbff40bb5358253a014c02574798bfe2abc9e6704a80a9a3c756c68",
+      "sourceIndex": 0,
+      "bodyFrame": 1,
+      "tick": 5,
+      "angle": 225,
+      "stone": false
+    },
+    {
+      "file": "stone-m846-s0-b1-t5-r225-stone.png",
+      "sha256": "32d16529a3c3592225c4244950842175c287fa0b39536bdf9d5bdc3906d2d5c5",
+      "sourceIndex": 0,
+      "bodyFrame": 1,
+      "tick": 5,
+      "angle": 225,
+      "stone": true
+    },
+    {
+      "file": "m846-s3-b8-t5-r225-none.png",
+      "sha256": "bf58c2606270db86ddc287646c3da2943b0934c3ac63faee65f6eee1695384b5",
+      "sourceIndex": 3,
+      "bodyFrame": 8,
+      "tick": 5,
+      "angle": 225,
+      "stone": false
+    },
+    {
+      "file": "stone-m846-s3-b8-t5-r225-stone.png",
+      "sha256": "3ed9fa0d580a23cfc82678876865469c19253c0b1cea9ab6b9e939501d32504e",
+      "sourceIndex": 3,
+      "bodyFrame": 8,
+      "tick": 5,
+      "angle": 225,
+      "stone": true
+    }
+  ]
+}

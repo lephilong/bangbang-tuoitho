@@ -587,6 +587,7 @@ export class BattleView {
       additive:additive===true,...(additive==='invert'?{invert:true}:{}),
       // Native SWF bitmap fills 0x42/0x43 explicitly disable interpolation.
       // Older descriptors have no fill tag and retain their established path.
+      ...([0x41,0x43].includes(frame.sourceFillType)?{nativeBitmapFill:frame.sourceFillType}:{}),
       ...([0x42,0x43].includes(frame.sourceFillType)?{bitmapSmoothing:false}:{})});
     return true;
   }

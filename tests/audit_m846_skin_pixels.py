@@ -18,6 +18,7 @@ def wrapper(raw,spec,body_frame,effect_frame):
     return b'FWS'+raw[3:4]+struct.pack('<I',len(payload)+8)+payload
 from audit_skill_mask_pixels import read_tags,tag,place,serialize_place
 OUT=REPO/'.work/m846/skin-pixel-audit'
+NATIVE=None
 FILTERS={'none':None,'freeze':[.3086,.6094,.082,-.5,0,.3086,.6094,.082,-.1,20,.3086,.6094,.082,.1,30,0,0,0,1,0],
   'golden':[1,0,0,0,107,0,1,0,0,73,0,0,1,0,-111,0,0,0,1,0]}
 
@@ -88,7 +89,7 @@ async def main():
             browser=await p.chromium.launch(channel='chrome',headless=True);page=await browser.new_page(viewport={'width':600,'height':600},device_scale_factor=1);errors=[];states=[];page.on('pageerror',lambda e:errors.append(str(e)))
             await page.goto(f'http://127.0.0.1:{server.server_port}/__qa/extra-pixels.html');await page.wait_for_function('window.ready',timeout=90000)
             for i,c in enumerate(cases):
-                modes=['native','canvas','webgl']
+                modes=['canvas','webgl'] if NATIVE else ['native','canvas','webgl']
                 if c['bodyFrame']==1 and c['angle']==0 and c['filter'] is None and c['tick'] in [0,5]:modes+=['legacy']
                 for mode in modes:
                     state=await page.evaluate('([i,m])=>show(i,m)',[i,mode]);await page.locator('#host').screenshot(path=str(OUT/f'{c["key"]}-{mode}.png'),omit_background=True)
@@ -99,14 +100,22 @@ async def main():
     finally:server.shutdown();server.server_close()
     rows=[]
     for c in cases:
-        a=np.asarray(Image.open(OUT/(c['key']+'-native.png')).convert('RGBA'),float);expected=a[:,:,:3]*a[:,:,3:4]/255+np.array([9,14,18])*(1-a[:,:,3:4]/255);mask=a[:,:,3]>16
+        reference=NATIVE/('m846-'+c['key']+'.png') if NATIVE else OUT/(c['key']+'-native.png')
+        a=np.asarray(Image.open(reference).convert('RGBA'),float);expected=a[:,:,:3]*a[:,:,3:4]/255+np.array([9,14,18])*(1-a[:,:,3:4]/255);mask=a[:,:,3]>16
         for mode in ['canvas','webgl']:
             b=np.asarray(Image.open(OUT/(c['key']+'-'+mode+'.png')).convert('RGB'),float);diff=np.abs(expected-b);obj=float(diff[mask].mean());whole=float(diff.mean());rows.append({'key':c['key'],'backend':mode,'objectMeanError':obj,'wholeMeanError':whole,'passed':obj<8 and whole<2})
     result={'scope':'Original frozen source display lists versus actual renderer; offline Ruffle, not Adobe Flash/reference server','comparisons':len(rows),'passed':all(r['passed'] for r in rows),'maximumObjectMeanError':max(r['objectMeanError'] for r in rows),'failures':[r for r in rows if not r['passed']],'frames':rows,'pageErrors':errors}
+    if NATIVE:result['scope']='Adobe Flash 32.0.0.465 MEDIUM original frozen source snapshots versus current Canvas/WebGL; not live server'
     (OUT/'result.json').write_text(json.dumps(result,indent=2));(OUT/'backends.json').write_text(json.dumps(states,indent=2));known={f's{index}-b{body}-t5-r{degree}-{name}' for index,body,angles in [(0,1,[45,225]),(2,8,[45,225]),(3,8,[45,135,225,315])] for degree in angles for name in ['freeze','golden']}
     result['unexpectedFailures']=[r for r in result['failures'] if r['key'] not in known or r['objectMeanError']>=16 or r['wholeMeanError']>=2]
     (OUT/'result.json').write_text(json.dumps(result,indent=2));print(json.dumps({k:v for k,v in result.items() if k not in ['frames','failures']}));assert not result['unexpectedFailures']
 if __name__=='__main__':
-    parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('--source-root',type=Path,default=SOURCE_ROOT);parser.add_argument('--output',type=Path,default=OUT)
+    parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('--source-root',type=Path,default=SOURCE_ROOT);parser.add_argument('--output',type=Path,default=OUT);parser.add_argument('--native-captures',type=Path)
     args=parser.parse_args();SOURCE_ROOT=args.source_root.resolve();OUT=args.output.resolve();OUT.mkdir(parents=True,exist_ok=True)
+    if args.native_captures:
+        NATIVE=args.native_captures.resolve();manifest=json.loads((NATIVE/'result.json').read_bytes())
+        assert manifest['quality']=='MEDIUM' and manifest['runtimeTransforms'] and manifest['sourceSnapshotsScriptFree'] and not manifest['errors']
+        assert manifest['projectorSha256']=='9d51df0c26e9ec4717a3da2e184cde831ca139d49e4a7c2f9e26028f8c4dfa52'
+        for c in manifest['cases']:
+            if c['label']=='m846':assert hashlib.sha256((NATIVE/(c['id']+'.png')).read_bytes()).hexdigest()==c['pngSha256']
     asyncio.run(main())

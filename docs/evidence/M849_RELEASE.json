@@ -1,0 +1,73 @@
+{
+  "build": "bb-bitmap-sampling-20261217al",
+  "stage": {
+    "mode": "stage",
+    "build": "bb-bitmap-sampling-20261217al",
+    "backup": "/srv/bb-html5/backups/before-bitmap-sampling-stage-20261217T133139Z",
+    "httpVerifiedFiles": 4,
+    "frontendOnly": true,
+    "serverRestarted": false,
+    "healthy": true
+  },
+  "deploy": {
+    "mode": "deploy",
+    "build": "bb-bitmap-sampling-20261217al",
+    "backup": "/srv/bb-html5/backups/before-bitmap-sampling-deploy-20261217T133245Z",
+    "httpVerifiedFiles": 4,
+    "frontendOnly": true,
+    "serverRestarted": false,
+    "healthy": true
+  },
+  "public": {
+    "url": "https://bangbang.goltong.io.vn/html5/",
+    "build": "bb-bitmap-sampling-20261217al",
+    "publicIndexUpdated": true,
+    "healthy": true,
+    "files": [
+      {
+        "path": "www/html5/battle_view.js",
+        "sha256Verified": true
+      },
+      {
+        "path": "www/html5/index.html",
+        "buildVerified": true
+      },
+      {
+        "path": "www/html5/m81_settings.js",
+        "sha256Verified": true
+      },
+      {
+        "path": "www/html5/sprite_surface.js",
+        "sha256Verified": true
+      }
+    ]
+  },
+  "manifest": {
+    "build": "bb-bitmap-sampling-20261217al",
+    "files": [
+      {
+        "path": "www/html5/battle_view.js",
+        "sha256": "9664375ddd7e718c4304845dac0f567a5940828948ee6a494b7890598533dc9c"
+      },
+      {
+        "path": "www/html5/index.html",
+        "sha256": "d56d36aa53f74c5068097aa379e13cab85af9acecb33b22e3a251ed4df4668fe"
+      },
+      {
+        "path": "www/html5/m81_settings.js",
+        "sha256": "cc21438859efbbb941332f97c55a0c13f1ba561455abba23f5aad261b75f08d6"
+      },
+      {
+        "path": "www/html5/sprite_surface.js",
+        "sha256": "76465b893190b06e487dffc799e828046427e0dc6fb7bfb5b5b4a1364d543188"
+      }
+    ]
+  },
+  "stageStopped": true,
+  "productionHealthyAfterStoppingStage": true,
+  "nodeTests": {
+    "passed": 228,
+    "failed": 0
+  },
+  "backendTestsRerun": false
+}

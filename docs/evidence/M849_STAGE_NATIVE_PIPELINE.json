@@ -1,0 +1,91 @@
+{
+  "passed": true,
+  "scope": "Actual drawPart/Canvas/WebGL and stone pass versus Adobe MEDIUM source fixtures; no account",
+  "results": [
+    {
+      "file": "m846-s0-b1-t5-r225-none.png",
+      "backend": "Canvas2D",
+      "objectError": 1.8764263231582603,
+      "wholeError": 0.06843619253121763,
+      "passed": true
+    },
+    {
+      "file": "m846-s0-b1-t5-r225-none.png",
+      "backend": "WebGL",
+      "objectError": 1.8756865052074017,
+      "wholeError": 0.06841060663360991,
+      "passed": true
+    },
+    {
+      "file": "stone-m846-s0-b1-t5-r225-stone.png",
+      "backend": "Canvas2D",
+      "objectError": 2.055565936941742,
+      "wholeError": 0.0774131226383804,
+      "passed": true
+    },
+    {
+      "file": "stone-m846-s0-b1-t5-r225-stone.png",
+      "backend": "WebGL",
+      "objectError": 2.06152802469617,
+      "wholeError": 0.07761662302453726,
+      "passed": true
+    },
+    {
+      "file": "m846-s3-b8-t5-r225-none.png",
+      "backend": "Canvas2D",
+      "objectError": 0.19559914652335314,
+      "wholeError": 0.010041978624130294,
+      "passed": true
+    },
+    {
+      "file": "m846-s3-b8-t5-r225-none.png",
+      "backend": "WebGL",
+      "objectError": 0.19560022550770517,
+      "wholeError": 0.010042028489454027,
+      "passed": true
+    },
+    {
+      "file": "stone-m846-s3-b8-t5-r225-stone.png",
+      "backend": "Canvas2D",
+      "objectError": 0.3469176384269658,
+      "wholeError": 0.01830038432202409,
+      "passed": true
+    },
+    {
+      "file": "stone-m846-s3-b8-t5-r225-stone.png",
+      "backend": "WebGL",
+      "objectError": 0.3425326460203182,
+      "wholeError": 0.018093019373277657,
+      "passed": true
+    }
+  ],
+  "motionChanges": [
+    {
+      "reducedMotion": true,
+      "animationPlaying": false,
+      "status": "Hoạt ảnh tank ở sảnh, gara và kho đang tạm dừng theo chế độ giảm chuyển động của hệ thống. Trên Windows, bật Cài đặt → Trợ năng → Hiệu ứng hình ảnh → Hiệu ứng hoạt hình để xem hoạt ảnh.",
+      "unsavedSettingsPreserved": true
+    },
+    {
+      "reducedMotion": false,
+      "animationPlaying": true,
+      "status": "Hoạt ảnh tank ở sảnh, gara và kho đang được cho phép theo cài đặt chuyển động của hệ thống.",
+      "unsavedSettingsPreserved": true
+    },
+    {
+      "reducedMotion": true,
+      "animationPlaying": false,
+      "status": "Hoạt ảnh tank ở sảnh, gara và kho đang tạm dừng theo chế độ giảm chuyển động của hệ thống. Trên Windows, bật Cài đặt → Trợ năng → Hiệu ứng hình ảnh → Hiệu ứng hoạt hình để xem hoạt ảnh.",
+      "unsavedSettingsPreserved": true
+    },
+    {
+      "reducedMotion": false,
+      "animationPlaying": true,
+      "status": "Hoạt ảnh tank ở sảnh, gara và kho đang được cho phép theo cài đặt chuyển động của hệ thống.",
+      "unsavedSettingsPreserved": true
+    }
+  ],
+  "disposedWithoutRender": true,
+  "authenticatedAccountUsed": false,
+  "existingBrowserSessionUsed": false
+}

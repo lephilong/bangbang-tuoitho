@@ -1,5 +1,22 @@
 import {NativeColorFilterRenderer} from './m72_sprite_filters.js';
 
+// Adobe's clipped bitmap fills sample a different corner of the inverse pixel
+// footprint. Correct the UV phase, leaving the source placement/quad intact.
+// Only unit, orientation-preserving backing-pixel transforms have been audited;
+// scaled, skewed, reflected and legacy raster groups retain their existing path.
+function nativeBitmapPhase(fill, matrix, rotation, width, height, sw, sh, ratio, flipX, flipY) {
+  if (![0x41,0x43].includes(fill) || flipX || flipY) return null;
+  const cos=Math.cos(rotation),sin=Math.sin(rotation);
+  const a=(matrix?.[0]??cos)*width/sw*ratio,b=(matrix?.[1]??sin)*width/sw*ratio;
+  const c=(matrix?.[2]??-sin)*height/sh*ratio,d=(matrix?.[3]??cos)*height/sh*ratio;
+  const det=a*d-b*c;
+  if (![a,b,c,d,det].every(Number.isFinite) || det<=0
+    || Math.abs(a*a+b*b-1)>=.0001 || Math.abs(c*c+d*d-1)>=.0001 || Math.abs(a*c+b*d)>=.0001) return null;
+  const A=d/det,B=-b/det,C=-c/det,D=a/det;
+  const x=Math.min(0,A,C)-(A+C)/2+.5,y=Math.min(0,B,D)-(B+D)/2+.5;
+  return {x:Math.abs(x)<1e-10?0:x,y:Math.abs(y)<1e-10?0:y};
+}
+
 /** A small textured-quad renderer; it has no game or collision logic.
  * Both backends draw the same source rectangles, pivots, opacity and rotation.
  * WebGL is preferred; Canvas2D is a supported fallback when GL is unavailable.
@@ -232,10 +249,12 @@ export class SpriteSurface {
   }
 
   draw(image, {sx = 0, sy = 0, sw, sh, x, y, width = sw, height = sh,
-    rotation = 0, alpha = 1, flipX = false, flipY = false, additive = false, matrix = null, bitmapSmoothing,invert=false}) {
+    rotation = 0, alpha = 1, flipX = false, flipY = false, additive = false, matrix = null, bitmapSmoothing,invert=false,nativeBitmapFill}) {
     if (!image || !sw || !sh || !width || !height || alpha <= 0 || this.lost) return;
     x = x * this.transform.scale + this.transform.x; y = y * this.transform.scale + this.transform.y;
     width *= this.transform.scale; height *= this.transform.scale;
+    const phase=nativeBitmapPhase(nativeBitmapFill,matrix,rotation,width,height,sw,sh,this.pixelRatio||1,flipX,flipY);
+    if(phase){sx+=phase.x;sy+=phase.y;}
     const options = {sx, sy, sw, sh, x, y, width, height, rotation, alpha, flipX, flipY, additive, matrix,
       ...(bitmapSmoothing===false?{bitmapSmoothing:false}:{}),...(invert?{invert:true}:{})};
     if (this.groupCapture) { this.groupCapture.push({image, options}); return; }

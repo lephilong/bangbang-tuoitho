@@ -7,13 +7,13 @@ import numpy as np
 from playwright.async_api import async_playwright
 from build_m847_complex import REPO,SPECS
 import argparse
-parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('--workspace',type=Path,required=True);parser.add_argument('--full',action='store_true');args=parser.parse_args();TASK=args.workspace.resolve();SOURCE=TASK/'work/remaining-native-source'
+parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('--workspace',type=Path,required=True);parser.add_argument('--full',action='store_true');parser.add_argument('--output',type=Path);args=parser.parse_args();TASK=args.workspace.resolve();SOURCE=TASK/'work/remaining-native-source'
 sys.path.insert(0,str(REPO/'tests'))
 from audit_complex_body import snapshot
 from audit_skill_mask_pixels import rect,read_tags,place
 from extract_m846_bitmaps import matrix
 from audit_m846_skin_pixels import transform,FILTERS
-OUT=TASK/'outputs/m848-body-medium-pixels';OUT.mkdir(exist_ok=True)
+OUT=args.output.resolve() if args.output else TASK/'outputs/m848-body-medium-pixels';OUT.mkdir(parents=True,exist_ok=True)
 FULL='--full' in sys.argv
 def prepare():
  catalog=json.loads((REPO/'www/html5/m848_native_body_catalog.json').read_bytes());cases=[]

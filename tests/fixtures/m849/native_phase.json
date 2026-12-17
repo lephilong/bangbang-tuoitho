@@ -1,0 +1,738 @@
+{
+  "source": "Self-authored periodic RG/B bitmap fill; Adobe Flash 32.0.0.465 MEDIUM; nearest clipped bitmap; getPixels from BitmapData.draw",
+  "runtimeSha256": "9d51df0c26e9ec4717a3da2e184cde831ca139d49e4a7c2f9e26028f8c4dfa52",
+  "privateDesktop": true,
+  "userDesktopUsed": false,
+  "cases": [
+    {
+      "angle": 0,
+      "samples": [
+        {
+          "pixel": [
+            213,
+            219
+          ],
+          "source": [
+            57,
+            63
+          ]
+        },
+        {
+          "pixel": [
+            237,
+            241
+          ],
+          "source": [
+            81,
+            85
+          ]
+        },
+        {
+          "pixel": [
+            251,
+            263
+          ],
+          "source": [
+            95,
+            107
+          ]
+        },
+        {
+          "pixel": [
+            273,
+            231
+          ],
+          "source": [
+            117,
+            75
+          ]
+        },
+        {
+          "pixel": [
+            281,
+            283
+          ],
+          "source": [
+            125,
+            127
+          ]
+        },
+        {
+          "pixel": [
+            229,
+            287
+          ],
+          "source": [
+            73,
+            131
+          ]
+        },
+        {
+          "pixel": [
+            259,
+            247
+          ],
+          "source": [
+            103,
+            91
+          ]
+        },
+        {
+          "pixel": [
+            287,
+            259
+          ],
+          "source": [
+            131,
+            103
+          ]
+        }
+      ]
+    },
+    {
+      "angle": 45,
+      "samples": [
+        {
+          "pixel": [
+            213,
+            219
+          ],
+          "source": [
+            43,
+            104
+          ]
+        },
+        {
+          "pixel": [
+            237,
+            241
+          ],
+          "source": [
+            76,
+            102
+          ]
+        },
+        {
+          "pixel": [
+            251,
+            263
+          ],
+          "source": [
+            101,
+            108
+          ]
+        },
+        {
+          "pixel": [
+            273,
+            231
+          ],
+          "source": [
+            94,
+            70
+          ]
+        },
+        {
+          "pixel": [
+            281,
+            283
+          ],
+          "source": [
+            137,
+            101
+          ]
+        },
+        {
+          "pixel": [
+            229,
+            287
+          ],
+          "source": [
+            103,
+            140
+          ]
+        },
+        {
+          "pixel": [
+            259,
+            247
+          ],
+          "source": [
+            96,
+            91
+          ]
+        },
+        {
+          "pixel": [
+            287,
+            259
+          ],
+          "source": [
+            124,
+            79
+          ]
+        }
+      ]
+    },
+    {
+      "angle": 90,
+      "samples": [
+        {
+          "pixel": [
+            213,
+            219
+          ],
+          "source": [
+            63,
+            142
+          ]
+        },
+        {
+          "pixel": [
+            237,
+            241
+          ],
+          "source": [
+            85,
+            118
+          ]
+        },
+        {
+          "pixel": [
+            251,
+            263
+          ],
+          "source": [
+            107,
+            104
+          ]
+        },
+        {
+          "pixel": [
+            273,
+            231
+          ],
+          "source": [
+            75,
+            82
+          ]
+        },
+        {
+          "pixel": [
+            281,
+            283
+          ],
+          "source": [
+            127,
+            74
+          ]
+        },
+        {
+          "pixel": [
+            229,
+            287
+          ],
+          "source": [
+            131,
+            126
+          ]
+        },
+        {
+          "pixel": [
+            259,
+            247
+          ],
+          "source": [
+            91,
+            96
+          ]
+        },
+        {
+          "pixel": [
+            287,
+            259
+          ],
+          "source": [
+            103,
+            68
+          ]
+        }
+      ]
+    },
+    {
+      "angle": 135,
+      "samples": [
+        {
+          "pixel": [
+            213,
+            219
+          ],
+          "source": [
+            104,
+            156
+          ]
+        },
+        {
+          "pixel": [
+            237,
+            241
+          ],
+          "source": [
+            102,
+            123
+          ]
+        },
+        {
+          "pixel": [
+            251,
+            263
+          ],
+          "source": [
+            108,
+            98
+          ]
+        },
+        {
+          "pixel": [
+            273,
+            231
+          ],
+          "source": [
+            70,
+            105
+          ]
+        },
+        {
+          "pixel": [
+            281,
+            283
+          ],
+          "source": [
+            101,
+            63
+          ]
+        },
+        {
+          "pixel": [
+            229,
+            287
+          ],
+          "source": [
+            140,
+            96
+          ]
+        },
+        {
+          "pixel": [
+            259,
+            247
+          ],
+          "source": [
+            91,
+            104
+          ]
+        },
+        {
+          "pixel": [
+            287,
+            259
+          ],
+          "source": [
+            79,
+            75
+          ]
+        }
+      ]
+    },
+    {
+      "angle": 180,
+      "samples": [
+        {
+          "pixel": [
+            213,
+            219
+          ],
+          "source": [
+            142,
+            136
+          ]
+        },
+        {
+          "pixel": [
+            237,
+            241
+          ],
+          "source": [
+            118,
+            114
+          ]
+        },
+        {
+          "pixel": [
+            251,
+            263
+          ],
+          "source": [
+            104,
+            92
+          ]
+        },
+        {
+          "pixel": [
+            273,
+            231
+          ],
+          "source": [
+            82,
+            124
+          ]
+        },
+        {
+          "pixel": [
+            281,
+            283
+          ],
+          "source": [
+            74,
+            72
+          ]
+        },
+        {
+          "pixel": [
+            229,
+            287
+          ],
+          "source": [
+            126,
+            68
+          ]
+        },
+        {
+          "pixel": [
+            259,
+            247
+          ],
+          "source": [
+            96,
+            108
+          ]
+        },
+        {
+          "pixel": [
+            287,
+            259
+          ],
+          "source": [
+            68,
+            96
+          ]
+        }
+      ]
+    },
+    {
+      "angle": 225,
+      "samples": [
+        {
+          "pixel": [
+            213,
+            219
+          ],
+          "source": [
+            156,
+            95
+          ]
+        },
+        {
+          "pixel": [
+            237,
+            241
+          ],
+          "source": [
+            123,
+            96
+          ]
+        },
+        {
+          "pixel": [
+            251,
+            263
+          ],
+          "source": [
+            98,
+            91
+          ]
+        },
+        {
+          "pixel": [
+            273,
+            231
+          ],
+          "source": [
+            105,
+            129
+          ]
+        },
+        {
+          "pixel": [
+            281,
+            283
+          ],
+          "source": [
+            63,
+            98
+          ]
+        },
+        {
+          "pixel": [
+            229,
+            287
+          ],
+          "source": [
+            96,
+            58
+          ]
+        },
+        {
+          "pixel": [
+            259,
+            247
+          ],
+          "source": [
+            104,
+            108
+          ]
+        },
+        {
+          "pixel": [
+            287,
+            259
+          ],
+          "source": [
+            75,
+            119
+          ]
+        }
+      ]
+    },
+    {
+      "angle": 270,
+      "samples": [
+        {
+          "pixel": [
+            213,
+            219
+          ],
+          "source": [
+            136,
+            57
+          ]
+        },
+        {
+          "pixel": [
+            237,
+            241
+          ],
+          "source": [
+            114,
+            81
+          ]
+        },
+        {
+          "pixel": [
+            251,
+            263
+          ],
+          "source": [
+            92,
+            95
+          ]
+        },
+        {
+          "pixel": [
+            273,
+            231
+          ],
+          "source": [
+            124,
+            117
+          ]
+        },
+        {
+          "pixel": [
+            281,
+            283
+          ],
+          "source": [
+            72,
+            125
+          ]
+        },
+        {
+          "pixel": [
+            229,
+            287
+          ],
+          "source": [
+            68,
+            73
+          ]
+        },
+        {
+          "pixel": [
+            259,
+            247
+          ],
+          "source": [
+            108,
+            103
+          ]
+        },
+        {
+          "pixel": [
+            287,
+            259
+          ],
+          "source": [
+            96,
+            131
+          ]
+        }
+      ]
+    },
+    {
+      "angle": 315,
+      "samples": [
+        {
+          "pixel": [
+            213,
+            219
+          ],
+          "source": [
+            95,
+            43
+          ]
+        },
+        {
+          "pixel": [
+            237,
+            241
+          ],
+          "source": [
+            96,
+            76
+          ]
+        },
+        {
+          "pixel": [
+            251,
+            263
+          ],
+          "source": [
+            91,
+            101
+          ]
+        },
+        {
+          "pixel": [
+            273,
+            231
+          ],
+          "source": [
+            129,
+            94
+          ]
+        },
+        {
+          "pixel": [
+            281,
+            283
+          ],
+          "source": [
+            98,
+            137
+          ]
+        },
+        {
+          "pixel": [
+            229,
+            287
+          ],
+          "source": [
+            58,
+            103
+          ]
+        },
+        {
+          "pixel": [
+            259,
+            247
+          ],
+          "source": [
+            108,
+            96
+          ]
+        },
+        {
+          "pixel": [
+            287,
+            259
+          ],
+          "source": [
+            119,
+            124
+          ]
+        }
+      ]
+    }
+  ],
+  "captureHashes": {
+    "outputs\\m849-nearest-phase-probe\\fill-0.png": "2cd8bc829491b850d0588db3b037b1f4b15ceebb7808430ae3a78a73f214c3f2",
+    "outputs\\m849-nearest-phase-probe\\fill-105.png": "6423e4691ce73e45ea532b9db18e920eb5e210da5d56f8ad48e8937ae5f8aed3",
+    "outputs\\m849-nearest-phase-probe\\fill-120.png": "201a2b5eb5fe36c5b611093fa1e74f111c74cd8c9711b84d17025b4a31642bac",
+    "outputs\\m849-nearest-phase-probe\\fill-135.png": "9e60a6e69caa68c6ed6c54a11389047cf1ce149ffc0c6cb0a9d8584fa62cee53",
+    "outputs\\m849-nearest-phase-probe\\fill-15.png": "c58ea4e6d29cc7a44eb1a167b83f49b69ab4b30357348cd73ad834b5b3101c3a",
+    "outputs\\m849-nearest-phase-probe\\fill-150.png": "fef8d9f555d33248ce740585bb193c13829e9db90c52830995a943ffdf77044d",
+    "outputs\\m849-nearest-phase-probe\\fill-165.png": "006daa590883c5b272a2bb189ba9e4a1ffcf202a2d9cab425e46745005882ff6",
+    "outputs\\m849-nearest-phase-probe\\fill-180.png": "2cdb75ea0ffc40ad53981344805eba5b737f7d2e8b3b85c024b6914c9de66757",
+    "outputs\\m849-nearest-phase-probe\\fill-195.png": "aead6aa1036445f6d09d2d48663d9ea6991615d28eab3660b72f20449d7c14a2",
+    "outputs\\m849-nearest-phase-probe\\fill-210.png": "f031b8e5ce61f453182a433c17a0ef9dd4f7d4d99365d3fae2700d8728dcb9ae",
+    "outputs\\m849-nearest-phase-probe\\fill-225.png": "c4a93d46a1fbdf9acbb106796f8908292d46ed5200f3a8727fd1c253b9f61bc5",
+    "outputs\\m849-nearest-phase-probe\\fill-240.png": "1e079e890d16c43cb81738b244355824fa9b34c3baf7e358439a29aab829eacd",
+    "outputs\\m849-nearest-phase-probe\\fill-255.png": "01b522b7fce2d1d889e8a50682ec4cb81518968697b1488fed409bd45bd3324f",
+    "outputs\\m849-nearest-phase-probe\\fill-270.png": "046bae3bac509b7486adfe4173fa3cbef189ce37d1955cca61f5454689790fd8",
+    "outputs\\m849-nearest-phase-probe\\fill-285.png": "5c85a0dd867abbbdd44a18db9b2c221132396096fd186e8b7b982e295fa5f481",
+    "outputs\\m849-nearest-phase-probe\\fill-30.png": "0d57a792ae43f8b3624a349524aaa28f8d1884854c2ebe945b2cb4d95f66b699",
+    "outputs\\m849-nearest-phase-probe\\fill-300.png": "b54052ccde9e8b4bcfb0e09c10a8b9f432f11e684d0e78dc419f3ee0753eab46",
+    "outputs\\m849-nearest-phase-probe\\fill-315.png": "77197fb4956a647987ef6be0dd2acae4c345e47b60ba2e8f57ed42e8c2df3463",
+    "outputs\\m849-nearest-phase-probe\\fill-330.png": "b010b8e087781dad923084dc70027fdae473891b79a033e076479a54d91e6af3",
+    "outputs\\m849-nearest-phase-probe\\fill-345.png": "4ef14e6c24ffe9a9edeafebdf21cda34e837f0c9426e0eebf27a9b1e74f0762a",
+    "outputs\\m849-nearest-phase-probe\\fill-45.png": "daa4ab6df55e21af66ec40712f032d9f0346ebc30b7babc4078900f048a5d8a2",
+    "outputs\\m849-nearest-phase-probe\\fill-60.png": "e3b95c425d980c71460d40a8df86e4a880daf2975c24db30c769690239a6b36b",
+    "outputs\\m849-nearest-phase-probe\\fill-75.png": "43742a23b6106f44a67cd9db6c3acbedf98907886d526776526ee28eeae2b20f",
+    "outputs\\m849-nearest-phase-probe\\fill-90.png": "ccfb8e4a2b3acbe82704100b40f99444fd6a99c2b6a5aae8db7b0e07567c9a70",
+    "outputs\\m849-nearest-phase-y-probe\\fill-0.png": "89a858b0594ec4d3349ea09523dd7e94e17b22660d7b31ee3966730a7ffd26ab",
+    "outputs\\m849-nearest-phase-y-probe\\fill-105.png": "ec6d184cd4a6a8a8e53711a524e89be4c50c5a8425af42d75cccd9086c7d3336",
+    "outputs\\m849-nearest-phase-y-probe\\fill-120.png": "5342801c38280c33beb3bf7ff6e614d292ea716087e866b1e123c0ab2e608cde",
+    "outputs\\m849-nearest-phase-y-probe\\fill-135.png": "a61c704b2f230488e6e6a2e6d18bf3b7f3e72d1ec03fba8fbacf590e75314b44",
+    "outputs\\m849-nearest-phase-y-probe\\fill-15.png": "957ad62f44402248dfa59bc9a650c767f095db0f8caf3a2a8f4701b44713a23e",
+    "outputs\\m849-nearest-phase-y-probe\\fill-150.png": "eefb478d24459b66f6734689c29736e6f5c80658a62714ff9856b0b169483ab3",
+    "outputs\\m849-nearest-phase-y-probe\\fill-165.png": "2c31950e38bd52ebaaad8811255387f6cd12499ff00c6e988765020ca79bd7b2",
+    "outputs\\m849-nearest-phase-y-probe\\fill-180.png": "6963c7dd6914eea1577b82a5a96de5d1800bde1695bf08a3babf765e6b6bcf5f",
+    "outputs\\m849-nearest-phase-y-probe\\fill-195.png": "16f90c2cd58984f939eb842274bd09671edb10348868ba3870f462b7af115e96",
+    "outputs\\m849-nearest-phase-y-probe\\fill-210.png": "be27b83182551e3a038fc9e6e9f51cc93eb4ed72192c29774de7bcdc819bd1da",
+    "outputs\\m849-nearest-phase-y-probe\\fill-225.png": "da74adffce24fd685e4bdad417a9d433a29d82a405b8c55d1f27c4734ad4f80e",
+    "outputs\\m849-nearest-phase-y-probe\\fill-240.png": "8680d491ef49c05ffe1bb1ff15142eb4d8004c5ed2648bd22c5ee2708e90dedb",
+    "outputs\\m849-nearest-phase-y-probe\\fill-255.png": "73beda85044a2dfdf7db6f3ce538de25224178ed980504245a6c45e07188098d",
+    "outputs\\m849-nearest-phase-y-probe\\fill-270.png": "a9810a31c207d0e0dea7edc1cb44583f5ca29f4d1cc458536f2f44702f5bdffd",
+    "outputs\\m849-nearest-phase-y-probe\\fill-285.png": "9865804882c4664e3065948e726a9e27beec21ee4606c25e2742d4ecab7bc270",
+    "outputs\\m849-nearest-phase-y-probe\\fill-30.png": "319d5324c15e8ffe3d3d0d2fdd39c78b08bb203dbb0080ca51ab2ba6c3986543",
+    "outputs\\m849-nearest-phase-y-probe\\fill-300.png": "d73408610aa0d4ef8798926571e1190cdb250c370a912880ba26093e64afa88c",
+    "outputs\\m849-nearest-phase-y-probe\\fill-315.png": "147fa500113fa9d918d0cd76ec7ac8b04b43b41bdb3ed4ccc65964cd340bb750",
+    "outputs\\m849-nearest-phase-y-probe\\fill-330.png": "be1b376736b10e29c6f1ffca47ca85d56d984a4d4bd39134a481b59a4bbd0206",
+    "outputs\\m849-nearest-phase-y-probe\\fill-345.png": "db893a8b280cb5950fee7ab51e1f588f8feb8eeebbf782a21460a7023717f8a3",
+    "outputs\\m849-nearest-phase-y-probe\\fill-45.png": "0598241921c29ba6f4eb84b7fad79fddf03248c70c9193dae8d5bdbb2b007120",
+    "outputs\\m849-nearest-phase-y-probe\\fill-60.png": "9d103004836d48d3cce14981f9b4dd7478e43c20aa11a423adc31311ccca93de",
+    "outputs\\m849-nearest-phase-y-probe\\fill-75.png": "21820a973fe13616091883977ad77171650d35825a10922a5247f5b55fea9618",
+    "outputs\\m849-nearest-phase-y-probe\\fill-90.png": "c0fb50d22c57ae4ec5b0db1727655b24dc1f84719716613092e61bcf7351e3bb"
+  }
+}

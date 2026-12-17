@@ -116,6 +116,8 @@ export class M81Settings {
       assets:assets?{...(assets.assets||assets),...M85_SETTINGS_ASSETS}:null,
       supportedActions:[...supportedActions],supportedQuickcast:[...supportedQuickcast]});
     this.disposed=false;this.epoch=0;this.identity=null;this.generation=client.generation;
+    this.motion=globalThis.matchMedia?.('(prefers-reduced-motion: reduce)')||null;
+    this.onMotion=()=>this.render();this.motion?.addEventListener?.('change',this.onMotion);
     this.snapshot=null;this.base=null;this.draft=null;this.pending=false;this.leaving=false;this.notice='';this.tab='battle';this.captureAction=null;
     this.content=element('section',null,'m81-settings');
     this.content.setAttribute('aria-label','Cài đặt');
@@ -365,7 +367,7 @@ export class M81Settings {
   }
   render(){
     if(this.disposed||!this.content)return;
-    const renderKey=JSON.stringify([this.tab,this.draft,this.pending,this.leaving,this.notice,this.mutable,this.changed,this.captureAction,this.supportedActions,this.supportedQuickcast,this.getBattleView()?.roboSoundWanted,this.menuAudio?.preferences]);
+    const renderKey=JSON.stringify([this.tab,this.draft,this.pending,this.leaving,this.notice,this.mutable,this.changed,this.captureAction,this.supportedActions,this.supportedQuickcast,this.getBattleView()?.roboSoundWanted,this.menuAudio?.preferences,!!this.motion?.matches]);
     if(renderKey===this.lastRenderKey)return;this.lastRenderKey=renderKey;
     const active=this.content.contains(document.activeElement)?document.activeElement:null;
     const focusKey=active?.dataset?.focusKey||active?.dataset?.testid;
@@ -400,6 +402,11 @@ export class M81Settings {
       const renderer=selectInput([{value:'auto',label:'Tự động · ưu tiên GPU'},{value:'canvas',label:'Tương thích · Canvas 2D'}],rendererPreference());renderer.dataset.testid='m8-renderer';
       body.append(field('Đồ họa trong trận',renderer),note('Lưu tại trình duyệt này. Tải lại trang để áp dụng chế độ đồ họa.'));
       body.append(this.button('Lưu đồ họa và tải lại',()=>{saveRendererPreference(renderer.value);globalThis.location.reload();},{disabled:this.pending||!!this.changed,testId:'m8-renderer-save'}));
+      const motion=note(this.motion?.matches
+        ?'Hoạt ảnh tank ở sảnh, gara và kho đang tạm dừng theo chế độ giảm chuyển động của hệ thống. Trên Windows, bật Cài đặt → Trợ năng → Hiệu ứng hình ảnh → Hiệu ứng hoạt hình để xem hoạt ảnh.'
+        :'Hoạt ảnh tank ở sảnh, gara và kho đang được cho phép theo cài đặt chuyển động của hệ thống.');
+      motion.dataset.testid='m849-motion-status';motion.dataset.reducedMotion=String(!!this.motion?.matches);
+      motion.setAttribute('role','status');motion.setAttribute('aria-live','polite');body.append(motion);
       if(this.snapshot?.play?.phase==='scene'&&typeof this.onFullscreen==='function')body.append(this.button(document.fullscreenElement?'Thoát toàn màn hình':'Toàn màn hình',()=>this.toggleFullscreen(),{
         disabled:!this.mutable||!!this.changed,testId:'m85-settings-fullscreen',title:this.changed?'Bấm OK để lưu thay đổi trước khi chuyển toàn màn hình.':''}));
     }else if(this.tab==='audio')this.renderAudio(body);
@@ -415,5 +422,5 @@ export class M81Settings {
     else if(focusKey){const restored=[...this.content.querySelectorAll('[data-focus-key],[data-testid]')].find(node=>(node.dataset.focusKey||node.dataset.testid)===focusKey);if(restored&&!restored.disabled)restored.focus({preventScroll:true});else this.content.focus({preventScroll:true});}
     else if(!this.host.contains(document.activeElement))this.content.focus({preventScroll:true});
   }
-  dispose(){this.disposed=true;this.epoch++;this.captureAction=null;this.host.removeEventListener('keydown',this.handleKeyDown);this.host.removeEventListener('keyup',this.stopKeyUp);this.host.style.removeProperty('--m85-settings-highlight');this.host.replaceChildren();}
+  dispose(){this.disposed=true;this.epoch++;this.captureAction=null;this.motion?.removeEventListener?.('change',this.onMotion);this.host.removeEventListener('keydown',this.handleKeyDown);this.host.removeEventListener('keyup',this.stopKeyUp);this.host.style.removeProperty('--m85-settings-highlight');this.host.replaceChildren();}
 }

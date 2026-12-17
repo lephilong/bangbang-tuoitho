@@ -1,0 +1,56 @@
+<!doctype html><meta charset="utf-8"><base href="/html5/"><main></main><div id="settings"></div><script type="module">
+import {BattleView} from './battle_view.js';
+import {SpriteSurface} from './sprite_surface.js';
+import {NativeEffectClock} from './m83_effect_timeline.js';
+import {nativeStaticFilter,nativeRenderableFilter} from './m72_status_presentation.js';
+import {M81Settings} from './m81_settings.js';
+import {M82MenuAnimations} from './m82_menu_animation.js';
+try{
+ const fixture=await(await fetch('./__qa_m849/cases.json')).json();
+ const catalog=await(await fetch('./m846_skin_effects_catalog.json')).json();
+ const images=new Map(),results=[],load=async url=>{
+   if(!images.has(url)){const image=new Image();image.src=url;await image.decode();images.set(url,image);}return images.get(url);
+ };
+ for(const c of fixture.cases){
+  const native=await load('./__qa_m849/'+c.file),ref=document.createElement('canvas');ref.width=ref.height=512;
+  ref.getContext('2d').drawImage(native,0,0);const expected=ref.getContext('2d').getImageData(0,0,512,512).data;
+  const d=catalog.bindings[c.sourceIndex].derived;
+  for(const asset of d.assets)await load(asset.url);
+  for(const forceCanvas of [true,false]){
+   const canvas=document.createElement('canvas');document.querySelector('main').append(canvas);
+   const surface=new SpriteSurface(canvas,{forceCanvas});surface.resize(512,512,1);
+   if(surface.backend!==(forceCanvas?'Canvas2D':'WebGL'))throw Error('Wrong backend');
+   const view={width:512,height:512,animationStart:0,camera:{zoom:1},screenPoint:(x,y)=>({x:x+256,y:y+256}),surface,
+    store:{image:a=>images.get(a.url),recordMissing(){}},bodyTimelines:new Map(),nestedBodyStarts:new Map(),effects:{normalClock:new NativeEffectClock()}};
+   view.drawFrame=(...args)=>BattleView.prototype.drawFrame.call(view,...args);
+   const pass=nativeRenderableFilter(nativeStaticFilter(2));
+   for(let t=0;t<=c.tick;t++){
+    surface.clear();const draw=()=>BattleView.prototype.drawPart.call(view,{kind:'body',format:'swf-derived',source:{},derived:d},0,0,c.angle*Math.PI/180,false,t*1000/24,null,1,
+      {key:'1:1:0',native:{frame:c.bodyFrame-1,generation:1,timeline:{state:'freeze'}}});
+    if(c.stone)surface.withColorMatrix(pass.matrix,draw,{key:'sampling',convolution:pass.convolution});else draw();
+   }
+   if(surface.gl)surface.gl.finish();const actual=document.createElement('canvas');actual.width=actual.height=512;
+   actual.getContext('2d').drawImage(canvas,0,0);const pixels=actual.getContext('2d').getImageData(0,0,512,512).data;
+   let objectError=0,wholeError=0,count=0;
+   for(let i=0;i<512*512;i++){
+    const alpha=expected[i*4+3]/255;if(expected[i*4+3]>16)count++;
+    for(let ch=0;ch<3;ch++){
+     const error=Math.abs(pixels[i*4+ch]-(expected[i*4+ch]*alpha+[9,14,18][ch]*(1-alpha)));
+     wholeError+=error;if(expected[i*4+3]>16)objectError+=error;
+    }
+   }
+   objectError/=count*3;wholeError/=512*512*3;
+   results.push({file:c.file,backend:surface.backend,objectError,wholeError,passed:objectError<8&&wholeError<2});
+   surface.dispose();if(surface.gl)surface.gl.getExtension('WEBGL_lose_context')?.loseContext();
+  }
+ }
+ const host=document.querySelector('#settings');
+ const settings=new M81Settings({host,client:{generation:1}});settings.tab='graphics';
+ settings.update({phase:'ready',play:{phase:'lobby'},meta:{settings:{settingFlag:0,options:{keyBoardSet:[],skillSlot:[]}}}});
+ const manager=new M82MenuAnimations();
+ const animation=manager.image({url:'./__qa_m849/'+fixture.cases[0].file,stillUrl:'./__qa_m849/'+fixture.cases[0].file,animation:true,width:32,height:32},'Animation control');
+ animation.style.cssText='position:fixed;right:0;top:0;width:32px;height:32px';
+ document.body.append(animation);manager.refresh();window.motionControl={settings,manager,animation};
+ window.qaResult={passed:results.every(r=>r.passed),scope:'Actual drawPart/Canvas/WebGL and stone pass versus Adobe MEDIUM source fixtures; no account',results};
+}catch(e){window.qaResult={passed:false,error:e.stack};}
+</script>
