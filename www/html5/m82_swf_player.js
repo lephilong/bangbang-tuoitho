@@ -149,6 +149,22 @@ export class M82OriginalMenuMovie {
     })();
     this.loading=operation;return operation;
   }
+  resume() {
+    // Browser suspension and the owner/player lifetime are separate states.
+    // Keep the original SWF, frame clock and loaded instance when visible again.
+    if(!this.active||this.failed||!this.player||!this.host.isConnected)return false;
+    try {
+      const api=this.player.ruffle(1);
+      if(api.readyState<2)return false;
+      api.resume();return true;
+    } catch(error) {
+      // A renderer that cannot resume must expose the authored animated atlas,
+      // rather than leave a frozen native canvas covering it indefinitely.
+      this.stop();this.failed=true;
+      this.host.dataset.nativeMovieError=String(error?.message||error);
+      this.onState('fallback');return false;
+    }
+  }
   stop() {
     if(!this.active&&!this.player)return;
     this.active=false;++this.serial;this.controller?.abort();

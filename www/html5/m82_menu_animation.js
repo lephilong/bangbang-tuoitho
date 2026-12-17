@@ -76,7 +76,7 @@ export class M82MenuAnimations {
       });
     }
     if(item.movie.failed) {this.showImage(item,true);item.host.dataset.animationMode='webp-fallback';return;}
-    if(item.movie.active)return;
+    if(item.movie.active){item.movie.resume();return;}
     if(item.nativeSlot!==false&&this.nativeCount()<this.maxNativeMovies)item.movie.start();
     else {this.showImage(item,true);item.host.dataset.animationMode='webp-capacity-fallback';}
   }

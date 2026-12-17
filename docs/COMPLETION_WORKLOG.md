@@ -4,6 +4,8 @@ Yêu cầu: tiếp tục toàn bộ phần còn thiếu, tự triển khai/kiể
 
 Chuẩn: giao diện và hành vi quan sát trực tiếp tại Netzone; bảng dữ liệu/client công khai; giữ tài khoản/dữ liệu người chơi hiện có. Chạy trình duyệt headless riêng, không sử dụng phiên trình duyệt của người dùng. Chỉ phát hành phần đã có thao tác máy chủ và kiểm thử.
 
+Điều chỉnh theo yêu cầu 17/12: ưu tiên source ActionScript/SWF Bang Bang gốc và dữ liệu cùng phiên bản cho cơ chế hiển thị/animation; Netzone là nguồn đối chiếu giao diện bổ sung. Các luật máy chủ được chuyển thể chưa có chứng cứ gốc phải ghi rõ, không gọi là giống hoàn toàn. M839 đã tái hiện và sửa đường bộ phát skin bị suspend nhưng không được resume, có phép thử ảnh chuyển động thực tế.
+
 | Nhóm công việc | Trạng thái |
 |---|---|
 | Lửa trại, cửa hàng thần bí, điểm danh tháng | M832 đã phát hành; HTTP 376 file và màn hình đăng nhập công khai đã qua |
