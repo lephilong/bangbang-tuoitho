@@ -1,0 +1,1376 @@
+{
+  "cases": 152,
+  "passed": true,
+  "maxObjectMeanError": 3.7471678220509954,
+  "unverified": [],
+  "frames": [
+    {
+      "key": "body1-tick0",
+      "kind": "body",
+      "backend": "after-canvas",
+      "meanError": 0.03068218954248366,
+      "objectMeanError": 0.1353884540241436,
+      "maxError": 2.0,
+      "passed": true
+    },
+    {
+      "key": "body1-tick0",
+      "kind": "body",
+      "backend": "after-webgl",
+      "meanError": 0.03068218954248366,
+      "objectMeanError": 0.1353884540241436,
+      "maxError": 2.0,
+      "passed": true
+    },
+    {
+      "key": "body1-tick5",
+      "kind": "body",
+      "backend": "after-canvas",
+      "meanError": 0.03137447803195352,
+      "objectMeanError": 0.13991684296873302,
+      "maxError": 1.9803921568627487,
+      "passed": true
+    },
+    {
+      "key": "body1-tick5",
+      "kind": "body",
+      "backend": "after-webgl",
+      "meanError": 0.03137447803195352,
+      "objectMeanError": 0.13991684296873302,
+      "maxError": 1.9803921568627487,
+      "passed": true
+    },
+    {
+      "key": "body1-tick12",
+      "kind": "body",
+      "backend": "after-canvas",
+      "meanError": 0.03041065268700073,
+      "objectMeanError": 0.1358370960786046,
+      "maxError": 2.1333333333333258,
+      "passed": true
+    },
+    {
+      "key": "body1-tick12",
+      "kind": "body",
+      "backend": "after-webgl",
+      "meanError": 0.03041065268700073,
+      "objectMeanError": 0.1358370960786046,
+      "maxError": 2.1333333333333258,
+      "passed": true
+    },
+    {
+      "key": "body1-tick24",
+      "kind": "body",
+      "backend": "after-canvas",
+      "meanError": 0.030832697893972406,
+      "objectMeanError": 0.13609059576563273,
+      "maxError": 2.0,
+      "passed": true
+    },
+    {
+      "key": "body1-tick24",
+      "kind": "body",
+      "backend": "after-webgl",
+      "meanError": 0.030832697893972406,
+      "objectMeanError": 0.13609059576563273,
+      "maxError": 2.0,
+      "passed": true
+    },
+    {
+      "key": "body40-tick0",
+      "kind": "body",
+      "backend": "after-canvas",
+      "meanError": 0.030826525054466227,
+      "objectMeanError": 0.1361676089510682,
+      "maxError": 2.0,
+      "passed": true
+    },
+    {
+      "key": "body40-tick0",
+      "kind": "body",
+      "backend": "after-webgl",
+      "meanError": 0.030826525054466227,
+      "objectMeanError": 0.1361676089510682,
+      "maxError": 2.0,
+      "passed": true
+    },
+    {
+      "key": "body40-tick12",
+      "kind": "body",
+      "backend": "after-canvas",
+      "meanError": 0.030510620915032684,
+      "objectMeanError": 0.13636135369099514,
+      "maxError": 2.1333333333333258,
+      "passed": true
+    },
+    {
+      "key": "body40-tick12",
+      "kind": "body",
+      "backend": "after-webgl",
+      "meanError": 0.030510620915032684,
+      "objectMeanError": 0.13636135369099514,
+      "maxError": 2.1333333333333258,
+      "passed": true
+    },
+    {
+      "key": "body99-tick33",
+      "kind": "body",
+      "backend": "after-canvas",
+      "meanError": 0.031127677923021062,
+      "objectMeanError": 0.13932519119699185,
+      "maxError": 2.0666666666666664,
+      "passed": true
+    },
+    {
+      "key": "body99-tick33",
+      "kind": "body",
+      "backend": "after-webgl",
+      "meanError": 0.031127677923021062,
+      "objectMeanError": 0.13932519119699185,
+      "maxError": 2.0666666666666664,
+      "passed": true
+    },
+    {
+      "key": "body1-tick12-alpha50",
+      "kind": "body",
+      "backend": "after-canvas",
+      "meanError": 0.10883948347857661,
+      "objectMeanError": 0.5297998515645573,
+      "maxError": 8.807843137254892,
+      "passed": true
+    },
+    {
+      "key": "body1-tick12-alpha50",
+      "kind": "body",
+      "backend": "after-webgl",
+      "meanError": 0.10042771877269425,
+      "objectMeanError": 0.504205870382341,
+      "maxError": 10.164705882352933,
+      "passed": true
+    },
+    {
+      "key": "body40-tick12-alpha50",
+      "kind": "body",
+      "backend": "after-canvas",
+      "meanError": 0.10902376089324617,
+      "objectMeanError": 0.5307980726704502,
+      "maxError": 8.807843137254892,
+      "passed": true
+    },
+    {
+      "key": "body40-tick12-alpha50",
+      "kind": "body",
+      "backend": "after-webgl",
+      "meanError": 0.1006390931372549,
+      "objectMeanError": 0.5052865110272049,
+      "maxError": 10.164705882352933,
+      "passed": true
+    },
+    {
+      "key": "body99-tick33-alpha50",
+      "kind": "body",
+      "backend": "after-canvas",
+      "meanError": 0.10004761256354393,
+      "objectMeanError": 0.4923004972990524,
+      "maxError": 5.082352941176467,
+      "passed": true
+    },
+    {
+      "key": "body99-tick33-alpha50",
+      "kind": "body",
+      "backend": "after-webgl",
+      "meanError": 0.10508966503267975,
+      "objectMeanError": 0.5244212060577313,
+      "maxError": 6.058823529411768,
+      "passed": true
+    },
+    {
+      "key": "cannon-root1-child1",
+      "kind": "cannon",
+      "backend": "after-canvas",
+      "meanError": 0.0826501679375454,
+      "objectMeanError": 1.4013004579580999,
+      "maxError": 60.8156862745098,
+      "passed": true
+    },
+    {
+      "key": "cannon-root1-child1",
+      "kind": "cannon",
+      "backend": "after-webgl",
+      "meanError": 0.0826501679375454,
+      "objectMeanError": 1.4013004579580999,
+      "maxError": 60.8156862745098,
+      "passed": true
+    },
+    {
+      "key": "cannon-root1-child2",
+      "kind": "cannon",
+      "backend": "after-canvas",
+      "meanError": 0.07894798474945533,
+      "objectMeanError": 1.2951731339682062,
+      "maxError": 59.48235294117647,
+      "passed": true
+    },
+    {
+      "key": "cannon-root1-child2",
+      "kind": "cannon",
+      "backend": "after-webgl",
+      "meanError": 0.07894798474945533,
+      "objectMeanError": 1.2951731339682062,
+      "maxError": 59.48235294117647,
+      "passed": true
+    },
+    {
+      "key": "cannon-root1-child3",
+      "kind": "cannon",
+      "backend": "after-canvas",
+      "meanError": 0.07883192628903413,
+      "objectMeanError": 1.2468553555674278,
+      "maxError": 59.48235294117647,
+      "passed": true
+    },
+    {
+      "key": "cannon-root1-child3",
+      "kind": "cannon",
+      "backend": "after-webgl",
+      "meanError": 0.07883192628903413,
+      "objectMeanError": 1.2468553555674278,
+      "maxError": 59.48235294117647,
+      "passed": true
+    },
+    {
+      "key": "cannon-root1-child4",
+      "kind": "cannon",
+      "backend": "after-canvas",
+      "meanError": 0.07946418845315903,
+      "objectMeanError": 1.2801291322629271,
+      "maxError": 59.48235294117647,
+      "passed": true
+    },
+    {
+      "key": "cannon-root1-child4",
+      "kind": "cannon",
+      "backend": "after-webgl",
+      "meanError": 0.07946418845315903,
+      "objectMeanError": 1.2801291322629271,
+      "maxError": 59.48235294117647,
+      "passed": true
+    },
+    {
+      "key": "cannon-root1-child5",
+      "kind": "cannon",
+      "backend": "after-canvas",
+      "meanError": 0.08293761347131445,
+      "objectMeanError": 1.3289555315218433,
+      "maxError": 59.48235294117647,
+      "passed": true
+    },
+    {
+      "key": "cannon-root1-child5",
+      "kind": "cannon",
+      "backend": "after-webgl",
+      "meanError": 0.08293761347131445,
+      "objectMeanError": 1.3289555315218433,
+      "maxError": 59.48235294117647,
+      "passed": true
+    },
+    {
+      "key": "cannon-root1-child6",
+      "kind": "cannon",
+      "backend": "after-canvas",
+      "meanError": 0.12375757988380538,
+      "objectMeanError": 2.0499111322604127,
+      "maxError": 79.13725490196079,
+      "passed": true
+    },
+    {
+      "key": "cannon-root1-child6",
+      "kind": "cannon",
+      "backend": "after-webgl",
+      "meanError": 0.12375757988380538,
+      "objectMeanError": 2.0499111322604127,
+      "maxError": 79.13725490196079,
+      "passed": true
+    },
+    {
+      "key": "cannon-root1-child7",
+      "kind": "cannon",
+      "backend": "after-canvas",
+      "meanError": 0.09335868282498186,
+      "objectMeanError": 1.5120190645527731,
+      "maxError": 59.48235294117647,
+      "passed": true
+    },
+    {
+      "key": "cannon-root1-child7",
+      "kind": "cannon",
+      "backend": "after-webgl",
+      "meanError": 0.09335868282498186,
+      "objectMeanError": 1.5120190645527731,
+      "maxError": 59.48235294117647,
+      "passed": true
+    },
+    {
+      "key": "cannon-root1-child8",
+      "kind": "cannon",
+      "backend": "after-canvas",
+      "meanError": 0.0921567265795207,
+      "objectMeanError": 1.4631263096345402,
+      "maxError": 59.48235294117647,
+      "passed": true
+    },
+    {
+      "key": "cannon-root1-child8",
+      "kind": "cannon",
+      "backend": "after-webgl",
+      "meanError": 0.0921567265795207,
+      "objectMeanError": 1.4631263096345402,
+      "maxError": 59.48235294117647,
+      "passed": true
+    },
+    {
+      "key": "cannon-root1-child9",
+      "kind": "cannon",
+      "backend": "after-canvas",
+      "meanError": 0.08515146151053016,
+      "objectMeanError": 1.3929049052067692,
+      "maxError": 89.68235294117648,
+      "passed": true
+    },
+    {
+      "key": "cannon-root1-child9",
+      "kind": "cannon",
+      "backend": "after-webgl",
+      "meanError": 0.08515146151053016,
+      "objectMeanError": 1.3929049052067692,
+      "maxError": 89.68235294117648,
+      "passed": true
+    },
+    {
+      "key": "cannon-root1-child10",
+      "kind": "cannon",
+      "backend": "after-canvas",
+      "meanError": 0.15313264796659404,
+      "objectMeanError": 2.608291930569778,
+      "maxError": 108.06666666666666,
+      "passed": true
+    },
+    {
+      "key": "cannon-root1-child10",
+      "kind": "cannon",
+      "backend": "after-webgl",
+      "meanError": 0.15313264796659404,
+      "objectMeanError": 2.608291930569778,
+      "maxError": 108.06666666666666,
+      "passed": true
+    },
+    {
+      "key": "cannon-root1-child11",
+      "kind": "cannon",
+      "backend": "after-canvas",
+      "meanError": 0.11089596949891069,
+      "objectMeanError": 1.9036733437241433,
+      "maxError": 83.23529411764704,
+      "passed": true
+    },
+    {
+      "key": "cannon-root1-child11",
+      "kind": "cannon",
+      "backend": "after-webgl",
+      "meanError": 0.11089596949891069,
+      "objectMeanError": 1.9036733437241433,
+      "maxError": 83.23529411764704,
+      "passed": true
+    },
+    {
+      "key": "cannon-root1-child12",
+      "kind": "cannon",
+      "backend": "after-canvas",
+      "meanError": 0.10773198075526508,
+      "objectMeanError": 1.8796737894803195,
+      "maxError": 108.91764705882352,
+      "passed": true
+    },
+    {
+      "key": "cannon-root1-child12",
+      "kind": "cannon",
+      "backend": "after-webgl",
+      "meanError": 0.10773198075526508,
+      "objectMeanError": 1.8796737894803195,
+      "maxError": 108.91764705882352,
+      "passed": true
+    },
+    {
+      "key": "cannon-root1-child13",
+      "kind": "cannon",
+      "backend": "after-canvas",
+      "meanError": 0.08972222222222222,
+      "objectMeanError": 1.569307084512189,
+      "maxError": 90.53725490196078,
+      "passed": true
+    },
+    {
+      "key": "cannon-root1-child13",
+      "kind": "cannon",
+      "backend": "after-webgl",
+      "meanError": 0.08972222222222222,
+      "objectMeanError": 1.569307084512189,
+      "maxError": 90.53725490196078,
+      "passed": true
+    },
+    {
+      "key": "cannon-root1-child14",
+      "kind": "cannon",
+      "backend": "after-canvas",
+      "meanError": 0.07236785130718955,
+      "objectMeanError": 1.3028882119985408,
+      "maxError": 74.47058823529412,
+      "passed": true
+    },
+    {
+      "key": "cannon-root1-child14",
+      "kind": "cannon",
+      "backend": "after-webgl",
+      "meanError": 0.07236785130718955,
+      "objectMeanError": 1.3028882119985408,
+      "maxError": 74.47058823529412,
+      "passed": true
+    },
+    {
+      "key": "cannon-root1-child15",
+      "kind": "cannon",
+      "backend": "after-canvas",
+      "meanError": 0.07368663761801016,
+      "objectMeanError": 1.3280430396772025,
+      "maxError": 78.8,
+      "passed": true
+    },
+    {
+      "key": "cannon-root1-child15",
+      "kind": "cannon",
+      "backend": "after-webgl",
+      "meanError": 0.07368663761801016,
+      "objectMeanError": 1.3280430396772025,
+      "maxError": 78.8,
+      "passed": true
+    },
+    {
+      "key": "cannon-root1-child16",
+      "kind": "cannon",
+      "backend": "after-canvas",
+      "meanError": 0.0949797567175018,
+      "objectMeanError": 1.6305082914708582,
+      "maxError": 102.90196078431374,
+      "passed": true
+    },
+    {
+      "key": "cannon-root1-child16",
+      "kind": "cannon",
+      "backend": "after-webgl",
+      "meanError": 0.0949797567175018,
+      "objectMeanError": 1.6305082914708582,
+      "maxError": 102.90196078431374,
+      "passed": true
+    },
+    {
+      "key": "cannon-root1-child17",
+      "kind": "cannon",
+      "backend": "after-canvas",
+      "meanError": 0.1123806508714597,
+      "objectMeanError": 1.9783003988647532,
+      "maxError": 59.48235294117647,
+      "passed": true
+    },
+    {
+      "key": "cannon-root1-child17",
+      "kind": "cannon",
+      "backend": "after-webgl",
+      "meanError": 0.1123806508714597,
+      "objectMeanError": 1.9783003988647532,
+      "maxError": 59.48235294117647,
+      "passed": true
+    },
+    {
+      "key": "cannon-root1-child18",
+      "kind": "cannon",
+      "backend": "after-canvas",
+      "meanError": 0.11243350580973131,
+      "objectMeanError": 1.9714845454275898,
+      "maxError": 59.48235294117647,
+      "passed": true
+    },
+    {
+      "key": "cannon-root1-child18",
+      "kind": "cannon",
+      "backend": "after-webgl",
+      "meanError": 0.11243350580973131,
+      "objectMeanError": 1.9714845454275898,
+      "maxError": 59.48235294117647,
+      "passed": true
+    },
+    {
+      "key": "cannon-root1-child19",
+      "kind": "cannon",
+      "backend": "after-canvas",
+      "meanError": 0.0988200118010167,
+      "objectMeanError": 1.7041553697727623,
+      "maxError": 58.48235294117647,
+      "passed": true
+    },
+    {
+      "key": "cannon-root1-child19",
+      "kind": "cannon",
+      "backend": "after-webgl",
+      "meanError": 0.0988200118010167,
+      "objectMeanError": 1.7041553697727623,
+      "maxError": 58.48235294117647,
+      "passed": true
+    },
+    {
+      "key": "cannon-root1-child20",
+      "kind": "cannon",
+      "backend": "after-canvas",
+      "meanError": 0.14673366013071895,
+      "objectMeanError": 2.487453184688872,
+      "maxError": 82.0,
+      "passed": true
+    },
+    {
+      "key": "cannon-root1-child20",
+      "kind": "cannon",
+      "backend": "after-webgl",
+      "meanError": 0.14673366013071895,
+      "objectMeanError": 2.487453184688872,
+      "maxError": 82.0,
+      "passed": true
+    },
+    {
+      "key": "cannon-root1-child21",
+      "kind": "cannon",
+      "backend": "after-canvas",
+      "meanError": 0.18646332607116922,
+      "objectMeanError": 3.172734582792107,
+      "maxError": 90.0,
+      "passed": true
+    },
+    {
+      "key": "cannon-root1-child21",
+      "kind": "cannon",
+      "backend": "after-webgl",
+      "meanError": 0.18646332607116922,
+      "objectMeanError": 3.172734582792107,
+      "maxError": 90.0,
+      "passed": true
+    },
+    {
+      "key": "cannon-root1-child22",
+      "kind": "cannon",
+      "backend": "after-canvas",
+      "meanError": 0.19063943355119822,
+      "objectMeanError": 3.2091815178710674,
+      "maxError": 88.0,
+      "passed": true
+    },
+    {
+      "key": "cannon-root1-child22",
+      "kind": "cannon",
+      "backend": "after-webgl",
+      "meanError": 0.19063943355119822,
+      "objectMeanError": 3.2091815178710674,
+      "maxError": 88.0,
+      "passed": true
+    },
+    {
+      "key": "cannon-root1-child23",
+      "kind": "cannon",
+      "backend": "after-canvas",
+      "meanError": 0.1647337055192447,
+      "objectMeanError": 2.72362484020238,
+      "maxError": 81.0,
+      "passed": true
+    },
+    {
+      "key": "cannon-root1-child23",
+      "kind": "cannon",
+      "backend": "after-webgl",
+      "meanError": 0.1647337055192447,
+      "objectMeanError": 2.72362484020238,
+      "maxError": 81.0,
+      "passed": true
+    },
+    {
+      "key": "cannon-root1-child24",
+      "kind": "cannon",
+      "backend": "after-canvas",
+      "meanError": 0.14878964687726942,
+      "objectMeanError": 2.452509179926561,
+      "maxError": 71.02352941176471,
+      "passed": true
+    },
+    {
+      "key": "cannon-root1-child24",
+      "kind": "cannon",
+      "backend": "after-webgl",
+      "meanError": 0.14878964687726942,
+      "objectMeanError": 2.452509179926561,
+      "maxError": 71.02352941176471,
+      "passed": true
+    },
+    {
+      "key": "cannon-root1-child25",
+      "kind": "cannon",
+      "backend": "after-canvas",
+      "meanError": 0.1780824709513435,
+      "objectMeanError": 2.9410119292472237,
+      "maxError": 95.12941176470588,
+      "passed": true
+    },
+    {
+      "key": "cannon-root1-child25",
+      "kind": "cannon",
+      "backend": "after-webgl",
+      "meanError": 0.1780824709513435,
+      "objectMeanError": 2.9410119292472237,
+      "maxError": 95.12941176470588,
+      "passed": true
+    },
+    {
+      "key": "cannon-root1-child26",
+      "kind": "cannon",
+      "backend": "after-canvas",
+      "meanError": 0.22637191358024691,
+      "objectMeanError": 3.7471678220509954,
+      "maxError": 163.09019607843138,
+      "passed": true
+    },
+    {
+      "key": "cannon-root1-child26",
+      "kind": "cannon",
+      "backend": "after-webgl",
+      "meanError": 0.22637191358024691,
+      "objectMeanError": 3.7471678220509954,
+      "maxError": 163.09019607843138,
+      "passed": true
+    },
+    {
+      "key": "cannon-root1-child27",
+      "kind": "cannon",
+      "backend": "after-canvas",
+      "meanError": 0.19545567810457518,
+      "objectMeanError": 3.2117004889156786,
+      "maxError": 124.65882352941176,
+      "passed": true
+    },
+    {
+      "key": "cannon-root1-child27",
+      "kind": "cannon",
+      "backend": "after-webgl",
+      "meanError": 0.19545567810457518,
+      "objectMeanError": 3.2117004889156786,
+      "maxError": 124.65882352941176,
+      "passed": true
+    },
+    {
+      "key": "cannon-root1-child28",
+      "kind": "cannon",
+      "backend": "after-canvas",
+      "meanError": 0.12715270969498912,
+      "objectMeanError": 2.096105606633144,
+      "maxError": 83.0,
+      "passed": true
+    },
+    {
+      "key": "cannon-root1-child28",
+      "kind": "cannon",
+      "backend": "after-webgl",
+      "meanError": 0.12715270969498912,
+      "objectMeanError": 2.096105606633144,
+      "maxError": 83.0,
+      "passed": true
+    },
+    {
+      "key": "cannon-root1-child29",
+      "kind": "cannon",
+      "backend": "after-canvas",
+      "meanError": 0.11520778867102396,
+      "objectMeanError": 1.8989366354546706,
+      "maxError": 95.75294117647061,
+      "passed": true
+    },
+    {
+      "key": "cannon-root1-child29",
+      "kind": "cannon",
+      "backend": "after-webgl",
+      "meanError": 0.11520778867102396,
+      "objectMeanError": 1.8989366354546706,
+      "maxError": 95.75294117647061,
+      "passed": true
+    },
+    {
+      "key": "cannon-root1-child30",
+      "kind": "cannon",
+      "backend": "after-canvas",
+      "meanError": 0.16539578794480755,
+      "objectMeanError": 2.6993994910941472,
+      "maxError": 74.24705882352941,
+      "passed": true
+    },
+    {
+      "key": "cannon-root1-child30",
+      "kind": "cannon",
+      "backend": "after-webgl",
+      "meanError": 0.16539578794480755,
+      "objectMeanError": 2.6993994910941472,
+      "maxError": 74.24705882352941,
+      "passed": true
+    },
+    {
+      "key": "cannon-root1-child31",
+      "kind": "cannon",
+      "backend": "after-canvas",
+      "meanError": 0.14745374909222947,
+      "objectMeanError": 2.4241632006337888,
+      "maxError": 96.70588235294119,
+      "passed": true
+    },
+    {
+      "key": "cannon-root1-child31",
+      "kind": "cannon",
+      "backend": "after-webgl",
+      "meanError": 0.14745374909222947,
+      "objectMeanError": 2.4241632006337888,
+      "maxError": 96.70588235294119,
+      "passed": true
+    },
+    {
+      "key": "cannon-root1-child32",
+      "kind": "cannon",
+      "backend": "after-canvas",
+      "meanError": 0.10937397875816994,
+      "objectMeanError": 1.8055495334907103,
+      "maxError": 59.57647058823531,
+      "passed": true
+    },
+    {
+      "key": "cannon-root1-child32",
+      "kind": "cannon",
+      "backend": "after-webgl",
+      "meanError": 0.10937397875816994,
+      "objectMeanError": 1.8055495334907103,
+      "maxError": 59.57647058823531,
+      "passed": true
+    },
+    {
+      "key": "cannon-root1-child33",
+      "kind": "cannon",
+      "backend": "after-canvas",
+      "meanError": 0.10714047748729122,
+      "objectMeanError": 1.781535443083966,
+      "maxError": 69.07058823529411,
+      "passed": true
+    },
+    {
+      "key": "cannon-root1-child33",
+      "kind": "cannon",
+      "backend": "after-webgl",
+      "meanError": 0.10714047748729122,
+      "objectMeanError": 1.781535443083966,
+      "maxError": 69.07058823529411,
+      "passed": true
+    },
+    {
+      "key": "cannon-root1-child34",
+      "kind": "cannon",
+      "backend": "after-canvas",
+      "meanError": 0.1519433778140886,
+      "objectMeanError": 2.5032133124058062,
+      "maxError": 84.0,
+      "passed": true
+    },
+    {
+      "key": "cannon-root1-child34",
+      "kind": "cannon",
+      "backend": "after-webgl",
+      "meanError": 0.1519433778140886,
+      "objectMeanError": 2.5032133124058062,
+      "maxError": 84.0,
+      "passed": true
+    },
+    {
+      "key": "cannon-root1-child35",
+      "kind": "cannon",
+      "backend": "after-canvas",
+      "meanError": 0.14131206880900507,
+      "objectMeanError": 2.2913423168348626,
+      "maxError": 108.0,
+      "passed": true
+    },
+    {
+      "key": "cannon-root1-child35",
+      "kind": "cannon",
+      "backend": "after-webgl",
+      "meanError": 0.14131206880900507,
+      "objectMeanError": 2.2913423168348626,
+      "maxError": 108.0,
+      "passed": true
+    },
+    {
+      "key": "cannon-root1-child36",
+      "kind": "cannon",
+      "backend": "after-canvas",
+      "meanError": 0.1465089642338417,
+      "objectMeanError": 2.353591229789126,
+      "maxError": 145.0,
+      "passed": true
+    },
+    {
+      "key": "cannon-root1-child36",
+      "kind": "cannon",
+      "backend": "after-webgl",
+      "meanError": 0.1465089642338417,
+      "objectMeanError": 2.353591229789126,
+      "maxError": 145.0,
+      "passed": true
+    },
+    {
+      "key": "cannon-root1-child37",
+      "kind": "cannon",
+      "backend": "after-canvas",
+      "meanError": 0.14841226397966595,
+      "objectMeanError": 2.4229806952270434,
+      "maxError": 83.0,
+      "passed": true
+    },
+    {
+      "key": "cannon-root1-child37",
+      "kind": "cannon",
+      "backend": "after-webgl",
+      "meanError": 0.14841226397966595,
+      "objectMeanError": 2.4229806952270434,
+      "maxError": 83.0,
+      "passed": true
+    },
+    {
+      "key": "cannon-root1-child38",
+      "kind": "cannon",
+      "backend": "after-canvas",
+      "meanError": 0.1221889297385621,
+      "objectMeanError": 1.9387312383911453,
+      "maxError": 59.0,
+      "passed": true
+    },
+    {
+      "key": "cannon-root1-child38",
+      "kind": "cannon",
+      "backend": "after-webgl",
+      "meanError": 0.1221889297385621,
+      "objectMeanError": 1.9387312383911453,
+      "maxError": 59.0,
+      "passed": true
+    },
+    {
+      "key": "cannon-root1-child39",
+      "kind": "cannon",
+      "backend": "after-canvas",
+      "meanError": 0.13816106118373273,
+      "objectMeanError": 2.251905760753914,
+      "maxError": 66.0,
+      "passed": true
+    },
+    {
+      "key": "cannon-root1-child39",
+      "kind": "cannon",
+      "backend": "after-webgl",
+      "meanError": 0.13816106118373273,
+      "objectMeanError": 2.251905760753914,
+      "maxError": 66.0,
+      "passed": true
+    },
+    {
+      "key": "cannon-root1-child40",
+      "kind": "cannon",
+      "backend": "after-canvas",
+      "meanError": 0.12520483841684824,
+      "objectMeanError": 1.9933407248143455,
+      "maxError": 77.0,
+      "passed": true
+    },
+    {
+      "key": "cannon-root1-child40",
+      "kind": "cannon",
+      "backend": "after-webgl",
+      "meanError": 0.12520483841684824,
+      "objectMeanError": 1.9933407248143455,
+      "maxError": 77.0,
+      "passed": true
+    },
+    {
+      "key": "cannon-root1-child41",
+      "kind": "cannon",
+      "backend": "after-canvas",
+      "meanError": 0.1370227169571532,
+      "objectMeanError": 2.2706599359253317,
+      "maxError": 77.0,
+      "passed": true
+    },
+    {
+      "key": "cannon-root1-child41",
+      "kind": "cannon",
+      "backend": "after-webgl",
+      "meanError": 0.1370227169571532,
+      "objectMeanError": 2.2706599359253317,
+      "maxError": 77.0,
+      "passed": true
+    },
+    {
+      "key": "cannon-root1-child42",
+      "kind": "cannon",
+      "backend": "after-canvas",
+      "meanError": 0.10402925290486564,
+      "objectMeanError": 1.7505685436567788,
+      "maxError": 104.49019607843138,
+      "passed": true
+    },
+    {
+      "key": "cannon-root1-child42",
+      "kind": "cannon",
+      "backend": "after-webgl",
+      "meanError": 0.10402925290486564,
+      "objectMeanError": 1.7505685436567788,
+      "maxError": 104.49019607843138,
+      "passed": true
+    },
+    {
+      "key": "cannon-root1-child43",
+      "kind": "cannon",
+      "backend": "after-canvas",
+      "meanError": 0.10412191358024693,
+      "objectMeanError": 1.7569689149067866,
+      "maxError": 102.98039215686273,
+      "passed": true
+    },
+    {
+      "key": "cannon-root1-child43",
+      "kind": "cannon",
+      "backend": "after-webgl",
+      "meanError": 0.10412191358024693,
+      "objectMeanError": 1.7569689149067866,
+      "maxError": 102.98039215686273,
+      "passed": true
+    },
+    {
+      "key": "cannon-root1-child44",
+      "kind": "cannon",
+      "backend": "after-canvas",
+      "meanError": 0.10243275689905593,
+      "objectMeanError": 1.7131344825848078,
+      "maxError": 83.5294117647059,
+      "passed": true
+    },
+    {
+      "key": "cannon-root1-child44",
+      "kind": "cannon",
+      "backend": "after-webgl",
+      "meanError": 0.10243275689905593,
+      "objectMeanError": 1.7131344825848078,
+      "maxError": 83.5294117647059,
+      "passed": true
+    },
+    {
+      "key": "cannon-root1-child45",
+      "kind": "cannon",
+      "backend": "after-canvas",
+      "meanError": 0.09974237472766886,
+      "objectMeanError": 1.64139670360898,
+      "maxError": 71.5764705882353,
+      "passed": true
+    },
+    {
+      "key": "cannon-root1-child45",
+      "kind": "cannon",
+      "backend": "after-webgl",
+      "meanError": 0.09974237472766886,
+      "objectMeanError": 1.64139670360898,
+      "maxError": 71.5764705882353,
+      "passed": true
+    },
+    {
+      "key": "cannon-root1-child46",
+      "kind": "cannon",
+      "backend": "after-canvas",
+      "meanError": 0.08581161492374728,
+      "objectMeanError": 1.4438339208577438,
+      "maxError": 60.25098039215686,
+      "passed": true
+    },
+    {
+      "key": "cannon-root1-child46",
+      "kind": "cannon",
+      "backend": "after-webgl",
+      "meanError": 0.08581161492374728,
+      "objectMeanError": 1.4438339208577438,
+      "maxError": 60.25098039215686,
+      "passed": true
+    },
+    {
+      "key": "cannon-root1-child47",
+      "kind": "cannon",
+      "backend": "after-canvas",
+      "meanError": 0.07605019970951343,
+      "objectMeanError": 1.245947191210349,
+      "maxError": 60.49411764705883,
+      "passed": true
+    },
+    {
+      "key": "cannon-root1-child47",
+      "kind": "cannon",
+      "backend": "after-webgl",
+      "meanError": 0.07605019970951343,
+      "objectMeanError": 1.245947191210349,
+      "maxError": 60.49411764705883,
+      "passed": true
+    },
+    {
+      "key": "cannon-root1-child48",
+      "kind": "cannon",
+      "backend": "after-canvas",
+      "meanError": 0.08190634077705157,
+      "objectMeanError": 1.3852463525296614,
+      "maxError": 62.400000000000006,
+      "passed": true
+    },
+    {
+      "key": "cannon-root1-child48",
+      "kind": "cannon",
+      "backend": "after-webgl",
+      "meanError": 0.08190634077705157,
+      "objectMeanError": 1.3852463525296614,
+      "maxError": 62.400000000000006,
+      "passed": true
+    },
+    {
+      "key": "cannon-root1-child49",
+      "kind": "cannon",
+      "backend": "after-canvas",
+      "meanError": 0.08062341140159768,
+      "objectMeanError": 1.3702809827039069,
+      "maxError": 61.34117647058824,
+      "passed": true
+    },
+    {
+      "key": "cannon-root1-child49",
+      "kind": "cannon",
+      "backend": "after-webgl",
+      "meanError": 0.08062341140159768,
+      "objectMeanError": 1.3702809827039069,
+      "maxError": 61.34117647058824,
+      "passed": true
+    },
+    {
+      "key": "cannon-root1-child50",
+      "kind": "cannon",
+      "backend": "after-canvas",
+      "meanError": 0.09332359749455338,
+      "objectMeanError": 1.5815582102592538,
+      "maxError": 67.5764705882353,
+      "passed": true
+    },
+    {
+      "key": "cannon-root1-child50",
+      "kind": "cannon",
+      "backend": "after-webgl",
+      "meanError": 0.09332359749455338,
+      "objectMeanError": 1.5815582102592538,
+      "maxError": 67.5764705882353,
+      "passed": true
+    },
+    {
+      "key": "cannon-root3-child1",
+      "kind": "cannon",
+      "backend": "after-canvas",
+      "meanError": 0.0826501679375454,
+      "objectMeanError": 1.4013004579580999,
+      "maxError": 60.8156862745098,
+      "passed": true
+    },
+    {
+      "key": "cannon-root3-child1",
+      "kind": "cannon",
+      "backend": "after-webgl",
+      "meanError": 0.0826501679375454,
+      "objectMeanError": 1.4013004579580999,
+      "maxError": 60.8156862745098,
+      "passed": true
+    },
+    {
+      "key": "cannon-root3-child13",
+      "kind": "cannon",
+      "backend": "after-canvas",
+      "meanError": 0.08972222222222222,
+      "objectMeanError": 1.569307084512189,
+      "maxError": 90.53725490196078,
+      "passed": true
+    },
+    {
+      "key": "cannon-root3-child13",
+      "kind": "cannon",
+      "backend": "after-webgl",
+      "meanError": 0.08972222222222222,
+      "objectMeanError": 1.569307084512189,
+      "maxError": 90.53725490196078,
+      "passed": true
+    },
+    {
+      "key": "cannon-root3-child25",
+      "kind": "cannon",
+      "backend": "after-canvas",
+      "meanError": 0.1780824709513435,
+      "objectMeanError": 2.9410119292472237,
+      "maxError": 95.12941176470588,
+      "passed": true
+    },
+    {
+      "key": "cannon-root3-child25",
+      "kind": "cannon",
+      "backend": "after-webgl",
+      "meanError": 0.1780824709513435,
+      "objectMeanError": 2.9410119292472237,
+      "maxError": 95.12941176470588,
+      "passed": true
+    },
+    {
+      "key": "cannon-root3-child50",
+      "kind": "cannon",
+      "backend": "after-canvas",
+      "meanError": 0.09332359749455338,
+      "objectMeanError": 1.5815582102592538,
+      "maxError": 67.5764705882353,
+      "passed": true
+    },
+    {
+      "key": "cannon-root3-child50",
+      "kind": "cannon",
+      "backend": "after-webgl",
+      "meanError": 0.09332359749455338,
+      "objectMeanError": 1.5815582102592538,
+      "maxError": 67.5764705882353,
+      "passed": true
+    },
+    {
+      "key": "cannon-root4-child1",
+      "kind": "cannon",
+      "backend": "after-canvas",
+      "meanError": 0.08265016793754539,
+      "objectMeanError": 1.4013004579580999,
+      "maxError": 60.8156862745098,
+      "passed": true
+    },
+    {
+      "key": "cannon-root4-child1",
+      "kind": "cannon",
+      "backend": "after-webgl",
+      "meanError": 0.08265016793754539,
+      "objectMeanError": 1.4013004579580999,
+      "maxError": 60.8156862745098,
+      "passed": true
+    },
+    {
+      "key": "cannon-root4-child13",
+      "kind": "cannon",
+      "backend": "after-canvas",
+      "meanError": 0.08972222222222222,
+      "objectMeanError": 1.569307084512189,
+      "maxError": 90.53725490196078,
+      "passed": true
+    },
+    {
+      "key": "cannon-root4-child13",
+      "kind": "cannon",
+      "backend": "after-webgl",
+      "meanError": 0.08972222222222222,
+      "objectMeanError": 1.569307084512189,
+      "maxError": 90.53725490196078,
+      "passed": true
+    },
+    {
+      "key": "cannon-root4-child25",
+      "kind": "cannon",
+      "backend": "after-canvas",
+      "meanError": 0.17808247095134347,
+      "objectMeanError": 2.9410119292472237,
+      "maxError": 95.12941176470588,
+      "passed": true
+    },
+    {
+      "key": "cannon-root4-child25",
+      "kind": "cannon",
+      "backend": "after-webgl",
+      "meanError": 0.17808247095134347,
+      "objectMeanError": 2.9410119292472237,
+      "maxError": 95.12941176470588,
+      "passed": true
+    },
+    {
+      "key": "cannon-root4-child50",
+      "kind": "cannon",
+      "backend": "after-canvas",
+      "meanError": 0.09332359749455338,
+      "objectMeanError": 1.5815582102592538,
+      "maxError": 67.5764705882353,
+      "passed": true
+    },
+    {
+      "key": "cannon-root4-child50",
+      "kind": "cannon",
+      "backend": "after-webgl",
+      "meanError": 0.09332359749455338,
+      "objectMeanError": 1.5815582102592538,
+      "maxError": 67.5764705882353,
+      "passed": true
+    },
+    {
+      "key": "cannon-root5-child1",
+      "kind": "cannon",
+      "backend": "after-canvas",
+      "meanError": 0.0826501679375454,
+      "objectMeanError": 1.4013004579580999,
+      "maxError": 60.8156862745098,
+      "passed": true
+    },
+    {
+      "key": "cannon-root5-child1",
+      "kind": "cannon",
+      "backend": "after-webgl",
+      "meanError": 0.0826501679375454,
+      "objectMeanError": 1.4013004579580999,
+      "maxError": 60.8156862745098,
+      "passed": true
+    },
+    {
+      "key": "cannon-root5-child13",
+      "kind": "cannon",
+      "backend": "after-canvas",
+      "meanError": 0.08972222222222222,
+      "objectMeanError": 1.569307084512189,
+      "maxError": 90.53725490196078,
+      "passed": true
+    },
+    {
+      "key": "cannon-root5-child13",
+      "kind": "cannon",
+      "backend": "after-webgl",
+      "meanError": 0.08972222222222222,
+      "objectMeanError": 1.569307084512189,
+      "maxError": 90.53725490196078,
+      "passed": true
+    },
+    {
+      "key": "cannon-root5-child25",
+      "kind": "cannon",
+      "backend": "after-canvas",
+      "meanError": 0.1780824709513435,
+      "objectMeanError": 2.9410119292472237,
+      "maxError": 95.12941176470588,
+      "passed": true
+    },
+    {
+      "key": "cannon-root5-child25",
+      "kind": "cannon",
+      "backend": "after-webgl",
+      "meanError": 0.1780824709513435,
+      "objectMeanError": 2.9410119292472237,
+      "maxError": 95.12941176470588,
+      "passed": true
+    },
+    {
+      "key": "cannon-root5-child50",
+      "kind": "cannon",
+      "backend": "after-canvas",
+      "meanError": 0.09332359749455336,
+      "objectMeanError": 1.5815582102592538,
+      "maxError": 67.5764705882353,
+      "passed": true
+    },
+    {
+      "key": "cannon-root5-child50",
+      "kind": "cannon",
+      "backend": "after-webgl",
+      "meanError": 0.09332359749455336,
+      "objectMeanError": 1.5815582102592538,
+      "maxError": 67.5764705882353,
+      "passed": true
+    },
+    {
+      "key": "cannon-root6-child1",
+      "kind": "cannon",
+      "backend": "after-canvas",
+      "meanError": 0.0826501679375454,
+      "objectMeanError": 1.4013004579580999,
+      "maxError": 60.8156862745098,
+      "passed": true
+    },
+    {
+      "key": "cannon-root6-child1",
+      "kind": "cannon",
+      "backend": "after-webgl",
+      "meanError": 0.0826501679375454,
+      "objectMeanError": 1.4013004579580999,
+      "maxError": 60.8156862745098,
+      "passed": true
+    },
+    {
+      "key": "cannon-root6-child13",
+      "kind": "cannon",
+      "backend": "after-canvas",
+      "meanError": 0.0897222222222222,
+      "objectMeanError": 1.569307084512189,
+      "maxError": 90.53725490196078,
+      "passed": true
+    },
+    {
+      "key": "cannon-root6-child13",
+      "kind": "cannon",
+      "backend": "after-webgl",
+      "meanError": 0.0897222222222222,
+      "objectMeanError": 1.569307084512189,
+      "maxError": 90.53725490196078,
+      "passed": true
+    },
+    {
+      "key": "cannon-root6-child25",
+      "kind": "cannon",
+      "backend": "after-canvas",
+      "meanError": 0.17808247095134347,
+      "objectMeanError": 2.9410119292472237,
+      "maxError": 95.12941176470588,
+      "passed": true
+    },
+    {
+      "key": "cannon-root6-child25",
+      "kind": "cannon",
+      "backend": "after-webgl",
+      "meanError": 0.17808247095134347,
+      "objectMeanError": 2.9410119292472237,
+      "maxError": 95.12941176470588,
+      "passed": true
+    },
+    {
+      "key": "cannon-root6-child50",
+      "kind": "cannon",
+      "backend": "after-canvas",
+      "meanError": 0.09332359749455336,
+      "objectMeanError": 1.5815582102592538,
+      "maxError": 67.5764705882353,
+      "passed": true
+    },
+    {
+      "key": "cannon-root6-child50",
+      "kind": "cannon",
+      "backend": "after-webgl",
+      "meanError": 0.09332359749455336,
+      "objectMeanError": 1.5815582102592538,
+      "maxError": 67.5764705882353,
+      "passed": true
+    }
+  ]
+}

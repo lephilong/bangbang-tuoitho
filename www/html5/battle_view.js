@@ -42,6 +42,7 @@ import {fitNativeViewport,clientToStage} from './m814_viewport.js';
 import {nativeSequenceAdditive} from './m81332_visual_fixes.js';
 import {nativeBuffVisualStart} from './m823_skill_buff.js';
 import {RenderFrameRate} from './m824_runtime_metrics.js';
+import {m845BodyClock,pruneM845BodyClocks} from './m845_nested_body.js';
 
 const $ = id => document.getElementById(id);
 const clamp = (value, low, high) => Math.max(low, Math.min(high, value));
@@ -111,7 +112,7 @@ export class BattleView {
     this.sceneItems = new SceneItemRenderer(store, resource => resourceSequence(store, resource));
     this.frameTimes = []; this.drawTimes = []; this.frames = 0; this.lastFrameAt = null;this.fpsMeter=new RenderFrameRate();
     this.lastHudAt = 0; this.resultSeen = null; this.error = null; this.animationStart = 0;
-    this.positions = new Map(); this.buffFirstSeen = new Map(); this.bodyTimelines = new Map(); this.metrics = {};
+    this.positions = new Map(); this.buffFirstSeen = new Map(); this.bodyTimelines = new Map(); this.nestedBodyStarts = new Map(); this.metrics = {};
     this.nativeBodies = new Map(); this.skillNames = null;
     this.companionClocks=new Map();
     this.pveBossHud=new PveBossHud();
@@ -253,7 +254,7 @@ export class BattleView {
       this.setRoboActive(false); this.roboWorld.clear(); this.roboHud.clear();
       this.geometry = null; this.prepared = null; this.combatSeen = null;
       this.spectator.reset(); this.teamHud.clear();
-      this.positions.clear(); this.buffFirstSeen.clear(); this.bodyTimelines.clear();
+      this.positions.clear(); this.buffFirstSeen.clear(); this.bodyTimelines.clear(); this.nestedBodyStarts.clear();
       this.nativeBodies.clear(); this.companionClocks.clear(); this.skillNames?.reset();
       this.pveBossHud.reset();
       this.nativeStatuses.clear(); this.nativeSpeedTrails.clear(); this.nativeCannons.clear();
@@ -337,7 +338,7 @@ export class BattleView {
     if (this.combatSeen !== state) {
       this.recovery.clear();
       this.combatSeen = state; this.effects.reset(); this.sceneItems.reset();
-      this.positions.clear(); this.buffFirstSeen.clear(); this.bodyTimelines.clear();
+      this.positions.clear(); this.buffFirstSeen.clear(); this.bodyTimelines.clear(); this.nestedBodyStarts.clear();
       this.nativeBodies.clear(); this.companionClocks.clear(); this.skillNames?.reset();
       this.pveBossHud.reset();
       this.nativeStatuses.clear(); this.nativeSpeedTrails.clear(); this.nativeCannons.clear();
@@ -472,6 +473,8 @@ export class BattleView {
         if (!liveActorIds.has(id) || actor?.lifeEpoch !== epoch
             || (actorAppearance(this.prepared.catalog, actor, state).transition?.sequence ?? 0) !== change) this.bodyTimelines.delete(key);
       }
+      pruneM845BodyClocks(this.nestedBodyStarts,state,
+        actor=>actorAppearance(this.prepared.catalog,actor,state).transition?.sequence??0);
       for (const records of [this.nativeBodies, this.nativeStatuses, this.nativeSpeedTrails, this.nativeCannons,this.companionClocks]) for (const key of records.keys()) {
         const [id, epoch] = String(key).split(':').map(Number);
         const actor = state.actors[String(id)] || state.objects[String(id)];
@@ -743,6 +746,8 @@ export class BattleView {
       ? derived.mode === 'cannon-nested' ? cannonClock.childElapsed : rootElapsed : elapsed;
     if (cannonClock) submitted.clock = cannonClock;
     const layers = derived.layers?.length ? derived.layers : [{...derived, name: part.kind}];
+    const nestedBody=part.kind==='body'?m845BodyClock(this,derived,bodyState,now):null;
+    if(nestedBody)submitted.nestedTimeline=nestedBody;
     let bodyTimeline = null;
     if (derived.mode === 'body-layers' && derived.animation?.nativeEndExclusive && !bodyState.native) {
       bodyTimeline = this.bodyTimelines.get(bodyState.key);
@@ -763,6 +768,10 @@ export class BattleView {
       if (bodyState.native?.timeline && derived.mode === 'body-layers') {
         index = Math.max(0, Math.min(frames.length - 1, bodyState.native.frame));
         submitted.timeline = bodyState.native.timeline;
+      }
+      if(nestedBody){
+        if(layer.nativeClock==='stage')index=nestedBody.normalTicks%frames.length;
+        else if(layer.nativeClock==='static')index=0;
       }
       if (part.kind === 'cannon' && animation.idleFrames?.length) {
         index = nativeCannonFrame(animation, rootElapsed, fireAge, frameMs);
@@ -787,7 +796,8 @@ export class BattleView {
       const frame = frames[index];
       const asset = frame?.asset || (frame?.assetIndex != null ? (layer.assets || derived.assets)?.[frame.assetIndex] : null)
         || layer.asset || derived.asset;
-      const drawn = !!frame && this.drawFrame(asset, frame, x, y, rotation, alpha, placement);
+      const drawn = !!frame && this.drawFrame(asset, frame, x, y, rotation, alpha, placement,
+        !!nestedBody&&layer.nativeBlend==='add');
       submitted.frames.push({layer: layer.name || part.kind, index, drawn});
       submitted.drawn ||= drawn;
     }

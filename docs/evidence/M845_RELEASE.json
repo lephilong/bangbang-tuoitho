@@ -1,0 +1,1036 @@
+{
+  "release": {
+    "build": "bb-complex-mask-20261217ah",
+    "files": [
+      {
+        "path": "www/html5/assets_m845/18c0e7c54fea5c1393bea80a987a89791887e74be55dfa5f962422f9898246f7.png",
+        "sha256": "18c0e7c54fea5c1393bea80a987a89791887e74be55dfa5f962422f9898246f7"
+      },
+      {
+        "path": "www/html5/assets_m845/977f24104f9f0048afbc55b62c3f77ec5ccd651b12ddc6da9162aad4522b7247.png",
+        "sha256": "977f24104f9f0048afbc55b62c3f77ec5ccd651b12ddc6da9162aad4522b7247"
+      },
+      {
+        "path": "www/html5/assets_m845/9e83a383cb58f671c93d1d4c1c21455040f0b99aa49ebb533c07293f5462bf19.png",
+        "sha256": "9e83a383cb58f671c93d1d4c1c21455040f0b99aa49ebb533c07293f5462bf19"
+      },
+      {
+        "path": "www/html5/assets_m845/a903e65b91a90ca1d9c8ae96d913564ecac7fa2cd8dc924d0318faa15712ad5b.png",
+        "sha256": "a903e65b91a90ca1d9c8ae96d913564ecac7fa2cd8dc924d0318faa15712ad5b"
+      },
+      {
+        "path": "www/html5/assets_m845/bfae77f8bd694ddb94a085586fb9e7ed19b26c4d046a9fff9806c7172d4c83ce.png",
+        "sha256": "bfae77f8bd694ddb94a085586fb9e7ed19b26c4d046a9fff9806c7172d4c83ce"
+      },
+      {
+        "path": "www/html5/assets_m845/ee2cde080f9e6199291d0c78db13f56ec2fac6e7b64bbbb87dd7e5914fc2d724.png",
+        "sha256": "ee2cde080f9e6199291d0c78db13f56ec2fac6e7b64bbbb87dd7e5914fc2d724"
+      },
+      {
+        "path": "www/html5/battle_view.js",
+        "sha256": "c08d4358c095debb985461a4288aa36c6be609067f1f22450b461b9cfd56e3bc"
+      },
+      {
+        "path": "www/html5/index.html",
+        "sha256": "aa61f0f79c620749ddfec6953f96e453d5d9e8b5ee62774850f57dcdb4120416"
+      },
+      {
+        "path": "www/html5/m6_assets.js",
+        "sha256": "2bc1897c9b780e141a6930cf66fdca6fe96700b8fe2701d7f715f37a11f08cce"
+      },
+      {
+        "path": "www/html5/m845_nested_body.js",
+        "sha256": "74078418816f9ce4677b039a048f6504e8675ac001a86895e0b09c84551f90c6"
+      },
+      {
+        "path": "www/html5/m845_nested_body_catalog.json",
+        "sha256": "ab9f0d3a8b34829aeada82ddfbf5ccd84e9cff9f55dd536be91594c35f65b78b"
+      }
+    ]
+  },
+  "deploy": {
+    "mode": "deploy",
+    "build": "bb-complex-mask-20261217ah",
+    "backup": "/srv/bb-html5/backups/before-complex-mask-deploy-20261217T092034Z",
+    "httpVerifiedFiles": 11,
+    "frontendOnly": true,
+    "serverRestarted": false,
+    "healthy": true
+  },
+  "publicHttp": {
+    "url": "https://bangbang.goltong.io.vn/html5/",
+    "build": "bb-complex-mask-20261217ah",
+    "publicIndexUpdated": true,
+    "healthy": true,
+    "files": [
+      {
+        "path": "www/html5/assets_m845/18c0e7c54fea5c1393bea80a987a89791887e74be55dfa5f962422f9898246f7.png",
+        "sha256Verified": true
+      },
+      {
+        "path": "www/html5/assets_m845/977f24104f9f0048afbc55b62c3f77ec5ccd651b12ddc6da9162aad4522b7247.png",
+        "sha256Verified": true
+      },
+      {
+        "path": "www/html5/assets_m845/9e83a383cb58f671c93d1d4c1c21455040f0b99aa49ebb533c07293f5462bf19.png",
+        "sha256Verified": true
+      },
+      {
+        "path": "www/html5/assets_m845/a903e65b91a90ca1d9c8ae96d913564ecac7fa2cd8dc924d0318faa15712ad5b.png",
+        "sha256Verified": true
+      },
+      {
+        "path": "www/html5/assets_m845/bfae77f8bd694ddb94a085586fb9e7ed19b26c4d046a9fff9806c7172d4c83ce.png",
+        "sha256Verified": true
+      },
+      {
+        "path": "www/html5/assets_m845/ee2cde080f9e6199291d0c78db13f56ec2fac6e7b64bbbb87dd7e5914fc2d724.png",
+        "sha256Verified": true
+      },
+      {
+        "path": "www/html5/battle_view.js",
+        "sha256Verified": true
+      },
+      {
+        "path": "www/html5/index.html",
+        "buildVerified": true
+      },
+      {
+        "path": "www/html5/m6_assets.js",
+        "sha256Verified": true
+      },
+      {
+        "path": "www/html5/m845_nested_body.js",
+        "sha256Verified": true
+      },
+      {
+        "path": "www/html5/m845_nested_body_catalog.json",
+        "sha256Verified": true
+      }
+    ]
+  },
+  "stageBrowser": {
+    "passed": true,
+    "externalId": 833,
+    "affectedExternalIds": [
+      833,
+      10611
+    ],
+    "catalogPinned": true,
+    "scenePreparationSupported": true,
+    "newPagesPreloaded": true,
+    "integrityChecks": 163,
+    "integrityFailures": 0,
+    "results": [
+      {
+        "label": "Trước sửa",
+        "backend": "Canvas2D",
+        "distinctRenderedFrames": 1,
+        "samples": [
+          {
+            "tick": 0,
+            "frames": [
+              {
+                "layer": "shadow",
+                "index": 0,
+                "drawn": true
+              },
+              {
+                "layer": "body",
+                "index": 0,
+                "drawn": true
+              }
+            ]
+          },
+          {
+            "tick": 12,
+            "frames": [
+              {
+                "layer": "shadow",
+                "index": 0,
+                "drawn": true
+              },
+              {
+                "layer": "body",
+                "index": 0,
+                "drawn": true
+              }
+            ]
+          },
+          {
+            "tick": 24,
+            "frames": [
+              {
+                "layer": "shadow",
+                "index": 0,
+                "drawn": true
+              },
+              {
+                "layer": "body",
+                "index": 0,
+                "drawn": true
+              }
+            ]
+          },
+          {
+            "tick": 40,
+            "frames": [
+              {
+                "layer": "shadow",
+                "index": 0,
+                "drawn": true
+              },
+              {
+                "layer": "body",
+                "index": 0,
+                "drawn": true
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "label": "Sau sửa",
+        "backend": "Canvas2D",
+        "distinctRenderedFrames": 34,
+        "samples": [
+          {
+            "tick": 0,
+            "frames": [
+              {
+                "layer": "shadow",
+                "index": 0,
+                "drawn": true
+              },
+              {
+                "layer": "base",
+                "index": 0,
+                "drawn": true
+              },
+              {
+                "layer": "leaves",
+                "index": 0,
+                "drawn": true
+              },
+              {
+                "layer": "masked-add",
+                "index": 0,
+                "drawn": true
+              },
+              {
+                "layer": "glow",
+                "index": 0,
+                "drawn": true
+              },
+              {
+                "layer": "masked-top",
+                "index": 0,
+                "drawn": true
+              }
+            ]
+          },
+          {
+            "tick": 12,
+            "frames": [
+              {
+                "layer": "shadow",
+                "index": 0,
+                "drawn": true
+              },
+              {
+                "layer": "base",
+                "index": 0,
+                "drawn": true
+              },
+              {
+                "layer": "leaves",
+                "index": 12,
+                "drawn": true
+              },
+              {
+                "layer": "masked-add",
+                "index": 0,
+                "drawn": true
+              },
+              {
+                "layer": "glow",
+                "index": 12,
+                "drawn": true
+              },
+              {
+                "layer": "masked-top",
+                "index": 0,
+                "drawn": true
+              }
+            ]
+          },
+          {
+            "tick": 24,
+            "frames": [
+              {
+                "layer": "shadow",
+                "index": 0,
+                "drawn": true
+              },
+              {
+                "layer": "base",
+                "index": 0,
+                "drawn": true
+              },
+              {
+                "layer": "leaves",
+                "index": 24,
+                "drawn": true
+              },
+              {
+                "layer": "masked-add",
+                "index": 0,
+                "drawn": true
+              },
+              {
+                "layer": "glow",
+                "index": 24,
+                "drawn": true
+              },
+              {
+                "layer": "masked-top",
+                "index": 0,
+                "drawn": true
+              }
+            ]
+          },
+          {
+            "tick": 40,
+            "frames": [
+              {
+                "layer": "shadow",
+                "index": 0,
+                "drawn": true
+              },
+              {
+                "layer": "base",
+                "index": 0,
+                "drawn": true
+              },
+              {
+                "layer": "leaves",
+                "index": 0,
+                "drawn": true
+              },
+              {
+                "layer": "masked-add",
+                "index": 0,
+                "drawn": true
+              },
+              {
+                "layer": "glow",
+                "index": 15,
+                "drawn": true
+              },
+              {
+                "layer": "masked-top",
+                "index": 0,
+                "drawn": true
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "label": "Trước sửa",
+        "backend": "WebGL",
+        "distinctRenderedFrames": 1,
+        "samples": [
+          {
+            "tick": 0,
+            "frames": [
+              {
+                "layer": "shadow",
+                "index": 0,
+                "drawn": true
+              },
+              {
+                "layer": "body",
+                "index": 0,
+                "drawn": true
+              }
+            ]
+          },
+          {
+            "tick": 12,
+            "frames": [
+              {
+                "layer": "shadow",
+                "index": 0,
+                "drawn": true
+              },
+              {
+                "layer": "body",
+                "index": 0,
+                "drawn": true
+              }
+            ]
+          },
+          {
+            "tick": 24,
+            "frames": [
+              {
+                "layer": "shadow",
+                "index": 0,
+                "drawn": true
+              },
+              {
+                "layer": "body",
+                "index": 0,
+                "drawn": true
+              }
+            ]
+          },
+          {
+            "tick": 40,
+            "frames": [
+              {
+                "layer": "shadow",
+                "index": 0,
+                "drawn": true
+              },
+              {
+                "layer": "body",
+                "index": 0,
+                "drawn": true
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "label": "Sau sửa",
+        "backend": "WebGL",
+        "distinctRenderedFrames": 34,
+        "samples": [
+          {
+            "tick": 0,
+            "frames": [
+              {
+                "layer": "shadow",
+                "index": 0,
+                "drawn": true
+              },
+              {
+                "layer": "base",
+                "index": 0,
+                "drawn": true
+              },
+              {
+                "layer": "leaves",
+                "index": 0,
+                "drawn": true
+              },
+              {
+                "layer": "masked-add",
+                "index": 0,
+                "drawn": true
+              },
+              {
+                "layer": "glow",
+                "index": 0,
+                "drawn": true
+              },
+              {
+                "layer": "masked-top",
+                "index": 0,
+                "drawn": true
+              }
+            ]
+          },
+          {
+            "tick": 12,
+            "frames": [
+              {
+                "layer": "shadow",
+                "index": 0,
+                "drawn": true
+              },
+              {
+                "layer": "base",
+                "index": 0,
+                "drawn": true
+              },
+              {
+                "layer": "leaves",
+                "index": 12,
+                "drawn": true
+              },
+              {
+                "layer": "masked-add",
+                "index": 0,
+                "drawn": true
+              },
+              {
+                "layer": "glow",
+                "index": 12,
+                "drawn": true
+              },
+              {
+                "layer": "masked-top",
+                "index": 0,
+                "drawn": true
+              }
+            ]
+          },
+          {
+            "tick": 24,
+            "frames": [
+              {
+                "layer": "shadow",
+                "index": 0,
+                "drawn": true
+              },
+              {
+                "layer": "base",
+                "index": 0,
+                "drawn": true
+              },
+              {
+                "layer": "leaves",
+                "index": 24,
+                "drawn": true
+              },
+              {
+                "layer": "masked-add",
+                "index": 0,
+                "drawn": true
+              },
+              {
+                "layer": "glow",
+                "index": 24,
+                "drawn": true
+              },
+              {
+                "layer": "masked-top",
+                "index": 0,
+                "drawn": true
+              }
+            ]
+          },
+          {
+            "tick": 40,
+            "frames": [
+              {
+                "layer": "shadow",
+                "index": 0,
+                "drawn": true
+              },
+              {
+                "layer": "base",
+                "index": 0,
+                "drawn": true
+              },
+              {
+                "layer": "leaves",
+                "index": 0,
+                "drawn": true
+              },
+              {
+                "layer": "masked-add",
+                "index": 0,
+                "drawn": true
+              },
+              {
+                "layer": "glow",
+                "index": 15,
+                "drawn": true
+              },
+              {
+                "layer": "masked-top",
+                "index": 0,
+                "drawn": true
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "mode": "staging",
+    "startup": {
+      "build": "bb-complex-mask-20261217ah",
+      "screen": "login",
+      "splashCleared": true
+    },
+    "pageErrors": [],
+    "isolatedHeadlessBrowser": true,
+    "existingBrowserSessionUsed": false,
+    "authenticatedAccountUsed": false,
+    "scope": "Actual deployed renderer and assets; synthetic presentation times, not reference-server combat"
+  },
+  "publicBrowser": {
+    "passed": true,
+    "externalId": 833,
+    "affectedExternalIds": [
+      833,
+      10611
+    ],
+    "catalogPinned": true,
+    "scenePreparationSupported": true,
+    "newPagesPreloaded": true,
+    "integrityChecks": 163,
+    "integrityFailures": 0,
+    "results": [
+      {
+        "label": "Trước sửa",
+        "backend": "Canvas2D",
+        "distinctRenderedFrames": 1,
+        "samples": [
+          {
+            "tick": 0,
+            "frames": [
+              {
+                "layer": "shadow",
+                "index": 0,
+                "drawn": true
+              },
+              {
+                "layer": "body",
+                "index": 0,
+                "drawn": true
+              }
+            ]
+          },
+          {
+            "tick": 12,
+            "frames": [
+              {
+                "layer": "shadow",
+                "index": 0,
+                "drawn": true
+              },
+              {
+                "layer": "body",
+                "index": 0,
+                "drawn": true
+              }
+            ]
+          },
+          {
+            "tick": 24,
+            "frames": [
+              {
+                "layer": "shadow",
+                "index": 0,
+                "drawn": true
+              },
+              {
+                "layer": "body",
+                "index": 0,
+                "drawn": true
+              }
+            ]
+          },
+          {
+            "tick": 40,
+            "frames": [
+              {
+                "layer": "shadow",
+                "index": 0,
+                "drawn": true
+              },
+              {
+                "layer": "body",
+                "index": 0,
+                "drawn": true
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "label": "Sau sửa",
+        "backend": "Canvas2D",
+        "distinctRenderedFrames": 34,
+        "samples": [
+          {
+            "tick": 0,
+            "frames": [
+              {
+                "layer": "shadow",
+                "index": 0,
+                "drawn": true
+              },
+              {
+                "layer": "base",
+                "index": 0,
+                "drawn": true
+              },
+              {
+                "layer": "leaves",
+                "index": 0,
+                "drawn": true
+              },
+              {
+                "layer": "masked-add",
+                "index": 0,
+                "drawn": true
+              },
+              {
+                "layer": "glow",
+                "index": 0,
+                "drawn": true
+              },
+              {
+                "layer": "masked-top",
+                "index": 0,
+                "drawn": true
+              }
+            ]
+          },
+          {
+            "tick": 12,
+            "frames": [
+              {
+                "layer": "shadow",
+                "index": 0,
+                "drawn": true
+              },
+              {
+                "layer": "base",
+                "index": 0,
+                "drawn": true
+              },
+              {
+                "layer": "leaves",
+                "index": 12,
+                "drawn": true
+              },
+              {
+                "layer": "masked-add",
+                "index": 0,
+                "drawn": true
+              },
+              {
+                "layer": "glow",
+                "index": 12,
+                "drawn": true
+              },
+              {
+                "layer": "masked-top",
+                "index": 0,
+                "drawn": true
+              }
+            ]
+          },
+          {
+            "tick": 24,
+            "frames": [
+              {
+                "layer": "shadow",
+                "index": 0,
+                "drawn": true
+              },
+              {
+                "layer": "base",
+                "index": 0,
+                "drawn": true
+              },
+              {
+                "layer": "leaves",
+                "index": 24,
+                "drawn": true
+              },
+              {
+                "layer": "masked-add",
+                "index": 0,
+                "drawn": true
+              },
+              {
+                "layer": "glow",
+                "index": 24,
+                "drawn": true
+              },
+              {
+                "layer": "masked-top",
+                "index": 0,
+                "drawn": true
+              }
+            ]
+          },
+          {
+            "tick": 40,
+            "frames": [
+              {
+                "layer": "shadow",
+                "index": 0,
+                "drawn": true
+              },
+              {
+                "layer": "base",
+                "index": 0,
+                "drawn": true
+              },
+              {
+                "layer": "leaves",
+                "index": 0,
+                "drawn": true
+              },
+              {
+                "layer": "masked-add",
+                "index": 0,
+                "drawn": true
+              },
+              {
+                "layer": "glow",
+                "index": 15,
+                "drawn": true
+              },
+              {
+                "layer": "masked-top",
+                "index": 0,
+                "drawn": true
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "label": "Trước sửa",
+        "backend": "WebGL",
+        "distinctRenderedFrames": 1,
+        "samples": [
+          {
+            "tick": 0,
+            "frames": [
+              {
+                "layer": "shadow",
+                "index": 0,
+                "drawn": true
+              },
+              {
+                "layer": "body",
+                "index": 0,
+                "drawn": true
+              }
+            ]
+          },
+          {
+            "tick": 12,
+            "frames": [
+              {
+                "layer": "shadow",
+                "index": 0,
+                "drawn": true
+              },
+              {
+                "layer": "body",
+                "index": 0,
+                "drawn": true
+              }
+            ]
+          },
+          {
+            "tick": 24,
+            "frames": [
+              {
+                "layer": "shadow",
+                "index": 0,
+                "drawn": true
+              },
+              {
+                "layer": "body",
+                "index": 0,
+                "drawn": true
+              }
+            ]
+          },
+          {
+            "tick": 40,
+            "frames": [
+              {
+                "layer": "shadow",
+                "index": 0,
+                "drawn": true
+              },
+              {
+                "layer": "body",
+                "index": 0,
+                "drawn": true
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "label": "Sau sửa",
+        "backend": "WebGL",
+        "distinctRenderedFrames": 34,
+        "samples": [
+          {
+            "tick": 0,
+            "frames": [
+              {
+                "layer": "shadow",
+                "index": 0,
+                "drawn": true
+              },
+              {
+                "layer": "base",
+                "index": 0,
+                "drawn": true
+              },
+              {
+                "layer": "leaves",
+                "index": 0,
+                "drawn": true
+              },
+              {
+                "layer": "masked-add",
+                "index": 0,
+                "drawn": true
+              },
+              {
+                "layer": "glow",
+                "index": 0,
+                "drawn": true
+              },
+              {
+                "layer": "masked-top",
+                "index": 0,
+                "drawn": true
+              }
+            ]
+          },
+          {
+            "tick": 12,
+            "frames": [
+              {
+                "layer": "shadow",
+                "index": 0,
+                "drawn": true
+              },
+              {
+                "layer": "base",
+                "index": 0,
+                "drawn": true
+              },
+              {
+                "layer": "leaves",
+                "index": 12,
+                "drawn": true
+              },
+              {
+                "layer": "masked-add",
+                "index": 0,
+                "drawn": true
+              },
+              {
+                "layer": "glow",
+                "index": 12,
+                "drawn": true
+              },
+              {
+                "layer": "masked-top",
+                "index": 0,
+                "drawn": true
+              }
+            ]
+          },
+          {
+            "tick": 24,
+            "frames": [
+              {
+                "layer": "shadow",
+                "index": 0,
+                "drawn": true
+              },
+              {
+                "layer": "base",
+                "index": 0,
+                "drawn": true
+              },
+              {
+                "layer": "leaves",
+                "index": 24,
+                "drawn": true
+              },
+              {
+                "layer": "masked-add",
+                "index": 0,
+                "drawn": true
+              },
+              {
+                "layer": "glow",
+                "index": 24,
+                "drawn": true
+              },
+              {
+                "layer": "masked-top",
+                "index": 0,
+                "drawn": true
+              }
+            ]
+          },
+          {
+            "tick": 40,
+            "frames": [
+              {
+                "layer": "shadow",
+                "index": 0,
+                "drawn": true
+              },
+              {
+                "layer": "base",
+                "index": 0,
+                "drawn": true
+              },
+              {
+                "layer": "leaves",
+                "index": 0,
+                "drawn": true
+              },
+              {
+                "layer": "masked-add",
+                "index": 0,
+                "drawn": true
+              },
+              {
+                "layer": "glow",
+                "index": 15,
+                "drawn": true
+              },
+              {
+                "layer": "masked-top",
+                "index": 0,
+                "drawn": true
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "mode": "domain",
+    "startup": {
+      "build": "bb-complex-mask-20261217ah",
+      "screen": "login",
+      "splashCleared": true
+    },
+    "pageErrors": [],
+    "isolatedHeadlessBrowser": true,
+    "existingBrowserSessionUsed": false,
+    "authenticatedAccountUsed": false,
+    "scope": "Actual deployed renderer and assets; synthetic presentation times, not reference-server combat"
+  },
+  "motion": {
+    "nativeHeldParentChildrenMove": true,
+    "legacyAtlasHeldParentChildrenMove": false,
+    "afterCanvasHeldParentChildrenMove": true,
+    "afterWebGLHeldParentChildrenMove": true
+  },
+  "tests": {
+    "javascriptPassed": 199,
+    "newTests": 7,
+    "backendChanged": false
+  },
+  "temporaryStageStopped": true,
+  "sourceClassSha256": {
+    "SwfBodyStateProxy": "0294d4156049b2d35c2ed4252f5f31b3808ae8e820c322951a39dbb9b6559443",
+    "GrootCannonMainTimeline": "5772918b53bc7f55ab6bf47aed25c459da0da68f76e1745486639842f03d05e0"
+  }
+}

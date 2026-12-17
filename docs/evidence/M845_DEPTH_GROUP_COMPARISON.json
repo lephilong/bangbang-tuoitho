@@ -1,0 +1,44 @@
+[
+  {
+    "key": "body1-tick0",
+    "iou": 1.0,
+    "meanColorError": 0.02368353504545623,
+    "alphaMassDiff": 1.4942812193189052e-05
+  },
+  {
+    "key": "body1-tick5",
+    "iou": 1.0,
+    "meanColorError": 0.02448685206439789,
+    "alphaMassDiff": 8.303133657009444e-06
+  },
+  {
+    "key": "body1-tick12",
+    "iou": 1.0,
+    "meanColorError": 0.02427946122441316,
+    "alphaMassDiff": 1.5510775481256686e-05
+  },
+  {
+    "key": "body1-tick24",
+    "iou": 1.0,
+    "meanColorError": 0.023695481943079823,
+    "alphaMassDiff": 1.4564838056318498e-05
+  },
+  {
+    "key": "body40-tick0",
+    "iou": 1.0,
+    "meanColorError": 0.023977729003522755,
+    "alphaMassDiff": 1.4730490080010719e-05
+  },
+  {
+    "key": "body40-tick12",
+    "iou": 1.0,
+    "meanColorError": 0.024542152713734767,
+    "alphaMassDiff": 1.553404602726756e-05
+  },
+  {
+    "key": "body99-tick33",
+    "iou": 1.0,
+    "meanColorError": 0.024123234427530112,
+    "alphaMassDiff": 3.2575203273194914e-06
+  }
+]
