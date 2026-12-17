@@ -136,7 +136,9 @@ def _grant(containers, ident, count, *, level=0):
     bag = containers.setdefault(str(row['nContType']), [])
     maximum = int(row['iStackMax'])
     for item in bag:
-        if item['template_id'] == ident and item['level'] == level:
+        # A permanent PvE/Boss reward must never become part of an expiring
+        # stack. Match the permanent-item rule used by the shared mail engine.
+        if item['template_id'] == ident and item['level'] == level and not item.get('life_time'):
             take = min(count, maximum - item['count'])
             item['count'] += take
             count -= take

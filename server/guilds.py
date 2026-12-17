@@ -3,7 +3,7 @@
 Account identity comes from authenticated GATE context, never from request UUIDs.
 Boss/war, daily gifts, upkeep and automatic leader replacement are deferred.
 """
-from datetime import datetime
+from datetime import datetime, timezone, timedelta
 from functools import lru_cache
 import json
 import sqlite3
@@ -104,12 +104,18 @@ def find_character(db, text):
     raise ValueError('Không tìm thấy nhân vật.')
 
 
+def game_day(now=None):
+    """Guild daily limits use the same UTC+7 day as other native events."""
+    return datetime.fromtimestamp(time.time() if now is None else now,
+                                  timezone(timedelta(hours=7))).date().isoformat()
+
+
 def account(db, profile=None):
     profile = storage.profile_id() if profile is None else profile
     key = f'guild_account:{profile}'
     row = db.execute('SELECT value FROM settings WHERE name=?', (key,)).fetchone()
     result = json.loads(row[0]) if row else dict(learned={}, slots={}, flags=0, joined_day='', last_seen=0)
-    day = datetime.now().date().isoformat()
+    day = game_day()
     if result.get('day') != day:
         result.update(day=day, silver_donation=0, cash_donation=0)
     return result
