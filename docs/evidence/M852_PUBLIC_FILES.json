@@ -1,0 +1,44 @@
+{
+  "build": "bb-latency-20261217aq",
+  "files": [
+    {
+      "path": "www/html5/index.html",
+      "status": 200,
+      "sha256": "153cca128bd358247d55290e99a9e57c382469b025023e59f84f75f753632b2f",
+      "encoding": "zstd"
+    },
+    {
+      "path": "www/html5/m81314_assets.js",
+      "status": 200,
+      "sha256": "d06968f4c6d6346e466be359523bc7d9c4143b0944116b23e27165ef40551b62",
+      "encoding": "gzip"
+    },
+    {
+      "path": "www/html5/m852_boot_styles.css",
+      "status": 200,
+      "sha256": "3b990b6fd18d982f4b6ebe6d727e95b8ad07b22c94723d4106b186f98f286cd1",
+      "encoding": "gzip"
+    },
+    {
+      "path": "www/html5/m852_menu_assets.js",
+      "status": 200,
+      "sha256": "ff16d902aacc07e0607d07b38c2cd774e8b370733a3e921ae82bbfbe8cb68539",
+      "encoding": "gzip"
+    },
+    {
+      "path": "www/html5/m852_pve_menu_catalog.json",
+      "status": 200,
+      "sha256": "2fe07909af4ae9204a65a555e01be85ce554fec0b422e001b06c302586496ef4",
+      "encoding": "gzip"
+    },
+    {
+      "path": "www/html5/m8_assets.js",
+      "status": 200,
+      "sha256": "4ecfc49bef5404ddd0d24adc1ab4655a0dcd927a8a22b1d0fb55a4b180db3967",
+      "encoding": "gzip"
+    }
+  ],
+  "anonymousBootReady": true,
+  "bootMS": 4675.0,
+  "splashRemoved": true
+}

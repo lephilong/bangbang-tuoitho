@@ -2,8 +2,8 @@ import {PVE_MAP_IDS,isPveMap} from './m81314_protocol.js';
 import {bindSupplementCannon} from './m81314_file_timeline.js';
 import {isWorldBossScene} from './m81330_protocol.js';
 
-// Share the immutable source document between outside menus and the battle
-// loader. Hydration resolves this sidecar's own atlas namespace before merge.
+// Complete battle source document. Menus use a separately hash-pinned projection
+// so combat timelines are downloaded and parsed only when a battle needs them.
 const loads=new Map();
 export async function loadPveCatalog(url='./m81314_assets_catalog.json',{refresh=false}={}){
   if(refresh)loads.delete(url);
@@ -30,7 +30,7 @@ const visualFields=new Set(['resources','body','cannon','engine','raw','renderer
   'szAllSound','szPartSound','anchor','anchorSource','swfPlacement','sourceOrdinal','sourceTable']);
 const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
 export function mergePveCatalog(catalog,extra,baseSha256){
-  if(extra?.schemaVersion!==1||extra.source?.m6CatalogSha256!==baseSha256)
+  if(extra?.menuProjection||extra?.schemaVersion!==1||extra.source?.m6CatalogSha256!==baseSha256)
     throw new Error('Tài nguyên PvE không khớp bản client đã đối chiếu.');
   if(Object.keys(extra.maps||{}).length!==PVE_MAP_IDS.length||PVE_MAP_IDS.some(id=>!extra.maps[id]))
     throw new Error('Danh sách 49 màn PvE không khớp.');

@@ -7,7 +7,7 @@ import {M82MenuAnimations} from './m82_menu_animation.js';
 import {nativeTankHalo,nativePortraitViewport,skinQualityForTank} from './m83_tank_presentation.js';
 import {prepareM83BattleHalo} from './m83_battle_halo.js';
 import {fitSelectionPreview,selectionHeadIsSheet} from './m8132_selection_preview.js';
-import {loadPveCatalog} from './m81314_assets.js';
+import {loadPveMenuCatalog,PVE_MENU_SOURCE_SHA256} from './m852_menu_assets.js';
 import {hydrateM6Catalog} from './m6_assets.js';
 import {loadPvePresentation,mergePveMenus} from './m81314_presentation.js';
 import {hydrateM81318CrystalArt,registerM81318CrystalArt} from './m81318_crystal_art.js';
@@ -76,7 +76,8 @@ export class M8UIAssets {
       'm7_robo_ui_catalog','m3_asset_catalog','m81_panel_catalog','m82_shell_catalog','m82_animation_catalog',
       'm83_presentation_catalog','m83_chrome_catalog','m84_crystal_catalog','m84_panels_catalog','m84_flow_catalog','m85_tank_catalog',
       'm86_loading_catalog','m86_postmatch_catalog','m89_pk_catalog','m810_modes_catalog'];
-    const data=await Promise.all(names.map(async name=>{
+    // Start independent catalog requests together; validate/merge only after all settle.
+    const catalogs=await Promise.all([...names.map(async name=>{
       const response=await fetch(`./${name}.json`,{cache:'default'});
       if(!response.ok)throw new Error(`Không tải được giao diện (${name}).`);
       if(name==='m8_garage_catalog'){
@@ -86,17 +87,17 @@ export class M8UIAssets {
         return JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(bytes));
       }
       return response.json();
-    }));
+    }),loadPveMenuCatalog(),loadM81319Tanks(),fetch('./m812_halo_catalog.json',{cache:'default'}),
+      loadPvePresentation(PVE_MENU_SOURCE_SHA256),loadM81328Icons(),loadWorldBossCatalog(),
+      loadM81331Locale(),loadM81333Skins(),loadM81333LacSkin(),loadM81334Skins(),
+      loadM81335Skins(),loadM81335Icons(),loadM81338LevelLooks()]);
+    const data=catalogs.slice(0,names.length);
+    const [pve,tanks,haloResponse,supplement,icons,boss,localeCatalog,skins,lac,skins34,skins35,icons35,levelLooks]=catalogs.slice(names.length);
     [this.ui,this.garage,this.crystals,this.account,this.hud,this.m3,this.panels,this.shells,this.movies,this.presentation,this.chrome,this.crystalPresentation,this.accountPresentation,this.flowPresentation,this.tankPresentation,this.loadingPresentation,this.postmatchPresentation,this.pk]=data;
     this.modes=data.at(-1);
     const crystalArt=hydrateM81318CrystalArt(this.crystals,this.garage);
     this.crystals=data[2]=crystalArt.crystals;this.garage=data[1]=crystalArt.garage;
-    const [pve, tanks, haloResponse] = await Promise.all([
-      loadPveCatalog(),
-      loadM81319Tanks(),
-      fetch('./m812_halo_catalog.json',{cache:'default'}),
-    ]);
-    this.pve=hydrateM6Catalog(pve.catalog);this.pveCatalogSha256=pve.sha256;
+    this.pve=hydrateM6Catalog(pve.catalog);this.pveCatalogSha256=pve.sourceSha256;
     for(const [id,map] of Object.entries(this.pve.maps)){
       const key=`loading.map${id}Mini`;
       this.loadingPresentation.assets[key]=map.minimap;
@@ -145,18 +146,6 @@ export class M8UIAssets {
       if(value.logical)this.resources.set(value.logical,value);
     }
     Object.assign(this.panels.selectionHeads||(this.panels.selectionHeads={}),this.movies.selectionHeads||{});
-    const [supplement, icons, boss, localeCatalog, skins, lac, skins34, skins35, icons35, levelLooks] = await Promise.all([
-      loadPvePresentation(this.pveCatalogSha256),
-      loadM81328Icons(),
-      loadWorldBossCatalog(),
-      loadM81331Locale(),
-      loadM81333Skins(),
-      loadM81333LacSkin(),
-      loadM81334Skins(),
-      loadM81335Skins(),
-      loadM81335Icons(),
-      loadM81338LevelLooks(),
-    ]);
     mergePveMenus(this,this.pve,supplement.catalog);
     this.pvePresentationSha256=supplement.sha256;
     for(const row of [...Object.values(supplement.catalog.items),...Object.values(supplement.catalog.skills)]){

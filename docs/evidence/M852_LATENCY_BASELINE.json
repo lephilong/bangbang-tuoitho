@@ -1,0 +1,245 @@
+{
+  "build": "bb-latency-20261217aq",
+  "baselinePublic": [
+    {
+      "mode": "cold",
+      "ready": true,
+      "wallMS": 65780.3,
+      "transferBytes": 9994153,
+      "worstLongTaskMS": 457,
+      "errors": []
+    },
+    {
+      "mode": "warm",
+      "ready": true,
+      "wallMS": 4672.4,
+      "transferBytes": 618,
+      "worstLongTaskMS": 511,
+      "errors": []
+    }
+  ],
+  "afterPublic": [
+    {
+      "mode": "cold",
+      "ready": true,
+      "wallMS": 42095.6,
+      "transferBytes": 7328549,
+      "worstLongTaskMS": 347,
+      "errors": []
+    },
+    {
+      "mode": "warm",
+      "ready": true,
+      "wallMS": 4195.8,
+      "transferBytes": 618,
+      "worstLongTaskMS": 355,
+      "errors": []
+    }
+  ],
+  "throttle": {
+    "latencyMS": 150,
+    "downloadBytesPerSecond": 187500
+  },
+  "target20SecondsMet": false,
+  "baselinePublicRTT": {
+    "nativeMS": [
+      126,
+      134,
+      134,
+      120,
+      120,
+      120,
+      127,
+      127
+    ],
+    "controlMS": [
+      127.39,
+      127.06,
+      127.93,
+      124.91,
+      134.11
+    ],
+    "lobbyHeapBytes": 345686767
+  },
+  "stagingAfter": {
+    "nativeMS": [
+      19,
+      19,
+      26,
+      26,
+      7,
+      7,
+      13,
+      13
+    ],
+    "lobbyHeapBytes": 98166530,
+    "menus": [
+      {
+        "screen": "garage",
+        "alert": [],
+        "pveStations": 0,
+        "companionPanel": false,
+        "garageCanvas": 0
+      },
+      {
+        "screen": "shop",
+        "alert": [],
+        "pveStations": 0,
+        "companionPanel": false,
+        "garageCanvas": 0
+      },
+      {
+        "screen": "pve",
+        "alert": [],
+        "pveStations": 5,
+        "companionPanel": false,
+        "garageCanvas": 0
+      },
+      {
+        "screen": "companions",
+        "alert": [],
+        "pveStations": 0,
+        "companionPanel": true,
+        "garageCanvas": 0
+      }
+    ],
+    "errors": []
+  },
+  "stagingBattle": {
+    "actors": 6,
+    "durationMS": 12986.300000000745,
+    "pingMS": [
+      18,
+      32,
+      32,
+      16,
+      16,
+      14,
+      14,
+      14,
+      9,
+      9,
+      57,
+      57
+    ],
+    "frames": [
+      14,
+      142,
+      268,
+      393,
+      520,
+      647,
+      777,
+      904,
+      1033,
+      1161,
+      1288,
+      1417
+    ],
+    "longTasks": []
+  },
+  "tests": {
+    "nodePassed": 236
+  },
+  "excludedMeasurement": "One 67.7s run overlapped the Node suite; excluded from comparison. A separate normal-link run also reproduced a long stylesheet wait, documented independently.",
+  "finalPublicThreeColdBoots": [
+    {
+      "build": "bb-latency-20261217ap",
+      "run": 1,
+      "wallMS": 4610.8,
+      "resources": 215,
+      "heap": 180776928,
+      "errors": [],
+      "ready": true
+    },
+    {
+      "build": "bb-latency-20261217ap",
+      "run": 2,
+      "wallMS": 4243.0,
+      "resources": 215,
+      "heap": 182459628,
+      "errors": [],
+      "ready": true
+    },
+    {
+      "build": "bb-latency-20261217ap",
+      "run": 3,
+      "wallMS": 4274.8,
+      "resources": 215,
+      "heap": 180768888,
+      "errors": [],
+      "ready": true
+    }
+  ],
+  "normalNetwork20SecondsMet": true,
+  "publicGameAfterAO": {
+    "heapBytes": 100689481,
+    "controlMS": [
+      130.38,
+      133.06,
+      131.15,
+      131.14,
+      130.0
+    ],
+    "lobbyPingMS": [
+      134,
+      132,
+      132,
+      163,
+      163,
+      163,
+      135,
+      135
+    ],
+    "battlePingMS": [
+      137,
+      140,
+      152,
+      152,
+      132,
+      132,
+      134,
+      134,
+      134,
+      162,
+      162,
+      167
+    ],
+    "battleFrames": [
+      14,
+      140,
+      266,
+      391,
+      517,
+      647,
+      772,
+      900,
+      1030,
+      1159,
+      1287,
+      1419
+    ],
+    "longTasks": [],
+    "errors": []
+  },
+  "independentNormalAOOutlier": {
+    "coldMS": 46296,
+    "stylesheetTTFBMS": [
+      42101.4,
+      41855.4,
+      41788.5
+    ],
+    "affectedStylesheets": [
+      "m82_leaderboard.css",
+      "m81_military.css",
+      "m81_native_panel.css"
+    ],
+    "followUp": "AP combines32 blocking stylesheet links; same2022 canonical CSS rules verified; three clean public cold boots passed20s."
+  },
+  "AQFollowUp": "Same CSS rules/cascade as AP; removes one redundant EOF newline and uses a new cache version. CSSOM2022 and four boot regressions rechecked. Public six-file SHA verified.",
+  "finalAQBootMS": 4675,
+  "AQEarlierVerifierAttempt": {
+    "result": "DOMContentLoaded navigation exceeded30s; no intermediate UI snapshot captured",
+    "followUp": "Verifier now waits for actual bbM8.ui.loaded after document commit; subsequent fresh context reached UI in4675ms and all6 domain hashes passed. Not evidence that every network stall is eliminated."
+  }
+}
