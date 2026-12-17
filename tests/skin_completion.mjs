@@ -42,4 +42,17 @@ test('repeat merge is stable and all tank skin manifests retain ready resources'
  let total=0;for(const tank of Object.values(c.dependencyManifests.tanks))for(const dep of Object.values(tank.skins||{})){assert.equal(dep.nativeSupport,'ready');total++;}
  assert.equal(total,325);
 });
+
+test('all 91 tank defaults at six levels and all 325 skins have supported battle dependencies',()=>{
+ // These are the existing server-approved base visuals, verified against both
+ // staging and production. Old raw TankUp externals remain archival metadata.
+ const base={10000002:833,10000063:453,10000090:723,10000105:872,10000103:825,10000107:866,10000096:782,10000060:10507,10000082:642,10000084:662,10000109:882,10000098:869,10000111:887};
+ const scenarios=[];
+ for(const row of Object.values(ui.garage.levels))if(c.dependencyManifests.tanks[row.tankId])scenarios.push({tankId:row.tankId,tankLevel:row.level,externalId:base[row.tankId]||row.externalId||0});
+ for(const[tankId,tank]of Object.entries(c.dependencyManifests.tanks))for(const externalId of Object.keys(tank.skins||{}))scenarios.push({tankId:Number(tankId),tankLevel:1,externalId:Number(externalId)});
+ assert.equal(Object.keys(c.dependencyManifests.tanks).length,91);assert.equal(scenarios.length,871);
+ const missing=[];
+ for(const tank of scenarios){const dep=sceneDependencies(c,{mapId:19,sceneType:2,characters:[{accountId:1,...tank}]},1);if(!dep.supported)missing.push({...tank,message:dep.message});}
+ assert.deepEqual(missing,[]);
+});
 test('battle HUD catalog also contains the two native portraits',async()=>{const h=await new M7Assets().loadRoboCatalog();for(const t of extra.targets)assert.equal(h.portraits[t.externalId].externalId,t.externalId);});
