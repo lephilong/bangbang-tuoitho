@@ -1,5 +1,5 @@
 {
-  "version": 1,
+  "version": 2,
   "source": {
     "url": "https://netzone.id.vn/play",
     "uiSha256": "8f046ed646f9270093e86722e07dccae7c564807a8baee1df411e0f0776767fc",
@@ -6049,12 +6049,12 @@
       "szEndTime": "2036-12-31 23:59:59",
       "nType": 43,
       "szName": "Mốc Lửa Trại 1",
-      "szDesc": "Toàn server tiếp lửa đạt 50 lần.",
+      "szDesc": "Toàn server tiếp lửa đạt 10 lần.",
       "nLevelMin": 1,
       "nLevelMax": 99,
-      "szCheckDesc": "Tổng lượt tiếp lửa đạt 50",
+      "szCheckDesc": "Tổng lượt tiếp lửa đạt 10",
       "nCheckType": 139,
-      "nCheckCount": 50,
+      "nCheckCount": 10,
       "nItemId1": 2001513,
       "nItemCount1": 1,
       "nShow": 1,
@@ -6078,12 +6078,12 @@
       "szEndTime": "2036-12-31 23:59:59",
       "nType": 43,
       "szName": "Mốc Lửa Trại 2",
-      "szDesc": "Toàn server tiếp lửa đạt 200 lần.",
+      "szDesc": "Toàn server tiếp lửa đạt 25 lần.",
       "nLevelMin": 1,
       "nLevelMax": 99,
-      "szCheckDesc": "Tổng lượt tiếp lửa đạt 200",
+      "szCheckDesc": "Tổng lượt tiếp lửa đạt 25",
       "nCheckType": 139,
-      "nCheckCount": 200,
+      "nCheckCount": 25,
       "nItemId1": 2001515,
       "nItemCount1": 1,
       "nShow": 1,
@@ -6108,12 +6108,12 @@
       "szEndTime": "2036-12-31 23:59:59",
       "nType": 43,
       "szName": "Mốc Lửa Trại 3",
-      "szDesc": "Toàn server tiếp lửa đạt 500 lần.",
+      "szDesc": "Toàn server tiếp lửa đạt 50 lần.",
       "nLevelMin": 1,
       "nLevelMax": 99,
-      "szCheckDesc": "Tổng lượt tiếp lửa đạt 500",
+      "szCheckDesc": "Tổng lượt tiếp lửa đạt 50",
       "nCheckType": 139,
-      "nCheckCount": 500,
+      "nCheckCount": 50,
       "nItemId1": 2001517,
       "nItemCount1": 1,
       "nShow": 1,
@@ -6137,12 +6137,12 @@
       "szEndTime": "2036-12-31 23:59:59",
       "nType": 43,
       "szName": "Mốc Lửa Trại 4",
-      "szDesc": "Toàn server tiếp lửa đạt 1000 lần.",
+      "szDesc": "Toàn server tiếp lửa đạt 100 lần.",
       "nLevelMin": 1,
       "nLevelMax": 99,
-      "szCheckDesc": "Tổng lượt tiếp lửa đạt 1000",
+      "szCheckDesc": "Tổng lượt tiếp lửa đạt 100",
       "nCheckType": 139,
-      "nCheckCount": 1000,
+      "nCheckCount": 100,
       "nItemId1": 2001519,
       "nItemCount1": 1,
       "nShow": 1,
@@ -7895,159 +7895,27 @@
     }
   ],
   "signIn": {
-    "dailyRewards": [
-      {
-        "silver": 20000,
-        "items": [
-          [
-            3000001,
-            20
-          ],
-          [
-            2600004,
-            2
-          ]
-        ]
-      },
-      {
-        "silver": 15000,
-        "locked_xu": 5,
-        "items": [
-          [
-            3000051,
-            10
-          ],
-          [
-            2600004,
-            2
-          ]
-        ]
-      },
-      {
-        "silver": 20000,
-        "items": [
-          [
-            3000147,
-            3
-          ],
-          [
-            2600004,
-            2
-          ]
-        ]
-      },
-      {
-        "silver": 25000,
-        "items": [
-          [
-            3000148,
-            3
-          ],
-          [
-            2600004,
-            2
-          ]
-        ]
-      },
-      {
-        "silver": 20000,
-        "gold_xu": 3,
-        "items": [
-          [
-            3000051,
-            15
-          ],
-          [
-            2600004,
-            2
-          ]
-        ]
-      },
-      {
-        "silver": 30000,
-        "locked_xu": 10,
-        "items": [
-          [
-            3000001,
-            25
-          ],
-          [
-            2600004,
-            2
-          ]
-        ]
-      },
-      {
-        "silver": 40000,
-        "random_eggs": 1,
-        "items": [
-          [
-            2600004,
-            2
-          ]
-        ]
-      }
-    ],
-    "stageRewards": {
-      "5": {
-        "silver": 100000,
-        "items": [
-          [
-            3000051,
-            50
-          ],
-          [
-            3000147,
-            5
-          ],
-          [
-            3000148,
-            5
-          ]
-        ]
-      },
-      "12": {
-        "silver": 250000,
-        "items": [
-          [
-            3000052,
-            100
-          ],
-          [
-            3000147,
-            15
-          ],
-          [
-            3000148,
-            15
-          ]
-        ],
-        "random_eggs": 1
-      },
-      "21": {
-        "silver": 500000,
-        "items": [
-          [
-            3000053,
-            100
-          ],
-          [
-            3000147,
-            30
-          ],
-          [
-            3000148,
-            30
-          ]
-        ],
-        "random_eggs": 2
-      }
-    },
     "stageTargets": [
       5,
       12,
       21
-    ]
+    ],
+    "ruleSource": {
+      "tables": [
+        "SignInTemplate_table.xml",
+        "ItemPresentTemplate_table.xml"
+      ],
+      "staticExportSha256": "2dd95e071e3a0cf986a2111a8ef963ca09a347095567cc2cf9370c80a60c43f3",
+      "sourceClient": "TankLib.dat",
+      "sourceClientSha256": "a7cd29e8edac47f15c19ba2febece888c298550051b30eb69f65978c28695056",
+      "lookup": "SignInData.getTemplet(month,type,condition)",
+      "currencyEnum": {
+        "1": "cash",
+        "2": "golden",
+        "3": "gift"
+      },
+      "packDelivery": "native nItemId1; explicit open_pack consumes one fixed present"
+    }
   },
   "signInTemplates": [
     {
@@ -11160,13 +11028,6 @@
         "nReuseA": 3000001,
         "iCount": 20,
         "iBind": 1
-      },
-      {
-        "nPresentId": 2000601,
-        "nGiveType": 1,
-        "nReuseA": 2600004,
-        "iCount": 2,
-        "iBind": 1
       }
     ],
     "2000602": [
@@ -11190,13 +11051,6 @@
         "nReuseA": 3000051,
         "iCount": 10,
         "iBind": 1
-      },
-      {
-        "nPresentId": 2000602,
-        "nGiveType": 1,
-        "nReuseA": 2600004,
-        "iCount": 2,
-        "iBind": 1
       }
     ],
     "2000603": [
@@ -11213,13 +11067,6 @@
         "nReuseA": 3000147,
         "iCount": 3,
         "iBind": 1
-      },
-      {
-        "nPresentId": 2000603,
-        "nGiveType": 1,
-        "nReuseA": 2600004,
-        "iCount": 2,
-        "iBind": 1
       }
     ],
     "2000604": [
@@ -11235,13 +11082,6 @@
         "nGiveType": 1,
         "nReuseA": 3000148,
         "iCount": 3,
-        "iBind": 1
-      },
-      {
-        "nPresentId": 2000604,
-        "nGiveType": 1,
-        "nReuseA": 2600004,
-        "iCount": 2,
         "iBind": 1
       }
     ],
@@ -11266,13 +11106,6 @@
         "nReuseA": 3000051,
         "iCount": 15,
         "iBind": 1
-      },
-      {
-        "nPresentId": 2000605,
-        "nGiveType": 1,
-        "nReuseA": 2600004,
-        "iCount": 2,
-        "iBind": 1
       }
     ],
     "2000606": [
@@ -11296,13 +11129,6 @@
         "nReuseA": 3000001,
         "iCount": 25,
         "iBind": 1
-      },
-      {
-        "nPresentId": 2000606,
-        "nGiveType": 1,
-        "nReuseA": 2600004,
-        "iCount": 2,
-        "iBind": 1
       }
     ],
     "2000607": [
@@ -11316,14 +11142,7 @@
       {
         "nPresentId": 2000607,
         "nGiveType": 1,
-        "nReuseA": 2600004,
-        "iCount": 2,
-        "iBind": 1
-      },
-      {
-        "nPresentId": 2000607,
-        "nGiveType": 1,
-        "nReuseA": 2003058,
+        "nReuseA": 2003077,
         "iCount": 1,
         "iBind": 1
       }
@@ -11390,7 +11209,7 @@
       {
         "nPresentId": 2000651,
         "nGiveType": 1,
-        "nReuseA": 2003058,
+        "nReuseA": 2003077,
         "iCount": 1,
         "iBind": 1
       }
@@ -11427,7 +11246,7 @@
       {
         "nPresentId": 2000652,
         "nGiveType": 1,
-        "nReuseA": 2003058,
+        "nReuseA": 2003077,
         "iCount": 2,
         "iBind": 1
       }
@@ -12632,5 +12451,16 @@
     "2001133": "Quà lên VIP 13",
     "2001134": "Quà lên VIP 14",
     "2001135": "Quà lên VIP 15"
+  },
+  "bonfireRuleSource": {
+    "table": "QuestTemplate_table.xml",
+    "questIds": [
+      7101,
+      7103,
+      7105,
+      7107
+    ],
+    "staticExportSha256": "2dd95e071e3a0cf986a2111a8ef963ca09a347095567cc2cf9370c80a60c43f3",
+    "scope": "Source thresholds and reward packs; daily resets and egg sampling remain local policies"
   }
 }

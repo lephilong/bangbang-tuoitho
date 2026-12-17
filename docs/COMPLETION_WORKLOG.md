@@ -21,3 +21,5 @@ Chuẩn: giao diện và hành vi quan sát trực tiếp tại Netzone; bảng 
 Netzone hiện khóa nút mua/nạp VIP; phản ánh đúng trạng thái này. Không tạo thanh toán hoặc dữ liệu nạp giả. Xác suất hoặc luật máy chủ riêng không có trong client chỉ được ghi là chưa xác minh; không gắn nhãn “giống 100%” cho các phần đó.
 
 17/12: Netzone chuyển sang bangbangdark.com; web đăng nhập được nhưng vào game yêu cầu xác minh Cloudflare thủ công. Các phần độc lập đã kiểm tra/phát hành, còn đối chiếu trực tiếp từng kỹ năng đang bị chặn. Không sử dụng phiên trình duyệt của người dùng hoặc tự vượt xác minh.
+
+M840 — luật sự kiện: sửa lịch điểm danh theo khóa tháng/loại/ngày của SignInData và 401 dòng nguồn, phát/mở 10 hộp cố định, sửa enum tiền, bỏ Loa nhỏ thêm và trứng ngẫu nhiên ngoài bảng. Lửa trại lấy mốc 10/25/50/100 và điều kiện cấp/thời gian từ bảng dự án. Quà trưởng thành bổ sung EXP còn thiếu, đồng bộ lối nhận ở Nhiệm vụ và giữ biên nhận chung. Không gọi các luật vòng quay/thần bí/reset Lửa trại chuyển thể là luật máy chủ gốc. Chi tiết và giới hạn nguồn: M840_ORIGINAL_EVENT_RULES.md.

@@ -64,7 +64,7 @@ class MetaTests(MetaFixture):
 
     def test_bonfire_milestone_per_player_per_day_and_pack_open(self):
         day=meta._today().strftime('%Y-%m-%d')
-        with storage.connection(write=True) as db:db.execute('INSERT INTO bb_bonfire_days VALUES(?,?)',(day,50))
+        with storage.connection(write=True) as db:db.execute('INSERT INTO bb_bonfire_days VALUES(?,?)',(day,10))
         for user in ('user1','user2'):self.action('bonfire_claim',user=user,questId=7101)
         with self.assertRaises(ValueError):self.action('bonfire_claim',questId=7101)
         with self.assertRaises(ValueError):self.action('bonfire_claim',questId=7103)

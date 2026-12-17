@@ -14,6 +14,7 @@ import secrets
 import time
 
 import characters
+import character_progress
 import cosmetic_shop
 import inventory
 import mail_rewards
@@ -24,6 +25,9 @@ import storage
 from mail_rewards import RewardError
 
 WOOD, SHARD = 3205525, 3205526
+SIGNIN_PACKS = frozenset((*range(2000601, 2000608), 2000650, 2000651, 2000652))
+# TankLib: sixcube.protocol.BulkDataEnum.COIN_TYPE, not display order.
+NATIVE_COINS = {1: 'cash', 2: 'golden', 3: 'gift'}
 
 
 @lru_cache(maxsize=1)
@@ -69,40 +73,41 @@ def _item_reward(ident, count):
 
 
 def _fixed_rewards(ident):
-    # Only the four explicit, fixed bonfire packs are consumed here. Preview
+    # Only reviewed fixed bonfire/sign-in packs are consumed here. Preview
     # pools and unrelated native presents never become grantable implicitly.
-    if ident not in {q['nItemId1'] for q in catalog()['bonfireQuests']}:
+    if ident not in SIGNIN_PACKS | {q['nItemId1'] for q in catalog()['bonfireQuests']}:
         raise RewardError('pack_unsupported','Gói quà này chưa có consumer được hỗ trợ.')
     rewards = []
     for row in catalog()['presents'][str(ident)]:
         if row['nGiveType'] == 1:
             rewards.append(_item_reward(row['nReuseA'],row['iCount']))
-        elif row['nGiveType'] == 2 and row['nReuseA'] in (2,3,4):
-            rewards.append(_reward('currency',{2:'golden',3:'cash',4:'gift'}[row['nReuseA']],row['iCount']))
+        elif row['nGiveType'] == 2 and row['nReuseA'] in NATIVE_COINS:
+            rewards.append(_reward('currency',NATIVE_COINS[row['nReuseA']],row['iCount']))
         else:
             raise RewardError('pack_unsupported','Gói quà có loại thưởng chưa được xác nhận.')
     return events._rewards(rewards)
 
 
-def _signin_spec(spec, egg=None):
-    rewards = [_reward('currency',key,int(spec.get(field) or 0)) for key,field in [('golden','silver'),('gift','locked_xu'),('cash','gold_xu')]]
-    rewards += [_item_reward(ident,count) for ident,count in spec.get('items',[])]
-    if spec.get('random_eggs') and egg is not None:
-        rewards.append(_item_reward(egg,spec['random_eggs']))
-    return events._rewards(rewards)
+def _signin_template(month, kind, condition):
+    # SignInData.getTemplet(month, type, condition): exact source key. Never
+    # derive rewards from weekday/modulo, the browser date, or another event.
+    matches = [row for row in catalog()['signInTemplates']
+               if row['nMonth'] == month and row.get('nType', 0) == kind
+               and row['nCond'] == condition]
+    if not matches:
+        return None  # E.g. February 29 is absent in this 401-row source version.
+    if len(matches) != 1 or matches[0]['nItemId1'] not in SIGNIN_PACKS:
+        raise RewardError('signin_source_missing', 'Thiếu cấu hình quà điểm danh gốc cho ngày này.')
+    return matches[0]
 
 
-def _signin_plan(db, spec, available):
-    eggs = catalog()['bonfireEggs']
-    if spec.get('random_eggs'):
-        # One native egg stack is needed for every possible roll; preflight all
-        # possible grants, then select once. A full bag cannot reroll an egg.
-        for egg in eggs:
-            events._plan(db,_signin_spec(spec,egg),available)
-        egg = eggs[secrets.randbelow(len(eggs))]
-    else:
-        egg = None
-    return events._plan(db,_signin_spec(spec,egg),available)
+def _signin_gift(month, kind, condition, available):
+    row = _signin_template(month, kind, condition)
+    if row is None:
+        return dict(itemId=0, rewards=[], contents=[], randomEggs=0, available=False)
+    ident = row['nItemId1']
+    return dict(itemId=ident, rewards=_display([_item_reward(ident, 1)], available),
+                contents=_display(_fixed_rewards(ident), available), randomEggs=0, available=True)
 
 
 def _month(db,ident,today):
@@ -170,6 +175,7 @@ def _recipe_payment(recipe, quantity):
 
 def _status(db,ident,state,available):
     today=_today();day=today.strftime('%Y-%m-%d');now=int(time.time());source=catalog();bags=inventory.load(db)
+    level=character_progress.snapshot(db,state)['level']
     month,signed,stages=_month(db,ident,today)
     total,feeds,claimed=_bonfire(db,ident,day)
     period,offers=_mystery(db,now)
@@ -192,18 +198,21 @@ def _status(db,ident,state,available):
             rewards=_display(rewards,available) if supported else [],
             costs=[dict(itemId=i,quantity=q,owned=events._count(bags,i),name=available.get('item:'+str(i),{}).get('name',str(i))) for i,q in costs],
             payment=dict(index=payment[0],amount=payment[1]) if payment else None,maxQuantity=maximum))
-    daily=source['signIn']['dailyRewards'][(today.day-1)%7]
+    days=calendar.monthrange(today.year,today.month)[1]
+    calendar_gifts=[dict(day=n, **_signin_gift(today.month,0,n,available)) for n in range(1,days+1)]
+    daily=calendar_gifts[today.day-1]
     return dict(success=True,profileId=ident,serverNow=now,dayKey=day,currency=cosmetic_shop.snapshot(db)['currency'][:3],
-        signin=dict(year=today.year,month=today.month,day=today.day,daysInMonth=calendar.monthrange(today.year,today.month)[1],
-            signed=sorted(signed),count=len(signed),stages=sorted(stages),dailyRewards=_display(_signin_spec(daily),available),
-            randomEggs=daily.get('random_eggs',0),stageRewards={k:dict(rewards=_display(_signin_spec(v),available),randomEggs=v.get('random_eggs',0)) for k,v in source['signIn']['stageRewards'].items()}),
+        signin=dict(year=today.year,month=today.month,day=today.day,daysInMonth=days,calendar=calendar_gifts,
+            signed=sorted(signed),count=len(signed),stages=sorted(stages),canSignIn=daily['available'] and today.day not in signed,dailyRewards=daily['rewards'],dailyContents=daily['contents'],
+            randomEggs=0,stageRewards={str(n):_signin_gift(today.month,1,n,available) for n in source['signIn']['stageTargets']}),
         bonfire=dict(total=total,feeds=feeds,wood=events._count(bags,WOOD),shards=events._count(bags,SHARD),
-            stages=[dict(id=q['nQuestId'],need=q['nCheckCount'],itemId=q['nItemId1'],claimed=q['nQuestId'] in claimed,rewards=_display(_fixed_rewards(q['nItemId1']),available)) for q in source['bonfireQuests']],
+            stages=[dict(id=q['nQuestId'],need=q['nCheckCount'],itemId=q['nItemId1'],claimed=q['nQuestId'] in claimed,active=events._growth_active(q,level,now),rewards=_display(_fixed_rewards(q['nItemId1']),available)) for q in source['bonfireQuests']],
             eggs=[dict(itemId=i,name=available['item:'+str(i)]['name']) for i in source['bonfireEggs']],
             questClaimed=bool(db.execute('SELECT 1 FROM bb_meta_daily_claims WHERE profile_id=? AND day_key=? AND kind=?',(ident,day,'wood_quest')).fetchone()),
             rankedCompleted=len(events.ranked_results(db,ident,day))),
         mystery=dict(period=period,next=(period+1)*source['mystery']['periodSeconds'],now=now,slots=slots),
-        conversions=recipes,fixedPacks=[dict(itemId=q['nItemId1'],count=events._count(bags,q['nItemId1']),rewards=_display(_fixed_rewards(q['nItemId1']),available)) for q in source['bonfireQuests']])
+        conversions=recipes,fixedPacks=[dict(itemId=i,group='signin' if i in SIGNIN_PACKS else 'bonfire',count=events._count(bags,i),rewards=_display(_fixed_rewards(i),available))
+            for i in sorted(SIGNIN_PACKS | {q['nItemId1'] for q in source['bonfireQuests']})])
 
 
 def status(username):
@@ -246,12 +255,16 @@ def perform(username,payload):
                     month,signed,stages=_month(db,ident,today)
                     if action=='signin':
                         if today.day in signed:raise RewardError('already_claimed','Bạn đã điểm danh hôm nay.')
-                        value=_signin_plan(db,source['signIn']['dailyRewards'][(today.day-1)%7],available)
+                        row=_signin_template(today.month,0,today.day)
+                        if row is None:raise RewardError('signin_source_missing','Bảng gốc chưa cấu hình quà cho ngày này.')
+                        value=events._plan(db,[_item_reward(row['nItemId1'],1)],available)
                         db.execute('INSERT INTO bb_month_signin VALUES(?,?,?,?)',(ident,month,today.day,int(time.time())))
                     else:
                         target=intent['target'];next_target=next((n for n in source['signIn']['stageTargets'] if n not in stages),None)
                         if target!=next_target or len(signed)<target:raise RewardError('stage_unavailable','Mốc điểm danh chưa đủ ngày hoặc đã nhận. Nhận lần lượt 5, 12, 21 ngày.')
-                        value=_signin_plan(db,source['signIn']['stageRewards'][str(target)],available)
+                        row=_signin_template(today.month,1,target)
+                        if row is None:raise RewardError('signin_source_missing','Bảng gốc chưa cấu hình quà cho mốc này.')
+                        value=events._plan(db,[_item_reward(row['nItemId1'],1)],available)
                         db.execute('INSERT INTO bb_signin_stages VALUES(?,?,?)',(ident,month,target))
                 elif action in ('bonfire_convert','convert'):
                     recipe=next((r for r in source['conversions'] if r['nId']==intent['recipeId']),None)
@@ -268,7 +281,9 @@ def perform(username,payload):
                 elif action=='bonfire_claim':
                     total,feeds,claimed=_bonfire(db,ident,day);q=next((q for q in source['bonfireQuests'] if q['nQuestId']==intent['questId']),None)
                     if not q or q['nQuestId'] in claimed or total<q['nCheckCount']:raise RewardError('stage_unavailable','Mốc Lửa trại chưa đủ lượt hoặc đã nhận hôm nay.')
-                    value=events._plan(db,[_item_reward(q['nItemId1'],1)],available)
+                    if not events._growth_active(q,character_progress.snapshot(db,state)['level'],time.time()):
+                        raise RewardError('stage_unavailable','Mốc Lửa trại chưa mở, đã hết hạn hoặc ngoài cấp nhận.')
+                    value=events._plan(db,[_item_reward(q['nItemId1'],q['nItemCount1'])],available)
                     db.execute('INSERT INTO bb_bonfire_claims VALUES(?,?,?)',(ident,day,q['nQuestId']))
                 elif action=='mystery_buy':
                     period,offers=_mystery(db,int(time.time()));slot=intent['slot']

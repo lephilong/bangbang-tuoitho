@@ -16,10 +16,12 @@ import secrets
 import time
 
 import characters
+import character_progress
 import cosmetic_shop
 import inventory
 import mail_rewards
 import normal_shop
+import pve_stamina
 import social_quests
 import storage
 from mail_rewards import RewardError
@@ -123,9 +125,29 @@ def _rewards(rows):
 
 def _growth_rewards(q):
     rows = [_reward('currency', key, int(q.get(field) or 0)) for key, field in
-            [('golden', 'nRewardGolden'), ('gift', 'nRewardGift')]]
+            [('golden', 'nRewardGolden'), ('gift', 'nRewardGift'), ('cash', 'nRewardCash')]]
     rows += [_reward('item', int(q.get('nItemId' + str(i)) or 0), int(q.get('nItemCount' + str(i)) or 0)) for i in range(1, 6)]
     return _rewards(rows)
+
+
+def _growth_public_rewards(q, available):
+    rewards = [_public_reward(r, available) for r in _growth_rewards(q)]
+    for field, kind, name in [('nRewardExp', 'experience', 'EXP nhân vật'), ('iThew', 'stamina', 'Thể lực')]:
+        if q.get(field):
+            rewards.append(dict(kind=kind, id='character', name=name, quantity=q[field]))
+    return rewards
+
+
+def _growth_active(q, level, now):
+    if not int(q.get('nLevelMin') or 1) <= level <= int(q.get('nLevelMax') or 255):
+        return False
+    for key, start in [('szStartTime', True), ('szEndTime', False)]:
+        text = q.get(key) or ''
+        if text and not text.startswith('0000'):
+            stamp = datetime.strptime(text, '%Y-%m-%d %H:%M:%S').replace(tzinfo=VN).timestamp()
+            if (now < stamp if start else now > stamp):
+                return False
+    return True
 
 
 def _growth_progress(db, state, bags):
@@ -188,7 +210,7 @@ def _status(db, ident, state, available):
         kind, need = _growth_kind(q['nQuestId']), q['nCheckCount']
         growth.append(dict(id=q['nQuestId'], name=q['szName'], description=q['szDesc'], kind=kind,
             need=need, progress=min(need, progress[kind]), claimed=q['nQuestId'] in claimed,
-            rewards=[_public_reward(r, available) for r in _growth_rewards(q)]))
+            active=_growth_active(q,progress['character'],time.time()), rewards=_growth_public_rewards(q,available)))
     prizes = [dict(r, probability=r['weight'] / sum(p['weight'] for p in source['prizes'])) for r in source['prizes']]
     history = [dict(r) for r in db.execute('SELECT name,slot,amount,created_at FROM bb_lucky_history ORDER BY id DESC LIMIT 20')]
     owned = {int(r[0]) for r in db.execute('SELECT tank_id FROM garage WHERE profile_id=? AND json_extract(data,\'$.cont_type\')=0', (ident,))}
@@ -337,11 +359,16 @@ def perform(username, payload):
                 receipt = json.loads(old['result'])
                 # Lost ack/reconnect: resend CURRENT snapshots, never an old wallet.
                 packets = normal_shop._snapshot_packets(db, state)
+                if any(r['kind']=='experience' for r in receipt['rewards']):
+                    packets.append(character_progress.packet(db,state,character_progress.snapshot(db,state)))
+                if any(r['kind']=='stamina' for r in receipt['rewards']):
+                    packets.append(pve_stamina.notify(pve_stamina.snapshot(db)))
             else:
                 if any(state.get(k) for k in ('battle','tank_selection','room','multiplayer_room_id','started_room')):
                     raise RewardError('event_phase', 'Về sảnh để nhận hoặc đổi quà.')
                 today, action, source = _day(), intent['action'], catalog()
                 awards, outcome = [], None
+                growth_character, growth_stamina = None, None
                 if action == 'spin':
                     value, awards = _spin(db, intent['count'], available)
                 elif action == 'buy':
@@ -367,8 +394,18 @@ def perform(username, payload):
                         raise RewardError('quest_unknown', 'Mốc quà không tồn tại.')
                     if db.execute('SELECT 1 FROM bb_growth_claims WHERE profile_id=? AND quest_id=?', (ident,q['nQuestId'])).fetchone():
                         raise RewardError('already_claimed', 'Bạn đã nhận mốc này rồi.')
-                    if _growth_progress(db,state,inventory.load(db))[_growth_kind(q['nQuestId'])] < q['nCheckCount']:
+                    progress=_growth_progress(db,state,inventory.load(db))
+                    if not _growth_active(q,progress['character'],time.time()):
+                        raise RewardError('quest_unavailable', 'Mốc quà chưa mở, đã hết hạn hoặc ngoài cấp nhận.')
+                    if progress[_growth_kind(q['nQuestId'])] < q['nCheckCount']:
                         raise RewardError('quest_incomplete', 'Chưa đạt điều kiện nhận quà.')
+                    if q.get('nRewardExp'):
+                        growth_character=character_progress.plan(db,state,int(q['nRewardExp']))
+                    if q.get('iThew'):
+                        stamina=pve_stamina.snapshot(db);gain=int(q['iThew'])
+                        if gain<0 or stamina['thew']>pve_stamina.MAX_THEW-gain:
+                            raise RewardError('stamina_overflow', 'Thể lực vượt giới hạn native; chưa nhận quà.')
+                        growth_stamina=dict(stamina,thew=stamina['thew']+gain)
                     value = _plan(db, _growth_rewards(q), available)
                     db.execute('INSERT INTO bb_growth_claims VALUES(?,?,?)', (ident,q['nQuestId'],int(time.time())))
                 elif action == 'open':
@@ -381,8 +418,12 @@ def perform(username, payload):
                     recipe=next((r for r in netzone_meta.catalog()['conversions'] if r.get('nTankId')==info['tankId'] and r.get('nItemId1')==info['fragmentId'] and r.get('iCount1')==100),None)
                     value=netzone_meta._conversion_plan(db,recipe,1,available) if recipe else _plan(db,[_reward('tank',info['tankId'],1)],available,[(info['fragmentId'],100)])
                 packets = mail_rewards.commit_plan(db,state,value)
+                if growth_stamina:
+                    pve_stamina._save(db,growth_stamina);packets.append(pve_stamina.notify(growth_stamina))
+                if growth_character:
+                    character_progress.commit(db,growth_character);packets.append(character_progress.packet(db,state,growth_character))
                 receipt = dict(operationId=operation,profileId=ident,intent=intent,awards=awards,outcome=outcome,
-                    rewards=[_public_reward(r,available) for r in value['rewards']],createdAt=int(time.time()))
+                    rewards=_growth_public_rewards(q,available) if action=='growth' else [_public_reward(r,available) for r in value['rewards']],createdAt=int(time.time()))
                 db.execute('INSERT INTO bb_event_receipts VALUES(?,?,?,?,?)', (ident,operation,_json(intent),_json(receipt),int(time.time())))
                 for award in awards:
                     db.execute('INSERT INTO bb_lucky_history(profile_id,name,slot,amount,created_at) VALUES(?,?,?,?,?)', (ident,state['name'],award['slot'],award['amount'],int(time.time())))

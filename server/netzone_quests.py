@@ -99,9 +99,10 @@ def _status(db,ident,state,available):
     growth_progress=events._growth_progress(db,state,inventory.load(db))
     for q in events.catalog()['growthQuests']:
         kind=events._growth_kind(q['nQuestId']);progress=growth_progress[kind];claimed=q['nQuestId'] in growth_claims
+        active=events._growth_active(q,character['level'],now)
         rows.append(dict(id=q['nQuestId'],group=1,name=q['szName'],description=q['szDesc'],checkDescription=q['szCheckDesc'],
-            progress=progress,need=q['nCheckCount'],claimed=claimed,daily=False,ready=not claimed and progress>=q['nCheckCount'],active=True,
-            rewards=[events._public_reward(r,available) for r in events._growth_rewards(q)],target={'character':'profile','tank':'garage','pet_level':'companions','pet_power':'companions'}[kind],mapId=None,weight=q.get('nHeft',0),growth=True))
+            progress=progress,need=q['nCheckCount'],claimed=claimed,daily=False,ready=active and not claimed and progress>=q['nCheckCount'],active=active,
+            rewards=events._growth_public_rewards(q,available),target={'character':'profile','tank':'garage','pet_level':'companions','pet_power':'companions'}[kind],mapId=None,weight=q.get('nHeft',0),growth=True))
     rows.sort(key=lambda q:(0 if q['ready'] else 2 if q['claimed'] else 1,-q['weight'],q['id']))
     return dict(success=True,profileId=ident,serverNow=now,dayKey=day,quests=rows,character=character,currency=cosmetic_shop.snapshot(db)['currency'][:3])
 
