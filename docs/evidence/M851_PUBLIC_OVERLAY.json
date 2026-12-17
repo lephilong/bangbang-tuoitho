@@ -1,0 +1,65 @@
+{
+  "passed": true,
+  "scope": "Adobe native overlay controls and original Thor t29; actual Canvas/WebGL/filter capture; anonymous fixtures",
+  "results": [
+    {
+      "backend": "Canvas2D",
+      "controlComparisons": 64,
+      "maximumAdobeError": 2.141176470588235,
+      "stats": {
+        "passes": 0,
+        "copiedPixels": 0,
+        "allocatedBytes": 0,
+        "allocations": 0,
+        "gpuReadbacks": 0
+      },
+      "resetPassed": true,
+      "reusedBackings": false,
+      "contextRestored": false
+    },
+    {
+      "backend": "WebGL",
+      "controlComparisons": 64,
+      "maximumAdobeError": 2.141176470588235,
+      "stats": {
+        "passes": 96,
+        "copiedPixels": 41352,
+        "allocatedBytes": 8192,
+        "allocations": 3,
+        "gpuReadbacks": 0
+      },
+      "resetPassed": true,
+      "reusedBackings": true,
+      "contextRestored": true
+    }
+  ],
+  "body": [
+    {
+      "backend": "Canvas2D",
+      "objectError": 1.7085879163102526,
+      "wholeError": 0.05455868789573275,
+      "stats": {
+        "passes": 0,
+        "copiedPixels": 0,
+        "allocatedBytes": 0,
+        "allocations": 0,
+        "gpuReadbacks": 0
+      }
+    },
+    {
+      "backend": "WebGL",
+      "objectError": 1.7093897258188722,
+      "wholeError": 0.05458350586735499,
+      "stats": {
+        "passes": 60,
+        "copiedPixels": 143930,
+        "allocatedBytes": 16388,
+        "allocations": 3,
+        "gpuReadbacks": 0
+      }
+    }
+  ],
+  "pageErrors": [],
+  "existingBrowserSessionUsed": false,
+  "authenticatedAccountUsed": false
+}

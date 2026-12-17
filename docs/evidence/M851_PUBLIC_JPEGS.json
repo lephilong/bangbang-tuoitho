@@ -1,0 +1,27 @@
+{
+  "passed": true,
+  "scope": "Source bitmap colors and alpha before placement/filter, compared with Adobe JPEG3 decoder output",
+  "results": [
+    {
+      "file": "s0-b21.png",
+      "maximumError": 0,
+      "width": 117,
+      "height": 116
+    },
+    {
+      "file": "s1-b7.png",
+      "maximumError": 0,
+      "width": 89,
+      "height": 147
+    },
+    {
+      "file": "s2-b21.png",
+      "maximumError": 0,
+      "width": 97,
+      "height": 112
+    }
+  ],
+  "pageErrors": [],
+  "existingBrowserSessionUsed": false,
+  "authenticatedAccountUsed": false
+}

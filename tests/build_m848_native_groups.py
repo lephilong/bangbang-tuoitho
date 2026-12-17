@@ -7,15 +7,25 @@ parser=argparse.ArgumentParser(description=__doc__)
 parser.add_argument('--captures',type=Path,required=True)
 parser.add_argument('--source-root',type=Path,default=REPO/'.work/m846/source')
 parser.add_argument('--output',type=Path,default=REPO/'.work/m848/native-groups')
-parser.add_argument('--write',action='store_true');parser.add_argument('--revision',choices=['m848','m850'],default='m848');args=parser.parse_args()
+parser.add_argument('--write',action='store_true');parser.add_argument('--revision',choices=['m848','m850','m851'],default='m848');parser.add_argument('--native-bitmaps',type=Path);args=parser.parse_args()
 revision=args.revision
+if revision=='m851':
+ b.REQUIRE_NATIVE_JPEGS=True
+ assert args.native_bitmaps,'Native bitmap captures are required for M851'
+ native_root=args.native_bitmaps.resolve();native_manifest=json.loads((native_root/'manifest.json').read_bytes())
+ assert native_manifest['projectorSha256']=='9d51df0c26e9ec4717a3da2e184cde831ca139d49e4a7c2f9e26028f8c4dfa52'
+ assert native_manifest['privateDesktop'] and not native_manifest['desktopSwitched'] and not native_manifest['inputInjected'] and native_manifest['sourceSnapshotsScriptFree']
+ for bitmap in native_manifest['cases']:
+  file=native_root/(bitmap['key']+'.png');assert file.resolve().is_relative_to(native_root)
+  assert hashlib.sha256(file.read_bytes()).hexdigest()==bitmap['decodedSha256']
+  b.NATIVE_JPEG_BITMAPS[bitmap['payloadSha256']]=file
 captures=args.captures.resolve();manifest=json.loads((captures/'group-captures.json').read_bytes())
 assert manifest['projectorSha256']=='9d51df0c26e9ec4717a3da2e184cde831ca139d49e4a7c2f9e26028f8c4dfa52'
 assert manifest['quality']=='MEDIUM' and manifest['sourceSnapshotsScriptFree']
 assert manifest['privateDesktop'] and not manifest['desktopSwitched'] and not manifest['inputInjected']
 b.OUT=args.output.resolve();b.OUT.mkdir(parents=True,exist_ok=True);b.GENERATED=b.OUT/'generated';b.GENERATED.mkdir(exist_ok=True)
 b.SOURCE=args.source_root.resolve();b.ASSET_DEST=b.OUT/'assets';b.CATALOG_OUT=b.OUT/(revision+'_native_body_catalog.json')
-if revision=='m850':
+if revision in ['m850','m851']:
  original_atlas=b.atlas
  # M847 misread SWF blend13 as invert and whitened these source rasters.
  # Adobe's display-object API identifies both layers as OVERLAY. Preserve RGB.
@@ -28,13 +38,14 @@ for c in manifest['cases']:
  assert hashlib.sha256(png.read_bytes()).hexdigest()==c['pngSha256']
  by_key[key]=c;shutil.copyfile(png,b.GENERATED/(key+'.png'))
 asyncio.run(b.main())
+if revision=='m851':assert b.NATIVE_JPEG_USED==set(b.NATIVE_JPEG_BITMAPS)
 snapshots=list(b.OUT.glob('s*.swf'));assert len(snapshots)==292
 for file in snapshots:
  assert hashlib.sha256(file.read_bytes()).hexdigest()==by_key[file.stem]['sourceSnapshotSha256'],file.name
 catalog=json.loads(b.CATALOG_OUT.read_bytes())
 for binding in catalog['bindings']:
  binding['derived']['tool']='Adobe Flash 32.0.0.465 MEDIUM source group rasters + original bitmaps/affine, no replacement art'
- if revision=='m850':
+ if revision in ['m850','m851']:
   for layer in binding['derived']['layers']:
    if layer['nativeBlend']=='invert':
     assert binding['sha256']=='2f672e0bed4067a1899d2d459e40172dfdc0d15d54dae713139ca9ac752d6a3e' and layer['sourceDepth'] in [8,12]
@@ -44,8 +55,9 @@ def rewrite(value):
   if value.get('url','').startswith('/html5/assets_m847/'):
    old=REPO/'www'/value['url'].lstrip('/')
    if not old.is_file():
-    previous=value['url'].replace('/assets_m847/','/assets_m848/')
-    value['url']=previous if revision=='m850' and (REPO/'www'/previous.lstrip('/')).is_file() else value['url'].replace('/assets_m847/','/assets_'+revision+'/')
+    previous=[value['url'].replace('/assets_m847/','/assets_'+r+'/') for r in ['m848','m850'] if r!=revision]
+    found=next((p for p in previous if (REPO/'www'/p.lstrip('/')).is_file()),None) if revision!='m848' else None
+    value['url']=found or value['url'].replace('/assets_m847/','/assets_'+revision+'/')
   for v in value.values():rewrite(v)
  elif isinstance(value,list):
   for v in value:rewrite(v)

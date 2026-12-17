@@ -1,0 +1,93 @@
+{
+  "build": "bb-native-jpeg-20261217an",
+  "stage": {
+    "mode": "stage",
+    "build": "bb-native-jpeg-20261217an",
+    "backup": "/srv/bb-html5/backups/before-native-jpeg-stage-20261217T144824Z",
+    "httpVerifiedFiles": 6,
+    "frontendOnly": true,
+    "serverRestarted": false,
+    "healthy": true
+  },
+  "deploy": {
+    "mode": "deploy",
+    "build": "bb-native-jpeg-20261217an",
+    "backup": "/srv/bb-html5/backups/before-native-jpeg-deploy-20261217T145206Z",
+    "httpVerifiedFiles": 6,
+    "frontendOnly": true,
+    "serverRestarted": false,
+    "healthy": true
+  },
+  "public": {
+    "url": "https://bangbang.goltong.io.vn/html5/",
+    "build": "bb-native-jpeg-20261217an",
+    "publicIndexUpdated": true,
+    "healthy": true,
+    "files": [
+      {
+        "path": "www/html5/assets_m851/2aa8f291845da5c531901c0faef5ed08575a434a83ddee65ffdd0cf435af6f42.png",
+        "sha256Verified": true
+      },
+      {
+        "path": "www/html5/assets_m851/a985f3033c7a83feffef5157533fc5d643ad981256b00b6830e591df67dbca76.png",
+        "sha256Verified": true
+      },
+      {
+        "path": "www/html5/assets_m851/afd31b24012642f38b99e66920d665465fc8e00d1f466560e1519767cda114d7.png",
+        "sha256Verified": true
+      },
+      {
+        "path": "www/html5/index.html",
+        "buildVerified": true
+      },
+      {
+        "path": "www/html5/m847_body_timelines.js",
+        "sha256Verified": true
+      },
+      {
+        "path": "www/html5/m851_native_body_catalog.json",
+        "sha256Verified": true
+      }
+    ]
+  },
+  "manifest": {
+    "build": "bb-native-jpeg-20261217an",
+    "files": [
+      {
+        "path": "www/html5/assets_m851/2aa8f291845da5c531901c0faef5ed08575a434a83ddee65ffdd0cf435af6f42.png",
+        "sha256": "2aa8f291845da5c531901c0faef5ed08575a434a83ddee65ffdd0cf435af6f42"
+      },
+      {
+        "path": "www/html5/assets_m851/a985f3033c7a83feffef5157533fc5d643ad981256b00b6830e591df67dbca76.png",
+        "sha256": "a985f3033c7a83feffef5157533fc5d643ad981256b00b6830e591df67dbca76"
+      },
+      {
+        "path": "www/html5/assets_m851/afd31b24012642f38b99e66920d665465fc8e00d1f466560e1519767cda114d7.png",
+        "sha256": "afd31b24012642f38b99e66920d665465fc8e00d1f466560e1519767cda114d7"
+      },
+      {
+        "path": "www/html5/index.html",
+        "sha256": "496e3f0d13433c4af160e6f6a148bd2a88436a9cbf1a8b5dbacf926e63cc1c9f"
+      },
+      {
+        "path": "www/html5/m847_body_timelines.js",
+        "sha256": "145eb0dd25f9d4282369439ca323777af0f3c4d38dcc28be3e08354d022c2bb3"
+      },
+      {
+        "path": "www/html5/m851_native_body_catalog.json",
+        "sha256": "a70d15396af449001b455b9422e40ed237416e136cfbd2e759b964efef44f4ed"
+      }
+    ]
+  },
+  "stageStopped": true,
+  "productionHealthyAfterStoppingStage": true,
+  "nodeTests": {
+    "passed": 232,
+    "failed": 0
+  },
+  "pythonBuilderTests": {
+    "passed": 2,
+    "failed": 0
+  },
+  "backendTestsRerun": false
+}

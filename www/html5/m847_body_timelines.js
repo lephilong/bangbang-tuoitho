@@ -1,7 +1,7 @@
 // Only these three source-audited trees may use the depth/clock compositor.
 import {replaceNativeBodySource,sourceBodyClock} from './m845_nested_body.js';
-export const M847_CATALOG_FILE='m850_native_body_catalog.json';
-export const M847_CATALOG_SHA='6fe87c87fec26cba982e9ad21449bd763dae881afd47f2123524daef4e9f5cdb';
+export const M847_CATALOG_FILE='m851_native_body_catalog.json';
+export const M847_CATALOG_SHA='a70d15396af449001b455b9422e40ed237416e136cfbd2e759b964efef44f4ed';
 const sources=new Map([
  ['2f672e0bed4067a1899d2d459e40172dfdc0d15d54dae713139ca9ac752d6a3e',['leishen_pf03_body.swf',15,
   [[0,17,'body','normal'],[1,16,'stage','normal'],[3,1,'static','normal'],[4,15,'stage','normal'],[6,15,'stage','normal'],[8,50,'stage','overlay'],[12,50,'stage','overlay']]]],

@@ -1,0 +1,18 @@
+<!doctype html><meta charset="utf-8"><base href="/html5/"><main></main><script type="module">
+import {M847_CATALOG_FILE} from './m847_body_timelines.js';
+try{
+ const fixture=await(await fetch('./__qa_m851/native_jpegs.json')).json();
+ const catalog=await(await fetch('./'+M847_CATALOG_FILE)).json(),results=[];
+ const load=async url=>{const im=new Image();im.src=url;await im.decode();return im;};
+ for(const sample of fixture.fixtureSamples){
+  const frame=catalog.bindings[sample.sourceIndex].derived.layers[sample.layerIndex].frames[0];
+  const native=await load('./__qa_m851/'+sample.file),atlas=await load(frame.asset.url);
+  const read=(im,sx=0,sy=0)=>{const c=document.createElement('canvas');c.width=frame.w;c.height=frame.h;document.querySelector('main').append(c);c.getContext('2d').drawImage(im,sx,sy,frame.w,frame.h,0,0,frame.w,frame.h);return c.getContext('2d').getImageData(0,0,frame.w,frame.h).data;};
+  const expected=read(native),actual=read(atlas,frame.sx,frame.sy);let maximumError=0;
+  for(let i=0;i<actual.length;i++)maximumError=Math.max(maximumError,Math.abs(actual[i]-expected[i]));
+  results.push({file:sample.file,maximumError,width:frame.w,height:frame.h});
+  if(maximumError!==0)throw Error(sample.file+' decoded pixels differ from Adobe '+maximumError);
+ }
+ window.qaResult={passed:true,scope:'Source bitmap colors and alpha before placement/filter, compared with Adobe JPEG3 decoder output',results};
+}catch(e){window.qaResult={passed:false,error:e.stack};}
+</script>

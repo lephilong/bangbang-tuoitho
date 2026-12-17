@@ -7,7 +7,7 @@ import numpy as np
 from playwright.async_api import async_playwright
 from build_m847_complex import REPO,SPECS
 import argparse
-parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('--workspace',type=Path,required=True);parser.add_argument('--full',action='store_true');parser.add_argument('--output',type=Path);parser.add_argument('--catalog-file',choices=['m848_native_body_catalog.json','m850_native_body_catalog.json'],default='m848_native_body_catalog.json');args=parser.parse_args();TASK=args.workspace.resolve();SOURCE=TASK/'work/remaining-native-source'
+parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('--workspace',type=Path,required=True);parser.add_argument('--full',action='store_true');parser.add_argument('--output',type=Path);parser.add_argument('--catalog-file',choices=['m848_native_body_catalog.json','m850_native_body_catalog.json','m851_native_body_catalog.json'],default='m848_native_body_catalog.json');args=parser.parse_args();TASK=args.workspace.resolve();SOURCE=TASK/'work/remaining-native-source'
 sys.path.insert(0,str(REPO/'tests'))
 from audit_complex_body import snapshot
 from audit_skill_mask_pixels import rect,read_tags,place

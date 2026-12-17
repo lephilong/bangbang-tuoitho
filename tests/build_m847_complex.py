@@ -29,6 +29,10 @@ def colors(raw):
  return (np.array([signed(b,n)/256 for _ in range(4)]) if mul else np.ones(4),
   np.array([signed(b,n) for _ in range(4)]) if add else np.zeros(4))
 
+NATIVE_JPEG_BITMAPS={}
+NATIVE_JPEG_USED=set()
+REQUIRE_NATIVE_JPEGS=False
+
 def direct_tree(tags):
  bitmaps={};shapes={};clips={}
  for k,p in tags:
@@ -36,9 +40,17 @@ def direct_tree(tags):
   if k==35:
    bid,size=struct.unpack_from('<HI',p);jpeg=p[6:6+size]
    if jpeg[:4]==b'\xff\xd9\xff\xd8':jpeg=jpeg[2:]
-   im=Image.open(io.BytesIO(jpeg)).convert('RGBA');alpha=zlib.decompress(p[6+size:])
+   im=Image.open(io.BytesIO(jpeg));alpha=zlib.decompress(p[6+size:])
    assert len(alpha)==im.width*im.height
-   im.putalpha(Image.frombytes('L',im.size,alpha));bitmaps[bid]=im
+   key=hashlib.sha256(p).hexdigest();native=NATIVE_JPEG_BITMAPS.get(key)
+   if REQUIRE_NATIVE_JPEGS and im.format=='JPEG' and not native:raise ValueError('Missing native JPEG decoder capture: '+key)
+   if native:
+    decoded=Image.open(native).convert('RGBA')
+    assert decoded.size==im.size and decoded.getchannel('A').tobytes()==alpha
+    im=decoded;NATIVE_JPEG_USED.add(key)
+   else:
+    im=im.convert('RGBA');im.putalpha(Image.frombytes('L',im.size,alpha))
+   bitmaps[bid]=im
   if k==36:
    bid,fmt,w,h=struct.unpack_from('<HBHH',p);assert fmt in [3,5]
    if fmt==5:argb=np.frombuffer(zlib.decompress(p[7:]),np.uint8).reshape((h,w,4))

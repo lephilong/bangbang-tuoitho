@@ -1,0 +1,72 @@
+{
+  "runtime": "Adobe Flash 32.0.0.465, Authenticode Valid, official Adobe download",
+  "projectorSha256": "9d51df0c26e9ec4717a3da2e184cde831ca139d49e4a7c2f9e26028f8c4dfa52",
+  "privateDesktop": true,
+  "desktopSwitched": false,
+  "inputInjected": false,
+  "sourceSnapshotsScriptFree": true,
+  "quality": "MEDIUM",
+  "scope": "Original DefineBitsJPEG3 payloads with self-authored unit bitmap rectangles; decoder pixels without parent transforms or scene effects",
+  "cases": [
+    {
+      "key": "s0-b21",
+      "id": "s0-b21",
+      "sourceIndex": 0,
+      "bitmapId": 21,
+      "sourceSha256": "2f672e0bed4067a1899d2d459e40172dfdc0d15d54dae713139ca9ac752d6a3e",
+      "payloadSha256": "a80be7d9706ead5893e1a18b71a7f10c3cdfd5b701aebca121f217a56b349433",
+      "jpegSha256": "b2543d706da22b645112cbe44a611ce056825d98882c198df20d5919e3ad6ca0",
+      "alphaSha256": "431d9ee5bfedaa6e201360e5667e3ba9ab96bfbd8b09902fe35558c274caf567",
+      "width": 117,
+      "height": 116,
+      "wrapperSha256": "c531aa553320b9a38c47db3b279c8bf86c3e1ee6c4000a2550b14c1d3ae90f03",
+      "decodedSha256": "89c301f459e02b48a0a9849c5b33ded83e1f8aed68d28068c2447271e0810bc2",
+      "nativeCaptureSha256": "c7c0504687694fec16b82a3dedf4c11464dc668c9f2b1536dd8d190a8d3a8945"
+    },
+    {
+      "key": "s1-b7",
+      "id": "s1-b7",
+      "sourceIndex": 1,
+      "bitmapId": 7,
+      "sourceSha256": "1131cff6f4485b854f09ba15c8f104914e8d1e4e0739f40c7feb271ef91b4499",
+      "payloadSha256": "cdd42973911c4fbd44662f5c9a1f578b662055c52b94d8a8745fa0ad2ca9f749",
+      "jpegSha256": "959185598fb230f08c6ae36c4e8f7760a09b1621958d1ac5a7c03bd46354ee34",
+      "alphaSha256": "93eefb1c9d991e90f7c0fd91ca3d9f3b6b196a716d929cd9a0402b0edb15306f",
+      "width": 89,
+      "height": 147,
+      "wrapperSha256": "f2716ad7311c7558e6b9a7df8d3a3e37367b80b16455d5270fc4efdfc445fee6",
+      "decodedSha256": "3abcf872601a318a80cfb89d019b683a856c0aee1e32fafae2e3c2ba800f9621",
+      "nativeCaptureSha256": "8fb31c41b25b37bbdfe128a0db0fbc5731185aad65c17623d80829a8ee861424"
+    },
+    {
+      "key": "s2-b1",
+      "id": "s2-b1",
+      "sourceIndex": 2,
+      "bitmapId": 1,
+      "sourceSha256": "bdeae9d215eaa4e7b82550483bc16e1c8323ab09497b48ab52a0540efd2990e7",
+      "payloadSha256": "67f93862b23f52842d8c093b293962d5fafcd6d77b433e489cb8d841d921c3f0",
+      "jpegSha256": "e7d3d7435e1e2e8a456f9ac21a52c5dab48f6d1617ce0c9bca11e52df70f6362",
+      "alphaSha256": "ad81d1c6557b986f367d80277785adfc35701c197772cb62b94e51ac1d430e4f",
+      "width": 103,
+      "height": 118,
+      "wrapperSha256": "c85544e148008d44b73d5f96a00376cf4f15703d13e499cc71bb2c4689ec4fe4",
+      "decodedSha256": "119b88e5fe483f5bc2e173a20917fc0e4fcc64ce283e5f9225f3a11389703a90",
+      "nativeCaptureSha256": "2290004bba7c7476be8d0c8b1336c57d7fcc0f9143a3f3a9b1be0953db287549"
+    },
+    {
+      "key": "s2-b21",
+      "id": "s2-b21",
+      "sourceIndex": 2,
+      "bitmapId": 21,
+      "sourceSha256": "bdeae9d215eaa4e7b82550483bc16e1c8323ab09497b48ab52a0540efd2990e7",
+      "payloadSha256": "156a3a9b4d3bcbcdd9a3252d5206fbf5f702806044d2f06f449f297842c055f9",
+      "jpegSha256": "43d78e827542e3be9ddaa5ec01d560930f7715a05086223c606724f8b7558070",
+      "alphaSha256": "5f884927b8ef0e52ccd60bd230b863a7c841e44ea4726d07f39640b8b84000b5",
+      "width": 97,
+      "height": 112,
+      "wrapperSha256": "e53edd9414f60d9ff8f8c849d8d5fa0020cbb80052aab92f60709377a77c5426",
+      "decodedSha256": "36a8950528f46a75900d6cf94936e5725b31d29fc2e25da07311f526fc1b435a",
+      "nativeCaptureSha256": "d6f604c4a80f01ecb51f81a950b6967300d57cc04fb94980c42168697292a9c6"
+    }
+  ]
+}

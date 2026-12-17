@@ -7,7 +7,7 @@ import numpy as np
 from playwright.async_api import async_playwright
 import argparse
 REPO=Path(__file__).resolve().parent.parent
-parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('--workspace',type=Path,required=True);parser.add_argument('--prepare',action='store_true');parser.add_argument('--output',type=Path);parser.add_argument('--catalog-file',choices=['m848_native_body_catalog.json','m850_native_body_catalog.json'],default='m848_native_body_catalog.json');args=parser.parse_args();ROOT=args.workspace.resolve()
+parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('--workspace',type=Path,required=True);parser.add_argument('--prepare',action='store_true');parser.add_argument('--output',type=Path);parser.add_argument('--catalog-file',choices=['m848_native_body_catalog.json','m850_native_body_catalog.json','m851_native_body_catalog.json'],default='m848_native_body_catalog.json');args=parser.parse_args();ROOT=args.workspace.resolve()
 sys.path.insert(0,str(REPO/'tests'))
 from audit_skill_mask_pixels import tag,read_tags,serialize_place
 OUT=args.output.resolve() if args.output else ROOT/'outputs/m848-stone-pixels';OUT.mkdir(parents=True,exist_ok=True)

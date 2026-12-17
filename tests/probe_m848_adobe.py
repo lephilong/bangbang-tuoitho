@@ -5,6 +5,7 @@ from http.server import BaseHTTPRequestHandler,ThreadingHTTPServer
 from PIL import Image
 import argparse,os,shutil
 parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('--workspace',type=Path,required=True);parser.add_argument('--projector',type=Path);parser.add_argument('--ffdec',type=Path);parser.add_argument('--seed',type=Path);parser.add_argument('--java',default='java')
+parser.add_argument('--case-list',type=Path);parser.add_argument('--output',type=Path)
 for flag in ['small','runtime','medium','stone','groups']:parser.add_argument('--'+flag,action='store_true')
 args=parser.parse_args();assert os.name=='nt','Private Windows desktop required; no visible-desktop fallback'
 ROOT=args.workspace.resolve()
@@ -12,7 +13,7 @@ REPO=Path(__file__).resolve().parent.parent
 sys.path.insert(0,str(REPO/'tests'))
 from probe_m846_parent_loops import unpack
 from audit_skill_mask_pixels import tag,read_tags
-OUT=ROOT/('outputs/m848-adobe-medium-filters' if '--medium' in sys.argv else 'outputs/m848-adobe-runtime-filters' if '--runtime' in sys.argv else 'outputs/m848-adobe-filters');OUT.mkdir(exist_ok=True)
+OUT=args.output.resolve() if args.output else ROOT/('outputs/m848-adobe-medium-filters' if '--medium' in sys.argv else 'outputs/m848-adobe-runtime-filters' if '--runtime' in sys.argv else 'outputs/m848-adobe-filters');OUT.mkdir(parents=True,exist_ok=True)
 JAVA=args.java
 EXE=(args.projector or ROOT/'work/adobe-runtime/flashplayer.exe').resolve()
 assert hashlib.sha256(EXE.read_bytes()).hexdigest()=='9d51df0c26e9ec4717a3da2e184cde831ca139d49e4a7c2f9e26028f8c4dfa52'
@@ -29,7 +30,7 @@ def script_free(raw):
 
 CASES=[]
 datasets=[('stone','m848-stone-pixels')] if '--stone' in sys.argv else [('m846','m846-skin-pixel-repro'),('m847','m847-complex-pixels'),('identity','m847-filter-identity')]
-for label,folder in ([] if '--groups' in sys.argv else datasets):
+for label,folder in ([] if args.groups or args.case_list else datasets):
  p=ROOT/'outputs'/folder
  for c in json.loads((p/'cases.json').read_bytes()):
   if '--small' in sys.argv and c['key'] not in ['s0-b1-t5-r0-none','s0-b1-t5-r45-none','s0-b1-t5-r45-freeze','s0-b1-t5-r45-identity','s0-b8-t5-r90-freeze','s0-b1-t5-r225-none','s0-b1-t5-r225-freeze','s0-b1-t5-r225-golden','s0-b1-t5-r135-none']:continue
@@ -40,6 +41,13 @@ for label,folder in ([] if '--groups' in sys.argv else datasets):
   CASES.append({**c,'label':label,'id':label+'-'+c['key'],'file':file,'runtimeTransform':'--runtime' in sys.argv,'stone':label=='stone'})
 if '--groups' in sys.argv:
  for f in sorted((ROOT/'outputs/m847-complex').glob('s*.swf')):CASES.append({'id':'group-'+f.stem,'key':f.stem,'file':f,'width':384,'height':384})
+if args.case_list:
+ assert not(args.groups or args.runtime or args.stone or args.small),'Custom snapshots are captured without runtime mutation'
+ case_file=args.case_list.resolve();assert case_file.is_relative_to(ROOT)
+ for c in json.loads(case_file.read_bytes()):
+  assert re.fullmatch(r'[A-Za-z0-9_-]{1,100}',c['key']) and c['id']==c['key'],'Custom snapshot names must be simple identifiers'
+  file=(case_file.parent/(c['key']+'.swf')).resolve();assert file.is_relative_to(ROOT)
+  CASES.append({**c,'bitmapWidth':c['width'],'bitmapHeight':c['height'],'file':file,'width':512,'height':512,'runtimeTransform':False})
 done=[];event=threading.Event();errors=[];served={}
 class Handler(BaseHTTPRequestHandler):
  def log_message(self,*_):pass

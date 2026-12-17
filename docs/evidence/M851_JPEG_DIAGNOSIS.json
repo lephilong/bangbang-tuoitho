@@ -1,0 +1,14 @@
+[
+  {
+    "bitmapId": 21,
+    "jpegSha256": "43d78e827542e3be9ddaa5ec01d560930f7715a05086223c606724f8b7558070",
+    "draft": 0,
+    "opaqueMeanError": 4.2957198443579765
+  },
+  {
+    "bitmapId": 21,
+    "jpegSha256": "43d78e827542e3be9ddaa5ec01d560930f7715a05086223c606724f8b7558070",
+    "draft": 1,
+    "opaqueMeanError": 5.225476141716158
+  }
+]
