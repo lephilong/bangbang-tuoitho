@@ -9,6 +9,8 @@ const bytes=fs.readFileSync(new URL('../www/html5/'+M847_CATALOG_FILE,import.met
 test('already-open M847 tabs retain their published immutable catalog',()=>{
  const raw=fs.readFileSync(new URL('../www/html5/m847_complex_body_catalog.json',import.meta.url));
  assert.equal(createHash('sha256').update(raw).digest('hex'),'66e9b8130b51f7b2a38f30e180479911487292f41ea8ee6e19336f571cbeed81');
+ const native=fs.readFileSync(new URL('../www/html5/m848_native_body_catalog.json',import.meta.url));
+ assert.equal(createHash('sha256').update(native).digest('hex'),'431afae5d0d493a23ca9a2e0ce087fefd4a817de1faca584ea2fab7c75e9b0b1');
 });
 for(const b of extra.bindings)test(b.logical+': held parent retains independent phases and authored per-pose matrices',()=>{
  const submitted=[],view={bodyTimelines:new Map(),nestedBodyStarts:new Map(),effects:{normalClock:new NativeEffectClock()},
@@ -29,7 +31,7 @@ for(const b of extra.bindings)test(b.logical+': held parent retains independent 
   const l=b.derived.layers[i];
   assert.equal(later[i].frame,l.nativeClock==='stage'?3:l.nativeClock==='static'?1:pose+1);
   assert.deepEqual(later[i].placement,m847LayerPlacement(l,pose,Math.PI/4,l.frames[later[i].frame-1]));
-  assert.equal(later[i].blend,l.nativeBlend==='invert'?'invert':false);
+  assert.equal(later[i].blend,['invert','overlay'].includes(l.nativeBlend)?l.nativeBlend:false);
  }
  for(let tick=3;tick<=103;tick++){
   const frame=draw((tick+7)*NATIVE_EFFECT_TICK_MS,pose);

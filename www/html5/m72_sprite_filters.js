@@ -262,6 +262,7 @@ export class NativeColorFilterRenderer {
         o.width, o.height, o.rotation, o.alpha, o.flipX, o.flipY, o.additive, ...(o.matrix || []), '|');
       if(o.bitmapSmoothing===false)values.push('nearest');
       if(o.invert)values.push('invert');
+      if(o.overlay)values.push('overlay');
     }
     return values.join(',');
   }
@@ -291,7 +292,7 @@ export class NativeColorFilterRenderer {
       for (const {image, options: o} of commands) {
         context.save(); context.globalAlpha = o.alpha;
         if(o.bitmapSmoothing===false)context.imageSmoothingEnabled=false;
-        context.globalCompositeOperation = o.invert?'difference':o.additive ? 'lighter' : 'source-over';
+        context.globalCompositeOperation = o.overlay?'overlay':o.invert?'difference':o.additive ? 'lighter' : 'source-over';
         context.translate(o.x - bounds.x, o.y - bounds.y);
         if (o.matrix) context.transform(...o.matrix, 0, 0); else context.rotate(o.rotation);
         context.scale(o.flipX ? -1 : 1, o.flipY ? -1 : 1);

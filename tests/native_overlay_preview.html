@@ -1,0 +1,72 @@
+<!doctype html><meta charset="utf-8"><base href="/html5/"><main></main><script type="module">
+import {SpriteSurface} from './sprite_surface.js';
+import {BattleView} from './battle_view.js';
+import {M847_CATALOG_FILE} from './m847_body_timelines.js';
+import {NativeEffectClock} from './m83_effect_timeline.js';
+try{
+ const fixture=await(await fetch('./__qa_m850/overlay_control.json')).json(),results=[];window.controlDebug=[];
+ const identity=[1,0,0,0,0,0,1,0,0,0,0,0,1,0,0,0,0,0,1,0];
+ const solid=(rgb,a)=>{const c=document.createElement('canvas');c.width=c.height=1;const x=c.getContext('2d'),p=x.createImageData(1,1);p.data.set([...rgb,Math.floor(a*255)]);x.putImageData(p,0,0);return c;};
+ const pixels=s=>{if(s.gl)s.gl.finish();const c=document.createElement('canvas');c.width=s.canvas.width;c.height=s.canvas.height;c.getContext('2d').drawImage(s.canvas,0,0);return c.getContext('2d').getImageData(0,0,c.width,c.height).data;};
+ for(const forceCanvas of [true,false]){
+  const canvas=document.createElement('canvas');document.querySelector('main').append(canvas);const s=new SpriteSurface(canvas,{forceCanvas});s.resize(20,20,1);
+  if(s.backend!==(forceCanvas?'Canvas2D':'WebGL'))throw Error('Wrong backend');
+  let maximumError=0,checks=0;
+  for(const [i,c] of fixture.cases.entries()){
+   const bg=solid(c.destinationColor,c.destinationAlpha),fg=solid(c.sourceColor,c.sourceAlpha);
+   const draw=()=>{s.draw(bg,{sw:1,sh:1,x:10,y:10,width:20,height:20});for(let n=0;n<c.layers;n++)s.draw(fg,{sw:1,sh:1,x:10,y:10,width:20,height:20,overlay:true});};
+   for(const filtered of c.destinationAlpha===1?[false,true]:[true]){
+    s.clear();if(filtered)s.withColorMatrix(identity,draw,{key:'overlay-'+i});else draw();
+    const actual=pixels(s),alpha=c.nativeRGBA[3]/255;
+    let error=0;for(let ch=0;ch<3;ch++)error=Math.max(error,Math.abs(actual[(10*20+10)*4+ch]-(c.nativeRGBA[ch]*alpha+[9,14,18][ch]*(1-alpha))));
+    maximumError=Math.max(maximumError,error);if(error>4)window.controlDebug.push({backend:s.backend,i,filtered,actual:[...actual.slice((10*20+10)*4,(10*20+10)*4+4)],expected:c.nativeRGBA,error});
+    checks++;
+   }
+  }
+  if(maximumError>4)throw Error(s.backend+' native overlay control error '+maximumError);
+  // A following ordinary draw must not inherit the destination sampler/blend.
+  s.clear();s.draw(solid([45,170,220],1),{sw:1,sh:1,x:10,y:10,width:20,height:20});
+  const reset=pixels(s);for(let ch=0;ch<3;ch++)if(Math.abs(reset[(10*20+10)*4+ch]-[45,170,220][ch])>1)throw Error('Overlay leaked into normal draw');
+  if(s.gl&&s.gl.getError()!==s.gl.NO_ERROR)throw Error('Overlay generated a GL error');
+  const stats={...s.overlayStats};if(s.gl&&(stats.passes===0||stats.gpuReadbacks||stats.allocatedBytes>16384))throw Error('Unbounded overlay backing');
+  let reusedBackings=false,contextRestored=false;
+  if(s.gl){
+   const bg=solid([20,80,200],1),fg=solid([255,255,255],1);
+   const draw=()=>{s.draw(bg,{sw:1,sh:1,x:10,y:10,width:20,height:20});s.draw(fg,{sw:1,sh:1,x:10,y:10,width:20,height:20,overlay:true});};
+   const allocations=s.overlayStats.allocations;
+   for(let i=0;i<5;i++){s.clear();draw();s.withColorMatrix(identity,draw,{key:'reuse'});}
+   if(s.overlayStats.allocations!==allocations)throw Error('RGB/RGBA backings reallocated after warmup');reusedBackings=true;
+   const extension=s.gl.getExtension('WEBGL_lose_context');
+   if(extension){
+    const lost=new Promise(resolve=>s.canvas.addEventListener('webglcontextlost',resolve,{once:true}));extension.loseContext();await lost;
+    if(!s.lost)throw Error('Surface did not suspend on context loss');
+    const restored=new Promise(resolve=>s.canvas.addEventListener('webglcontextrestored',resolve,{once:true}));
+    await new Promise(resolve=>setTimeout(resolve,50));extension.restoreContext();await restored;
+    if(s.lost)throw Error('Surface did not restore');s.clear();draw();const after=pixels(s);
+    for(let ch=0;ch<3;ch++)if(Math.abs(after[(10*20+10)*4+ch]-[40,160,255][ch])>3)throw Error('Restored overlay differs');
+    if(s.gl.getError()!==s.gl.NO_ERROR)throw Error('GL error after restore');contextRestored=true;
+   }
+  }
+  results.push({backend:s.backend,controlComparisons:checks,maximumAdobeError:maximumError,stats,resetPassed:true,reusedBackings,contextRestored});
+  s.dispose();if(s.gl){if(s.overlayStats.allocatedBytes!==0||s.overlayBackings.size)throw Error('Overlay backing leaked on dispose');s.gl.getExtension('WEBGL_lose_context')?.loseContext();}
+ }
+ const catalog=await(await fetch('./'+M847_CATALOG_FILE)).json(),d=catalog.bindings[0].derived,images=new Map();
+ for(const a of d.assets){const img=new Image();img.src=a.url;await img.decode();images.set(a.url,img);}
+ const native=new Image();native.src='./__qa_m850/thor-t29.png';await native.decode();const ref=document.createElement('canvas');ref.width=ref.height=512;ref.getContext('2d').drawImage(native,0,0);const expected=ref.getContext('2d').getImageData(0,0,512,512).data;
+ const body=[];
+ for(const forceCanvas of [true,false]){
+  const canvas=document.createElement('canvas');document.querySelector('main').append(canvas);const s=new SpriteSurface(canvas,{forceCanvas});s.resize(512,512,1);
+  const view={width:512,height:512,animationStart:0,camera:{zoom:1},screenPoint:(x,y)=>({x:x+256,y:y+256}),surface:s,store:{image:a=>images.get(a.url),recordMissing(){}},bodyTimelines:new Map(),nestedBodyStarts:new Map(),effects:{normalClock:new NativeEffectClock()}};
+  view.drawFrame=(...args)=>BattleView.prototype.drawFrame.call(view,...args);
+  for(let t=0;t<=29;t++){s.clear();BattleView.prototype.drawPart.call(view,{kind:'body',format:'swf-derived',source:{},derived:d},0,0,0,false,t*1000/24,null,1,{key:'1:1:0',native:{frame:0,generation:1,timeline:{state:'freeze'}}});}
+  const actual=pixels(s);let objectError=0,wholeError=0,count=0;
+  for(let i=0;i<512*512;i++){const a=expected[i*4+3]/255;if(expected[i*4+3]>16)count++;
+   for(let ch=0;ch<3;ch++){const e=Math.abs(actual[i*4+ch]-(expected[i*4+ch]*a+[9,14,18][ch]*(1-a)));wholeError+=e;if(expected[i*4+3]>16)objectError+=e;}}
+  objectError/=count*3;wholeError/=512*512*3;
+  if(objectError>=8||wholeError>=2)throw Error(s.backend+' Thor native pixel regression '+objectError);
+  if(s.gl&&s.gl.getError()!==s.gl.NO_ERROR)throw Error('Thor overlay GL error');
+  body.push({backend:s.backend,objectError,wholeError,stats:{...s.overlayStats}});s.dispose();if(s.gl)s.gl.getExtension('WEBGL_lose_context')?.loseContext();
+ }
+ window.qaResult={passed:true,scope:'Adobe native overlay controls and original Thor t29; actual Canvas/WebGL/filter capture; anonymous fixtures',results,body};
+}catch(e){window.qaResult={passed:false,error:e.stack,debug:window.controlDebug};}
+</script>

@@ -1,0 +1,6175 @@
+{
+  "scope": "Adobe Flash 32.0.0.465 MEDIUM, runtime rotation and filter API; original frozen source display lists, not live reference-server combat",
+  "comparisons": 818,
+  "passed": false,
+  "maximumObjectMeanError": 8.989245289154178,
+  "failures": [
+    {
+      "key": "m847-s2-b1-t5-r135-none",
+      "backend": "canvas",
+      "objectMeanError": 8.40009694838499,
+      "wholeMeanError": 0.334407975938585,
+      "passed": false
+    },
+    {
+      "key": "m847-s2-b1-t5-r135-none",
+      "backend": "webgl",
+      "objectMeanError": 8.391579432484034,
+      "wholeMeanError": 0.3340777677648208,
+      "passed": false
+    },
+    {
+      "key": "m847-s2-b1-t5-r225-none",
+      "backend": "canvas",
+      "objectMeanError": 8.988154308001246,
+      "wholeMeanError": 0.37415742063834,
+      "passed": false
+    },
+    {
+      "key": "m847-s2-b1-t5-r225-none",
+      "backend": "webgl",
+      "objectMeanError": 8.989245289154178,
+      "wholeMeanError": 0.37421969744115097,
+      "passed": false
+    },
+    {
+      "key": "m847-s2-b1-t5-r315-none",
+      "backend": "canvas",
+      "objectMeanError": 8.810562365260239,
+      "wholeMeanError": 0.3308669046638838,
+      "passed": false
+    },
+    {
+      "key": "m847-s2-b1-t5-r315-none",
+      "backend": "webgl",
+      "objectMeanError": 8.802133114327757,
+      "wholeMeanError": 0.3305689344219133,
+      "passed": false
+    }
+  ],
+  "frames": [
+    {
+      "key": "m846-s0-b1-t0-r0-none",
+      "backend": "canvas",
+      "objectMeanError": 0.42335977538594777,
+      "wholeMeanError": 0.016560034658394607,
+      "passed": true
+    },
+    {
+      "key": "m846-s0-b1-t0-r0-none",
+      "backend": "webgl",
+      "objectMeanError": 0.42335977538594777,
+      "wholeMeanError": 0.016560034658394607,
+      "passed": true
+    },
+    {
+      "key": "m846-s0-b1-t1-r0-none",
+      "backend": "canvas",
+      "objectMeanError": 0.42791955756661626,
+      "wholeMeanError": 0.016681890550002545,
+      "passed": true
+    },
+    {
+      "key": "m846-s0-b1-t1-r0-none",
+      "backend": "webgl",
+      "objectMeanError": 0.42791955756661626,
+      "wholeMeanError": 0.016681890550002545,
+      "passed": true
+    },
+    {
+      "key": "m846-s0-b1-t2-r0-none",
+      "backend": "canvas",
+      "objectMeanError": 0.4195031987875092,
+      "wholeMeanError": 0.016335082209967315,
+      "passed": true
+    },
+    {
+      "key": "m846-s0-b1-t2-r0-none",
+      "backend": "webgl",
+      "objectMeanError": 0.4195031987875092,
+      "wholeMeanError": 0.016335082209967315,
+      "passed": true
+    },
+    {
+      "key": "m846-s0-b1-t3-r0-none",
+      "backend": "canvas",
+      "objectMeanError": 0.4189708052249652,
+      "wholeMeanError": 0.01620135837131076,
+      "passed": true
+    },
+    {
+      "key": "m846-s0-b1-t3-r0-none",
+      "backend": "webgl",
+      "objectMeanError": 0.4189708052249652,
+      "wholeMeanError": 0.01620135837131076,
+      "passed": true
+    },
+    {
+      "key": "m846-s0-b1-t4-r0-none",
+      "backend": "canvas",
+      "objectMeanError": 0.4193537798600265,
+      "wholeMeanError": 0.016220047894646136,
+      "passed": true
+    },
+    {
+      "key": "m846-s0-b1-t4-r0-none",
+      "backend": "webgl",
+      "objectMeanError": 0.4193537798600265,
+      "wholeMeanError": 0.016220047894646136,
+      "passed": true
+    },
+    {
+      "key": "m846-s0-b1-t5-r0-none",
+      "backend": "canvas",
+      "objectMeanError": 0.4164050125746733,
+      "wholeMeanError": 0.016145763521880102,
+      "passed": true
+    },
+    {
+      "key": "m846-s0-b1-t5-r0-none",
+      "backend": "webgl",
+      "objectMeanError": 0.4164050125746733,
+      "wholeMeanError": 0.016145763521880102,
+      "passed": true
+    },
+    {
+      "key": "m846-s0-b1-t6-r0-none",
+      "backend": "canvas",
+      "objectMeanError": 0.41461408694357077,
+      "wholeMeanError": 0.016201258640663293,
+      "passed": true
+    },
+    {
+      "key": "m846-s0-b1-t6-r0-none",
+      "backend": "webgl",
+      "objectMeanError": 0.41461408694357077,
+      "wholeMeanError": 0.016201258640663293,
+      "passed": true
+    },
+    {
+      "key": "m846-s0-b1-t7-r0-none",
+      "backend": "canvas",
+      "objectMeanError": 0.41751944645731387,
+      "wholeMeanError": 0.01641046361985549,
+      "passed": true
+    },
+    {
+      "key": "m846-s0-b1-t7-r0-none",
+      "backend": "webgl",
+      "objectMeanError": 0.41751944645731387,
+      "wholeMeanError": 0.01641046361985549,
+      "passed": true
+    },
+    {
+      "key": "m846-s0-b1-t8-r0-none",
+      "backend": "canvas",
+      "objectMeanError": 0.41764386571043566,
+      "wholeMeanError": 0.01649331485523897,
+      "passed": true
+    },
+    {
+      "key": "m846-s0-b1-t8-r0-none",
+      "backend": "webgl",
+      "objectMeanError": 0.41764386571043566,
+      "wholeMeanError": 0.01649331485523897,
+      "passed": true
+    },
+    {
+      "key": "m846-s0-b1-t9-r0-none",
+      "backend": "canvas",
+      "objectMeanError": 0.41677123758640267,
+      "wholeMeanError": 0.01652172313017003,
+      "passed": true
+    },
+    {
+      "key": "m846-s0-b1-t9-r0-none",
+      "backend": "webgl",
+      "objectMeanError": 0.41677123758640267,
+      "wholeMeanError": 0.01652172313017003,
+      "passed": true
+    },
+    {
+      "key": "m846-s0-b1-t10-r0-none",
+      "backend": "canvas",
+      "objectMeanError": 0.4249556423622155,
+      "wholeMeanError": 0.016845663232741007,
+      "passed": true
+    },
+    {
+      "key": "m846-s0-b1-t10-r0-none",
+      "backend": "webgl",
+      "objectMeanError": 0.4249556423622155,
+      "wholeMeanError": 0.016845663232741007,
+      "passed": true
+    },
+    {
+      "key": "m846-s0-b1-t11-r0-none",
+      "backend": "canvas",
+      "objectMeanError": 0.4258281061323525,
+      "wholeMeanError": 0.01685013116574755,
+      "passed": true
+    },
+    {
+      "key": "m846-s0-b1-t11-r0-none",
+      "backend": "webgl",
+      "objectMeanError": 0.4258281061323525,
+      "wholeMeanError": 0.01685013116574755,
+      "passed": true
+    },
+    {
+      "key": "m846-s0-b1-t5-r0-freeze",
+      "backend": "canvas",
+      "objectMeanError": 0.5702078964625175,
+      "wholeMeanError": 0.024734696531607436,
+      "passed": true
+    },
+    {
+      "key": "m846-s0-b1-t5-r0-freeze",
+      "backend": "webgl",
+      "objectMeanError": 0.6143125004503819,
+      "wholeMeanError": 0.026269057529424517,
+      "passed": true
+    },
+    {
+      "key": "m846-s0-b1-t5-r0-golden",
+      "backend": "canvas",
+      "objectMeanError": 0.4816653335351046,
+      "wholeMeanError": 0.020115477119395934,
+      "passed": true
+    },
+    {
+      "key": "m846-s0-b1-t5-r0-golden",
+      "backend": "webgl",
+      "objectMeanError": 0.48170842611208403,
+      "wholeMeanError": 0.020251429938023386,
+      "passed": true
+    },
+    {
+      "key": "m846-s0-b1-t5-r45-none",
+      "backend": "canvas",
+      "objectMeanError": 1.9070411260609288,
+      "wholeMeanError": 0.06943722394556781,
+      "passed": true
+    },
+    {
+      "key": "m846-s0-b1-t5-r45-none",
+      "backend": "webgl",
+      "objectMeanError": 1.907132858660401,
+      "wholeMeanError": 0.06943912381440205,
+      "passed": true
+    },
+    {
+      "key": "m846-s0-b1-t5-r45-freeze",
+      "backend": "canvas",
+      "objectMeanError": 1.6582460178892988,
+      "wholeMeanError": 0.06404334174262151,
+      "passed": true
+    },
+    {
+      "key": "m846-s0-b1-t5-r45-freeze",
+      "backend": "webgl",
+      "objectMeanError": 1.6358111952714436,
+      "wholeMeanError": 0.06325177959367338,
+      "passed": true
+    },
+    {
+      "key": "m846-s0-b1-t5-r45-golden",
+      "backend": "canvas",
+      "objectMeanError": 1.4055952558668836,
+      "wholeMeanError": 0.05425868314855239,
+      "passed": true
+    },
+    {
+      "key": "m846-s0-b1-t5-r45-golden",
+      "backend": "webgl",
+      "objectMeanError": 1.390383654289256,
+      "wholeMeanError": 0.05372550814759497,
+      "passed": true
+    },
+    {
+      "key": "m846-s0-b1-t5-r90-none",
+      "backend": "canvas",
+      "objectMeanError": 0.4164050125746733,
+      "wholeMeanError": 0.016145763521880102,
+      "passed": true
+    },
+    {
+      "key": "m846-s0-b1-t5-r90-none",
+      "backend": "webgl",
+      "objectMeanError": 0.4164050125746733,
+      "wholeMeanError": 0.016145763521880102,
+      "passed": true
+    },
+    {
+      "key": "m846-s0-b1-t5-r90-freeze",
+      "backend": "canvas",
+      "objectMeanError": 0.6837571250477402,
+      "wholeMeanError": 0.02867645562863817,
+      "passed": true
+    },
+    {
+      "key": "m846-s0-b1-t5-r90-freeze",
+      "backend": "webgl",
+      "objectMeanError": 0.613871486117416,
+      "wholeMeanError": 0.026253798740362017,
+      "passed": true
+    },
+    {
+      "key": "m846-s0-b1-t5-r90-golden",
+      "backend": "canvas",
+      "objectMeanError": 0.5374684912553775,
+      "wholeMeanError": 0.022180689394084453,
+      "passed": true
+    },
+    {
+      "key": "m846-s0-b1-t5-r90-golden",
+      "backend": "webgl",
+      "objectMeanError": 0.481708426112084,
+      "wholeMeanError": 0.020251429938023386,
+      "passed": true
+    },
+    {
+      "key": "m846-s0-b1-t5-r135-none",
+      "backend": "canvas",
+      "objectMeanError": 1.8805703706587422,
+      "wholeMeanError": 0.06859122382269965,
+      "passed": true
+    },
+    {
+      "key": "m846-s0-b1-t5-r135-none",
+      "backend": "webgl",
+      "objectMeanError": 1.88051197536151,
+      "wholeMeanError": 0.06858920427708844,
+      "passed": true
+    },
+    {
+      "key": "m846-s0-b1-t5-r135-freeze",
+      "backend": "canvas",
+      "objectMeanError": 1.6397350439550773,
+      "wholeMeanError": 0.06352572970920138,
+      "passed": true
+    },
+    {
+      "key": "m846-s0-b1-t5-r135-freeze",
+      "backend": "webgl",
+      "objectMeanError": 1.6181695885943168,
+      "wholeMeanError": 0.06275153066597731,
+      "passed": true
+    },
+    {
+      "key": "m846-s0-b1-t5-r135-golden",
+      "backend": "canvas",
+      "objectMeanError": 1.3847994878516152,
+      "wholeMeanError": 0.053643055834801355,
+      "passed": true
+    },
+    {
+      "key": "m846-s0-b1-t5-r135-golden",
+      "backend": "webgl",
+      "objectMeanError": 1.37075923979416,
+      "wholeMeanError": 0.05315032161139196,
+      "passed": true
+    },
+    {
+      "key": "m846-s0-b1-t5-r180-none",
+      "backend": "canvas",
+      "objectMeanError": 0.41640501257467327,
+      "wholeMeanError": 0.016145763521880102,
+      "passed": true
+    },
+    {
+      "key": "m846-s0-b1-t5-r180-none",
+      "backend": "webgl",
+      "objectMeanError": 0.41640501257467327,
+      "wholeMeanError": 0.016145763521880102,
+      "passed": true
+    },
+    {
+      "key": "m846-s0-b1-t5-r180-freeze",
+      "backend": "canvas",
+      "objectMeanError": 0.6840511346030508,
+      "wholeMeanError": 0.028686628154679834,
+      "passed": true
+    },
+    {
+      "key": "m846-s0-b1-t5-r180-freeze",
+      "backend": "webgl",
+      "objectMeanError": 0.6143125004503819,
+      "wholeMeanError": 0.026269057529424517,
+      "passed": true
+    },
+    {
+      "key": "m846-s0-b1-t5-r180-golden",
+      "backend": "canvas",
+      "objectMeanError": 0.5374684912553775,
+      "wholeMeanError": 0.022180689394084453,
+      "passed": true
+    },
+    {
+      "key": "m846-s0-b1-t5-r180-golden",
+      "backend": "webgl",
+      "objectMeanError": 0.481708426112084,
+      "wholeMeanError": 0.020251429938023386,
+      "passed": true
+    },
+    {
+      "key": "m846-s0-b1-t5-r225-none",
+      "backend": "canvas",
+      "objectMeanError": 1.8777620615125967,
+      "wholeMeanError": 0.06849079506070005,
+      "passed": true
+    },
+    {
+      "key": "m846-s0-b1-t5-r225-none",
+      "backend": "webgl",
+      "objectMeanError": 1.8769957133526254,
+      "wholeMeanError": 0.06846429164113561,
+      "passed": true
+    },
+    {
+      "key": "m846-s0-b1-t5-r225-freeze",
+      "backend": "canvas",
+      "objectMeanError": 1.6412355868150628,
+      "wholeMeanError": 0.06357478222815818,
+      "passed": true
+    },
+    {
+      "key": "m846-s0-b1-t5-r225-freeze",
+      "backend": "webgl",
+      "objectMeanError": 1.6190744994225352,
+      "wholeMeanError": 0.06277998381969975,
+      "passed": true
+    },
+    {
+      "key": "m846-s0-b1-t5-r225-golden",
+      "backend": "canvas",
+      "objectMeanError": 1.3835538656965836,
+      "wholeMeanError": 0.053600116804534303,
+      "passed": true
+    },
+    {
+      "key": "m846-s0-b1-t5-r225-golden",
+      "backend": "webgl",
+      "objectMeanError": 1.369492133937184,
+      "wholeMeanError": 0.05310663958780126,
+      "passed": true
+    },
+    {
+      "key": "m846-s0-b1-t5-r270-none",
+      "backend": "canvas",
+      "objectMeanError": 0.4164050125746733,
+      "wholeMeanError": 0.016145763521880102,
+      "passed": true
+    },
+    {
+      "key": "m846-s0-b1-t5-r270-none",
+      "backend": "webgl",
+      "objectMeanError": 0.4164050125746733,
+      "wholeMeanError": 0.016145763521880102,
+      "passed": true
+    },
+    {
+      "key": "m846-s0-b1-t5-r270-freeze",
+      "backend": "canvas",
+      "objectMeanError": 0.6837571250477402,
+      "wholeMeanError": 0.028676455628638162,
+      "passed": true
+    },
+    {
+      "key": "m846-s0-b1-t5-r270-freeze",
+      "backend": "webgl",
+      "objectMeanError": 0.6138714861174162,
+      "wholeMeanError": 0.026253798740362017,
+      "passed": true
+    },
+    {
+      "key": "m846-s0-b1-t5-r270-golden",
+      "backend": "canvas",
+      "objectMeanError": 0.5374684912553775,
+      "wholeMeanError": 0.022180689394084453,
+      "passed": true
+    },
+    {
+      "key": "m846-s0-b1-t5-r270-golden",
+      "backend": "webgl",
+      "objectMeanError": 0.4817084261120839,
+      "wholeMeanError": 0.020251429938023386,
+      "passed": true
+    },
+    {
+      "key": "m846-s0-b1-t5-r315-none",
+      "backend": "canvas",
+      "objectMeanError": 1.898254676981119,
+      "wholeMeanError": 0.06914945116230085,
+      "passed": true
+    },
+    {
+      "key": "m846-s0-b1-t5-r315-none",
+      "backend": "webgl",
+      "objectMeanError": 1.8978709135905023,
+      "wholeMeanError": 0.06913618199965534,
+      "passed": true
+    },
+    {
+      "key": "m846-s0-b1-t5-r315-freeze",
+      "backend": "canvas",
+      "objectMeanError": 1.6517388332208434,
+      "wholeMeanError": 0.06382785373263887,
+      "passed": true
+    },
+    {
+      "key": "m846-s0-b1-t5-r315-freeze",
+      "backend": "webgl",
+      "objectMeanError": 1.6293390789678621,
+      "wholeMeanError": 0.06303741854000713,
+      "passed": true
+    },
+    {
+      "key": "m846-s0-b1-t5-r315-golden",
+      "backend": "canvas",
+      "objectMeanError": 1.3996853169040488,
+      "wholeMeanError": 0.054065829009012446,
+      "passed": true
+    },
+    {
+      "key": "m846-s0-b1-t5-r315-golden",
+      "backend": "webgl",
+      "objectMeanError": 1.3845338017525337,
+      "wholeMeanError": 0.05353467355366625,
+      "passed": true
+    },
+    {
+      "key": "m846-s1-b1-t0-r0-none",
+      "backend": "canvas",
+      "objectMeanError": 0.2932540793507601,
+      "wholeMeanError": 0.018661199831495088,
+      "passed": true
+    },
+    {
+      "key": "m846-s1-b1-t0-r0-none",
+      "backend": "webgl",
+      "objectMeanError": 0.2932540793507601,
+      "wholeMeanError": 0.018661199831495088,
+      "passed": true
+    },
+    {
+      "key": "m846-s1-b1-t1-r0-none",
+      "backend": "canvas",
+      "objectMeanError": 0.29807282863788903,
+      "wholeMeanError": 0.01893928378236059,
+      "passed": true
+    },
+    {
+      "key": "m846-s1-b1-t1-r0-none",
+      "backend": "webgl",
+      "objectMeanError": 0.29807282863788903,
+      "wholeMeanError": 0.01893928378236059,
+      "passed": true
+    },
+    {
+      "key": "m846-s1-b1-t2-r0-none",
+      "backend": "canvas",
+      "objectMeanError": 0.3035003573809474,
+      "wholeMeanError": 0.019186760397518376,
+      "passed": true
+    },
+    {
+      "key": "m846-s1-b1-t2-r0-none",
+      "backend": "webgl",
+      "objectMeanError": 0.3035003573809474,
+      "wholeMeanError": 0.019186760397518376,
+      "passed": true
+    },
+    {
+      "key": "m846-s1-b1-t3-r0-none",
+      "backend": "canvas",
+      "objectMeanError": 0.30188037360054426,
+      "wholeMeanError": 0.019090375713273586,
+      "passed": true
+    },
+    {
+      "key": "m846-s1-b1-t3-r0-none",
+      "backend": "webgl",
+      "objectMeanError": 0.30188037360054426,
+      "wholeMeanError": 0.019090375713273586,
+      "passed": true
+    },
+    {
+      "key": "m846-s1-b1-t4-r0-none",
+      "backend": "canvas",
+      "objectMeanError": 0.30545159698290736,
+      "wholeMeanError": 0.01935008927887561,
+      "passed": true
+    },
+    {
+      "key": "m846-s1-b1-t4-r0-none",
+      "backend": "webgl",
+      "objectMeanError": 0.30545159698290736,
+      "wholeMeanError": 0.01935008927887561,
+      "passed": true
+    },
+    {
+      "key": "m846-s1-b1-t5-r0-none",
+      "backend": "canvas",
+      "objectMeanError": 0.3051551360337263,
+      "wholeMeanError": 0.019332850836460885,
+      "passed": true
+    },
+    {
+      "key": "m846-s1-b1-t5-r0-none",
+      "backend": "webgl",
+      "objectMeanError": 0.3051551360337263,
+      "wholeMeanError": 0.019332850836460885,
+      "passed": true
+    },
+    {
+      "key": "m846-s1-b1-t6-r0-none",
+      "backend": "canvas",
+      "objectMeanError": 0.3069302393997497,
+      "wholeMeanError": 0.01924882277943729,
+      "passed": true
+    },
+    {
+      "key": "m846-s1-b1-t6-r0-none",
+      "backend": "webgl",
+      "objectMeanError": 0.3069302393997497,
+      "wholeMeanError": 0.01924882277943729,
+      "passed": true
+    },
+    {
+      "key": "m846-s1-b1-t7-r0-none",
+      "backend": "canvas",
+      "objectMeanError": 0.3069692910690134,
+      "wholeMeanError": 0.019251066719005307,
+      "passed": true
+    },
+    {
+      "key": "m846-s1-b1-t7-r0-none",
+      "backend": "webgl",
+      "objectMeanError": 0.3069692910690134,
+      "wholeMeanError": 0.019251066719005307,
+      "passed": true
+    },
+    {
+      "key": "m846-s1-b1-t8-r0-none",
+      "backend": "canvas",
+      "objectMeanError": 0.3013124784455345,
+      "wholeMeanError": 0.018867507635378363,
+      "passed": true
+    },
+    {
+      "key": "m846-s1-b1-t8-r0-none",
+      "backend": "webgl",
+      "objectMeanError": 0.3013124784455345,
+      "wholeMeanError": 0.018867507635378363,
+      "passed": true
+    },
+    {
+      "key": "m846-s1-b1-t9-r0-none",
+      "backend": "canvas",
+      "objectMeanError": 0.2975876045596463,
+      "wholeMeanError": 0.018666186363868457,
+      "passed": true
+    },
+    {
+      "key": "m846-s1-b1-t9-r0-none",
+      "backend": "webgl",
+      "objectMeanError": 0.2975876045596463,
+      "wholeMeanError": 0.018666186363868457,
+      "passed": true
+    },
+    {
+      "key": "m846-s1-b1-t10-r0-none",
+      "backend": "canvas",
+      "objectMeanError": 0.30106022692669226,
+      "wholeMeanError": 0.018794170703763272,
+      "passed": true
+    },
+    {
+      "key": "m846-s1-b1-t10-r0-none",
+      "backend": "webgl",
+      "objectMeanError": 0.30106022692669226,
+      "wholeMeanError": 0.018794170703763272,
+      "passed": true
+    },
+    {
+      "key": "m846-s1-b1-t11-r0-none",
+      "backend": "canvas",
+      "objectMeanError": 0.3008641043633298,
+      "wholeMeanError": 0.018783090628829654,
+      "passed": true
+    },
+    {
+      "key": "m846-s1-b1-t11-r0-none",
+      "backend": "webgl",
+      "objectMeanError": 0.3008641043633298,
+      "wholeMeanError": 0.018783090628829654,
+      "passed": true
+    },
+    {
+      "key": "m846-s1-b1-t12-r0-none",
+      "backend": "canvas",
+      "objectMeanError": 0.29577214776399824,
+      "wholeMeanError": 0.018578453313291457,
+      "passed": true
+    },
+    {
+      "key": "m846-s1-b1-t12-r0-none",
+      "backend": "webgl",
+      "objectMeanError": 0.29577214776399824,
+      "wholeMeanError": 0.018578453313291457,
+      "passed": true
+    },
+    {
+      "key": "m846-s1-b1-t13-r0-none",
+      "backend": "canvas",
+      "objectMeanError": 0.2955040018285065,
+      "wholeMeanError": 0.01856318455116421,
+      "passed": true
+    },
+    {
+      "key": "m846-s1-b1-t13-r0-none",
+      "backend": "webgl",
+      "objectMeanError": 0.2955040018285065,
+      "wholeMeanError": 0.01856318455116421,
+      "passed": true
+    },
+    {
+      "key": "m846-s1-b1-t14-r0-none",
+      "backend": "canvas",
+      "objectMeanError": 0.2948905969314132,
+      "wholeMeanError": 0.018684377233966497,
+      "passed": true
+    },
+    {
+      "key": "m846-s1-b1-t14-r0-none",
+      "backend": "webgl",
+      "objectMeanError": 0.2948905969314132,
+      "wholeMeanError": 0.018684377233966497,
+      "passed": true
+    },
+    {
+      "key": "m846-s1-b1-t15-r0-none",
+      "backend": "canvas",
+      "objectMeanError": 0.2932350407191837,
+      "wholeMeanError": 0.018590221529692603,
+      "passed": true
+    },
+    {
+      "key": "m846-s1-b1-t15-r0-none",
+      "backend": "webgl",
+      "objectMeanError": 0.2932350407191837,
+      "wholeMeanError": 0.018590221529692603,
+      "passed": true
+    },
+    {
+      "key": "m846-s1-b1-t16-r0-none",
+      "backend": "canvas",
+      "objectMeanError": 0.2930673688102432,
+      "wholeMeanError": 0.018598778419245298,
+      "passed": true
+    },
+    {
+      "key": "m846-s1-b1-t16-r0-none",
+      "backend": "webgl",
+      "objectMeanError": 0.2930673688102432,
+      "wholeMeanError": 0.018598778419245298,
+      "passed": true
+    },
+    {
+      "key": "m846-s1-b1-t17-r0-none",
+      "backend": "canvas",
+      "objectMeanError": 0.29326864766525157,
+      "wholeMeanError": 0.01861039703967524,
+      "passed": true
+    },
+    {
+      "key": "m846-s1-b1-t17-r0-none",
+      "backend": "webgl",
+      "objectMeanError": 0.29326864766525157,
+      "wholeMeanError": 0.01861039703967524,
+      "passed": true
+    },
+    {
+      "key": "m846-s1-b1-t18-r0-none",
+      "backend": "canvas",
+      "objectMeanError": 0.2880735620958322,
+      "wholeMeanError": 0.018350010292202814,
+      "passed": true
+    },
+    {
+      "key": "m846-s1-b1-t18-r0-none",
+      "backend": "webgl",
+      "objectMeanError": 0.2880735620958322,
+      "wholeMeanError": 0.018350010292202814,
+      "passed": true
+    },
+    {
+      "key": "m846-s1-b1-t19-r0-none",
+      "backend": "canvas",
+      "objectMeanError": 0.2882222204906159,
+      "wholeMeanError": 0.018358572168287884,
+      "passed": true
+    },
+    {
+      "key": "m846-s1-b1-t19-r0-none",
+      "backend": "webgl",
+      "objectMeanError": 0.2882222204906159,
+      "wholeMeanError": 0.018358572168287884,
+      "passed": true
+    },
+    {
+      "key": "m846-s1-b1-t20-r0-none",
+      "backend": "canvas",
+      "objectMeanError": 0.284555159029523,
+      "wholeMeanError": 0.018096056171492028,
+      "passed": true
+    },
+    {
+      "key": "m846-s1-b1-t20-r0-none",
+      "backend": "webgl",
+      "objectMeanError": 0.284555159029523,
+      "wholeMeanError": 0.018096056171492028,
+      "passed": true
+    },
+    {
+      "key": "m846-s1-b1-t21-r0-none",
+      "backend": "canvas",
+      "objectMeanError": 0.2826988035524286,
+      "wholeMeanError": 0.01800212486117493,
+      "passed": true
+    },
+    {
+      "key": "m846-s1-b1-t21-r0-none",
+      "backend": "webgl",
+      "objectMeanError": 0.2826988035524286,
+      "wholeMeanError": 0.01800212486117493,
+      "passed": true
+    },
+    {
+      "key": "m846-s1-b1-t22-r0-none",
+      "backend": "canvas",
+      "objectMeanError": 0.2900483054148811,
+      "wholeMeanError": 0.01835898605047487,
+      "passed": true
+    },
+    {
+      "key": "m846-s1-b1-t22-r0-none",
+      "backend": "webgl",
+      "objectMeanError": 0.2900483054148811,
+      "wholeMeanError": 0.01835898605047487,
+      "passed": true
+    },
+    {
+      "key": "m846-s1-b1-t23-r0-none",
+      "backend": "canvas",
+      "objectMeanError": 0.29025243474873386,
+      "wholeMeanError": 0.018370744293811265,
+      "passed": true
+    },
+    {
+      "key": "m846-s1-b1-t23-r0-none",
+      "backend": "webgl",
+      "objectMeanError": 0.29025243474873386,
+      "wholeMeanError": 0.018370744293811265,
+      "passed": true
+    },
+    {
+      "key": "m846-s1-b1-t5-r0-freeze",
+      "backend": "canvas",
+      "objectMeanError": 0.5402797126635648,
+      "wholeMeanError": 0.034404231052772676,
+      "passed": true
+    },
+    {
+      "key": "m846-s1-b1-t5-r0-freeze",
+      "backend": "webgl",
+      "objectMeanError": 0.529366570919299,
+      "wholeMeanError": 0.03379159565844566,
+      "passed": true
+    },
+    {
+      "key": "m846-s1-b1-t5-r0-golden",
+      "backend": "canvas",
+      "objectMeanError": 0.48260017777366165,
+      "wholeMeanError": 0.03155054827920753,
+      "passed": true
+    },
+    {
+      "key": "m846-s1-b1-t5-r0-golden",
+      "backend": "webgl",
+      "objectMeanError": 0.4491580620526986,
+      "wholeMeanError": 0.029799203311695787,
+      "passed": true
+    },
+    {
+      "key": "m846-s1-b1-t5-r45-none",
+      "backend": "canvas",
+      "objectMeanError": 1.9688082261658655,
+      "wholeMeanError": 0.11808031867532169,
+      "passed": true
+    },
+    {
+      "key": "m846-s1-b1-t5-r45-none",
+      "backend": "webgl",
+      "objectMeanError": 1.9682999078225538,
+      "wholeMeanError": 0.11805057899624694,
+      "passed": true
+    },
+    {
+      "key": "m846-s1-b1-t5-r45-freeze",
+      "backend": "canvas",
+      "objectMeanError": 1.8362751277294729,
+      "wholeMeanError": 0.11164601145226971,
+      "passed": true
+    },
+    {
+      "key": "m846-s1-b1-t5-r45-freeze",
+      "backend": "webgl",
+      "objectMeanError": 1.8035444209632734,
+      "wholeMeanError": 0.1097196990368413,
+      "passed": true
+    },
+    {
+      "key": "m846-s1-b1-t5-r45-golden",
+      "backend": "canvas",
+      "objectMeanError": 1.7870928563118536,
+      "wholeMeanError": 0.11065166697782629,
+      "passed": true
+    },
+    {
+      "key": "m846-s1-b1-t5-r45-golden",
+      "backend": "webgl",
+      "objectMeanError": 1.7501908537642958,
+      "wholeMeanError": 0.10848358254027522,
+      "passed": true
+    },
+    {
+      "key": "m846-s1-b1-t5-r90-none",
+      "backend": "canvas",
+      "objectMeanError": 0.30515513603372635,
+      "wholeMeanError": 0.019332850836460882,
+      "passed": true
+    },
+    {
+      "key": "m846-s1-b1-t5-r90-none",
+      "backend": "webgl",
+      "objectMeanError": 0.30515513603372635,
+      "wholeMeanError": 0.019332850836460882,
+      "passed": true
+    },
+    {
+      "key": "m846-s1-b1-t5-r90-freeze",
+      "backend": "canvas",
+      "objectMeanError": 0.5830195709677515,
+      "wholeMeanError": 0.03691184349309385,
+      "passed": true
+    },
+    {
+      "key": "m846-s1-b1-t5-r90-freeze",
+      "backend": "webgl",
+      "objectMeanError": 0.5306567806330473,
+      "wholeMeanError": 0.033866618038002956,
+      "passed": true
+    },
+    {
+      "key": "m846-s1-b1-t5-r90-golden",
+      "backend": "canvas",
+      "objectMeanError": 0.5240933907731784,
+      "wholeMeanError": 0.03415650012446386,
+      "passed": true
+    },
+    {
+      "key": "m846-s1-b1-t5-r90-golden",
+      "backend": "webgl",
+      "objectMeanError": 0.4491580620526986,
+      "wholeMeanError": 0.02979920331169578,
+      "passed": true
+    },
+    {
+      "key": "m846-s1-b1-t5-r135-none",
+      "backend": "canvas",
+      "objectMeanError": 1.958907067753049,
+      "wholeMeanError": 0.11743684157826541,
+      "passed": true
+    },
+    {
+      "key": "m846-s1-b1-t5-r135-none",
+      "backend": "webgl",
+      "objectMeanError": 1.9584965827743854,
+      "wholeMeanError": 0.1174128413979524,
+      "passed": true
+    },
+    {
+      "key": "m846-s1-b1-t5-r135-freeze",
+      "backend": "canvas",
+      "objectMeanError": 1.8340760527259552,
+      "wholeMeanError": 0.1114161771886489,
+      "passed": true
+    },
+    {
+      "key": "m846-s1-b1-t5-r135-freeze",
+      "backend": "webgl",
+      "objectMeanError": 1.8051686310330224,
+      "wholeMeanError": 0.10971341101951848,
+      "passed": true
+    },
+    {
+      "key": "m846-s1-b1-t5-r135-golden",
+      "backend": "canvas",
+      "objectMeanError": 1.7769555285196657,
+      "wholeMeanError": 0.11013392030803205,
+      "passed": true
+    },
+    {
+      "key": "m846-s1-b1-t5-r135-golden",
+      "backend": "webgl",
+      "objectMeanError": 1.7391413588988802,
+      "wholeMeanError": 0.10791029088637409,
+      "passed": true
+    },
+    {
+      "key": "m846-s1-b1-t5-r180-none",
+      "backend": "canvas",
+      "objectMeanError": 0.3051551360337263,
+      "wholeMeanError": 0.019332850836460885,
+      "passed": true
+    },
+    {
+      "key": "m846-s1-b1-t5-r180-none",
+      "backend": "webgl",
+      "objectMeanError": 0.3051551360337263,
+      "wholeMeanError": 0.019332850836460885,
+      "passed": true
+    },
+    {
+      "key": "m846-s1-b1-t5-r180-freeze",
+      "backend": "canvas",
+      "objectMeanError": 0.5822323243627525,
+      "wholeMeanError": 0.03686606712590635,
+      "passed": true
+    },
+    {
+      "key": "m846-s1-b1-t5-r180-freeze",
+      "backend": "webgl",
+      "objectMeanError": 0.5298695340280483,
+      "wholeMeanError": 0.033820841670815456,
+      "passed": true
+    },
+    {
+      "key": "m846-s1-b1-t5-r180-golden",
+      "backend": "canvas",
+      "objectMeanError": 0.5240933907731784,
+      "wholeMeanError": 0.03415650012446386,
+      "passed": true
+    },
+    {
+      "key": "m846-s1-b1-t5-r180-golden",
+      "backend": "webgl",
+      "objectMeanError": 0.4491580620526986,
+      "wholeMeanError": 0.02979920331169578,
+      "passed": true
+    },
+    {
+      "key": "m846-s1-b1-t5-r225-none",
+      "backend": "canvas",
+      "objectMeanError": 1.9672374534364894,
+      "wholeMeanError": 0.11793314615885415,
+      "passed": true
+    },
+    {
+      "key": "m846-s1-b1-t5-r225-none",
+      "backend": "webgl",
+      "objectMeanError": 1.9668373995387993,
+      "wholeMeanError": 0.11790975433549071,
+      "passed": true
+    },
+    {
+      "key": "m846-s1-b1-t5-r225-freeze",
+      "backend": "canvas",
+      "objectMeanError": 1.839234021722816,
+      "wholeMeanError": 0.11172819947884753,
+      "passed": true
+    },
+    {
+      "key": "m846-s1-b1-t5-r225-freeze",
+      "backend": "webgl",
+      "objectMeanError": 1.8102971877686351,
+      "wholeMeanError": 0.1100240869459763,
+      "passed": true
+    },
+    {
+      "key": "m846-s1-b1-t5-r225-golden",
+      "backend": "canvas",
+      "objectMeanError": 1.7824318262447638,
+      "wholeMeanError": 0.11045395096922232,
+      "passed": true
+    },
+    {
+      "key": "m846-s1-b1-t5-r225-golden",
+      "backend": "webgl",
+      "objectMeanError": 1.7447054047784736,
+      "wholeMeanError": 0.10823530807993771,
+      "passed": true
+    },
+    {
+      "key": "m846-s1-b1-t5-r270-none",
+      "backend": "canvas",
+      "objectMeanError": 0.3051551360337263,
+      "wholeMeanError": 0.019332850836460882,
+      "passed": true
+    },
+    {
+      "key": "m846-s1-b1-t5-r270-none",
+      "backend": "webgl",
+      "objectMeanError": 0.3051551360337263,
+      "wholeMeanError": 0.019332850836460882,
+      "passed": true
+    },
+    {
+      "key": "m846-s1-b1-t5-r270-freeze",
+      "backend": "canvas",
+      "objectMeanError": 0.5815981534865033,
+      "wholeMeanError": 0.036829191719005304,
+      "passed": true
+    },
+    {
+      "key": "m846-s1-b1-t5-r270-freeze",
+      "backend": "webgl",
+      "objectMeanError": 0.5287980039267997,
+      "wholeMeanError": 0.03375853494881025,
+      "passed": true
+    },
+    {
+      "key": "m846-s1-b1-t5-r270-golden",
+      "backend": "canvas",
+      "objectMeanError": 0.5240933907731784,
+      "wholeMeanError": 0.03415650012446386,
+      "passed": true
+    },
+    {
+      "key": "m846-s1-b1-t5-r270-golden",
+      "backend": "webgl",
+      "objectMeanError": 0.4491580620526985,
+      "wholeMeanError": 0.02979920331169578,
+      "passed": true
+    },
+    {
+      "key": "m846-s1-b1-t5-r315-none",
+      "backend": "canvas",
+      "objectMeanError": 1.9737663697021146,
+      "wholeMeanError": 0.11836833579867494,
+      "passed": true
+    },
+    {
+      "key": "m846-s1-b1-t5-r315-none",
+      "backend": "webgl",
+      "objectMeanError": 1.9735569432085125,
+      "wholeMeanError": 0.11835608388863357,
+      "passed": true
+    },
+    {
+      "key": "m846-s1-b1-t5-r315-freeze",
+      "backend": "canvas",
+      "objectMeanError": 1.8388070030994292,
+      "wholeMeanError": 0.11179833007014654,
+      "passed": true
+    },
+    {
+      "key": "m846-s1-b1-t5-r315-freeze",
+      "backend": "webgl",
+      "objectMeanError": 1.8061286282351063,
+      "wholeMeanError": 0.10987507938559538,
+      "passed": true
+    },
+    {
+      "key": "m846-s1-b1-t5-r315-golden",
+      "backend": "canvas",
+      "objectMeanError": 1.7907119397279678,
+      "wholeMeanError": 0.11087062561434079,
+      "passed": true
+    },
+    {
+      "key": "m846-s1-b1-t5-r315-golden",
+      "backend": "webgl",
+      "objectMeanError": 1.7534083281875046,
+      "wholeMeanError": 0.1086790446362464,
+      "passed": true
+    },
+    {
+      "key": "m846-s2-b1-t0-r0-none",
+      "backend": "canvas",
+      "objectMeanError": 0.13022027853826382,
+      "wholeMeanError": 0.009884040184270318,
+      "passed": true
+    },
+    {
+      "key": "m846-s2-b1-t0-r0-none",
+      "backend": "webgl",
+      "objectMeanError": 0.13022027853826382,
+      "wholeMeanError": 0.009884040184270318,
+      "passed": true
+    },
+    {
+      "key": "m846-s2-b1-t1-r0-none",
+      "backend": "canvas",
+      "objectMeanError": 0.13008354940939207,
+      "wholeMeanError": 0.009873937469681878,
+      "passed": true
+    },
+    {
+      "key": "m846-s2-b1-t1-r0-none",
+      "backend": "webgl",
+      "objectMeanError": 0.13008354940939207,
+      "wholeMeanError": 0.009873937469681878,
+      "passed": true
+    },
+    {
+      "key": "m846-s2-b1-t2-r0-none",
+      "backend": "canvas",
+      "objectMeanError": 0.13027625121559577,
+      "wholeMeanError": 0.009902450461792786,
+      "passed": true
+    },
+    {
+      "key": "m846-s2-b1-t2-r0-none",
+      "backend": "webgl",
+      "objectMeanError": 0.13027625121559577,
+      "wholeMeanError": 0.009902450461792786,
+      "passed": true
+    },
+    {
+      "key": "m846-s2-b1-t3-r0-none",
+      "backend": "canvas",
+      "objectMeanError": 0.12918596092494486,
+      "wholeMeanError": 0.009876141516990906,
+      "passed": true
+    },
+    {
+      "key": "m846-s2-b1-t3-r0-none",
+      "backend": "webgl",
+      "objectMeanError": 0.12918596092494486,
+      "wholeMeanError": 0.009876141516990906,
+      "passed": true
+    },
+    {
+      "key": "m846-s2-b1-t4-r0-none",
+      "backend": "canvas",
+      "objectMeanError": 0.1292362109863308,
+      "wholeMeanError": 0.00988279853770935,
+      "passed": true
+    },
+    {
+      "key": "m846-s2-b1-t4-r0-none",
+      "backend": "webgl",
+      "objectMeanError": 0.1292362109863308,
+      "wholeMeanError": 0.00988279853770935,
+      "passed": true
+    },
+    {
+      "key": "m846-s2-b1-t5-r0-none",
+      "backend": "canvas",
+      "objectMeanError": 0.13039855133972778,
+      "wholeMeanError": 0.009902669869217213,
+      "passed": true
+    },
+    {
+      "key": "m846-s2-b1-t5-r0-none",
+      "backend": "webgl",
+      "objectMeanError": 0.13039855133972778,
+      "wholeMeanError": 0.009902669869217213,
+      "passed": true
+    },
+    {
+      "key": "m846-s2-b1-t6-r0-none",
+      "backend": "canvas",
+      "objectMeanError": 0.1306567663538615,
+      "wholeMeanError": 0.009917549681819337,
+      "passed": true
+    },
+    {
+      "key": "m846-s2-b1-t6-r0-none",
+      "backend": "webgl",
+      "objectMeanError": 0.1306567663538615,
+      "wholeMeanError": 0.009917549681819337,
+      "passed": true
+    },
+    {
+      "key": "m846-s2-b1-t7-r0-none",
+      "backend": "canvas",
+      "objectMeanError": 0.12997379633442402,
+      "wholeMeanError": 0.009867769129136025,
+      "passed": true
+    },
+    {
+      "key": "m846-s2-b1-t7-r0-none",
+      "backend": "webgl",
+      "objectMeanError": 0.12997379633442402,
+      "wholeMeanError": 0.009867769129136025,
+      "passed": true
+    },
+    {
+      "key": "m846-s2-b8-t5-r0-none",
+      "backend": "canvas",
+      "objectMeanError": 0.13048941831659355,
+      "wholeMeanError": 0.010077567505680653,
+      "passed": true
+    },
+    {
+      "key": "m846-s2-b8-t5-r0-none",
+      "backend": "webgl",
+      "objectMeanError": 0.13048941831659355,
+      "wholeMeanError": 0.010077567505680653,
+      "passed": true
+    },
+    {
+      "key": "m846-s2-b8-t5-r0-freeze",
+      "backend": "canvas",
+      "objectMeanError": 0.35983505952488914,
+      "wholeMeanError": 0.02505369996712878,
+      "passed": true
+    },
+    {
+      "key": "m846-s2-b8-t5-r0-freeze",
+      "backend": "webgl",
+      "objectMeanError": 0.3602675280859968,
+      "wholeMeanError": 0.02511501935572406,
+      "passed": true
+    },
+    {
+      "key": "m846-s2-b8-t5-r0-golden",
+      "backend": "canvas",
+      "objectMeanError": 0.18865512061354694,
+      "wholeMeanError": 0.021362698623557497,
+      "passed": true
+    },
+    {
+      "key": "m846-s2-b8-t5-r0-golden",
+      "backend": "webgl",
+      "objectMeanError": 0.20341643567414913,
+      "wholeMeanError": 0.022157247705397263,
+      "passed": true
+    },
+    {
+      "key": "m846-s2-b8-t5-r45-none",
+      "backend": "canvas",
+      "objectMeanError": 0.17853517129558197,
+      "wholeMeanError": 0.012514540728400731,
+      "passed": true
+    },
+    {
+      "key": "m846-s2-b8-t5-r45-none",
+      "backend": "webgl",
+      "objectMeanError": 0.17850696811990438,
+      "wholeMeanError": 0.012513269162645523,
+      "passed": true
+    },
+    {
+      "key": "m846-s2-b8-t5-r45-freeze",
+      "backend": "canvas",
+      "objectMeanError": 0.4085731018018511,
+      "wholeMeanError": 0.0275450164196538,
+      "passed": true
+    },
+    {
+      "key": "m846-s2-b8-t5-r45-freeze",
+      "backend": "webgl",
+      "objectMeanError": 0.3993849495688508,
+      "wholeMeanError": 0.0271214952655867,
+      "passed": true
+    },
+    {
+      "key": "m846-s2-b8-t5-r45-golden",
+      "backend": "canvas",
+      "objectMeanError": 0.25499110493959265,
+      "wholeMeanError": 0.024700783124936173,
+      "passed": true
+    },
+    {
+      "key": "m846-s2-b8-t5-r45-golden",
+      "backend": "webgl",
+      "objectMeanError": 0.24768891565425566,
+      "wholeMeanError": 0.02437155729804943,
+      "passed": true
+    },
+    {
+      "key": "m846-s2-b8-t5-r90-none",
+      "backend": "canvas",
+      "objectMeanError": 0.12591299262802017,
+      "wholeMeanError": 0.010043389812793603,
+      "passed": true
+    },
+    {
+      "key": "m846-s2-b8-t5-r90-none",
+      "backend": "webgl",
+      "objectMeanError": 0.12591299262802017,
+      "wholeMeanError": 0.010043389812793603,
+      "passed": true
+    },
+    {
+      "key": "m846-s2-b8-t5-r90-freeze",
+      "backend": "canvas",
+      "objectMeanError": 0.3648974359829547,
+      "wholeMeanError": 0.025524588192210474,
+      "passed": true
+    },
+    {
+      "key": "m846-s2-b8-t5-r90-freeze",
+      "backend": "webgl",
+      "objectMeanError": 0.35878906532278954,
+      "wholeMeanError": 0.025232492085375813,
+      "passed": true
+    },
+    {
+      "key": "m846-s2-b8-t5-r90-golden",
+      "backend": "canvas",
+      "objectMeanError": 0.20493725868189316,
+      "wholeMeanError": 0.02248411988900378,
+      "passed": true
+    },
+    {
+      "key": "m846-s2-b8-t5-r90-golden",
+      "backend": "webgl",
+      "objectMeanError": 0.19935007398661686,
+      "wholeMeanError": 0.022233516718047897,
+      "passed": true
+    },
+    {
+      "key": "m846-s2-b8-t5-r135-none",
+      "backend": "canvas",
+      "objectMeanError": 0.1678442989986793,
+      "wholeMeanError": 0.012249456667432594,
+      "passed": true
+    },
+    {
+      "key": "m846-s2-b8-t5-r135-none",
+      "backend": "webgl",
+      "objectMeanError": 0.16778450336307735,
+      "wholeMeanError": 0.012246838737936578,
+      "passed": true
+    },
+    {
+      "key": "m846-s2-b8-t5-r135-freeze",
+      "backend": "canvas",
+      "objectMeanError": 0.4045464045453795,
+      "wholeMeanError": 0.027678580689274406,
+      "passed": true
+    },
+    {
+      "key": "m846-s2-b8-t5-r135-freeze",
+      "backend": "webgl",
+      "objectMeanError": 0.3973339119272931,
+      "wholeMeanError": 0.02735291524650225,
+      "passed": true
+    },
+    {
+      "key": "m846-s2-b8-t5-r135-golden",
+      "backend": "canvas",
+      "objectMeanError": 0.2441894302956581,
+      "wholeMeanError": 0.024910785949308113,
+      "passed": true
+    },
+    {
+      "key": "m846-s2-b8-t5-r135-golden",
+      "backend": "webgl",
+      "objectMeanError": 0.23656964397678568,
+      "wholeMeanError": 0.02457338220932905,
+      "passed": true
+    },
+    {
+      "key": "m846-s2-b8-t5-r180-none",
+      "backend": "canvas",
+      "objectMeanError": 0.11794571715575834,
+      "wholeMeanError": 0.009837989557802284,
+      "passed": true
+    },
+    {
+      "key": "m846-s2-b8-t5-r180-none",
+      "backend": "webgl",
+      "objectMeanError": 0.11794571715575834,
+      "wholeMeanError": 0.009837989557802284,
+      "passed": true
+    },
+    {
+      "key": "m846-s2-b8-t5-r180-freeze",
+      "backend": "canvas",
+      "objectMeanError": 0.3590519118206397,
+      "wholeMeanError": 0.02546566732568678,
+      "passed": true
+    },
+    {
+      "key": "m846-s2-b8-t5-r180-freeze",
+      "backend": "webgl",
+      "objectMeanError": 0.3526636295994157,
+      "wholeMeanError": 0.025183988084980086,
+      "passed": true
+    },
+    {
+      "key": "m846-s2-b8-t5-r180-golden",
+      "backend": "canvas",
+      "objectMeanError": 0.1949105315785579,
+      "wholeMeanError": 0.02278238932291667,
+      "passed": true
+    },
+    {
+      "key": "m846-s2-b8-t5-r180-golden",
+      "backend": "webgl",
+      "objectMeanError": 0.18837137125250059,
+      "wholeMeanError": 0.022498191883361423,
+      "passed": true
+    },
+    {
+      "key": "m846-s2-b8-t5-r225-none",
+      "backend": "canvas",
+      "objectMeanError": 0.17241550404380748,
+      "wholeMeanError": 0.012325895222183922,
+      "passed": true
+    },
+    {
+      "key": "m846-s2-b8-t5-r225-none",
+      "backend": "webgl",
+      "objectMeanError": 0.17235630161887616,
+      "wholeMeanError": 0.012323277292687904,
+      "passed": true
+    },
+    {
+      "key": "m846-s2-b8-t5-r225-freeze",
+      "backend": "canvas",
+      "objectMeanError": 0.400168811485947,
+      "wholeMeanError": 0.027344991646560967,
+      "passed": true
+    },
+    {
+      "key": "m846-s2-b8-t5-r225-freeze",
+      "backend": "webgl",
+      "objectMeanError": 0.3934672097502447,
+      "wholeMeanError": 0.027043695387497447,
+      "passed": true
+    },
+    {
+      "key": "m846-s2-b8-t5-r225-golden",
+      "backend": "canvas",
+      "objectMeanError": 0.2460991804129059,
+      "wholeMeanError": 0.024820604511335786,
+      "passed": true
+    },
+    {
+      "key": "m846-s2-b8-t5-r225-golden",
+      "backend": "webgl",
+      "objectMeanError": 0.2387424051746303,
+      "wholeMeanError": 0.02449148838816126,
+      "passed": true
+    },
+    {
+      "key": "m846-s2-b8-t5-r270-none",
+      "backend": "canvas",
+      "objectMeanError": 0.1252314254462644,
+      "wholeMeanError": 0.009919339846941376,
+      "passed": true
+    },
+    {
+      "key": "m846-s2-b8-t5-r270-none",
+      "backend": "webgl",
+      "objectMeanError": 0.1252314254462644,
+      "wholeMeanError": 0.009919339846941376,
+      "passed": true
+    },
+    {
+      "key": "m846-s2-b8-t5-r270-freeze",
+      "backend": "canvas",
+      "objectMeanError": 0.36775733613061135,
+      "wholeMeanError": 0.025510700699550654,
+      "passed": true
+    },
+    {
+      "key": "m846-s2-b8-t5-r270-freeze",
+      "backend": "webgl",
+      "objectMeanError": 0.3589071339555483,
+      "wholeMeanError": 0.02510670181972528,
+      "passed": true
+    },
+    {
+      "key": "m846-s2-b8-t5-r270-golden",
+      "backend": "canvas",
+      "objectMeanError": 0.20688078843791752,
+      "wholeMeanError": 0.022698884851792278,
+      "passed": true
+    },
+    {
+      "key": "m846-s2-b8-t5-r270-golden",
+      "backend": "webgl",
+      "objectMeanError": 0.19884780386777484,
+      "wholeMeanError": 0.02234146018433415,
+      "passed": true
+    },
+    {
+      "key": "m846-s2-b8-t5-r315-none",
+      "backend": "canvas",
+      "objectMeanError": 0.17354918442690492,
+      "wholeMeanError": 0.012406073676215275,
+      "passed": true
+    },
+    {
+      "key": "m846-s2-b8-t5-r315-none",
+      "backend": "webgl",
+      "objectMeanError": 0.17352049578473835,
+      "wholeMeanError": 0.012404802110460066,
+      "passed": true
+    },
+    {
+      "key": "m846-s2-b8-t5-r315-freeze",
+      "backend": "canvas",
+      "objectMeanError": 0.40691812542786854,
+      "wholeMeanError": 0.027908759023628982,
+      "passed": true
+    },
+    {
+      "key": "m846-s2-b8-t5-r315-freeze",
+      "backend": "webgl",
+      "objectMeanError": 0.3994011386578328,
+      "wholeMeanError": 0.027583437651590586,
+      "passed": true
+    },
+    {
+      "key": "m846-s2-b8-t5-r315-golden",
+      "backend": "canvas",
+      "objectMeanError": 0.24561089088359334,
+      "wholeMeanError": 0.024880143707873777,
+      "passed": true
+    },
+    {
+      "key": "m846-s2-b8-t5-r315-golden",
+      "backend": "webgl",
+      "objectMeanError": 0.23894083783210623,
+      "wholeMeanError": 0.02458450716305403,
+      "passed": true
+    },
+    {
+      "key": "m846-s3-b1-t0-r0-none",
+      "backend": "canvas",
+      "objectMeanError": 0.1124197525900312,
+      "wholeMeanError": 0.005748693927440766,
+      "passed": true
+    },
+    {
+      "key": "m846-s3-b1-t0-r0-none",
+      "backend": "webgl",
+      "objectMeanError": 0.1124197525900312,
+      "wholeMeanError": 0.005748693927440766,
+      "passed": true
+    },
+    {
+      "key": "m846-s3-b1-t1-r0-none",
+      "backend": "canvas",
+      "objectMeanError": 0.1124197525900312,
+      "wholeMeanError": 0.005748693927440766,
+      "passed": true
+    },
+    {
+      "key": "m846-s3-b1-t1-r0-none",
+      "backend": "webgl",
+      "objectMeanError": 0.1124197525900312,
+      "wholeMeanError": 0.005748693927440766,
+      "passed": true
+    },
+    {
+      "key": "m846-s3-b1-t2-r0-none",
+      "backend": "canvas",
+      "objectMeanError": 0.12082718332306014,
+      "wholeMeanError": 0.006137962590635211,
+      "passed": true
+    },
+    {
+      "key": "m846-s3-b1-t2-r0-none",
+      "backend": "webgl",
+      "objectMeanError": 0.12082718332306014,
+      "wholeMeanError": 0.006137962590635211,
+      "passed": true
+    },
+    {
+      "key": "m846-s3-b1-t3-r0-none",
+      "backend": "canvas",
+      "objectMeanError": 0.12082718332306014,
+      "wholeMeanError": 0.006137962590635211,
+      "passed": true
+    },
+    {
+      "key": "m846-s3-b1-t3-r0-none",
+      "backend": "webgl",
+      "objectMeanError": 0.12082718332306014,
+      "wholeMeanError": 0.006137962590635211,
+      "passed": true
+    },
+    {
+      "key": "m846-s3-b1-t4-r0-none",
+      "backend": "canvas",
+      "objectMeanError": 0.12243159626526763,
+      "wholeMeanError": 0.006216460583256739,
+      "passed": true
+    },
+    {
+      "key": "m846-s3-b1-t4-r0-none",
+      "backend": "webgl",
+      "objectMeanError": 0.12243159626526763,
+      "wholeMeanError": 0.006216460583256739,
+      "passed": true
+    },
+    {
+      "key": "m846-s3-b1-t5-r0-none",
+      "backend": "canvas",
+      "objectMeanError": 0.12243159626526763,
+      "wholeMeanError": 0.006216460583256739,
+      "passed": true
+    },
+    {
+      "key": "m846-s3-b1-t5-r0-none",
+      "backend": "webgl",
+      "objectMeanError": 0.12243159626526763,
+      "wholeMeanError": 0.006216460583256739,
+      "passed": true
+    },
+    {
+      "key": "m846-s3-b1-t6-r0-none",
+      "backend": "canvas",
+      "objectMeanError": 0.12189871576398457,
+      "wholeMeanError": 0.006197840871374589,
+      "passed": true
+    },
+    {
+      "key": "m846-s3-b1-t6-r0-none",
+      "backend": "webgl",
+      "objectMeanError": 0.12189871576398457,
+      "wholeMeanError": 0.006197840871374589,
+      "passed": true
+    },
+    {
+      "key": "m846-s3-b1-t7-r0-none",
+      "backend": "canvas",
+      "objectMeanError": 0.12189871576398457,
+      "wholeMeanError": 0.006197840871374589,
+      "passed": true
+    },
+    {
+      "key": "m846-s3-b1-t7-r0-none",
+      "backend": "webgl",
+      "objectMeanError": 0.12189871576398457,
+      "wholeMeanError": 0.006197840871374589,
+      "passed": true
+    },
+    {
+      "key": "m846-s3-b1-t8-r0-none",
+      "backend": "canvas",
+      "objectMeanError": 0.12304209008817776,
+      "wholeMeanError": 0.00625222399343852,
+      "passed": true
+    },
+    {
+      "key": "m846-s3-b1-t8-r0-none",
+      "backend": "webgl",
+      "objectMeanError": 0.12304209008817776,
+      "wholeMeanError": 0.00625222399343852,
+      "passed": true
+    },
+    {
+      "key": "m846-s3-b1-t9-r0-none",
+      "backend": "canvas",
+      "objectMeanError": 0.12304209008817776,
+      "wholeMeanError": 0.00625222399343852,
+      "passed": true
+    },
+    {
+      "key": "m846-s3-b1-t9-r0-none",
+      "backend": "webgl",
+      "objectMeanError": 0.12304209008817776,
+      "wholeMeanError": 0.00625222399343852,
+      "passed": true
+    },
+    {
+      "key": "m846-s3-b1-t10-r0-none",
+      "backend": "canvas",
+      "objectMeanError": 0.1222751088541727,
+      "wholeMeanError": 0.006220918543198529,
+      "passed": true
+    },
+    {
+      "key": "m846-s3-b1-t10-r0-none",
+      "backend": "webgl",
+      "objectMeanError": 0.1222751088541727,
+      "wholeMeanError": 0.006220918543198529,
+      "passed": true
+    },
+    {
+      "key": "m846-s3-b1-t11-r0-none",
+      "backend": "canvas",
+      "objectMeanError": 0.1222751088541727,
+      "wholeMeanError": 0.006220918543198529,
+      "passed": true
+    },
+    {
+      "key": "m846-s3-b1-t11-r0-none",
+      "backend": "webgl",
+      "objectMeanError": 0.1222751088541727,
+      "wholeMeanError": 0.006220918543198529,
+      "passed": true
+    },
+    {
+      "key": "m846-s3-b1-t12-r0-none",
+      "backend": "canvas",
+      "objectMeanError": 0.12284187694022128,
+      "wholeMeanError": 0.006243258208231208,
+      "passed": true
+    },
+    {
+      "key": "m846-s3-b1-t12-r0-none",
+      "backend": "webgl",
+      "objectMeanError": 0.12284187694022128,
+      "wholeMeanError": 0.006243258208231208,
+      "passed": true
+    },
+    {
+      "key": "m846-s3-b1-t13-r0-none",
+      "backend": "canvas",
+      "objectMeanError": 0.12284187694022128,
+      "wholeMeanError": 0.006243258208231208,
+      "passed": true
+    },
+    {
+      "key": "m846-s3-b1-t13-r0-none",
+      "backend": "webgl",
+      "objectMeanError": 0.12284187694022128,
+      "wholeMeanError": 0.006243258208231208,
+      "passed": true
+    },
+    {
+      "key": "m846-s3-b1-t14-r0-none",
+      "backend": "canvas",
+      "objectMeanError": 0.12223903779521285,
+      "wholeMeanError": 0.0062114491182215055,
+      "passed": true
+    },
+    {
+      "key": "m846-s3-b1-t14-r0-none",
+      "backend": "webgl",
+      "objectMeanError": 0.12223903779521285,
+      "wholeMeanError": 0.0062114491182215055,
+      "passed": true
+    },
+    {
+      "key": "m846-s3-b1-t15-r0-none",
+      "backend": "canvas",
+      "objectMeanError": 0.12223903779521285,
+      "wholeMeanError": 0.0062114491182215055,
+      "passed": true
+    },
+    {
+      "key": "m846-s3-b1-t15-r0-none",
+      "backend": "webgl",
+      "objectMeanError": 0.12223903779521285,
+      "wholeMeanError": 0.0062114491182215055,
+      "passed": true
+    },
+    {
+      "key": "m846-s3-b1-t16-r0-none",
+      "backend": "canvas",
+      "objectMeanError": 0.12179879998073591,
+      "wholeMeanError": 0.006185972924325979,
+      "passed": true
+    },
+    {
+      "key": "m846-s3-b1-t16-r0-none",
+      "backend": "webgl",
+      "objectMeanError": 0.12179879998073591,
+      "wholeMeanError": 0.006185972924325979,
+      "passed": true
+    },
+    {
+      "key": "m846-s3-b1-t17-r0-none",
+      "backend": "canvas",
+      "objectMeanError": 0.12179879998073591,
+      "wholeMeanError": 0.006185972924325979,
+      "passed": true
+    },
+    {
+      "key": "m846-s3-b1-t17-r0-none",
+      "backend": "webgl",
+      "objectMeanError": 0.12179879998073591,
+      "wholeMeanError": 0.006185972924325979,
+      "passed": true
+    },
+    {
+      "key": "m846-s3-b1-t18-r0-none",
+      "backend": "canvas",
+      "objectMeanError": 0.1214914530768701,
+      "wholeMeanError": 0.006169532327090991,
+      "passed": true
+    },
+    {
+      "key": "m846-s3-b1-t18-r0-none",
+      "backend": "webgl",
+      "objectMeanError": 0.1214914530768701,
+      "wholeMeanError": 0.006169532327090991,
+      "passed": true
+    },
+    {
+      "key": "m846-s3-b1-t19-r0-none",
+      "backend": "canvas",
+      "objectMeanError": 0.1214914530768701,
+      "wholeMeanError": 0.006169532327090991,
+      "passed": true
+    },
+    {
+      "key": "m846-s3-b1-t19-r0-none",
+      "backend": "webgl",
+      "objectMeanError": 0.1214914530768701,
+      "wholeMeanError": 0.006169532327090991,
+      "passed": true
+    },
+    {
+      "key": "m846-s3-b8-t5-r0-none",
+      "backend": "canvas",
+      "objectMeanError": 0.12243159626526763,
+      "wholeMeanError": 0.006216460583256739,
+      "passed": true
+    },
+    {
+      "key": "m846-s3-b8-t5-r0-none",
+      "backend": "webgl",
+      "objectMeanError": 0.12243159626526763,
+      "wholeMeanError": 0.006216460583256739,
+      "passed": true
+    },
+    {
+      "key": "m846-s3-b8-t5-r0-freeze",
+      "backend": "canvas",
+      "objectMeanError": 0.30697568304059175,
+      "wholeMeanError": 0.015024766111685559,
+      "passed": true
+    },
+    {
+      "key": "m846-s3-b8-t5-r0-freeze",
+      "backend": "webgl",
+      "objectMeanError": 0.34453310031403334,
+      "wholeMeanError": 0.016722775128931777,
+      "passed": true
+    },
+    {
+      "key": "m846-s3-b8-t5-r0-golden",
+      "backend": "canvas",
+      "objectMeanError": 0.1367889741114893,
+      "wholeMeanError": 0.007786545098996629,
+      "passed": true
+    },
+    {
+      "key": "m846-s3-b8-t5-r0-golden",
+      "backend": "webgl",
+      "objectMeanError": 0.1788705541241038,
+      "wholeMeanError": 0.0097035975238077,
+      "passed": true
+    },
+    {
+      "key": "m846-s3-b8-t5-r45-none",
+      "backend": "canvas",
+      "objectMeanError": 0.198839084514259,
+      "wholeMeanError": 0.010099039514080371,
+      "passed": true
+    },
+    {
+      "key": "m846-s3-b8-t5-r45-none",
+      "backend": "webgl",
+      "objectMeanError": 0.19883876089908922,
+      "wholeMeanError": 0.010099024554483249,
+      "passed": true
+    },
+    {
+      "key": "m846-s3-b8-t5-r45-freeze",
+      "backend": "canvas",
+      "objectMeanError": 0.39741258884584807,
+      "wholeMeanError": 0.019741043390012255,
+      "passed": true
+    },
+    {
+      "key": "m846-s3-b8-t5-r45-freeze",
+      "backend": "webgl",
+      "objectMeanError": 0.39175137293735784,
+      "wholeMeanError": 0.019471925224354068,
+      "passed": true
+    },
+    {
+      "key": "m846-s3-b8-t5-r45-golden",
+      "backend": "canvas",
+      "objectMeanError": 0.24675958736908415,
+      "wholeMeanError": 0.013119825974009394,
+      "passed": true
+    },
+    {
+      "key": "m846-s3-b8-t5-r45-golden",
+      "backend": "webgl",
+      "objectMeanError": 0.2413162723415823,
+      "wholeMeanError": 0.012861658233443117,
+      "passed": true
+    },
+    {
+      "key": "m846-s3-b8-t5-r90-none",
+      "backend": "canvas",
+      "objectMeanError": 0.1224517480370224,
+      "wholeMeanError": 0.0062875286426419515,
+      "passed": true
+    },
+    {
+      "key": "m846-s3-b8-t5-r90-none",
+      "backend": "webgl",
+      "objectMeanError": 0.1224517480370224,
+      "wholeMeanError": 0.0062875286426419515,
+      "passed": true
+    },
+    {
+      "key": "m846-s3-b8-t5-r90-freeze",
+      "backend": "canvas",
+      "objectMeanError": 0.3515589770583849,
+      "wholeMeanError": 0.017226080800972734,
+      "passed": true
+    },
+    {
+      "key": "m846-s3-b8-t5-r90-freeze",
+      "backend": "webgl",
+      "objectMeanError": 0.3449128174759837,
+      "wholeMeanError": 0.016921573215060767,
+      "passed": true
+    },
+    {
+      "key": "m846-s3-b8-t5-r90-golden",
+      "backend": "canvas",
+      "objectMeanError": 0.18522700355309907,
+      "wholeMeanError": 0.010061475965711804,
+      "passed": true
+    },
+    {
+      "key": "m846-s3-b8-t5-r90-golden",
+      "backend": "webgl",
+      "objectMeanError": 0.18085504671667324,
+      "wholeMeanError": 0.009862677879582822,
+      "passed": true
+    },
+    {
+      "key": "m846-s3-b8-t5-r135-none",
+      "backend": "canvas",
+      "objectMeanError": 0.19175061893025408,
+      "wholeMeanError": 0.010166078455307904,
+      "passed": true
+    },
+    {
+      "key": "m846-s3-b8-t5-r135-none",
+      "backend": "webgl",
+      "objectMeanError": 0.19174663831584626,
+      "wholeMeanError": 0.010165898940142463,
+      "passed": true
+    },
+    {
+      "key": "m846-s3-b8-t5-r135-freeze",
+      "backend": "canvas",
+      "objectMeanError": 0.3982786054138567,
+      "wholeMeanError": 0.02013029709360958,
+      "passed": true
+    },
+    {
+      "key": "m846-s3-b8-t5-r135-freeze",
+      "backend": "webgl",
+      "objectMeanError": 0.39274544081434526,
+      "wholeMeanError": 0.01986612556806577,
+      "passed": true
+    },
+    {
+      "key": "m846-s3-b8-t5-r135-golden",
+      "backend": "canvas",
+      "objectMeanError": 0.23186227516439384,
+      "wholeMeanError": 0.013086326449525123,
+      "passed": true
+    },
+    {
+      "key": "m846-s3-b8-t5-r135-golden",
+      "backend": "webgl",
+      "objectMeanError": 0.22738729056163154,
+      "wholeMeanError": 0.01287434397180096,
+      "passed": true
+    },
+    {
+      "key": "m846-s3-b8-t5-r180-none",
+      "backend": "canvas",
+      "objectMeanError": 0.12266756863408307,
+      "wholeMeanError": 0.006351785098805146,
+      "passed": true
+    },
+    {
+      "key": "m846-s3-b8-t5-r180-none",
+      "backend": "webgl",
+      "objectMeanError": 0.12266756863408307,
+      "wholeMeanError": 0.006351785098805146,
+      "passed": true
+    },
+    {
+      "key": "m846-s3-b8-t5-r180-freeze",
+      "backend": "canvas",
+      "objectMeanError": 0.34879522134125646,
+      "wholeMeanError": 0.017135016746770322,
+      "passed": true
+    },
+    {
+      "key": "m846-s3-b8-t5-r180-freeze",
+      "backend": "webgl",
+      "objectMeanError": 0.342261263262845,
+      "wholeMeanError": 0.016839599609375,
+      "passed": true
+    },
+    {
+      "key": "m846-s3-b8-t5-r180-golden",
+      "backend": "canvas",
+      "objectMeanError": 0.18181994033308682,
+      "wholeMeanError": 0.010114078895718442,
+      "passed": true
+    },
+    {
+      "key": "m846-s3-b8-t5-r180-golden",
+      "backend": "webgl",
+      "objectMeanError": 0.17742262810755963,
+      "wholeMeanError": 0.009915704664841195,
+      "passed": true
+    },
+    {
+      "key": "m846-s3-b8-t5-r225-none",
+      "backend": "canvas",
+      "objectMeanError": 0.19507993925318093,
+      "wholeMeanError": 0.010018601760365604,
+      "passed": true
+    },
+    {
+      "key": "m846-s3-b8-t5-r225-none",
+      "backend": "webgl",
+      "objectMeanError": 0.19508101823753296,
+      "wholeMeanError": 0.010018651625689335,
+      "passed": true
+    },
+    {
+      "key": "m846-s3-b8-t5-r225-freeze",
+      "backend": "canvas",
+      "objectMeanError": 0.3970829658042884,
+      "wholeMeanError": 0.019809209287556168,
+      "passed": true
+    },
+    {
+      "key": "m846-s3-b8-t5-r225-freeze",
+      "backend": "webgl",
+      "objectMeanError": 0.392102589832191,
+      "wholeMeanError": 0.019570139965979883,
+      "passed": true
+    },
+    {
+      "key": "m846-s3-b8-t5-r225-golden",
+      "backend": "canvas",
+      "objectMeanError": 0.24252838403211052,
+      "wholeMeanError": 0.013006063224443422,
+      "passed": true
+    },
+    {
+      "key": "m846-s3-b8-t5-r225-golden",
+      "backend": "webgl",
+      "objectMeanError": 0.23719723024716838,
+      "wholeMeanError": 0.012753325817631741,
+      "passed": true
+    },
+    {
+      "key": "m846-s3-b8-t5-r270-none",
+      "backend": "canvas",
+      "objectMeanError": 0.1228530823072521,
+      "wholeMeanError": 0.006272813385608148,
+      "passed": true
+    },
+    {
+      "key": "m846-s3-b8-t5-r270-none",
+      "backend": "webgl",
+      "objectMeanError": 0.1228530823072521,
+      "wholeMeanError": 0.006272813385608148,
+      "passed": true
+    },
+    {
+      "key": "m846-s3-b8-t5-r270-freeze",
+      "backend": "canvas",
+      "objectMeanError": 0.35264134220315574,
+      "wholeMeanError": 0.01718308691884957,
+      "passed": true
+    },
+    {
+      "key": "m846-s3-b8-t5-r270-freeze",
+      "backend": "webgl",
+      "objectMeanError": 0.3465012196555091,
+      "wholeMeanError": 0.016902469809538398,
+      "passed": true
+    },
+    {
+      "key": "m846-s3-b8-t5-r270-golden",
+      "backend": "canvas",
+      "objectMeanError": 0.18774413703194825,
+      "wholeMeanError": 0.010125203849443423,
+      "passed": true
+    },
+    {
+      "key": "m846-s3-b8-t5-r270-golden",
+      "backend": "webgl",
+      "objectMeanError": 0.18241697171783072,
+      "wholeMeanError": 0.00988333708320568,
+      "passed": true
+    },
+    {
+      "key": "m846-s3-b8-t5-r315-none",
+      "backend": "canvas",
+      "objectMeanError": 0.19739676800586267,
+      "wholeMeanError": 0.010048914890663297,
+      "passed": true
+    },
+    {
+      "key": "m846-s3-b8-t5-r315-none",
+      "backend": "webgl",
+      "objectMeanError": 0.19732756774892776,
+      "wholeMeanError": 0.010045788334865196,
+      "passed": true
+    },
+    {
+      "key": "m846-s3-b8-t5-r315-freeze",
+      "backend": "canvas",
+      "objectMeanError": 0.40003609008615265,
+      "wholeMeanError": 0.019719117607166565,
+      "passed": true
+    },
+    {
+      "key": "m846-s3-b8-t5-r315-freeze",
+      "backend": "webgl",
+      "objectMeanError": 0.39530299117282847,
+      "wholeMeanError": 0.01950245277554381,
+      "passed": true
+    },
+    {
+      "key": "m846-s3-b8-t5-r315-golden",
+      "backend": "canvas",
+      "objectMeanError": 0.23611646392205424,
+      "wholeMeanError": 0.012784945419411253,
+      "passed": true
+    },
+    {
+      "key": "m846-s3-b8-t5-r315-golden",
+      "backend": "webgl",
+      "objectMeanError": 0.23185970999905084,
+      "wholeMeanError": 0.012596050586575777,
+      "passed": true
+    },
+    {
+      "key": "m847-s0-b1-t0-r0-none",
+      "backend": "canvas",
+      "objectMeanError": 3.3851399603721584,
+      "wholeMeanError": 0.10692344117008783,
+      "passed": true
+    },
+    {
+      "key": "m847-s0-b1-t0-r0-none",
+      "backend": "webgl",
+      "objectMeanError": 3.385630697705001,
+      "wholeMeanError": 0.10693869995915033,
+      "passed": true
+    },
+    {
+      "key": "m847-s0-b1-t1-r0-none",
+      "backend": "canvas",
+      "objectMeanError": 3.3757962609416086,
+      "wholeMeanError": 0.10689529718137254,
+      "passed": true
+    },
+    {
+      "key": "m847-s0-b1-t1-r0-none",
+      "backend": "webgl",
+      "objectMeanError": 3.3762861568387303,
+      "wholeMeanError": 0.10691055597043504,
+      "passed": true
+    },
+    {
+      "key": "m847-s0-b1-t2-r0-none",
+      "backend": "canvas",
+      "objectMeanError": 3.416070479555145,
+      "wholeMeanError": 0.10867648654513888,
+      "passed": true
+    },
+    {
+      "key": "m847-s0-b1-t2-r0-none",
+      "backend": "webgl",
+      "objectMeanError": 3.4172551250578658,
+      "wholeMeanError": 0.10871355642680251,
+      "passed": true
+    },
+    {
+      "key": "m847-s0-b1-t3-r0-none",
+      "backend": "canvas",
+      "objectMeanError": 3.3959071817511823,
+      "wholeMeanError": 0.1082435508179509,
+      "passed": true
+    },
+    {
+      "key": "m847-s0-b1-t3-r0-none",
+      "backend": "webgl",
+      "objectMeanError": 3.3970892334552114,
+      "wholeMeanError": 0.10828062069961449,
+      "passed": true
+    },
+    {
+      "key": "m847-s0-b1-t4-r0-none",
+      "backend": "canvas",
+      "objectMeanError": 3.4796999892853315,
+      "wholeMeanError": 0.11108747993419373,
+      "passed": true
+    },
+    {
+      "key": "m847-s0-b1-t4-r0-none",
+      "backend": "webgl",
+      "objectMeanError": 3.4801857209186045,
+      "wholeMeanError": 0.11110401028901144,
+      "passed": true
+    },
+    {
+      "key": "m847-s0-b1-t5-r0-none",
+      "backend": "canvas",
+      "objectMeanError": 3.5200507442946405,
+      "wholeMeanError": 0.11231531878702002,
+      "passed": true
+    },
+    {
+      "key": "m847-s0-b1-t5-r0-none",
+      "backend": "webgl",
+      "objectMeanError": 3.52053659392418,
+      "wholeMeanError": 0.11233184914183773,
+      "passed": true
+    },
+    {
+      "key": "m847-s0-b1-t6-r0-none",
+      "backend": "canvas",
+      "objectMeanError": 3.480328869759286,
+      "wholeMeanError": 0.11053177079344108,
+      "passed": true
+    },
+    {
+      "key": "m847-s0-b1-t6-r0-none",
+      "backend": "webgl",
+      "objectMeanError": 3.481227482863064,
+      "wholeMeanError": 0.11055987987642973,
+      "passed": true
+    },
+    {
+      "key": "m847-s0-b1-t7-r0-none",
+      "backend": "canvas",
+      "objectMeanError": 3.5245353668459676,
+      "wholeMeanError": 0.11135756548713234,
+      "passed": true
+    },
+    {
+      "key": "m847-s0-b1-t7-r0-none",
+      "backend": "webgl",
+      "objectMeanError": 3.5254373900374203,
+      "wholeMeanError": 0.11138567457012101,
+      "passed": true
+    },
+    {
+      "key": "m847-s0-b1-t8-r0-none",
+      "backend": "canvas",
+      "objectMeanError": 3.5888329078452292,
+      "wholeMeanError": 0.11276148877112695,
+      "passed": true
+    },
+    {
+      "key": "m847-s0-b1-t8-r0-none",
+      "backend": "webgl",
+      "objectMeanError": 3.5897062442993444,
+      "wholeMeanError": 0.11278856065538194,
+      "passed": true
+    },
+    {
+      "key": "m847-s0-b1-t9-r0-none",
+      "backend": "canvas",
+      "objectMeanError": 3.587201991907875,
+      "wholeMeanError": 0.11230600394454655,
+      "passed": true
+    },
+    {
+      "key": "m847-s0-b1-t9-r0-none",
+      "backend": "webgl",
+      "objectMeanError": 3.5880797571553873,
+      "wholeMeanError": 0.11233307582880157,
+      "passed": true
+    },
+    {
+      "key": "m847-s0-b1-t10-r0-none",
+      "backend": "canvas",
+      "objectMeanError": 3.6386182762960257,
+      "wholeMeanError": 0.11335072735555811,
+      "passed": true
+    },
+    {
+      "key": "m847-s0-b1-t10-r0-none",
+      "backend": "webgl",
+      "objectMeanError": 3.639612065115901,
+      "wholeMeanError": 0.11338124493368311,
+      "passed": true
+    },
+    {
+      "key": "m847-s0-b1-t11-r0-none",
+      "backend": "canvas",
+      "objectMeanError": 3.6376335462295972,
+      "wholeMeanError": 0.11335286657794628,
+      "passed": true
+    },
+    {
+      "key": "m847-s0-b1-t11-r0-none",
+      "backend": "webgl",
+      "objectMeanError": 3.638625117870648,
+      "wholeMeanError": 0.11338338415607128,
+      "passed": true
+    },
+    {
+      "key": "m847-s0-b1-t12-r0-none",
+      "backend": "canvas",
+      "objectMeanError": 3.708047238879862,
+      "wholeMeanError": 0.11554871602775225,
+      "passed": true
+    },
+    {
+      "key": "m847-s0-b1-t12-r0-none",
+      "backend": "webgl",
+      "objectMeanError": 3.708935700296883,
+      "wholeMeanError": 0.11557607713088491,
+      "passed": true
+    },
+    {
+      "key": "m847-s0-b1-t13-r0-none",
+      "backend": "canvas",
+      "objectMeanError": 3.727626425797104,
+      "wholeMeanError": 0.11651761921402676,
+      "passed": true
+    },
+    {
+      "key": "m847-s0-b1-t13-r0-none",
+      "backend": "webgl",
+      "objectMeanError": 3.728513678273552,
+      "wholeMeanError": 0.11654498031715943,
+      "passed": true
+    },
+    {
+      "key": "m847-s0-b1-t14-r0-none",
+      "backend": "canvas",
+      "objectMeanError": 3.671566817050592,
+      "wholeMeanError": 0.1154989404616013,
+      "passed": true
+    },
+    {
+      "key": "m847-s0-b1-t14-r0-none",
+      "backend": "webgl",
+      "objectMeanError": 3.672592710603877,
+      "wholeMeanError": 0.1155307296054815,
+      "passed": true
+    },
+    {
+      "key": "m847-s0-b1-t15-r0-none",
+      "backend": "canvas",
+      "objectMeanError": 3.659719933837581,
+      "wholeMeanError": 0.11532037772384345,
+      "passed": true
+    },
+    {
+      "key": "m847-s0-b1-t15-r0-none",
+      "backend": "webgl",
+      "objectMeanError": 3.660743684861332,
+      "wholeMeanError": 0.11535216686772365,
+      "passed": true
+    },
+    {
+      "key": "m847-s0-b1-t16-r0-none",
+      "backend": "canvas",
+      "objectMeanError": 3.553099352008613,
+      "wholeMeanError": 0.11241139430625764,
+      "passed": true
+    },
+    {
+      "key": "m847-s0-b1-t16-r0-none",
+      "backend": "webgl",
+      "objectMeanError": 3.5535892479057347,
+      "wholeMeanError": 0.11242665309532014,
+      "passed": true
+    },
+    {
+      "key": "m847-s0-b1-t17-r0-none",
+      "backend": "canvas",
+      "objectMeanError": 3.5124738239003643,
+      "wholeMeanError": 0.11158291187161713,
+      "passed": true
+    },
+    {
+      "key": "m847-s0-b1-t17-r0-none",
+      "backend": "webgl",
+      "objectMeanError": 3.5129620455529946,
+      "wholeMeanError": 0.11159817066067963,
+      "passed": true
+    },
+    {
+      "key": "m847-s0-b1-t18-r0-none",
+      "backend": "canvas",
+      "objectMeanError": 3.494094111286039,
+      "wholeMeanError": 0.11131287119746987,
+      "passed": true
+    },
+    {
+      "key": "m847-s0-b1-t18-r0-none",
+      "backend": "webgl",
+      "objectMeanError": 3.4952763067919785,
+      "wholeMeanError": 0.11134994107913347,
+      "passed": true
+    },
+    {
+      "key": "m847-s0-b1-t19-r0-none",
+      "backend": "canvas",
+      "objectMeanError": 3.4686924449656673,
+      "wholeMeanError": 0.11063941008125255,
+      "passed": true
+    },
+    {
+      "key": "m847-s0-b1-t19-r0-none",
+      "backend": "webgl",
+      "objectMeanError": 3.4698737781845863,
+      "wholeMeanError": 0.11067647996291614,
+      "passed": true
+    },
+    {
+      "key": "m847-s0-b1-t20-r0-none",
+      "backend": "canvas",
+      "objectMeanError": 3.5481540235141678,
+      "wholeMeanError": 0.11320561926349315,
+      "passed": true
+    },
+    {
+      "key": "m847-s0-b1-t20-r0-none",
+      "backend": "webgl",
+      "objectMeanError": 3.5486399321633417,
+      "wholeMeanError": 0.11322214961831086,
+      "passed": true
+    },
+    {
+      "key": "m847-s0-b1-t21-r0-none",
+      "backend": "canvas",
+      "objectMeanError": 3.5793551951986378,
+      "wholeMeanError": 0.11376468932706546,
+      "passed": true
+    },
+    {
+      "key": "m847-s0-b1-t21-r0-none",
+      "backend": "webgl",
+      "objectMeanError": 3.579842465268074,
+      "wholeMeanError": 0.11378121968188316,
+      "passed": true
+    },
+    {
+      "key": "m847-s0-b1-t22-r0-none",
+      "backend": "canvas",
+      "objectMeanError": 3.5112748098382456,
+      "wholeMeanError": 0.11098908567740247,
+      "passed": true
+    },
+    {
+      "key": "m847-s0-b1-t22-r0-none",
+      "backend": "webgl",
+      "objectMeanError": 3.5121768330296983,
+      "wholeMeanError": 0.11101719476039114,
+      "passed": true
+    },
+    {
+      "key": "m847-s0-b1-t23-r0-none",
+      "backend": "canvas",
+      "objectMeanError": 3.5216028411856266,
+      "wholeMeanError": 0.11086418800104679,
+      "passed": true
+    },
+    {
+      "key": "m847-s0-b1-t23-r0-none",
+      "backend": "webgl",
+      "objectMeanError": 3.5225083004447786,
+      "wholeMeanError": 0.11089229708403543,
+      "passed": true
+    },
+    {
+      "key": "m847-s0-b1-t24-r0-none",
+      "backend": "canvas",
+      "objectMeanError": 3.5609957922562967,
+      "wholeMeanError": 0.11155668271133323,
+      "passed": true
+    },
+    {
+      "key": "m847-s0-b1-t24-r0-none",
+      "backend": "webgl",
+      "objectMeanError": 3.5618735575038096,
+      "wholeMeanError": 0.11158375459558822,
+      "passed": true
+    },
+    {
+      "key": "m847-s0-b1-t25-r0-none",
+      "backend": "canvas",
+      "objectMeanError": 3.578283436240262,
+      "wholeMeanError": 0.11169524847292434,
+      "passed": true
+    },
+    {
+      "key": "m847-s0-b1-t25-r0-none",
+      "backend": "webgl",
+      "objectMeanError": 3.5791635964816284,
+      "wholeMeanError": 0.11172232035717933,
+      "passed": true
+    },
+    {
+      "key": "m847-s0-b1-t26-r0-none",
+      "backend": "canvas",
+      "objectMeanError": 3.644483815671369,
+      "wholeMeanError": 0.11356369716669219,
+      "passed": true
+    },
+    {
+      "key": "m847-s0-b1-t26-r0-none",
+      "backend": "webgl",
+      "objectMeanError": 3.64547538731242,
+      "wholeMeanError": 0.11359421474481719,
+      "passed": true
+    },
+    {
+      "key": "m847-s0-b1-t27-r0-none",
+      "backend": "canvas",
+      "objectMeanError": 3.6527644680055733,
+      "wholeMeanError": 0.11390531951305914,
+      "passed": true
+    },
+    {
+      "key": "m847-s0-b1-t27-r0-none",
+      "backend": "webgl",
+      "objectMeanError": 3.6537548121501637,
+      "wholeMeanError": 0.11393583709118414,
+      "passed": true
+    },
+    {
+      "key": "m847-s0-b1-t28-r0-none",
+      "backend": "canvas",
+      "objectMeanError": 3.7205547632214686,
+      "wholeMeanError": 0.11629954319374236,
+      "passed": true
+    },
+    {
+      "key": "m847-s0-b1-t28-r0-none",
+      "backend": "webgl",
+      "objectMeanError": 3.7214420156979164,
+      "wholeMeanError": 0.11632690429687502,
+      "passed": true
+    },
+    {
+      "key": "m847-s0-b1-t29-r0-none",
+      "backend": "canvas",
+      "objectMeanError": 3.7450727460485473,
+      "wholeMeanError": 0.11766586802364176,
+      "passed": true
+    },
+    {
+      "key": "m847-s0-b1-t29-r0-none",
+      "backend": "webgl",
+      "objectMeanError": 3.7459567180746265,
+      "wholeMeanError": 0.11769322912677442,
+      "passed": true
+    },
+    {
+      "key": "m847-s0-b1-t30-r0-none",
+      "backend": "canvas",
+      "objectMeanError": 3.678000192706075,
+      "wholeMeanError": 0.11588800966350081,
+      "passed": true
+    },
+    {
+      "key": "m847-s0-b1-t30-r0-none",
+      "backend": "webgl",
+      "objectMeanError": 3.6790239437298258,
+      "wholeMeanError": 0.11591979880738101,
+      "passed": true
+    },
+    {
+      "key": "m847-s0-b1-t31-r0-none",
+      "backend": "canvas",
+      "objectMeanError": 3.682816725741887,
+      "wholeMeanError": 0.11631754956214257,
+      "passed": true
+    },
+    {
+      "key": "m847-s0-b1-t31-r0-none",
+      "backend": "webgl",
+      "objectMeanError": 3.683838719037611,
+      "wholeMeanError": 0.11634933870602278,
+      "passed": true
+    },
+    {
+      "key": "m847-s0-b1-t32-r0-none",
+      "backend": "canvas",
+      "objectMeanError": 3.584077432592305,
+      "wholeMeanError": 0.11382079778933056,
+      "passed": true
+    },
+    {
+      "key": "m847-s0-b1-t32-r0-none",
+      "backend": "webgl",
+      "objectMeanError": 3.584565654244935,
+      "wholeMeanError": 0.11383605657839306,
+      "passed": true
+    },
+    {
+      "key": "m847-s0-b1-t33-r0-none",
+      "backend": "canvas",
+      "objectMeanError": 3.5407921154657562,
+      "wholeMeanError": 0.11266768711065156,
+      "passed": true
+    },
+    {
+      "key": "m847-s0-b1-t33-r0-none",
+      "backend": "webgl",
+      "objectMeanError": 3.5412793261843922,
+      "wholeMeanError": 0.11268294589971406,
+      "passed": true
+    },
+    {
+      "key": "m847-s0-b1-t34-r0-none",
+      "backend": "canvas",
+      "objectMeanError": 3.5907613195209196,
+      "wholeMeanError": 0.11446989470837161,
+      "passed": true
+    },
+    {
+      "key": "m847-s0-b1-t34-r0-none",
+      "backend": "webgl",
+      "objectMeanError": 3.5919426527398386,
+      "wholeMeanError": 0.11450696459003522,
+      "passed": true
+    },
+    {
+      "key": "m847-s0-b1-t35-r0-none",
+      "backend": "canvas",
+      "objectMeanError": 3.6168828226900636,
+      "wholeMeanError": 0.1152539920183568,
+      "passed": true
+    },
+    {
+      "key": "m847-s0-b1-t35-r0-none",
+      "backend": "webgl",
+      "objectMeanError": 3.618064586895198,
+      "wholeMeanError": 0.11529106190002043,
+      "passed": true
+    },
+    {
+      "key": "m847-s0-b1-t36-r0-none",
+      "backend": "canvas",
+      "objectMeanError": 3.735389262701466,
+      "wholeMeanError": 0.11865087272294987,
+      "passed": true
+    },
+    {
+      "key": "m847-s0-b1-t36-r0-none",
+      "backend": "webgl",
+      "objectMeanError": 3.7358765327709023,
+      "wholeMeanError": 0.11866740307776757,
+      "passed": true
+    },
+    {
+      "key": "m847-s0-b1-t37-r0-none",
+      "backend": "canvas",
+      "objectMeanError": 3.774235354857685,
+      "wholeMeanError": 0.11929320291756025,
+      "passed": true
+    },
+    {
+      "key": "m847-s0-b1-t37-r0-none",
+      "backend": "webgl",
+      "objectMeanError": 3.7747244720012407,
+      "wholeMeanError": 0.11930973327237797,
+      "passed": true
+    },
+    {
+      "key": "m847-s0-b1-t38-r0-none",
+      "backend": "canvas",
+      "objectMeanError": 3.675004858992832,
+      "wholeMeanError": 0.11562640121559693,
+      "passed": true
+    },
+    {
+      "key": "m847-s0-b1-t38-r0-none",
+      "backend": "webgl",
+      "objectMeanError": 3.6759103182519834,
+      "wholeMeanError": 0.11565451029858559,
+      "passed": true
+    },
+    {
+      "key": "m847-s0-b1-t39-r0-none",
+      "backend": "canvas",
+      "objectMeanError": 3.6446672333253423,
+      "wholeMeanError": 0.11425693487030229,
+      "passed": true
+    },
+    {
+      "key": "m847-s0-b1-t39-r0-none",
+      "backend": "webgl",
+      "objectMeanError": 3.6455772774714434,
+      "wholeMeanError": 0.11428504395329096,
+      "passed": true
+    },
+    {
+      "key": "m847-s0-b1-t40-r0-none",
+      "backend": "canvas",
+      "objectMeanError": 3.653186548090649,
+      "wholeMeanError": 0.11399911120046978,
+      "passed": true
+    },
+    {
+      "key": "m847-s0-b1-t40-r0-none",
+      "backend": "webgl",
+      "objectMeanError": 3.6540667083320164,
+      "wholeMeanError": 0.11402618308472479,
+      "passed": true
+    },
+    {
+      "key": "m847-s0-b1-t41-r0-none",
+      "backend": "canvas",
+      "objectMeanError": 3.6144031873360656,
+      "wholeMeanError": 0.1128167495228886,
+      "passed": true
+    },
+    {
+      "key": "m847-s0-b1-t41-r0-none",
+      "backend": "webgl",
+      "objectMeanError": 3.615281387067057,
+      "wholeMeanError": 0.1128438214071436,
+      "passed": true
+    },
+    {
+      "key": "m847-s0-b1-t42-r0-none",
+      "backend": "canvas",
+      "objectMeanError": 3.6182644057045117,
+      "wholeMeanError": 0.11284219579758988,
+      "passed": true
+    },
+    {
+      "key": "m847-s0-b1-t42-r0-none",
+      "backend": "webgl",
+      "objectMeanError": 3.6192547498491017,
+      "wholeMeanError": 0.11287271337571488,
+      "passed": true
+    },
+    {
+      "key": "m847-s0-b1-t43-r0-none",
+      "backend": "canvas",
+      "objectMeanError": 3.5765203613072543,
+      "wholeMeanError": 0.11191544875599979,
+      "passed": true
+    },
+    {
+      "key": "m847-s0-b1-t43-r0-none",
+      "backend": "webgl",
+      "objectMeanError": 3.577509358711136,
+      "wholeMeanError": 0.11194596633412479,
+      "passed": true
+    },
+    {
+      "key": "m847-s0-b1-t44-r0-none",
+      "backend": "canvas",
+      "objectMeanError": 3.6059753093579885,
+      "wholeMeanError": 0.11336046106675092,
+      "passed": true
+    },
+    {
+      "key": "m847-s0-b1-t44-r0-none",
+      "backend": "webgl",
+      "objectMeanError": 3.6068592813840676,
+      "wholeMeanError": 0.11338782216988359,
+      "passed": true
+    },
+    {
+      "key": "m847-s0-b1-t45-r0-none",
+      "backend": "canvas",
+      "objectMeanError": 3.5668546826757592,
+      "wholeMeanError": 0.11233209348192402,
+      "passed": true
+    },
+    {
+      "key": "m847-s0-b1-t45-r0-none",
+      "backend": "webgl",
+      "objectMeanError": 3.5677368065251764,
+      "wholeMeanError": 0.1123594545850567,
+      "passed": true
+    },
+    {
+      "key": "m847-s0-b1-t46-r0-none",
+      "backend": "canvas",
+      "objectMeanError": 3.461840453620742,
+      "wholeMeanError": 0.10944407344643586,
+      "passed": true
+    },
+    {
+      "key": "m847-s0-b1-t46-r0-none",
+      "backend": "webgl",
+      "objectMeanError": 3.462862446916466,
+      "wholeMeanError": 0.10947586259031607,
+      "passed": true
+    },
+    {
+      "key": "m847-s0-b1-t47-r0-none",
+      "backend": "canvas",
+      "objectMeanError": 3.434518942425826,
+      "wholeMeanError": 0.10902279124540441,
+      "passed": true
+    },
+    {
+      "key": "m847-s0-b1-t47-r0-none",
+      "backend": "webgl",
+      "objectMeanError": 3.4355374383111026,
+      "wholeMeanError": 0.10905458038928462,
+      "passed": true
+    },
+    {
+      "key": "m847-s0-b1-t48-r0-none",
+      "backend": "canvas",
+      "objectMeanError": 3.317154593871653,
+      "wholeMeanError": 0.10566365859087774,
+      "passed": true
+    },
+    {
+      "key": "m847-s0-b1-t48-r0-none",
+      "backend": "webgl",
+      "objectMeanError": 3.317641804590289,
+      "wholeMeanError": 0.10567891737994024,
+      "passed": true
+    },
+    {
+      "key": "m847-s0-b1-t49-r0-none",
+      "backend": "canvas",
+      "objectMeanError": 3.320850914205345,
+      "wholeMeanError": 0.10589909273035387,
+      "passed": true
+    },
+    {
+      "key": "m847-s0-b1-t49-r0-none",
+      "backend": "webgl",
+      "objectMeanError": 3.3213377691225796,
+      "wholeMeanError": 0.10591435151941637,
+      "passed": true
+    },
+    {
+      "key": "m847-s0-b8-t5-r0-none",
+      "backend": "canvas",
+      "objectMeanError": 3.5200507442946405,
+      "wholeMeanError": 0.11231531878702002,
+      "passed": true
+    },
+    {
+      "key": "m847-s0-b8-t5-r0-none",
+      "backend": "webgl",
+      "objectMeanError": 3.52053659392418,
+      "wholeMeanError": 0.11233184914183773,
+      "passed": true
+    },
+    {
+      "key": "m847-s0-b8-t5-r0-freeze",
+      "backend": "canvas",
+      "objectMeanError": 1.8622863988301503,
+      "wholeMeanError": 0.061038073371438406,
+      "passed": true
+    },
+    {
+      "key": "m847-s0-b8-t5-r0-freeze",
+      "backend": "webgl",
+      "objectMeanError": 1.7552592825461695,
+      "wholeMeanError": 0.05764265372083078,
+      "passed": true
+    },
+    {
+      "key": "m847-s0-b8-t5-r0-golden",
+      "backend": "canvas",
+      "objectMeanError": 2.729565775862959,
+      "wholeMeanError": 0.08853792178085428,
+      "passed": true
+    },
+    {
+      "key": "m847-s0-b8-t5-r0-golden",
+      "backend": "webgl",
+      "objectMeanError": 2.643759968054593,
+      "wholeMeanError": 0.08599519417955985,
+      "passed": true
+    },
+    {
+      "key": "m847-s0-b8-t5-r45-none",
+      "backend": "canvas",
+      "objectMeanError": 4.673054262278828,
+      "wholeMeanError": 0.15442640017839818,
+      "passed": true
+    },
+    {
+      "key": "m847-s0-b8-t5-r45-none",
+      "backend": "webgl",
+      "objectMeanError": 4.673364494961025,
+      "wholeMeanError": 0.15442923252878626,
+      "passed": true
+    },
+    {
+      "key": "m847-s0-b8-t5-r45-freeze",
+      "backend": "canvas",
+      "objectMeanError": 2.9074581135915887,
+      "wholeMeanError": 0.0978091919344235,
+      "passed": true
+    },
+    {
+      "key": "m847-s0-b8-t5-r45-freeze",
+      "backend": "webgl",
+      "objectMeanError": 2.891379513113019,
+      "wholeMeanError": 0.09720366733526094,
+      "passed": true
+    },
+    {
+      "key": "m847-s0-b8-t5-r45-golden",
+      "backend": "canvas",
+      "objectMeanError": 3.6671071109850506,
+      "wholeMeanError": 0.12318141662996579,
+      "passed": true
+    },
+    {
+      "key": "m847-s0-b8-t5-r45-golden",
+      "backend": "webgl",
+      "objectMeanError": 3.6596639863362337,
+      "wholeMeanError": 0.12279163934046927,
+      "passed": true
+    },
+    {
+      "key": "m847-s0-b8-t5-r90-none",
+      "backend": "canvas",
+      "objectMeanError": 3.3577115941045914,
+      "wholeMeanError": 0.1164849773731107,
+      "passed": true
+    },
+    {
+      "key": "m847-s0-b8-t5-r90-none",
+      "backend": "webgl",
+      "objectMeanError": 3.3578603870220483,
+      "wholeMeanError": 0.11649133520188674,
+      "passed": true
+    },
+    {
+      "key": "m847-s0-b8-t5-r90-freeze",
+      "backend": "canvas",
+      "objectMeanError": 1.773178180248032,
+      "wholeMeanError": 0.063159553677428,
+      "passed": true
+    },
+    {
+      "key": "m847-s0-b8-t5-r90-freeze",
+      "backend": "webgl",
+      "objectMeanError": 1.7468807825923955,
+      "wholeMeanError": 0.06222349179336448,
+      "passed": true
+    },
+    {
+      "key": "m847-s0-b8-t5-r90-golden",
+      "backend": "canvas",
+      "objectMeanError": 2.5894483940211503,
+      "wholeMeanError": 0.09145003674077053,
+      "passed": true
+    },
+    {
+      "key": "m847-s0-b8-t5-r90-golden",
+      "backend": "webgl",
+      "objectMeanError": 2.580581940770207,
+      "wholeMeanError": 0.09113552617091758,
+      "passed": true
+    },
+    {
+      "key": "m847-s0-b8-t5-r135-none",
+      "backend": "canvas",
+      "objectMeanError": 3.262554113009051,
+      "wholeMeanError": 0.1196261187784033,
+      "passed": true
+    },
+    {
+      "key": "m847-s0-b8-t5-r135-none",
+      "backend": "webgl",
+      "objectMeanError": 3.268670958575305,
+      "wholeMeanError": 0.1198438008626302,
+      "passed": true
+    },
+    {
+      "key": "m847-s0-b8-t5-r135-freeze",
+      "backend": "canvas",
+      "objectMeanError": 1.8454571310482035,
+      "wholeMeanError": 0.07012700099571079,
+      "passed": true
+    },
+    {
+      "key": "m847-s0-b8-t5-r135-freeze",
+      "backend": "webgl",
+      "objectMeanError": 1.8343097324674777,
+      "wholeMeanError": 0.06966265510110294,
+      "passed": true
+    },
+    {
+      "key": "m847-s0-b8-t5-r135-golden",
+      "backend": "canvas",
+      "objectMeanError": 2.594852363238972,
+      "wholeMeanError": 0.0974215837865094,
+      "passed": true
+    },
+    {
+      "key": "m847-s0-b8-t5-r135-golden",
+      "backend": "webgl",
+      "objectMeanError": 2.599297228001597,
+      "wholeMeanError": 0.09750574647990706,
+      "passed": true
+    },
+    {
+      "key": "m847-s0-b8-t5-r180-none",
+      "backend": "canvas",
+      "objectMeanError": 3.113307539658117,
+      "wholeMeanError": 0.11550855948254952,
+      "passed": true
+    },
+    {
+      "key": "m847-s0-b8-t5-r180-none",
+      "backend": "webgl",
+      "objectMeanError": 3.113447038855997,
+      "wholeMeanError": 0.11551491731132557,
+      "passed": true
+    },
+    {
+      "key": "m847-s0-b8-t5-r180-freeze",
+      "backend": "canvas",
+      "objectMeanError": 1.6933471191364176,
+      "wholeMeanError": 0.06452248766531352,
+      "passed": true
+    },
+    {
+      "key": "m847-s0-b8-t5-r180-freeze",
+      "backend": "webgl",
+      "objectMeanError": 1.6593552675307408,
+      "wholeMeanError": 0.06324753106809129,
+      "passed": true
+    },
+    {
+      "key": "m847-s0-b8-t5-r180-golden",
+      "backend": "canvas",
+      "objectMeanError": 2.4267775548525887,
+      "wholeMeanError": 0.09176703559027778,
+      "passed": true
+    },
+    {
+      "key": "m847-s0-b8-t5-r180-golden",
+      "backend": "webgl",
+      "objectMeanError": 2.4131694080994333,
+      "wholeMeanError": 0.09127044677734375,
+      "passed": true
+    },
+    {
+      "key": "m847-s0-b8-t5-r225-none",
+      "backend": "canvas",
+      "objectMeanError": 3.0489826015300525,
+      "wholeMeanError": 0.11289412554572609,
+      "passed": true
+    },
+    {
+      "key": "m847-s0-b8-t5-r225-none",
+      "backend": "webgl",
+      "objectMeanError": 3.0523009259832468,
+      "wholeMeanError": 0.11301344827888837,
+      "passed": true
+    },
+    {
+      "key": "m847-s0-b8-t5-r225-freeze",
+      "backend": "canvas",
+      "objectMeanError": 1.6733648093349456,
+      "wholeMeanError": 0.06381982541551777,
+      "passed": true
+    },
+    {
+      "key": "m847-s0-b8-t5-r225-freeze",
+      "backend": "webgl",
+      "objectMeanError": 1.6640886060450981,
+      "wholeMeanError": 0.06341409122242647,
+      "passed": true
+    },
+    {
+      "key": "m847-s0-b8-t5-r225-golden",
+      "backend": "canvas",
+      "objectMeanError": 2.4153660116961966,
+      "wholeMeanError": 0.09119754866057751,
+      "passed": true
+    },
+    {
+      "key": "m847-s0-b8-t5-r225-golden",
+      "backend": "webgl",
+      "objectMeanError": 2.4169377482277556,
+      "wholeMeanError": 0.09120211632423152,
+      "passed": true
+    },
+    {
+      "key": "m847-s0-b8-t5-r270-none",
+      "backend": "canvas",
+      "objectMeanError": 3.281163586881781,
+      "wholeMeanError": 0.11460935305925755,
+      "passed": true
+    },
+    {
+      "key": "m847-s0-b8-t5-r270-none",
+      "backend": "webgl",
+      "objectMeanError": 3.2812374148625856,
+      "wholeMeanError": 0.11461316775652318,
+      "passed": true
+    },
+    {
+      "key": "m847-s0-b8-t5-r270-freeze",
+      "backend": "canvas",
+      "objectMeanError": 1.6739540674150797,
+      "wholeMeanError": 0.05991716571882658,
+      "passed": true
+    },
+    {
+      "key": "m847-s0-b8-t5-r270-freeze",
+      "backend": "webgl",
+      "objectMeanError": 1.6501351341570218,
+      "wholeMeanError": 0.05907099605385774,
+      "passed": true
+    },
+    {
+      "key": "m847-s0-b8-t5-r270-golden",
+      "backend": "canvas",
+      "objectMeanError": 2.5110287422462525,
+      "wholeMeanError": 0.08918834511750666,
+      "passed": true
+    },
+    {
+      "key": "m847-s0-b8-t5-r270-golden",
+      "backend": "webgl",
+      "objectMeanError": 2.5034065098907776,
+      "wholeMeanError": 0.0889211268206827,
+      "passed": true
+    },
+    {
+      "key": "m847-s0-b8-t5-r315-none",
+      "backend": "canvas",
+      "objectMeanError": 3.7322867904776467,
+      "wholeMeanError": 0.1250252368403416,
+      "passed": true
+    },
+    {
+      "key": "m847-s0-b8-t5-r315-none",
+      "backend": "webgl",
+      "objectMeanError": 3.7319289148166153,
+      "wholeMeanError": 0.12499172734279258,
+      "passed": true
+    },
+    {
+      "key": "m847-s0-b8-t5-r315-freeze",
+      "backend": "canvas",
+      "objectMeanError": 2.1040214603670204,
+      "wholeMeanError": 0.07267657011942147,
+      "passed": true
+    },
+    {
+      "key": "m847-s0-b8-t5-r315-freeze",
+      "backend": "webgl",
+      "objectMeanError": 2.087584590348769,
+      "wholeMeanError": 0.07199760885799632,
+      "passed": true
+    },
+    {
+      "key": "m847-s0-b8-t5-r315-golden",
+      "backend": "canvas",
+      "objectMeanError": 2.8981720496369894,
+      "wholeMeanError": 0.0994610555810866,
+      "passed": true
+    },
+    {
+      "key": "m847-s0-b8-t5-r315-golden",
+      "backend": "webgl",
+      "objectMeanError": 2.8902753527593474,
+      "wholeMeanError": 0.09894176807278902,
+      "passed": true
+    },
+    {
+      "key": "m847-s0-b2-t11-r0-none",
+      "backend": "canvas",
+      "objectMeanError": 3.6376335462295972,
+      "wholeMeanError": 0.11335286657794628,
+      "passed": true
+    },
+    {
+      "key": "m847-s0-b2-t11-r0-none",
+      "backend": "webgl",
+      "objectMeanError": 3.638625117870648,
+      "wholeMeanError": 0.11338338415607128,
+      "passed": true
+    },
+    {
+      "key": "m847-s0-b3-t11-r0-none",
+      "backend": "canvas",
+      "objectMeanError": 3.6376335462295972,
+      "wholeMeanError": 0.11335286657794628,
+      "passed": true
+    },
+    {
+      "key": "m847-s0-b3-t11-r0-none",
+      "backend": "webgl",
+      "objectMeanError": 3.638625117870648,
+      "wholeMeanError": 0.11338338415607128,
+      "passed": true
+    },
+    {
+      "key": "m847-s0-b4-t11-r0-none",
+      "backend": "canvas",
+      "objectMeanError": 3.6376335462295972,
+      "wholeMeanError": 0.11335286657794628,
+      "passed": true
+    },
+    {
+      "key": "m847-s0-b4-t11-r0-none",
+      "backend": "webgl",
+      "objectMeanError": 3.638625117870648,
+      "wholeMeanError": 0.11338338415607128,
+      "passed": true
+    },
+    {
+      "key": "m847-s0-b5-t11-r0-none",
+      "backend": "canvas",
+      "objectMeanError": 3.6376335462295972,
+      "wholeMeanError": 0.11335286657794628,
+      "passed": true
+    },
+    {
+      "key": "m847-s0-b5-t11-r0-none",
+      "backend": "webgl",
+      "objectMeanError": 3.638625117870648,
+      "wholeMeanError": 0.11338338415607128,
+      "passed": true
+    },
+    {
+      "key": "m847-s0-b6-t11-r0-none",
+      "backend": "canvas",
+      "objectMeanError": 3.6376335462295972,
+      "wholeMeanError": 0.11335286657794628,
+      "passed": true
+    },
+    {
+      "key": "m847-s0-b6-t11-r0-none",
+      "backend": "webgl",
+      "objectMeanError": 3.638625117870648,
+      "wholeMeanError": 0.11338338415607128,
+      "passed": true
+    },
+    {
+      "key": "m847-s0-b7-t11-r0-none",
+      "backend": "canvas",
+      "objectMeanError": 3.6376335462295972,
+      "wholeMeanError": 0.11335286657794628,
+      "passed": true
+    },
+    {
+      "key": "m847-s0-b7-t11-r0-none",
+      "backend": "webgl",
+      "objectMeanError": 3.638625117870648,
+      "wholeMeanError": 0.11338338415607128,
+      "passed": true
+    },
+    {
+      "key": "m847-s0-b8-t11-r0-none",
+      "backend": "canvas",
+      "objectMeanError": 3.6376335462295972,
+      "wholeMeanError": 0.11335286657794628,
+      "passed": true
+    },
+    {
+      "key": "m847-s0-b8-t11-r0-none",
+      "backend": "webgl",
+      "objectMeanError": 3.638625117870648,
+      "wholeMeanError": 0.11338338415607128,
+      "passed": true
+    },
+    {
+      "key": "m847-s0-b9-t11-r0-none",
+      "backend": "canvas",
+      "objectMeanError": 3.6376335462295972,
+      "wholeMeanError": 0.11335286657794628,
+      "passed": true
+    },
+    {
+      "key": "m847-s0-b9-t11-r0-none",
+      "backend": "webgl",
+      "objectMeanError": 3.638625117870648,
+      "wholeMeanError": 0.11338338415607128,
+      "passed": true
+    },
+    {
+      "key": "m847-s0-b10-t11-r0-none",
+      "backend": "canvas",
+      "objectMeanError": 3.6376335462295972,
+      "wholeMeanError": 0.11335286657794628,
+      "passed": true
+    },
+    {
+      "key": "m847-s0-b10-t11-r0-none",
+      "backend": "webgl",
+      "objectMeanError": 3.638625117870648,
+      "wholeMeanError": 0.11338338415607128,
+      "passed": true
+    },
+    {
+      "key": "m847-s0-b11-t11-r0-none",
+      "backend": "canvas",
+      "objectMeanError": 3.6376335462295972,
+      "wholeMeanError": 0.11335286657794628,
+      "passed": true
+    },
+    {
+      "key": "m847-s0-b11-t11-r0-none",
+      "backend": "webgl",
+      "objectMeanError": 3.638625117870648,
+      "wholeMeanError": 0.11338338415607128,
+      "passed": true
+    },
+    {
+      "key": "m847-s0-b12-t11-r0-none",
+      "backend": "canvas",
+      "objectMeanError": 3.6376335462295972,
+      "wholeMeanError": 0.11335286657794628,
+      "passed": true
+    },
+    {
+      "key": "m847-s0-b12-t11-r0-none",
+      "backend": "webgl",
+      "objectMeanError": 3.638625117870648,
+      "wholeMeanError": 0.11338338415607128,
+      "passed": true
+    },
+    {
+      "key": "m847-s0-b13-t11-r0-none",
+      "backend": "canvas",
+      "objectMeanError": 3.6376335462295972,
+      "wholeMeanError": 0.11335286657794628,
+      "passed": true
+    },
+    {
+      "key": "m847-s0-b13-t11-r0-none",
+      "backend": "webgl",
+      "objectMeanError": 3.638625117870648,
+      "wholeMeanError": 0.11338338415607128,
+      "passed": true
+    },
+    {
+      "key": "m847-s0-b14-t11-r0-none",
+      "backend": "canvas",
+      "objectMeanError": 3.6376335462295972,
+      "wholeMeanError": 0.11335286657794628,
+      "passed": true
+    },
+    {
+      "key": "m847-s0-b14-t11-r0-none",
+      "backend": "webgl",
+      "objectMeanError": 3.638625117870648,
+      "wholeMeanError": 0.11338338415607128,
+      "passed": true
+    },
+    {
+      "key": "m847-s0-b15-t11-r0-none",
+      "backend": "canvas",
+      "objectMeanError": 3.6376335462295972,
+      "wholeMeanError": 0.11335286657794628,
+      "passed": true
+    },
+    {
+      "key": "m847-s0-b15-t11-r0-none",
+      "backend": "webgl",
+      "objectMeanError": 3.638625117870648,
+      "wholeMeanError": 0.11338338415607128,
+      "passed": true
+    },
+    {
+      "key": "m847-s1-b1-t0-r0-none",
+      "backend": "canvas",
+      "objectMeanError": 2.64072025969731,
+      "wholeMeanError": 0.11567297542796416,
+      "passed": true
+    },
+    {
+      "key": "m847-s1-b1-t0-r0-none",
+      "backend": "webgl",
+      "objectMeanError": 2.64072025969731,
+      "wholeMeanError": 0.11567297542796416,
+      "passed": true
+    },
+    {
+      "key": "m847-s1-b1-t1-r0-none",
+      "backend": "canvas",
+      "objectMeanError": 2.64072025969731,
+      "wholeMeanError": 0.11567297542796416,
+      "passed": true
+    },
+    {
+      "key": "m847-s1-b1-t1-r0-none",
+      "backend": "webgl",
+      "objectMeanError": 2.64072025969731,
+      "wholeMeanError": 0.11567297542796416,
+      "passed": true
+    },
+    {
+      "key": "m847-s1-b1-t2-r0-none",
+      "backend": "canvas",
+      "objectMeanError": 2.64072025969731,
+      "wholeMeanError": 0.11567297542796416,
+      "passed": true
+    },
+    {
+      "key": "m847-s1-b1-t2-r0-none",
+      "backend": "webgl",
+      "objectMeanError": 2.64072025969731,
+      "wholeMeanError": 0.11567297542796416,
+      "passed": true
+    },
+    {
+      "key": "m847-s1-b1-t3-r0-none",
+      "backend": "canvas",
+      "objectMeanError": 2.64072025969731,
+      "wholeMeanError": 0.11567297542796416,
+      "passed": true
+    },
+    {
+      "key": "m847-s1-b1-t3-r0-none",
+      "backend": "webgl",
+      "objectMeanError": 2.64072025969731,
+      "wholeMeanError": 0.11567297542796416,
+      "passed": true
+    },
+    {
+      "key": "m847-s1-b1-t4-r0-none",
+      "backend": "canvas",
+      "objectMeanError": 2.64072025969731,
+      "wholeMeanError": 0.11567297542796416,
+      "passed": true
+    },
+    {
+      "key": "m847-s1-b1-t4-r0-none",
+      "backend": "webgl",
+      "objectMeanError": 2.64072025969731,
+      "wholeMeanError": 0.11567297542796416,
+      "passed": true
+    },
+    {
+      "key": "m847-s1-b1-t5-r0-none",
+      "backend": "canvas",
+      "objectMeanError": 2.64072025969731,
+      "wholeMeanError": 0.11567297542796416,
+      "passed": true
+    },
+    {
+      "key": "m847-s1-b1-t5-r0-none",
+      "backend": "webgl",
+      "objectMeanError": 2.64072025969731,
+      "wholeMeanError": 0.11567297542796416,
+      "passed": true
+    },
+    {
+      "key": "m847-s1-b1-t6-r0-none",
+      "backend": "canvas",
+      "objectMeanError": 2.64072025969731,
+      "wholeMeanError": 0.11567297542796416,
+      "passed": true
+    },
+    {
+      "key": "m847-s1-b1-t6-r0-none",
+      "backend": "webgl",
+      "objectMeanError": 2.64072025969731,
+      "wholeMeanError": 0.11567297542796416,
+      "passed": true
+    },
+    {
+      "key": "m847-s1-b1-t7-r0-none",
+      "backend": "canvas",
+      "objectMeanError": 2.64072025969731,
+      "wholeMeanError": 0.11567297542796416,
+      "passed": true
+    },
+    {
+      "key": "m847-s1-b1-t7-r0-none",
+      "backend": "webgl",
+      "objectMeanError": 2.64072025969731,
+      "wholeMeanError": 0.11567297542796416,
+      "passed": true
+    },
+    {
+      "key": "m847-s1-b1-t8-r0-none",
+      "backend": "canvas",
+      "objectMeanError": 2.64072025969731,
+      "wholeMeanError": 0.11567297542796416,
+      "passed": true
+    },
+    {
+      "key": "m847-s1-b1-t8-r0-none",
+      "backend": "webgl",
+      "objectMeanError": 2.64072025969731,
+      "wholeMeanError": 0.11567297542796416,
+      "passed": true
+    },
+    {
+      "key": "m847-s1-b1-t9-r0-none",
+      "backend": "canvas",
+      "objectMeanError": 2.64072025969731,
+      "wholeMeanError": 0.11567297542796416,
+      "passed": true
+    },
+    {
+      "key": "m847-s1-b1-t9-r0-none",
+      "backend": "webgl",
+      "objectMeanError": 2.64072025969731,
+      "wholeMeanError": 0.11567297542796416,
+      "passed": true
+    },
+    {
+      "key": "m847-s1-b1-t10-r0-none",
+      "backend": "canvas",
+      "objectMeanError": 2.64072025969731,
+      "wholeMeanError": 0.11567297542796416,
+      "passed": true
+    },
+    {
+      "key": "m847-s1-b1-t10-r0-none",
+      "backend": "webgl",
+      "objectMeanError": 2.64072025969731,
+      "wholeMeanError": 0.11567297542796416,
+      "passed": true
+    },
+    {
+      "key": "m847-s1-b1-t11-r0-none",
+      "backend": "canvas",
+      "objectMeanError": 2.64072025969731,
+      "wholeMeanError": 0.11567297542796416,
+      "passed": true
+    },
+    {
+      "key": "m847-s1-b1-t11-r0-none",
+      "backend": "webgl",
+      "objectMeanError": 2.64072025969731,
+      "wholeMeanError": 0.11567297542796416,
+      "passed": true
+    },
+    {
+      "key": "m847-s1-b1-t12-r0-none",
+      "backend": "canvas",
+      "objectMeanError": 2.64072025969731,
+      "wholeMeanError": 0.11567297542796416,
+      "passed": true
+    },
+    {
+      "key": "m847-s1-b1-t12-r0-none",
+      "backend": "webgl",
+      "objectMeanError": 2.64072025969731,
+      "wholeMeanError": 0.11567297542796416,
+      "passed": true
+    },
+    {
+      "key": "m847-s1-b1-t13-r0-none",
+      "backend": "canvas",
+      "objectMeanError": 2.64072025969731,
+      "wholeMeanError": 0.11567297542796416,
+      "passed": true
+    },
+    {
+      "key": "m847-s1-b1-t13-r0-none",
+      "backend": "webgl",
+      "objectMeanError": 2.64072025969731,
+      "wholeMeanError": 0.11567297542796416,
+      "passed": true
+    },
+    {
+      "key": "m847-s1-b1-t14-r0-none",
+      "backend": "canvas",
+      "objectMeanError": 2.64072025969731,
+      "wholeMeanError": 0.11567297542796416,
+      "passed": true
+    },
+    {
+      "key": "m847-s1-b1-t14-r0-none",
+      "backend": "webgl",
+      "objectMeanError": 2.64072025969731,
+      "wholeMeanError": 0.11567297542796416,
+      "passed": true
+    },
+    {
+      "key": "m847-s1-b1-t15-r0-none",
+      "backend": "canvas",
+      "objectMeanError": 2.64072025969731,
+      "wholeMeanError": 0.11567297542796416,
+      "passed": true
+    },
+    {
+      "key": "m847-s1-b1-t15-r0-none",
+      "backend": "webgl",
+      "objectMeanError": 2.64072025969731,
+      "wholeMeanError": 0.11567297542796416,
+      "passed": true
+    },
+    {
+      "key": "m847-s1-b1-t16-r0-none",
+      "backend": "canvas",
+      "objectMeanError": 2.64072025969731,
+      "wholeMeanError": 0.11567297542796416,
+      "passed": true
+    },
+    {
+      "key": "m847-s1-b1-t16-r0-none",
+      "backend": "webgl",
+      "objectMeanError": 2.64072025969731,
+      "wholeMeanError": 0.11567297542796416,
+      "passed": true
+    },
+    {
+      "key": "m847-s1-b1-t17-r0-none",
+      "backend": "canvas",
+      "objectMeanError": 2.64072025969731,
+      "wholeMeanError": 0.11567297542796416,
+      "passed": true
+    },
+    {
+      "key": "m847-s1-b1-t17-r0-none",
+      "backend": "webgl",
+      "objectMeanError": 2.64072025969731,
+      "wholeMeanError": 0.11567297542796416,
+      "passed": true
+    },
+    {
+      "key": "m847-s1-b1-t18-r0-none",
+      "backend": "canvas",
+      "objectMeanError": 2.64072025969731,
+      "wholeMeanError": 0.11567297542796416,
+      "passed": true
+    },
+    {
+      "key": "m847-s1-b1-t18-r0-none",
+      "backend": "webgl",
+      "objectMeanError": 2.64072025969731,
+      "wholeMeanError": 0.11567297542796416,
+      "passed": true
+    },
+    {
+      "key": "m847-s1-b1-t19-r0-none",
+      "backend": "canvas",
+      "objectMeanError": 2.64072025969731,
+      "wholeMeanError": 0.11567297542796416,
+      "passed": true
+    },
+    {
+      "key": "m847-s1-b1-t19-r0-none",
+      "backend": "webgl",
+      "objectMeanError": 2.64072025969731,
+      "wholeMeanError": 0.11567297542796416,
+      "passed": true
+    },
+    {
+      "key": "m847-s1-b1-t20-r0-none",
+      "backend": "canvas",
+      "objectMeanError": 2.64072025969731,
+      "wholeMeanError": 0.11567297542796416,
+      "passed": true
+    },
+    {
+      "key": "m847-s1-b1-t20-r0-none",
+      "backend": "webgl",
+      "objectMeanError": 2.64072025969731,
+      "wholeMeanError": 0.11567297542796416,
+      "passed": true
+    },
+    {
+      "key": "m847-s1-b1-t21-r0-none",
+      "backend": "canvas",
+      "objectMeanError": 2.64072025969731,
+      "wholeMeanError": 0.11567297542796416,
+      "passed": true
+    },
+    {
+      "key": "m847-s1-b1-t21-r0-none",
+      "backend": "webgl",
+      "objectMeanError": 2.64072025969731,
+      "wholeMeanError": 0.11567297542796416,
+      "passed": true
+    },
+    {
+      "key": "m847-s1-b1-t22-r0-none",
+      "backend": "canvas",
+      "objectMeanError": 2.64072025969731,
+      "wholeMeanError": 0.11567297542796416,
+      "passed": true
+    },
+    {
+      "key": "m847-s1-b1-t22-r0-none",
+      "backend": "webgl",
+      "objectMeanError": 2.64072025969731,
+      "wholeMeanError": 0.11567297542796416,
+      "passed": true
+    },
+    {
+      "key": "m847-s1-b1-t23-r0-none",
+      "backend": "canvas",
+      "objectMeanError": 2.64072025969731,
+      "wholeMeanError": 0.11567297542796416,
+      "passed": true
+    },
+    {
+      "key": "m847-s1-b1-t23-r0-none",
+      "backend": "webgl",
+      "objectMeanError": 2.64072025969731,
+      "wholeMeanError": 0.11567297542796416,
+      "passed": true
+    },
+    {
+      "key": "m847-s1-b1-t24-r0-none",
+      "backend": "canvas",
+      "objectMeanError": 2.64072025969731,
+      "wholeMeanError": 0.11567297542796416,
+      "passed": true
+    },
+    {
+      "key": "m847-s1-b1-t24-r0-none",
+      "backend": "webgl",
+      "objectMeanError": 2.64072025969731,
+      "wholeMeanError": 0.11567297542796416,
+      "passed": true
+    },
+    {
+      "key": "m847-s1-b1-t25-r0-none",
+      "backend": "canvas",
+      "objectMeanError": 2.64072025969731,
+      "wholeMeanError": 0.11567297542796416,
+      "passed": true
+    },
+    {
+      "key": "m847-s1-b1-t25-r0-none",
+      "backend": "webgl",
+      "objectMeanError": 2.64072025969731,
+      "wholeMeanError": 0.11567297542796416,
+      "passed": true
+    },
+    {
+      "key": "m847-s1-b1-t26-r0-none",
+      "backend": "canvas",
+      "objectMeanError": 2.64072025969731,
+      "wholeMeanError": 0.11567297542796416,
+      "passed": true
+    },
+    {
+      "key": "m847-s1-b1-t26-r0-none",
+      "backend": "webgl",
+      "objectMeanError": 2.64072025969731,
+      "wholeMeanError": 0.11567297542796416,
+      "passed": true
+    },
+    {
+      "key": "m847-s1-b1-t27-r0-none",
+      "backend": "canvas",
+      "objectMeanError": 2.64072025969731,
+      "wholeMeanError": 0.11567297542796416,
+      "passed": true
+    },
+    {
+      "key": "m847-s1-b1-t27-r0-none",
+      "backend": "webgl",
+      "objectMeanError": 2.64072025969731,
+      "wholeMeanError": 0.11567297542796416,
+      "passed": true
+    },
+    {
+      "key": "m847-s1-b1-t28-r0-none",
+      "backend": "canvas",
+      "objectMeanError": 2.64072025969731,
+      "wholeMeanError": 0.11567297542796416,
+      "passed": true
+    },
+    {
+      "key": "m847-s1-b1-t28-r0-none",
+      "backend": "webgl",
+      "objectMeanError": 2.64072025969731,
+      "wholeMeanError": 0.11567297542796416,
+      "passed": true
+    },
+    {
+      "key": "m847-s1-b1-t29-r0-none",
+      "backend": "canvas",
+      "objectMeanError": 2.64072025969731,
+      "wholeMeanError": 0.11567297542796416,
+      "passed": true
+    },
+    {
+      "key": "m847-s1-b1-t29-r0-none",
+      "backend": "webgl",
+      "objectMeanError": 2.64072025969731,
+      "wholeMeanError": 0.11567297542796416,
+      "passed": true
+    },
+    {
+      "key": "m847-s1-b1-t30-r0-none",
+      "backend": "canvas",
+      "objectMeanError": 2.64072025969731,
+      "wholeMeanError": 0.11567297542796416,
+      "passed": true
+    },
+    {
+      "key": "m847-s1-b1-t30-r0-none",
+      "backend": "webgl",
+      "objectMeanError": 2.64072025969731,
+      "wholeMeanError": 0.11567297542796416,
+      "passed": true
+    },
+    {
+      "key": "m847-s1-b1-t31-r0-none",
+      "backend": "canvas",
+      "objectMeanError": 2.64072025969731,
+      "wholeMeanError": 0.11567297542796416,
+      "passed": true
+    },
+    {
+      "key": "m847-s1-b1-t31-r0-none",
+      "backend": "webgl",
+      "objectMeanError": 2.64072025969731,
+      "wholeMeanError": 0.11567297542796416,
+      "passed": true
+    },
+    {
+      "key": "m847-s1-b1-t32-r0-none",
+      "backend": "canvas",
+      "objectMeanError": 2.64072025969731,
+      "wholeMeanError": 0.11567297542796416,
+      "passed": true
+    },
+    {
+      "key": "m847-s1-b1-t32-r0-none",
+      "backend": "webgl",
+      "objectMeanError": 2.64072025969731,
+      "wholeMeanError": 0.11567297542796416,
+      "passed": true
+    },
+    {
+      "key": "m847-s1-b1-t33-r0-none",
+      "backend": "canvas",
+      "objectMeanError": 2.64072025969731,
+      "wholeMeanError": 0.11567297542796416,
+      "passed": true
+    },
+    {
+      "key": "m847-s1-b1-t33-r0-none",
+      "backend": "webgl",
+      "objectMeanError": 2.64072025969731,
+      "wholeMeanError": 0.11567297542796416,
+      "passed": true
+    },
+    {
+      "key": "m847-s1-b1-t34-r0-none",
+      "backend": "canvas",
+      "objectMeanError": 2.64072025969731,
+      "wholeMeanError": 0.11567297542796416,
+      "passed": true
+    },
+    {
+      "key": "m847-s1-b1-t34-r0-none",
+      "backend": "webgl",
+      "objectMeanError": 2.64072025969731,
+      "wholeMeanError": 0.11567297542796416,
+      "passed": true
+    },
+    {
+      "key": "m847-s1-b1-t35-r0-none",
+      "backend": "canvas",
+      "objectMeanError": 2.64072025969731,
+      "wholeMeanError": 0.11567297542796416,
+      "passed": true
+    },
+    {
+      "key": "m847-s1-b1-t35-r0-none",
+      "backend": "webgl",
+      "objectMeanError": 2.64072025969731,
+      "wholeMeanError": 0.11567297542796416,
+      "passed": true
+    },
+    {
+      "key": "m847-s1-b1-t36-r0-none",
+      "backend": "canvas",
+      "objectMeanError": 2.64072025969731,
+      "wholeMeanError": 0.11567297542796416,
+      "passed": true
+    },
+    {
+      "key": "m847-s1-b1-t36-r0-none",
+      "backend": "webgl",
+      "objectMeanError": 2.64072025969731,
+      "wholeMeanError": 0.11567297542796416,
+      "passed": true
+    },
+    {
+      "key": "m847-s1-b1-t37-r0-none",
+      "backend": "canvas",
+      "objectMeanError": 2.64072025969731,
+      "wholeMeanError": 0.11567297542796416,
+      "passed": true
+    },
+    {
+      "key": "m847-s1-b1-t37-r0-none",
+      "backend": "webgl",
+      "objectMeanError": 2.64072025969731,
+      "wholeMeanError": 0.11567297542796416,
+      "passed": true
+    },
+    {
+      "key": "m847-s1-b1-t38-r0-none",
+      "backend": "canvas",
+      "objectMeanError": 2.64072025969731,
+      "wholeMeanError": 0.11567297542796416,
+      "passed": true
+    },
+    {
+      "key": "m847-s1-b1-t38-r0-none",
+      "backend": "webgl",
+      "objectMeanError": 2.64072025969731,
+      "wholeMeanError": 0.11567297542796416,
+      "passed": true
+    },
+    {
+      "key": "m847-s1-b1-t39-r0-none",
+      "backend": "canvas",
+      "objectMeanError": 2.64072025969731,
+      "wholeMeanError": 0.11567297542796416,
+      "passed": true
+    },
+    {
+      "key": "m847-s1-b1-t39-r0-none",
+      "backend": "webgl",
+      "objectMeanError": 2.64072025969731,
+      "wholeMeanError": 0.11567297542796416,
+      "passed": true
+    },
+    {
+      "key": "m847-s1-b1-t40-r0-none",
+      "backend": "canvas",
+      "objectMeanError": 2.64072025969731,
+      "wholeMeanError": 0.11567297542796416,
+      "passed": true
+    },
+    {
+      "key": "m847-s1-b1-t40-r0-none",
+      "backend": "webgl",
+      "objectMeanError": 2.64072025969731,
+      "wholeMeanError": 0.11567297542796416,
+      "passed": true
+    },
+    {
+      "key": "m847-s1-b1-t41-r0-none",
+      "backend": "canvas",
+      "objectMeanError": 2.64072025969731,
+      "wholeMeanError": 0.11567297542796416,
+      "passed": true
+    },
+    {
+      "key": "m847-s1-b1-t41-r0-none",
+      "backend": "webgl",
+      "objectMeanError": 2.64072025969731,
+      "wholeMeanError": 0.11567297542796416,
+      "passed": true
+    },
+    {
+      "key": "m847-s1-b1-t42-r0-none",
+      "backend": "canvas",
+      "objectMeanError": 2.64072025969731,
+      "wholeMeanError": 0.11567297542796416,
+      "passed": true
+    },
+    {
+      "key": "m847-s1-b1-t42-r0-none",
+      "backend": "webgl",
+      "objectMeanError": 2.64072025969731,
+      "wholeMeanError": 0.11567297542796416,
+      "passed": true
+    },
+    {
+      "key": "m847-s1-b1-t43-r0-none",
+      "backend": "canvas",
+      "objectMeanError": 2.64072025969731,
+      "wholeMeanError": 0.11567297542796416,
+      "passed": true
+    },
+    {
+      "key": "m847-s1-b1-t43-r0-none",
+      "backend": "webgl",
+      "objectMeanError": 2.64072025969731,
+      "wholeMeanError": 0.11567297542796416,
+      "passed": true
+    },
+    {
+      "key": "m847-s1-b1-t44-r0-none",
+      "backend": "canvas",
+      "objectMeanError": 2.64072025969731,
+      "wholeMeanError": 0.11567297542796416,
+      "passed": true
+    },
+    {
+      "key": "m847-s1-b1-t44-r0-none",
+      "backend": "webgl",
+      "objectMeanError": 2.64072025969731,
+      "wholeMeanError": 0.11567297542796416,
+      "passed": true
+    },
+    {
+      "key": "m847-s1-b1-t45-r0-none",
+      "backend": "canvas",
+      "objectMeanError": 2.64072025969731,
+      "wholeMeanError": 0.11567297542796416,
+      "passed": true
+    },
+    {
+      "key": "m847-s1-b1-t45-r0-none",
+      "backend": "webgl",
+      "objectMeanError": 2.64072025969731,
+      "wholeMeanError": 0.11567297542796416,
+      "passed": true
+    },
+    {
+      "key": "m847-s1-b1-t46-r0-none",
+      "backend": "canvas",
+      "objectMeanError": 2.64072025969731,
+      "wholeMeanError": 0.11567297542796416,
+      "passed": true
+    },
+    {
+      "key": "m847-s1-b1-t46-r0-none",
+      "backend": "webgl",
+      "objectMeanError": 2.64072025969731,
+      "wholeMeanError": 0.11567297542796416,
+      "passed": true
+    },
+    {
+      "key": "m847-s1-b1-t47-r0-none",
+      "backend": "canvas",
+      "objectMeanError": 2.64072025969731,
+      "wholeMeanError": 0.11567297542796416,
+      "passed": true
+    },
+    {
+      "key": "m847-s1-b1-t47-r0-none",
+      "backend": "webgl",
+      "objectMeanError": 2.64072025969731,
+      "wholeMeanError": 0.11567297542796416,
+      "passed": true
+    },
+    {
+      "key": "m847-s1-b1-t48-r0-none",
+      "backend": "canvas",
+      "objectMeanError": 2.64072025969731,
+      "wholeMeanError": 0.11567297542796416,
+      "passed": true
+    },
+    {
+      "key": "m847-s1-b1-t48-r0-none",
+      "backend": "webgl",
+      "objectMeanError": 2.64072025969731,
+      "wholeMeanError": 0.11567297542796416,
+      "passed": true
+    },
+    {
+      "key": "m847-s1-b1-t49-r0-none",
+      "backend": "canvas",
+      "objectMeanError": 2.64072025969731,
+      "wholeMeanError": 0.11567297542796416,
+      "passed": true
+    },
+    {
+      "key": "m847-s1-b1-t49-r0-none",
+      "backend": "webgl",
+      "objectMeanError": 2.64072025969731,
+      "wholeMeanError": 0.11567297542796416,
+      "passed": true
+    },
+    {
+      "key": "m847-s1-b8-t5-r0-none",
+      "backend": "canvas",
+      "objectMeanError": 2.290031203663785,
+      "wholeMeanError": 0.10454767763225081,
+      "passed": true
+    },
+    {
+      "key": "m847-s1-b8-t5-r0-none",
+      "backend": "webgl",
+      "objectMeanError": 2.290031203663785,
+      "wholeMeanError": 0.10454767763225081,
+      "passed": true
+    },
+    {
+      "key": "m847-s1-b8-t5-r0-freeze",
+      "backend": "canvas",
+      "objectMeanError": 1.1693015436957124,
+      "wholeMeanError": 0.05557243995417177,
+      "passed": true
+    },
+    {
+      "key": "m847-s1-b8-t5-r0-freeze",
+      "backend": "webgl",
+      "objectMeanError": 1.2043403282567502,
+      "wholeMeanError": 0.05718253141914318,
+      "passed": true
+    },
+    {
+      "key": "m847-s1-b8-t5-r0-golden",
+      "backend": "canvas",
+      "objectMeanError": 1.7807871878937358,
+      "wholeMeanError": 0.0836418101990145,
+      "passed": true
+    },
+    {
+      "key": "m847-s1-b8-t5-r0-golden",
+      "backend": "webgl",
+      "objectMeanError": 1.7914978092822267,
+      "wholeMeanError": 0.08425589667426214,
+      "passed": true
+    },
+    {
+      "key": "m847-s1-b8-t5-r45-none",
+      "backend": "canvas",
+      "objectMeanError": 5.570969226798966,
+      "wholeMeanError": 0.26784914802102483,
+      "passed": true
+    },
+    {
+      "key": "m847-s1-b8-t5-r45-none",
+      "backend": "webgl",
+      "objectMeanError": 5.571102895093037,
+      "wholeMeanError": 0.26784842996036307,
+      "passed": true
+    },
+    {
+      "key": "m847-s1-b8-t5-r45-freeze",
+      "backend": "canvas",
+      "objectMeanError": 2.955685853175544,
+      "wholeMeanError": 0.14466918745851207,
+      "passed": true
+    },
+    {
+      "key": "m847-s1-b8-t5-r45-freeze",
+      "backend": "webgl",
+      "objectMeanError": 3.0051326939585934,
+      "wholeMeanError": 0.14699925940021188,
+      "passed": true
+    },
+    {
+      "key": "m847-s1-b8-t5-r45-golden",
+      "backend": "canvas",
+      "objectMeanError": 4.58370784682393,
+      "wholeMeanError": 0.223214367635889,
+      "passed": true
+    },
+    {
+      "key": "m847-s1-b8-t5-r45-golden",
+      "backend": "webgl",
+      "objectMeanError": 4.617629889452424,
+      "wholeMeanError": 0.22486549826229318,
+      "passed": true
+    },
+    {
+      "key": "m847-s1-b8-t5-r90-none",
+      "backend": "canvas",
+      "objectMeanError": 2.1930596676281775,
+      "wholeMeanError": 0.10518127142214306,
+      "passed": true
+    },
+    {
+      "key": "m847-s1-b8-t5-r90-none",
+      "backend": "webgl",
+      "objectMeanError": 2.1928287569006133,
+      "wholeMeanError": 0.10517038582197202,
+      "passed": true
+    },
+    {
+      "key": "m847-s1-b8-t5-r90-freeze",
+      "backend": "canvas",
+      "objectMeanError": 1.141970854263915,
+      "wholeMeanError": 0.0570481742908752,
+      "passed": true
+    },
+    {
+      "key": "m847-s1-b8-t5-r90-freeze",
+      "backend": "webgl",
+      "objectMeanError": 1.1343070086641767,
+      "wholeMeanError": 0.056674528433606514,
+      "passed": true
+    },
+    {
+      "key": "m847-s1-b8-t5-r90-golden",
+      "backend": "canvas",
+      "objectMeanError": 1.7400663432012498,
+      "wholeMeanError": 0.08615726146822661,
+      "passed": true
+    },
+    {
+      "key": "m847-s1-b8-t5-r90-golden",
+      "backend": "webgl",
+      "objectMeanError": 1.7329580372905486,
+      "wholeMeanError": 0.08575236002604165,
+      "passed": true
+    },
+    {
+      "key": "m847-s1-b8-t5-r135-none",
+      "backend": "canvas",
+      "objectMeanError": 5.2696974066279685,
+      "wholeMeanError": 0.24788055918575114,
+      "passed": true
+    },
+    {
+      "key": "m847-s1-b8-t5-r135-none",
+      "backend": "webgl",
+      "objectMeanError": 5.270010406321773,
+      "wholeMeanError": 0.24789501015656912,
+      "passed": true
+    },
+    {
+      "key": "m847-s1-b8-t5-r135-freeze",
+      "backend": "canvas",
+      "objectMeanError": 2.827726394201405,
+      "wholeMeanError": 0.1352826486226001,
+      "passed": true
+    },
+    {
+      "key": "m847-s1-b8-t5-r135-freeze",
+      "backend": "webgl",
+      "objectMeanError": 2.862931947407843,
+      "wholeMeanError": 0.1369057499505336,
+      "passed": true
+    },
+    {
+      "key": "m847-s1-b8-t5-r135-golden",
+      "backend": "canvas",
+      "objectMeanError": 4.441393183454219,
+      "wholeMeanError": 0.21157425525141696,
+      "passed": true
+    },
+    {
+      "key": "m847-s1-b8-t5-r135-golden",
+      "backend": "webgl",
+      "objectMeanError": 4.4640663282857,
+      "wholeMeanError": 0.2126351649465125,
+      "passed": true
+    },
+    {
+      "key": "m847-s1-b8-t5-r180-none",
+      "backend": "canvas",
+      "objectMeanError": 2.2195362722530643,
+      "wholeMeanError": 0.10499969183229933,
+      "passed": true
+    },
+    {
+      "key": "m847-s1-b8-t5-r180-none",
+      "backend": "webgl",
+      "objectMeanError": 2.219194752328203,
+      "wholeMeanError": 0.10498384463241676,
+      "passed": true
+    },
+    {
+      "key": "m847-s1-b8-t5-r180-freeze",
+      "backend": "canvas",
+      "objectMeanError": 1.152372155702136,
+      "wholeMeanError": 0.05711638506721047,
+      "passed": true
+    },
+    {
+      "key": "m847-s1-b8-t5-r180-freeze",
+      "backend": "webgl",
+      "objectMeanError": 1.1461598889254268,
+      "wholeMeanError": 0.05682812360377094,
+      "passed": true
+    },
+    {
+      "key": "m847-s1-b8-t5-r180-golden",
+      "backend": "canvas",
+      "objectMeanError": 1.7676998235444565,
+      "wholeMeanError": 0.08658405378753063,
+      "passed": true
+    },
+    {
+      "key": "m847-s1-b8-t5-r180-golden",
+      "backend": "webgl",
+      "objectMeanError": 1.7608944641103181,
+      "wholeMeanError": 0.08627322327856923,
+      "passed": true
+    },
+    {
+      "key": "m847-s1-b8-t5-r225-none",
+      "backend": "canvas",
+      "objectMeanError": 4.180121667305263,
+      "wholeMeanError": 0.19947509765625002,
+      "passed": true
+    },
+    {
+      "key": "m847-s1-b8-t5-r225-none",
+      "backend": "webgl",
+      "objectMeanError": 4.179871740041729,
+      "wholeMeanError": 0.19946592742321537,
+      "passed": true
+    },
+    {
+      "key": "m847-s1-b8-t5-r225-freeze",
+      "backend": "canvas",
+      "objectMeanError": 2.4177529970338356,
+      "wholeMeanError": 0.11727268493253422,
+      "passed": true
+    },
+    {
+      "key": "m847-s1-b8-t5-r225-freeze",
+      "backend": "webgl",
+      "objectMeanError": 2.362697878956983,
+      "wholeMeanError": 0.11466765559576693,
+      "passed": true
+    },
+    {
+      "key": "m847-s1-b8-t5-r225-golden",
+      "backend": "canvas",
+      "objectMeanError": 3.391490496033544,
+      "wholeMeanError": 0.16406876308466098,
+      "passed": true
+    },
+    {
+      "key": "m847-s1-b8-t5-r225-golden",
+      "backend": "webgl",
+      "objectMeanError": 3.361458629777487,
+      "wholeMeanError": 0.16266863953833488,
+      "passed": true
+    },
+    {
+      "key": "m847-s1-b8-t5-r270-none",
+      "backend": "canvas",
+      "objectMeanError": 2.28248951983132,
+      "wholeMeanError": 0.10470763561772366,
+      "passed": true
+    },
+    {
+      "key": "m847-s1-b8-t5-r270-none",
+      "backend": "webgl",
+      "objectMeanError": 2.2824263812804166,
+      "wholeMeanError": 0.10470771041570925,
+      "passed": true
+    },
+    {
+      "key": "m847-s1-b8-t5-r270-freeze",
+      "backend": "canvas",
+      "objectMeanError": 1.209808961575761,
+      "wholeMeanError": 0.057714300217971304,
+      "passed": true
+    },
+    {
+      "key": "m847-s1-b8-t5-r270-freeze",
+      "backend": "webgl",
+      "objectMeanError": 1.2008480504310868,
+      "wholeMeanError": 0.05731119392744077,
+      "passed": true
+    },
+    {
+      "key": "m847-s1-b8-t5-r270-golden",
+      "backend": "canvas",
+      "objectMeanError": 1.8009252566942096,
+      "wholeMeanError": 0.08506547516467526,
+      "passed": true
+    },
+    {
+      "key": "m847-s1-b8-t5-r270-golden",
+      "backend": "webgl",
+      "objectMeanError": 1.7930945256107131,
+      "wholeMeanError": 0.08474036821352891,
+      "passed": true
+    },
+    {
+      "key": "m847-s1-b8-t5-r315-none",
+      "backend": "canvas",
+      "objectMeanError": 5.632322084770962,
+      "wholeMeanError": 0.24459636413973143,
+      "passed": true
+    },
+    {
+      "key": "m847-s1-b8-t5-r315-none",
+      "backend": "webgl",
+      "objectMeanError": 5.631992949778862,
+      "wholeMeanError": 0.24458271101409315,
+      "passed": true
+    },
+    {
+      "key": "m847-s1-b8-t5-r315-freeze",
+      "backend": "canvas",
+      "objectMeanError": 2.908622495254659,
+      "wholeMeanError": 0.12839493097043506,
+      "passed": true
+    },
+    {
+      "key": "m847-s1-b8-t5-r315-freeze",
+      "backend": "webgl",
+      "objectMeanError": 2.956631672697691,
+      "wholeMeanError": 0.13044196733462265,
+      "passed": true
+    },
+    {
+      "key": "m847-s1-b8-t5-r315-golden",
+      "backend": "canvas",
+      "objectMeanError": 4.508379033539978,
+      "wholeMeanError": 0.19780951605902777,
+      "passed": true
+    },
+    {
+      "key": "m847-s1-b8-t5-r315-golden",
+      "backend": "webgl",
+      "objectMeanError": 4.542050501650351,
+      "wholeMeanError": 0.1992451487023846,
+      "passed": true
+    },
+    {
+      "key": "m847-s1-b2-t11-r0-none",
+      "backend": "canvas",
+      "objectMeanError": 2.6378820772597265,
+      "wholeMeanError": 0.11688913582197202,
+      "passed": true
+    },
+    {
+      "key": "m847-s1-b2-t11-r0-none",
+      "backend": "webgl",
+      "objectMeanError": 2.6378820772597265,
+      "wholeMeanError": 0.11688913582197202,
+      "passed": true
+    },
+    {
+      "key": "m847-s1-b3-t11-r0-none",
+      "backend": "canvas",
+      "objectMeanError": 2.455615354210765,
+      "wholeMeanError": 0.11055281894658907,
+      "passed": true
+    },
+    {
+      "key": "m847-s1-b3-t11-r0-none",
+      "backend": "webgl",
+      "objectMeanError": 2.455615354210765,
+      "wholeMeanError": 0.11055281894658907,
+      "passed": true
+    },
+    {
+      "key": "m847-s1-b4-t11-r0-none",
+      "backend": "canvas",
+      "objectMeanError": 2.4409129325489065,
+      "wholeMeanError": 0.10947688981598498,
+      "passed": true
+    },
+    {
+      "key": "m847-s1-b4-t11-r0-none",
+      "backend": "webgl",
+      "objectMeanError": 2.4409129325489065,
+      "wholeMeanError": 0.10947688981598498,
+      "passed": true
+    },
+    {
+      "key": "m847-s1-b5-t11-r0-none",
+      "backend": "canvas",
+      "objectMeanError": 2.328572908838332,
+      "wholeMeanError": 0.10400684830410029,
+      "passed": true
+    },
+    {
+      "key": "m847-s1-b5-t11-r0-none",
+      "backend": "webgl",
+      "objectMeanError": 2.328572908838332,
+      "wholeMeanError": 0.10400684830410029,
+      "passed": true
+    },
+    {
+      "key": "m847-s1-b6-t11-r0-none",
+      "backend": "canvas",
+      "objectMeanError": 2.3120442914457544,
+      "wholeMeanError": 0.10534307442459405,
+      "passed": true
+    },
+    {
+      "key": "m847-s1-b6-t11-r0-none",
+      "backend": "webgl",
+      "objectMeanError": 2.3120442914457544,
+      "wholeMeanError": 0.10534307442459405,
+      "passed": true
+    },
+    {
+      "key": "m847-s1-b7-t11-r0-none",
+      "backend": "canvas",
+      "objectMeanError": 2.1576971891745242,
+      "wholeMeanError": 0.10008147495244842,
+      "passed": true
+    },
+    {
+      "key": "m847-s1-b7-t11-r0-none",
+      "backend": "webgl",
+      "objectMeanError": 2.1576971891745242,
+      "wholeMeanError": 0.10008147495244842,
+      "passed": true
+    },
+    {
+      "key": "m847-s1-b8-t11-r0-none",
+      "backend": "canvas",
+      "objectMeanError": 2.290031203663785,
+      "wholeMeanError": 0.10454767763225081,
+      "passed": true
+    },
+    {
+      "key": "m847-s1-b8-t11-r0-none",
+      "backend": "webgl",
+      "objectMeanError": 2.290031203663785,
+      "wholeMeanError": 0.10454767763225081,
+      "passed": true
+    },
+    {
+      "key": "m847-s1-b9-t11-r0-none",
+      "backend": "canvas",
+      "objectMeanError": 2.274110491820725,
+      "wholeMeanError": 0.102129752963197,
+      "passed": true
+    },
+    {
+      "key": "m847-s1-b9-t11-r0-none",
+      "backend": "webgl",
+      "objectMeanError": 2.274110491820725,
+      "wholeMeanError": 0.102129752963197,
+      "passed": true
+    },
+    {
+      "key": "m847-s1-b10-t11-r0-none",
+      "backend": "canvas",
+      "objectMeanError": 2.3888705093377087,
+      "wholeMeanError": 0.10835063161413655,
+      "passed": true
+    },
+    {
+      "key": "m847-s1-b10-t11-r0-none",
+      "backend": "webgl",
+      "objectMeanError": 2.3888705093377087,
+      "wholeMeanError": 0.10835063161413655,
+      "passed": true
+    },
+    {
+      "key": "m847-s1-b11-t11-r0-none",
+      "backend": "canvas",
+      "objectMeanError": 2.30680519272538,
+      "wholeMeanError": 0.10556688994364022,
+      "passed": true
+    },
+    {
+      "key": "m847-s1-b11-t11-r0-none",
+      "backend": "webgl",
+      "objectMeanError": 2.30680519272538,
+      "wholeMeanError": 0.10556688994364022,
+      "passed": true
+    },
+    {
+      "key": "m847-s1-b12-t11-r0-none",
+      "backend": "canvas",
+      "objectMeanError": 2.4681585628601725,
+      "wholeMeanError": 0.11093507654526653,
+      "passed": true
+    },
+    {
+      "key": "m847-s1-b12-t11-r0-none",
+      "backend": "webgl",
+      "objectMeanError": 2.4681585628601725,
+      "wholeMeanError": 0.11093507654526653,
+      "passed": true
+    },
+    {
+      "key": "m847-s1-b13-t11-r0-none",
+      "backend": "canvas",
+      "objectMeanError": 2.5329132103489567,
+      "wholeMeanError": 0.1119959363750383,
+      "passed": true
+    },
+    {
+      "key": "m847-s1-b13-t11-r0-none",
+      "backend": "webgl",
+      "objectMeanError": 2.5329132103489567,
+      "wholeMeanError": 0.1119959363750383,
+      "passed": true
+    },
+    {
+      "key": "m847-s1-b14-t11-r0-none",
+      "backend": "canvas",
+      "objectMeanError": 2.623861530100358,
+      "wholeMeanError": 0.11702731762057035,
+      "passed": true
+    },
+    {
+      "key": "m847-s1-b14-t11-r0-none",
+      "backend": "webgl",
+      "objectMeanError": 2.623861530100358,
+      "wholeMeanError": 0.11702731762057035,
+      "passed": true
+    },
+    {
+      "key": "m847-s1-b15-t11-r0-none",
+      "backend": "canvas",
+      "objectMeanError": 2.5486161139735084,
+      "wholeMeanError": 0.11507990220013786,
+      "passed": true
+    },
+    {
+      "key": "m847-s1-b15-t11-r0-none",
+      "backend": "webgl",
+      "objectMeanError": 2.5486161139735084,
+      "wholeMeanError": 0.11507990220013786,
+      "passed": true
+    },
+    {
+      "key": "m847-s1-b16-t11-r0-none",
+      "backend": "canvas",
+      "objectMeanError": 2.735005303920994,
+      "wholeMeanError": 0.12091135760537937,
+      "passed": true
+    },
+    {
+      "key": "m847-s1-b16-t11-r0-none",
+      "backend": "webgl",
+      "objectMeanError": 2.735005303920994,
+      "wholeMeanError": 0.12091135760537937,
+      "passed": true
+    },
+    {
+      "key": "m847-s1-b17-t11-r0-none",
+      "backend": "canvas",
+      "objectMeanError": 2.6879688383854226,
+      "wholeMeanError": 0.11757310854843239,
+      "passed": true
+    },
+    {
+      "key": "m847-s1-b17-t11-r0-none",
+      "backend": "webgl",
+      "objectMeanError": 2.6879688383854226,
+      "wholeMeanError": 0.11757310854843239,
+      "passed": true
+    },
+    {
+      "key": "m847-s2-b1-t0-r0-none",
+      "backend": "canvas",
+      "objectMeanError": 5.349320419693301,
+      "wholeMeanError": 0.2193628996805428,
+      "passed": true
+    },
+    {
+      "key": "m847-s2-b1-t0-r0-none",
+      "backend": "webgl",
+      "objectMeanError": 5.347245501590467,
+      "wholeMeanError": 0.21928343430064082,
+      "passed": true
+    },
+    {
+      "key": "m847-s2-b1-t1-r0-none",
+      "backend": "canvas",
+      "objectMeanError": 5.11134525354226,
+      "wholeMeanError": 0.20959823708129086,
+      "passed": true
+    },
+    {
+      "key": "m847-s2-b1-t1-r0-none",
+      "backend": "webgl",
+      "objectMeanError": 5.109240254740877,
+      "wholeMeanError": 0.20952110539853963,
+      "passed": true
+    },
+    {
+      "key": "m847-s2-b1-t2-r0-none",
+      "backend": "canvas",
+      "objectMeanError": 5.143557981691139,
+      "wholeMeanError": 0.2088428871304381,
+      "passed": true
+    },
+    {
+      "key": "m847-s2-b1-t2-r0-none",
+      "backend": "webgl",
+      "objectMeanError": 5.135931427047308,
+      "wholeMeanError": 0.20855057660271137,
+      "passed": true
+    },
+    {
+      "key": "m847-s2-b1-t3-r0-none",
+      "backend": "canvas",
+      "objectMeanError": 5.0852464135167486,
+      "wholeMeanError": 0.20623361425462108,
+      "passed": true
+    },
+    {
+      "key": "m847-s2-b1-t3-r0-none",
+      "backend": "webgl",
+      "objectMeanError": 5.0771412729710645,
+      "wholeMeanError": 0.2059228934493719,
+      "passed": true
+    },
+    {
+      "key": "m847-s2-b1-t4-r0-none",
+      "backend": "canvas",
+      "objectMeanError": 5.249021332017655,
+      "wholeMeanError": 0.20628814198612386,
+      "passed": true
+    },
+    {
+      "key": "m847-s2-b1-t4-r0-none",
+      "backend": "webgl",
+      "objectMeanError": 5.235674497071557,
+      "wholeMeanError": 0.2057914185368158,
+      "passed": true
+    },
+    {
+      "key": "m847-s2-b1-t5-r0-none",
+      "backend": "canvas",
+      "objectMeanError": 5.127780427128289,
+      "wholeMeanError": 0.20220891416462417,
+      "passed": true
+    },
+    {
+      "key": "m847-s2-b1-t5-r0-none",
+      "backend": "webgl",
+      "objectMeanError": 5.114458697950197,
+      "wholeMeanError": 0.20170998168147466,
+      "passed": true
+    },
+    {
+      "key": "m847-s2-b1-t6-r0-none",
+      "backend": "canvas",
+      "objectMeanError": 5.047467679567465,
+      "wholeMeanError": 0.19255727630814698,
+      "passed": true
+    },
+    {
+      "key": "m847-s2-b1-t6-r0-none",
+      "backend": "webgl",
+      "objectMeanError": 5.037841152516853,
+      "wholeMeanError": 0.19221084195803972,
+      "passed": true
+    },
+    {
+      "key": "m847-s2-b1-t7-r0-none",
+      "backend": "canvas",
+      "objectMeanError": 5.130951687073545,
+      "wholeMeanError": 0.19569976407718034,
+      "passed": true
+    },
+    {
+      "key": "m847-s2-b1-t7-r0-none",
+      "backend": "webgl",
+      "objectMeanError": 5.121154880206216,
+      "wholeMeanError": 0.19534452351090179,
+      "passed": true
+    },
+    {
+      "key": "m847-s2-b1-t8-r0-none",
+      "backend": "canvas",
+      "objectMeanError": 5.294099926209276,
+      "wholeMeanError": 0.19804364372702207,
+      "passed": true
+    },
+    {
+      "key": "m847-s2-b1-t8-r0-none",
+      "backend": "webgl",
+      "objectMeanError": 5.278467921801213,
+      "wholeMeanError": 0.1974828632828457,
+      "passed": true
+    },
+    {
+      "key": "m847-s2-b1-t9-r0-none",
+      "backend": "canvas",
+      "objectMeanError": 5.078183710577813,
+      "wholeMeanError": 0.19015587700737846,
+      "passed": true
+    },
+    {
+      "key": "m847-s2-b1-t9-r0-none",
+      "backend": "webgl",
+      "objectMeanError": 5.062647807214489,
+      "wholeMeanError": 0.18960251652337368,
+      "passed": true
+    },
+    {
+      "key": "m847-s2-b1-t10-r0-none",
+      "backend": "canvas",
+      "objectMeanError": 5.121330882267739,
+      "wholeMeanError": 0.19453764273450266,
+      "passed": true
+    },
+    {
+      "key": "m847-s2-b1-t10-r0-none",
+      "backend": "webgl",
+      "objectMeanError": 5.107671712617331,
+      "wholeMeanError": 0.19404226564893537,
+      "passed": true
+    },
+    {
+      "key": "m847-s2-b1-t11-r0-none",
+      "backend": "canvas",
+      "objectMeanError": 5.104242526076512,
+      "wholeMeanError": 0.1933641520980137,
+      "passed": true
+    },
+    {
+      "key": "m847-s2-b1-t11-r0-none",
+      "backend": "webgl",
+      "objectMeanError": 5.090058652088,
+      "wholeMeanError": 0.1928502151389527,
+      "passed": true
+    },
+    {
+      "key": "m847-s2-b1-t12-r0-none",
+      "backend": "canvas",
+      "objectMeanError": 5.034237133905138,
+      "wholeMeanError": 0.19709606295317605,
+      "passed": true
+    },
+    {
+      "key": "m847-s2-b1-t12-r0-none",
+      "backend": "webgl",
+      "objectMeanError": 5.019575921698432,
+      "wholeMeanError": 0.19654435799791922,
+      "passed": true
+    },
+    {
+      "key": "m847-s2-b1-t13-r0-none",
+      "backend": "canvas",
+      "objectMeanError": 4.930360992341865,
+      "wholeMeanError": 0.1935662612416386,
+      "passed": true
+    },
+    {
+      "key": "m847-s2-b1-t13-r0-none",
+      "backend": "webgl",
+      "objectMeanError": 4.915789494578961,
+      "wholeMeanError": 0.19301489038405076,
+      "passed": true
+    },
+    {
+      "key": "m847-s2-b1-t14-r0-none",
+      "backend": "canvas",
+      "objectMeanError": 4.826054255507681,
+      "wholeMeanError": 0.18981836855021958,
+      "passed": true
+    },
+    {
+      "key": "m847-s2-b1-t14-r0-none",
+      "backend": "webgl",
+      "objectMeanError": 4.813766753160187,
+      "wholeMeanError": 0.18934854744306576,
+      "passed": true
+    },
+    {
+      "key": "m847-s2-b1-t15-r0-none",
+      "backend": "canvas",
+      "objectMeanError": 4.921092624868061,
+      "wholeMeanError": 0.1934776555478962,
+      "passed": true
+    },
+    {
+      "key": "m847-s2-b1-t15-r0-none",
+      "backend": "webgl",
+      "objectMeanError": 4.908697787268749,
+      "wholeMeanError": 0.193001097635506,
+      "passed": true
+    },
+    {
+      "key": "m847-s2-b1-t16-r0-none",
+      "backend": "canvas",
+      "objectMeanError": 5.040926809748289,
+      "wholeMeanError": 0.20145337971207364,
+      "passed": true
+    },
+    {
+      "key": "m847-s2-b1-t16-r0-none",
+      "backend": "webgl",
+      "objectMeanError": 5.030879083340653,
+      "wholeMeanError": 0.2010706234601588,
+      "passed": true
+    },
+    {
+      "key": "m847-s2-b1-t17-r0-none",
+      "backend": "canvas",
+      "objectMeanError": 4.841188792724072,
+      "wholeMeanError": 0.19338817721098855,
+      "passed": true
+    },
+    {
+      "key": "m847-s2-b1-t17-r0-none",
+      "backend": "webgl",
+      "objectMeanError": 4.831193780255244,
+      "wholeMeanError": 0.1930115693534901,
+      "passed": true
+    },
+    {
+      "key": "m847-s2-b1-t18-r0-none",
+      "backend": "canvas",
+      "objectMeanError": 4.992746050035618,
+      "wholeMeanError": 0.19800637937059587,
+      "passed": true
+    },
+    {
+      "key": "m847-s2-b1-t18-r0-none",
+      "backend": "webgl",
+      "objectMeanError": 4.985397294360571,
+      "wholeMeanError": 0.1977315715714997,
+      "passed": true
+    },
+    {
+      "key": "m847-s2-b1-t19-r0-none",
+      "backend": "canvas",
+      "objectMeanError": 4.938558539357771,
+      "wholeMeanError": 0.19561968036726407,
+      "passed": true
+    },
+    {
+      "key": "m847-s2-b1-t19-r0-none",
+      "backend": "webgl",
+      "objectMeanError": 4.93078894467073,
+      "wholeMeanError": 0.1953290054221558,
+      "passed": true
+    },
+    {
+      "key": "m847-s2-b1-t20-r0-none",
+      "backend": "canvas",
+      "objectMeanError": 5.156080926111467,
+      "wholeMeanError": 0.20021759731317657,
+      "passed": true
+    },
+    {
+      "key": "m847-s2-b1-t20-r0-none",
+      "backend": "webgl",
+      "objectMeanError": 5.1399812760455434,
+      "wholeMeanError": 0.19962413014929278,
+      "passed": true
+    },
+    {
+      "key": "m847-s2-b1-t21-r0-none",
+      "backend": "canvas",
+      "objectMeanError": 5.055432893610671,
+      "wholeMeanError": 0.19712994644065307,
+      "passed": true
+    },
+    {
+      "key": "m847-s2-b1-t21-r0-none",
+      "backend": "webgl",
+      "objectMeanError": 5.039513340573935,
+      "wholeMeanError": 0.1965393565059487,
+      "passed": true
+    },
+    {
+      "key": "m847-s2-b1-t22-r0-none",
+      "backend": "canvas",
+      "objectMeanError": 5.07428395370885,
+      "wholeMeanError": 0.19459201089696943,
+      "passed": true
+    },
+    {
+      "key": "m847-s2-b1-t22-r0-none",
+      "backend": "webgl",
+      "objectMeanError": 5.072616136753389,
+      "wholeMeanError": 0.19453499987234477,
+      "passed": true
+    },
+    {
+      "key": "m847-s2-b1-t23-r0-none",
+      "backend": "canvas",
+      "objectMeanError": 5.161674021047554,
+      "wholeMeanError": 0.19808653289196534,
+      "passed": true
+    },
+    {
+      "key": "m847-s2-b1-t23-r0-none",
+      "backend": "webgl",
+      "objectMeanError": 5.159767234353055,
+      "wholeMeanError": 0.1980181725196589,
+      "passed": true
+    },
+    {
+      "key": "m847-s2-b1-t24-r0-none",
+      "backend": "canvas",
+      "objectMeanError": 5.462564857104906,
+      "wholeMeanError": 0.20709932613996118,
+      "passed": true
+    },
+    {
+      "key": "m847-s2-b1-t24-r0-none",
+      "backend": "webgl",
+      "objectMeanError": 5.459020118730139,
+      "wholeMeanError": 0.20697184045330372,
+      "passed": true
+    },
+    {
+      "key": "m847-s2-b1-t25-r0-none",
+      "backend": "canvas",
+      "objectMeanError": 5.2934344735461085,
+      "wholeMeanError": 0.20075170479568782,
+      "passed": true
+    },
+    {
+      "key": "m847-s2-b1-t25-r0-none",
+      "backend": "webgl",
+      "objectMeanError": 5.290172497222733,
+      "wholeMeanError": 0.20063799689797793,
+      "passed": true
+    },
+    {
+      "key": "m847-s2-b1-t26-r0-none",
+      "backend": "canvas",
+      "objectMeanError": 5.277345239027702,
+      "wholeMeanError": 0.20330180747836246,
+      "passed": true
+    },
+    {
+      "key": "m847-s2-b1-t26-r0-none",
+      "backend": "webgl",
+      "objectMeanError": 5.268583467392898,
+      "wholeMeanError": 0.202979757271561,
+      "passed": true
+    },
+    {
+      "key": "m847-s2-b1-t27-r0-none",
+      "backend": "canvas",
+      "objectMeanError": 5.298504086559573,
+      "wholeMeanError": 0.2038442225238077,
+      "passed": true
+    },
+    {
+      "key": "m847-s2-b1-t27-r0-none",
+      "backend": "webgl",
+      "objectMeanError": 5.289276929358265,
+      "wholeMeanError": 0.20350488400926778,
+      "passed": true
+    },
+    {
+      "key": "m847-s2-b1-t28-r0-none",
+      "backend": "canvas",
+      "objectMeanError": 5.143928979526905,
+      "wholeMeanError": 0.20575585458792892,
+      "passed": true
+    },
+    {
+      "key": "m847-s2-b1-t28-r0-none",
+      "backend": "webgl",
+      "objectMeanError": 5.130488220485252,
+      "wholeMeanError": 0.20524273043364483,
+      "passed": true
+    },
+    {
+      "key": "m847-s2-b1-t29-r0-none",
+      "backend": "canvas",
+      "objectMeanError": 5.044118163530394,
+      "wholeMeanError": 0.2024619806825725,
+      "passed": true
+    },
+    {
+      "key": "m847-s2-b1-t29-r0-none",
+      "backend": "webgl",
+      "objectMeanError": 5.0308403250672065,
+      "wholeMeanError": 0.2019517337574678,
+      "passed": true
+    },
+    {
+      "key": "m847-s2-b1-t30-r0-none",
+      "backend": "canvas",
+      "objectMeanError": 4.85804773039524,
+      "wholeMeanError": 0.19489645864449293,
+      "passed": true
+    },
+    {
+      "key": "m847-s2-b1-t30-r0-none",
+      "backend": "webgl",
+      "objectMeanError": 4.84830929161126,
+      "wholeMeanError": 0.19452659257876329,
+      "passed": true
+    },
+    {
+      "key": "m847-s2-b1-t31-r0-none",
+      "backend": "canvas",
+      "objectMeanError": 4.990822572457215,
+      "wholeMeanError": 0.20019468918345332,
+      "passed": true
+    },
+    {
+      "key": "m847-s2-b1-t31-r0-none",
+      "backend": "webgl",
+      "objectMeanError": 4.981015474006949,
+      "wholeMeanError": 0.19981935787824243,
+      "passed": true
+    },
+    {
+      "key": "m847-s2-b1-t32-r0-none",
+      "backend": "canvas",
+      "objectMeanError": 5.015166854614655,
+      "wholeMeanError": 0.20292155945223142,
+      "passed": true
+    },
+    {
+      "key": "m847-s2-b1-t32-r0-none",
+      "backend": "webgl",
+      "objectMeanError": 5.000540439121294,
+      "wholeMeanError": 0.20235822091694747,
+      "passed": true
+    },
+    {
+      "key": "m847-s2-b1-t33-r0-none",
+      "backend": "canvas",
+      "objectMeanError": 4.798856741183564,
+      "wholeMeanError": 0.19444324269014246,
+      "passed": true
+    },
+    {
+      "key": "m847-s2-b1-t33-r0-none",
+      "backend": "webgl",
+      "objectMeanError": 4.784398076941679,
+      "wholeMeanError": 0.19388986724654053,
+      "passed": true
+    },
+    {
+      "key": "m847-s2-b1-t34-r0-none",
+      "backend": "canvas",
+      "objectMeanError": 5.005107445530494,
+      "wholeMeanError": 0.19978081696952868,
+      "passed": true
+    },
+    {
+      "key": "m847-s2-b1-t34-r0-none",
+      "backend": "webgl",
+      "objectMeanError": 4.992690978977279,
+      "wholeMeanError": 0.19931247187595738,
+      "passed": true
+    },
+    {
+      "key": "m847-s2-b1-t35-r0-none",
+      "backend": "canvas",
+      "objectMeanError": 5.022943335216495,
+      "wholeMeanError": 0.2001556346619051,
+      "passed": true
+    },
+    {
+      "key": "m847-s2-b1-t35-r0-none",
+      "backend": "webgl",
+      "objectMeanError": 5.0102337679039755,
+      "wholeMeanError": 0.19967650868534262,
+      "passed": true
+    },
+    {
+      "key": "m847-s2-b1-t36-r0-none",
+      "backend": "canvas",
+      "objectMeanError": 5.305771290768111,
+      "wholeMeanError": 0.2038005255406199,
+      "passed": true
+    },
+    {
+      "key": "m847-s2-b1-t36-r0-none",
+      "backend": "webgl",
+      "objectMeanError": 5.291297320370189,
+      "wholeMeanError": 0.2032698388193168,
+      "passed": true
+    },
+    {
+      "key": "m847-s2-b1-t37-r0-none",
+      "backend": "canvas",
+      "objectMeanError": 5.256808114863292,
+      "wholeMeanError": 0.20251195571001837,
+      "passed": true
+    },
+    {
+      "key": "m847-s2-b1-t37-r0-none",
+      "backend": "webgl",
+      "objectMeanError": 5.2425042228153504,
+      "wholeMeanError": 0.2019841462178947,
+      "passed": true
+    },
+    {
+      "key": "m847-s2-b1-t38-r0-none",
+      "backend": "canvas",
+      "objectMeanError": 5.356548398127513,
+      "wholeMeanError": 0.2004926245196972,
+      "passed": true
+    },
+    {
+      "key": "m847-s2-b1-t38-r0-none",
+      "backend": "webgl",
+      "objectMeanError": 5.345946332121585,
+      "wholeMeanError": 0.2001038744558696,
+      "passed": true
+    },
+    {
+      "key": "m847-s2-b1-t39-r0-none",
+      "backend": "canvas",
+      "objectMeanError": 5.504469347250096,
+      "wholeMeanError": 0.20606256123461753,
+      "passed": true
+    },
+    {
+      "key": "m847-s2-b1-t39-r0-none",
+      "backend": "webgl",
+      "objectMeanError": 5.4938489516029625,
+      "wholeMeanError": 0.20567009121763938,
+      "passed": true
+    },
+    {
+      "key": "m847-s2-b1-t40-r0-none",
+      "backend": "canvas",
+      "objectMeanError": 5.737755746181583,
+      "wholeMeanError": 0.21286717832478042,
+      "passed": true
+    },
+    {
+      "key": "m847-s2-b1-t40-r0-none",
+      "backend": "webgl",
+      "objectMeanError": 5.728207518767785,
+      "wholeMeanError": 0.21252625409294576,
+      "passed": true
+    },
+    {
+      "key": "m847-s2-b1-t41-r0-none",
+      "backend": "canvas",
+      "objectMeanError": 5.4552635711595565,
+      "wholeMeanError": 0.20243159774082162,
+      "passed": true
+    },
+    {
+      "key": "m847-s2-b1-t41-r0-none",
+      "backend": "webgl",
+      "objectMeanError": 5.445670334190804,
+      "wholeMeanError": 0.20209300720613768,
+      "passed": true
+    },
+    {
+      "key": "m847-s2-b1-t42-r0-none",
+      "backend": "canvas",
+      "objectMeanError": 5.459978568660704,
+      "wholeMeanError": 0.20722827786713646,
+      "passed": true
+    },
+    {
+      "key": "m847-s2-b1-t42-r0-none",
+      "backend": "webgl",
+      "objectMeanError": 5.453221928372637,
+      "wholeMeanError": 0.20698430678423715,
+      "passed": true
+    },
+    {
+      "key": "m847-s2-b1-t43-r0-none",
+      "backend": "canvas",
+      "objectMeanError": 5.429831150717145,
+      "wholeMeanError": 0.20589802062589357,
+      "passed": true
+    },
+    {
+      "key": "m847-s2-b1-t43-r0-none",
+      "backend": "webgl",
+      "objectMeanError": 5.422446502271702,
+      "wholeMeanError": 0.20563109154794731,
+      "passed": true
+    },
+    {
+      "key": "m847-s2-b1-t44-r0-none",
+      "backend": "canvas",
+      "objectMeanError": 5.317133078814386,
+      "wholeMeanError": 0.21129047169404871,
+      "passed": true
+    },
+    {
+      "key": "m847-s2-b1-t44-r0-none",
+      "backend": "webgl",
+      "objectMeanError": 5.301987055559133,
+      "wholeMeanError": 0.21071483636993207,
+      "passed": true
+    },
+    {
+      "key": "m847-s2-b1-t45-r0-none",
+      "backend": "canvas",
+      "objectMeanError": 5.143355552698594,
+      "wholeMeanError": 0.20492451487023847,
+      "passed": true
+    },
+    {
+      "key": "m847-s2-b1-t45-r0-none",
+      "backend": "webgl",
+      "objectMeanError": 5.128108341157511,
+      "wholeMeanError": 0.2043415842492596,
+      "passed": true
+    },
+    {
+      "key": "m847-s2-b1-t46-r0-none",
+      "backend": "canvas",
+      "objectMeanError": 4.975593208997191,
+      "wholeMeanError": 0.20051631553500304,
+      "passed": true
+    },
+    {
+      "key": "m847-s2-b1-t46-r0-none",
+      "backend": "webgl",
+      "objectMeanError": 4.973712595886947,
+      "wholeMeanError": 0.20044770583607788,
+      "passed": true
+    },
+    {
+      "key": "m847-s2-b1-t47-r0-none",
+      "backend": "canvas",
+      "objectMeanError": 5.039569140654391,
+      "wholeMeanError": 0.2031104143928079,
+      "passed": true
+    },
+    {
+      "key": "m847-s2-b1-t47-r0-none",
+      "backend": "webgl",
+      "objectMeanError": 5.037546167405924,
+      "wholeMeanError": 0.20303379632289112,
+      "passed": true
+    },
+    {
+      "key": "m847-s2-b1-t48-r0-none",
+      "backend": "canvas",
+      "objectMeanError": 5.082471257808518,
+      "wholeMeanError": 0.2085452908783956,
+      "passed": true
+    },
+    {
+      "key": "m847-s2-b1-t48-r0-none",
+      "backend": "webgl",
+      "objectMeanError": 5.079713833534966,
+      "wholeMeanError": 0.20843912261763428,
+      "passed": true
+    },
+    {
+      "key": "m847-s2-b1-t49-r0-none",
+      "backend": "canvas",
+      "objectMeanError": 4.866332443510194,
+      "wholeMeanError": 0.1997714971405229,
+      "passed": true
+    },
+    {
+      "key": "m847-s2-b1-t49-r0-none",
+      "backend": "webgl",
+      "objectMeanError": 4.863740278269655,
+      "wholeMeanError": 0.1996752919714435,
+      "passed": true
+    },
+    {
+      "key": "m847-s2-b1-t5-r0-freeze",
+      "backend": "canvas",
+      "objectMeanError": 3.086658135758019,
+      "wholeMeanError": 0.12938894134720946,
+      "passed": true
+    },
+    {
+      "key": "m847-s2-b1-t5-r0-freeze",
+      "backend": "webgl",
+      "objectMeanError": 3.0099175787055805,
+      "wholeMeanError": 0.12644586999431934,
+      "passed": true
+    },
+    {
+      "key": "m847-s2-b1-t5-r0-golden",
+      "backend": "canvas",
+      "objectMeanError": 4.0353924085510435,
+      "wholeMeanError": 0.165715056774663,
+      "passed": true
+    },
+    {
+      "key": "m847-s2-b1-t5-r0-golden",
+      "backend": "webgl",
+      "objectMeanError": 3.755926729562248,
+      "wholeMeanError": 0.1545698677013123,
+      "passed": true
+    },
+    {
+      "key": "m847-s2-b1-t5-r45-none",
+      "backend": "canvas",
+      "objectMeanError": 7.617694631786522,
+      "wholeMeanError": 0.31325528512593187,
+      "passed": true
+    },
+    {
+      "key": "m847-s2-b1-t5-r45-none",
+      "backend": "webgl",
+      "objectMeanError": 7.607568368874982,
+      "wholeMeanError": 0.3128688887053845,
+      "passed": true
+    },
+    {
+      "key": "m847-s2-b1-t5-r45-freeze",
+      "backend": "canvas",
+      "objectMeanError": 5.065019371815829,
+      "wholeMeanError": 0.215292752334495,
+      "passed": true
+    },
+    {
+      "key": "m847-s2-b1-t5-r45-freeze",
+      "backend": "webgl",
+      "objectMeanError": 5.217424841623165,
+      "wholeMeanError": 0.22132376377878626,
+      "passed": true
+    },
+    {
+      "key": "m847-s2-b1-t5-r45-golden",
+      "backend": "canvas",
+      "objectMeanError": 5.665159983829619,
+      "wholeMeanError": 0.2402707268210018,
+      "passed": true
+    },
+    {
+      "key": "m847-s2-b1-t5-r45-golden",
+      "backend": "webgl",
+      "objectMeanError": 5.849107741444638,
+      "wholeMeanError": 0.24754261191374338,
+      "passed": true
+    },
+    {
+      "key": "m847-s2-b1-t5-r90-none",
+      "backend": "canvas",
+      "objectMeanError": 5.269006105061163,
+      "wholeMeanError": 0.2191563624961704,
+      "passed": true
+    },
+    {
+      "key": "m847-s2-b1-t5-r90-none",
+      "backend": "webgl",
+      "objectMeanError": 5.257202193513153,
+      "wholeMeanError": 0.2186915279213899,
+      "passed": true
+    },
+    {
+      "key": "m847-s2-b1-t5-r90-freeze",
+      "backend": "canvas",
+      "objectMeanError": 3.3060627413399484,
+      "wholeMeanError": 0.14451526816374335,
+      "passed": true
+    },
+    {
+      "key": "m847-s2-b1-t5-r90-freeze",
+      "backend": "webgl",
+      "objectMeanError": 3.246062428165644,
+      "wholeMeanError": 0.1420979468651067,
+      "passed": true
+    },
+    {
+      "key": "m847-s2-b1-t5-r90-golden",
+      "backend": "canvas",
+      "objectMeanError": 4.199496791529262,
+      "wholeMeanError": 0.181063862719567,
+      "passed": true
+    },
+    {
+      "key": "m847-s2-b1-t5-r90-golden",
+      "backend": "webgl",
+      "objectMeanError": 3.9768754599747584,
+      "wholeMeanError": 0.1718225416794322,
+      "passed": true
+    },
+    {
+      "key": "m847-s2-b1-t5-r135-none",
+      "backend": "canvas",
+      "objectMeanError": 8.40009694838499,
+      "wholeMeanError": 0.334407975938585,
+      "passed": false
+    },
+    {
+      "key": "m847-s2-b1-t5-r135-none",
+      "backend": "webgl",
+      "objectMeanError": 8.391579432484034,
+      "wholeMeanError": 0.3340777677648208,
+      "passed": false
+    },
+    {
+      "key": "m847-s2-b1-t5-r135-freeze",
+      "backend": "canvas",
+      "objectMeanError": 5.692559864439602,
+      "wholeMeanError": 0.2318379969378702,
+      "passed": true
+    },
+    {
+      "key": "m847-s2-b1-t5-r135-freeze",
+      "backend": "webgl",
+      "objectMeanError": 5.817646090534979,
+      "wholeMeanError": 0.23778075174568528,
+      "passed": true
+    },
+    {
+      "key": "m847-s2-b1-t5-r135-golden",
+      "backend": "canvas",
+      "objectMeanError": 6.149518986524651,
+      "wholeMeanError": 0.25055130603266695,
+      "passed": true
+    },
+    {
+      "key": "m847-s2-b1-t5-r135-golden",
+      "backend": "webgl",
+      "objectMeanError": 6.3106774469458555,
+      "wholeMeanError": 0.25903938642514296,
+      "passed": true
+    },
+    {
+      "key": "m847-s2-b1-t5-r180-none",
+      "backend": "canvas",
+      "objectMeanError": 6.053609336027818,
+      "wholeMeanError": 0.24944936216267108,
+      "passed": true
+    },
+    {
+      "key": "m847-s2-b1-t5-r180-none",
+      "backend": "webgl",
+      "objectMeanError": 6.049054701443859,
+      "wholeMeanError": 0.2492891997293709,
+      "passed": true
+    },
+    {
+      "key": "m847-s2-b1-t5-r180-freeze",
+      "backend": "canvas",
+      "objectMeanError": 3.84436044580801,
+      "wholeMeanError": 0.1649123297797309,
+      "passed": true
+    },
+    {
+      "key": "m847-s2-b1-t5-r180-freeze",
+      "backend": "webgl",
+      "objectMeanError": 3.798136335185949,
+      "wholeMeanError": 0.16304188148648133,
+      "passed": true
+    },
+    {
+      "key": "m847-s2-b1-t5-r180-golden",
+      "backend": "canvas",
+      "objectMeanError": 4.65994903580489,
+      "wholeMeanError": 0.1981966754190283,
+      "passed": true
+    },
+    {
+      "key": "m847-s2-b1-t5-r180-golden",
+      "backend": "webgl",
+      "objectMeanError": 4.462190129469647,
+      "wholeMeanError": 0.1899546056011923,
+      "passed": true
+    },
+    {
+      "key": "m847-s2-b1-t5-r225-none",
+      "backend": "canvas",
+      "objectMeanError": 8.988154308001246,
+      "wholeMeanError": 0.37415742063834,
+      "passed": false
+    },
+    {
+      "key": "m847-s2-b1-t5-r225-none",
+      "backend": "webgl",
+      "objectMeanError": 8.989245289154178,
+      "wholeMeanError": 0.37421969744115097,
+      "passed": false
+    },
+    {
+      "key": "m847-s2-b1-t5-r225-freeze",
+      "backend": "canvas",
+      "objectMeanError": 6.17388787033151,
+      "wholeMeanError": 0.2629835340711805,
+      "passed": true
+    },
+    {
+      "key": "m847-s2-b1-t5-r225-freeze",
+      "backend": "webgl",
+      "objectMeanError": 6.3162453766085225,
+      "wholeMeanError": 0.2687697965335223,
+      "passed": true
+    },
+    {
+      "key": "m847-s2-b1-t5-r225-golden",
+      "backend": "canvas",
+      "objectMeanError": 6.572443359619477,
+      "wholeMeanError": 0.27979407216988356,
+      "passed": true
+    },
+    {
+      "key": "m847-s2-b1-t5-r225-golden",
+      "backend": "webgl",
+      "objectMeanError": 6.752110254541171,
+      "wholeMeanError": 0.28708683088714,
+      "passed": true
+    },
+    {
+      "key": "m847-s2-b1-t5-r270-none",
+      "backend": "canvas",
+      "objectMeanError": 4.777475588340621,
+      "wholeMeanError": 0.1953688328562219,
+      "passed": true
+    },
+    {
+      "key": "m847-s2-b1-t5-r270-none",
+      "backend": "webgl",
+      "objectMeanError": 4.764140569793695,
+      "wholeMeanError": 0.19486324335235397,
+      "passed": true
+    },
+    {
+      "key": "m847-s2-b1-t5-r270-freeze",
+      "backend": "canvas",
+      "objectMeanError": 2.847970664828431,
+      "wholeMeanError": 0.12349287045547386,
+      "passed": true
+    },
+    {
+      "key": "m847-s2-b1-t5-r270-freeze",
+      "backend": "webgl",
+      "objectMeanError": 2.7784326491013074,
+      "wholeMeanError": 0.12072694067861518,
+      "passed": true
+    },
+    {
+      "key": "m847-s2-b1-t5-r270-golden",
+      "backend": "canvas",
+      "objectMeanError": 3.7924882557189545,
+      "wholeMeanError": 0.16118326623455373,
+      "passed": true
+    },
+    {
+      "key": "m847-s2-b1-t5-r270-golden",
+      "backend": "webgl",
+      "objectMeanError": 3.523114021650327,
+      "wholeMeanError": 0.15011473512337878,
+      "passed": true
+    },
+    {
+      "key": "m847-s2-b1-t5-r315-none",
+      "backend": "canvas",
+      "objectMeanError": 8.810562365260239,
+      "wholeMeanError": 0.3308669046638838,
+      "passed": false
+    },
+    {
+      "key": "m847-s2-b1-t5-r315-none",
+      "backend": "webgl",
+      "objectMeanError": 8.802133114327757,
+      "wholeMeanError": 0.3305689344219133,
+      "passed": false
+    },
+    {
+      "key": "m847-s2-b1-t5-r315-freeze",
+      "backend": "canvas",
+      "objectMeanError": 5.958582709721229,
+      "wholeMeanError": 0.2305632298288782,
+      "passed": true
+    },
+    {
+      "key": "m847-s2-b1-t5-r315-freeze",
+      "backend": "webgl",
+      "objectMeanError": 6.126174594960173,
+      "wholeMeanError": 0.2366859735227099,
+      "passed": true
+    },
+    {
+      "key": "m847-s2-b1-t5-r315-golden",
+      "backend": "canvas",
+      "objectMeanError": 6.53961833022554,
+      "wholeMeanError": 0.25227065242193886,
+      "passed": true
+    },
+    {
+      "key": "m847-s2-b1-t5-r315-golden",
+      "backend": "webgl",
+      "objectMeanError": 6.756030349578737,
+      "wholeMeanError": 0.2601984609965405,
+      "passed": true
+    }
+  ],
+  "requested80": [
+    {
+      "group": "m846",
+      "requestedComparisons": 32,
+      "passedAgainstAdobe": 32,
+      "remainingAgainstAdobe": 0,
+      "remaining": []
+    },
+    {
+      "group": "m847",
+      "requestedComparisons": 48,
+      "passedAgainstAdobe": 48,
+      "remainingAgainstAdobe": 0,
+      "remaining": []
+    }
+  ],
+  "nativeStoneFormula": {
+    "comparisons": 75,
+    "maximumObjectMeanError": 0.598856671466717,
+    "frames": [
+      {
+        "key": "m846-s0-b1-t0-r0-stone",
+        "objectMeanError": 0.4633826325615832,
+        "wholeMeanError": 0.0205239838244869
+      },
+      {
+        "key": "m846-s0-b1-t5-r0-stone",
+        "objectMeanError": 0.47961994941306396,
+        "wholeMeanError": 0.020741466447418883
+      },
+      {
+        "key": "m846-s0-b1-t5-r45-stone",
+        "objectMeanError": 0.4927676201231922,
+        "wholeMeanError": 0.0205085754394532
+      },
+      {
+        "key": "m846-s0-b1-t5-r90-stone",
+        "objectMeanError": 0.5199200121062779,
+        "wholeMeanError": 0.02214285158643543
+      },
+      {
+        "key": "m846-s0-b1-t5-r135-stone",
+        "objectMeanError": 0.4808748913198657,
+        "wholeMeanError": 0.0201630536247703
+      },
+      {
+        "key": "m846-s0-b1-t5-r180-stone",
+        "objectMeanError": 0.468367166050546,
+        "wholeMeanError": 0.02043051626168053
+      },
+      {
+        "key": "m846-s0-b1-t5-r225-stone",
+        "objectMeanError": 0.487688108554697,
+        "wholeMeanError": 0.020424278109681452
+      },
+      {
+        "key": "m846-s0-b1-t5-r270-stone",
+        "objectMeanError": 0.5102211557169747,
+        "wholeMeanError": 0.021725209554036534
+      },
+      {
+        "key": "m846-s0-b1-t5-r315-stone",
+        "objectMeanError": 0.477449249779349,
+        "wholeMeanError": 0.019952228022556754
+      },
+      {
+        "key": "m846-s1-b1-t0-r0-stone",
+        "objectMeanError": 0.44707048869256993,
+        "wholeMeanError": 0.02974343393363213
+      },
+      {
+        "key": "m846-s1-b1-t5-r0-stone",
+        "objectMeanError": 0.4503467358208797,
+        "wholeMeanError": 0.029778588986864363
+      },
+      {
+        "key": "m846-s1-b1-t19-r0-stone",
+        "objectMeanError": 0.43847516487055965,
+        "wholeMeanError": 0.029162074070350884
+      },
+      {
+        "key": "m846-s1-b1-t5-r45-stone",
+        "objectMeanError": 0.5070621219733916,
+        "wholeMeanError": 0.03307421815161621
+      },
+      {
+        "key": "m846-s1-b1-t5-r90-stone",
+        "objectMeanError": 0.4679869769859017,
+        "wholeMeanError": 0.030778638054342913
+      },
+      {
+        "key": "m846-s1-b1-t5-r135-stone",
+        "objectMeanError": 0.49189217541260805,
+        "wholeMeanError": 0.03196200202493116
+      },
+      {
+        "key": "m846-s1-b1-t5-r180-stone",
+        "objectMeanError": 0.43578473178945687,
+        "wholeMeanError": 0.028875941856234776
+      },
+      {
+        "key": "m846-s1-b1-t5-r225-stone",
+        "objectMeanError": 0.4843106553686208,
+        "wholeMeanError": 0.03150356517118576
+      },
+      {
+        "key": "m846-s1-b1-t5-r270-stone",
+        "objectMeanError": 0.4612112535101308,
+        "wholeMeanError": 0.03042828428979022
+      },
+      {
+        "key": "m846-s1-b1-t5-r315-stone",
+        "objectMeanError": 0.5010604880930023,
+        "wholeMeanError": 0.032654302260455056
+      },
+      {
+        "key": "m846-s2-b1-t0-r0-stone",
+        "objectMeanError": 0.2922281424442673,
+        "wholeMeanError": 0.02437826418409161
+      },
+      {
+        "key": "m846-s2-b1-t5-r0-stone",
+        "objectMeanError": 0.29243629573041346,
+        "wholeMeanError": 0.024435798794615503
+      },
+      {
+        "key": "m846-s2-b8-t5-r0-stone",
+        "objectMeanError": 0.2927206438878639,
+        "wholeMeanError": 0.02315337237189798
+      },
+      {
+        "key": "m846-s2-b8-t5-r45-stone",
+        "objectMeanError": 0.2883874253652727,
+        "wholeMeanError": 0.022867165359796267
+      },
+      {
+        "key": "m846-s2-b8-t5-r90-stone",
+        "objectMeanError": 0.2859099686821489,
+        "wholeMeanError": 0.02286010442995558
+      },
+      {
+        "key": "m846-s2-b8-t5-r135-stone",
+        "objectMeanError": 0.28008446560640476,
+        "wholeMeanError": 0.02282816569010417
+      },
+      {
+        "key": "m846-s2-b8-t5-r180-stone",
+        "objectMeanError": 0.27147698191011693,
+        "wholeMeanError": 0.022608543844784015
+      },
+      {
+        "key": "m846-s2-b8-t5-r225-stone",
+        "objectMeanError": 0.2850776059215958,
+        "wholeMeanError": 0.02295607024548101
+      },
+      {
+        "key": "m846-s2-b8-t5-r270-stone",
+        "objectMeanError": 0.2810491137470078,
+        "wholeMeanError": 0.022813789517271758
+      },
+      {
+        "key": "m846-s2-b8-t5-r315-stone",
+        "objectMeanError": 0.27991676918637337,
+        "wholeMeanError": 0.02272101009593291
+      },
+      {
+        "key": "m846-s3-b1-t0-r0-stone",
+        "objectMeanError": 0.22721911731199662,
+        "wholeMeanError": 0.011925521551394
+      },
+      {
+        "key": "m846-s3-b1-t5-r0-stone",
+        "objectMeanError": 0.23336041185939768,
+        "wholeMeanError": 0.01226918837603401
+      },
+      {
+        "key": "m846-s3-b1-t19-r0-stone",
+        "objectMeanError": 0.23023325538166342,
+        "wholeMeanError": 0.012141253901462931
+      },
+      {
+        "key": "m846-s3-b8-t5-r0-stone",
+        "objectMeanError": 0.23336041185939768,
+        "wholeMeanError": 0.01226918837603401
+      },
+      {
+        "key": "m846-s3-b8-t5-r45-stone",
+        "objectMeanError": 0.23741573870016733,
+        "wholeMeanError": 0.012595382391237748
+      },
+      {
+        "key": "m846-s3-b8-t5-r90-stone",
+        "objectMeanError": 0.23570338202395055,
+        "wholeMeanError": 0.012521152870327823
+      },
+      {
+        "key": "m846-s3-b8-t5-r135-stone",
+        "objectMeanError": 0.23484596680831024,
+        "wholeMeanError": 0.01271348841050092
+      },
+      {
+        "key": "m846-s3-b8-t5-r180-stone",
+        "objectMeanError": 0.22617529338811465,
+        "wholeMeanError": 0.012195602117800247
+      },
+      {
+        "key": "m846-s3-b8-t5-r225-stone",
+        "objectMeanError": 0.23079410550848492,
+        "wholeMeanError": 0.012319721895105702
+      },
+      {
+        "key": "m846-s3-b8-t5-r270-stone",
+        "objectMeanError": 0.22420914593362135,
+        "wholeMeanError": 0.011914406570733763
+      },
+      {
+        "key": "m846-s3-b8-t5-r315-stone",
+        "objectMeanError": 0.23394487818768175,
+        "wholeMeanError": 0.012267049153645836
+      },
+      {
+        "key": "m847-s0-b1-t0-r0-stone",
+        "objectMeanError": 0.253165616633109,
+        "wholeMeanError": 0.00972978180530025
+      },
+      {
+        "key": "m847-s0-b1-t5-r0-stone",
+        "objectMeanError": 0.2557026600267219,
+        "wholeMeanError": 0.009839241177428008
+      },
+      {
+        "key": "m847-s0-b1-t19-r0-stone",
+        "objectMeanError": 0.26119811406206067,
+        "wholeMeanError": 0.010105970794079355
+      },
+      {
+        "key": "m847-s0-b1-t39-r0-stone",
+        "objectMeanError": 0.598856671466717,
+        "wholeMeanError": 0.020543865129059438
+      },
+      {
+        "key": "m847-s0-b8-t5-r0-stone",
+        "objectMeanError": 0.2557026600267219,
+        "wholeMeanError": 0.009839241177428008
+      },
+      {
+        "key": "m847-s0-b8-t5-r45-stone",
+        "objectMeanError": 0.2789935732025376,
+        "wholeMeanError": 0.01085803462009804
+      },
+      {
+        "key": "m847-s0-b8-t5-r90-stone",
+        "objectMeanError": 0.27865149854161064,
+        "wholeMeanError": 0.011475746304381128
+      },
+      {
+        "key": "m847-s0-b8-t5-r135-stone",
+        "objectMeanError": 0.3167433747346742,
+        "wholeMeanError": 0.013438086416207107
+      },
+      {
+        "key": "m847-s0-b8-t5-r180-stone",
+        "objectMeanError": 0.2954580702337431,
+        "wholeMeanError": 0.01287891163545496
+      },
+      {
+        "key": "m847-s0-b8-t5-r225-stone",
+        "objectMeanError": 0.3213940512007791,
+        "wholeMeanError": 0.013646668078852628
+      },
+      {
+        "key": "m847-s0-b8-t5-r270-stone",
+        "objectMeanError": 0.28005645669120366,
+        "wholeMeanError": 0.011524200439453125
+      },
+      {
+        "key": "m847-s0-b8-t5-r315-stone",
+        "objectMeanError": 0.2804156652767032,
+        "wholeMeanError": 0.011058418423521753
+      },
+      {
+        "key": "m847-s1-b1-t0-r0-stone",
+        "objectMeanError": 0.3233686518085497,
+        "wholeMeanError": 0.016903402291092228
+      },
+      {
+        "key": "m847-s1-b1-t5-r0-stone",
+        "objectMeanError": 0.3233686518085497,
+        "wholeMeanError": 0.016903402291092228
+      },
+      {
+        "key": "m847-s1-b1-t19-r0-stone",
+        "objectMeanError": 0.3233686518085497,
+        "wholeMeanError": 0.016903402291092228
+      },
+      {
+        "key": "m847-s1-b1-t39-r0-stone",
+        "objectMeanError": 0.3233686518085497,
+        "wholeMeanError": 0.016903402291092228
+      },
+      {
+        "key": "m847-s1-b8-t5-r0-stone",
+        "objectMeanError": 0.31466654640389263,
+        "wholeMeanError": 0.016947218951056994
+      },
+      {
+        "key": "m847-s1-b8-t5-r45-stone",
+        "objectMeanError": 0.32542351993174395,
+        "wholeMeanError": 0.017953745524088544
+      },
+      {
+        "key": "m847-s1-b8-t5-r90-stone",
+        "objectMeanError": 0.3310564879779392,
+        "wholeMeanError": 0.018395008760340073
+      },
+      {
+        "key": "m847-s1-b8-t5-r135-stone",
+        "objectMeanError": 0.3212105894989575,
+        "wholeMeanError": 0.018191184249578735
+      },
+      {
+        "key": "m847-s1-b8-t5-r180-stone",
+        "objectMeanError": 0.3125564990876325,
+        "wholeMeanError": 0.01773632273954504
+      },
+      {
+        "key": "m847-s1-b8-t5-r225-stone",
+        "objectMeanError": 0.3281157042400193,
+        "wholeMeanError": 0.017965309292662383
+      },
+      {
+        "key": "m847-s1-b8-t5-r270-stone",
+        "objectMeanError": 0.31990413648095195,
+        "wholeMeanError": 0.017114272772097122
+      },
+      {
+        "key": "m847-s1-b8-t5-r315-stone",
+        "objectMeanError": 0.45724283991135817,
+        "wholeMeanError": 0.022831217447916673
+      },
+      {
+        "key": "m847-s2-b1-t0-r0-stone",
+        "objectMeanError": 0.3628468780500775,
+        "wholeMeanError": 0.020320024677351417
+      },
+      {
+        "key": "m847-s2-b1-t5-r0-stone",
+        "objectMeanError": 0.367419347147047,
+        "wholeMeanError": 0.019849455590341607
+      },
+      {
+        "key": "m847-s2-b1-t19-r0-stone",
+        "objectMeanError": 0.3698379432288214,
+        "wholeMeanError": 0.020123350854013483
+      },
+      {
+        "key": "m847-s2-b1-t39-r0-stone",
+        "objectMeanError": 0.36628813848065195,
+        "wholeMeanError": 0.019441926245595893
+      },
+      {
+        "key": "m847-s2-b1-t5-r45-stone",
+        "objectMeanError": 0.5767165337129858,
+        "wholeMeanError": 0.028312757903454357
+      },
+      {
+        "key": "m847-s2-b1-t5-r90-stone",
+        "objectMeanError": 0.37289626727547776,
+        "wholeMeanError": 0.01998199762082568
+      },
+      {
+        "key": "m847-s2-b1-t5-r135-stone",
+        "objectMeanError": 0.3658422657952072,
+        "wholeMeanError": 0.019072992661420044
+      },
+      {
+        "key": "m847-s2-b1-t5-r180-stone",
+        "objectMeanError": 0.3767508348070764,
+        "wholeMeanError": 0.020646473005706194
+      },
+      {
+        "key": "m847-s2-b1-t5-r225-stone",
+        "objectMeanError": 0.38105851428066534,
+        "wholeMeanError": 0.02101236979166667
+      },
+      {
+        "key": "m847-s2-b1-t5-r270-stone",
+        "objectMeanError": 0.355634574142157,
+        "wholeMeanError": 0.019212834975298715
+      },
+      {
+        "key": "m847-s2-b1-t5-r315-stone",
+        "objectMeanError": 0.4945977804611582,
+        "wholeMeanError": 0.023896654914407175
+      }
+    ]
+  }
+}

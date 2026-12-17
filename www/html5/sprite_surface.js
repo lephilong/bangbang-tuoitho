@@ -38,6 +38,7 @@ export class SpriteSurface {
     this.width = 1; this.height = 1; this.drawCalls = 0; this.textureBytes = 0;
     this.textures = new Map(); this.lost = false; this.fallbackReason = forceCanvas ? 'user-compatibility' : null;
     this.uploadStats={count:0,bytes:0,totalMs:0,maxMs:0,warmCount:0,warmBytes:0,warmMs:0};
+    this.overlayStats={passes:0,copiedPixels:0,allocatedBytes:0,allocations:0,gpuReadbacks:0};
     this.transform = {scale: 1, x: 0, y: 0};
     this.vertexData = new Float32Array(24); this.cornerData = new Float32Array(16);
     this.cornerOrder = [0, 1, 2, 0, 2, 3];
@@ -144,7 +145,17 @@ export class SpriteSurface {
     const fragment = shader(gl.FRAGMENT_SHADER, `
       precision mediump float; varying vec2 v_uv;
       uniform sampler2D u_image; uniform float u_alpha;
-      void main() { gl_FragColor = texture2D(u_image, v_uv) * u_alpha; }
+      uniform bool u_overlay; uniform sampler2D u_backing; uniform vec4 u_backingRect;
+      void main() {
+        vec4 src=texture2D(u_image,v_uv)*u_alpha;
+        if(!u_overlay){gl_FragColor=src;return;}
+        vec4 dst=texture2D(u_backing,(gl_FragCoord.xy-u_backingRect.xy)/u_backingRect.zw);
+        vec3 cs=src.a>0.0?src.rgb/src.a:vec3(0.0);
+        vec3 cd=dst.a>0.0?dst.rgb/dst.a:vec3(0.0);
+        vec3 mixed=mix(2.0*cs*cd,1.0-2.0*(1.0-cs)*(1.0-cd),step(vec3(0.5),cd));
+        gl_FragColor=vec4(src.rgb*(1.0-dst.a)+dst.rgb*(1.0-src.a)+mixed*src.a*dst.a,
+          src.a+dst.a*(1.0-src.a));
+      }
     `);
     const program = gl.createProgram(); gl.attachShader(program, vertex); gl.attachShader(program, fragment);
     gl.linkProgram(program);
@@ -161,6 +172,20 @@ export class SpriteSurface {
     gl.vertexAttribPointer(uv, 2, gl.FLOAT, false, 16, 8);
     this.viewUniform = gl.getUniformLocation(program, 'u_view');
     this.alphaUniform = gl.getUniformLocation(program, 'u_alpha');
+    this.overlayUniform=gl.getUniformLocation(program,'u_overlay');
+    this.backingRectUniform=gl.getUniformLocation(program,'u_backingRect');
+    gl.uniform1i(gl.getUniformLocation(program,'u_backing'),1);
+    // Keep the second active sampler complete even on ordinary sprite draws.
+    gl.activeTexture(gl.TEXTURE1);const backing=gl.createTexture();
+    gl.bindTexture(gl.TEXTURE_2D,backing);
+    gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.NEAREST);
+    gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.NEAREST);
+    gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);
+    gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
+    gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,1,1,0,gl.RGBA,gl.UNSIGNED_BYTE,new Uint8Array(4));
+    this.overlayBacking={texture:backing,width:1,height:1,format:gl.RGBA};this.overlayStats.allocatedBytes=4;this.overlayStats.allocations++;
+    this.overlayBackings=new Map([[gl.RGBA,this.overlayBacking]]);
+    this.maximumTextureSize=gl.getParameter(gl.MAX_TEXTURE_SIZE);gl.activeTexture(gl.TEXTURE0);
     gl.uniform1i(gl.getUniformLocation(program, 'u_image'), 0);
     gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
     gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, true);
@@ -249,25 +274,25 @@ export class SpriteSurface {
   }
 
   draw(image, {sx = 0, sy = 0, sw, sh, x, y, width = sw, height = sh,
-    rotation = 0, alpha = 1, flipX = false, flipY = false, additive = false, matrix = null, bitmapSmoothing,invert=false,nativeBitmapFill}) {
+    rotation = 0, alpha = 1, flipX = false, flipY = false, additive = false, matrix = null, bitmapSmoothing,invert=false,overlay=false,nativeBitmapFill}) {
     if (!image || !sw || !sh || !width || !height || alpha <= 0 || this.lost) return;
     x = x * this.transform.scale + this.transform.x; y = y * this.transform.scale + this.transform.y;
     width *= this.transform.scale; height *= this.transform.scale;
     const phase=nativeBitmapPhase(nativeBitmapFill,matrix,rotation,width,height,sw,sh,this.pixelRatio||1,flipX,flipY);
     if(phase){sx+=phase.x;sy+=phase.y;}
     const options = {sx, sy, sw, sh, x, y, width, height, rotation, alpha, flipX, flipY, additive, matrix,
-      ...(bitmapSmoothing===false?{bitmapSmoothing:false}:{}),...(invert?{invert:true}:{})};
+      ...(bitmapSmoothing===false?{bitmapSmoothing:false}:{}),...(invert?{invert:true}:{}),...(overlay?{overlay:true}:{})};
     if (this.groupCapture) { this.groupCapture.push({image, options}); return; }
     this.drawTransformed(image, options);
   }
 
   drawTransformed(image, {sx, sy, sw, sh, x, y, width, height,
-    rotation, alpha, flipX, flipY, additive, matrix, bitmapSmoothing,invert=false}) {
+    rotation, alpha, flipX, flipY, additive, matrix, bitmapSmoothing,invert=false,overlay=false}) {
     this.drawCalls += 1;
     if (!this.gl) {
       const c = this.context; c.save(); c.globalAlpha = alpha;
       if(bitmapSmoothing===false)c.imageSmoothingEnabled=false;
-      c.globalCompositeOperation = invert?'difference':additive ? 'lighter' : 'source-over';
+      c.globalCompositeOperation = overlay?'overlay':invert?'difference':additive ? 'lighter' : 'source-over';
       c.translate(x, y);
       if (matrix) c.transform(...matrix, 0, 0); else c.rotate(rotation);
       c.scale(flipX ? -1 : 1, flipY ? -1 : 1);
@@ -291,6 +316,8 @@ export class SpriteSurface {
       const source = this.cornerOrder[i] * 4, target = i * 4;
       for (let j = 0; j < 4; j++) vertices[target + j] = corners[source + j];
     }
+    const backing=overlay?this.captureOverlayDestination(corners):null;
+    if(overlay&&!backing)return;
     gl.bindTexture(gl.TEXTURE_2D, this.texture(image));
     // These quads are submitted immediately (there is no deferred GL batch).
     // Restore LINEAR after the native nearest draw so a shared texture's next
@@ -301,12 +328,15 @@ export class SpriteSurface {
       gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.NEAREST);
     }
     try{
-      if(invert)gl.blendFuncSeparate(gl.ONE_MINUS_DST_COLOR,gl.ONE_MINUS_SRC_ALPHA,gl.ONE,gl.ONE_MINUS_SRC_ALPHA);
+      gl.uniform1i(this.overlayUniform,overlay?1:0);
+      if(overlay){gl.uniform4f(this.backingRectUniform,...backing);gl.blendFunc(gl.ONE,gl.ZERO);}
+      else if(invert)gl.blendFuncSeparate(gl.ONE_MINUS_DST_COLOR,gl.ONE_MINUS_SRC_ALPHA,gl.ONE,gl.ONE_MINUS_SRC_ALPHA);
       else gl.blendFunc(gl.ONE, additive ? gl.ONE : gl.ONE_MINUS_SRC_ALPHA);
       gl.uniform1f(this.alphaUniform, alpha);
       gl.bufferSubData(gl.ARRAY_BUFFER, 0, vertices); this.vertexUpdates += 1;
       gl.drawArrays(gl.TRIANGLES, 0, 6);
     }finally{
+      if(overlay){gl.uniform1i(this.overlayUniform,0);gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);}
       if(nearest){
         gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);
         gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);
@@ -314,9 +344,46 @@ export class SpriteSurface {
     }
   }
 
+  captureOverlayDestination(corners) {
+    const gl=this.gl,viewport=gl.getParameter(gl.VIEWPORT),view=gl.getUniform(this.program,this.viewUniform);
+    let minX=Infinity,minY=Infinity,maxX=-Infinity,maxY=-Infinity;
+    for(let i=0;i<4;i++){const x=corners[i*4],y=corners[i*4+1];minX=Math.min(minX,x);maxX=Math.max(maxX,x);minY=Math.min(minY,y);maxY=Math.max(maxY,y);}
+    // Read the active logical view: filter captures use a different FBO/view.
+    const scaleX=viewport[2]/view[0],scaleY=viewport[3]/view[1];
+    const left=Math.max(0,Math.floor(minX*scaleX)-1),right=Math.min(viewport[2],Math.ceil(maxX*scaleX)+1);
+    const bottom=Math.max(0,Math.floor((view[1]-maxY)*scaleY)-1),top=Math.min(viewport[3],Math.ceil((view[1]-minY)*scaleY)+1);
+    const width=right-left,height=top-bottom;if(width<=0||height<=0)return null;
+    // The alpha:false default buffer is RGB. WebGL rejects an RGB→RGBA
+    // copyTexSubImage2D; filtered groups use an RGBA attachment instead.
+    const format=gl.getParameter(gl.FRAMEBUFFER_BINDING)===null?gl.RGB:gl.RGBA;
+    let backing=this.overlayBackings.get(format);
+    if(!backing){backing={texture:gl.createTexture(),width:0,height:0,format};this.overlayBackings.set(format,backing);}
+    this.overlayBacking=backing;
+    gl.activeTexture(gl.TEXTURE1);gl.bindTexture(gl.TEXTURE_2D,backing.texture);
+    try{
+      if(backing.width===0){
+        gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.NEAREST);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.NEAREST);
+        gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
+      }
+      if(width>backing.width||height>backing.height){
+        const w=Math.max(backing.width,Math.ceil(width/32)*32),h=Math.max(backing.height,Math.ceil(height/32)*32);
+        if(w>this.maximumTextureSize||h>this.maximumTextureSize)throw Error('Overlay backing exceeds driver texture size');
+        gl.texImage2D(gl.TEXTURE_2D,0,format,w,h,0,format,gl.UNSIGNED_BYTE,null);
+        this.overlayStats.allocatedBytes+=(w*h-backing.width*backing.height)*4;this.overlayStats.allocations++;
+        backing.width=w;backing.height=h;
+      }
+      // GPU-to-GPU copy of the affected rectangle; no readPixels/readback.
+      gl.copyTexSubImage2D(gl.TEXTURE_2D,0,0,0,viewport[0]+left,viewport[1]+bottom,width,height);
+      this.overlayStats.passes++;this.overlayStats.copiedPixels+=width*height;
+      return [viewport[0]+left,viewport[1]+bottom,backing.width,backing.height];
+    }finally{gl.activeTexture(gl.TEXTURE0);}
+  }
+
   dispose() {
     this.colorFilters?.dispose();
     if (!this.gl) return;
+    for(const backing of this.overlayBackings?.values()||[])this.gl.deleteTexture(backing.texture);
+    this.overlayBackings?.clear();this.overlayBacking=null;this.overlayStats.allocatedBytes=0;
     for (const texture of this.textures.values()) this.gl.deleteTexture(texture);
     this.textures.clear(); this.textureBytes = 0;
   }

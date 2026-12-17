@@ -584,7 +584,7 @@ export class BattleView {
     if (drawX < -radius || drawY < -radius || drawX > this.width + radius || drawY > this.height + radius) return false;
     this.surface.draw(image, {sx: frame.sx, sy: frame.sy, sw: frame.w, sh: frame.h,
       x: pos.x, y: pos.y, width: drawWidth * zoom, height: drawHeight * zoom, matrix, alpha,
-      additive:additive===true,...(additive==='invert'?{invert:true}:{}),
+      additive:additive===true,...(additive==='invert'?{invert:true}:{}),...(additive==='overlay'?{overlay:true}:{}),
       // Native SWF bitmap fills 0x42/0x43 explicitly disable interpolation.
       // Older descriptors have no fill tag and retain their established path.
       ...([0x41,0x43].includes(frame.sourceFillType)?{nativeBitmapFill:frame.sourceFillType}:{}),
@@ -811,7 +811,7 @@ export class BattleView {
       const asset = frame?.asset || (frame?.assetIndex != null ? (layer.assets || derived.assets)?.[frame.assetIndex] : null)
         || layer.asset || derived.asset;
       const drawn = !!frame && this.drawFrame(asset, frame, x, y, rotation, alpha, placement,
-        nestedBody&&layer.nativeBlend==='invert'?'invert':!!nestedBody&&layer.nativeBlend==='add');
+        nestedBody&&['invert','overlay'].includes(layer.nativeBlend)?layer.nativeBlend:!!nestedBody&&layer.nativeBlend==='add');
       submitted.frames.push({layer: layer.name || part.kind, index, drawn});
       submitted.drawn ||= drawn;
     }

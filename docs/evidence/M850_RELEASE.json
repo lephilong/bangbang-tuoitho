@@ -1,0 +1,97 @@
+{
+  "build": "bb-native-overlay-20261217am",
+  "stage": {
+    "mode": "stage",
+    "build": "bb-native-overlay-20261217am",
+    "backup": "/srv/bb-html5/backups/before-native-overlay-stage-20261217T140430Z",
+    "httpVerifiedFiles": 7,
+    "frontendOnly": true,
+    "serverRestarted": false,
+    "healthy": true
+  },
+  "deploy": {
+    "mode": "deploy",
+    "build": "bb-native-overlay-20261217am",
+    "backup": "/srv/bb-html5/backups/before-native-overlay-deploy-20261217T140612Z",
+    "httpVerifiedFiles": 7,
+    "frontendOnly": true,
+    "serverRestarted": false,
+    "healthy": true
+  },
+  "public": {
+    "url": "https://bangbang.goltong.io.vn/html5/",
+    "build": "bb-native-overlay-20261217am",
+    "publicIndexUpdated": true,
+    "healthy": true,
+    "files": [
+      {
+        "path": "www/html5/assets_m850/15f0ae87488f433cc7de1ad094480142b7d67d2be18bebc61067f2f1e2d66818.png",
+        "sha256Verified": true
+      },
+      {
+        "path": "www/html5/battle_view.js",
+        "sha256Verified": true
+      },
+      {
+        "path": "www/html5/index.html",
+        "buildVerified": true
+      },
+      {
+        "path": "www/html5/m72_sprite_filters.js",
+        "sha256Verified": true
+      },
+      {
+        "path": "www/html5/m847_body_timelines.js",
+        "sha256Verified": true
+      },
+      {
+        "path": "www/html5/m850_native_body_catalog.json",
+        "sha256Verified": true
+      },
+      {
+        "path": "www/html5/sprite_surface.js",
+        "sha256Verified": true
+      }
+    ]
+  },
+  "manifest": {
+    "build": "bb-native-overlay-20261217am",
+    "files": [
+      {
+        "path": "www/html5/assets_m850/15f0ae87488f433cc7de1ad094480142b7d67d2be18bebc61067f2f1e2d66818.png",
+        "sha256": "15f0ae87488f433cc7de1ad094480142b7d67d2be18bebc61067f2f1e2d66818"
+      },
+      {
+        "path": "www/html5/battle_view.js",
+        "sha256": "750ed7fa82e9ef7ee41888844b33ec4bca4f7db1f4e1f94304c3f09ba4011c2a"
+      },
+      {
+        "path": "www/html5/index.html",
+        "sha256": "91ac92741d1822e795aad2eded6a93e9a9de9cabf9acd75e5b183b050105060b"
+      },
+      {
+        "path": "www/html5/m72_sprite_filters.js",
+        "sha256": "f4a13cb8aa5d9296bd775972a820bc255569e9b0a19c63d396aa8de14fc913e0"
+      },
+      {
+        "path": "www/html5/m847_body_timelines.js",
+        "sha256": "862ba4f141bba446553b49601ae7b9b4cd6b7bf9825d343a89ab87703117f0cb"
+      },
+      {
+        "path": "www/html5/m850_native_body_catalog.json",
+        "sha256": "6fe87c87fec26cba982e9ad21449bd763dae881afd47f2123524daef4e9f5cdb"
+      },
+      {
+        "path": "www/html5/sprite_surface.js",
+        "sha256": "23a4c57397eb8f7f47994a3b479c8f65533ddf5d6b732a3b7f846f98d8ab592a"
+      }
+    ]
+  },
+  "stageStopped": true,
+  "productionHealthyAfterStoppingStage": true,
+  "nodeTests": {
+    "passed": 230,
+    "failed": 0
+  },
+  "backendTestsRerun": false
+}

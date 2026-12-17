@@ -1,0 +1,63 @@
+{
+  "sourceSha256": "2f672e0bed4067a1899d2d459e40172dfdc0d15d54dae713139ca9ac752d6a3e",
+  "nativeDisplayList": [
+    {
+      "path": "0",
+      "name": "shadow",
+      "alpha": 1,
+      "blend": "normal"
+    },
+    {
+      "path": "0/0",
+      "name": "instance73",
+      "alpha": 1,
+      "blend": "normal"
+    },
+    {
+      "path": "1",
+      "name": "body",
+      "alpha": 1,
+      "blend": "normal"
+    },
+    {
+      "path": "1/0",
+      "name": "instance74",
+      "alpha": 1,
+      "blend": "normal"
+    },
+    {
+      "path": "1/1",
+      "name": "instance76",
+      "alpha": 1,
+      "blend": "normal"
+    },
+    {
+      "path": "1/2",
+      "name": "instance77",
+      "alpha": 1,
+      "blend": "normal"
+    },
+    {
+      "path": "1/3",
+      "name": "instance79",
+      "alpha": 1,
+      "blend": "normal"
+    },
+    {
+      "path": "1/4",
+      "name": "instance81",
+      "alpha": 1,
+      "blend": "overlay"
+    },
+    {
+      "path": "1/5",
+      "name": "instance84",
+      "alpha": 1,
+      "blend": "overlay"
+    }
+  ],
+  "runtime": "Adobe Flash 32.0.0.465 MEDIUM",
+  "privateDesktop": true,
+  "desktopSwitched": false,
+  "inputInjected": false
+}

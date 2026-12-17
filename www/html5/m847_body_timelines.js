@@ -1,10 +1,10 @@
 // Only these three source-audited trees may use the depth/clock compositor.
 import {replaceNativeBodySource,sourceBodyClock} from './m845_nested_body.js';
-export const M847_CATALOG_FILE='m848_native_body_catalog.json';
-export const M847_CATALOG_SHA='431afae5d0d493a23ca9a2e0ce087fefd4a817de1faca584ea2fab7c75e9b0b1';
+export const M847_CATALOG_FILE='m850_native_body_catalog.json';
+export const M847_CATALOG_SHA='6fe87c87fec26cba982e9ad21449bd763dae881afd47f2123524daef4e9f5cdb';
 const sources=new Map([
  ['2f672e0bed4067a1899d2d459e40172dfdc0d15d54dae713139ca9ac752d6a3e',['leishen_pf03_body.swf',15,
-  [[0,17,'body','normal'],[1,16,'stage','normal'],[3,1,'static','normal'],[4,15,'stage','normal'],[6,15,'stage','normal'],[8,50,'stage','invert'],[12,50,'stage','invert']]]],
+  [[0,17,'body','normal'],[1,16,'stage','normal'],[3,1,'static','normal'],[4,15,'stage','normal'],[6,15,'stage','normal'],[8,50,'stage','overlay'],[12,50,'stage','overlay']]]],
  ['1131cff6f4485b854f09ba15c8f104914e8d1e4e0739f40c7feb271ef91b4499',['sishen_pf01_body.swf',17,
   [[0,17,'body','normal'],[1,18,'stage','normal'],[3,1,'static','normal'],[5,17,'body','normal']]]],
  ['bdeae9d215eaa4e7b82550483bc16e1c8323ab09497b48ab52a0540efd2990e7',['shouwang_pf01_body.swf',1,

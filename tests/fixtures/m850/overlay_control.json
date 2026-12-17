@@ -1,0 +1,1066 @@
+{
+  "runtime": "Adobe Flash 32.0.0.465 MEDIUM",
+  "runtimeSha256": "9d51df0c26e9ec4717a3da2e184cde831ca139d49e4a7c2f9e26028f8c4dfa52",
+  "source": "Self-authored solid-color sprites, blendMode=overlay, native BitmapData.draw/getPixels",
+  "privateDesktop": true,
+  "desktopSwitched": false,
+  "inputInjected": false,
+  "cases": [
+    {
+      "sourceColor": [
+        255,
+        255,
+        255
+      ],
+      "sourceAlpha": 0,
+      "destinationColor": [
+        20,
+        80,
+        200
+      ],
+      "destinationAlpha": 0,
+      "layers": 1,
+      "nativeRGBA": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "captureSha256": "b262bd68d44f93637b9949caf7ff7ce0b6b6ed839c3a2468681952b215ec4d95"
+    },
+    {
+      "sourceColor": [
+        255,
+        255,
+        255
+      ],
+      "sourceAlpha": 0.25,
+      "destinationColor": [
+        20,
+        80,
+        200
+      ],
+      "destinationAlpha": 0,
+      "layers": 1,
+      "nativeRGBA": [
+        255,
+        255,
+        255,
+        63
+      ],
+      "captureSha256": "aadd8451fffc6ed0138a805b35444eac5c9c885164a26091c7dd4bb5a142c77b"
+    },
+    {
+      "sourceColor": [
+        255,
+        255,
+        255
+      ],
+      "sourceAlpha": 0.5,
+      "destinationColor": [
+        20,
+        80,
+        200
+      ],
+      "destinationAlpha": 0,
+      "layers": 1,
+      "nativeRGBA": [
+        255,
+        255,
+        255,
+        127
+      ],
+      "captureSha256": "284fc54d9f02c9cabd5f449e8475a2870878174153889d18427568bfee57dbcd"
+    },
+    {
+      "sourceColor": [
+        255,
+        255,
+        255
+      ],
+      "sourceAlpha": 1,
+      "destinationColor": [
+        20,
+        80,
+        200
+      ],
+      "destinationAlpha": 0,
+      "layers": 1,
+      "nativeRGBA": [
+        255,
+        255,
+        255,
+        255
+      ],
+      "captureSha256": "80e0248a892250731f754c4f1fa594b39bafa249e759fef6ba701719ec07e7ba"
+    },
+    {
+      "sourceColor": [
+        40,
+        208,
+        160
+      ],
+      "sourceAlpha": 0,
+      "destinationColor": [
+        20,
+        80,
+        200
+      ],
+      "destinationAlpha": 0,
+      "layers": 1,
+      "nativeRGBA": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "captureSha256": "b262bd68d44f93637b9949caf7ff7ce0b6b6ed839c3a2468681952b215ec4d95"
+    },
+    {
+      "sourceColor": [
+        40,
+        208,
+        160
+      ],
+      "sourceAlpha": 0.25,
+      "destinationColor": [
+        20,
+        80,
+        200
+      ],
+      "destinationAlpha": 0,
+      "layers": 1,
+      "nativeRGBA": [
+        40,
+        210,
+        162,
+        63
+      ],
+      "captureSha256": "73639fb667525c721f6b2efe6312dd11e545c7ec8d241ea5ec0445a34f591bdc"
+    },
+    {
+      "sourceColor": [
+        40,
+        208,
+        160
+      ],
+      "sourceAlpha": 0.5,
+      "destinationColor": [
+        20,
+        80,
+        200
+      ],
+      "destinationAlpha": 0,
+      "layers": 1,
+      "nativeRGBA": [
+        40,
+        209,
+        161,
+        127
+      ],
+      "captureSha256": "771ec7271205d2d6bd4771e699714d30da9305e759f5f611e93e959957603a35"
+    },
+    {
+      "sourceColor": [
+        40,
+        208,
+        160
+      ],
+      "sourceAlpha": 1,
+      "destinationColor": [
+        20,
+        80,
+        200
+      ],
+      "destinationAlpha": 0,
+      "layers": 1,
+      "nativeRGBA": [
+        40,
+        208,
+        160,
+        255
+      ],
+      "captureSha256": "410400c9cec20babfd4fa771e660f4a10bcecf12a3efb6385f74d39c60ed5518"
+    },
+    {
+      "sourceColor": [
+        255,
+        255,
+        255
+      ],
+      "sourceAlpha": 0,
+      "destinationColor": [
+        20,
+        80,
+        200
+      ],
+      "destinationAlpha": 0.5,
+      "layers": 1,
+      "nativeRGBA": [
+        20,
+        80,
+        201,
+        127
+      ],
+      "captureSha256": "a8bc722da1f502ce998ab51d4818986a19f4eb44a7c171f90ba6ef7bd8645cd3"
+    },
+    {
+      "sourceColor": [
+        255,
+        255,
+        255
+      ],
+      "sourceAlpha": 0.25,
+      "destinationColor": [
+        20,
+        80,
+        200
+      ],
+      "destinationAlpha": 0.5,
+      "layers": 1,
+      "nativeRGBA": [
+        71,
+        131,
+        223,
+        158
+      ],
+      "captureSha256": "672d210ddf7194d520c2903d8bc19315e6a1507ccacd0e8e1cd81c6f656db2f7"
+    },
+    {
+      "sourceColor": [
+        255,
+        255,
+        255
+      ],
+      "sourceAlpha": 0.5,
+      "destinationColor": [
+        20,
+        80,
+        200
+      ],
+      "destinationAlpha": 0.5,
+      "layers": 1,
+      "nativeRGBA": [
+        105,
+        165,
+        237,
+        190
+      ],
+      "captureSha256": "9d757919060da4c178d22d34b3cdc65a8b90f8c8aefd5302a9f2ed4ed7e02ca4"
+    },
+    {
+      "sourceColor": [
+        255,
+        255,
+        255
+      ],
+      "sourceAlpha": 1,
+      "destinationColor": [
+        20,
+        80,
+        200
+      ],
+      "destinationAlpha": 0.5,
+      "layers": 1,
+      "nativeRGBA": [
+        148,
+        208,
+        254,
+        255
+      ],
+      "captureSha256": "a1938efadef35e9d83453f875e73739876e227f751843418c46c42c5004e1aad"
+    },
+    {
+      "sourceColor": [
+        40,
+        208,
+        160
+      ],
+      "sourceAlpha": 0,
+      "destinationColor": [
+        20,
+        80,
+        200
+      ],
+      "destinationAlpha": 0.5,
+      "layers": 1,
+      "nativeRGBA": [
+        20,
+        80,
+        201,
+        127
+      ],
+      "captureSha256": "a8bc722da1f502ce998ab51d4818986a19f4eb44a7c171f90ba6ef7bd8645cd3"
+    },
+    {
+      "sourceColor": [
+        40,
+        208,
+        160
+      ],
+      "sourceAlpha": 0.25,
+      "destinationColor": [
+        20,
+        80,
+        200
+      ],
+      "destinationAlpha": 0.5,
+      "layers": 1,
+      "nativeRGBA": [
+        21,
+        116,
+        195,
+        158
+      ],
+      "captureSha256": "539e72aceb6d87a60e5b6b4ab90030daa6bc59bc698fd2497e402ff67b010409"
+    },
+    {
+      "sourceColor": [
+        40,
+        208,
+        160
+      ],
+      "sourceAlpha": 0.5,
+      "destinationColor": [
+        20,
+        80,
+        200
+      ],
+      "destinationAlpha": 0.5,
+      "layers": 1,
+      "nativeRGBA": [
+        21,
+        139,
+        192,
+        190
+      ],
+      "captureSha256": "398cd4401149d38b9515a52f2b18357994f2009deaaa01303e1f26062cf384af"
+    },
+    {
+      "sourceColor": [
+        40,
+        208,
+        160
+      ],
+      "sourceAlpha": 1,
+      "destinationColor": [
+        20,
+        80,
+        200
+      ],
+      "destinationAlpha": 0.5,
+      "layers": 1,
+      "nativeRGBA": [
+        23,
+        169,
+        187,
+        255
+      ],
+      "captureSha256": "ecbab6628a194ea9dee1f2f02931ac8572ce9f9c2cf7f6c651dbc39dc454a172"
+    },
+    {
+      "sourceColor": [
+        255,
+        255,
+        255
+      ],
+      "sourceAlpha": 0,
+      "destinationColor": [
+        20,
+        80,
+        200
+      ],
+      "destinationAlpha": 1,
+      "layers": 1,
+      "nativeRGBA": [
+        20,
+        80,
+        200,
+        255
+      ],
+      "captureSha256": "37dbda61e8c82768533c0388891a2c8bcb7b97222f33f61213a649838ab9c69a"
+    },
+    {
+      "sourceColor": [
+        255,
+        255,
+        255
+      ],
+      "sourceAlpha": 0.25,
+      "destinationColor": [
+        20,
+        80,
+        200
+      ],
+      "destinationAlpha": 1,
+      "layers": 1,
+      "nativeRGBA": [
+        24,
+        99,
+        213,
+        255
+      ],
+      "captureSha256": "d0b325d52cd7c9a9aecba1b48be9af9b6a0604d97495a4e2c5bd46b403535b22"
+    },
+    {
+      "sourceColor": [
+        255,
+        255,
+        255
+      ],
+      "sourceAlpha": 0.5,
+      "destinationColor": [
+        20,
+        80,
+        200
+      ],
+      "destinationAlpha": 1,
+      "layers": 1,
+      "nativeRGBA": [
+        29,
+        119,
+        227,
+        255
+      ],
+      "captureSha256": "9aeca1a09fcc892c8fc0b6355aad5f886dd9b0f32b08b410d145845c093fb0fa"
+    },
+    {
+      "sourceColor": [
+        255,
+        255,
+        255
+      ],
+      "sourceAlpha": 1,
+      "destinationColor": [
+        20,
+        80,
+        200
+      ],
+      "destinationAlpha": 1,
+      "layers": 1,
+      "nativeRGBA": [
+        40,
+        160,
+        254,
+        255
+      ],
+      "captureSha256": "b31f96ad81ea9be658f93ceae72b22f49ad94496dbe8a16ce5ea4ea3bf2ccf21"
+    },
+    {
+      "sourceColor": [
+        40,
+        208,
+        160
+      ],
+      "sourceAlpha": 0,
+      "destinationColor": [
+        20,
+        80,
+        200
+      ],
+      "destinationAlpha": 1,
+      "layers": 1,
+      "nativeRGBA": [
+        20,
+        80,
+        200,
+        255
+      ],
+      "captureSha256": "37dbda61e8c82768533c0388891a2c8bcb7b97222f33f61213a649838ab9c69a"
+    },
+    {
+      "sourceColor": [
+        40,
+        208,
+        160
+      ],
+      "sourceAlpha": 0.25,
+      "destinationColor": [
+        20,
+        80,
+        200
+      ],
+      "destinationAlpha": 1,
+      "layers": 1,
+      "nativeRGBA": [
+        16,
+        92,
+        203,
+        255
+      ],
+      "captureSha256": "7f17f5d74e74173fbcb52a75ddf834345ed1f3b676165be457fca0add72afceb"
+    },
+    {
+      "sourceColor": [
+        40,
+        208,
+        160
+      ],
+      "sourceAlpha": 0.5,
+      "destinationColor": [
+        20,
+        80,
+        200
+      ],
+      "destinationAlpha": 1,
+      "layers": 1,
+      "nativeRGBA": [
+        13,
+        105,
+        207,
+        255
+      ],
+      "captureSha256": "e652b0b637d9f9ea27307fbea85b9b56a00773c10e965d8064ba1145e33f46d5"
+    },
+    {
+      "sourceColor": [
+        40,
+        208,
+        160
+      ],
+      "sourceAlpha": 1,
+      "destinationColor": [
+        20,
+        80,
+        200
+      ],
+      "destinationAlpha": 1,
+      "layers": 1,
+      "nativeRGBA": [
+        6,
+        130,
+        214,
+        255
+      ],
+      "captureSha256": "b32adad8f33d7535633795fc29d38443039a03520d9699e083ed63b11f681d4c"
+    },
+    {
+      "sourceColor": [
+        255,
+        255,
+        255
+      ],
+      "sourceAlpha": 0,
+      "destinationColor": [
+        20,
+        80,
+        200
+      ],
+      "destinationAlpha": 0,
+      "layers": 2,
+      "nativeRGBA": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "captureSha256": "b262bd68d44f93637b9949caf7ff7ce0b6b6ed839c3a2468681952b215ec4d95"
+    },
+    {
+      "sourceColor": [
+        255,
+        255,
+        255
+      ],
+      "sourceAlpha": 0.25,
+      "destinationColor": [
+        20,
+        80,
+        200
+      ],
+      "destinationAlpha": 0,
+      "layers": 2,
+      "nativeRGBA": [
+        255,
+        255,
+        255,
+        110
+      ],
+      "captureSha256": "78a4869010452b9ead1f85bf1d63cc0d73a778fae9193cb87d53e0304d435302"
+    },
+    {
+      "sourceColor": [
+        255,
+        255,
+        255
+      ],
+      "sourceAlpha": 0.5,
+      "destinationColor": [
+        20,
+        80,
+        200
+      ],
+      "destinationAlpha": 0,
+      "layers": 2,
+      "nativeRGBA": [
+        255,
+        255,
+        255,
+        190
+      ],
+      "captureSha256": "c14e4f5974e63dfb63e7a82ab3d19c829878e19aa152e15ead46990c5299ad5a"
+    },
+    {
+      "sourceColor": [
+        255,
+        255,
+        255
+      ],
+      "sourceAlpha": 1,
+      "destinationColor": [
+        20,
+        80,
+        200
+      ],
+      "destinationAlpha": 0,
+      "layers": 2,
+      "nativeRGBA": [
+        255,
+        255,
+        255,
+        255
+      ],
+      "captureSha256": "80e0248a892250731f754c4f1fa594b39bafa249e759fef6ba701719ec07e7ba"
+    },
+    {
+      "sourceColor": [
+        40,
+        208,
+        160
+      ],
+      "sourceAlpha": 0,
+      "destinationColor": [
+        20,
+        80,
+        200
+      ],
+      "destinationAlpha": 0,
+      "layers": 2,
+      "nativeRGBA": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "captureSha256": "b262bd68d44f93637b9949caf7ff7ce0b6b6ed839c3a2468681952b215ec4d95"
+    },
+    {
+      "sourceColor": [
+        40,
+        208,
+        160
+      ],
+      "sourceAlpha": 0.25,
+      "destinationColor": [
+        20,
+        80,
+        200
+      ],
+      "destinationAlpha": 0,
+      "layers": 2,
+      "nativeRGBA": [
+        35,
+        213,
+        164,
+        110
+      ],
+      "captureSha256": "e27ffb6b9d7cd1528b352098bdddc1d6bced47017deae4dfcbebce13008e7061"
+    },
+    {
+      "sourceColor": [
+        40,
+        208,
+        160
+      ],
+      "sourceAlpha": 0.5,
+      "destinationColor": [
+        20,
+        80,
+        200
+      ],
+      "destinationAlpha": 0,
+      "layers": 2,
+      "nativeRGBA": [
+        31,
+        218,
+        169,
+        190
+      ],
+      "captureSha256": "9e27f7e18f76f28c0730f1d4491f7c8ddc7f262ed6299dba7e8721a16f73d9e9"
+    },
+    {
+      "sourceColor": [
+        40,
+        208,
+        160
+      ],
+      "sourceAlpha": 1,
+      "destinationColor": [
+        20,
+        80,
+        200
+      ],
+      "destinationAlpha": 0,
+      "layers": 2,
+      "nativeRGBA": [
+        12,
+        237,
+        184,
+        255
+      ],
+      "captureSha256": "81d5c9a6acaee0f495148712ec7f382e435336be777fa615c00f24f6c4a244bc"
+    },
+    {
+      "sourceColor": [
+        255,
+        255,
+        255
+      ],
+      "sourceAlpha": 0,
+      "destinationColor": [
+        20,
+        80,
+        200
+      ],
+      "destinationAlpha": 0.5,
+      "layers": 2,
+      "nativeRGBA": [
+        20,
+        80,
+        201,
+        127
+      ],
+      "captureSha256": "a8bc722da1f502ce998ab51d4818986a19f4eb44a7c171f90ba6ef7bd8645cd3"
+    },
+    {
+      "sourceColor": [
+        255,
+        255,
+        255
+      ],
+      "sourceAlpha": 0.25,
+      "destinationColor": [
+        20,
+        80,
+        200
+      ],
+      "destinationAlpha": 0.5,
+      "layers": 2,
+      "nativeRGBA": [
+        110,
+        173,
+        233,
+        181
+      ],
+      "captureSha256": "088e02f5ea458be5e4e14c444397fe0b222502af15c280edb1a0606cb3c0fde0"
+    },
+    {
+      "sourceColor": [
+        255,
+        255,
+        255
+      ],
+      "sourceAlpha": 0.5,
+      "destinationColor": [
+        20,
+        80,
+        200
+      ],
+      "destinationAlpha": 0.5,
+      "layers": 2,
+      "nativeRGBA": [
+        171,
+        216,
+        247,
+        222
+      ],
+      "captureSha256": "3c268e2204d8e6b4dbcf7c1db2b29b70c076d8aaadeaa7bd60a0d6cffe0a850e"
+    },
+    {
+      "sourceColor": [
+        255,
+        255,
+        255
+      ],
+      "sourceAlpha": 1,
+      "destinationColor": [
+        20,
+        80,
+        200
+      ],
+      "destinationAlpha": 0.5,
+      "layers": 2,
+      "nativeRGBA": [
+        254,
+        254,
+        254,
+        255
+      ],
+      "captureSha256": "bd3e0c2632ec63dc375c55e81df010c9780e6881bc61d7d9e6b1ff389d2998b4"
+    },
+    {
+      "sourceColor": [
+        40,
+        208,
+        160
+      ],
+      "sourceAlpha": 0,
+      "destinationColor": [
+        20,
+        80,
+        200
+      ],
+      "destinationAlpha": 0.5,
+      "layers": 2,
+      "nativeRGBA": [
+        20,
+        80,
+        201,
+        127
+      ],
+      "captureSha256": "a8bc722da1f502ce998ab51d4818986a19f4eb44a7c171f90ba6ef7bd8645cd3"
+    },
+    {
+      "sourceColor": [
+        40,
+        208,
+        160
+      ],
+      "sourceAlpha": 0.25,
+      "destinationColor": [
+        20,
+        80,
+        200
+      ],
+      "destinationAlpha": 0.5,
+      "layers": 2,
+      "nativeRGBA": [
+        20,
+        145,
+        194,
+        181
+      ],
+      "captureSha256": "42028e24d7768e2e4ba0564ead858165dc42191c22264e2c048f7c75b93a7a7d"
+    },
+    {
+      "sourceColor": [
+        40,
+        208,
+        160
+      ],
+      "sourceAlpha": 0.5,
+      "destinationColor": [
+        20,
+        80,
+        200
+      ],
+      "destinationAlpha": 0.5,
+      "layers": 2,
+      "nativeRGBA": [
+        17,
+        180,
+        194,
+        222
+      ],
+      "captureSha256": "5eb1ace2b354dbb8c0a28a504866dbc5857c89d21016f0f14ad964e244294fda"
+    },
+    {
+      "sourceColor": [
+        40,
+        208,
+        160
+      ],
+      "sourceAlpha": 1,
+      "destinationColor": [
+        20,
+        80,
+        200
+      ],
+      "destinationAlpha": 0.5,
+      "layers": 2,
+      "nativeRGBA": [
+        7,
+        223,
+        204,
+        255
+      ],
+      "captureSha256": "55b312516529318eaa25a1ef7057473df12bec943ecd3a3837e32c49c466ccbc"
+    },
+    {
+      "sourceColor": [
+        255,
+        255,
+        255
+      ],
+      "sourceAlpha": 0,
+      "destinationColor": [
+        20,
+        80,
+        200
+      ],
+      "destinationAlpha": 1,
+      "layers": 2,
+      "nativeRGBA": [
+        20,
+        80,
+        200,
+        255
+      ],
+      "captureSha256": "37dbda61e8c82768533c0388891a2c8bcb7b97222f33f61213a649838ab9c69a"
+    },
+    {
+      "sourceColor": [
+        255,
+        255,
+        255
+      ],
+      "sourceAlpha": 0.25,
+      "destinationColor": [
+        20,
+        80,
+        200
+      ],
+      "destinationAlpha": 1,
+      "layers": 2,
+      "nativeRGBA": [
+        29,
+        123,
+        223,
+        255
+      ],
+      "captureSha256": "010edb920c1c00014b595201eecc799b962dd1d189c40797ee002c6b9762e28b"
+    },
+    {
+      "sourceColor": [
+        255,
+        255,
+        255
+      ],
+      "sourceAlpha": 0.5,
+      "destinationColor": [
+        20,
+        80,
+        200
+      ],
+      "destinationAlpha": 1,
+      "layers": 2,
+      "nativeRGBA": [
+        43,
+        178,
+        240,
+        255
+      ],
+      "captureSha256": "d7b23322f72ef838f64ade4622e8f286c0b71a14778c0e277c3e7d9cc268c250"
+    },
+    {
+      "sourceColor": [
+        255,
+        255,
+        255
+      ],
+      "sourceAlpha": 1,
+      "destinationColor": [
+        20,
+        80,
+        200
+      ],
+      "destinationAlpha": 1,
+      "layers": 2,
+      "nativeRGBA": [
+        80,
+        254,
+        254,
+        255
+      ],
+      "captureSha256": "19ef208ee8bae063bcba7379e58916706c0ac3ccca953309fb6e4398a9bde3e1"
+    },
+    {
+      "sourceColor": [
+        40,
+        208,
+        160
+      ],
+      "sourceAlpha": 0,
+      "destinationColor": [
+        20,
+        80,
+        200
+      ],
+      "destinationAlpha": 1,
+      "layers": 2,
+      "nativeRGBA": [
+        20,
+        80,
+        200,
+        255
+      ],
+      "captureSha256": "37dbda61e8c82768533c0388891a2c8bcb7b97222f33f61213a649838ab9c69a"
+    },
+    {
+      "sourceColor": [
+        40,
+        208,
+        160
+      ],
+      "sourceAlpha": 0.25,
+      "destinationColor": [
+        20,
+        80,
+        200
+      ],
+      "destinationAlpha": 1,
+      "layers": 2,
+      "nativeRGBA": [
+        13,
+        106,
+        206,
+        255
+      ],
+      "captureSha256": "5373f2796187cdbf872906800cab0909c21d78a242295299537c751444b86b9f"
+    },
+    {
+      "sourceColor": [
+        40,
+        208,
+        160
+      ],
+      "sourceAlpha": 0.5,
+      "destinationColor": [
+        20,
+        80,
+        200
+      ],
+      "destinationAlpha": 1,
+      "layers": 2,
+      "nativeRGBA": [
+        8,
+        138,
+        213,
+        255
+      ],
+      "captureSha256": "a754c5d35266ff69db4fc1ec76e7db556696070e80f5cf47abbbe8a4327b2421"
+    },
+    {
+      "sourceColor": [
+        40,
+        208,
+        160
+      ],
+      "sourceAlpha": 1,
+      "destinationColor": [
+        20,
+        80,
+        200
+      ],
+      "destinationAlpha": 1,
+      "layers": 2,
+      "nativeRGBA": [
+        1,
+        208,
+        224,
+        255
+      ],
+      "captureSha256": "216407d980e155f8dd4e4c814883386c2eea398b04564afbd74aafe84c3eb5ef"
+    }
+  ]
+}

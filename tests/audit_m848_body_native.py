@@ -7,7 +7,7 @@ import numpy as np
 from playwright.async_api import async_playwright
 from build_m847_complex import REPO,SPECS
 import argparse
-parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('--workspace',type=Path,required=True);parser.add_argument('--full',action='store_true');parser.add_argument('--output',type=Path);args=parser.parse_args();TASK=args.workspace.resolve();SOURCE=TASK/'work/remaining-native-source'
+parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('--workspace',type=Path,required=True);parser.add_argument('--full',action='store_true');parser.add_argument('--output',type=Path);parser.add_argument('--catalog-file',choices=['m848_native_body_catalog.json','m850_native_body_catalog.json'],default='m848_native_body_catalog.json');args=parser.parse_args();TASK=args.workspace.resolve();SOURCE=TASK/'work/remaining-native-source'
 sys.path.insert(0,str(REPO/'tests'))
 from audit_complex_body import snapshot
 from audit_skill_mask_pixels import rect,read_tags,place
@@ -16,7 +16,7 @@ from audit_m846_skin_pixels import transform,FILTERS
 OUT=args.output.resolve() if args.output else TASK/'outputs/m848-body-medium-pixels';OUT.mkdir(parents=True,exist_ok=True)
 FULL='--full' in sys.argv
 def prepare():
- catalog=json.loads((REPO/'www/html5/m848_native_body_catalog.json').read_bytes());cases=[]
+ catalog=json.loads((REPO/'www/html5'/args.catalog_file).read_bytes());cases=[]
  for index,b in enumerate(catalog['bindings']):
   raw=(SOURCE/(b['sha256']+'.swf')).read_bytes();assert hashlib.sha256(raw).hexdigest()==b['sha256']
   d=zlib.decompress(raw[8:]) if raw[:3]==b'CWS' else raw[8:];pos=(5+4*(d[0]>>3)+7)//8;tags=list(read_tags(d,pos+4))
@@ -87,4 +87,6 @@ async def main():
  result={'scope':'Adobe Flash 32.0.0.465 MEDIUM runtime transforms/filters versus actual source-depth compositor; not live match','passed':all(r['passed'] for r in rows),'comparisons':len(rows),'maximumObjectMeanError':max(r['objectMeanError'] for r in rows),'failures':[r for r in rows if not r['passed']],'frames':rows,'pageErrors':errors}
  (OUT/'result.json').write_text(json.dumps(result,indent=2));print(json.dumps({k:v for k,v in result.items() if k not in ['frames','failures']}));print(json.dumps({'firstFailures':result['failures'][:6]}))
  assert result['passed']
-if __name__=='__main__':asyncio.run(main())
+if __name__=='__main__':
+ HTML=HTML.replace('m848_native_body_catalog.json',args.catalog_file)
+ asyncio.run(main())

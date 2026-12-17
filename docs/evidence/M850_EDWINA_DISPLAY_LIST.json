@@ -1,0 +1,98 @@
+[
+  {
+    "filterCount": 0,
+    "cache": false,
+    "name": "shadow",
+    "alpha": 1,
+    "blend": "normal",
+    "path": "0"
+  },
+  {
+    "filterCount": 0,
+    "cache": false,
+    "name": "instance73",
+    "alpha": 1,
+    "blend": "normal",
+    "path": "0/0"
+  },
+  {
+    "filterCount": 0,
+    "cache": false,
+    "name": "body",
+    "alpha": 1,
+    "blend": "normal",
+    "path": "1"
+  },
+  {
+    "filterCount": 0,
+    "cache": false,
+    "name": "instance74",
+    "alpha": 1,
+    "blend": "normal",
+    "path": "1/0"
+  },
+  {
+    "filterCount": 0,
+    "cache": false,
+    "name": "instance76",
+    "alpha": 1,
+    "blend": "normal",
+    "path": "1/1"
+  },
+  {
+    "filterCount": 0,
+    "cache": false,
+    "name": "instance78",
+    "alpha": 1,
+    "blend": "normal",
+    "path": "1/2"
+  },
+  {
+    "filterCount": 0,
+    "cache": false,
+    "name": "instance80",
+    "alpha": 1,
+    "blend": "normal",
+    "path": "1/3"
+  },
+  {
+    "filterCount": 0,
+    "cache": false,
+    "name": "instance83",
+    "alpha": 1,
+    "blend": "normal",
+    "path": "1/4"
+  },
+  {
+    "filterCount": 0,
+    "cache": false,
+    "name": "instance88",
+    "alpha": 0.25,
+    "blend": "normal",
+    "path": "1/5"
+  },
+  {
+    "filterCount": 0,
+    "cache": false,
+    "name": "instance90",
+    "alpha": 1,
+    "blend": "normal",
+    "path": "1/6"
+  },
+  {
+    "filterCount": 0,
+    "cache": false,
+    "name": "instance92",
+    "alpha": 0.25,
+    "blend": "normal",
+    "path": "1/7"
+  },
+  {
+    "filterCount": 0,
+    "cache": false,
+    "name": "instance94",
+    "alpha": 1,
+    "blend": "normal",
+    "path": "1/8"
+  }
+]

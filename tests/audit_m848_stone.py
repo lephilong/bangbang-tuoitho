@@ -7,7 +7,7 @@ import numpy as np
 from playwright.async_api import async_playwright
 import argparse
 REPO=Path(__file__).resolve().parent.parent
-parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('--workspace',type=Path,required=True);parser.add_argument('--prepare',action='store_true');parser.add_argument('--output',type=Path);args=parser.parse_args();ROOT=args.workspace.resolve()
+parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('--workspace',type=Path,required=True);parser.add_argument('--prepare',action='store_true');parser.add_argument('--output',type=Path);parser.add_argument('--catalog-file',choices=['m848_native_body_catalog.json','m850_native_body_catalog.json'],default='m848_native_body_catalog.json');args=parser.parse_args();ROOT=args.workspace.resolve()
 sys.path.insert(0,str(REPO/'tests'))
 from audit_skill_mask_pixels import tag,read_tags,serialize_place
 OUT=args.output.resolve() if args.output else ROOT/'outputs/m848-stone-pixels';OUT.mkdir(parents=True,exist_ok=True)
@@ -74,4 +74,6 @@ async def main():
    b=np.asarray(Image.open(OUT/(c['key']+'-'+mode+'.png')).convert('RGB'),float);diff=np.abs(expected-b);obj=float(diff[mask].mean());whole=float(diff.mean());rows.append({'key':c['key'],'backend':mode,'objectMeanError':obj,'wholeMeanError':whole,'passed':obj<8 and whole<2})
  result={'scope':'Adobe Flash source convolution+gray snapshots versus actual HTML5 source parts; not live match','comparisons':len(rows),'passed':all(r['passed'] for r in rows),'maximumObjectMeanError':max(r['objectMeanError'] for r in rows),'failures':[r for r in rows if not r['passed']],'frames':rows,'pageErrors':errors}
  (OUT/'result.json').write_text(json.dumps(result,indent=2));(OUT/'backends.json').write_text(json.dumps(states,indent=2));print(json.dumps({k:v for k,v in result.items() if k not in ['frames','failures']}));print(json.dumps({'failureCount':len(result['failures']),'firstFailures':result['failures'][:4]}));assert result['passed']
-if __name__=='__main__':asyncio.run(main())
+if __name__=='__main__':
+ HTML=HTML.replace('m848_native_body_catalog.json',args.catalog_file)
+ asyncio.run(main())
