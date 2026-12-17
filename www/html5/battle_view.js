@@ -25,7 +25,8 @@ import {M7SkillNames} from './m7_skill_names.js';
 import {NativeStatusPresentation, isNativeSpeedBuff} from './m72_status_presentation.js';
 import {NativeSpeedTrail} from './m72_speed_trail.js';
 import {NativeCannonPresentation, remoteIronmanTimingAngle} from './m72_cannon_presentation.js';
-import {nativeHaloBuffVector, nativeHaloSample} from './m83_battle_halo.js';
+import {nativeHaloBuffVector} from './m83_battle_halo.js';
+import {nativeBuffMovieSample} from './m844_buff_timeline.js';
 import {BattleRenderRecovery, battleReloadUrl} from './m84_battle_recovery.js';
 import {M86Postmatch} from './m86_postmatch.js';
 import {portalFrame} from './m89_pk_maps.js';
@@ -953,8 +954,8 @@ export class BattleView {
         this.store.loadResource(row.resources.szBuffSwf).catch(() => {});
       }
       this.buffFirstSeen.set(key,first);
-      const nativeHalo = nativeHaloSample(sequence, first, this.effects.normalClock.sample(now));
-      const sample = nativeHalo || timelineSample(sequence.frames.length, now - first.at, sequence.frameMs, true);
+      const nativeMovie = nativeBuffMovieSample(sequence, first, this.effects.normalClock.sample(now));
+      const sample = nativeMovie || timelineSample(sequence.frames.length, now - first.at, sequence.frameMs, true);
       let rotation = Number(row.nFollowType) === 1 ? facing : Number(row.nFollowType) === 2 ? cannon : 0;
       if (Number(row.nFollowType) === 4) rotation = first.castRotation;
       if (staticNpc) rotation = 0; // NpcObject's AutoCenterLoader has no follow transform.
@@ -968,11 +969,12 @@ export class BattleView {
           instanceId: buff.instanceId, templateId: buff.templateId, casterId: buff.casterId,
           nativeReceivedAt: buff.receivedAt});
       const observed = this.drawnResources.get(drawKey);
-      if (observed && nativeHalo) {
+      if (observed && nativeMovie) {
         observed.timelineConsumer = 'AutoCenterLoader';
-        observed.normalTicks = nativeHalo.normalTicks;
-        observed.cycleFrames = nativeHalo.cycleFrames;
-        observed.cycleMs = nativeHalo.cycleMs;
+        observed.normalTicks = nativeMovie.normalTicks;
+        observed.cycleFrames = nativeMovie.cycleFrames;
+        observed.cycleMs = nativeMovie.cycleMs;
+        observed.sourceTimeline = nativeMovie.timeline || 'root';
         observed.nativeLayer = Number(row.iBuffLayer);
         observed.presentationSource = buff.presentationSource || 'native-buff';
       }

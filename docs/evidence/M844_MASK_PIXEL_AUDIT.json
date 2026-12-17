@@ -1,0 +1,872 @@
+{
+  "schemaVersion": 1,
+  "scope": "QA frozen display-list snapshots rendered by pinned offline Ruffle versus existing source atlases; not Adobe Flash or reference-server combat",
+  "cases": 95,
+  "passed": false,
+  "minimumSignificantAlphaIoU": 0.66667,
+  "maximumAlphaMassDifferenceRatio": 0.41213,
+  "maximumPremultipliedColorMeanDifference": 2.45418,
+  "frames": [
+    {
+      "key": "shuren_dazhao_baozha01-1",
+      "logical": "zh_CN/swf/skills/shuren_dazhao_baozha01.swf",
+      "sourceSha256": "145bba242fe3320a55d596d6132108bb4797ac3c1b18be7349d1f6bb1afc6abf",
+      "significantAlphaIoU": 0.97953,
+      "alphaMassDifferenceRatio": 0.00069,
+      "premultipliedColorMeanDifference": 0.15251,
+      "passed": true
+    },
+    {
+      "key": "shuren_dazhao_baozha01-2",
+      "logical": "zh_CN/swf/skills/shuren_dazhao_baozha01.swf",
+      "sourceSha256": "145bba242fe3320a55d596d6132108bb4797ac3c1b18be7349d1f6bb1afc6abf",
+      "significantAlphaIoU": 0.99721,
+      "alphaMassDifferenceRatio": 0.00019,
+      "premultipliedColorMeanDifference": 0.01217,
+      "passed": true
+    },
+    {
+      "key": "shuren_dazhao_baozha01-3",
+      "logical": "zh_CN/swf/skills/shuren_dazhao_baozha01.swf",
+      "sourceSha256": "145bba242fe3320a55d596d6132108bb4797ac3c1b18be7349d1f6bb1afc6abf",
+      "significantAlphaIoU": 0.98687,
+      "alphaMassDifferenceRatio": 9e-05,
+      "premultipliedColorMeanDifference": 2.41434,
+      "passed": true
+    },
+    {
+      "key": "shuren_dazhao_baozha01-4",
+      "logical": "zh_CN/swf/skills/shuren_dazhao_baozha01.swf",
+      "sourceSha256": "145bba242fe3320a55d596d6132108bb4797ac3c1b18be7349d1f6bb1afc6abf",
+      "significantAlphaIoU": 0.99738,
+      "alphaMassDifferenceRatio": 4e-05,
+      "premultipliedColorMeanDifference": 0.01595,
+      "passed": true
+    },
+    {
+      "key": "shuren_dazhao_baozha01-5",
+      "logical": "zh_CN/swf/skills/shuren_dazhao_baozha01.swf",
+      "sourceSha256": "145bba242fe3320a55d596d6132108bb4797ac3c1b18be7349d1f6bb1afc6abf",
+      "significantAlphaIoU": 0.9878,
+      "alphaMassDifferenceRatio": 0.00011,
+      "premultipliedColorMeanDifference": 2.34959,
+      "passed": true
+    },
+    {
+      "key": "shuren_dazhao_baozha01-6",
+      "logical": "zh_CN/swf/skills/shuren_dazhao_baozha01.swf",
+      "sourceSha256": "145bba242fe3320a55d596d6132108bb4797ac3c1b18be7349d1f6bb1afc6abf",
+      "significantAlphaIoU": 0.9878,
+      "alphaMassDifferenceRatio": 0.00011,
+      "premultipliedColorMeanDifference": 2.34959,
+      "passed": true
+    },
+    {
+      "key": "shuren_dazhao_baozha01-7",
+      "logical": "zh_CN/swf/skills/shuren_dazhao_baozha01.swf",
+      "sourceSha256": "145bba242fe3320a55d596d6132108bb4797ac3c1b18be7349d1f6bb1afc6abf",
+      "significantAlphaIoU": 0.98441,
+      "alphaMassDifferenceRatio": 7e-05,
+      "premultipliedColorMeanDifference": 2.45418,
+      "passed": true
+    },
+    {
+      "key": "shuren_dazhao_baozha01-8",
+      "logical": "zh_CN/swf/skills/shuren_dazhao_baozha01.swf",
+      "sourceSha256": "145bba242fe3320a55d596d6132108bb4797ac3c1b18be7349d1f6bb1afc6abf",
+      "significantAlphaIoU": 0.98441,
+      "alphaMassDifferenceRatio": 7e-05,
+      "premultipliedColorMeanDifference": 2.45418,
+      "passed": true
+    },
+    {
+      "key": "shuren_dazhao_baozha01-9",
+      "logical": "zh_CN/swf/skills/shuren_dazhao_baozha01.swf",
+      "sourceSha256": "145bba242fe3320a55d596d6132108bb4797ac3c1b18be7349d1f6bb1afc6abf",
+      "significantAlphaIoU": 0.985,
+      "alphaMassDifferenceRatio": 9e-05,
+      "premultipliedColorMeanDifference": 1.14616,
+      "passed": true
+    },
+    {
+      "key": "shuren_dazhao_baozha01-10",
+      "logical": "zh_CN/swf/skills/shuren_dazhao_baozha01.swf",
+      "sourceSha256": "145bba242fe3320a55d596d6132108bb4797ac3c1b18be7349d1f6bb1afc6abf",
+      "significantAlphaIoU": 0.985,
+      "alphaMassDifferenceRatio": 9e-05,
+      "premultipliedColorMeanDifference": 1.14616,
+      "passed": true
+    },
+    {
+      "key": "shuren_dazhao_baozha01-11",
+      "logical": "zh_CN/swf/skills/shuren_dazhao_baozha01.swf",
+      "sourceSha256": "145bba242fe3320a55d596d6132108bb4797ac3c1b18be7349d1f6bb1afc6abf",
+      "significantAlphaIoU": 0.99502,
+      "alphaMassDifferenceRatio": 0.00017,
+      "premultipliedColorMeanDifference": 0.01395,
+      "passed": true
+    },
+    {
+      "key": "shuren_dazhao_baozha01-12",
+      "logical": "zh_CN/swf/skills/shuren_dazhao_baozha01.swf",
+      "sourceSha256": "145bba242fe3320a55d596d6132108bb4797ac3c1b18be7349d1f6bb1afc6abf",
+      "significantAlphaIoU": 0.98491,
+      "alphaMassDifferenceRatio": 0.07697,
+      "premultipliedColorMeanDifference": 0.03733,
+      "passed": true
+    },
+    {
+      "key": "buff_simae-1",
+      "logical": "zh_CN/swf/buff/buff_simae.swf",
+      "sourceSha256": "2efa9589a6818b68294f5ccd899ffae15927b548958f9dee8029b03cdeca9ab0",
+      "significantAlphaIoU": 1.0,
+      "alphaMassDifferenceRatio": 0.0,
+      "premultipliedColorMeanDifference": 0.0,
+      "passed": true
+    },
+    {
+      "key": "buff_simae-2",
+      "logical": "zh_CN/swf/buff/buff_simae.swf",
+      "sourceSha256": "2efa9589a6818b68294f5ccd899ffae15927b548958f9dee8029b03cdeca9ab0",
+      "significantAlphaIoU": 1.0,
+      "alphaMassDifferenceRatio": 0.0,
+      "premultipliedColorMeanDifference": 0.0,
+      "passed": true
+    },
+    {
+      "key": "buff_simae-3",
+      "logical": "zh_CN/swf/buff/buff_simae.swf",
+      "sourceSha256": "2efa9589a6818b68294f5ccd899ffae15927b548958f9dee8029b03cdeca9ab0",
+      "significantAlphaIoU": 1.0,
+      "alphaMassDifferenceRatio": 0.0,
+      "premultipliedColorMeanDifference": 0.0,
+      "passed": true
+    },
+    {
+      "key": "buff_simae-4",
+      "logical": "zh_CN/swf/buff/buff_simae.swf",
+      "sourceSha256": "2efa9589a6818b68294f5ccd899ffae15927b548958f9dee8029b03cdeca9ab0",
+      "significantAlphaIoU": 1.0,
+      "alphaMassDifferenceRatio": 0.0,
+      "premultipliedColorMeanDifference": 0.0,
+      "passed": true
+    },
+    {
+      "key": "buff_simae-5",
+      "logical": "zh_CN/swf/buff/buff_simae.swf",
+      "sourceSha256": "2efa9589a6818b68294f5ccd899ffae15927b548958f9dee8029b03cdeca9ab0",
+      "significantAlphaIoU": 1.0,
+      "alphaMassDifferenceRatio": 0.0,
+      "premultipliedColorMeanDifference": 0.0,
+      "passed": true
+    },
+    {
+      "key": "buff_simae-6",
+      "logical": "zh_CN/swf/buff/buff_simae.swf",
+      "sourceSha256": "2efa9589a6818b68294f5ccd899ffae15927b548958f9dee8029b03cdeca9ab0",
+      "significantAlphaIoU": 1.0,
+      "alphaMassDifferenceRatio": 0.0,
+      "premultipliedColorMeanDifference": 0.0,
+      "passed": true
+    },
+    {
+      "key": "buff_simae-7",
+      "logical": "zh_CN/swf/buff/buff_simae.swf",
+      "sourceSha256": "2efa9589a6818b68294f5ccd899ffae15927b548958f9dee8029b03cdeca9ab0",
+      "significantAlphaIoU": 1.0,
+      "alphaMassDifferenceRatio": 0.0,
+      "premultipliedColorMeanDifference": 0.0,
+      "passed": true
+    },
+    {
+      "key": "buff_simae-8",
+      "logical": "zh_CN/swf/buff/buff_simae.swf",
+      "sourceSha256": "2efa9589a6818b68294f5ccd899ffae15927b548958f9dee8029b03cdeca9ab0",
+      "significantAlphaIoU": 1.0,
+      "alphaMassDifferenceRatio": 0.0,
+      "premultipliedColorMeanDifference": 0.0,
+      "passed": true
+    },
+    {
+      "key": "buff_simae-9",
+      "logical": "zh_CN/swf/buff/buff_simae.swf",
+      "sourceSha256": "2efa9589a6818b68294f5ccd899ffae15927b548958f9dee8029b03cdeca9ab0",
+      "significantAlphaIoU": 1.0,
+      "alphaMassDifferenceRatio": 0.0,
+      "premultipliedColorMeanDifference": 0.0,
+      "passed": true
+    },
+    {
+      "key": "buff_simae-10",
+      "logical": "zh_CN/swf/buff/buff_simae.swf",
+      "sourceSha256": "2efa9589a6818b68294f5ccd899ffae15927b548958f9dee8029b03cdeca9ab0",
+      "significantAlphaIoU": 1.0,
+      "alphaMassDifferenceRatio": 0.0,
+      "premultipliedColorMeanDifference": 0.0,
+      "passed": true
+    },
+    {
+      "key": "buff_simae-11",
+      "logical": "zh_CN/swf/buff/buff_simae.swf",
+      "sourceSha256": "2efa9589a6818b68294f5ccd899ffae15927b548958f9dee8029b03cdeca9ab0",
+      "significantAlphaIoU": 1.0,
+      "alphaMassDifferenceRatio": 0.0,
+      "premultipliedColorMeanDifference": 0.0,
+      "passed": true
+    },
+    {
+      "key": "buff_simae-12",
+      "logical": "zh_CN/swf/buff/buff_simae.swf",
+      "sourceSha256": "2efa9589a6818b68294f5ccd899ffae15927b548958f9dee8029b03cdeca9ab0",
+      "significantAlphaIoU": 1.0,
+      "alphaMassDifferenceRatio": 0.0,
+      "premultipliedColorMeanDifference": 0.0,
+      "passed": true
+    },
+    {
+      "key": "buff_simae-13",
+      "logical": "zh_CN/swf/buff/buff_simae.swf",
+      "sourceSha256": "2efa9589a6818b68294f5ccd899ffae15927b548958f9dee8029b03cdeca9ab0",
+      "significantAlphaIoU": 1.0,
+      "alphaMassDifferenceRatio": 0.0,
+      "premultipliedColorMeanDifference": 0.0,
+      "passed": true
+    },
+    {
+      "key": "buff_simae-14",
+      "logical": "zh_CN/swf/buff/buff_simae.swf",
+      "sourceSha256": "2efa9589a6818b68294f5ccd899ffae15927b548958f9dee8029b03cdeca9ab0",
+      "significantAlphaIoU": 1.0,
+      "alphaMassDifferenceRatio": 0.0,
+      "premultipliedColorMeanDifference": 0.0,
+      "passed": true
+    },
+    {
+      "key": "buff_simae-15",
+      "logical": "zh_CN/swf/buff/buff_simae.swf",
+      "sourceSha256": "2efa9589a6818b68294f5ccd899ffae15927b548958f9dee8029b03cdeca9ab0",
+      "significantAlphaIoU": 1.0,
+      "alphaMassDifferenceRatio": 0.0,
+      "premultipliedColorMeanDifference": 0.0,
+      "passed": true
+    },
+    {
+      "key": "buff_simae-16",
+      "logical": "zh_CN/swf/buff/buff_simae.swf",
+      "sourceSha256": "2efa9589a6818b68294f5ccd899ffae15927b548958f9dee8029b03cdeca9ab0",
+      "significantAlphaIoU": 1.0,
+      "alphaMassDifferenceRatio": 0.0,
+      "premultipliedColorMeanDifference": 0.0,
+      "passed": true
+    },
+    {
+      "key": "shuren_pojia01-1",
+      "logical": "zh_CN/swf/buff/shuren_pojia01.swf",
+      "sourceSha256": "ae41f524c82c39cee7fbc027d6401eeee212630fc4700bf94fcfc883ce0cf80e",
+      "significantAlphaIoU": 0.97723,
+      "alphaMassDifferenceRatio": 0.00013,
+      "premultipliedColorMeanDifference": 0.67656,
+      "passed": true
+    },
+    {
+      "key": "shuren_pojia01-2",
+      "logical": "zh_CN/swf/buff/shuren_pojia01.swf",
+      "sourceSha256": "ae41f524c82c39cee7fbc027d6401eeee212630fc4700bf94fcfc883ce0cf80e",
+      "significantAlphaIoU": 0.97935,
+      "alphaMassDifferenceRatio": 0.0014,
+      "premultipliedColorMeanDifference": 0.7593,
+      "passed": true
+    },
+    {
+      "key": "shuren_pojia01-3",
+      "logical": "zh_CN/swf/buff/shuren_pojia01.swf",
+      "sourceSha256": "ae41f524c82c39cee7fbc027d6401eeee212630fc4700bf94fcfc883ce0cf80e",
+      "significantAlphaIoU": 0.9743,
+      "alphaMassDifferenceRatio": 0.00093,
+      "premultipliedColorMeanDifference": 0.85953,
+      "passed": true
+    },
+    {
+      "key": "shuren_pojia01-4",
+      "logical": "zh_CN/swf/buff/shuren_pojia01.swf",
+      "sourceSha256": "ae41f524c82c39cee7fbc027d6401eeee212630fc4700bf94fcfc883ce0cf80e",
+      "significantAlphaIoU": 0.97229,
+      "alphaMassDifferenceRatio": 0.00032,
+      "premultipliedColorMeanDifference": 0.95076,
+      "passed": true
+    },
+    {
+      "key": "shuren_pojia01-5",
+      "logical": "zh_CN/swf/buff/shuren_pojia01.swf",
+      "sourceSha256": "ae41f524c82c39cee7fbc027d6401eeee212630fc4700bf94fcfc883ce0cf80e",
+      "significantAlphaIoU": 0.97854,
+      "alphaMassDifferenceRatio": 0.00061,
+      "premultipliedColorMeanDifference": 1.04515,
+      "passed": true
+    },
+    {
+      "key": "shuren_pojia01-6",
+      "logical": "zh_CN/swf/buff/shuren_pojia01.swf",
+      "sourceSha256": "ae41f524c82c39cee7fbc027d6401eeee212630fc4700bf94fcfc883ce0cf80e",
+      "significantAlphaIoU": 0.9734,
+      "alphaMassDifferenceRatio": 0.00066,
+      "premultipliedColorMeanDifference": 1.14032,
+      "passed": true
+    },
+    {
+      "key": "shuren_pojia01-7",
+      "logical": "zh_CN/swf/buff/shuren_pojia01.swf",
+      "sourceSha256": "ae41f524c82c39cee7fbc027d6401eeee212630fc4700bf94fcfc883ce0cf80e",
+      "significantAlphaIoU": 0.98209,
+      "alphaMassDifferenceRatio": 0.00112,
+      "premultipliedColorMeanDifference": 1.24,
+      "passed": true
+    },
+    {
+      "key": "shuren_pojia01-8",
+      "logical": "zh_CN/swf/buff/shuren_pojia01.swf",
+      "sourceSha256": "ae41f524c82c39cee7fbc027d6401eeee212630fc4700bf94fcfc883ce0cf80e",
+      "significantAlphaIoU": 0.97168,
+      "alphaMassDifferenceRatio": 0.0038,
+      "premultipliedColorMeanDifference": 1.33688,
+      "passed": true
+    },
+    {
+      "key": "shuren_pojia01-9",
+      "logical": "zh_CN/swf/buff/shuren_pojia01.swf",
+      "sourceSha256": "ae41f524c82c39cee7fbc027d6401eeee212630fc4700bf94fcfc883ce0cf80e",
+      "significantAlphaIoU": 0.98209,
+      "alphaMassDifferenceRatio": 0.00112,
+      "premultipliedColorMeanDifference": 1.24,
+      "passed": true
+    },
+    {
+      "key": "shuren_pojia01-10",
+      "logical": "zh_CN/swf/buff/shuren_pojia01.swf",
+      "sourceSha256": "ae41f524c82c39cee7fbc027d6401eeee212630fc4700bf94fcfc883ce0cf80e",
+      "significantAlphaIoU": 0.9734,
+      "alphaMassDifferenceRatio": 0.00066,
+      "premultipliedColorMeanDifference": 1.14032,
+      "passed": true
+    },
+    {
+      "key": "shuren_pojia01-11",
+      "logical": "zh_CN/swf/buff/shuren_pojia01.swf",
+      "sourceSha256": "ae41f524c82c39cee7fbc027d6401eeee212630fc4700bf94fcfc883ce0cf80e",
+      "significantAlphaIoU": 0.97854,
+      "alphaMassDifferenceRatio": 0.00061,
+      "premultipliedColorMeanDifference": 1.04515,
+      "passed": true
+    },
+    {
+      "key": "shuren_pojia01-12",
+      "logical": "zh_CN/swf/buff/shuren_pojia01.swf",
+      "sourceSha256": "ae41f524c82c39cee7fbc027d6401eeee212630fc4700bf94fcfc883ce0cf80e",
+      "significantAlphaIoU": 0.97229,
+      "alphaMassDifferenceRatio": 0.00032,
+      "premultipliedColorMeanDifference": 0.95076,
+      "passed": true
+    },
+    {
+      "key": "shuren_pojia01-13",
+      "logical": "zh_CN/swf/buff/shuren_pojia01.swf",
+      "sourceSha256": "ae41f524c82c39cee7fbc027d6401eeee212630fc4700bf94fcfc883ce0cf80e",
+      "significantAlphaIoU": 0.9743,
+      "alphaMassDifferenceRatio": 0.00093,
+      "premultipliedColorMeanDifference": 0.85953,
+      "passed": true
+    },
+    {
+      "key": "shuren_pojia01-14",
+      "logical": "zh_CN/swf/buff/shuren_pojia01.swf",
+      "sourceSha256": "ae41f524c82c39cee7fbc027d6401eeee212630fc4700bf94fcfc883ce0cf80e",
+      "significantAlphaIoU": 0.97935,
+      "alphaMassDifferenceRatio": 0.0014,
+      "premultipliedColorMeanDifference": 0.7593,
+      "passed": true
+    },
+    {
+      "key": "shuren_pojia01-15",
+      "logical": "zh_CN/swf/buff/shuren_pojia01.swf",
+      "sourceSha256": "ae41f524c82c39cee7fbc027d6401eeee212630fc4700bf94fcfc883ce0cf80e",
+      "significantAlphaIoU": 0.97723,
+      "alphaMassDifferenceRatio": 0.00013,
+      "premultipliedColorMeanDifference": 0.67656,
+      "passed": true
+    },
+    {
+      "key": "buff_fx-1",
+      "logical": "zh_CN/swf/sceneItem/buff_fx.swf",
+      "sourceSha256": "3eebb1816c09986f608e2a295b59982d9dc3ebaf8fdf954ec7ce4f7c4ab2aaa2",
+      "significantAlphaIoU": 1.0,
+      "alphaMassDifferenceRatio": 0.0,
+      "premultipliedColorMeanDifference": 0.0,
+      "passed": true
+    },
+    {
+      "key": "buff_fx-2",
+      "logical": "zh_CN/swf/sceneItem/buff_fx.swf",
+      "sourceSha256": "3eebb1816c09986f608e2a295b59982d9dc3ebaf8fdf954ec7ce4f7c4ab2aaa2",
+      "significantAlphaIoU": 0.66667,
+      "alphaMassDifferenceRatio": 0.41213,
+      "premultipliedColorMeanDifference": 0.01124,
+      "passed": false
+    },
+    {
+      "key": "buff_fx-3",
+      "logical": "zh_CN/swf/sceneItem/buff_fx.swf",
+      "sourceSha256": "3eebb1816c09986f608e2a295b59982d9dc3ebaf8fdf954ec7ce4f7c4ab2aaa2",
+      "significantAlphaIoU": 0.80392,
+      "alphaMassDifferenceRatio": 0.12461,
+      "premultipliedColorMeanDifference": 0.04282,
+      "passed": false
+    },
+    {
+      "key": "buff_fx-4",
+      "logical": "zh_CN/swf/sceneItem/buff_fx.swf",
+      "sourceSha256": "3eebb1816c09986f608e2a295b59982d9dc3ebaf8fdf954ec7ce4f7c4ab2aaa2",
+      "significantAlphaIoU": 0.95662,
+      "alphaMassDifferenceRatio": 0.0186,
+      "premultipliedColorMeanDifference": 0.05843,
+      "passed": true
+    },
+    {
+      "key": "buff_fx-5",
+      "logical": "zh_CN/swf/sceneItem/buff_fx.swf",
+      "sourceSha256": "3eebb1816c09986f608e2a295b59982d9dc3ebaf8fdf954ec7ce4f7c4ab2aaa2",
+      "significantAlphaIoU": 0.9256,
+      "alphaMassDifferenceRatio": 0.03173,
+      "premultipliedColorMeanDifference": 0.05729,
+      "passed": true
+    },
+    {
+      "key": "buff_fx-6",
+      "logical": "zh_CN/swf/sceneItem/buff_fx.swf",
+      "sourceSha256": "3eebb1816c09986f608e2a295b59982d9dc3ebaf8fdf954ec7ce4f7c4ab2aaa2",
+      "significantAlphaIoU": 0.98736,
+      "alphaMassDifferenceRatio": 0.01349,
+      "premultipliedColorMeanDifference": 0.1089,
+      "passed": true
+    },
+    {
+      "key": "buff_fx-7",
+      "logical": "zh_CN/swf/sceneItem/buff_fx.swf",
+      "sourceSha256": "3eebb1816c09986f608e2a295b59982d9dc3ebaf8fdf954ec7ce4f7c4ab2aaa2",
+      "significantAlphaIoU": 0.99497,
+      "alphaMassDifferenceRatio": 0.00174,
+      "premultipliedColorMeanDifference": 0.04166,
+      "passed": true
+    },
+    {
+      "key": "buff_fx-8",
+      "logical": "zh_CN/swf/sceneItem/buff_fx.swf",
+      "sourceSha256": "3eebb1816c09986f608e2a295b59982d9dc3ebaf8fdf954ec7ce4f7c4ab2aaa2",
+      "significantAlphaIoU": 0.96316,
+      "alphaMassDifferenceRatio": 0.00592,
+      "premultipliedColorMeanDifference": 0.16465,
+      "passed": true
+    },
+    {
+      "key": "buff_fx-9",
+      "logical": "zh_CN/swf/sceneItem/buff_fx.swf",
+      "sourceSha256": "3eebb1816c09986f608e2a295b59982d9dc3ebaf8fdf954ec7ce4f7c4ab2aaa2",
+      "significantAlphaIoU": 0.95053,
+      "alphaMassDifferenceRatio": 0.00514,
+      "premultipliedColorMeanDifference": 0.35878,
+      "passed": true
+    },
+    {
+      "key": "buff_fx-10",
+      "logical": "zh_CN/swf/sceneItem/buff_fx.swf",
+      "sourceSha256": "3eebb1816c09986f608e2a295b59982d9dc3ebaf8fdf954ec7ce4f7c4ab2aaa2",
+      "significantAlphaIoU": 0.96871,
+      "alphaMassDifferenceRatio": 0.00216,
+      "premultipliedColorMeanDifference": 0.34406,
+      "passed": true
+    },
+    {
+      "key": "buff_fx-11",
+      "logical": "zh_CN/swf/sceneItem/buff_fx.swf",
+      "sourceSha256": "3eebb1816c09986f608e2a295b59982d9dc3ebaf8fdf954ec7ce4f7c4ab2aaa2",
+      "significantAlphaIoU": 0.96618,
+      "alphaMassDifferenceRatio": 0.00089,
+      "premultipliedColorMeanDifference": 0.16156,
+      "passed": true
+    },
+    {
+      "key": "buff_fx-12",
+      "logical": "zh_CN/swf/sceneItem/buff_fx.swf",
+      "sourceSha256": "3eebb1816c09986f608e2a295b59982d9dc3ebaf8fdf954ec7ce4f7c4ab2aaa2",
+      "significantAlphaIoU": 0.985,
+      "alphaMassDifferenceRatio": 0.00917,
+      "premultipliedColorMeanDifference": 0.04648,
+      "passed": true
+    },
+    {
+      "key": "buff_fx-13",
+      "logical": "zh_CN/swf/sceneItem/buff_fx.swf",
+      "sourceSha256": "3eebb1816c09986f608e2a295b59982d9dc3ebaf8fdf954ec7ce4f7c4ab2aaa2",
+      "significantAlphaIoU": 0.99291,
+      "alphaMassDifferenceRatio": 0.0205,
+      "premultipliedColorMeanDifference": 0.10184,
+      "passed": true
+    },
+    {
+      "key": "buff_fx-14",
+      "logical": "zh_CN/swf/sceneItem/buff_fx.swf",
+      "sourceSha256": "3eebb1816c09986f608e2a295b59982d9dc3ebaf8fdf954ec7ce4f7c4ab2aaa2",
+      "significantAlphaIoU": 0.99543,
+      "alphaMassDifferenceRatio": 0.00322,
+      "premultipliedColorMeanDifference": 0.02912,
+      "passed": true
+    },
+    {
+      "key": "buff_fx-15",
+      "logical": "zh_CN/swf/sceneItem/buff_fx.swf",
+      "sourceSha256": "3eebb1816c09986f608e2a295b59982d9dc3ebaf8fdf954ec7ce4f7c4ab2aaa2",
+      "significantAlphaIoU": 0.99202,
+      "alphaMassDifferenceRatio": 0.02857,
+      "premultipliedColorMeanDifference": 0.03536,
+      "passed": true
+    },
+    {
+      "key": "buff_fx-16",
+      "logical": "zh_CN/swf/sceneItem/buff_fx.swf",
+      "sourceSha256": "3eebb1816c09986f608e2a295b59982d9dc3ebaf8fdf954ec7ce4f7c4ab2aaa2",
+      "significantAlphaIoU": 0.90847,
+      "alphaMassDifferenceRatio": 0.01113,
+      "premultipliedColorMeanDifference": 0.02084,
+      "passed": true
+    },
+    {
+      "key": "buff_fx-17",
+      "logical": "zh_CN/swf/sceneItem/buff_fx.swf",
+      "sourceSha256": "3eebb1816c09986f608e2a295b59982d9dc3ebaf8fdf954ec7ce4f7c4ab2aaa2",
+      "significantAlphaIoU": 0.93443,
+      "alphaMassDifferenceRatio": 0.02688,
+      "premultipliedColorMeanDifference": 0.01339,
+      "passed": true
+    },
+    {
+      "key": "buff_fx-18",
+      "logical": "zh_CN/swf/sceneItem/buff_fx.swf",
+      "sourceSha256": "3eebb1816c09986f608e2a295b59982d9dc3ebaf8fdf954ec7ce4f7c4ab2aaa2",
+      "significantAlphaIoU": 1.0,
+      "alphaMassDifferenceRatio": 0.00793,
+      "premultipliedColorMeanDifference": 0.00042,
+      "passed": true
+    },
+    {
+      "key": "buff_fx-19",
+      "logical": "zh_CN/swf/sceneItem/buff_fx.swf",
+      "sourceSha256": "3eebb1816c09986f608e2a295b59982d9dc3ebaf8fdf954ec7ce4f7c4ab2aaa2",
+      "significantAlphaIoU": 1.0,
+      "alphaMassDifferenceRatio": 0.00164,
+      "premultipliedColorMeanDifference": 0.00093,
+      "passed": true
+    },
+    {
+      "key": "buff_fx-20",
+      "logical": "zh_CN/swf/sceneItem/buff_fx.swf",
+      "sourceSha256": "3eebb1816c09986f608e2a295b59982d9dc3ebaf8fdf954ec7ce4f7c4ab2aaa2",
+      "significantAlphaIoU": 0.96364,
+      "alphaMassDifferenceRatio": 0.01064,
+      "premultipliedColorMeanDifference": 0.00244,
+      "passed": true
+    },
+    {
+      "key": "buff_fx-21",
+      "logical": "zh_CN/swf/sceneItem/buff_fx.swf",
+      "sourceSha256": "3eebb1816c09986f608e2a295b59982d9dc3ebaf8fdf954ec7ce4f7c4ab2aaa2",
+      "significantAlphaIoU": 1.0,
+      "alphaMassDifferenceRatio": 0.0096,
+      "premultipliedColorMeanDifference": 0.00208,
+      "passed": true
+    },
+    {
+      "key": "buff_fx-22",
+      "logical": "zh_CN/swf/sceneItem/buff_fx.swf",
+      "sourceSha256": "3eebb1816c09986f608e2a295b59982d9dc3ebaf8fdf954ec7ce4f7c4ab2aaa2",
+      "significantAlphaIoU": 1.0,
+      "alphaMassDifferenceRatio": 0.00083,
+      "premultipliedColorMeanDifference": 0.00032,
+      "passed": true
+    },
+    {
+      "key": "buff_fx-23",
+      "logical": "zh_CN/swf/sceneItem/buff_fx.swf",
+      "sourceSha256": "3eebb1816c09986f608e2a295b59982d9dc3ebaf8fdf954ec7ce4f7c4ab2aaa2",
+      "significantAlphaIoU": 0.9931,
+      "alphaMassDifferenceRatio": 0.00889,
+      "premultipliedColorMeanDifference": 0.00267,
+      "passed": true
+    },
+    {
+      "key": "buff_fx-24",
+      "logical": "zh_CN/swf/sceneItem/buff_fx.swf",
+      "sourceSha256": "3eebb1816c09986f608e2a295b59982d9dc3ebaf8fdf954ec7ce4f7c4ab2aaa2",
+      "significantAlphaIoU": 0.99123,
+      "alphaMassDifferenceRatio": 0.00701,
+      "premultipliedColorMeanDifference": 0.00209,
+      "passed": true
+    },
+    {
+      "key": "buff_fx-25",
+      "logical": "zh_CN/swf/sceneItem/buff_fx.swf",
+      "sourceSha256": "3eebb1816c09986f608e2a295b59982d9dc3ebaf8fdf954ec7ce4f7c4ab2aaa2",
+      "significantAlphaIoU": 0.99219,
+      "alphaMassDifferenceRatio": 0.01212,
+      "premultipliedColorMeanDifference": 0.00504,
+      "passed": true
+    },
+    {
+      "key": "buff_fx-26",
+      "logical": "zh_CN/swf/sceneItem/buff_fx.swf",
+      "sourceSha256": "3eebb1816c09986f608e2a295b59982d9dc3ebaf8fdf954ec7ce4f7c4ab2aaa2",
+      "significantAlphaIoU": 0.98795,
+      "alphaMassDifferenceRatio": 0.01483,
+      "premultipliedColorMeanDifference": 0.0026,
+      "passed": true
+    },
+    {
+      "key": "buff_fx-27",
+      "logical": "zh_CN/swf/sceneItem/buff_fx.swf",
+      "sourceSha256": "3eebb1816c09986f608e2a295b59982d9dc3ebaf8fdf954ec7ce4f7c4ab2aaa2",
+      "significantAlphaIoU": 0.99005,
+      "alphaMassDifferenceRatio": 0.00328,
+      "premultipliedColorMeanDifference": 0.00181,
+      "passed": true
+    },
+    {
+      "key": "buff_fx-28",
+      "logical": "zh_CN/swf/sceneItem/buff_fx.swf",
+      "sourceSha256": "3eebb1816c09986f608e2a295b59982d9dc3ebaf8fdf954ec7ce4f7c4ab2aaa2",
+      "significantAlphaIoU": 0.98326,
+      "alphaMassDifferenceRatio": 0.0085,
+      "premultipliedColorMeanDifference": 0.00428,
+      "passed": true
+    },
+    {
+      "key": "buff_fx-29",
+      "logical": "zh_CN/swf/sceneItem/buff_fx.swf",
+      "sourceSha256": "3eebb1816c09986f608e2a295b59982d9dc3ebaf8fdf954ec7ce4f7c4ab2aaa2",
+      "significantAlphaIoU": 0.99303,
+      "alphaMassDifferenceRatio": 0.01252,
+      "premultipliedColorMeanDifference": 0.0064,
+      "passed": true
+    },
+    {
+      "key": "buff_fx-30",
+      "logical": "zh_CN/swf/sceneItem/buff_fx.swf",
+      "sourceSha256": "3eebb1816c09986f608e2a295b59982d9dc3ebaf8fdf954ec7ce4f7c4ab2aaa2",
+      "significantAlphaIoU": 1.0,
+      "alphaMassDifferenceRatio": 0.00013,
+      "premultipliedColorMeanDifference": 0.00038,
+      "passed": true
+    },
+    {
+      "key": "buff_fx-31",
+      "logical": "zh_CN/swf/sceneItem/buff_fx.swf",
+      "sourceSha256": "3eebb1816c09986f608e2a295b59982d9dc3ebaf8fdf954ec7ce4f7c4ab2aaa2",
+      "significantAlphaIoU": 0.96584,
+      "alphaMassDifferenceRatio": 0.00889,
+      "premultipliedColorMeanDifference": 0.00568,
+      "passed": true
+    },
+    {
+      "key": "buff_fx-32",
+      "logical": "zh_CN/swf/sceneItem/buff_fx.swf",
+      "sourceSha256": "3eebb1816c09986f608e2a295b59982d9dc3ebaf8fdf954ec7ce4f7c4ab2aaa2",
+      "significantAlphaIoU": 0.99,
+      "alphaMassDifferenceRatio": 0.00692,
+      "premultipliedColorMeanDifference": 0.00197,
+      "passed": true
+    },
+    {
+      "key": "buff_fx-33",
+      "logical": "zh_CN/swf/sceneItem/buff_fx.swf",
+      "sourceSha256": "3eebb1816c09986f608e2a295b59982d9dc3ebaf8fdf954ec7ce4f7c4ab2aaa2",
+      "significantAlphaIoU": 1.0,
+      "alphaMassDifferenceRatio": 0.00182,
+      "premultipliedColorMeanDifference": 0.00093,
+      "passed": true
+    },
+    {
+      "key": "buff_fx-34",
+      "logical": "zh_CN/swf/sceneItem/buff_fx.swf",
+      "sourceSha256": "3eebb1816c09986f608e2a295b59982d9dc3ebaf8fdf954ec7ce4f7c4ab2aaa2",
+      "significantAlphaIoU": 0.97992,
+      "alphaMassDifferenceRatio": 0.03047,
+      "premultipliedColorMeanDifference": 0.0083,
+      "passed": true
+    },
+    {
+      "key": "buff_fx-35",
+      "logical": "zh_CN/swf/sceneItem/buff_fx.swf",
+      "sourceSha256": "3eebb1816c09986f608e2a295b59982d9dc3ebaf8fdf954ec7ce4f7c4ab2aaa2",
+      "significantAlphaIoU": 0.9697,
+      "alphaMassDifferenceRatio": 0.04388,
+      "premultipliedColorMeanDifference": 0.00341,
+      "passed": true
+    },
+    {
+      "key": "buff_fx-36",
+      "logical": "zh_CN/swf/sceneItem/buff_fx.swf",
+      "sourceSha256": "3eebb1816c09986f608e2a295b59982d9dc3ebaf8fdf954ec7ce4f7c4ab2aaa2",
+      "significantAlphaIoU": 1.0,
+      "alphaMassDifferenceRatio": 0.0,
+      "premultipliedColorMeanDifference": 0.0,
+      "passed": true
+    },
+    {
+      "key": "buff_sima_pfe-1",
+      "logical": "zh_CN/swf/buff/buff_sima_pfe.swf",
+      "sourceSha256": "f8791690047235847243b39193b036f151638019abd418ab27c27f3d622a4906",
+      "significantAlphaIoU": 1.0,
+      "alphaMassDifferenceRatio": 0.0,
+      "premultipliedColorMeanDifference": 0.0,
+      "passed": true
+    },
+    {
+      "key": "buff_sima_pfe-2",
+      "logical": "zh_CN/swf/buff/buff_sima_pfe.swf",
+      "sourceSha256": "f8791690047235847243b39193b036f151638019abd418ab27c27f3d622a4906",
+      "significantAlphaIoU": 1.0,
+      "alphaMassDifferenceRatio": 0.0,
+      "premultipliedColorMeanDifference": 0.0,
+      "passed": true
+    },
+    {
+      "key": "buff_sima_pfe-3",
+      "logical": "zh_CN/swf/buff/buff_sima_pfe.swf",
+      "sourceSha256": "f8791690047235847243b39193b036f151638019abd418ab27c27f3d622a4906",
+      "significantAlphaIoU": 1.0,
+      "alphaMassDifferenceRatio": 0.0,
+      "premultipliedColorMeanDifference": 0.0,
+      "passed": true
+    },
+    {
+      "key": "buff_sima_pfe-4",
+      "logical": "zh_CN/swf/buff/buff_sima_pfe.swf",
+      "sourceSha256": "f8791690047235847243b39193b036f151638019abd418ab27c27f3d622a4906",
+      "significantAlphaIoU": 1.0,
+      "alphaMassDifferenceRatio": 0.0,
+      "premultipliedColorMeanDifference": 0.0,
+      "passed": true
+    },
+    {
+      "key": "buff_sima_pfe-5",
+      "logical": "zh_CN/swf/buff/buff_sima_pfe.swf",
+      "sourceSha256": "f8791690047235847243b39193b036f151638019abd418ab27c27f3d622a4906",
+      "significantAlphaIoU": 1.0,
+      "alphaMassDifferenceRatio": 0.0,
+      "premultipliedColorMeanDifference": 0.0,
+      "passed": true
+    },
+    {
+      "key": "buff_sima_pfe-6",
+      "logical": "zh_CN/swf/buff/buff_sima_pfe.swf",
+      "sourceSha256": "f8791690047235847243b39193b036f151638019abd418ab27c27f3d622a4906",
+      "significantAlphaIoU": 1.0,
+      "alphaMassDifferenceRatio": 0.0,
+      "premultipliedColorMeanDifference": 0.0,
+      "passed": true
+    },
+    {
+      "key": "buff_sima_pfe-7",
+      "logical": "zh_CN/swf/buff/buff_sima_pfe.swf",
+      "sourceSha256": "f8791690047235847243b39193b036f151638019abd418ab27c27f3d622a4906",
+      "significantAlphaIoU": 1.0,
+      "alphaMassDifferenceRatio": 0.0,
+      "premultipliedColorMeanDifference": 0.0,
+      "passed": true
+    },
+    {
+      "key": "buff_sima_pfe-8",
+      "logical": "zh_CN/swf/buff/buff_sima_pfe.swf",
+      "sourceSha256": "f8791690047235847243b39193b036f151638019abd418ab27c27f3d622a4906",
+      "significantAlphaIoU": 1.0,
+      "alphaMassDifferenceRatio": 0.0,
+      "premultipliedColorMeanDifference": 0.0,
+      "passed": true
+    },
+    {
+      "key": "buff_sima_pfe-9",
+      "logical": "zh_CN/swf/buff/buff_sima_pfe.swf",
+      "sourceSha256": "f8791690047235847243b39193b036f151638019abd418ab27c27f3d622a4906",
+      "significantAlphaIoU": 1.0,
+      "alphaMassDifferenceRatio": 0.0,
+      "premultipliedColorMeanDifference": 0.0,
+      "passed": true
+    },
+    {
+      "key": "buff_sima_pfe-10",
+      "logical": "zh_CN/swf/buff/buff_sima_pfe.swf",
+      "sourceSha256": "f8791690047235847243b39193b036f151638019abd418ab27c27f3d622a4906",
+      "significantAlphaIoU": 1.0,
+      "alphaMassDifferenceRatio": 0.0,
+      "premultipliedColorMeanDifference": 0.0,
+      "passed": true
+    },
+    {
+      "key": "buff_sima_pfe-11",
+      "logical": "zh_CN/swf/buff/buff_sima_pfe.swf",
+      "sourceSha256": "f8791690047235847243b39193b036f151638019abd418ab27c27f3d622a4906",
+      "significantAlphaIoU": 1.0,
+      "alphaMassDifferenceRatio": 0.0,
+      "premultipliedColorMeanDifference": 0.0,
+      "passed": true
+    },
+    {
+      "key": "buff_sima_pfe-12",
+      "logical": "zh_CN/swf/buff/buff_sima_pfe.swf",
+      "sourceSha256": "f8791690047235847243b39193b036f151638019abd418ab27c27f3d622a4906",
+      "significantAlphaIoU": 1.0,
+      "alphaMassDifferenceRatio": 0.0,
+      "premultipliedColorMeanDifference": 0.0,
+      "passed": true
+    },
+    {
+      "key": "buff_sima_pfe-13",
+      "logical": "zh_CN/swf/buff/buff_sima_pfe.swf",
+      "sourceSha256": "f8791690047235847243b39193b036f151638019abd418ab27c27f3d622a4906",
+      "significantAlphaIoU": 1.0,
+      "alphaMassDifferenceRatio": 0.0,
+      "premultipliedColorMeanDifference": 0.0,
+      "passed": true
+    },
+    {
+      "key": "buff_sima_pfe-14",
+      "logical": "zh_CN/swf/buff/buff_sima_pfe.swf",
+      "sourceSha256": "f8791690047235847243b39193b036f151638019abd418ab27c27f3d622a4906",
+      "significantAlphaIoU": 1.0,
+      "alphaMassDifferenceRatio": 0.0,
+      "premultipliedColorMeanDifference": 0.0,
+      "passed": true
+    },
+    {
+      "key": "buff_sima_pfe-15",
+      "logical": "zh_CN/swf/buff/buff_sima_pfe.swf",
+      "sourceSha256": "f8791690047235847243b39193b036f151638019abd418ab27c27f3d622a4906",
+      "significantAlphaIoU": 1.0,
+      "alphaMassDifferenceRatio": 0.0,
+      "premultipliedColorMeanDifference": 0.0,
+      "passed": true
+    },
+    {
+      "key": "buff_sima_pfe-16",
+      "logical": "zh_CN/swf/buff/buff_sima_pfe.swf",
+      "sourceSha256": "f8791690047235847243b39193b036f151638019abd418ab27c27f3d622a4906",
+      "significantAlphaIoU": 1.0,
+      "alphaMassDifferenceRatio": 0.0,
+      "premultipliedColorMeanDifference": 0.0,
+      "passed": true
+    }
+  ],
+  "unverifiedFrames": [
+    "buff_fx-2",
+    "buff_fx-3"
+  ],
+  "unexpectedFailures": [],
+  "knownDifference": "Two tiny mask-entry edges differ from Ruffle; retained original atlas pending Adobe/reference verification."
+}

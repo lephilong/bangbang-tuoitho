@@ -1,0 +1,380 @@
+{
+  "release": {
+    "build": "bb-skill-mask-20261217ag",
+    "files": [
+      {
+        "path": "www/html5/battle_view.js",
+        "sha256": "4c7df8004bbe5a45e0efb4e0c3dd6d20ee49d54c287a61981e001bc96e718d3a"
+      },
+      {
+        "path": "www/html5/index.html",
+        "sha256": "1e2b0130039134d3837594e59aeacf9b871550cd859938855f258d04522aca56"
+      },
+      {
+        "path": "www/html5/m844_buff_timeline.js",
+        "sha256": "bd29d2d57e6c87ad38fe60f1ccb15da7d6642e2912bc30730349489f526b0500"
+      }
+    ]
+  },
+  "deploy": {
+    "mode": "deploy",
+    "build": "bb-skill-mask-20261217ag",
+    "backup": "/srv/bb-html5/backups/before-skill-mask-deploy-20261217T084835Z",
+    "httpVerifiedFiles": 3,
+    "frontendOnly": true,
+    "serverRestarted": false,
+    "healthy": true
+  },
+  "publicHttp": {
+    "url": "https://bangbang.goltong.io.vn/html5/",
+    "build": "bb-skill-mask-20261217ag",
+    "publicIndexUpdated": true,
+    "healthy": true,
+    "files": [
+      {
+        "path": "www/html5/battle_view.js",
+        "sha256Verified": true
+      },
+      {
+        "path": "www/html5/index.html",
+        "buildVerified": true
+      },
+      {
+        "path": "www/html5/m844_buff_timeline.js",
+        "sha256Verified": true
+      }
+    ]
+  },
+  "stageBrowser": {
+    "passed": true,
+    "results": [
+      {
+        "name": "Groot – phá giáp / glow",
+        "buffId": 416415,
+        "source": "zh_CN/swf/buff/shuren_pojia01.swf",
+        "checks": [
+          {
+            "label": "Trước sửa",
+            "indices": [
+              0,
+              12,
+              12,
+              0
+            ],
+            "distinctRenderedFrames": 0,
+            "draws": 4
+          },
+          {
+            "label": "Sau sửa",
+            "indices": [
+              0,
+              1,
+              1,
+              2
+            ],
+            "distinctRenderedFrames": 9,
+            "draws": 17
+          }
+        ]
+      },
+      {
+        "name": "Iron Man",
+        "buffId": 363301,
+        "source": "zh_CN/swf/buff/buff_gangtie01.swf",
+        "checks": [
+          {
+            "label": "Trước sửa",
+            "indices": [
+              0,
+              12,
+              12,
+              0
+            ],
+            "distinctRenderedFrames": 0,
+            "draws": 4
+          },
+          {
+            "label": "Sau sửa",
+            "indices": [
+              0,
+              1,
+              1,
+              2
+            ],
+            "distinctRenderedFrames": 12,
+            "draws": 26
+          }
+        ]
+      },
+      {
+        "name": "Kakashi",
+        "buffId": 330402,
+        "source": "zh_CN/swf/buff/buff_leiqie.swf",
+        "checks": [
+          {
+            "label": "Trước sửa",
+            "indices": [
+              0,
+              5,
+              5,
+              6
+            ],
+            "distinctRenderedFrames": 0,
+            "draws": 4
+          },
+          {
+            "label": "Sau sửa",
+            "indices": [
+              0,
+              1,
+              1,
+              2
+            ],
+            "distinctRenderedFrames": 5,
+            "draws": 9
+          }
+        ]
+      },
+      {
+        "name": "Tư Mã Ý – clip con",
+        "buffId": 373202,
+        "source": "zh_CN/swf/buff/buff_simae.swf",
+        "checks": [
+          {
+            "label": "Trước sửa",
+            "indices": [
+              0,
+              12,
+              12,
+              0
+            ],
+            "distinctRenderedFrames": 0,
+            "draws": 4
+          },
+          {
+            "label": "Sau sửa",
+            "indices": [
+              0,
+              1,
+              1,
+              2
+            ],
+            "distinctRenderedFrames": 8,
+            "draws": 18
+          }
+        ]
+      },
+      {
+        "name": "Skin Tư Mã Ý – clip con",
+        "buffId": 615202,
+        "source": "zh_CN/swf/buff/buff_sima_pfe.swf",
+        "checks": [
+          {
+            "label": "Trước sửa",
+            "indices": [
+              0,
+              12,
+              12,
+              0
+            ],
+            "distinctRenderedFrames": 0,
+            "draws": 4
+          },
+          {
+            "label": "Sau sửa",
+            "indices": [
+              0,
+              1,
+              1,
+              2
+            ],
+            "distinctRenderedFrames": 8,
+            "draws": 18
+          }
+        ]
+      }
+    ],
+    "mode": "staging",
+    "startup": {
+      "build": "bb-skill-mask-20261217ag",
+      "screen": "login",
+      "splashCleared": true
+    },
+    "pageErrors": [],
+    "isolatedHeadlessBrowser": true,
+    "existingBrowserSessionUsed": false,
+    "authenticatedAccountUsed": false,
+    "scope": "Actual deployed renderer and assets; synthetic presentation times, not reference-server combat"
+  },
+  "publicBrowser": {
+    "passed": true,
+    "results": [
+      {
+        "name": "Groot – phá giáp / glow",
+        "buffId": 416415,
+        "source": "zh_CN/swf/buff/shuren_pojia01.swf",
+        "checks": [
+          {
+            "label": "Trước sửa",
+            "indices": [
+              0,
+              12,
+              12,
+              0
+            ],
+            "distinctRenderedFrames": 0,
+            "draws": 4
+          },
+          {
+            "label": "Sau sửa",
+            "indices": [
+              0,
+              1,
+              1,
+              2
+            ],
+            "distinctRenderedFrames": 9,
+            "draws": 17
+          }
+        ]
+      },
+      {
+        "name": "Iron Man",
+        "buffId": 363301,
+        "source": "zh_CN/swf/buff/buff_gangtie01.swf",
+        "checks": [
+          {
+            "label": "Trước sửa",
+            "indices": [
+              0,
+              12,
+              12,
+              0
+            ],
+            "distinctRenderedFrames": 0,
+            "draws": 4
+          },
+          {
+            "label": "Sau sửa",
+            "indices": [
+              0,
+              1,
+              1,
+              2
+            ],
+            "distinctRenderedFrames": 12,
+            "draws": 26
+          }
+        ]
+      },
+      {
+        "name": "Kakashi",
+        "buffId": 330402,
+        "source": "zh_CN/swf/buff/buff_leiqie.swf",
+        "checks": [
+          {
+            "label": "Trước sửa",
+            "indices": [
+              0,
+              5,
+              5,
+              6
+            ],
+            "distinctRenderedFrames": 0,
+            "draws": 4
+          },
+          {
+            "label": "Sau sửa",
+            "indices": [
+              0,
+              1,
+              1,
+              2
+            ],
+            "distinctRenderedFrames": 5,
+            "draws": 9
+          }
+        ]
+      },
+      {
+        "name": "Tư Mã Ý – clip con",
+        "buffId": 373202,
+        "source": "zh_CN/swf/buff/buff_simae.swf",
+        "checks": [
+          {
+            "label": "Trước sửa",
+            "indices": [
+              0,
+              12,
+              12,
+              0
+            ],
+            "distinctRenderedFrames": 0,
+            "draws": 4
+          },
+          {
+            "label": "Sau sửa",
+            "indices": [
+              0,
+              1,
+              1,
+              2
+            ],
+            "distinctRenderedFrames": 8,
+            "draws": 18
+          }
+        ]
+      },
+      {
+        "name": "Skin Tư Mã Ý – clip con",
+        "buffId": 615202,
+        "source": "zh_CN/swf/buff/buff_sima_pfe.swf",
+        "checks": [
+          {
+            "label": "Trước sửa",
+            "indices": [
+              0,
+              12,
+              12,
+              0
+            ],
+            "distinctRenderedFrames": 0,
+            "draws": 4
+          },
+          {
+            "label": "Sau sửa",
+            "indices": [
+              0,
+              1,
+              1,
+              2
+            ],
+            "distinctRenderedFrames": 8,
+            "draws": 18
+          }
+        ]
+      }
+    ],
+    "mode": "domain",
+    "startup": {
+      "build": "bb-skill-mask-20261217ag",
+      "screen": "login",
+      "splashCleared": true
+    },
+    "pageErrors": [],
+    "isolatedHeadlessBrowser": true,
+    "existingBrowserSessionUsed": false,
+    "authenticatedAccountUsed": false,
+    "scope": "Actual deployed renderer and assets; synthetic presentation times, not reference-server combat"
+  },
+  "rootScriptEvidence": [
+    {
+      "name": "buff_simae",
+      "abcSha256": "6156662a9c692c0a228960fc32f2fc7f13d5ab694f73c27e3c6ec8e6e55812b6"
+    },
+    {
+      "name": "buff_sima_pfe",
+      "abcSha256": "6156662a9c692c0a228960fc32f2fc7f13d5ab694f73c27e3c6ec8e6e55812b6"
+    }
+  ]
+}

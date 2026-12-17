@@ -1,0 +1,43 @@
+{
+  "scope": "52 source SWFs; records with mask/filter/blend placements shown",
+  "features": [
+    {
+      "logical": "zh_CN/swf/buff/shuren_pojia01.swf",
+      "frames": 15,
+      "masks": 0,
+      "filters": 15,
+      "blends": 0,
+      "sprites": 1,
+      "sha256": "ae41f524c82c39cee7fbc027d6401eeee212630fc4700bf94fcfc883ce0cf80e"
+    },
+    {
+      "logical": "zh_CN/swf/sceneItem/buff_fx.swf",
+      "frames": 36,
+      "masks": 1,
+      "filters": 18,
+      "blends": 0,
+      "sprites": 2,
+      "sha256": "3eebb1816c09986f608e2a295b59982d9dc3ebaf8fdf954ec7ce4f7c4ab2aaa2"
+    },
+    {
+      "logical": "zh_CN/tank/body/shuren_pf01_body.swf",
+      "frames": 1,
+      "masks": 8,
+      "filters": 5,
+      "blends": 4,
+      "sprites": 18,
+      "sha256": "568dae39787bf5fb72d14febe7c82c4dcf14890d88eb8cb428b0b7b4affac1a4"
+    },
+    {
+      "logical": "zh_CN/tank/cannon/shuren_pf01_cannon.swf",
+      "frames": 7,
+      "masks": 0,
+      "filters": 3,
+      "blends": 0,
+      "sprites": 7,
+      "sha256": "ae71388c01886563829c04e4a317dd9650ce585a3e24feb9861d285063efbab1"
+    }
+  ],
+  "uniqueScriptFreeBuffMovies": 21,
+  "nestedBuffMovies": 2
+}
