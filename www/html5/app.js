@@ -246,7 +246,16 @@ function ensureBattleView() {
   return view;
 }
 client.prepareDynamicAssets = packet => battleAssets.preparePacket(packet);
-outsideUI = new M8UI({host: byId('m8-shell'), client, run, getBattleView: () => battleView});
+// Fetch only on entry to a PvP hall/room, never at login. These tasks share
+// the real gate's promises. A failed speculative request is retried there.
+function prepareBattleData(){
+  if(navigator.connection?.saveData||battleAssets.catalogPromise)return;
+  battleAssets.loadHudPack();
+  battleAssets.loadCatalog().then(()=>Promise.all([
+    battleAssets.loadRoboCatalog(),battleAssets.loadRoboExtensions()
+  ])).catch(()=>{});
+}
+outsideUI = new M8UI({host: byId('m8-shell'), client, run, getBattleView: () => battleView,prepareBattleData});
 outsideUI.ready.then(()=>{if(outsideUI.loaded)battleView?.postmatch.setUI(outsideUI);});
 outsideUI.update(client.snapshot());
 byId('login-form').addEventListener('submit', event => {

@@ -33,9 +33,11 @@ export function saveRendererPreference(value, storage) {
 }
 
 export class SpriteSurface {
-  constructor(canvas, {forceCanvas = false, onContextLost = () => {}} = {}) {
+  constructor(canvas, {forceCanvas = false, onContextLost = () => {}, maxTextureBytes = 384*1024*1024} = {}) {
     this.canvas = canvas;
     this.width = 1; this.height = 1; this.drawCalls = 0; this.textureBytes = 0;
+    this.maxTextureBytes=maxTextureBytes;
+    this.textureFrames=new Map(); this.textureFrame=0; this.textureEvictions=0;
     this.textures = new Map(); this.lost = false; this.fallbackReason = forceCanvas ? 'user-compatibility' : null;
     this.uploadStats={count:0,bytes:0,totalMs:0,maxMs:0,warmCount:0,warmBytes:0,warmMs:0};
     this.overlayStats={passes:0,copiedPixels:0,allocatedBytes:0,allocations:0,gpuReadbacks:0};
@@ -66,7 +68,7 @@ export class SpriteSurface {
       });
       canvas.addEventListener('webglcontextrestored', () => {
         try {
-          this.textures.clear(); this.textureBytes = 0; this.initializeGL();
+          this.textures.clear(); this.textureFrames.clear(); this.textureBytes = 0; this.initializeGL();
           this.lost = false; this.restoreError = null; this.readDriverInfo();
           this.resize(this.width, this.height, this.pixelRatio || 1);
         } catch {
@@ -106,7 +108,7 @@ export class SpriteSurface {
       fallbackReason: this.fallbackReason, contextLost: this.lost, ...this.driver,
       restoreError: this.restoreError || null,
       requestedAttributes: {...this.requestedAttributes}, contextAttributes: this.contextAttributes || null,
-      maxTextureSize: this.maxTextureSize || null, textureBytes: this.textureBytes,
+      maxTextureSize: this.maxTextureSize || null, textureBytes: this.textureBytes, maxTextureBytes:this.maxTextureBytes, textureEvictions:this.textureEvictions,
       uploads:{...this.uploadStats},prewarm:this.prewarmResult?{...this.prewarmResult}:null,
       drawCalls: this.drawCalls, vertexUpdates: this.vertexUpdates, bufferAllocations: this.bufferAllocations,
       colorFilter: this.colorFilters?.snapshot() || {backend: this.backend, passes: 0, framePasses: 0,
@@ -209,27 +211,48 @@ export class SpriteSurface {
     this.drawCalls = 0; this.vertexUpdates = 0;
     this.colorFilters?.beginFrame();
     if (this.lost) return;
-    if (this.gl) this.gl.clear(this.gl.COLOR_BUFFER_BIT);
+    if (this.gl) {
+      this.textureFrame++;
+      if(this.textureBytes>this.maxTextureBytes)this.trimTextures(0);
+      this.gl.clear(this.gl.COLOR_BUFFER_BIT);
+    }
     else {
       this.context.globalAlpha = 1; this.context.globalCompositeOperation = 'source-over';
       this.context.fillStyle = '#090e12'; this.context.fillRect(0, 0, this.width, this.height);
     }
   }
 
+  // The decoded store remains authoritative. Keep the two most recent draw
+  // frames even if the visible working set briefly exceeds the soft budget.
+  trimTextures(extra) {
+    for(const [image,frame] of this.textureFrames){
+      if(this.textureBytes+extra<=this.maxTextureBytes)break;
+      if(frame>=0&&frame>=this.textureFrame-1)continue;
+      this.releaseTexture(image);this.textureEvictions++;
+    }
+  }
+
   texture(image, {warm=false}={}) {
     let value = this.textures.get(image);
-    if (value) return value;
+    if (value) {
+      if(!warm&&this.textureFrames.get(image)!==this.textureFrame){
+        this.textureFrames.delete(image);this.textureFrames.set(image,this.textureFrame);
+      }
+      return value;
+    }
     const width = image.naturalWidth || image.width, height = image.naturalHeight || image.height;
     if (width > this.maxTextureSize || height > this.maxTextureSize) {
       throw new Error(`Ảnh ${width}×${height} vượt giới hạn texture của trình duyệt.`);
     }
     const gl = this.gl, begun=performance.now();
+    if(this.textureBytes+width*height*4>this.maxTextureBytes)this.trimTextures(width*height*4);
     value = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, value);
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
     gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, image);
+    this.textureFrames.set(image,warm?-1:this.textureFrame);
     this.textures.set(image, value); this.textureBytes += width * height * 4;
     const elapsed=performance.now()-begun,bytes=width*height*4,s=this.uploadStats;
     s.count++;s.bytes+=bytes;s.totalMs+=elapsed;s.maxMs=Math.max(s.maxMs,elapsed);
@@ -238,7 +261,7 @@ export class SpriteSurface {
   }
 
   async prepareTextures(urls,images,{current=()=>true,progress=()=>{},
-    maxBytes=1024*1024*1024,batchMs=4}={}) {
+    maxBytes=Math.min(this.maxTextureBytes,256*1024*1024),batchMs=4}={}) {
     // Only already verified/decoded pages belonging to this roster/map. This
     // creates no new downloads, image copies, or unbounded atlas-page cache.
     const begun=performance.now(),result={count:0,bytes:0,skipped:0,cancelled:false,elapsedMs:0};
@@ -385,13 +408,13 @@ export class SpriteSurface {
     for(const backing of this.overlayBackings?.values()||[])this.gl.deleteTexture(backing.texture);
     this.overlayBackings?.clear();this.overlayBacking=null;this.overlayStats.allocatedBytes=0;
     for (const texture of this.textures.values()) this.gl.deleteTexture(texture);
-    this.textures.clear(); this.textureBytes = 0;
+    this.textures.clear(); this.textureFrames.clear(); this.textureBytes = 0;
   }
 
   releaseTexture(image) {
     const texture = this.textures.get(image);
     if (!texture || !this.gl) return;
-    this.gl.deleteTexture(texture); this.textures.delete(image);
+    this.gl.deleteTexture(texture); this.textures.delete(image); this.textureFrames.delete(image);
     this.textureBytes = Math.max(0, this.textureBytes
       - (image.naturalWidth || image.width) * (image.naturalHeight || image.height) * 4);
   }

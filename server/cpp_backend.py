@@ -102,7 +102,20 @@ def _self_test(lib):
         raise NativeGeometryError('Native startup handle leak')
 
 
-def _load_checkpoint(manifest, system):
+def _target(system, machine):
+    if ctypes.sizeof(ctypes.c_void_p) != 8:
+        raise NativeGeometryError('Bundled backend requires 64-bit Python')
+    if system == 'linux' and machine in ('aarch64', 'arm64'):
+        return 'linux-aarch64', 'libbb_geometry_aarch64.so', '_bb_checkpoint_aarch64.abi3.so'
+    if machine in ('amd64', 'x86_64'):
+        if system == 'windows':
+            return 'windows-x86_64', 'bb_geometry.dll', '_bb_checkpoint.pyd'
+        if system == 'linux':
+            return 'linux-x86_64', 'libbb_geometry.so', '_bb_checkpoint.abi3.so'
+    raise NativeGeometryError('No bundled backend for this operating system and architecture')
+
+
+def _load_checkpoint(manifest, target, name):
     if platform.python_implementation() != 'CPython' or sys.version_info < (3, 10):
         raise NativeGeometryError('Native checkpoint builder requires CPython 3.10 or newer')
     source = _regular('checkpoint.cpp')
@@ -111,10 +124,11 @@ def _load_checkpoint(manifest, system):
     if (info.get('abi_version') != 1 or info.get('source') != 'checkpoint.cpp'
             or info.get('source_sha256') != digest):
         raise NativeGeometryError('Native checkpoint source/build manifest mismatch')
-    name = '_bb_checkpoint.pyd' if system == 'windows' else '_bb_checkpoint.abi3.so'
-    entry = info.get('binaries', {}).get(system + '-x86_64', {})
+    entry = info.get('binaries', {}).get(target, {})
     if entry.get('filename') != name:
-        raise NativeGeometryError('Missing native checkpoint build for ' + system)
+        raise NativeGeometryError('Missing native checkpoint build for ' + target)
+    if entry.get('source_sha256', digest) != digest:
+        raise NativeGeometryError('Bundled checkpoint predates container subclass support; using Python')
     binary = _regular(name)
     binary_digest = _sha(binary)
     if entry.get('sha256') != binary_digest:
@@ -178,13 +192,7 @@ def initialize():
             _status['reason'] = 'Explicit Python backend'
             return status()
         try:
-            machine = platform.machine().lower()
-            if machine not in ('amd64', 'x86_64') or ctypes.sizeof(ctypes.c_void_p) != 8:
-                raise NativeGeometryError('Bundled backend requires x64 Python')
-            system = platform.system().lower()
-            if system not in ('linux', 'windows'):
-                raise NativeGeometryError('No bundled backend for this operating system')
-            name = 'bb_geometry.dll' if system == 'windows' else 'libbb_geometry.so'
+            target, name, checkpoint_name = _target(platform.system().lower(), platform.machine().lower())
             source = _regular('geometry.cpp')
             manifest = json.loads(_regular('build_manifest.json').read_text('utf-8'))
             digest = _sha(source)
@@ -192,9 +200,9 @@ def initialize():
                     or manifest.get('source') != 'geometry.cpp'
                     or manifest.get('source_sha256') != digest):
                 raise NativeGeometryError('Native source/build manifest mismatch; rebuild explicitly')
-            entry = manifest.get('binaries', {}).get(system + '-x86_64', {})
+            entry = manifest.get('binaries', {}).get(target, {})
             if entry.get('filename') != name:
-                raise NativeGeometryError('Missing native build for ' + system + '-x86_64')
+                raise NativeGeometryError('Missing native build for ' + target)
             binary = _regular(name)
             binary_digest = _sha(binary)
             if entry.get('sha256') != binary_digest:
@@ -206,7 +214,7 @@ def initialize():
                 raise NativeGeometryError('Native ABI/embedded source fingerprint mismatch')
             _self_test(lib)
             try:
-                _checkpoint_module = _load_checkpoint(manifest, system)
+                _checkpoint_module = _load_checkpoint(manifest, target, checkpoint_name)
             except (OSError, ImportError, ValueError, TypeError, AttributeError, NativeGeometryError) as exc:
                 _status['checkpoint_reason'] = str(exc)
                 if _mode == 'cpp':
@@ -215,7 +223,7 @@ def initialize():
             _library = lib
             _loaded_library = lib
             _status.update(active='cpp', source_sha256=digest, binary_sha256=binary_digest,
-                           platform=system + '-x86_64', startup_self_test='passed')
+                           platform=target, startup_self_test='passed')
             _status.pop('reason', None)
         except (OSError, ValueError, TypeError, KeyError, AttributeError, NativeGeometryError) as exc:
             _status.update(active='python', reason=str(exc))

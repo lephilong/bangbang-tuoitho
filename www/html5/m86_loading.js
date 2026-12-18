@@ -114,7 +114,7 @@ export class M86LoadingView {
     this.enemy=at(element('section',null,'m86-loading-pve-enemy'),610,185,330,295);
     this.enemy.hidden=true;this.enemy.setAttribute('aria-label','Đối thủ PvE');this.root.append(this.enemy);
     this.map=at(element('img',null,'m81-loading-map'),432,13.5,136,136);this.map.alt='Bản đồ';
-    this.title=at(element('span',null,'m86-loading-map-title'),370,152.5,260,22);
+    this.title=at(element('span',null,'m86-loading-map-title'),432,154,136,72);
     this.statusBox=at(element('div',null,'m86-loading-status-box'),443,390,114,118);
     this.status=element('div',null,'m86-loading-status');this.status.setAttribute('role','status');
     this.globalTrack=element('div',null,'m86-loading-global-track');
@@ -230,13 +230,14 @@ export class M86LoadingView {
     const mapAsset=this.assets.get(map?.miniKey||(flow.mapId===19?'loading.map19Mini':''));
     if(mapAsset&&this.map.getAttribute('src')!==mapAsset.url)this.map.src=mapAsset.url;
     this.map.hidden=!mapAsset;setText(this.title,pve?.title||map?.name||(flow.mapId===19?'Robo':`Bản đồ ${flow.mapId??''}`));
+    this.title.title=this.title.textContent;
     const stage={catalog:'Đang đọc dữ liệu trận…',assets:'Đang tải tài nguyên trận…',interface:'Đang chuẩn bị trận…',graphics:'Đang dựng hiệu ứng GPU…',
       'waiting-server':'Đang đồng bộ phòng…',ready:'Sẵn sàng vào trận',error:'Không tải được trận'}[load?.stage]||'Đang chuẩn bị trận…';
     const counter=(load?.completed!=null&&load?.total>0&&!load?.error)?` (${load.completed}/${load.total})`:localPct==null?'':` (${localPct}%)`;
     setText(this.status,load?.error?stage+'\n'+load.error:stage+counter);
     if(this.globalFill)this.globalFill.style.width=`${localPct??0}%`;
     this.status.classList.toggle('m86-loading-error',!!load?.error);
-    this.status.title=load?.completed!=null?`${load.completed} / ${load.total} tài nguyên đã tải và kiểm tra`:'';
+    this.status.title=load?.error||(load?.completed!=null?`${load.completed} / ${load.total} tài nguyên đã tải và kiểm tra`:'');
     this.exit.disabled=!!state.play.busy;
   }
   snapshot(){return {players:this.bars.size,nativeProgress:Object.fromEntries([...this.bars].map(([id,r])=>[id,r.progress.getAttribute('aria-valuenow')]))};}

@@ -1,6 +1,28 @@
 {
   "abi_version": 1,
   "binaries": {
+    "linux-aarch64": {
+      "built_utc": "2026-12-18T00:46:47.530975+00:00",
+      "command": [
+        "aarch64-linux-gnu-g++-14",
+        "--sysroot=$SYSROOT",
+        "-B$SYSROOT/usr/bin/",
+        "-O3",
+        "-std=c++17",
+        "-shared",
+        "-fno-fast-math",
+        "-ffp-contract=off",
+        "-fPIC",
+        "-pthread",
+        "-DBB_GEOMETRY_SOURCE_SHA256=\"a43df47fb9867ca8e53a7d5e8f1a2f6eaa2a44df12bc5d8a12d4264386b9c87e\"",
+        "geometry.cpp",
+        "-o",
+        "libbb_geometry_aarch64.so"
+      ],
+      "compiler": "aarch64-linux-gnu-g++-14 (Debian 14.2.0-19) 14.2.0",
+      "filename": "libbb_geometry_aarch64.so",
+      "sha256": "bd2107455f3bc86e50f5a3abdbe4fec782ab625b4d2836552944d46374c06d4e"
+    },
     "linux-x86_64": {
       "built_utc": "2026-10-31T03:02:57.990852+00:00",
       "command": [
@@ -58,6 +80,30 @@
   "checkpoint": {
     "abi_version": 1,
     "binaries": {
+      "linux-aarch64": {
+        "built_utc": "2026-12-18T00:46:50.258066+00:00",
+        "command": [
+          "aarch64-linux-gnu-g++-14",
+          "--sysroot=$SYSROOT",
+          "-B$SYSROOT/usr/bin/",
+          "-O3",
+          "-std=c++17",
+          "-shared",
+          "-fno-fast-math",
+          "-ffp-contract=off",
+          "-fPIC",
+          "-pthread",
+          "-DBB_CHECKPOINT_SOURCE_SHA256=\"88d50eb1c5450f22997580d721210dc14df7f670177a19cdbb1db1e2f9c608b4\"",
+          "-DPy_LIMITED_API=0x030A0000",
+          "-I$SYSROOT/usr/include/python3.13",
+          "checkpoint.cpp",
+          "-o",
+          "_bb_checkpoint_aarch64.abi3.so"
+        ],
+        "compiler": "aarch64-linux-gnu-g++-14 (Debian 14.2.0-19) 14.2.0",
+        "filename": "_bb_checkpoint_aarch64.abi3.so",
+        "sha256": "0973e86f524b0a0ea2617475b8d1ee90816f1d4f6bd730fff4503ea65bf9cd59"
+      },
       "linux-x86_64": {
         "built_utc": "2026-10-31T03:09:42.348239+00:00",
         "command": [
@@ -86,7 +132,8 @@
           },
           "status": "passed"
         },
-        "sha256": "bc57c8492ae58427d24f28a3eeac50f87b4de55ed9c54d2c005ac9f15cc7861f"
+        "sha256": "bc57c8492ae58427d24f28a3eeac50f87b4de55ed9c54d2c005ac9f15cc7861f",
+        "source_sha256": "7927eb355b5fd35b743c30f49a9848c9e681b8c6298ccbdd98f4377c0c717935"
       },
       "windows-x86_64": {
         "built_utc": "2026-10-31T03:09:46.032841+00:00",
@@ -113,12 +160,13 @@
         "runtime_self_test": {
           "status": "not_run_cross_compile"
         },
-        "sha256": "ee3d8ddb0fc8a4bf1dfae13f25f9f20bc9716c5e407bae7efd0e30c3ddfe2654"
+        "sha256": "ee3d8ddb0fc8a4bf1dfae13f25f9f20bc9716c5e407bae7efd0e30c3ddfe2654",
+        "source_sha256": "7927eb355b5fd35b743c30f49a9848c9e681b8c6298ccbdd98f4377c0c717935"
       }
     },
     "schema": 1,
     "source": "checkpoint.cpp",
-    "source_sha256": "7927eb355b5fd35b743c30f49a9848c9e681b8c6298ccbdd98f4377c0c717935"
+    "source_sha256": "88d50eb1c5450f22997580d721210dc14df7f670177a19cdbb1db1e2f9c608b4"
   },
   "schema": 1,
   "source": "geometry.cpp",

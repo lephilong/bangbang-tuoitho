@@ -228,6 +228,12 @@ def observe(arena,actor,brain,now):
     seen=[]
     r_check=(min(radius,600) if arena.geometry.id==40 else radius)
     r2=r_check*r_check
+    # Resolve this tank's observers once for the scan. All live target data
+    # and wall tests are still read in the original order for each target.
+    tank=actor.info['tank_id']
+    sensors=[module.observation for module in (
+        bot_ai03, bot_ai05, bot_ai06, bot_ai09, bot_ai10, bot_ai11, bot_ai12,
+        bot_ai20, bot_ai19, bot_ai18, bot_ai17, bot_ai16, bot_ai15, bot_ai13) if tank in module.TANKS]
     obs_camp=actor.camp
     for target in arena.actors.values():
         if target.camp==obs_camp or target.hp<=0 or not target.info.get('in_room',True):
@@ -248,7 +254,9 @@ def observe(arena,actor,brain,now):
         if kind is None:continue
         turret,barrier=kind
         exclude=(target.map_rect,) if turret or barrier else ()
-        if not any(_visible_line(arena,a,target,now,radius,pos,exclude,start) for a,start in scouts):continue
+        for scout,start in scouts:
+            if _visible_line(arena,scout,target,now,radius,pos,exclude,start):break
+        else:continue
         old=previous.get(target.id);velocity=(0,0)
         if old and old['generation']==target.generation:
             dt=max(1,now-old['observed_at'])/1000
@@ -262,34 +270,8 @@ def observe(arena,actor,brain,now):
         if turret:seen[-1]['structure']=True
         if actor.info['tank_id']==10000041:
             seen[-1]['legolas_marks']=actor._stage(target,now)
-        if actor.info['tank_id'] in bot_ai03.TANKS:
-            seen[-1].update(bot_ai03.observation(actor,target,now))
-        if actor.info['tank_id'] in bot_ai05.TANKS:
-            seen[-1].update(bot_ai05.observation(actor,target,now))
-        if actor.info['tank_id'] in bot_ai06.TANKS:
-            seen[-1].update(bot_ai06.observation(actor,target,now))
-        if actor.info['tank_id'] in bot_ai09.TANKS:
-            seen[-1].update(bot_ai09.observation(actor,target,now))
-        if actor.info['tank_id'] in bot_ai10.TANKS:
-            seen[-1].update(bot_ai10.observation(actor,target,now))
-        if actor.info['tank_id'] in bot_ai11.TANKS:
-            seen[-1].update(bot_ai11.observation(actor,target,now))
-        if actor.info['tank_id'] in bot_ai12.TANKS:
-            seen[-1].update(bot_ai12.observation(actor,target,now))
-        if actor.info['tank_id'] in bot_ai20.TANKS:
-            seen[-1].update(bot_ai20.observation(actor,target,now))
-        if actor.info['tank_id'] in bot_ai19.TANKS:
-            seen[-1].update(bot_ai19.observation(actor,target,now))
-        if actor.info['tank_id'] in bot_ai18.TANKS:
-            seen[-1].update(bot_ai18.observation(actor,target,now))
-        if actor.info['tank_id'] in bot_ai17.TANKS:
-            seen[-1].update(bot_ai17.observation(actor,target,now))
-        if actor.info['tank_id'] in bot_ai16.TANKS:
-            seen[-1].update(bot_ai16.observation(actor,target,now))
-        if actor.info['tank_id'] in bot_ai15.TANKS:
-            seen[-1].update(bot_ai15.observation(actor,target,now))
-        if actor.info['tank_id'] in bot_ai13.TANKS:
-            seen[-1].update(bot_ai13.observation(actor,target,now))
+        for sample in sensors:
+            seen[-1].update(sample(actor,target,now))
     return seen
 
 
@@ -339,8 +321,10 @@ def stop(actor,now):
 
 
 def walk(arena,actor,brain,goal,now):
-    if actor.blocked('move',now) or actor._speed(now)<=0:return []
+    # An in-progress step cannot issue another move. Reassess buffs and
+    # speed when a step is actually eligible, including on its end tick.
     if actor.motion and actor.motion[3]>now:return []
+    if actor.blocked('move',now) or actor._speed(now)<=0:return []
     pos=actor.position_at(now)
     if actor.info.get('pve_trap'):
         from pve_chapter1 import trap_patrol_goal

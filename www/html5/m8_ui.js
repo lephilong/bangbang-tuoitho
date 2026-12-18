@@ -41,8 +41,8 @@ function lobbyIcon(name){
 }
 
 export class M8UI {
-  constructor({host,client,run,getBattleView=()=>null}) {
-    Object.assign(this,{host,client,run,getBattleView});this.assets=new M8UIAssets();
+  constructor({host,client,run,getBattleView=()=>null,prepareBattleData=()=>{}}) {
+    Object.assign(this,{host,client,run,getBattleView,prepareBattleData});this.assets=new M8UIAssets();
     this.state=null;this.screen='boot';this.screenToken=0;this.controller=null;this.lastKey='';
     host.className='m8-shell';host.dataset.screen='boot';this.menuAudio=new M82MenuAudio({host});
     this.viewport=element('div',null,'m8-viewport');this.stage=element('main',null,'m8-stage');
@@ -216,6 +216,7 @@ export class M8UI {
     if(screen==='login')this.buildLogin();
     if(screen==='lobby'&&!restoreUnderlay)this.buildLobby();
     if(screen==='hall'&&!restoreUnderlay)this.buildHall();
+    if(['hall','room','selecting'].includes(screen))this.prepareBattleData();
     if(screen==='room'&&!restoreUnderlay)this.buildRoom();
     if(screen==='selecting')this.buildSelection();
     if(screen==='loading')this.buildLoading();
@@ -789,16 +790,23 @@ export class M8UI {
     this.selectionExtras?.update(s);
     const locked=s.flow.lockedAccountIds.includes(s.accountId),disabled=!!s.play.busy||locked;
     const query=this.selectionSearch.value.toLocaleLowerCase('vi');
-    const gridKey=JSON.stringify([s.meta.tanks,selection.selectedTankId,disabled,query,this.selectionCategory]);
+    // Busy/locked toggles only affect input. Do not tear down 25 portraits
+    // and start their downloads again while the server confirms a selection.
+    const gridKey=JSON.stringify([s.meta.tanks,selection.selectedTankId,query,this.selectionCategory]);
+    if(this.selectionTilesDisabled!==disabled){
+      this.selectionTilesDisabled=disabled;
+      for(const tile of this.selectionWindow.querySelectorAll('.m8-select-tank'))tile.disabled=disabled;
+    }
     if(gridKey!==this.selectionGridKey) {
       this.selectionGridKey=gridKey;
       this.selectionItems=selectionTanks(s.meta.tanks,this.assets.garage,this.selectionCategory,query);
       this.selectionWindow.style.height=`${Math.ceil(this.selectionItems.length/5)*100}px`;
       if(this.selectionQuery!==query){this.selectionQuery=query;this.selectionGrid.scrollTop=0;}
       this.selectionTileKey='';this.renderSelectionTiles();
-      const selected=s.meta.tanks.find(t=>t.tankId===selection.selectedTankId);
-      this.selectionDetail.textContent=`${this.assets.tankName(selection.selectedTankId)} · Lv.${selected?.level||1}${locked?' · Đã xuất chiến':''} · ${this.selectionItems.length} tank`;
     }
+    const selected=s.meta.tanks.find(t=>t.tankId===selection.selectedTankId);
+    const detail=`${this.assets.tankName(selection.selectedTankId)} · Lv.${selected?.level||1}${locked?' · Đã xuất chiến':''} · ${this.selectionItems.length} tank`;
+    if(this.selectionDetail.textContent!==detail)this.selectionDetail.textContent=detail;
     const rosterKey=JSON.stringify([s.flow.roster,s.flow.lockedAccountIds]);
     if(rosterKey!==this.lastKey) {
       this.lastKey=rosterKey;

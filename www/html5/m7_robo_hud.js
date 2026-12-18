@@ -445,7 +445,10 @@ export class RoboHud {
     const usable = asset?.url && asset.status !== 'missing' && !String(asset.url).endsWith('.swf');
     node.hidden = !usable;
     if (!usable) { if (name && typeof name === 'string') this.missing.add(name); return null; }
-    if (node.getAttribute('src') !== asset.url) node.src = asset.url;
+    const resolved=this.resolveFrameAsset(asset);
+    if(!resolved){node.hidden=true;return null;}
+    const url=typeof resolved==='string'?resolved:asset.url;
+    if (node.getAttribute('src') !== url) node.src = url;
     if (dimensions && finite(asset.width) && finite(asset.height)) {
       node.width = asset.width; node.height = asset.height;
     }

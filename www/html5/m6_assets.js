@@ -174,6 +174,7 @@ export class M6Assets extends BattleAssets {
     this.pinnedUrls = new Set(); this.frameIndex = 0; this.evictions = 0;
     this.reservedDecodedBytes = 0; this.imageMisses = 0; this.retryAt = new Map();
     this.abortController = new AbortController();
+    this.compressedPages=new Map();this.compressedBytes=0;
     this.catalogSha256 = null; this.catalogBytes = 0;
   }
 
@@ -182,15 +183,10 @@ export class M6Assets extends BattleAssets {
     const generation = this.catalogGeneration;
     if (!this.catalogPromise) {
       this.catalogPromise = (async () => {
-        const response = await fetch(this.catalogUrl, {cache: 'default'});
-        if (!response.ok) throw new Error('Không tải được danh mục tài nguyên trận.');
-        const bytes = await response.arrayBuffer();
-        // Hash precisely the bytes this page parses. The runtime audit can
-        // verify large catalogs without relying on DevTools response caches.
-        const sha256 = [...new Uint8Array(await crypto.subtle.digest('SHA-256', bytes))]
-          .map(value => value.toString(16).padStart(2, '0')).join('');
-        const rawCatalog = JSON.parse(new TextDecoder('utf-8', {fatal: true}).decode(bytes));
-        const [guild, pk, modeCatalog, deathCatalog, pve, tanks, boss, battleLocale] = await Promise.all([
+        // Independent manifests share the same fetch window. Merges below
+        // still run in source order, with the same byte hashes.
+        const [response, guild, pk, modeCatalog, deathCatalog, pve, tanks, boss, battleLocale] = await Promise.all([
+          fetch(this.catalogUrl, {cache: 'default'}),
           this.guildCatalogUrl ? loadNativeGuildCatalog(this.guildCatalogUrl) : null,
           this.pkCatalogUrl ? loadPKCatalog(this.pkCatalogUrl) : null,
           this.modeCatalogUrl ? loadModeCatalog(this.modeCatalogUrl) : null,
@@ -200,6 +196,13 @@ export class M6Assets extends BattleAssets {
           this.worldBossCatalogUrl ? loadWorldBossCatalog(this.worldBossCatalogUrl,{refresh}) : null,
           loadM81331Locale(undefined,{refresh}),
         ]);
+        if (!response.ok) throw new Error('Không tải được danh mục tài nguyên trận.');
+        const bytes = await response.arrayBuffer();
+        // Hash precisely the bytes this page parses. The runtime audit can
+        // verify large catalogs without relying on DevTools response caches.
+        const sha256 = [...new Uint8Array(await crypto.subtle.digest('SHA-256', bytes))]
+          .map(value => value.toString(16).padStart(2, '0')).join('');
+        const rawCatalog = JSON.parse(new TextDecoder('utf-8', {fatal: true}).decode(bytes));
         if (guild) mergeNativeGuildCatalog(rawCatalog, guild.catalog, sha256);
         if (pk) mergePKCatalog(rawCatalog, pk.catalog, sha256);
         if (modeCatalog) mergeModeCatalog(rawCatalog, modeCatalog, sha256);
@@ -265,18 +268,28 @@ export class M6Assets extends BattleAssets {
     return this.catalogPromise;
   }
 
+  async readAsset(asset,requestUrl,signal){
+    const response=await fetch(requestUrl,{cache:'force-cache',signal});
+    if(!response.ok)throw new Error(`Không tải được ${asset.logical||asset.url} (${response.status}).`);
+    return response.arrayBuffer();
+  }
+
   async binary(asset) {
     if (!asset?.url || !/^[a-f0-9]{64}$/i.test(asset.sha256 || '')) {
       throw new Error(`Tài nguyên chưa có hash xác minh: ${asset?.logical || asset?.url || 'unknown'}.`);
     }
     const key = `${asset.url}:${asset.sha256}`;
+    if(this.compressedPages.has(key))return this.compressedPages.get(key);
     if (this.binaryTasks.has(key)) return this.binaryTasks.get(key);
     const signal = this.abortController.signal;
     const requestUrl = `${asset.url}${asset.url.includes('?') ? '&' : '?'}v=${asset.sha256}`;
     const task = (async () => {
-      const response = await fetch(requestUrl, {cache: 'force-cache', signal});
-      if (!response.ok) throw new Error(`Không tải được ${asset.logical || asset.url} (${response.status}).`);
-      const data = await response.arrayBuffer();
+      let data;
+      try { data=await this.readAsset(asset,requestUrl,signal); }
+      catch(error){
+        if(error.name==='AbortError')throw error;
+        throw Object.assign(new Error(error.message,{cause:error}),{name:'AssetTransferError'});
+      }
       const hash = [...new Uint8Array(await crypto.subtle.digest('SHA-256', data))]
         .map(value => value.toString(16).padStart(2, '0')).join('');
       if (hash !== asset.sha256) {
@@ -285,6 +298,12 @@ export class M6Assets extends BattleAssets {
         throw new Error(`Hash tài nguyên không khớp: ${asset.logical || asset.url}.`);
       }
       this.integrityChecks += 1;
+      // Decode eviction must not turn a cast into another multi-MB transfer.
+      // Retain verified compressed pages only; never cache mutable audio buffers.
+      if(!signal.aborted&&data.byteLength>=128*1024&&/\.png$/i.test(asset.url)
+          &&!this.pinnedUrls.has(asset.url)&&this.compressedBytes+data.byteLength<=96*1024*1024){
+        this.compressedPages.set(key,data);this.compressedBytes+=data.byteLength;
+      }
       return data;
     })();
     this.binaryTasks.set(key, task);
@@ -353,6 +372,7 @@ export class M6Assets extends BattleAssets {
   }
 
   makeRoom(bytes) {
+    if(this.decodedBytes+this.reservedDecodedBytes+bytes<=this.maxDecodedBytes)return true;
     const candidates = [...this.imageMeta.entries()].filter(([url, meta]) =>
       !this.pinnedUrls.has(url) && (meta.lastFrame < 0 || meta.lastFrame < this.frameIndex - 1))
       .sort((a, b) => a[1].lastFrame - b[1].lastFrame || a[1].loadedAt - b[1].loadedAt);
@@ -435,13 +455,64 @@ export class M6Assets extends BattleAssets {
 
   async loadLogicalResources(logicals, {strict = true} = {}) {
     const resources = [...new Set(logicals)].map(name => this.catalog.assets[name]).filter(Boolean);
-    const queue = resources.slice();
+    const queue = resources.slice(),generation=this.sceneGeneration;
     await Promise.all(Array.from({length: Math.min(12, queue.length)}, async () => {
-      while (queue.length) {
+      while (queue.length && generation===this.sceneGeneration) {
         const resource = queue.shift(); this.activeLogical.add(resource.logical);
         // The four resources absent from the original source stay classified
         // and visible in diagnostics. They are never silently substituted.
         await this.loadResource(resource, strict && resource.exists);
+      }
+    }));
+  }
+
+  splitSceneEffects(selected,scene,accountId,logicals) {
+    // sceneDependencies orders the map, each character, then guild/companions.
+    // Keep every shared/map/self binding, projectile and sound in the gate.
+    // Only other players' heavy, requestImage-capable first pages are optional.
+    const required=new Set(),others=new Set();
+    selected.manifests.forEach((manifest,index)=>{
+      const actor=scene.characters[index-1];
+      const target=actor&&actor.accountId!==accountId?others:required;
+      for(const name of manifest.logicalResources||[])target.add(name);
+    });
+    const ready=[],later=[],pages=new Set();
+    for(const name of new Set(logicals)){
+      const resource=this.catalog.assets[name];
+      if(others.has(name)&&!required.has(name)&&resource?.exists
+          &&/^zh_CN\/swf\/(skills|buff|sceneItem)\/.*\.swf$/i.test(name)){
+        const descriptor=this.derived(resource);
+        const page=descriptor?.frames?.[0]?.asset||descriptor?.asset||descriptor?.assets?.[0];
+        const bytes=page?.width*page?.height*4;
+        if(page?.url&&bytes>=4*1024*1024&&!descriptor.layers?.length&&!this.images.has(page.url)){
+          const key=`${page.url}:${page.sha256}`;
+          if(!pages.has(key)){
+            pages.add(key);later.push({page,bytes,name});
+          }
+          continue;
+        }
+      }
+      ready.push(name);
+    }
+    this.deferredEffects=later.sort((a,b)=>b.bytes-a.bytes);
+    return ready;
+  }
+
+  // Fetch the compressed first pages before input starts. Loading all of
+  // them into GPU/decoded caches here evicts other pages before the first
+  // frame. Deferring their network reads instead congests the game socket.
+  async stageEffectBytes(){
+    const generation=this.sceneGeneration,queue=this.deferredEffects.slice();
+    await Promise.all(Array.from({length:Math.min(queue.length,5)},async()=>{
+      while(queue.length&&generation===this.sceneGeneration){
+        const {page,name}=queue.shift();
+        this.activeLogical.add(name);
+        try { await this.binary(page); }
+        catch(error){
+          // Match loadResource for optional effects. A later cast can retry.
+          if(error.name!=='AssetTransferError')throw error;
+          if(generation===this.sceneGeneration)this.recordMissing(page,'effect_load_failed');
+        }
       }
     }));
   }
@@ -454,16 +525,12 @@ export class M6Assets extends BattleAssets {
     const catalog = await this.loadCatalog();
     const selected = sceneDependencies(catalog, scene, accountId);
     if (!selected.supported) return {...selected, catalog};
-    this.pinnedUrls.add(selected.map.background.url);
-    await this.loadResource(selected.map.background, true);
-    if (selected.map.sky) {
-      this.pinnedUrls.add(selected.map.sky.url);
-      await this.loadResource(selected.map.sky, true);
-    }
-    await Promise.all(scene.characters.flatMap(character => {
+    const maps=[selected.map.background,selected.map.sky].filter(Boolean);
+    for(const resource of maps)this.pinnedUrls.add(resource.url);
+    await Promise.all([...maps.map(resource=>this.loadResource(resource,true)),...scene.characters.flatMap(character => {
       const appearance = catalog.appearances[String(m81338VisualExternal(character,character.externalId))];
       return [appearance?.body, appearance?.engine, appearance?.cannon].filter(Boolean).map(part => this.loadPart(part));
-    }));
+    })]);
     for (const manifest of selected.manifests) {
       for (const missing of manifest.missing || []) {
         if (missing.logical) this.recordMissing(missing.logical, missing.reason);
@@ -474,7 +541,8 @@ export class M6Assets extends BattleAssets {
     for (const commonFx of ['zh_CN/swf/skills/normal_bullet_blow.swf','zh_CN/swf/tank/blow/tank_blow.swf','zh_CN/swf/tank/birth/birth01.swf','zh_CN/swf/tank/death/robot_death.swf']) {
       if (catalog.assets?.[commonFx]) logicals.push(commonFx);
     }
-    await this.loadLogicalResources(logicals);
+    const ready=this.splitSceneEffects(selected,scene,accountId,logicals);
+    await Promise.all([this.loadLogicalResources(ready),this.stageEffectBytes()]);
     this.loadDurationMs = performance.now() - begun;
     return {supported: true, map: selected.map, catalog, sceneId: scene.sceneId,
       graphicsWarmUrls:[...this.images.keys()],
@@ -510,6 +578,7 @@ export class M6Assets extends BattleAssets {
   }
 
   releaseScene() {
+    this.deferredEffects=[];this.compressedPages.clear();this.compressedBytes=0;
     this.sceneGeneration += 1; this.sceneId = null;
     this.abortController.abort(); this.abortController = new AbortController();
     for (const url of this.images.keys()) this.evictImage(url);
@@ -530,7 +599,7 @@ export class M6Assets extends BattleAssets {
       pveCatalogSha256: this.pveCatalogSha256,
       tanksCatalogSha256: this.tanksCatalogSha256,
       sceneId: this.sceneId, sceneGeneration: this.sceneGeneration,
-      activeLogicalResources: this.activeLogical.size, pending: this.pending, releases: this.releases,
+      activeLogicalResources: this.activeLogical.size, deferredPages:this.deferredEffects?.length||0,compressedBytes:this.compressedBytes, pending: this.pending, releases: this.releases,
       cacheEvictions: this.evictions, pageRequests: this.imageMisses,
       reservedDecodedBytes: this.reservedDecodedBytes, pinnedImages: this.pinnedUrls.size};
   }

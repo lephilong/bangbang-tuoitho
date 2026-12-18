@@ -8,6 +8,7 @@
 .m86-loading-guild>span{padding-top:6px;max-width:140px;overflow:hidden;text-overflow:ellipsis}
 .m86-loading-guild>img{flex:none;object-fit:contain;max-width:34px;max-height:34px}
 .m86-loading-map-title{font-weight:bold;text-align:center;line-height:22px;white-space:nowrap;text-shadow:1px 1px 2px #000}
+.m86-loading:not(.m86-loading-pve) .m86-loading-map-title{white-space:normal;overflow-wrap:anywhere;line-height:18px;text-wrap:balance;overflow:hidden}
 .m86-loading-ping{color:#0f0;font-size:12px;line-height:22px;text-align:left;text-shadow:0 1px 2px #000}
 .m86-loading-status{font-size:12px;line-height:18px;text-align:center;white-space:pre-line;text-shadow:0 1px 2px #003d75}
 .m86-loading-error{color:#fff4ad}
@@ -43,7 +44,8 @@
 /* Leave the native Vs/map/cards unobscured. This column fits between the
  * inner hexagons, even in a complete 5v5 roster. */
 .m86-loading-status-box{background:none;border:0;box-shadow:none;border-radius:0;padding:4px;gap:9px}
-.m86-loading-status{font-size:11px;font-weight:normal;line-height:17px;overflow-wrap:anywhere}
+.m86-loading-status{font-size:12px;font-weight:normal;line-height:16px;overflow-wrap:anywhere;min-height:0;overflow:auto}
+.m86-loading-global-track,.m827-loading-ready{flex:none}
 .m86-loading-global-track{height:6px;box-sizing:border-box}
 .m86-loading-global-fill{transition:none;width:0}
 .m818-loading-portrait{display:block;overflow:hidden;pointer-events:none}

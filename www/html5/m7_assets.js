@@ -27,7 +27,7 @@ export class M7Assets extends M6Assets {
     this.roboCatalogSha256 = null; this.roboCatalogBytes = 0;
     this.roboActive = false;
     this.roboLazyPages = new Set(); this.roboCssUrls = new Map(); this.roboPageUsedAt = new Map();
-    this.roboHudFramePages = null;
+    this.roboHudFramePages = null;this.roboStaticPages=new Set();
     this.roboExtensionTask = null; this.roboExtensionHashes = {};
     this.roboNativeHitSound = null;
     this.pveBossCatalogTask = null;
@@ -104,6 +104,28 @@ export class M7Assets extends M6Assets {
     return this.roboExtensionTask;
   }
 
+  async loadHudPack(){
+    if(!this.hudPackTask)this.hudPackTask=(async()=>{
+      const sha256='641d96428da1e7eca3108b8b352d757cd2540e4680b20b78f1733ea70bd2a97b';
+      const response=await fetch(`./assets_m853_hud_${sha256.slice(0,16)}.json`,{cache:'force-cache'});
+      if(!response.ok)throw new Error('HUD pack unavailable');
+      const bytes=await response.arrayBuffer();
+      const hash=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)),
+        b=>b.toString(16).padStart(2,'0')).join('');
+      if(hash!==sha256)throw new Error('HUD pack version mismatch');
+      this.hudPack=JSON.parse(new TextDecoder().decode(bytes));
+    })().catch(()=>{this.hudPackTask=null;}); // Original verified URLs remain available.
+    return this.hudPackTask;
+  }
+
+  async readAsset(asset,requestUrl,signal){
+    const packed=this.hudPack?.[asset.sha256];
+    if(!packed)return super.readAsset(asset,requestUrl,signal);
+    const raw=atob(packed),data=new Uint8Array(raw.length);
+    for(let i=0;i<raw.length;i++)data[i]=raw.charCodeAt(i);
+    return data.buffer; // M6 still verifies each file against the scene catalog.
+  }
+
   async loadRoboCatalog() {
     if (!this.roboCatalogTask) this.roboCatalogTask = (async () => {
       const response = await fetch('./m7_robo_ui_catalog.json', {cache: 'default'});
@@ -169,18 +191,19 @@ export class M7Assets extends M6Assets {
       }
     };
     visit(value);
-    const queue = [...images.values()];
-    await Promise.all(Array.from({length: Math.min(4, queue.length)}, async () => {
-      while (queue.length) {
+    const queue = [...images.values()],generation=this.sceneGeneration;
+    await Promise.all(Array.from({length: Math.min(10, queue.length)}, async () => {
+      while (queue.length && generation===this.sceneGeneration) {
         const asset = queue.shift();
         if (pin && !this.roboLazyPages.has(asset.url)) this.pinnedUrls.add(asset.url);
+        if(asset.width>0&&asset.height>0&&!this.roboLazyPages.has(asset.url))this.roboStaticPages.add(asset.url);
         await this.loadImage(asset);
       }
     }));
   }
 
   async loadImage(asset) {
-    if (!this.roboLazyPages?.has(asset?.url)) return super.loadImage(asset);
+    if (!this.roboLazyPages?.has(asset?.url)&&!this.roboStaticPages?.has(asset?.url))return super.loadImage(asset);
     const old = this.imageMeta.get(asset.url);
     if (old && old.sha256 !== asset.sha256) this.evictImage(asset.url);
     if (this.images.has(asset.url)) return this.images.get(asset.url);
@@ -196,7 +219,8 @@ export class M7Assets extends M6Assets {
       let reserved = true;
       let url = null;
       try {
-        url = URL.createObjectURL(new Blob([data], {type: 'image/png'}));
+        const type=/\.webp$/i.test(asset.url)?'image/webp':/\.jpe?g$/i.test(asset.url)?'image/jpeg':'image/png';
+        url = URL.createObjectURL(new Blob([data], {type}));
         const image = new Image(); image.decoding = 'async';
         await new Promise((resolve, reject) => {
           image.onload = resolve; image.onerror = () => reject(new Error(`Không giải mã được ${asset.logical || asset.url}.`));
@@ -211,7 +235,7 @@ export class M7Assets extends M6Assets {
         this.images.set(asset.url, image); this.roboCssUrls.set(asset.url, url);
         this.imageMeta.set(asset.url, {sha256: asset.sha256, decodedBytes: decoded, bytes: data.byteLength,
           lastFrame: this.frameIndex, loadedAt: performance.now()});
-        this.roboPageUsedAt.set(asset.url, performance.now());
+        if(this.roboLazyPages.has(asset.url))this.roboPageUsedAt.set(asset.url, performance.now());
         this.decodedBytes += decoded; this.bytesLoaded += data.byteLength;
         this.peakDecodedBytes = Math.max(this.peakDecodedBytes, this.decodedBytes);
         this.missing.delete(asset.logical || asset.url);
@@ -239,7 +263,13 @@ export class M7Assets extends M6Assets {
 
   resolveRoboFrameAsset(asset) {
     if (!asset?.url) return false;
-    if (!this.roboLazyPages.has(asset.url)) return true;
+    if (!this.roboLazyPages.has(asset.url)) {
+      // Share the verified decode with DOM images and sprite backgrounds.
+      // Never alias a different revision that happens to use the same URL.
+      if(this.roboStaticPages.has(asset.url)&&this.imageMeta.get(asset.url)?.sha256===asset.sha256)
+        return this.roboCssUrls.get(asset.url)||true;
+      return true;
+    }
     this.roboHudFramePages?.add(asset.url);
     const old = this.imageMeta.get(asset.url);
     if (old && old.sha256 !== asset.sha256) this.evictImage(asset.url);
@@ -261,7 +291,7 @@ export class M7Assets extends M6Assets {
     if (!pages) return;
     // All HUD instances have now named their actual current and next page.
     // Revoke pages no instance uses after its DOM has moved to the new page.
-    for (const url of this.roboCssUrls.keys()) if (!pages.has(url)) this.evictImage(url);
+    for (const url of this.roboPageUsedAt.keys()) if (!pages.has(url)) this.evictImage(url);
   }
 
   evictImage(url) {
@@ -273,10 +303,11 @@ export class M7Assets extends M6Assets {
 
   async prepareScene(scene, accountId) {
     this.roboActive = false;
+    const pack=isPKMap(scene.mapId)?this.loadHudPack():null;
     const prepared = await super.prepareScene(scene, accountId);
     if (!prepared.supported || !isPKMap(scene.mapId)) return prepared;
     const generation = this.sceneGeneration;
-    const [catalog, extensions] = await Promise.all([this.loadRoboCatalog(), this.loadRoboExtensions()]);
+    const [catalog, extensions] = await Promise.all([this.loadRoboCatalog(), this.loadRoboExtensions(),pack]);
     const maps = {...catalog.maps,...prepared.catalog.pkPresentation?.maps,...prepared.catalog.modePresentation?.maps,
       ...prepared.catalog.pvePresentation?.maps,...prepared.catalog.worldBossPresentation?.maps};
     const map = maps[String(scene.mapId)];
@@ -330,6 +361,7 @@ export class M7Assets extends M6Assets {
     const ids = new Set();
     if (['skillChanged', 'skillCooldown'].includes(packet.type)) ids.add(packet.skill?.skillId);
     if (packet.type === 'sceneSelf') for (const skill of packet.skills || []) ids.add(skill.skillId);
+    if(!ids.size)return nativeTask;
     const icons = [...ids].map(id => this.roboCatalog.skills?.[String(id)]).filter(Boolean);
     return Promise.all([nativeTask, this.loadRoboImages(icons).catch(error => {
       this.recordMissing('M7:skill-icons', error.message);
@@ -350,7 +382,7 @@ export class M7Assets extends M6Assets {
     this.roboActive = false;
     this.roboNativeHitSound = null;
     super.releaseScene();
-    this.roboCssUrls?.clear(); this.roboPageUsedAt?.clear();
+    this.roboStaticPages?.clear();this.roboCssUrls?.clear(); this.roboPageUsedAt?.clear();
     this.roboHudFramePages = null;
   }
 }

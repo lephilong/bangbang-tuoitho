@@ -285,7 +285,7 @@ export class M8Garage {
     if (tank) this.renderTank(stage, tank);
     else stage.append(textBlock('Chưa nhận được tank đang sở hữu.', 355, 230, 300));
     if (this.status) {
-      const status = textBlock(this.status, 320, 577, 660, { fontSize: '12px', textAlign: 'center' });
+      const status = textBlock(this.status, 703, 548, 270, { fontSize:'12px', lineHeight:'15px', maxHeight:'32px', overflow:'auto', textAlign:'center' });
       status.setAttribute('role', 'status'); stage.append(status);
     }
     if (tank && this.dialog === 'upgrade') this.renderUpgradeDialog(stage, tank);
@@ -384,7 +384,8 @@ export class M8Garage {
     this.pager=renderNativePaging({assets:this.assets,page:this.page,total:pages,state:this.pagingState,
       onPage:page=>{this.page=page;this.render();}});
     stage.append(this.pager);
-    const count=textBlock(`${tanks.length} tank · Trang ${this.page+1}/${pages}`,365,576,260,{fontSize:'11px',textAlign:'center'});count.classList.add('m825-garage-count');stage.append(count);
+    if (this.status || (!this.canMutate() && !this.pending)) return;
+    const count=textBlock(`${tanks.length} tank · Trang ${this.page+1}/${pages}`,703,553,270,{fontSize:'12px',textAlign:'center'});count.classList.add('m825-garage-count');stage.append(count);
   }
 
   renderTank(stage, tank) {
@@ -455,7 +456,7 @@ export class M8Garage {
     if(skinState.frameTip){const preview=stage.querySelector('.m8-garage-skin-preview');if(preview)preview.title=skinState.frameTip;}
     stage.append(positioned(this.nativeButton('garage.skinButton', 'Chọn trang phục tank', () => { this.skinQuality=null;this.skinScroll=0;this.dialog = 'skins'; this.render(); },
       { disabled: tank.containerType !== 0, testId: 'garage-skins-open' }), 842, 501));
-    if (!this.canMutate() && !this.pending) stage.append(textBlock('Về sảnh hoặc phòng chờ để đổi tank, nâng cấp và trang phục.', 705, 546, 265, { fontSize: '12px' }));
+    if (!this.status && !this.canMutate() && !this.pending) stage.append(textBlock('Về sảnh hoặc phòng chờ để đổi tank, nâng cấp và trang phục.', 705, 546, 265, { fontSize: '12px' }));
   }
 
   dialogFrame(stage, title, width = 720, height = 470) {

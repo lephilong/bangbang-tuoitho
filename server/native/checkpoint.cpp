@@ -3,8 +3,8 @@
 // This replaces only battle_persistence.encode's recursive scaffolding build.
 // Python json.dumps remains responsible for the exact VERSION 1 JSON bytes.
 // Container IDs, insertion/iteration order, aliases and supported subclass
-// behavior deliberately match the Python encoder, including its unusual use
-// of type(obj).__name__ as the kind of a container subclass.
+// behavior match battle_persistence.encode: serialize the built-in container
+// kind for subclasses so a buff dictionary keeps both keys and values.
 #ifndef Py_LIMITED_API
 #define Py_LIMITED_API 0x030A0000
 #endif
@@ -247,7 +247,22 @@ private:
                              subclass_kind.get());
                 return nullptr;
             }
-            kind = subclass_kind.get();
+            // Comparing the subclass name with "dict" would serialize only
+            // keys for _IndexedBuffs and break restore. Respect isinstance
+            // ordering, including supported custom container subclasses.
+            const int dict = PyObject_IsInstance(object, reinterpret_cast<PyObject*>(&PyDict_Type));
+            if (dict < 0) return nullptr;
+            if (dict) kind = dict_kind_.get();
+            else {
+                const int list = PyObject_IsInstance(object, reinterpret_cast<PyObject*>(&PyList_Type));
+                if (list < 0) return nullptr;
+                if (list) kind = list_kind_.get();
+                else {
+                    const int tuple = PyObject_IsInstance(object, reinterpret_cast<PyObject*>(&PyTuple_Type));
+                    if (tuple < 0) return nullptr;
+                    kind = tuple ? tuple_kind_.get() : set_kind_.get();
+                }
+            }
         }
 
         const auto found = seen_.find(object);

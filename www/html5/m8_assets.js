@@ -245,11 +245,11 @@ export class M8UIAssets {
     const skinQuality=Number(options.skinQuality??skinQualityForTank(this.presentation,{...tank,externalId},options))||0;
     if(skinQuality)host.dataset.skinQuality=String(skinQuality);
     if(animate)host.classList.add('m83-animated-portrait');
-    const makeSequence=(sequence,className,offset=[0,0])=>{
+    const makeSequence=(sequence,className,offset=[0,0],defer=false)=>{
       const layer=element('span',null,animate?`${className} m83-halo-animated`:className);
       Object.assign(layer.style,{position:'absolute',left:'0',top:'0',width:'200px',height:'200px'});
       const entry={host,content:layer,sequence,offset,layers:[],begun,lastTick:-1};entries.push(entry);
-      this.drawPortrait(entry,0);if(animate){this.animations.add(entry);this.schedule();}
+      if(!defer){this.drawPortrait(entry,0);entry.painted=true;if(animate){this.animations.add(entry);this.schedule();}}
       return {layer,entry};
     };
     const halo=nativeTankHalo(this.presentation,{...tank,externalId},options);
@@ -269,14 +269,29 @@ export class M8UIAssets {
     if(sequence) {
       const native=this.presentation?.portraits?.[String(externalId)];
       const viewport=animate&&(preferNative||native?.requiresNativeTimeline||size>=140&&sequence.mode==='independent-layers')?nativePortraitViewport(native):null;
-      const body=makeSequence(sequence,'m83-body-fallback',viewport?[0,0]:(portrait.bitmapOffset||[0,0]));
+      const body=makeSequence(sequence,'m83-body-fallback',viewport?[0,0]:(portrait.bitmapOffset||[0,0]),!!viewport);
       if(viewport){
         const fallback=element('span',null,'m83-native-body-fallback');fallback.append(body.layer);
         Object.assign(body.layer.style,{left:`${viewport.fallbackLeft}px`,top:`${viewport.fallbackTop}px`});
+        // A native SWF is often <250 KB while its atlas fallback exceeds14 MB.
+        // Use the existing exact-skin still head until the native player is ready;
+        // request the animated atlas only if fallback is actually necessary.
+        const head=this.panels?.selectionHeads?.[String(externalId)];
+        const still=head&&!selectionHeadIsSheet(head)&&(head.stillUrl||(!head.animation&&head.url));
+        const poster=still?assetImage({...head,url:still},'','m83-native-poster'):null;
+        if(poster){
+          const zoom=Math.min(1.6,viewport.width/head.width,viewport.height/head.height);
+          Object.assign(poster.style,{position:'absolute',left:'50%',top:'50%',
+            transform:'translate(-50%,-50%)',maxWidth:'none',width:`${head.width*zoom}px`,height:`${head.height*zoom}px`});
+          fallback.append(poster);
+        }
         const movie=this.menuAnimations.image(native,'','m83-native-body',{
-          animate:true,nativePriority:preferNative?100:90,fallbackElement:fallback,onFallbackState:playing=>{
-            if(playing&&animate)this.animations.add(body.entry);else this.animations.delete(body.entry);
-            if(!playing)this.drawPortrait(body.entry,0);this.schedule();
+          animate:true,nativePriority:preferNative?100:90,fallbackElement:fallback,onFallbackState:(playing,reason='fallback')=>{
+            const needed=reason==='fallback'||reason==='still'||(!poster&&reason==='native-loading');body.layer.hidden=!needed;
+            if(poster)poster.hidden=needed;
+            if(needed&&!body.entry.painted){this.drawPortrait(body.entry,0);body.entry.painted=true;}
+            if(needed&&playing&&animate)this.animations.add(body.entry);else this.animations.delete(body.entry);
+            this.schedule();
           }});
         Object.assign(movie.style,{position:'absolute',left:`${viewport.left}px`,top:`${viewport.top}px`,
           width:`${viewport.width}px`,height:`${viewport.height}px`});

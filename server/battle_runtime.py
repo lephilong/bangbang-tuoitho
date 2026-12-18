@@ -967,10 +967,10 @@ class TankActions:
             return True
         # SkillTool.getBanSlots: silence excludes common attack; masks E/Space/R.
         mask = {0:1, 1:2, 2:4, 10:8, 4:16}.get(slot,0)
-        for (owner,template),(_,end) in self.active_buffs.items():
-            if owner!=self.id or end<=now or not mask:
-                continue
-            row = table_row('BuffTemplate_table.xml',nBuffId=template)
+        if not mask:return False
+        for template,(_,end) in self.active_buffs.owner_items(self.id):
+            if end<=now:continue
+            row = _row_readonly('BuffTemplate_table.xml',nBuffId=template)
             effect = int(row['nEffectType'])
             if effect==66 or effect==35 and slot!=0:
                 bits = int(row.get('fEffectValB',0))

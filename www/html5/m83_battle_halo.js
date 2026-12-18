@@ -46,13 +46,13 @@ export async function prepareM83BattleHalo(store, prepared, scene,
     row.resources = {...row.resources, szBuffSwf: resource};
   }
   const readyBuffIds = [], missingBuffIds = [];
-  for (const id of required) {
+  await Promise.all([...required].map(async id=>{
     const resource = extension.buffs[id]?.resource;
     if (!resource) {
       const absent = extension.missing.find(entry => entry.buffId === id);
       if (absent) store.recordMissing(absent.logical, absent.reason);
       missingBuffIds.push(id);
-      continue; // Native source absent: preserve the native custom choice.
+      return; // Native source absent: preserve the native custom choice.
     }
     const asset = resource.derived.asset;
     store.pinnedUrls.add(asset.url);
@@ -61,8 +61,8 @@ export async function prepareM83BattleHalo(store, prepared, scene,
     aborted(store, generation);
     if (!store.image(asset)) throw new Error('Chưa giải mã được vòng sáng của tank.');
     (prepared.graphicsWarmUrls ||= []).push(asset.url);
-    readyBuffIds.push(id);
-  }
+  }));
+  for(const id of required)if(!missingBuffIds.includes(id))readyBuffIds.push(id);
   prepared.m83BattleHalo = {sceneId: scene.sceneId, byAccount,
     itemBuffIds: extension.itemBuffIds, readyBuffIds, missingBuffIds,
     source: extension.source};

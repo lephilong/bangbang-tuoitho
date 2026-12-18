@@ -2,7 +2,7 @@ import {postmatchLayout} from './m819_pvp_result_layout.js';
 import {renderNetzonePvpResult} from './m828_result.js';
 import {element, assetImage, nativeText} from './m8_ui_helpers.js';
 import {M8UIAssets} from './m8_assets.js';
-import {pveResultModel,renderPveResults,renderPveEvaluation,preloadPveResultArt,PVE_RESULT_BITMAPS} from './m81314_result.js';
+import {pveResultModel,renderPveResults,renderPveEvaluation,preloadPveResultArt} from './m81314_result.js';
 
 const finite = value => Number.isFinite(Number(value)) ? Number(value) : 0;
 const id = value => Math.max(0, Math.trunc(finite(value)));
@@ -351,11 +351,6 @@ export class M86Postmatch {
     this.ui=ui;this.catalog=ui?.assets?.postmatchPresentation||null;
     for(const name of ['hud','presentation','garage','resources','panels','ui','chrome','accountPresentation'])
       this.portraits[name]=ui?.assets?.[name];
-    // Decoding starts on scene entry/setup, so a final blow never reveals blank
-    // first frames while a large native title atlas is downloading.
-    this.preload=Promise.all([...Object.values(this.catalog?.assets||{}),...PVE_RESULT_BITMAPS].filter(asset=>asset.width&&asset.height).map(asset=>{
-      const image=new Image();image.src=asset.url;return image.decode().catch(()=>{});
-    }));
   }
   asset(key){return this.catalog?.assets?.[key]||this.ui?.assets?.get?.(key)||null;}
   art(key,x=0,y=0,width=null,height=null,alt='') {
@@ -448,8 +443,19 @@ export class M86Postmatch {
     else {
       const sequence=this.catalog?.titles?.[model.outcome],asset=sequence&&this.asset(sequence.assetKey);
       if(sequence&&asset){
-        this.titleFrame=element('span',null,'m86-native-title');this.titleFrame.style.backgroundImage=`url("${asset.url}")`;
-        this.titleFrame.setAttribute('role','img');this.titleFrame.setAttribute('aria-label',model.outcomeText);this.stage.append(this.titleFrame);
+        // Show the outcome immediately, even on a cold connection. Decode only
+        // this result. Neither a late image nor an error can delay rewards.
+        const label=text(model.outcomeText,25,130,500,100,'m86-draw-title');
+        this.stage.append(label);
+        const epoch=this.flow.epoch,image=new Image();
+        image.src=asset.url;
+        image.decode().then(()=>{
+          if(this.flow.epoch!==epoch||this.flow.phase!=='title'||label.parentNode!==this.stage)return;
+          const frame=element('span',null,'m86-native-title');
+          frame.style.backgroundImage=`url("${asset.url}")`;
+          frame.setAttribute('role','img');frame.setAttribute('aria-label',model.outcomeText);
+          this.titleFrame=frame;label.replaceWith(frame);this.animate(performance.now());
+        }).catch(()=>{});
       }else this.stage.append(text(model.outcomeText,25,130,500,100,'m86-draw-title'));
       this.sound(`sound.${model.outcome}`,'title');
     }

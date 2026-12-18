@@ -118,9 +118,12 @@ export function renderNormalShopGoods(ui,body){
     const title=nativeLabel(name,10,13,tank?166:230,24,{align:'center',className:'m84-shop-card-name'});title.title=name;card.append(title);
     if(tank){appendShopTank(ui,card,offer,{tooltipStage:body});card.append(nativeButton(ui,{skin:P+'title/button_view3_t.png',label:'Xem trước '+name,x:185,y:9,testId:'shop-preview-'+offer.goodsId,onClick:()=>openShopTankPreview(ui,offer)}));}
     else {const icon=normalShopIcon(offer.icon,name,'',compact?100:200,compact?100:200);if(icon)card.append(at(icon,compact?15:25,compact?61:42,compact?100:200,compact?100:200));}
-    const description=at(element('p',nativeText(offer.description||''),'m81345-shop-description'),124,59,116,41);description.title=description.textContent;if(compact)card.append(description);
+    const description=at(element('p',nativeText(offer.description||''),'m81345-shop-description'),124,48,116,48);description.title=description.textContent;if(compact)card.append(description);
     const detail=box?rulesText(box):`Nhận ${numberText(payment.quantity)} ${offer.grantKind==='tank'?'tank':'vật phẩm'} / lượt mua`;
-    if(compact&&box)card.append(at(element('p',detail,'m81345-shop-card-rule'),8,164,232,20));
+    if(compact&&box){
+      const rule=at(element('p',detail,'m81345-shop-card-rule'),8,166,232,15);
+      rule.title=detail;card.append(rule);
+    }
     const price=at(element('div',null,'m81345-shop-price'),compact?128:10,compact?102:302,compact?112:230,24);
     price.setAttribute('aria-label',`${numberText(payment.price)} ${shopCurrencyName(payment.coinType)}`);price.title=`${detail}${offer.payments.length>1?' · Có lựa chọn thanh toán khác':''}`;
     const coinKey=P+`shop/${payment.coinType===1?'money':payment.coinType===3?'coupon':'diamond'}.png`,coin=ui.assets.get(coinKey);

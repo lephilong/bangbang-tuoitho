@@ -80,7 +80,11 @@ export class BattleView {
     const generation=this.client.generation,sceneGeneration=this.store.sceneGeneration;
     const current=()=>generation===this.client.generation&&scene===this.client.state.play.scene
       &&sceneGeneration===this.store.sceneGeneration;
-    await this.surface.prepareTextures([...new Set([...(prepared.graphicsWarmUrls||[]),...this.store.images.keys()])],this.store.images,{current,progress});
+    // HUD portrait sheets are DOM backgrounds. Leave those pages out of
+    // WebGL prewarm. A page shared with the world is still in graphicsWarmUrls.
+    const urls=new Set(prepared.graphicsWarmUrls||[]);
+    for(const url of this.store.images.keys())if(!this.store.roboCssUrls?.has(url))urls.add(url);
+    await this.surface.prepareTextures(urls,this.store.images,{current,progress});
     if(!current())throw new DOMException('Đợt tải trận đã thay đổi.','AbortError');
     return prepared;
   }

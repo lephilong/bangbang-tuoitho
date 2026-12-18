@@ -26,3 +26,12 @@ test('a failed native resume retires the frozen renderer and exposes fallback',(
  assert.equal(movie.resume(),false);assert.equal(movie.active,false);assert.equal(movie.failed,true);assert.equal(movie.player,null);
  assert.deepEqual(calls,['suspend','remove']);assert.deepEqual(states,['still','fallback']);assert.equal(host.dataset.nativeMovieError,'renderer lost');
 });
+
+test('removing a still-connected selection tile does not request a fallback atlas',()=>{
+ const {manager,item,host,movie}=fixture(),reasons=[];
+ Object.assign(item,{image:{style:{}},fallbackElement:{},onFallbackState:(_,reason)=>reasons.push(reason)});
+ movie.onState=state=>{item.state=state;manager.showImage(item,false);};
+ manager.release(host);
+ assert.ok(reasons.length);assert.ok(reasons.every(reason=>reason==='hidden'));
+ assert.equal(manager.items.size,0);
+});
