@@ -301,8 +301,12 @@ function bodyCommandOrder(a, b) {
 
 function appendBodyCommand(commands, command) {
   if (commands.some(value => value.key === command.key)) return;
-  commands.push(command);
-  commands.sort(bodyCommandOrder);
+  // Commands normally follow the previous motion chronologically. Insert
+  // out-of-order commands in place without re-sorting the entire history.
+  let index = commands.length;
+  while (index > 0 && bodyCommandOrder(commands[index-1], command) > 0) index--;
+  if (index === commands.length) commands.push(command);
+  else commands.splice(index, 0, command);
   if (commands.length > BODY_COMMAND_HISTORY_LIMIT)
     commands.splice(0, commands.length - BODY_COMMAND_HISTORY_LIMIT);
 }
@@ -378,7 +382,7 @@ function interpolate(motion, now) {
 }
 
 /** Samples presentation only. It never changes authoritative positions or HP. */
-export function visualPosition(actor, now) {
+export function visualPosition(actor, now, {sampleBody=true}={}) {
   requireTime(now);
   if (!actor) return null;
   let pos = actor.position ?? point(actor.x, actor.y);
@@ -400,7 +404,7 @@ export function visualPosition(actor, now) {
   }
   return {...pos, direction, bodyDirection, bodyFacingCommand, moveType, moving, predicted,
     motionStartedAt, motionEndsAt, throwType, nativeMoveActive,
-    ...sampleBodyCommands(actor, motions, now)};
+    ...(sampleBody ? sampleBodyCommands(actor, motions, now) : {})};
 }
 
 function settleMotion(actor, now) {

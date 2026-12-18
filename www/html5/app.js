@@ -251,9 +251,8 @@ client.prepareDynamicAssets = packet => battleAssets.preparePacket(packet);
 function prepareBattleData(){
   if(navigator.connection?.saveData||battleAssets.catalogPromise)return;
   battleAssets.loadHudPack();
-  battleAssets.loadCatalog().then(()=>Promise.all([
-    battleAssets.loadRoboCatalog(),battleAssets.loadRoboExtensions()
-  ])).catch(()=>{});
+  Promise.all([battleAssets.loadCatalog(),battleAssets.loadRoboCatalog(),
+    battleAssets.loadRoboExtensions()]).catch(()=>{});
 }
 outsideUI = new M8UI({host: byId('m8-shell'), client, run, getBattleView: () => battleView,prepareBattleData});
 outsideUI.ready.then(()=>{if(outsideUI.loaded)battleView?.postmatch.setUI(outsideUI);});

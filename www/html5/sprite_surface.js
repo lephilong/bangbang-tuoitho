@@ -233,12 +233,15 @@ export class SpriteSurface {
     }
   }
 
-  // Distance-indexed beams can use a single narrow strip of a 4096²
-  // sheet. Keep one neighbouring texel for the original linear sampler.
-  distanceRegion(source,{sx,sy,w,h}){
+  // Upload only the visible frame of a large, cold atlas. Keep one
+  // neighbouring texel for the original linear sampler.
+  atlasRegion(source,{sx,sy,w,h},{distance=false}={}){
     if(!this.gl||this.lost||![sx,sy,w,h].every(Number.isInteger)||w<=0||h<=0)return null;
+    if(!distance&&(this.textures.has(source)
+        ||typeof ImageBitmap!=='function'||!(source instanceof ImageBitmap)))return null;
     const width=source.naturalWidth||source.width,height=source.naturalHeight||source.height;
-    if(width*height<4000000||w*h>524288||sx<0||sy<0||sx+w>width||sy+h>height)return null;
+    const limit=distance?524288:Math.min(524288,Math.floor(width*height/16));
+    if(width*height<2097152||w*h>limit||sx<0||sy<0||sx+w>width||sy+h>height)return null;
     for(const [canvas,tile] of this.distanceTiles){
       if(tile.source===source&&tile.x===sx&&tile.y===sy&&tile.w===w&&tile.h===h){
         this.distanceTiles.delete(canvas);this.distanceTiles.set(canvas,tile);return tile;
@@ -253,7 +256,7 @@ export class SpriteSurface {
     if(!context)return null;
     context.imageSmoothingEnabled=false;
     context.drawImage(source,x,y,cw,ch,0,0,cw,ch);
-    while(this.distanceTiles.size>=24||this.distanceBytes+bytes>8*1024*1024)
+    while(this.distanceTiles.size>=48||this.distanceBytes+bytes>8*1024*1024)
       this.releaseTexture(this.distanceTiles.keys().next().value);
     const tile={image,source,x:sx,y:sy,w,h,sx:sx-x,sy:sy-y,bytes};
     this.distanceTiles.set(image,tile);this.distanceBytes+=bytes;return tile;

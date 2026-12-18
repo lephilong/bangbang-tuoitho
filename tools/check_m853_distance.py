@@ -33,7 +33,7 @@ async () => {
     const draw=(angle,cropped)=>{
       surface.clear();
       const start=performance.now();
-      const tile=cropped?surface.distanceRegion(bitmap,frame):null;
+      const tile=cropped?surface.atlasRegion(bitmap,frame,{distance:true}):null;
       if(cropped&&!tile)throw Error('Missing distance region');
       surface.draw(tile?.image??reference,{x:480,y:360,rotation:angle,
         sx:tile?.sx??frame.sx,sy:tile?.sy??frame.sy,sw:frame.w,sh:frame.h});

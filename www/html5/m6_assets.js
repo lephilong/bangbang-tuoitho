@@ -278,9 +278,19 @@ export class M6Assets extends BattleAssets {
     if (!asset?.url || !/^[a-f0-9]{64}$/i.test(asset.sha256 || '')) {
       throw new Error(`Tài nguyên chưa có hash xác minh: ${asset?.logical || asset?.url || 'unknown'}.`);
     }
-    const key = `${asset.url}:${asset.sha256}`;
+    const png = /\.png$/i.test(asset.url);
+    const key = png ? asset.sha256 : `${asset.url}:${asset.sha256}`;
     if(this.compressedPages.has(key))return this.compressedPages.get(key);
-    if (this.binaryTasks.has(key)) return this.binaryTasks.get(key);
+    const inFlight = this.binaryTasks.get(key);
+    if(inFlight){
+      try { return await inFlight.promise; }
+      catch(error){
+        // A missing mirror must not prevent another catalog URL serving
+        // the same verified bytes. Integrity and cancellation still fail.
+        if(error.name!=='AssetTransferError'||inFlight.url===asset.url)throw error;
+        return this.binary(asset);
+      }
+    }
     const signal = this.abortController.signal;
     const requestUrl = `${asset.url}${asset.url.includes('?') ? '&' : '?'}v=${asset.sha256}`;
     const task = (async () => {
@@ -300,15 +310,16 @@ export class M6Assets extends BattleAssets {
       this.integrityChecks += 1;
       // Decode eviction must not turn a cast into another multi-MB transfer.
       // Retain verified compressed pages only; never cache mutable audio buffers.
-      if(!signal.aborted&&data.byteLength>=128*1024&&/\.png$/i.test(asset.url)
+      if(!signal.aborted&&data.byteLength>=128*1024&&png
           &&!this.pinnedUrls.has(asset.url)&&this.compressedBytes+data.byteLength<=96*1024*1024){
         this.compressedPages.set(key,data);this.compressedBytes+=data.byteLength;
       }
       return data;
     })();
-    this.binaryTasks.set(key, task);
+    const entry = {url:asset.url,promise:task};
+    this.binaryTasks.set(key, entry);
     try { return await task; }
-    finally { if (this.binaryTasks.get(key) === task) this.binaryTasks.delete(key); }
+    finally { if (this.binaryTasks.get(key) === entry) this.binaryTasks.delete(key); }
   }
 
   async loadImage(asset) {
@@ -327,12 +338,11 @@ export class M6Assets extends BattleAssets {
       this.reservedDecodedBytes += reservation;
       let image;
       try {
-        // A CPU drawImage on a large HTMLImageElement can synchronously
-        // decode the entire atlas again. Decode verified PNG bytes into a
-        // bitmap off the draw path for distance-indexed beam strips.
-        if(reservation>=16000000&&/_distance_\d+\.png$/i.test(asset.url)
+        // Keep large world atlases in decoded form. Upload and crop could
+        // otherwise decode the whole HTML image on the render thread.
+        if(reservation>=8*1024*1024&&/\.png$/i.test(asset.url)
             &&typeof createImageBitmap==='function'){
-          try { image=await createImageBitmap(new Blob([data],{type:'image/png'})); }
+          try { image=await createImageBitmap(new Blob([data],{type:'image/png'}),{premultiplyAlpha:'premultiply'}); }
           catch { /* Older browsers can still use the regular image path. */ }
         }
         if(!image){
@@ -499,7 +509,7 @@ export class M6Assets extends BattleAssets {
         if(sequence?.mode==='distance-frames'){
           for(const page of (sequence.assets||[]).slice(1)){
             if(page?.url&&page.bytes>=128*1024&&/^[a-f0-9]{64}$/i.test(page.sha256)
-                &&!this.images.has(page.url))distancePages.set(`${page.url}:${page.sha256}`,{page,name});
+                &&!this.images.has(page.url))distancePages.set(page.sha256,{page,name});
           }
         }
       }
@@ -509,7 +519,7 @@ export class M6Assets extends BattleAssets {
         const page=descriptor?.frames?.[0]?.asset||descriptor?.asset||descriptor?.assets?.[0];
         const bytes=page?.width*page?.height*4;
         if(page?.url&&bytes>=4*1024*1024&&!descriptor.layers?.length&&!this.images.has(page.url)){
-          const key=`${page.url}:${page.sha256}`;
+          const key=page.sha256||page.url;
           if(!pages.has(key)){
             pages.add(key);later.push({page,bytes,name});
           }

@@ -195,11 +195,11 @@ export function createBattleGeometry(map, catalog) {
     // S1605 records the actual caster of a change to an allied tank. This is
     // visibility only; an HP delta never substitutes for S1564 absolute HP.
     if (value.lastHurtRevealAt != null && value.lastHurtRevealAt > now - 5000) return true;
-    const target = visualPosition(value, now), targetTurf = turfAt(target.x, target.y);
+    const target = visualPosition(value, now, {sampleBody:false}), targetTurf = turfAt(target.x, target.y);
     const probes = [...Object.values(state.actors ?? {}), ...Object.values(state.objects ?? {})];
     for (const probe of probes) {
       if (probe.camp !== self.camp || probe.removed || probe.dead || (probe.hp <= 0 && probe.maxHp > 0)) continue;
-      const position = visualPosition(probe, now);
+      const position = visualPosition(probe, now, {sampleBody:false});
       if ((target.x - position.x) ** 2 + (target.y - position.y) ** 2 <= losRange ** 2
           && (targetTurf === 0 || targetTurf === turfAt(position.x, position.y))) return true;
     }

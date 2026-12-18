@@ -132,7 +132,7 @@ test('compressed effect reuse is scoped to verified bytes in one scene',async()=
 
 test('distance skills stage adjacent compressed pages once, within the extra transfer budget',()=>{
  const s=new M6Assets(),name='zh_CN/swf/skills/tether.swf';
- const pages=Array.from({length:6},(_,i)=>({url:'tether_distance_'+i+'.png',width:4096,height:4059,bytes:3800000,sha256:'a'.repeat(64)}));
+ const pages=Array.from({length:6},(_,i)=>({url:'tether_distance_'+i+'.png',width:4096,height:4059,bytes:3800000,sha256:(i+1).toString(16).repeat(64)}));
  s.catalog={assets:{[name]:{exists:true,logical:name,url:name,derived:{mode:'distance-frames',assets:pages}}}};
  const manifest={logicalResources:[name]};
  const ready=s.splitSceneEffects({manifests:[manifest,manifest]},{characters:[{accountId:1}]},1,[name,name]);
@@ -143,14 +143,14 @@ test('distance crop keeps neighbouring pixels for interpolation and releases sli
  surface.gl={deleteTexture(){}};
  surface.canvas={ownerDocument:{createElement(){return {getContext:()=>({drawImage(...args){history.push(args)}})}}}};
  const page={width:4096,height:4059},frame={sx:55,sy:0,w:345,h:70};
- const tile=surface.distanceRegion(page,frame);
+ const tile=surface.atlasRegion(page,frame,{distance:true});
  assert.deepEqual(history[0],[page,54,0,347,71,0,0,347,71]);
  assert.equal(tile.sx,1);assert.equal(tile.sy,0);
- assert.equal(surface.distanceRegion(page,frame),tile);
- assert.equal(surface.distanceRegion(page,{...frame,sx:1.5}),null);
- surface.releaseTexture(page);assert.notEqual(surface.distanceRegion(page,frame),tile);
- for(let i=0;i<70;i++)surface.distanceRegion(page,{...frame,sx:i+1});
- assert.ok(surface.distanceTiles.size<=24&&surface.distanceBytes<=8*1024*1024);
+ assert.equal(surface.atlasRegion(page,frame,{distance:true}),tile);
+ assert.equal(surface.atlasRegion(page,{...frame,sx:1.5},{distance:true}),null);
+ surface.releaseTexture(page);assert.notEqual(surface.atlasRegion(page,frame,{distance:true}),tile);
+ for(let i=0;i<70;i++)surface.atlasRegion(page,{...frame,sx:i+1},{distance:true});
+ assert.ok(surface.distanceTiles.size<=48&&surface.distanceBytes<=8*1024*1024);
  surface.releaseTexture(page);assert.equal(surface.distanceBytes,0);
 });
 
@@ -201,4 +201,43 @@ test('late legacy audio lookup uses the verified replacement in the same scene o
    assert.ok(!s.missing.has(legacy));assert.ok(s.missing.has('other'));
    s.releaseScene();assert.equal(s.source({logical:legacy}).logical,legacy);
  }finally{M6Assets.prototype.prepareScene=previous}
+});
+
+test('large world effect atlases decode to bitmap outside the frame loop',async()=>{
+ const s=new M6Assets();
+ const page={url:'/effect_root_0.png',width:2048,height:1600,sha256:'a'.repeat(64)};
+ const previous=globalThis.createImageBitmap,oldImage=globalThis.Image;
+ const bitmap={width:page.width,height:page.height,close(){}};
+ globalThis.createImageBitmap=async()=>bitmap;
+ globalThis.Image=class {set src(_) {queueMicrotask(()=>this.onload())} decode(){}};
+ s.binary=async()=>new ArrayBuffer(8);
+ try{assert.equal(await s.loadImage(page),bitmap);}
+ finally{
+  s.releaseScene();globalThis.Image=oldImage;
+  if(previous)globalThis.createImageBitmap=previous;else delete globalThis.createImageBitmap;
+ }
+});
+test('verified PNG bytes are shared between alternate source paths',async()=>{
+ const s=new M6Assets(),data=new ArrayBuffer(150000);
+ const hash=Buffer.from(await crypto.subtle.digest('SHA-256',data)).toString('hex');
+ let count=0;s.readAsset=async()=>{count++;return data;};
+ const a={url:'/atlas.png',sha256:hash},b={...a,url:'/other/atlas.png'};
+ await Promise.all([s.binary(a),s.binary(b)]);
+ assert.equal(count,1);assert.equal(s.compressedBytes,data.byteLength);
+ s.releaseScene();
+});
+
+test('a failed atlas mirror does not cancel a verified alternate URL',async()=>{
+ const s=new M6Assets(),data=new ArrayBuffer(150000);
+ const sha256=Buffer.from(await crypto.subtle.digest('SHA-256',data)).toString('hex');
+ const urls=[];s.readAsset=async a=>{
+  urls.push(a.url);if(a.url==='/missing.png')throw Error('missing');
+  return data;
+ };
+ const [old,next]=await Promise.allSettled([
+  s.binary({url:'/missing.png',sha256}),s.binary({url:'/valid.png',sha256})
+ ]);
+ assert.equal(old.reason.name,'AssetTransferError');
+ assert.equal(next.value,data);assert.deepEqual(urls,['/missing.png','/valid.png']);
+ s.releaseScene();
 });
