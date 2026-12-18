@@ -5,8 +5,8 @@ const outcomeText = {win:'Thắng', loss:'Thua', draw:'Hòa'};
 const phaseText = {active:'Đang chọn tank / thi đấu', completed:'Đã kết thúc', cancelled:'Đã hủy'};
 
 export class GuildWarUI {
-  constructor({host, client, assets, onClose, onGuild}) {
-    Object.assign(this, {host, client, assets, onClose, onGuild});
+  constructor({host, client, assets, onClose, onGuild, closeLabel='Về sảnh'}) {
+    Object.assign(this, {host, client, assets, onClose, onGuild, closeLabel});
     this.identity = client.state.accountId;
     this.generation = client.generation;
     this.abort = new AbortController();
@@ -84,7 +84,7 @@ export class GuildWarUI {
     const body = element('div', null, 'guild-war-body');
     panel.content.append(body);
     const heading = element('header', null, 'guild-war-heading');
-    heading.append(element('h1', 'Lãnh Thổ Chiến · Việt Dã'), actionButton('Về sảnh', this.onClose));
+    heading.append(element('h1', 'Lãnh Thổ Chiến · Việt Dã'), actionButton(this.closeLabel, this.onClose));
     body.append(heading);
     if (this.error) {
       const error = note(this.error, 'error');

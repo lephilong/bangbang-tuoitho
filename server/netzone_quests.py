@@ -148,7 +148,7 @@ def perform(username,payload):
                 if gain:
                     stamina=dict(stamina,thew=stamina['thew']+gain);pve_stamina._save(db,stamina);packets.append(pve_stamina.notify(stamina))
                 character_progress.commit(db,character);packets.append(character_progress.packet(db,state,character))
-                db.execute('INSERT INTO bb_native_quest_claims VALUES(?,?,?,?)',(ident,q['nQuestId'],events._day() if current['daily'] else 'once',int(time.time())))
+                db.execute('INSERT INTO bb_native_quest_claims VALUES(?,?,?,?)',(ident,q['nQuestId'],snapshot['dayKey'] if current['daily'] else 'once',int(time.time())))
                 receipt=dict(operationId=operation,profileId=ident,intent=intent,rewards=_public_rewards(q,available),createdAt=int(time.time()))
                 db.execute('INSERT INTO bb_event_receipts VALUES(?,?,?,?,?)',(ident,operation,events._json(intent),events._json(receipt),int(time.time())))
             result=_status(db,ident,state,available)

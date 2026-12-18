@@ -62,14 +62,14 @@ function onlineLevelBadge(ui,level){
 /** The roster is public presence, never a synthetic friend list. */
 export function createRoomsOnlineList(ui,list){
   let previous='',controls=[];
-  return {update(){
+  return {invalidate(){previous='';controls=[];},update(allowed=null,empty='Chưa có người chơi online.'){
     const state=ui.state,mp=state.multiplayer,room=sharedWaitingRoom(state);
     if(!mp?.received){list.classList.remove('m81337-online-list');previous='';controls=[];return false;}
     list.classList.add('m81337-online-list');
     const owner=room?.owner_id===state.accountId;
-    const people=[...mp.online].sort((a,b)=>(b.account_id===state.accountId)-(a.account_id===state.accountId)||a.name.localeCompare(b.name,'vi'));
+    const people=mp.online.filter(person=>!allowed||allowed.has(person.account_id)).sort((a,b)=>(b.account_id===state.accountId)-(a.account_id===state.accountId)||a.name.localeCompare(b.name,'vi'));
     const characters=people.map(person=>onlinePlayerPresentation(state,person));
-    const key=JSON.stringify([mp.online,characters.map(c=>[c.accountId,c.name,c.level,c.avatarId,c.decorateId]),
+    const key=JSON.stringify([empty,people,characters.map(c=>[c.accountId,c.name,c.level,c.avatarId,c.decorateId]),
       room?.room_id,room?.owner_id,room?.seats.map(row=>[row.slot,row.kind,row.account_id]),state.accountId]);
     if(key!==previous){
       previous=key;controls=[];
@@ -103,7 +103,7 @@ export function createRoomsOnlineList(ui,list){
         }
         return row;
       });
-      if(!rows.length)rows.push(element('p','Chưa có người chơi online.','m81337-online-empty'));
+      if(!rows.length)rows.push(element('p',empty,'m81337-online-empty'));
       list.replaceChildren(...rows);
     }
     for(const control of controls)control.button.disabled=uiBusy(ui)||!owner||!campAcceptsHuman(room,control.camp);

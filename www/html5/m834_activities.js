@@ -1,24 +1,77 @@
 import {M831Events} from './m831_events.js';
 import {GIFTS_NATIVE_CATALOG as C} from './m834_gifts_catalog.js';
+import {nativeServerSeconds} from './m84_character.js';
+import {WORLD_BOSS_REWARDS} from './m81330_worldboss_ui.js';
 
 const NAMES={1:'Đấu đội',2:'Siêu giải đấu',3:'Giải đấu vui vẻ',4:'Đấu Trường',5:'Kẻ Hủy Diệt',14:'Xếp hạng',28:'Hỏa lực',32:'Bóng lửa'};
 const DESCRIPTIONS={1:'Cùng đồng đội tham gia giải đấu theo lịch sự kiện.',2:'Giải đấu theo lịch mở của máy chủ.',3:'Tham gia các trận đấu sự kiện để nhận vật phẩm.',4:'Trận đấu sự kiện với phần thưởng vật liệu và ngọc.',5:'Đối đầu Kẻ Hủy Diệt theo lịch sự kiện.',14:'Tham gia xếp hạng từ 09:00 đến 22:00 hằng ngày.',28:'Chế độ Hỏa lực theo lịch sự kiện.',32:'Chế độ Bóng lửa theo lịch sự kiện.',107:'Hàng hóa chung toàn máy chủ. Số lượng và kỳ làm mới được cập nhật trực tiếp.',137:'Dùng Vé Vòng Quay để quay thưởng; đổi Vé VP lấy trứng Tank.',135:'Vòng quay sự kiện riêng, mở theo lịch máy chủ.',7:'Quà tri ân dành cho người chơi quay trở lại.',16:'Phần thưởng online trong khung giờ cao điểm.',35:'Mua chung vật phẩm trong thời gian sự kiện.',36:'Gói đầu tư và quà theo mốc sự kiện.',42:'Phần thưởng khi đạt thời gian online theo quy định.',124:'Quà theo cấp nhân vật, Tank và trợ thủ.',40:'Cùng tiếp lửa để mở các mốc thưởng toàn máy chủ.'};
 const el=(tag,text,cls)=>Object.assign(document.createElement(tag),{className:cls||'',...(text==null?{}:{textContent:String(text)})});
 
-export function activityRoute(row,{phase='lobby',level=1,hour=0}={}){
- if(phase!=='lobby'||level<Number(row.nLevel||1))return null;
- if(row.nId===39)return hour>=9&&hour<22?'hall':null;
- return {309:'mystery',990040:'bonfire',350:'wheel',99124:'growth'}[row.nId]||null;
+const alwaysOpen={309:'mystery',990040:'bonfire',350:'wheel',99124:'growth'};
+const vnHour=seconds=>Math.floor(seconds/3600+7)%24;
+export function activityAvailability(row,{phase='lobby',level=1,hour=null}={}){
+ if(phase!=='lobby')return {route:null,message:'Về sảnh để tham gia sự kiện.'};
+ const route=row.nId===39?'ranked':row.nId===8?'worldboss':alwaysOpen[row.nId];
+ if(!route)return {route:null,message:'Sự kiện này chưa mở trên máy chủ.'};
+ const minLevel=Number(row.nLevel||1);
+ if(level<minLevel)return {route:null,message:`Cần đạt cấp ${minLevel} để tham gia.`};
+ if(route==='ranked'){
+  if(hour===null)return {route:null,message:'Đang đồng bộ giờ máy chủ…'};
+  if(hour<9||hour>=22)return {route:null,message:'Xếp hạng mở từ 09:00 đến 22:00 giờ Việt Nam.'};
+ }
+ return {route,message:''};
+}
+export function activityRoute(row,context){
+ return activityAvailability(row,context).route;
+}
+function activityTime(row){
+ if(alwaysOpen[row.nId])return 'Mở cả ngày';
+ if(row.nId===39)return 'Hằng ngày 09:00–22:00 (giờ Việt Nam)';
+ if(row.nId===8)return 'Theo lượt · xem giờ mở trong bảng Boss Thế Giới';
+ const schedule=String(row.szTimeDesc).replaceAll('每天','Hằng ngày ').replaceAll('每日','Hằng ngày ')
+  .replaceAll('周六,周日','Thứ Bảy và Chủ Nhật').replaceAll('每周二、四、六','Thứ Ba, Năm, Bảy')
+  .replaceAll('每周一、三、五','Thứ Hai, Tư, Sáu').replaceAll('永久','Thường xuyên')
+  .replaceAll('permanent','Thường xuyên').replaceAll('#ENTER#',' · ').replaceAll('：',':').replaceAll('--','–');
+ return schedule;
 }
 
 export class M834Activities extends M831Events{
  constructor(options){super({...options,mode:'activities',nativeComponent:'ActivityCenterFrame',nativeCatalog:C,stageSize:{width:1000,height:600},apiBase:'/api/netzone-gifts/',storagePrefix:'bb-m834-activities:'});this.onNavigate=options.onNavigate||(()=>{});}
  initExtra(){Object.assign(this.surface.style,{inset:'auto',left:'94px',top:'44px',width:'812px',height:'512px'});this.root.classList.add('m834-activities');this.root.setAttribute('aria-label','Trung tâm sự kiện');this.list=this.q('lstAct');this.list._native.flowLayout='rows';this.list.classList.add('m834-activity-list');for(const id of ['cbSelected','_ActivityCenterFrame_Text3','lblTimeCount'])this.hide(id);this.selectedActivity=C.activities[0];Object.assign(this.statusLine.style,{left:'280px',top:'485px',width:'475px',height:'22px'});this.q('btnClose').dataset.testid='activity-close';this.q('btnGoTo').dataset.testid='activity-go';this.activityTimer=setInterval(()=>this.refresh(),1000);}
- render(){if(!this.data)return;const scroll=this.list.scrollTop;this.list.replaceChildren();for(const activity of C.activities){const row=this.native.component('ActivityCenterItemFrame');row.dataset.activity=activity.nId;const name=NAMES[activity.nType]||activity.szName;this.t('lblActName',name,row);const label=this.q('lblActName',row);Object.assign(label._native.description.properties,{width:162,height:30});Object.assign(label.style,{fontSize:name.length>14?'14px':'19px',whiteSpace:'nowrap',textOverflow:'ellipsis',overflow:'hidden',textAlign:'center'});this.hide('lblTime',row);this.hide('imgState',row);const button=this.q('chighlightbutton1',row);button.setAttribute('aria-label',name);button.setAttribute('aria-pressed',String(activity===this.selectedActivity));if(activity===this.selectedActivity)this.native.applyState(row,'SELECTED',false);row.onclick=()=>{this.selectedActivity=activity;this.render();};this.list.append(row);}this.list.scrollTop=scroll;
-  const row=this.selectedActivity,name=NAMES[row.nType]||row.szName;this.t('lblActName',name);this.t('lblStartLevel','Lv '+(row.nLevel||1));this.t('lblActTime',[309,350,99124,990040].includes(row.nId)?'Mở cả ngày':String(row.szTimeDesc).replaceAll('每天','Hằng ngày ').replaceAll('每日','Hằng ngày ').replaceAll('永久','Thường xuyên').replaceAll('permanent','Thường xuyên').replaceAll('#ENTER#',' '));this.t('txtQuestDesc',DESCRIPTIONS[row.nType]||'Sự kiện được mở theo lịch máy chủ.');Object.assign(this.q('txtQuestDesc')._native.description.properties,{height:51});this.q('txtQuestDesc').style.whiteSpace='normal';
-  const rewards=this.q('vboxReward');rewards.replaceChildren();Object.assign(rewards._native.description.properties,{width:390,height:120});this.q('cvsStaticReward')._native.description.properties.height=145;rewards.classList.add('m834-activity-rewards');for(const itemId of String(row.szDropItems||'').split('$')){const item=this.assets.garage.items[itemId],art=item&&this.assets.get(item.icon);if(!art)continue;const tile=el('div',null,'m834-activity-reward'),image=el('img');image.src=art.url;image.alt='';tile.append(image,el('span',item.name));tile.title=item.name;rewards.append(tile);}this.native.layout();this.refresh();
+ render(){if(!this.data)return;const scroll=this.list.scrollTop;this.list.replaceChildren();for(const activity of C.activities){const row=this.native.component('ActivityCenterItemFrame');row.dataset.activity=activity.nId;const name=NAMES[activity.nType]||activity.szName;this.t('lblActName',name,row);const label=this.q('lblActName',row);Object.assign(label._native.description.properties,{width:162,height:30});Object.assign(label.style,{fontSize:name.length>14?'14px':'19px',whiteSpace:'nowrap',textOverflow:'ellipsis',overflow:'hidden',textAlign:'center'});this.hide('lblTime',row);this.hide('imgState',row);const button=this.q('chighlightbutton1',row);button.setAttribute('aria-label',name);button.setAttribute('aria-pressed',String(activity===this.selectedActivity));if(activity===this.selectedActivity)this.native.applyState(row,'SELECTED',false);const select=()=>{
+   this.selectedActivity=activity;
+   this.render();
+   this.list.querySelector(`[data-activity="${activity.nId}"] [data-native-id="chighlightbutton1"]`)?.focus({preventScroll:true});
+  };
+  button.addEventListener('click',event=>{event.stopPropagation();select();});
+  row.onclick=select;this.list.append(row);}this.list.scrollTop=scroll;
+  const row=this.selectedActivity,name=NAMES[row.nType]||row.szName;this.t('lblActName',name);this.t('lblStartLevel','Lv '+(row.nLevel||1));this.t('lblActTime',activityTime(row));this.t('txtQuestDesc',row.nId===8?'Cùng đánh vào HP chung của Kẻ Hủy Diệt. Gây sát thương để nhận quà khi lượt đấu kết thúc.':DESCRIPTIONS[row.nType]||'Sự kiện được mở theo lịch máy chủ.');Object.assign(this.q('txtQuestDesc')._native.description.properties,{height:51});this.q('txtQuestDesc').style.whiteSpace='normal';
+  const rewards=this.q('vboxReward');rewards.replaceChildren();Object.assign(rewards._native.description.properties,{width:390,height:120});this.q('cvsStaticReward')._native.description.properties.height=145;rewards.classList.add('m834-activity-rewards');const eventRewards=row.nId===8?WORLD_BOSS_REWARDS.map(reward=>({
+   name:reward.name+(reward.count>1?' ×'+reward.count:''),art:this.assets.get('zh_CN/icon/item/'+reward.icon),
+  })):String(row.szDropItems||'').split('$').map(id=>this.assets.garage.items[id]).filter(Boolean).map(item=>({
+   name:item.name,art:this.assets.get(item.icon),
+  }));
+  for(const {name,art} of eventRewards){
+   if(!art)continue;
+   const tile=el('div',null,'m834-activity-reward'),image=el('img');
+   image.src=art.url;image.alt='';
+   tile.append(image,el('span',name));tile.title=name;rewards.append(tile);
+  }
+  this.native.layout();this.refresh();
  }
- refresh(){if(!this.selectedActivity)return;const state=this.client.state,now=new Date((this.data?.serverNow||Date.now()/1000)*1000),hour=Number(new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Ho_Chi_Minh',hour:'2-digit',hourCycle:'h23'}).format(now));this.route=activityRoute(this.selectedActivity,{phase:state?.play?.phase,level:state?.meta?.character?.level||1,hour});const button=this.q('btnGoTo');button.disabled=!this.route;button.setAttribute('aria-label','Đi đến sự kiện');if(this.data)this.notice(this.route?'':this.selectedActivity.nId===39?'Xếp hạng mở 09:00–22:00, từ cấp 15.':'Sự kiện này chưa mở.');}
+ refresh(){
+  const row=this.selectedActivity;
+  if(!row)return;
+  const state=this.client.state,seconds=nativeServerSeconds(this);
+  const {route,message}=activityAvailability(row,{
+   phase:state?.play?.phase,level:state?.meta?.character?.level||1,hour:seconds===null?null:vnHour(seconds),
+  });
+  this.route=this.data&&route;
+  const button=this.q('btnGoTo');
+  button.disabled=!this.route;
+  button.setAttribute('aria-label','Đi đến sự kiện');
+  if(this.data&&this.statusLine.textContent!==message)this.notice(message);
+ }
  action(id){if(id==='btnClose')return this.onClose();if(id==='btnGoTo'){this.refresh();if(this.route)this.onNavigate(this.route);}}
  dispose(){clearInterval(this.activityTimer);super.dispose();}
 }

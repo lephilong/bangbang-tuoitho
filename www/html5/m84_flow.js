@@ -156,16 +156,56 @@ function createSidebar(ui){
   const root=at(element('section',null,'m84-native-sidebar'),813,45,194,521);root.setAttribute('aria-label','Danh sách người chơi');
   root.append(art(ui,'roomplayerlist_bk'));
   for(let i=0;i<7;i++)root.append(art(ui,'roomplayerlist_item',9,40+66*i));
+  let group='hall',relation=null,refreshAt=0,request=null;
+  const tabs=[];
   for(const [key,word,x] of [['team','Guild',15],['friend','Bạn',71],['hall','Online',127]]){
-    const b=button(ui,key==='hall'?'roomplayerlist_label_selected':'roomplayerlist_label_bk',word,null,x,6,
-      {width:53,height:25,icon:key==='hall'?null:'roomplayerlist_label_'+key+'_t'});
+    const b=button(ui,key==='hall'?'roomplayerlist_label_selected':'roomplayerlist_label_bk',word,()=>{
+      if(group===key)return;
+      group=key;
+      relation=null;
+      refreshAt=0;
+      list.scrollTop=0;
+      for(const [id,tab] of tabs){
+        tab.setAttribute('aria-pressed',String(id===group));
+        tab.firstElementChild.src=get(ui,id===group?'roomplayerlist_label_selected':'roomplayerlist_label_bk').url;
+      }
+      sidebar.update();
+    },x,6,{width:53,height:25,icon:key==='hall'?null:'roomplayerlist_label_'+key+'_t',testId:'room-roster-'+key});
     if(key==='hall')b.append(label('Online',0,1,53,23,'m84-flow-centered'));
-    b.setAttribute('aria-disabled',String(key!=='hall'));b.title=key==='hall'?'Người chơi online trong server':'Chưa có danh sách từ máy chủ';root.append(b);
+    b.setAttribute('aria-pressed',String(key==='hall'));
+    tabs.push([key,b]);root.append(b);
   }
   const list=at(element('div',null,'m84-sidebar-players'),5,37,163,464);root.append(list,
     at(scrollbar(ui,464,{green:true,onUp:()=>list.scrollBy?.(0,-66),onDown:()=>list.scrollBy?.(0,66)}),169,37));
   let previous='';const online=createRoomsOnlineList(ui,list);
-  return {root,update(){
+  const sidebar={root,update(){
+    if(group!=='hall'){
+      previous='';
+      if(!root.closest('.m83-underlay')&&!request&&performance.now()>=refreshAt){
+        const generation=ui.client.generation,account=ui.state.accountId;
+        const current=()=>root.isConnected&&ui.client.generation===generation&&ui.state.accountId===account;
+        request=fetch('/api/netzone-social/status',{credentials:'same-origin',cache:'no-store',signal:AbortSignal.timeout(8000)})
+          .then(response=>{if(!response.ok)throw new Error();return response.json();})
+          .then(data=>{
+            if(!current())return;
+            if(data.success!==true||data.profileId!==account||!Array.isArray(data.friends)||!Array.isArray(data.guildMemberIds))throw new Error();
+            relation={friend:new Set(data.friends.map(row=>row.id)),team:new Set(data.guildMemberIds)};
+          })
+          .catch(()=>{if(current())relation={error:true};})
+          .finally(()=>{
+            request=null;
+            refreshAt=performance.now()+(relation?.error?5000:15000);
+            if(current())sidebar.update();
+          });
+      }
+      const status=relation?.error?'Chưa tải được danh sách.':relation?null:'Đang tải danh sách…';
+      if(status||!online.update(relation?.[group],group==='team'?'Chưa có thành viên Guild online.':'Chưa có bạn bè online.')){
+        const message=status||'Đang chờ danh sách online…';
+        if(list.textContent!==message)list.replaceChildren(element('p',message,'m81337-online-empty'));
+        online.invalidate();
+      }
+      return;
+    }
     if(online.update()){previous='';return;}
     const c=nativeSidebarPlayer(ui.state,ui.assets.flowPresentation);if(!c)return;
     const key=JSON.stringify([c.accountId,c.name,c.level,c.avatarId,c.decorateId,c.eloSection,c.rank?.name,c.rank?.type]);if(key===previous)return;previous=key;
@@ -185,6 +225,7 @@ function createSidebar(ui){
     }
     row.append(button(ui,'button_watch_t','Xem hồ sơ',()=>ui.navigate('profile'),...SIDEBAR.watch,{testId:'m84-sidebar-profile'}));list.replaceChildren(row);
   }};
+  return sidebar;
 }
 /** The maintained native server encodes its waiting room as state 0. */
 export function hallRoomAppearance(room){
@@ -196,6 +237,7 @@ export function hallRoomAppearance(room){
 }
 export function buildNativeHall(ui){
   ui.hallPage=0;ui.hallSetupKey='';ui.lastKey='';
+  ui.hallViewKind=ui.hallKind;
   ui.content.append(ui.art('room.background',1,0),art(ui,'pvpReadyRoom1000x600_shadow',18,47));
   const title=get(ui,'title_hall_t');ui.content.append(art(ui,'title_hall_t',(1018-title.width)/2,21));
   ui.content.append(ui.imageButton('public.close','Về sảnh',()=>ui.navigate('lobby'),979,15,{width:24,height:24,testId:'m84-hall-close'}));
@@ -203,12 +245,18 @@ export function buildNativeHall(ui){
   const ranked=ui.hallKind==='ranked';ui.rankedView=null;ui.hallTabs=[];
   for(const [i,[key,text]] of [['sort_title_happygame_t','Sự kiện'],['sort_title_arena_selected_t','So tài PK'],
     ['icon_ladder_unselect_t','Xếp hạng'],['sort_title_teamcompetition_t','Giải Guild']].entries()){
-    const selected=i===(ranked?2:1),enabled=i===1||i===2;
-    const change=()=>{if(!enabled||ui.state.play.busy||selected)return;ui.hallKind=i===2?'ranked':'normal';ui.content.replaceChildren();buildNativeHall(ui);updateNativeHall(ui);};
+    const selected=i===(ranked?2:1);
+    const change=()=>{
+      if(ui.state.phase!=='ready'||ui.state.play.busy||selected)return;
+      if(i===0){ui.eventsTab='activities';return ui.navigate('events');}
+      if(i===3)return ui.navigate('guildwar');
+      ui.hallKind=i===2?'ranked':'normal';
+      return ui.navigate('hall',true);
+    };
     const icon=i===2&&selected?'icon_ladder_selected_t':key;
-    const b=button(ui,selected?'sort_selected':'sort_bk',text,enabled?change:null,22+[0,113,226,339][i],51,{icon,testId:i===2?'hall-ranked-tab':i===1?'hall-normal-tab':undefined});
-    b.setAttribute('aria-selected',String(selected));b.setAttribute('aria-disabled',String(!enabled));
-    if(!enabled)b.title=text+' chưa mở trên máy chủ hiện tại';else ui.hallTabs.push(b);ui.content.append(b);
+    const testId=['hall-events-tab','hall-normal-tab','hall-ranked-tab','hall-guild-war-tab'][i];
+    const b=button(ui,selected?'sort_selected':'sort_bk',text,change,22+i*113,51,{icon,testId});
+    b.setAttribute('aria-pressed',String(selected));ui.hallTabs.push(b);ui.content.append(b);
   }
   if(ranked){
     ui.rankedView=buildRankedPanel(ui,{button,art});ui.hallSidebar=createSidebar(ui);

@@ -13,12 +13,24 @@ import storage
 def _status(db,ident):
     friends={r[0] for r in db.execute('SELECT friend_id FROM bb_friends WHERE profile_id=?',(ident,))}
     blocked={r[0] for r in db.execute('SELECT blocked_id FROM bb_relation_blocks WHERE profile_id=?',(ident,))}
+    # Resolve the requesting character's own guild only. The client intersects
+    # these IDs with the live room roster, never with guessed display names.
+    guild_ids=[r[0] for r in db.execute('''SELECT peer.profile FROM guild_members mine
+        JOIN guild_members peer ON peer.guild=mine.guild AND peer.profile<>mine.profile
+        WHERE mine.profile=? AND NOT EXISTS (
+            SELECT 1 FROM bb_relation_blocks b WHERE
+              (b.profile_id=mine.profile AND b.blocked_id=peer.profile) OR
+              (b.profile_id=peer.profile AND b.blocked_id=mine.profile))
+        ORDER BY peer.profile''',(ident,))]
     rows=[]
-    for pid,username,raw in db.execute('SELECT c.profile_id,c.username,w.state FROM characters c JOIN worlds w ON w.profile_id=c.profile_id'):
-        if pid not in friends|blocked or account_lifecycle.blocked(db,username):continue
+    for pid,username,raw in db.execute('''SELECT c.profile_id,c.username,w.state FROM characters c
+            JOIN worlds w ON w.profile_id=c.profile_id WHERE c.profile_id IN (
+                SELECT friend_id FROM bb_friends WHERE profile_id=?
+                UNION SELECT blocked_id FROM bb_relation_blocks WHERE profile_id=?)''',(ident,ident)):
+        if account_lifecycle.blocked(db,username):continue
         state=json.loads(raw);rows.append(dict(id=pid,name=state.get('name') or username,level=state.get('level',1),online=characters.profile_is_online(pid),isFriend=pid in friends,blocked=pid in blocked))
     rows.sort(key=lambda r:(not r['online'],r['name'].casefold(),r['id']))
-    return dict(success=True,profileId=ident,friends=[r for r in rows if r['isFriend'] and not r['blocked']],blocked=[r for r in rows if r['blocked']])
+    return dict(success=True,profileId=ident,guildMemberIds=guild_ids,friends=[r for r in rows if r['isFriend'] and not r['blocked']],blocked=[r for r in rows if r['blocked']])
 
 
 def status(username):

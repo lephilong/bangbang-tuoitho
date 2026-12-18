@@ -13,6 +13,18 @@ class RelationTests(FoundationFixture):
         self.sequence+=1
         return relations.perform(user,dict(action='relation_'+action,targetId=target,operationId=op or 'relation-'+str(self.sequence)))
 
+    def test_online_filter_uses_only_own_guild_and_excludes_blocks_in_both_directions(self):
+        self.assertEqual(relations.status('user1')['guildMemberIds'],[3])
+        self.assertEqual(relations.status('user2')['guildMemberIds'],[])
+        self.act('block',target=1,user='user3')
+        for user in ('user1','user3'):
+            self.assertEqual(relations.status(user)['guildMemberIds'],[])
+        self.act('unblock',target=1,user='user3')
+        self.assertEqual(relations.status('user3')['guildMemberIds'],[1])
+        with storage.connection(write=True) as db:
+            db.execute('DELETE FROM guild_members WHERE profile=3')
+        self.assertEqual(relations.status('user1')['guildMemberIds'],[])
+
     def test_friend_retry_is_scoped_and_remove_does_not_touch_other_owner(self):
         first=self.act('add_friend',op='relation-retry')
         self.assertEqual(first['receipt'],self.act('add_friend',op='relation-retry')['receipt'])

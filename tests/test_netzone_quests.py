@@ -35,6 +35,17 @@ class QuestFixture(event_fixtures.NativeEventTests):
 
 
 class QuestTests(QuestFixture):
+    def test_claim_crossing_midnight_records_the_day_that_was_checked(self):
+        # The next status response may already belong to a new day.
+        dates=iter(['2099-01-01','2099-01-02','2099-01-02'])
+        with patch.object(quests.events,'_day',side_effect=lambda: next(dates)):
+            result=self.claim(9907104,op='stamina-midnight')
+        with storage.connection() as db:
+            day=db.execute('SELECT day_key FROM bb_native_quest_claims WHERE profile_id=1 AND quest_id=9907104').fetchone()[0]
+        self.assertEqual(day,'2099-01-01')
+        self.assertEqual(result['status']['dayKey'],'2099-01-02')
+        self.assertTrue(next(q for q in result['status']['quests'] if q['id']==9907104)['ready'])
+
     def test_daily_stamina_real_packet_retry_and_account_scope(self):
         first=self.claim(9907104,op='stamina-retry')
         self.assertEqual(first['receipt'],self.claim(9907104,op='stamina-retry')['receipt'])

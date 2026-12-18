@@ -187,7 +187,8 @@ export class M8UI {
     // Keep both display containers in place. Moving a live custom SWF element
     // invokes disconnectedCallback even during a synchronous DOM reparent.
     // Swapping the containers' roles preserves the movie and its playback.
-    const restoreUnderlay=!modal&&this.underlayScreen===screen&&this.underlay.childNodes.length>0;
+    const restoreUnderlay=!modal&&this.underlayScreen===screen&&this.underlay.childNodes.length>0
+      &&(screen!=='hall'||this.hallViewKind===this.hallKind);
     // Preserve the live chapter controller together with its DOM. Rebuilding
     // it on every companion/shop close would lose the selected chapter and
     // leave stale buttons attached to an already-disposed controller.
@@ -240,7 +241,11 @@ export class M8UI {
       } else if(screen==='events'){
         if(this.eventsTab==='activities'){
           const {M834Activities}=await import('./m834_activities.js');if(this.screenToken!==token)return;
-          this.controller=new M834Activities({host:this.content,client:this.client,assets:this.assets,onClose:()=>this.navigate('lobby'),onStageSize:size=>{this.dialogStage=size;this.resize();},onNavigate:route=>{if(route==='hall')this.navigate('hall');else{this.eventsTab=route;this.navigate('events',true);}}});
+          this.controller=new M834Activities({host:this.content,client:this.client,assets:this.assets,onClose:()=>this.navigate('lobby'),onStageSize:size=>{this.dialogStage=size;this.resize();},onNavigate:route=>{
+            if(route==='ranked'){this.hallKind='ranked';return this.navigate('hall');}
+            if(route==='worldboss')return this.navigate('worldboss');
+            this.eventsTab=route;return this.navigate('events',true);
+          }});
         }else if(this.eventsTab==='giftcode'){
           const {M834Gifts}=await import('./m834_gifts.js');if(this.screenToken!==token)return;
           this.controller=new M834Gifts({host:this.content,client:this.client,assets:this.assets,onClose:()=>this.navigate('lobby'),onStageSize:size=>{this.dialogStage=size;this.resize();},onMailbox:()=>this.navigate('mailbox')});
@@ -256,7 +261,11 @@ export class M8UI {
         }
       } else if(screen==='quests'&&!this.legacyQuests){
         const {M833Quests}=await import('./m833_quests.js');if(this.screenToken!==token)return;
-        this.controller=new M833Quests({host:this.content,client:this.client,assets:this.assets,onClose:()=>this.navigate('lobby'),onStageSize:size=>{this.dialogStage=size;this.resize();},onLegacy:()=>{this.legacyQuests=true;this.navigate('quests',true);},onNavigate:async(target,mapId)=>{await this.navigate(['pve','garage','companions','profile'].includes(target)?target:'hall');if(target==='pve')this.controller?.focusQuest?.(mapId);}});
+        this.controller=new M833Quests({host:this.content,client:this.client,assets:this.assets,onClose:()=>this.navigate('lobby'),onStageSize:size=>{this.dialogStage=size;this.resize();},onLegacy:()=>{this.legacyQuests=true;this.navigate('quests',true);},onNavigate:async(target,mapId)=>{
+            if(target==='ranked'){this.hallKind='ranked';return this.navigate('hall');}
+            await this.navigate(['pve','garage','companions','profile'].includes(target)?target:'lobby');
+            if(target==='pve')this.controller?.focusQuest?.(mapId);
+          }});
       } else if(screen==='friends'){
         const {M833Friends}=await import('./m833_friends.js');if(this.screenToken!==token)return;
         this.controller=new M833Friends({host:this.content,client:this.client,assets:this.assets,onClose:()=>this.navigate('lobby'),onStageSize:size=>{this.dialogStage=size;this.resize();},onWhisper:async peer=>{await this.navigate('lobby');this.nativeLobby?.choosePeer(peer);},onInvite:async id=>{await this.run(()=>this.client.inviteRoomPlayer(id,1));}});
@@ -266,7 +275,8 @@ export class M8UI {
       } else if(screen==='guildwar'){
         const {GuildWarUI}=await import('./guild_war_ui.js');if(this.screenToken!==token)return;
         this.controller=new GuildWarUI({host:this.content,client:this.client,assets:this.assets,
-          onClose:()=>this.navigate('lobby'),onGuild:()=>this.navigate('guild')});
+          closeLabel:previousScreen==='hall'?'Về đấu trường':'Về sảnh',
+          onClose:()=>this.navigate(previousScreen==='hall'?'hall':'lobby'),onGuild:()=>this.navigate('guild')});
       } else if(screen==='worldboss'){
         this.controller=new M81330WorldBoss({host:this.content,client:this.client,assets:this.assets,run:this.run,
           onClose:()=>this.navigate('lobby'),onInventory:()=>this.navigate('inventory')});
