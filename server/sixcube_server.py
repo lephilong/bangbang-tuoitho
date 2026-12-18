@@ -7,7 +7,7 @@ Handles all 3 roles on port 49119:
   4. In-band Policy probe (<policy-file-request/> -> sends Policy XML)
 """
 from __future__ import annotations
-from pve_catalog import MAPS as PVE_MAPS
+from pve_catalog import MAPS as PVE_MAPS, SOLO_ROOM_TYPE, native_pve_room_error
 
 import select
 import socket
@@ -1381,8 +1381,12 @@ def _client_handler(conn: socket.socket, addr) -> None:
                         r_type = payload[0] if len(payload) > 0 else 1
                         r_mode = payload[1] if len(payload) > 1 else 1
                         map_id = struct.unpack_from("<I", payload, 2)[0] if len(payload) >= 6 else 101
-                        if r_type==4 or map_id>=200:
-                            enter_solo_pve(map_id if r_type==4 else None,mid)
+                        pve_error = native_pve_room_error(r_type)
+                        if pve_error:
+                            send_actions([cosmetic_shop.tip(mid, pve_error)])
+                            continue
+                        if r_type==SOLO_ROOM_TYPE or map_id>=200:
+                            enter_solo_pve(map_id if r_type==SOLO_ROOM_TYPE else None,mid)
                             continue
                         if session_state["battle"]:
                             continue
@@ -1432,8 +1436,9 @@ def _client_handler(conn: socket.socket, addr) -> None:
                         # RequestJoinRoom (601) -> Join room & send EnterRoomOk (1700)
                         r_id = struct.unpack_from("<I", payload, 0)[0] if len(payload) >= 4 else 1001
                         r_type = payload[4] if len(payload) >= 5 else 1
-                        if r_type==4:
-                            send_actions([cosmetic_shop.tip(mid,'PvE tổ đội chưa mở; hãy chọn màn PvE đơn.')])
+                        pve_error = native_pve_room_error(r_type, joining=True)
+                        if pve_error:
+                            send_actions([cosmetic_shop.tip(mid, pve_error)])
                             continue
                         r_mode = payload[5] if len(payload) >= 6 else 1
                         map_id = struct.unpack_from("<I", payload, 6)[0] if len(payload) >= 10 else 101

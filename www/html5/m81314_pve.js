@@ -1,3 +1,4 @@
+import {teamPveAwards,teamPveLimit} from './m834_original_rules.js';
 import {element, actionButton, assetImage, nativeText} from './m8_ui_helpers.js';
 import {PVE_MAP_IDS, isPveRequestMap, pveNormalMapId, pveHardMapId} from './m81314_protocol.js';
 import {cityUnlocked, cityCleared, cityHardUnlocked, pveRoomDifficulty, pveGrade} from './m81314_state.js';
@@ -149,6 +150,7 @@ export class M81314Pve {
     this.snapshot = null; this.identity = null; this.connectionGeneration = client.generation;
     this.epoch = 0; this.pending = ''; this.notice = ''; this.disposed = false;
     this.chapter = 1; this.chapterChosen = false; this.selectedMapId = null; this.dialogOpen = false; this.difficulty = 0;
+    this.teamInfoOpen = false;
     this.roomView = null; this.roomMapPickerOpen = false; this.pickerDifficulty = 0; this.roomDialog = null;
     this.style = element('link'); this.style.rel = 'stylesheet';
     const styleUrl = new URL('./m81314_pve.css', import.meta.url);
@@ -421,6 +423,11 @@ export class M81314Pve {
       if (this.roomCard) { this.chapter = this.roomCard.chapter; this.selectedMapId = this.roomCard.mapId; }
       this.render(); this.roomView?.mapButton.focus?.({preventScroll: true}); return;
     }
+    if (this.teamInfoOpen) {
+      this.teamInfoOpen = false; this.render();
+      this.content.querySelector('[data-testid="pve-team-info-open"]')?.focus({preventScroll:true});
+      return;
+    }
     if (this.dialogOpen) { this.dialogOpen = false; this.render(); return; }
     this.onClose();
   }
@@ -510,7 +517,11 @@ export class M81314Pve {
           className: selected ? 'is-selected' : '', testId: difficulty ? 'pve-mode-hard' : 'pve-mode-normal'});
       button.setAttribute('aria-pressed', String(selected)); modes.append(button);
     }
-    modes.append(actionButton('Tổ đội · Chưa hỗ trợ', null, {disabled: true, title: 'Hiện hỗ trợ PvE đơn; không giả lập đội.'}));
+    if(!this.roomMapPickerOpen)modes.append(this.button('Tổ đội · Xem luật',()=>{
+      this.hideTip();
+      this.teamInfoOpen=true;
+      this.render();
+    },{disabled:!!this.pending,testId:'pve-team-info-open'}));
     children.push(modes, this.chapterPager(-1), this.chapterPager(1));
     const stationLayer = element('div', null, 'pve-stations');
     for (const card of this.cards.filter(row => row.chapter === this.chapter)) stationLayer.append(this.renderStation(card));
@@ -542,6 +553,10 @@ export class M81314Pve {
     children.push(status); this.content.replaceChildren(...children);
     // Rebinding a snapshot must not replay focus reveal or turn a mouse click
     // into a keyboard-owned sticky tooltip.
+    if(this.teamInfoOpen){
+      for(const child of this.content.children)child.inert=true;
+      this.content.append(this.renderTeamInfo());
+    }
     this.restoringRender = true;
     if (focusId) [...this.content.querySelectorAll('[data-testid]')].find(node => node.dataset.testid === focusId)?.focus?.({preventScroll: true});
     this.restoringRender = false;
@@ -558,6 +573,26 @@ export class M81314Pve {
       this.startGameMarker = null; this.markerMapId = null; this.markerElapsed = 0; this.markerStamp = null;
     }
     this.syncVisualState();
+  }
+  renderTeamInfo(){
+    const shade=element('div',null,'pve-team-info-shade');
+    const panel=element('section',null,'pve-team-info');
+    panel.setAttribute('role','dialog');
+    panel.setAttribute('aria-modal','true');
+    panel.setAttribute('aria-label','Luật PvE tổ đội');
+    panel.dataset.testid='pve-team-info';
+    panel.append(element('h2','PvE tổ đội'));
+    panel.append(element('p',`Bảng gốc giới hạn ${teamPveLimit} lượt vào mỗi ngày, đặt lại lúc 00:00.`));
+    panel.append(element('h3','Thưởng thêm khi vượt ải'));
+    const list=element('ol');
+    for(const row of teamPveAwards){
+      const itemName=this.assets.garage?.items?.[row.itemId]?.name||'Mảnh giáp sắt';
+      list.append(element('li',`${row.silver.toLocaleString('vi-VN')} Bạc, ${row.exp} EXP và ${itemName} ×${row.quantity}`));
+    }
+    panel.append(list,element('p','Bảng thưởng tham khảo. Máy chủ chưa mở phòng tổ đội và chưa phát các phần thưởng này.'));
+    panel.append(this.button('Đóng',()=>this.requestClose(),{testId:'pve-detail-close'}));
+    shade.append(panel);
+    return shade;
   }
   renderStation(card) {
     const city = this.cities[card.cityId], hard = this.hardMode;

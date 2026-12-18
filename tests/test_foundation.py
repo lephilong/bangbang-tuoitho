@@ -102,3 +102,17 @@ class FoundationTests(FoundationFixture):
 
 if __name__ == '__main__':
     unittest.main()
+
+
+class NativePveRoomTypeTests(unittest.TestCase):
+    def test_unavailable_native_team_and_double_rooms_cannot_fall_back_to_solo_or_pk(self):
+        from pve_catalog import native_pve_room_error, solo_room
+        for room_type in (3, 8):
+            for joining in (False, True):
+                self.assertIn('nhiều người', native_pve_room_error(room_type, joining=joining))
+        for room_type in (1, 2):
+            self.assertIsNone(native_pve_room_error(room_type, joining=True))
+        room_type = solo_room(201)['room_type']
+        self.assertEqual(room_type, 4)
+        self.assertIsNone(native_pve_room_error(room_type))
+        self.assertIn('PvE đơn', native_pve_room_error(room_type, joining=True))

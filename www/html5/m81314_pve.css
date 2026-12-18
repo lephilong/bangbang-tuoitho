@@ -71,3 +71,11 @@
 .m81314-pve .pve-hover-card::after{content:"";position:absolute;width:12px;height:12px;background:#fff;transform:rotate(45deg);pointer-events:none;display:none}
 .m81314-pve .pve-hover-card[data-side="top"]::after{display:block;left:calc(var(--pve-tip-arrow-x) - 9px);top:-9px;border-top:3px solid #f66628;border-left:3px solid #f66628}
 @media (prefers-reduced-motion:reduce){.m81314-pve .pve-station-icon{transition:none}.m81314-pve .pve-hover-card,.m81314-pve .pve-station-next-art{will-change:auto}}
+
+.m81314-pve .pve-team-info-shade{position:absolute;inset:0;z-index:16;display:grid;place-items:center;background:#0b1721ab}
+.m81314-pve .pve-team-info{width:470px;max-width:calc(100% - 40px);padding:20px 25px;border:2px solid #9dc5d7;border-radius:14px;background:#132f47;color:#edf6fc;box-shadow:0 9px 24px #091724a0;font:16px/1.45 Arial,sans-serif}
+.m81314-pve .pve-team-info h2{margin:0 0 10px;font-size:24px;color:#ffe6a5}
+.m81314-pve .pve-team-info h3{font-size:16px}
+.m81314-pve .pve-team-info ol{padding-left:24px}
+.m81314-pve .pve-team-info li{margin:6px 0}
+.m81314-pve .pve-team-info button{display:block;margin-left:auto}

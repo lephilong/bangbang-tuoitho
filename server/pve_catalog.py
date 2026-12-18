@@ -40,12 +40,25 @@ def resolve_request(map_id):
     raise ValueError('Màn PvE chưa được hỗ trợ; chỉ mở 49 màn thường và 44 màn khó đơn.')
 
 
+# Flash RoomMessage types. The HTML5 managed random queue uses its own gateway.
+TEAM_ROOM_TYPES = frozenset({3, 8})
+SOLO_ROOM_TYPE = 4
+
+
+def native_pve_room_error(room_type, *, joining=False):
+    if room_type in TEAM_ROOM_TYPES:
+        return 'PvE nhiều người chưa mở trên máy chủ.'
+    if joining and room_type == SOLO_ROOM_TYPE:
+        return 'PvE đơn: hãy chọn màn từ bảng phụ bản để tự tạo phòng.'
+    return None
+
+
 def solo_room(requested_map_id, room_id=1001):
     map_id, difficulty = resolve_request(requested_map_id)
     return dict(room_id=room_id,
                 name='PvE — ' + NAMES[map_id] + (' (Khó offline)' if difficulty else ''),
                 map_id=map_id, pve_requested_map_id=requested_map_id,
-                pve_difficulty=difficulty, mode=1, room_type=4, state=0, camp=1,
+                pve_difficulty=difficulty, mode=1, room_type=SOLO_ROOM_TYPE, state=0, camp=1,
                 ready=1, max_num=1, min_num=1, ob_num=0)
 CITIES = {201:10100, 204:10200, 205:10300, 203:10400, 206:10500,
           211:20100,212:20200,213:20300,401:20400,402:20500,403:20600,

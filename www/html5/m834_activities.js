@@ -2,6 +2,16 @@ import {M831Events} from './m831_events.js';
 import {GIFTS_NATIVE_CATALOG as C} from './m834_gifts_catalog.js';
 import {nativeServerSeconds} from './m84_character.js';
 import {WORLD_BOSS_REWARDS} from './m81330_worldboss_ui.js';
+import {sourceCompetition,sourceCompetitionPrizes} from './m834_original_rules.js';
+
+const unpublishedRules={
+ 351:'Chưa xác nhận bảng ô thưởng và tỷ lệ của vòng quay này.',
+ 99007:'Chưa có ngưỡng vắng mặt và gói quà được xác nhận.',
+ 99016:'Chưa có cấu hình từng đợt phát quà và phần thưởng.',
+ 99035:'Chưa có danh sách hàng, giá và mốc bán toàn máy chủ.',
+ 99036:'Có bảng quà 7 ngày. Còn thiếu cấu hình kỳ mở, cấp tối thiểu và điều kiện nạp.',
+ 99042:'Chưa có mốc thời gian online và bảng quà tương ứng.',
+};
 
 const NAMES={1:'Đấu đội',2:'Siêu giải đấu',3:'Giải đấu vui vẻ',4:'Đấu Trường',5:'Kẻ Hủy Diệt',14:'Xếp hạng',28:'Hỏa lực',32:'Bóng lửa'};
 const DESCRIPTIONS={1:'Cùng đồng đội tham gia giải đấu theo lịch sự kiện.',2:'Giải đấu theo lịch mở của máy chủ.',3:'Tham gia các trận đấu sự kiện để nhận vật phẩm.',4:'Trận đấu sự kiện với phần thưởng vật liệu và ngọc.',5:'Đối đầu Kẻ Hủy Diệt theo lịch sự kiện.',14:'Tham gia xếp hạng từ 09:00 đến 22:00 hằng ngày.',28:'Chế độ Hỏa lực theo lịch sự kiện.',32:'Chế độ Bóng lửa theo lịch sự kiện.',107:'Hàng hóa chung toàn máy chủ. Số lượng và kỳ làm mới được cập nhật trực tiếp.',137:'Dùng Vé Vòng Quay để quay thưởng; đổi Vé VP lấy trứng Tank.',135:'Vòng quay sự kiện riêng, mở theo lịch máy chủ.',7:'Quà tri ân dành cho người chơi quay trở lại.',16:'Phần thưởng online trong khung giờ cao điểm.',35:'Mua chung vật phẩm trong thời gian sự kiện.',36:'Gói đầu tư và quà theo mốc sự kiện.',42:'Phần thưởng khi đạt thời gian online theo quy định.',124:'Quà theo cấp nhân vật, Tank và trợ thủ.',40:'Cùng tiếp lửa để mở các mốc thưởng toàn máy chủ.'};
@@ -25,6 +35,9 @@ export function activityRoute(row,context){
  return activityAvailability(row,context).route;
 }
 function activityTime(row){
+ const source=sourceCompetition(row.nId);
+ if(source)return source.text+' (giờ Việt Nam)';
+ if(unpublishedRules[row.nId])return 'Chưa có lịch mở được xác nhận';
  if(alwaysOpen[row.nId])return 'Mở cả ngày';
  if(row.nId===39)return 'Hằng ngày 09:00–22:00 (giờ Việt Nam)';
  if(row.nId===8)return 'Theo lượt · xem giờ mở trong bảng Boss Thế Giới';
@@ -45,17 +58,54 @@ export class M834Activities extends M831Events{
   };
   button.addEventListener('click',event=>{event.stopPropagation();select();});
   row.onclick=select;this.list.append(row);}this.list.scrollTop=scroll;
-  const row=this.selectedActivity,name=NAMES[row.nType]||row.szName;this.t('lblActName',name);this.t('lblStartLevel','Lv '+(row.nLevel||1));this.t('lblActTime',activityTime(row));this.t('txtQuestDesc',row.nId===8?'Cùng đánh vào HP chung của Kẻ Hủy Diệt. Gây sát thương để nhận quà khi lượt đấu kết thúc.':DESCRIPTIONS[row.nType]||'Sự kiện được mở theo lịch máy chủ.');Object.assign(this.q('txtQuestDesc')._native.description.properties,{height:51});this.q('txtQuestDesc').style.whiteSpace='normal';
-  const rewards=this.q('vboxReward');rewards.replaceChildren();Object.assign(rewards._native.description.properties,{width:390,height:120});this.q('cvsStaticReward')._native.description.properties.height=145;rewards.classList.add('m834-activity-rewards');const eventRewards=row.nId===8?WORLD_BOSS_REWARDS.map(reward=>({
-   name:reward.name+(reward.count>1?' ×'+reward.count:''),art:this.assets.get('zh_CN/icon/item/'+reward.icon),
-  })):String(row.szDropItems||'').split('$').map(id=>this.assets.garage.items[id]).filter(Boolean).map(item=>({
-   name:item.name,art:this.assets.get(item.icon),
-  }));
-  for(const {name,art} of eventRewards){
-   if(!art)continue;
-   const tile=el('div',null,'m834-activity-reward'),image=el('img');
-   image.src=art.url;image.alt='';
-   tile.append(image,el('span',name));tile.title=name;rewards.append(tile);
+  const row=this.selectedActivity;
+  const name=NAMES[row.nType]||row.szName;
+  const prizes=sourceCompetitionPrizes(row.nType);
+  this.t('lblActName',name);
+  this.t('lblStartLevel','Lv '+(row.nLevel||1));
+  this.t('lblActTime',activityTime(row));
+  const description=row.nId===8?'Cùng đánh vào HP chung của Kẻ Hủy Diệt. Gây sát thương để nhận quà khi lượt đấu kết thúc.'
+   :unpublishedRules[row.nId]||(prizes?'Ba trận đầu ngày có thưởng thêm theo bảng gốc.':DESCRIPTIONS[row.nType])
+   ||'Sự kiện được mở theo lịch máy chủ.';
+  this.t('txtQuestDesc',description);
+  Object.assign(this.q('txtQuestDesc')._native.description.properties,{height:51});
+  this.q('txtQuestDesc').style.whiteSpace='normal';
+  const rewards=this.q('vboxReward');
+  rewards.replaceChildren();
+  Object.assign(rewards._native.description.properties,{width:390,height:120});
+  this.q('cvsStaticReward')._native.description.properties.height=145;
+  rewards.classList.add('m834-activity-rewards');
+  rewards.style.flexDirection=prizes?'column':'row';
+
+  const garage=this.assets.garage.items;
+  if(prizes){
+   for(const [index,[silver,exp,items]] of prizes.entries()){
+    const materials=items.map(([id,count])=>{
+     const name=garage[id]?.name||(id===3000001?'Mảnh giáp sắt':'Hoàng ngọc');
+     return name+' ×'+count;
+    }).join(' · ');
+    const line=el('p',`Trận ${index+1} · ${silver.toLocaleString('vi-VN')} Bạc · ${exp} EXP · ${materials}`);
+    Object.assign(line.style,{margin:'0',padding:'3px 4px',font:'12px/16px Arial',color:'white',whiteSpace:'normal'});
+    rewards.append(line);
+   }
+  }else if(row.nId===99036){
+   rewards.style.flexDirection='column';
+   const line=el('p','Ngày 1: 20 Xu Khóa · Ngày 2–7: 10 Xu Khóa/ngày.');
+   line.style.margin='4px';
+   line.style.color='white';
+   rewards.append(line);
+  }else if(!unpublishedRules[row.nId]){
+   const eventRewards=row.nId===8?WORLD_BOSS_REWARDS.map(reward=>({
+    name:reward.name+(reward.count>1?' ×'+reward.count:''),art:this.assets.get('zh_CN/icon/item/'+reward.icon),
+   })):String(row.szDropItems||'').split('$').map(id=>garage[id]).filter(Boolean).map(item=>({
+    name:item.name,art:this.assets.get(item.icon),
+   }));
+   for(const {name,art} of eventRewards){
+    if(!art)continue;
+    const tile=el('div',null,'m834-activity-reward'),image=el('img');
+    image.src=art.url;image.alt='';
+    tile.append(image,el('span',name));tile.title=name;rewards.append(tile);
+   }
   }
   this.native.layout();this.refresh();
  }
@@ -70,7 +120,14 @@ export class M834Activities extends M831Events{
   const button=this.q('btnGoTo');
   button.disabled=!this.route;
   button.setAttribute('aria-label','Đi đến sự kiện');
-  if(this.data&&this.statusLine.textContent!==message)this.notice(message);
+  const competition=sourceCompetition(row.nId,seconds);
+  let detail=message;
+  if(competition&&state?.play?.phase==='lobby'){
+   if((state.meta?.character?.level||1)<competition.level)detail=`Cần cấp ${competition.level} · Chưa mở thi đấu.`;
+   else if(competition.inWindow)detail='Đúng khung giờ nguồn · Máy chủ chưa mở thi đấu.';
+   else if(competition.next)detail=`Lịch nguồn tiếp theo: ${competition.next.weekday} ${competition.next.time} · Chưa mở thi đấu.`;
+  }
+  if(this.data&&this.statusLine.textContent!==detail)this.notice(detail);
  }
  action(id){if(id==='btnClose')return this.onClose();if(id==='btnGoTo'){this.refresh();if(this.route)this.onNavigate(this.route);}}
  dispose(){clearInterval(this.activityTimer);super.dispose();}
