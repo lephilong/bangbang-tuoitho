@@ -2,7 +2,8 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {activityAvailability,activityRoute} from '../www/html5/m834_activities.js';
 import {filterActivities} from '../www/html5/m834_activities.js';
-import {sourceEventChecklist,financeFundPreview} from '../www/html5/m834_original_rules.js';
+import {sourceEventChecklist,sourceEventMinimumLevel,financeFundPreview} from '../www/html5/m834_original_rules.js';
+import {EVENT_SOURCE_CONSTANTS} from '../www/html5/m834_event_constants.js';
 import {GIFTS_NATIVE_CATALOG} from '../www/html5/m834_gifts_catalog.js';
 
 test('activity center opens only implemented destinations and preserves closed events',()=>{
@@ -121,4 +122,23 @@ test('finance preview preserves all seven reward days without borrowing the sepa
  assert.equal(financeFundPreview.reduce((sum,row)=>sum+row.gift,0),80);
  assert.equal(financeFundPreview.at(-1).day,7);
  assert.ok(Object.isFrozen(financeFundPreview)&&financeFundPreview.every(Object.isFrozen));
+});
+
+test('source finance minimum is sixteen and the separate growth maximum is not applied to finance',()=>{
+ const row=GIFTS_NATIVE_CATALOG.activities.find(row=>row.nId===99036);
+ assert.equal(row.nLevel,1); // Generic activity row is not the actual finance gate.
+ assert.equal(sourceEventMinimumLevel(row),16);
+ const levelState=level=>sourceEventChecklist(row,{phase:'lobby',level}).find(r=>r.id==='level').state;
+ assert.equal(levelState(15),'fail');assert.equal(levelState(16),'pass');assert.equal(levelState(99),'pass');
+ assert.deepEqual(EVENT_SOURCE_CONSTANTS.finance,{price:100,minimumLevel:16});
+ assert.match(sourceEventGuide(row).facts.join(' '),/ngày lịch/);
+ for(const level of [1,15,16,99])assert.equal(activityRoute(row,{level,hour:20}),null);
+});
+
+test('cloud formula facts preserve the guaranteed wrapper and four related boxes without enabling a purchase',()=>{
+ assert.deepEqual(EVENT_SOURCE_CONSTANTS.cloud,{price:100,packageId:3206016,boxIds:[3206019,3206020,3206021,3206022]});
+ const row=GIFTS_NATIVE_CATALOG.activities.find(row=>row.nId===99035);
+ assert.match(sourceEventGuide(row).facts.join(' '),/Loại tiền thanh toán chưa được xác minh/);
+ assert.equal(sourceEventChecklist(row).find(r=>r.id==='payment-currency').state,'unknown');
+ assert.equal(activityRoute(row,{level:99,hour:20}),null);
 });

@@ -1,4 +1,6 @@
 // ActivityTemplate nHour and nDayWeek fields, plus DailyBattleSettleTemplate.
+import {EVENT_SOURCE_CONSTANTS} from './m834_event_constants.js';
+
 const schedule = new Map([
  [4, {dayMask:127, startMinute:600, duration:60, level:1}],
  [3, {dayMask:127, startMinute:780, duration:60, level:3}],
@@ -77,10 +79,14 @@ const guides = new Map([
  [16, {facts:['Máy chủ thông báo từng đợt phát. Giờ phát phụ thuộc giờ bắt đầu và chu kỳ của đợt.'],
        missing:'Chưa có chu kỳ, lịch từng đợt và quà đi kèm.'}],
  [35, {facts:['Mỗi người mua tối đa 20 phần/ngày. Mỗi phần có một quà bảo đảm.',
-       'Khi đủ số phần, hệ thống mở thưởng và gửi quà qua Hòm thư. Nếu hết giờ khi chưa đủ phần, vẫn có lượt mở thưởng và có thể không có người trúng.'],
-       missing:'Thiếu giá, số phần mỗi đợt, quà bảo đảm và tỷ lệ chọn người trúng.'}],
- [36, {facts:['Quỹ này trả 20 Xu Khóa ngày đầu, sau đó 10 Xu Khóa/ngày trong ngày 2 đến ngày 7.'],
-       missing:'Chưa có lịch mở, giá mua và điều kiện tham gia đã xác minh.'}],
+       'Khi đủ số phần, hệ thống mở thưởng và gửi quà qua Hòm thư. Nếu hết giờ khi chưa đủ phần, vẫn có lượt mở thưởng và có thể không có người trúng.',
+       `Bảng công thức ghi giá mỗi phần là ${EVENT_SOURCE_CONSTANTS.cloud.price}. Loại tiền thanh toán chưa được xác minh.`,
+       `Quà bảo đảm tham chiếu gói ${EVENT_SOURCE_CONSTANTS.cloud.packageId}. Các hộp liên quan: Triệu Vân, Lữ Bố, Gia Cát, Chu Du.`],
+       missing:'Còn thiếu loại tiền, số phần mỗi đợt, cấu hình giới hạn theo kỳ, cách chọn quà bảo đảm và chọn người trúng.'}],
+ [36, {facts:['Quỹ này trả 20 Xu Khóa ngày đầu, sau đó 10 Xu Khóa/ngày trong ngày 2 đến ngày 7.',
+       `Bảng công thức ghi giá quỹ ${EVENT_SOURCE_CONSTANTS.finance.price}, yêu cầu từ cấp ${EVENT_SOURCE_CONSTANTS.finance.minimumLevel}. Loại tiền thanh toán chưa được xác minh.`,
+       'Quà đến hạn được tính theo ngày lịch từ ngày bắt đầu quỹ. Có thể còn quà ngày trước chưa nhận.'],
+       missing:'Còn thiếu kỳ mở, loại tiền thanh toán và cách máy chủ xác nhận mua quỹ, bắt đầu kỳ nhận quà.'}],
  [42, {facts:['Giờ trao thưởng toàn máy chủ được gửi từ máy chủ trong trạng thái sự kiện.'],
        missing:'Chưa có giờ trao thưởng, điều kiện đủ lượt và bảng quà.'}],
  [135, {facts:['Nhiệm vụ đăng nhập của vòng quay tham chiếu vé 2600054. Vé này dẫn đến 12 ô của RouletteTemplate loại 14.',
@@ -89,6 +95,10 @@ const guides = new Map([
 ]);
 export function sourceEventGuide(row){
  return guides.get(Number(row?.nType))||null;
+}
+export function sourceEventMinimumLevel(row){
+ return Number(row?.nType)===36?EVENT_SOURCE_CONSTANTS.finance.minimumLevel:
+  sourceCompetition(row?.nId)?.level||Number(row?.nLevel)||1;
 }
 export function permanentTankCount(tanks){
  if(!Array.isArray(tanks))return null;
@@ -120,7 +130,7 @@ export function sourceEventChecklist(row,{phase,level,tanks,serverSeconds}={}){
  const checks=[];
  const add=(id,label,state)=>checks.push({id,label,state});
  add('lobby','Về sảnh để tham gia',phase===undefined?'unknown':phase==='lobby'?'pass':'fail');
- const minimum=sourceCompetition(row.nId)?.level||Number(row.nLevel)||1;
+ const minimum=sourceEventMinimumLevel(row);
  add('level',`Cấp nhân vật từ ${minimum}`,Number.isInteger(level)&&level>0?(level>=minimum?'pass':'fail'):'unknown');
  const rule=sourceCompetition(row.nId,serverSeconds);
  if(rule)add('schedule','Lịch thi đấu: '+rule.text+' (giờ Việt Nam)',
@@ -133,6 +143,14 @@ export function sourceEventChecklist(row,{phase,level,tanks,serverSeconds}={}){
  }
  if(row.nType===32)add('weekly-tanks','Danh sách 8 tank được chọn trong tuần','unknown');
  if(row.nType===7)add('returning-player','Đủ thời gian vắng mặt để nhận quà quay lại','unknown');
+ if(row.nType===35){
+  add('campaign-quantity','Tổng số phần và cấu hình giới hạn của kỳ mua chung','unknown');
+  add('payment-currency','Loại tiền thanh toán đã được xác minh','unknown');
+ }
+ if(row.nType===36){
+  add('fund-period','Kỳ mở quỹ và ngày bắt đầu nhận thưởng','unknown');
+  add('payment-currency','Loại tiền thanh toán đã được xác minh','unknown');
+ }
  if(row.nType===135){
   const start=Date.parse('2025-01-01T00:00:00+07:00')/1000;
   const end=Date.parse('2030-12-31T23:59:59+07:00')/1000;

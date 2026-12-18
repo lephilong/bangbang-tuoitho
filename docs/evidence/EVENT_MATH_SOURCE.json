@@ -1,0 +1,107 @@
+{
+  "notice": "Static client template rows; no player data or commercial server rules. MathScriptTemplate is loaded by ExpressionData.parseData in PreloadTempFromDat.as.",
+  "inputSha256": "301148a200b341d1949f81d4a8e418ff58d7c53e8e932f7bc9041e4c8f0f1da1",
+  "mathScripts": [
+    {
+      "nId": "93",
+      "szScript": "PRICE=100;MAXLV=15;PRICE2=100;MINLV=16"
+    },
+    {
+      "nId": "501",
+      "szScript": "VAL1=3206019;VAL2=3206020;VAL3=3206021;VAL4=3206022"
+    },
+    {
+      "nId": "502",
+      "szScript": "VAL1=100"
+    },
+    {
+      "nId": "503",
+      "szScript": "VAL1=3206016"
+    }
+  ],
+  "items": [
+    {
+      "iQuality": "4",
+      "iSalePrice": "-1",
+      "iStackMax": "9999",
+      "nAutoUse": "1",
+      "nContType": "2",
+      "nItemId": "3206019",
+      "nSaleCoinType": "2",
+      "nType": "20",
+      "szDesc": "打开可获得对应的传奇坦克碎片，还可获得额外的奖励！",
+      "szIconPath1": "ds_zhaoyun.png",
+      "szName": "赵云宝箱"
+    },
+    {
+      "iQuality": "4",
+      "iSalePrice": "-1",
+      "iStackMax": "9999",
+      "nAutoUse": "1",
+      "nContType": "2",
+      "nItemId": "3206020",
+      "nSaleCoinType": "2",
+      "nType": "20",
+      "szDesc": "打开可获得对应的传奇坦克碎片，还可获得额外的奖励！",
+      "szIconPath1": "ds_lvbu.png",
+      "szName": "吕布宝箱"
+    },
+    {
+      "iQuality": "4",
+      "iSalePrice": "-1",
+      "iStackMax": "9999",
+      "nAutoUse": "1",
+      "nContType": "2",
+      "nItemId": "3206021",
+      "nSaleCoinType": "2",
+      "nType": "20",
+      "szDesc": "打开可获得对应的传奇坦克碎片，还可获得额外的奖励！",
+      "szIconPath1": "ds_zhuge.png",
+      "szName": "诸葛宝箱"
+    },
+    {
+      "iQuality": "4",
+      "iSalePrice": "-1",
+      "iStackMax": "9999",
+      "nAutoUse": "1",
+      "nContType": "2",
+      "nItemId": "3206022",
+      "nSaleCoinType": "2",
+      "nType": "20",
+      "szDesc": "打开可获得对应的传奇坦克碎片，还可获得额外的奖励！",
+      "szIconPath1": "ds_zhouyu.png",
+      "szName": "周瑜宝箱"
+    },
+    {
+      "iQuality": "5",
+      "iReuseA": "3206019",
+      "iReuseB": "3206020",
+      "iReuseC": "3206021",
+      "iReuseD": "3206022",
+      "iSalePrice": "-1",
+      "iStackMax": "9999",
+      "nAutoUse": "1",
+      "nContType": "2",
+      "nItemId": "3206016",
+      "nSaleCoinType": "2",
+      "nType": "73",
+      "szDesc": "获得一份云购好礼的保底奖励！",
+      "szIconPath1": "yugou_diaochan_gift.png",
+      "szName": "云购好礼保底奖励"
+    }
+  ],
+  "controllers": [
+    {
+      "path": "II/control/fund/FundUtil.as",
+      "sha256": "f57a8f14047888e61970859c7fa0915c146178da71e25c6fcb8ee59f313ed5a8"
+    },
+    {
+      "path": "II/model/cloudshop/CloudShopModel.as",
+      "sha256": "1153ed00a0888ec5a7fcaf130582385ee80217fe0d5d68ee82e0a54a7b178781"
+    },
+    {
+      "path": "control/preload/PreloadTempFromDat.as",
+      "sha256": "dffebe3a94bfe18b2c8da56f55fddce41d3c724b1ff67ca6d3e01d7b480d9c78"
+    }
+  ]
+}

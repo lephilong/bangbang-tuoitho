@@ -2,14 +2,14 @@ import {M831Events} from './m831_events.js';
 import {GIFTS_NATIVE_CATALOG as C} from './m834_gifts_catalog.js';
 import {nativeServerSeconds} from './m84_character.js';
 import {WORLD_BOSS_REWARDS} from './m81330_worldboss_ui.js';
-import {sourceCompetition,sourceCompetitionPrizes,sourceEventGuide,sourceEventChecklist,luckyRoulettePreview,financeFundPreview} from './m834_original_rules.js';
+import {sourceCompetition,sourceCompetitionPrizes,sourceEventGuide,sourceEventChecklist,sourceEventMinimumLevel,luckyRoulettePreview,financeFundPreview} from './m834_original_rules.js';
 
 const unpublishedRules={
  351:'Đã tìm được bảng 12 ô thưởng tham khảo. Xem luật để kiểm tra điều kiện còn thiếu.',
  99007:'Chưa có ngưỡng vắng mặt và gói quà được xác nhận.',
  99016:'Chưa có cấu hình từng đợt phát quà và phần thưởng.',
- 99035:'Chưa có danh sách hàng, giá và mốc bán toàn máy chủ.',
- 99036:'Có bảng quà 7 ngày. Còn thiếu cấu hình kỳ mở, cấp tối thiểu và điều kiện nạp.',
+ 99035:'Đã xác minh giá và mã gói quà trong bảng công thức. Còn thiếu cấu hình kỳ mua chung.',
+ 99036:'Đã xác minh giá quỹ, cấp 16 và quà 7 ngày. Còn thiếu cấu hình kỳ mở và loại tiền thanh toán.',
  99042:'Chưa có mốc thời gian online và bảng quà tương ứng.',
 };
 
@@ -140,7 +140,7 @@ export class M834Activities extends M831Events{
   const prizes=sourceCompetitionPrizes(row.nType);
   this.rulesButton.hidden=!sourceEventGuide(row);
   this.t('lblActName',name);
-  this.t('lblStartLevel','Lv '+(row.nLevel||1));
+  this.t('lblStartLevel','Lv '+sourceEventMinimumLevel(row));
   this.t('lblActTime',activityTime(row));
   const description=row.nId===8?'Cùng đánh vào HP chung của Kẻ Hủy Diệt. Gây sát thương để nhận quà khi lượt đấu kết thúc.'
    :unpublishedRules[row.nId]||(prizes?'Ba trận đầu ngày có thưởng thêm theo bảng gốc.':DESCRIPTIONS[row.nType])

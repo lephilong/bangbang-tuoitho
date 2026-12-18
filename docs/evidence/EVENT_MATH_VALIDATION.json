@@ -1,0 +1,35 @@
+{
+  "build": "bb-event-math-20261219f",
+  "localJavaScript": {"passed": 262, "failed": 0},
+  "activityCases": {"passed": 13, "failed": 0},
+  "sourceConstantPythonCases": {"passed": 4, "failed": 0},
+  "sourceGeneratorCheck": true,
+  "stagingBrowser": {
+    "freshIsolatedAccount": true,
+    "guidesOpened": 7,
+    "filters": {"all": 23, "available": 6, "locked": 17},
+    "financeMinimumLevel": 16,
+    "formulaPricesVerified": true,
+    "lockedActionsStayDisabled": true,
+    "financeRewardDays": 7,
+    "viewportWidths": [1280, 390],
+    "escapeRestoresFocus": true,
+    "pageErrors": []
+  },
+  "deployment": {
+    "frontendOnly": true,
+    "serverRestarted": false,
+    "originHttpVerifiedFiles": 4,
+    "healthy": true
+  },
+  "publicWebsite": {
+    "matchedFiles": ["index.html", "m834_activities.js", "m834_original_rules.js", "m834_event_constants.js"],
+    "loginVisible": true,
+    "pageErrors": []
+  },
+  "limitations": [
+    "No previously locked event was enabled for gameplay or rewards.",
+    "Price constants do not establish the purchase currency or campaign periods.",
+    "Client template evidence does not provide the missing event server implementation."
+  ]
+}
