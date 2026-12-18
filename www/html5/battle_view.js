@@ -586,7 +586,8 @@ export class BattleView {
       + Math.abs(drawHeight) * Math.hypot(matrix[2],matrix[3])) * zoom * transform.scale;
     const drawX = pos.x * transform.scale + transform.x, drawY = pos.y * transform.scale + transform.y;
     if (drawX < -radius || drawY < -radius || drawX > this.width + radius || drawY > this.height + radius) return false;
-    this.surface.draw(image, {sx: frame.sx, sy: frame.sy, sw: frame.w, sh: frame.h,
+    const tile=/_distance_\d+\.png$/i.test(asset?.url||'')?this.surface.distanceRegion?.(image,frame):null;
+    this.surface.draw(tile?.image||image, {sx:tile?.sx??frame.sx, sy:tile?.sy??frame.sy, sw: frame.w, sh: frame.h,
       x: pos.x, y: pos.y, width: drawWidth * zoom, height: drawHeight * zoom, matrix, alpha,
       additive:additive===true,...(additive==='invert'?{invert:true}:{}),...(additive==='overlay'?{overlay:true}:{}),
       // Native SWF bitmap fills 0x42/0x43 explicitly disable interpolation.

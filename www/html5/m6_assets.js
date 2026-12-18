@@ -325,22 +325,35 @@ export class M6Assets extends BattleAssets {
       const reservation = Math.max(0, Number(asset.width) * Number(asset.height) * 4) || 0;
       if (!this.makeRoom(reservation)) throw new Error('Chưa đủ chỗ giải mã atlas đang cần; sẽ thử lại sau khi hiệu ứng cũ kết thúc.');
       this.reservedDecodedBytes += reservation;
-      const image = new Image(); image.decoding = 'async';
-      const url = URL.createObjectURL(new Blob([data]));
+      let image;
       try {
-        await new Promise((resolve, reject) => {
-          image.onload = resolve;
-          image.onerror = () => reject(new Error(`Không giải mã được ${asset.logical || asset.url}.`));
-          image.src = url;
-        });
-        await image.decode();
+        // A CPU drawImage on a large HTMLImageElement can synchronously
+        // decode the entire atlas again. Decode verified PNG bytes into a
+        // bitmap off the draw path for distance-indexed beam strips.
+        if(reservation>=16000000&&/_distance_\d+\.png$/i.test(asset.url)
+            &&typeof createImageBitmap==='function'){
+          try { image=await createImageBitmap(new Blob([data],{type:'image/png'})); }
+          catch { /* Older browsers can still use the regular image path. */ }
+        }
+        if(!image){
+          image = new Image(); image.decoding = 'async';
+          const url = URL.createObjectURL(new Blob([data]));
+          try {
+            await new Promise((resolve, reject) => {
+              image.onload = resolve;
+              image.onerror = () => reject(new Error(`Không giải mã được ${asset.logical || asset.url}.`));
+              image.src = url;
+            });
+            await image.decode();
+          } finally { URL.revokeObjectURL(url); }
+        }
       } finally {
-        URL.revokeObjectURL(url);
         if (generation === this.sceneGeneration) this.reservedDecodedBytes = Math.max(0, this.reservedDecodedBytes - reservation);
       }
-      if (generation !== this.sceneGeneration) throw new Error('Tài nguyên thuộc scene cũ.');
+      if (generation !== this.sceneGeneration) { image.close?.(); throw new Error('Tài nguyên thuộc scene cũ.'); }
       const bytes = (image.naturalWidth || image.width) * (image.naturalHeight || image.height) * 4;
       if (!this.makeRoom(bytes)) {
+        image.close?.();
         this.recordMissing(asset, 'decoded_memory_limit');
         throw new Error('Đội hình cần nhiều bộ nhớ ảnh hơn giới hạn hiện tại. Hãy đóng trận và tải lại.');
       }
@@ -365,7 +378,7 @@ export class M6Assets extends BattleAssets {
 
   evictImage(url) {
     const image = this.images.get(url), meta = this.imageMeta.get(url);
-    if (image) this.onEvictImage(image);
+    if (image) { this.onEvictImage(image); image.close?.(); }
     this.decodedBytes = Math.max(0, this.decodedBytes - (meta?.decodedBytes || 0));
     this.images.delete(url); this.imageMeta.delete(url);
     if (image) this.evictions += 1;
@@ -476,9 +489,20 @@ export class M6Assets extends BattleAssets {
       const target=actor&&actor.accountId!==accountId?others:required;
       for(const name of manifest.logicalResources||[])target.add(name);
     });
-    const ready=[],later=[],pages=new Set();
+    const ready=[],later=[],pages=new Set(),distancePages=new Map();
     for(const name of new Set(logicals)){
       const resource=this.catalog.assets[name];
+      // A distance-indexed beam can jump from the first page to any
+      // other page on its first cast. Stage bounded bytes, never all bitmaps.
+      if(resource?.exists&&/\.swf$/i.test(name)){
+        const sequence=this.derived(resource);
+        if(sequence?.mode==='distance-frames'){
+          for(const page of (sequence.assets||[]).slice(1)){
+            if(page?.url&&page.bytes>=128*1024&&/^[a-f0-9]{64}$/i.test(page.sha256)
+                &&!this.images.has(page.url))distancePages.set(`${page.url}:${page.sha256}`,{page,name});
+          }
+        }
+      }
       if(others.has(name)&&!required.has(name)&&resource?.exists
           &&/^zh_CN\/swf\/(skills|buff|sceneItem)\/.*\.swf$/i.test(name)){
         const descriptor=this.derived(resource);
@@ -495,6 +519,12 @@ export class M6Assets extends BattleAssets {
       ready.push(name);
     }
     this.deferredEffects=later.sort((a,b)=>b.bytes-a.bytes);
+    let extra=12*1024*1024;
+    for(const [key,{page,name}] of distancePages){
+      if(pages.has(key)||page.bytes>extra)continue;
+      extra-=page.bytes;
+      this.deferredEffects.push({page,name,bytes:page.width*page.height*4,adjacent:true});
+    }
     return ready;
   }
 
@@ -505,7 +535,8 @@ export class M6Assets extends BattleAssets {
     const generation=this.sceneGeneration,queue=this.deferredEffects.slice();
     await Promise.all(Array.from({length:Math.min(queue.length,5)},async()=>{
       while(queue.length&&generation===this.sceneGeneration){
-        const {page,name}=queue.shift();
+        const {page,name,adjacent}=queue.shift();
+        if(adjacent&&this.compressedBytes+page.bytes>96*1024*1024)continue;
         this.activeLogical.add(name);
         try { await this.binary(page); }
         catch(error){

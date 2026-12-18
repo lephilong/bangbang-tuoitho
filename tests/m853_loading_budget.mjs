@@ -129,3 +129,76 @@ test('compressed effect reuse is scoped to verified bytes in one scene',async()=
  assert.equal(reads,2);assert.equal(s.compressedBytes,data.byteLength);
  s.releaseScene();assert.equal(s.compressedBytes,0);await s.binary(asset);assert.equal(reads,3);
 });
+
+test('distance skills stage adjacent compressed pages once, within the extra transfer budget',()=>{
+ const s=new M6Assets(),name='zh_CN/swf/skills/tether.swf';
+ const pages=Array.from({length:6},(_,i)=>({url:'tether_distance_'+i+'.png',width:4096,height:4059,bytes:3800000,sha256:'a'.repeat(64)}));
+ s.catalog={assets:{[name]:{exists:true,logical:name,url:name,derived:{mode:'distance-frames',assets:pages}}}};
+ const manifest={logicalResources:[name]};
+ const ready=s.splitSceneEffects({manifests:[manifest,manifest]},{characters:[{accountId:1}]},1,[name,name]);
+ assert.deepEqual(ready,[name]);assert.deepEqual(s.deferredEffects.map(e=>e.page.url),pages.slice(1,4).map(p=>p.url));
+});
+test('distance crop keeps neighbouring pixels for interpolation and releases slices with the source',()=>{
+ const surface=new SpriteSurface({getContext:()=>({})},{forceCanvas:true}),history=[];
+ surface.gl={deleteTexture(){}};
+ surface.canvas={ownerDocument:{createElement(){return {getContext:()=>({drawImage(...args){history.push(args)}})}}}};
+ const page={width:4096,height:4059},frame={sx:55,sy:0,w:345,h:70};
+ const tile=surface.distanceRegion(page,frame);
+ assert.deepEqual(history[0],[page,54,0,347,71,0,0,347,71]);
+ assert.equal(tile.sx,1);assert.equal(tile.sy,0);
+ assert.equal(surface.distanceRegion(page,frame),tile);
+ assert.equal(surface.distanceRegion(page,{...frame,sx:1.5}),null);
+ surface.releaseTexture(page);assert.notEqual(surface.distanceRegion(page,frame),tile);
+ for(let i=0;i<70;i++)surface.distanceRegion(page,{...frame,sx:i+1});
+ assert.ok(surface.distanceTiles.size<=24&&surface.distanceBytes<=8*1024*1024);
+ surface.releaseTexture(page);assert.equal(surface.distanceBytes,0);
+});
+
+test('decode large distance sheets once, release the bitmap and fall back when unavailable',async()=>{
+ const s=new M6Assets(),previous=globalThis.createImageBitmap,oldImage=globalThis.Image;
+ const page={url:'/beam_distance_1.png',width:4096,height:4059,sha256:'b'.repeat(64)};
+ s.binary=async()=>new ArrayBuffer(8);
+ let closed=0;
+ const bitmap={width:4096,height:4059,close(){closed++}};
+ globalThis.createImageBitmap=async blob=>{assert.equal(blob.type,'image/png');return bitmap};
+ globalThis.Image=class {
+   naturalWidth=4096;naturalHeight=4059;
+   set src(url){queueMicrotask(()=>this.onload())}
+   decode(){return Promise.resolve()}
+ };
+ try{
+   assert.equal(await s.loadImage(page),bitmap);
+   assert.equal(s.decodedBytes,4096*4059*4);
+   s.releaseScene();assert.equal(closed,1);assert.equal(s.decodedBytes,0);
+   globalThis.createImageBitmap=async()=>{throw Error('unsupported')};
+   assert.ok((await s.loadImage(page)) instanceof Image);
+   s.releaseScene();assert.equal(s.reservedDecodedBytes,0);
+   globalThis.createImageBitmap=async()=>{s.releaseScene();return bitmap};
+   await assert.rejects(s.loadImage(page));assert.equal(closed,2);assert.equal(s.reservedDecodedBytes,0);
+ }finally{
+   globalThis.Image=oldImage;
+   if(previous)globalThis.createImageBitmap=previous;else delete globalThis.createImageBitmap;
+ }
+});
+
+test('late legacy audio lookup uses the verified replacement in the same scene only',async()=>{
+ const s=new M7Assets(),legacy='zh_CN/sound/tank/hitbody.mp3';
+ const native={logical:'zh_CN/sound/death/hitbody.mp3',url:'/rez/zh_CN/sound/death/hitbody.mp3',
+   sha256:'a'.repeat(64),exists:true,bytes:4};
+ const previous=M6Assets.prototype.prepareScene;
+ s.binary=async()=>new ArrayBuffer(4);
+ s.decodeAudio=async()=>({numberOfChannels:1,length:4,duration:1,getChannelData(){}});
+ M6Assets.prototype.prepareScene=async function(){
+   this.releaseScene();
+   await this.prepareNativeHitSound({asset:native,replacesLogical:legacy});
+   await this.loadResource({logical:legacy,exists:false});
+   this.recordMissing('other','source_absent');
+   return {supported:true,roboHudCatalog:{}};
+ };
+ try{
+   await s.prepareScene({mapId:0},1);
+   assert.equal(s.source({logical:legacy}).url,native.url);
+   assert.ok(!s.missing.has(legacy));assert.ok(s.missing.has('other'));
+   s.releaseScene();assert.equal(s.source({logical:legacy}).logical,legacy);
+ }finally{M6Assets.prototype.prepareScene=previous}
+});

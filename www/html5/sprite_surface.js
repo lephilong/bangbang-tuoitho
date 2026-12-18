@@ -37,6 +37,7 @@ export class SpriteSurface {
     this.canvas = canvas;
     this.width = 1; this.height = 1; this.drawCalls = 0; this.textureBytes = 0;
     this.maxTextureBytes=maxTextureBytes;
+    this.distanceTiles=new Map();this.distanceBytes=0;
     this.textureFrames=new Map(); this.textureFrame=0; this.textureEvictions=0;
     this.textures = new Map(); this.lost = false; this.fallbackReason = forceCanvas ? 'user-compatibility' : null;
     this.uploadStats={count:0,bytes:0,totalMs:0,maxMs:0,warmCount:0,warmBytes:0,warmMs:0};
@@ -232,6 +233,32 @@ export class SpriteSurface {
     }
   }
 
+  // Distance-indexed beams can use a single narrow strip of a 4096²
+  // sheet. Keep one neighbouring texel for the original linear sampler.
+  distanceRegion(source,{sx,sy,w,h}){
+    if(!this.gl||this.lost||![sx,sy,w,h].every(Number.isInteger)||w<=0||h<=0)return null;
+    const width=source.naturalWidth||source.width,height=source.naturalHeight||source.height;
+    if(width*height<4000000||w*h>524288||sx<0||sy<0||sx+w>width||sy+h>height)return null;
+    for(const [canvas,tile] of this.distanceTiles){
+      if(tile.source===source&&tile.x===sx&&tile.y===sy&&tile.w===w&&tile.h===h){
+        this.distanceTiles.delete(canvas);this.distanceTiles.set(canvas,tile);return tile;
+      }
+    }
+    const x=Math.max(sx-1,0),y=Math.max(sy-1,0);
+    const cw=Math.min(sx+w+1,width)-x,ch=Math.min(sy+h+1,height)-y,bytes=cw*ch*4;
+    const image=this.canvas.ownerDocument?.createElement('canvas');
+    if(!image)return null;
+    image.width=cw;image.height=ch;
+    const context=image.getContext('2d',{willReadFrequently:true});
+    if(!context)return null;
+    context.imageSmoothingEnabled=false;
+    context.drawImage(source,x,y,cw,ch,0,0,cw,ch);
+    while(this.distanceTiles.size>=24||this.distanceBytes+bytes>8*1024*1024)
+      this.releaseTexture(this.distanceTiles.keys().next().value);
+    const tile={image,source,x:sx,y:sy,w,h,sx:sx-x,sy:sy-y,bytes};
+    this.distanceTiles.set(image,tile);this.distanceBytes+=bytes;return tile;
+  }
+
   texture(image, {warm=false}={}) {
     let value = this.textures.get(image);
     if (value) {
@@ -272,7 +299,7 @@ export class SpriteSurface {
       const image=images.get(url);if(!image)continue;
       const size=(image.naturalWidth||image.width)*(image.naturalHeight||image.height)*4;
       if(this.textures.has(image))continue;
-      if(bytes+size>maxBytes){result.skipped++;continue;}
+      if(bytes+size>maxBytes||(size>=16000000&&/_distance_\d+\.png$/i.test(url))){result.skipped++;continue;}
       bytes+=size;queue.push({url,image,size});
     }
     let index=0;progress({stage:'graphics',completed:0,total:queue.length});
@@ -404,6 +431,7 @@ export class SpriteSurface {
 
   dispose() {
     this.colorFilters?.dispose();
+    this.distanceTiles.clear();this.distanceBytes=0;
     if (!this.gl) return;
     for(const backing of this.overlayBackings?.values()||[])this.gl.deleteTexture(backing.texture);
     this.overlayBackings?.clear();this.overlayBacking=null;this.overlayStats.allocatedBytes=0;
@@ -412,6 +440,12 @@ export class SpriteSurface {
   }
 
   releaseTexture(image) {
+    const tile=this.distanceTiles.get(image);
+    if(tile){
+      this.distanceTiles.delete(image);this.distanceBytes-=tile.bytes;
+    }else{
+      for(const [canvas,region] of this.distanceTiles)if(region.source===image)this.releaseTexture(canvas);
+    }
     const texture = this.textures.get(image);
     if (!texture || !this.gl) return;
     this.gl.deleteTexture(texture); this.textures.delete(image); this.textureFrames.delete(image);

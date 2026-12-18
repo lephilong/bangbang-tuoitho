@@ -41,6 +41,15 @@ export class M7Assets extends M6Assets {
     return source;
   }
 
+  async loadResource(resource,required=false) {
+    // The HUD can finish before the world queue reaches the retired URL.
+    // Reuse the current scene's verified decoded audio in that order too.
+    const hit=this.roboNativeHitSound;
+    if(hit&&resource?.logical===hit.replacesLogical&&this.audio.has(hit.asset.url))
+      return this.audio.get(hit.asset.url);
+    return super.loadResource(resource,required);
+  }
+
   async prepareNativeHitSound(binding, generation = this.sceneGeneration) {
     if (generation !== this.sceneGeneration) throw new Error('Âm thanh thuộc trận trước đã đóng.');
     this.roboNativeHitSound = null;

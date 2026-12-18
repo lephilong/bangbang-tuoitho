@@ -1,0 +1,659 @@
+{
+  "build": "bb-battle-20261218au",
+  "publicBootMs": 4393.3,
+  "nodeTestsPassed": 248,
+  "publicWebFiles": 20,
+  "lastSmoke": {
+    "map": "Robo 5v5 with 9 bots",
+    "loadMs": 14322.3,
+    "layout": [
+      {
+        "width": 1846,
+        "title": "Robo – Star Wars [Tính Điểm]",
+        "titleClipped": false,
+        "overlaps": 0,
+        "bad": [],
+        "cards": 10,
+        "hidden": 0
+      },
+      {
+        "width": 1000,
+        "title": "Robo – Star Wars [Tính Điểm]",
+        "titleClipped": false,
+        "overlaps": 0,
+        "bad": [],
+        "cards": 10,
+        "hidden": 0
+      },
+      {
+        "width": 844,
+        "title": "Robo – Star Wars [Tính Điểm]",
+        "titleClipped": false,
+        "overlaps": 0,
+        "bad": [],
+        "cards": 10,
+        "hidden": 0
+      },
+      {
+        "width": 1280,
+        "title": "Robo – Star Wars [Tính Điểm]",
+        "titleClipped": false,
+        "overlaps": 0,
+        "bad": [],
+        "cards": 10,
+        "hidden": 0
+      }
+    ],
+    "assets": {
+      "gpu": 401952472,
+      "evictedGpu": 196,
+      "upload": {
+        "count": 411,
+        "bytes": 630294728,
+        "totalMs": 1829.7000000029802,
+        "maxMs": 76,
+        "warmCount": 258,
+        "warmBytes": 268434932,
+        "warmMs": 760.8000000016764
+      },
+      "decoded": 751215700,
+      "cacheEvictions": 0,
+      "integrityFailures": 0,
+      "pending": 0,
+      "deferred": 48,
+      "missing": 0,
+      "missingReasons": [],
+      "nativeAudio": "zh_CN/sound/death/hitbody.mp3"
+    },
+    "lateBytesInSample": 1348665,
+    "nativeRTTms": [
+      132,
+      123.7,
+      159.9,
+      162.1,
+      130.8,
+      132.8,
+      216.3,
+      159.8
+    ],
+    "controlRTTms": [
+      138.3,
+      125.2,
+      135.3,
+      118.6,
+      137.0,
+      127.7,
+      122.6,
+      117.7,
+      132.4,
+      129.0,
+      131.8,
+      135.1,
+      127.6,
+      138.2,
+      119.5,
+      125.7,
+      131.0,
+      126.6,
+      130.0,
+      145.1,
+      131.3,
+      135.6,
+      142.6,
+      133.5,
+      138.2,
+      131.7,
+      141.0,
+      125.9,
+      133.5,
+      140.1,
+      164.3,
+      127.5,
+      133.3,
+      131.1,
+      126.0,
+      120.8,
+      145.4,
+      127.0,
+      143.1,
+      122.8,
+      127.9,
+      128.4
+    ],
+    "lastSample": {
+      "ping": 160,
+      "view": {
+        "frames": 2127,
+        "frameIntervalMs": {
+          "p50": 8.3,
+          "p95": 16.6,
+          "p99": 41.7
+        },
+        "drawMs": {
+          "p50": 4.7,
+          "p95": 8.3,
+          "p99": 30.8
+        },
+        "textureBytes": 397995720,
+        "drawCalls": 268,
+        "renderer": "WebGL"
+      },
+      "actors": 10
+    },
+    "pageErrors": []
+  },
+  "aliasRecheck": {
+    "supported": true,
+    "missing": [],
+    "native": "zh_CN/sound/death/hitbody.mp3",
+    "integrity": 0
+  },
+  "smoke": {
+    "map": "Robo 5v5 with 9 bots",
+    "loadMs": 23049.0,
+    "layout": [
+      {
+        "width": 1846,
+        "title": "Robo – Star Wars [Tính Điểm]",
+        "titleClipped": false,
+        "overlaps": 0,
+        "bad": [],
+        "cards": 10,
+        "hidden": 0
+      },
+      {
+        "width": 1000,
+        "title": "Robo – Star Wars [Tính Điểm]",
+        "titleClipped": false,
+        "overlaps": 0,
+        "bad": [],
+        "cards": 10,
+        "hidden": 0
+      },
+      {
+        "width": 844,
+        "title": "Robo – Star Wars [Tính Điểm]",
+        "titleClipped": false,
+        "overlaps": 0,
+        "bad": [],
+        "cards": 10,
+        "hidden": 0
+      },
+      {
+        "width": 1280,
+        "title": "Robo – Star Wars [Tính Điểm]",
+        "titleClipped": false,
+        "overlaps": 0,
+        "bad": [],
+        "cards": 10,
+        "hidden": 0
+      }
+    ],
+    "assets": {
+      "gpu": 397655660,
+      "evictedGpu": 227,
+      "upload": {
+        "count": 657,
+        "bytes": 712954088,
+        "totalMs": 1999.4999999995343,
+        "maxMs": 76.20000000018626,
+        "warmCount": 288,
+        "warmBytes": 268434984,
+        "warmMs": 748.8999999994412
+      },
+      "decoded": 759479768,
+      "cacheEvictions": 0,
+      "integrityFailures": 0,
+      "pending": 0,
+      "deferred": 45,
+      "missing": 1
+    },
+    "lateBytesInSample": 3764379,
+    "nativeRTTms": [
+      133.3,
+      129.9,
+      192.1,
+      202.5,
+      154.8,
+      144,
+      184.2,
+      148.2
+    ],
+    "controlRTTms": [
+      125.5,
+      127.5,
+      143.6,
+      124.5,
+      134.3,
+      137.1,
+      132.6,
+      132.7,
+      128.8,
+      132.7,
+      129.6,
+      125.6,
+      129.1,
+      130.6,
+      133.2,
+      136.7,
+      150.2,
+      140.9,
+      139.4,
+      151.5,
+      145.0,
+      150.5,
+      150.1,
+      165.5,
+      178.4,
+      125.1,
+      130.9,
+      146.4,
+      141.0,
+      140.8,
+      136.3,
+      129.7,
+      156.6,
+      125.5,
+      130.4,
+      154.5,
+      130.4,
+      128.2,
+      137.5,
+      134.2,
+      131.1,
+      149.0
+    ],
+    "lastSample": {
+      "ping": 184,
+      "view": {
+        "frames": 2038,
+        "frameIntervalMs": {
+          "p50": 8.3,
+          "p95": 16.7,
+          "p99": 33.4
+        },
+        "drawMs": {
+          "p50": 4.8,
+          "p95": 9.8,
+          "p99": 30.6
+        },
+        "textureBytes": 387925612,
+        "drawCalls": 115,
+        "renderer": "WebGL"
+      },
+      "actors": 10
+    },
+    "pageErrors": []
+  },
+  "persistentChrome": [
+    {
+      "ms": 22455,
+      "req": 516,
+      "fromCache": 6,
+      "bytes": 110371516,
+      "case": "cold",
+      "errors": [],
+      "samples": [
+        {
+          "latency": 126,
+          "p95": 9.4,
+          "frame": {
+            "p50": 8.4,
+            "p95": 25,
+            "p99": 50
+          },
+          "frames": 159
+        },
+        {
+          "latency": 126,
+          "p95": 8.2,
+          "frame": {
+            "p50": 8.3,
+            "p95": 16.7,
+            "p99": 41.6
+          },
+          "frames": 293
+        },
+        {
+          "latency": 126,
+          "p95": 7.1,
+          "frame": {
+            "p50": 8.3,
+            "p95": 16.6,
+            "p99": 25.1
+          },
+          "frames": 426
+        },
+        {
+          "latency": 126,
+          "p95": 6.9,
+          "frame": {
+            "p50": 8.3,
+            "p95": 8.5,
+            "p99": 25.1
+          },
+          "frames": 561
+        },
+        {
+          "latency": 136,
+          "p95": 6.6,
+          "frame": {
+            "p50": 8.3,
+            "p95": 8.5,
+            "p99": 25
+          },
+          "frames": 695
+        },
+        {
+          "latency": 136,
+          "p95": 6.4,
+          "frame": {
+            "p50": 8.3,
+            "p95": 8.5,
+            "p99": 25
+          },
+          "frames": 829
+        }
+      ]
+    },
+    {
+      "ms": 14016,
+      "req": 475,
+      "fromCache": 247,
+      "bytes": 92947517,
+      "case": "next",
+      "errors": [],
+      "samples": [
+        {
+          "latency": 151,
+          "p95": 5.9,
+          "frame": {
+            "p50": 8.3,
+            "p95": 16.6,
+            "p99": 33.4
+          },
+          "frames": 160
+        },
+        {
+          "latency": 151,
+          "p95": 5.6,
+          "frame": {
+            "p50": 8.3,
+            "p95": 8.5,
+            "p99": 33.3
+          },
+          "frames": 294
+        },
+        {
+          "latency": 151,
+          "p95": 5.7,
+          "frame": {
+            "p50": 8.3,
+            "p95": 8.5,
+            "p99": 24.9
+          },
+          "frames": 426
+        },
+        {
+          "latency": 159,
+          "p95": 5.7,
+          "frame": {
+            "p50": 8.3,
+            "p95": 8.5,
+            "p99": 16.7
+          },
+          "frames": 560
+        },
+        {
+          "latency": 159,
+          "p95": 6.7,
+          "frame": {
+            "p50": 8.3,
+            "p95": 8.5,
+            "p99": 25.1
+          },
+          "frames": 679
+        },
+        {
+          "latency": 155,
+          "p95": 7.2,
+          "frame": {
+            "p50": 8.3,
+            "p95": 16.6,
+            "p99": 25
+          },
+          "frames": 794
+        }
+      ]
+    }
+  ],
+  "sameRosterPublicReplay": {
+    "before": {
+      "end": 17914.700000000186,
+      "prep": 15781.899999999907,
+      "warm": {
+        "count": 473,
+        "bytes": 802188880,
+        "skipped": 0,
+        "cancelled": false,
+        "elapsedMs": 2132.100000000093
+      },
+      "requests": 683,
+      "transferMB": 103.258949,
+      "pack": 0,
+      "compressed": null,
+      "texture": 802188880,
+      "loadedBytes": 91796679,
+      "decoded": 802188880,
+      "evictions": 142,
+      "pending": 0,
+      "failures": 0,
+      "missing": 0,
+      "resources": 654
+    },
+    "afterAT": {
+      "end": 11521.69999999972,
+      "prep": 10769.399999999907,
+      "warm": {
+        "count": 275,
+        "bytes": 268415616,
+        "skipped": 43,
+        "cancelled": false,
+        "elapsedMs": 751.8999999999069
+      },
+      "requests": 448,
+      "transferMB": 103.093122,
+      "pack": 232,
+      "compressed": 76843653,
+      "texture": 268415616,
+      "loadedBytes": 38156538,
+      "decoded": 389176280,
+      "evictions": 0,
+      "pending": 0,
+      "failures": 0,
+      "missing": 0,
+      "resources": 653
+    },
+    "before2": {
+      "end": 18474.100000000093,
+      "prep": 16088.600000000093,
+      "warm": {
+        "count": 474,
+        "bytes": 805008976,
+        "skipped": 0,
+        "cancelled": false,
+        "elapsedMs": 2385.100000000093
+      },
+      "requests": 683,
+      "transferMB": 103.258949,
+      "pack": 0,
+      "compressed": null,
+      "texture": 805008976,
+      "loadedBytes": 91796679,
+      "decoded": 805008976,
+      "evictions": 141,
+      "pending": 0,
+      "failures": 0,
+      "missing": 0,
+      "resources": 654
+    },
+    "afterAT2": {
+      "end": 12142.700000000186,
+      "prep": 11244.700000000186,
+      "warm": {
+        "count": 275,
+        "bytes": 268415616,
+        "skipped": 43,
+        "cancelled": false,
+        "elapsedMs": 897.3999999999069
+      },
+      "requests": 448,
+      "transferMB": 103.093122,
+      "pack": 232,
+      "compressed": 76843653,
+      "texture": 268415616,
+      "loadedBytes": 38156538,
+      "decoded": 389176280,
+      "evictions": 0,
+      "pending": 0,
+      "failures": 0,
+      "missing": 0,
+      "resources": 653
+    }
+  },
+  "webglDistance": {
+    "checks": [
+      {
+        "index": 342,
+        "angle": 0,
+        "peak": 0,
+        "channels": 0,
+        "visible": 11050,
+        "fullMs": 177.10000000009313,
+        "sliceMs": 3.1000000000931323
+      },
+      {
+        "index": 342,
+        "angle": 0.7853981633974483,
+        "peak": 1,
+        "channels": 150,
+        "visible": 10796,
+        "fullMs": 0.2999999998137355,
+        "sliceMs": 0.20000000018626451
+      },
+      {
+        "index": 342,
+        "angle": 2.261946710584651,
+        "peak": 1,
+        "channels": 415,
+        "visible": 10903,
+        "fullMs": 0,
+        "sliceMs": 0
+      },
+      {
+        "index": 468,
+        "angle": 0,
+        "peak": 0,
+        "channels": 0,
+        "visible": 13558,
+        "fullMs": 177,
+        "sliceMs": 0.7999999998137355
+      },
+      {
+        "index": 468,
+        "angle": 0.7853981633974483,
+        "peak": 1,
+        "channels": 160,
+        "visible": 13377,
+        "fullMs": 0.10000000009313226,
+        "sliceMs": 0.10000000009313226
+      },
+      {
+        "index": 468,
+        "angle": 2.261946710584651,
+        "peak": 2,
+        "channels": 426,
+        "visible": 13454,
+        "fullMs": 0,
+        "sliceMs": 0.09999999962747097
+      },
+      {
+        "index": 551,
+        "angle": 0,
+        "peak": 0,
+        "channels": 0,
+        "visible": 14958,
+        "fullMs": 156.6999999997206,
+        "sliceMs": 0.6000000000931323
+      },
+      {
+        "index": 551,
+        "angle": 0.7853981633974483,
+        "peak": 1,
+        "channels": 158,
+        "visible": 14634,
+        "fullMs": 0,
+        "sliceMs": 0.19999999972060323
+      },
+      {
+        "index": 551,
+        "angle": 2.261946710584651,
+        "peak": 1,
+        "channels": 635,
+        "visible": 14822,
+        "fullMs": 0,
+        "sliceMs": 0
+      },
+      {
+        "index": 682,
+        "angle": 0,
+        "peak": 0,
+        "channels": 0,
+        "visible": 17694,
+        "fullMs": 180.29999999981374,
+        "sliceMs": 1.099999999627471
+      },
+      {
+        "index": 682,
+        "angle": 0.7853981633974483,
+        "peak": 1,
+        "channels": 139,
+        "visible": 17510,
+        "fullMs": 0,
+        "sliceMs": 0.10000000009313226
+      },
+      {
+        "index": 682,
+        "angle": 2.261946710584651,
+        "peak": 1,
+        "channels": 547,
+        "visible": 17700,
+        "fullMs": 0,
+        "sliceMs": 0.09999999962747097
+      }
+    ],
+    "staged": [
+      3736778,
+      3730276,
+      1084418
+    ],
+    "remaining": 0,
+    "integrityFailures": 0
+  },
+  "serverSelfTest": {
+    "requested": "auto",
+    "active": "cpp",
+    "abi_version": 1,
+    "checkpoint": "cpp",
+    "scope": "map rectangle queries, native nine-cell walking, checkpoint graph construction",
+    "checkpoint_source_sha256": "88d50eb1c5450f22997580d721210dc14df7f670177a19cdbb1db1e2f9c608b4",
+    "checkpoint_binary_sha256": "0973e86f524b0a0ea2617475b8d1ee90816f1d4f6bd730fff4503ea65bf9cd59",
+    "checkpoint_startup_self_test": "passed",
+    "source_sha256": "a43df47fb9867ca8e53a7d5e8f1a2f6eaa2a44df12bc5d8a12d4264386b9c87e",
+    "binary_sha256": "bd2107455f3bc86e50f5a3abdbe4fec782ab625b4d2836552944d46374c06d4e",
+    "platform": "linux-aarch64",
+    "startup_self_test": "passed"
+  },
+  "initialBuild": "bb-battle-20261218at",
+  "initialBootMs": 4059.6
+}
