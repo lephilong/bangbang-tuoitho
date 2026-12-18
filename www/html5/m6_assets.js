@@ -517,12 +517,18 @@ export class M6Assets extends BattleAssets {
     }));
   }
 
+  // The interface only depends on the verified scene and its roster. Allow
+  // subclasses to overlap it with network reads for spells and sounds.
+  async prepareScenePresentation(scene, prepared) { return prepared; }
+
   async prepareScene(scene, accountId) {
     const begun = performance.now();
     // A release drops decoded images, buffers and GPU textures; the browser's
     // hash-versioned HTTP cache can still serve identical verified bytes.
     this.releaseScene(); this.sceneId = scene.sceneId; this.missing.clear();
+    const generation=this.sceneGeneration;
     const catalog = await this.loadCatalog();
+    if(generation!==this.sceneGeneration)throw new DOMException('Scene closed','AbortError');
     const selected = sceneDependencies(catalog, scene, accountId);
     if (!selected.supported) return {...selected, catalog};
     const maps=[selected.map.background,selected.map.sky].filter(Boolean);
@@ -531,6 +537,7 @@ export class M6Assets extends BattleAssets {
       const appearance = catalog.appearances[String(m81338VisualExternal(character,character.externalId))];
       return [appearance?.body, appearance?.engine, appearance?.cannon].filter(Boolean).map(part => this.loadPart(part));
     })]);
+    if(generation!==this.sceneGeneration)throw new DOMException('Scene closed','AbortError');
     for (const manifest of selected.manifests) {
       for (const missing of manifest.missing || []) {
         if (missing.logical) this.recordMissing(missing.logical, missing.reason);
@@ -542,10 +549,16 @@ export class M6Assets extends BattleAssets {
       if (catalog.assets?.[commonFx]) logicals.push(commonFx);
     }
     const ready=this.splitSceneEffects(selected,scene,accountId,logicals);
-    await Promise.all([this.loadLogicalResources(ready),this.stageEffectBytes()]);
+    const [,,prepared]=await Promise.all([
+      this.loadLogicalResources(ready),this.stageEffectBytes(),
+      this.prepareScenePresentation(scene,{supported:true,map:selected.map,catalog,sceneId:scene.sceneId})
+    ]);
+    if(generation!==this.sceneGeneration)throw new DOMException('Scene closed','AbortError');
     this.loadDurationMs = performance.now() - begun;
-    return {supported: true, map: selected.map, catalog, sceneId: scene.sceneId,
-      graphicsWarmUrls:[...this.images.keys()],
+    // Never warm HUD-only portrait atlases as world textures.
+    const world=[...this.images.keys()].filter(url=>!this.roboCssUrls?.has(url));
+    return {...prepared,
+      graphicsWarmUrls:[...new Set([...world,...(prepared.graphicsWarmUrls||[])])],
       message: 'Đã tải tài nguyên của bản đồ và đội hình; đang nhận snapshot trận.'};
   }
 

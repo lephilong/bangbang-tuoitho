@@ -64,6 +64,6 @@ export class BattleChat {
 // At the 600px minimum native height the minimap starts at389. Fit the
 // left roster above it, preserving the authored72px spacing on taller frames.
 export function battleRosterLayout(height,count){
-  const top=122,step=72,room=Math.max(72,height-211-top-8);
+  const top=136,step=72,room=Math.max(72,height-211-top-8);
   return {top,step,scale:Math.min(1,room/(Math.max(1,count)*step))};
 }

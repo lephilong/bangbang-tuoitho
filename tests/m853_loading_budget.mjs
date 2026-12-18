@@ -38,7 +38,16 @@ test('scene gate keeps the map, own and shared attacks, defers large opponent FX
     runtime:{skill:{7:manifest([opponent])}}}};
  s.binary=async a=>{downloads.push(a.url);return new ArrayBuffer(2);};
  s.loadImage=async a=>{requests.push(a.url);s.images.set(a.url,{});};
+ let fxStarted=false,fxDone=false,ran=false;
+ const stageBytes=s.stageEffectBytes.bind(s);
+ s.stageEffectBytes=async()=>{fxStarted=true;await stageBytes();fxDone=true};
+ s.prepareScenePresentation=async(scene,prepared)=>{
+   assert.ok(fxStarted&&!fxDone,'start HUD before other tanks finish downloading');
+   await new Promise(done=>setTimeout(done,5));
+   ran=true;return {...prepared,readyHud:true};
+ };
  const prepared=await s.prepareScene(scene,1);assert.equal(prepared.supported,true);
+ assert.ok(ran&&prepared.readyHud&&fxDone,'entry waits for both HUD and downloads');
  for(const name of [self,shared,map,tiny])assert.ok(requests.includes(name+'.png'),name);
  assert.ok(!requests.includes(opponent+'.png'));
  assert.ok(downloads.includes(opponent+'.png'),'opponent bytes should arrive before input starts');

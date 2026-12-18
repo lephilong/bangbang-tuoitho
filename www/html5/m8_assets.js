@@ -34,12 +34,19 @@ export class M8BattleAssets extends M7Assets {
     });
     this.outsidePrepareQueue=operation;return operation;
   }
+  async prepareScenePresentation(scene,prepared) {
+    const [hud,halo]=await Promise.all([
+      super.prepareScenePresentation(scene,prepared),
+      prepareM83BattleHalo(this,{...prepared},scene),
+    ]);
+    return {...hud,m83BattleHalo:halo.m83BattleHalo,
+      graphicsWarmUrls:[...(hud.graphicsWarmUrls||[]),...(halo.graphicsWarmUrls||[])]};
+  }
   async prepareOutsideScene(scene,accountId,progress) {
     const load={progress,seen:new Set(),done:new Set(),at:0};this.outsideLoad=load;
     progress({stage:'catalog',completed:null,total:null});
     try {
       const result=await super.prepareScene(scene,accountId);
-      await prepareM83BattleHalo(this,result,scene);
       if(this.outsideLoad===load)progress({stage:'interface',completed:load.done.size,total:load.seen.size});
       return result;
     } finally {if(this.outsideLoad===load)this.outsideLoad=null;}

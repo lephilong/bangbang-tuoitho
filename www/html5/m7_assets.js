@@ -303,11 +303,17 @@ export class M7Assets extends M6Assets {
 
   async prepareScene(scene, accountId) {
     this.roboActive = false;
-    const pack=isPKMap(scene.mapId)?this.loadHudPack():null;
+    if(isPKMap(scene.mapId))this.loadHudPack();
     const prepared = await super.prepareScene(scene, accountId);
-    if (!prepared.supported || !isPKMap(scene.mapId)) return prepared;
+    this.roboActive=!!prepared.roboHudCatalog;
+    return prepared;
+  }
+
+  async prepareScenePresentation(scene,prepared) {
+    if (!isPKMap(scene.mapId)) return prepared;
     const generation = this.sceneGeneration;
-    const [catalog, extensions] = await Promise.all([this.loadRoboCatalog(), this.loadRoboExtensions(),pack]);
+    const [catalog, extensions] = await Promise.all([this.loadRoboCatalog(), this.loadRoboExtensions(),this.loadHudPack()]);
+    if(generation!==this.sceneGeneration)throw new DOMException('Scene closed','AbortError');
     const maps = {...catalog.maps,...prepared.catalog.pkPresentation?.maps,...prepared.catalog.modePresentation?.maps,
       ...prepared.catalog.pvePresentation?.maps,...prepared.catalog.worldBossPresentation?.maps};
     const map = maps[String(scene.mapId)];
@@ -326,6 +332,7 @@ export class M7Assets extends M6Assets {
       worldBossIcons:catalog.m81330SupplementIcons,
       microHeads: (scene.characters || []).map(character =>
         prepared.catalog.tanks?.[String(character.tankId)]?.hudIcon).filter(Boolean)}, {pin: true});
+    if(generation!==this.sceneGeneration)throw new DOMException('Scene closed','AbortError');
     await this.loadRoboImages({banner: extensions.killBannerCatalog.bitmaps, nameResources,
       speedTrail: extensions.statusCatalog.speedTrail}, {pin: true});
     await this.prepareNativeHitSound(extensions.statusCatalog.nativeHitSound, generation);
@@ -347,7 +354,6 @@ export class M7Assets extends M6Assets {
       await this.loadRoboImages(pveBossCatalog.bossBar, {pin: true});
     }
     if (generation !== this.sceneGeneration) throw new Error('Giao diện thuộc trận trước đã đóng.');
-    this.roboActive = true;
     const graphicsWarmUrls = pveBossCatalog
       ? [...new Set([...(prepared.graphicsWarmUrls || []), ...pveBossCatalog.bossBar.assets.map(asset => asset.url)])]
       : prepared.graphicsWarmUrls;

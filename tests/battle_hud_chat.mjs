@@ -55,6 +55,6 @@ test('unsafe or wrong-channel payload is ignored and accepted rows are bounded',
   chat.append(Array.from({length:80},(_,i)=>({id:i+1,channel:'team',text:'<img onerror=bad>'})));assert.equal(chat.messages.length,50);assert.equal(chat.since,80);
 });
 for(const height of [600,768,800,1080])test(`all five native roster cards remain above minimap at height ${height}`,()=>{
-  const frame=battleRosterLayout(height,5);assert.ok(frame.top+5*frame.step*frame.scale<=height-211-8+.001);assert.ok(frame.scale>0&&frame.scale<=1);
+  const frame=battleRosterLayout(height,5);assert.ok(frame.top>=122+12,"portrait artwork must clear the chat buttons");assert.ok(frame.top+5*frame.step*frame.scale<=height-211-8+.001);assert.ok(frame.scale>0&&frame.scale<=1);
   if(height>=768)assert.equal(frame.scale,1);
 });

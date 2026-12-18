@@ -10,7 +10,7 @@ function aborted(store, generation) {
     throw new DOMException('Tài nguyên vòng sáng thuộc trận trước đã đóng.', 'AbortError');
 }
 
-/** Called after M7's asset preparation and awaited by the existing C552 gate. */
+/** Prepared alongside M7's HUD and awaited by the existing C552 gate. */
 export async function prepareM83BattleHalo(store, prepared, scene,
   {catalogUrl = './m83_battle_halo_catalog.json'} = {}) {
   if (!prepared?.supported) return prepared;
