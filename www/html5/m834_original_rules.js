@@ -80,11 +80,11 @@ const guides = new Map([
        'Khi đủ số phần, hệ thống mở thưởng và gửi quà qua Hòm thư. Nếu hết giờ khi chưa đủ phần, vẫn có lượt mở thưởng và có thể không có người trúng.'],
        missing:'Thiếu giá, số phần mỗi đợt, quà bảo đảm và tỷ lệ chọn người trúng.'}],
  [36, {facts:['Quỹ này trả 20 Xu Khóa ngày đầu, sau đó 10 Xu Khóa/ngày trong ngày 2 đến ngày 7.'],
-       missing:'Chưa có lịch mở, cấp tối thiểu và điều kiện nạp đã xác minh.'}],
+       missing:'Chưa có lịch mở, giá mua và điều kiện tham gia đã xác minh.'}],
  [42, {facts:['Giờ trao thưởng toàn máy chủ được gửi từ máy chủ trong trạng thái sự kiện.'],
        missing:'Chưa có giờ trao thưởng, điều kiện đủ lượt và bảng quà.'}],
  [135, {facts:['Nhiệm vụ đăng nhập của vòng quay tham chiếu vé 2600054. Vé này dẫn đến 12 ô của RouletteTemplate loại 14.',
-        'Các tỷ lệ dưới đây lấy từ trọng số cơ sở trong bảng. Ô đầu có thêm điều kiện lượt quay chưa được xác minh.'],
+        'Bảng dưới giữ nguyên trọng số nguồn. Ô đầu có thêm điều kiện lượt quay chưa được xác minh.'],
         missing:'Vé còn ghi hạn sử dụng cũ. Chưa xác minh giá vé, điều kiện mở vòng và cách áp dụng điều kiện lượt quay.'}],
 ]);
 export function sourceEventGuide(row){
@@ -112,3 +112,38 @@ export const luckyRoulettePreview=Object.freeze([
  {id:156,itemId:3900002,name:'Dung dịch tăng tỷ lệ No.2',quantity:1,weight:750000},
  {id:157,itemId:2003079,name:'Trứng Thủy Tinh',quantity:1,weight:500000},
 ]);
+
+// A source condition passing is not an announcement that the server supports
+// the event. Keep these checks separate from activityAvailability/routes.
+export function sourceEventChecklist(row,{phase,level,tanks,serverSeconds}={}){
+ if(!sourceEventGuide(row))return [];
+ const checks=[];
+ const add=(id,label,state)=>checks.push({id,label,state});
+ add('lobby','Về sảnh để tham gia',phase===undefined?'unknown':phase==='lobby'?'pass':'fail');
+ const minimum=sourceCompetition(row.nId)?.level||Number(row.nLevel)||1;
+ add('level',`Cấp nhân vật từ ${minimum}`,Number.isInteger(level)&&level>0?(level>=minimum?'pass':'fail'):'unknown');
+ const rule=sourceCompetition(row.nId,serverSeconds);
+ if(rule)add('schedule','Lịch thi đấu: '+rule.text+' (giờ Việt Nam)',
+  typeof rule.inWindow==='boolean'?(rule.inWindow?'pass':'fail'):'unknown');
+ if(row.nType===28){
+  const owned=permanentTankCount(tanks);
+  add('tanks',`Có ít nhất 5 tank vĩnh viễn${owned===null?'':` · Hiện có ${owned}`}`,
+   owned===null?'unknown':owned>=5?'pass':'fail');
+  add('team-selection','Đồng đội chọn tank khác nhau','unknown');
+ }
+ if(row.nType===32)add('weekly-tanks','Danh sách 8 tank được chọn trong tuần','unknown');
+ if(row.nType===7)add('returning-player','Đủ thời gian vắng mặt để nhận quà quay lại','unknown');
+ if(row.nType===135){
+  const start=Date.parse('2025-01-01T00:00:00+07:00')/1000;
+  const end=Date.parse('2030-12-31T23:59:59+07:00')/1000;
+  const clock=Number.isFinite(serverSeconds);
+  add('login-period','Kỳ nhiệm vụ đăng nhập: 01/01/2025–31/12/2030',
+   clock?(serverSeconds>=start&&serverSeconds<=end?'pass':'fail'):'unknown');
+  add('ticket-validity','Vé quay có hạn cũ 24/10/2016; chưa có hạn thay thế được xác minh','unknown');
+ }
+ add('server-rules','Luật xử lý và phần thưởng trên máy chủ đã đủ dữ liệu','unknown');
+ return checks;
+}
+
+export const financeFundPreview=Object.freeze(Array.from({length:7},(_,index)=>
+ Object.freeze({day:index+1,gift:index===0?20:10})));

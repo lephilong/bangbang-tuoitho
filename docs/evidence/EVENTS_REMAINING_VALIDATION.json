@@ -1,0 +1,30 @@
+{
+  "build": "bb-event-audit-20261219e",
+  "localJavaScript": {"passed": 260, "failed": 0},
+  "activityCases": {"passed": 11, "failed": 0},
+  "stagingBrowser": {
+    "freshIsolatedAccount": true,
+    "guidesOpened": 7,
+    "filters": {"all": 23, "available": 6, "locked": 17},
+    "lockedActionsStayDisabled": true,
+    "financeRewardDays": 7,
+    "viewportWidths": [1280, 390],
+    "escapeRestoresFocus": true,
+    "pageErrors": []
+  },
+  "deployment": {
+    "frontendOnly": true,
+    "serverRestarted": false,
+    "originHttpVerifiedFiles": 3,
+    "healthy": true
+  },
+  "publicWebsite": {
+    "matchedFiles": ["index.html", "m834_activities.js", "m834_original_rules.js"],
+    "loginVisible": true,
+    "pageErrors": []
+  },
+  "limitations": [
+    "No previously locked event was enabled for gameplay or rewards.",
+    "Client template evidence does not provide the missing event server implementation."
+  ]
+}

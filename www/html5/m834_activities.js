@@ -2,7 +2,7 @@ import {M831Events} from './m831_events.js';
 import {GIFTS_NATIVE_CATALOG as C} from './m834_gifts_catalog.js';
 import {nativeServerSeconds} from './m84_character.js';
 import {WORLD_BOSS_REWARDS} from './m81330_worldboss_ui.js';
-import {sourceCompetition,sourceCompetitionPrizes,sourceEventGuide,permanentTankCount,luckyRoulettePreview} from './m834_original_rules.js';
+import {sourceCompetition,sourceCompetitionPrizes,sourceEventGuide,sourceEventChecklist,luckyRoulettePreview,financeFundPreview} from './m834_original_rules.js';
 
 const unpublishedRules={
  351:'Đã tìm được bảng 12 ô thưởng tham khảo. Xem luật để kiểm tra điều kiện còn thiếu.',
@@ -18,6 +18,10 @@ const DESCRIPTIONS={1:'Cùng đồng đội tham gia giải đấu theo lịch s
 const el=(tag,text,cls)=>Object.assign(document.createElement(tag),{className:cls||'',...(text==null?{}:{textContent:String(text)})});
 
 const alwaysOpen={309:'mystery',990040:'bonfire',350:'wheel',99124:'growth'};
+export function activityImplemented(row){return row.nId===39||row.nId===8||Object.hasOwn(alwaysOpen,row.nId);}
+export function filterActivities(rows,filter){
+ return rows.filter(row=>filter==='available'?activityImplemented(row):filter==='locked'?!activityImplemented(row):true);
+}
 const vnHour=seconds=>Math.floor(seconds/3600+7)%24;
 export function activityAvailability(row,{phase='lobby',level=1,hour=null}={}){
  if(phase!=='lobby')return {route:null,message:'Về sảnh để tham gia sự kiện.'};
@@ -51,47 +55,80 @@ function activityTime(row){
 export class M834Activities extends M831Events{
  constructor(options){super({...options,mode:'activities',nativeComponent:'ActivityCenterFrame',nativeCatalog:C,stageSize:{width:1000,height:600},apiBase:'/api/netzone-gifts/',storagePrefix:'bb-m834-activities:'});this.onNavigate=options.onNavigate||(()=>{});}
  initExtra(){Object.assign(this.surface.style,{inset:'auto',left:'94px',top:'44px',width:'812px',height:'512px'});this.root.classList.add('m834-activities');this.root.setAttribute('aria-label','Trung tâm sự kiện');this.list=this.q('lstAct');this.list._native.flowLayout='rows';this.list.classList.add('m834-activity-list');for(const id of ['cbSelected','_ActivityCenterFrame_Text3','lblTimeCount'])this.hide(id);this.selectedActivity=C.activities[0];Object.assign(this.statusLine.style,{left:'280px',top:'485px',width:'475px',height:'22px'});this.q('btnClose').dataset.testid='activity-close';this.q('btnGoTo').dataset.testid='activity-go';this.activityTimer=setInterval(()=>this.refresh(),1000);
-  this.rulesButton=this.button('Xem luật',()=>this.showSourceGuide(),'activity-source-guide');
+  this.rulesButton=this.button('Luật & điều kiện',()=>this.showSourceGuide(),'activity-source-guide');
   Object.assign(this.rulesButton.style,{position:'absolute',left:'593px',top:'451px',width:'134px',height:'32px'});
   this.rulesButton.hidden=true;
   this.root.append(this.rulesButton);
+  this.eventFilter=el('select');this.eventFilter.dataset.testid='activity-filter';
+  this.eventFilter.setAttribute('aria-label','Lọc sự kiện');
+  Object.assign(this.eventFilter.style,{position:'absolute',left:'47px',top:'53px',width:'204px',height:'25px',font:'13px Arial'});
+  for(const [value,label] of [['all','Tất cả sự kiện'],['available','Sự kiện có sẵn'],['locked','Sự kiện chưa mở']]){
+   const option=el('option',`${label} (${filterActivities(C.activities,value).length})`);option.value=value;this.eventFilter.append(option);
+  }
+  this.eventFilter.onchange=()=>{
+   const rows=filterActivities(C.activities,this.eventFilter.value);
+   if(!rows.includes(this.selectedActivity))this.selectedActivity=rows[0];
+   this.list.scrollTop=0;this.render();
+  };
+  this.root.append(this.eventFilter);
  }
  showSourceGuide(){
   const row=this.selectedActivity,guide=sourceEventGuide(row);
   if(!guide||!this.data)return;
   const panel=this.dialog(NAMES[row.nType]||row.szName);
   panel.dataset.testid='activity-guide-dialog';
+  panel.append(el('p','Chưa mở để chơi hoặc nhận thưởng. Các điều kiện và bảng quà bên dưới đang được đối chiếu.','m831-total'));
   panel.append(el('h3','Luật sự kiện'));
   const list=el('ul');
   for(const fact of guide.facts)list.append(el('li',fact));
   panel.append(list);
-  if(guide.permanentTanks){
-   const tanks=permanentTankCount(this.client.state?.meta?.tanks);
-   const owned=tanks===null?'Đang đồng bộ kho tank':`Kho của bạn có ${tanks} tank vĩnh viễn`;
-   panel.append(el('p',`Cần ít nhất ${guide.permanentTanks} tank vĩnh viễn. ${owned}.`,'m831-total'));
-  }
+  panel.append(el('h3','Điều kiện tham gia'));
+  const checks=el('ul');checks.dataset.testid='activity-conditions';panel.append(checks);
+  this.updateGuideConditions();
   if(row.nId===351){
    panel.append(el('h3','Bảng 12 ô tham khảo'));
    const total=luckyRoulettePreview.reduce((sum,item)=>sum+item.weight,0);
    const table=el('table'),head=el('tr');
-   for(const title of ['Vật phẩm','Số lượng','Tỷ lệ cơ sở'])head.append(el('th',title));
+   for(const title of ['Vật phẩm','Số lượng','Trọng số bảng'])head.append(el('th',title));
    table.append(head);
    for(const item of luckyRoulettePreview){
     const tr=el('tr');
     tr.append(el('td',item.name+(item.requiredUses?' *':'')),el('td',item.quantity),
-     el('td',(item.weight/total*100).toLocaleString('vi-VN',{maximumFractionDigits:3})+'%'));
+     el('td',item.weight.toLocaleString('vi-VN')+' / '+total.toLocaleString('vi-VN')));
     table.append(tr);
    }
-   panel.append(table,el('p','* Ô Thủy Tinh có trường yêu cầu 10 lượt. Cách áp dụng cần được xác minh.'));
+   panel.append(table,el('p','* Ô Thủy Tinh có trường yêu cầu 10 lượt. Chưa thể suy ra tỷ lệ trúng thực tế khi chưa xác minh cách áp dụng điều kiện này.'),
+    el('p','Nhiệm vụ đăng nhập trong bảng nguồn: 1 vé/ngày, cấp 1–99. Chức năng nhận vé và quay chưa mở vì hạn vé và luật quay còn thiếu dữ liệu.'));
   }
-  panel.append(el('p',guide.missing));
+  if(row.nType===36){
+   panel.append(el('h3','Quà theo ngày đã đối chiếu'));
+   const table=el('table'),head=el('tr');head.append(el('th','Ngày'),el('th','Xu Khóa'));table.append(head);
+   for(const reward of financeFundPreview){const tr=el('tr');tr.append(el('td',reward.day),el('td',reward.gift));table.append(tr);}
+   panel.append(table,el('p','Tổng 7 ngày: 80 Xu Khóa. Đây là bảng quà tham khảo; chưa thể mua quỹ hoặc nhận quà.'));
+  }
+  panel.append(el('h3','Phần chưa xác minh'),el('p',guide.missing));
+  panel.append(el('p','Sự kiện chưa mở để chơi hoặc nhận thưởng. Đủ cấp hay đúng khung giờ vẫn cần máy chủ hỗ trợ đầy đủ luật.'));
+ }
+ updateGuideConditions(){
+  const list=this.modalPanel?.querySelector('[data-testid="activity-conditions"]');
+  if(!list)return;
+  const state=this.client.state;
+  const checks=sourceEventChecklist(this.selectedActivity,{phase:state?.play?.phase,level:state?.meta?.character?.level,
+   tanks:state?.meta?.tanks,serverSeconds:nativeServerSeconds(this)});
+  const signature=JSON.stringify(checks);
+  if(list.dataset.conditions===signature)return;
+  list.dataset.conditions=signature;
+  list.replaceChildren(...checks.map(check=>{
+   const label={pass:'Đạt',fail:'Chưa đạt',unknown:'Chưa xác minh'}[check.state];
+   const item=el('li',label+' · '+check.label);item.dataset.condition=check.id;item.dataset.state=check.state;return item;
+  }));
  }
  closeModal(){
   const sourceGuide=this.modalPanel?.dataset.testid==='activity-guide-dialog';
   super.closeModal();
   if(sourceGuide&&this.rulesButton?.isConnected)this.rulesButton.focus({preventScroll:true});
  }
- render(){if(!this.data)return;const scroll=this.list.scrollTop;this.list.replaceChildren();for(const activity of C.activities){const row=this.native.component('ActivityCenterItemFrame');row.dataset.activity=activity.nId;const name=NAMES[activity.nType]||activity.szName;this.t('lblActName',name,row);const label=this.q('lblActName',row);Object.assign(label._native.description.properties,{width:162,height:30});Object.assign(label.style,{fontSize:name.length>14?'14px':'19px',whiteSpace:'nowrap',textOverflow:'ellipsis',overflow:'hidden',textAlign:'center'});this.hide('lblTime',row);this.hide('imgState',row);const button=this.q('chighlightbutton1',row);button.setAttribute('aria-label',name);button.setAttribute('aria-pressed',String(activity===this.selectedActivity));if(activity===this.selectedActivity)this.native.applyState(row,'SELECTED',false);const select=()=>{
+ render(){if(!this.data)return;const scroll=this.list.scrollTop;this.list.replaceChildren();for(const activity of filterActivities(C.activities,this.eventFilter.value)){const row=this.native.component('ActivityCenterItemFrame');row.dataset.activity=activity.nId;const name=NAMES[activity.nType]||activity.szName;this.t('lblActName',name,row);const label=this.q('lblActName',row);Object.assign(label._native.description.properties,{width:162,height:30});Object.assign(label.style,{fontSize:name.length>14?'14px':'19px',whiteSpace:'nowrap',textOverflow:'ellipsis',overflow:'hidden',textAlign:'center'});this.hide('lblTime',row);this.hide('imgState',row);const button=this.q('chighlightbutton1',row);button.setAttribute('aria-label',name);button.setAttribute('aria-pressed',String(activity===this.selectedActivity));if(activity===this.selectedActivity)this.native.applyState(row,'SELECTED',false);const select=()=>{
    this.selectedActivity=activity;
    this.render();
    this.list.querySelector(`[data-activity="${activity.nId}"] [data-native-id="chighlightbutton1"]`)?.focus({preventScroll:true});
@@ -151,6 +188,7 @@ export class M834Activities extends M831Events{
   this.native.layout();this.refresh();
  }
  refresh(){
+  this.updateGuideConditions();
   const row=this.selectedActivity;
   if(!row)return;
   const state=this.client.state,seconds=nativeServerSeconds(this);

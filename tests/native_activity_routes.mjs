@@ -1,6 +1,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {activityAvailability,activityRoute} from '../www/html5/m834_activities.js';
+import {filterActivities} from '../www/html5/m834_activities.js';
+import {sourceEventChecklist,financeFundPreview} from '../www/html5/m834_original_rules.js';
+import {GIFTS_NATIVE_CATALOG} from '../www/html5/m834_gifts_catalog.js';
 
 test('activity center opens only implemented destinations and preserves closed events',()=>{
  for(const [id,route]of [[309,'mystery'],[350,'wheel'],[99124,'growth'],[990040,'bonfire'],[8,'worldboss']])assert.equal(activityRoute({nId:id,nLevel:1},{level:36,hour:15}),route);
@@ -71,4 +74,51 @@ test('roulette preview retains the conditional prize and full base weight table'
  assert.deepEqual(luckyRoulettePreview.filter(row=>row.requiredUses).map(row=>[row.id,row.requiredUses]),[[146,10]]);
  assert.equal(luckyRoulettePreview.find(row=>row.id===155).weight,3000);
  assert.equal(luckyRoulettePreview.find(row=>row.id===148).quantity,2);
+});
+
+test('event filters partition the real catalog without advertising locked events as playable',()=>{
+ const all=GIFTS_NATIVE_CATALOG.activities;
+ const available=filterActivities(all,'available'),locked=filterActivities(all,'locked');
+ assert.equal(all.length,23);assert.equal(available.length,6);assert.equal(locked.length,17);
+ assert.deepEqual(filterActivities(all,'all'),all);
+ assert.equal(new Set([...available,...locked].map(row=>row.nId)).size,all.length);
+ for(const row of locked){
+  assert.ok(sourceEventChecklist(row).length);
+  assert.equal(activityRoute(row,{phase:'lobby',level:99,hour:20}),null);
+ }
+ assert.ok(available.some(row=>row.nId===39));
+ assert.equal(activityRoute(available.find(row=>row.nId===39),{level:99,hour:23}),null);
+});
+
+test('source condition checks reflect real collection, level and time without opening unsupported matches',()=>{
+ const row=GIFTS_NATIVE_CATALOG.activities.find(row=>row.nId===401);
+ const tanks=[1,2,3,4,5].map(tankId=>({tankId,containerType:0}));
+ const context={phase:'lobby',level:8,tanks,serverSeconds:Date.parse('2026-12-15T17:00:00+07:00')/1000};
+ const byId=opts=>Object.fromEntries(sourceEventChecklist(row,opts).map(check=>[check.id,check.state]));
+ assert.deepEqual(byId(context),{lobby:'pass',level:'pass',schedule:'pass',tanks:'pass','team-selection':'unknown','server-rules':'unknown'});
+ assert.equal(byId({...context,level:7}).level,'fail');
+ assert.equal(byId({...context,phase:'scene'}).lobby,'fail');
+ assert.equal(byId({...context,serverSeconds:context.serverSeconds+3600}).schedule,'fail');
+ assert.equal(byId({...context,serverSeconds:null}).schedule,'unknown');
+ assert.equal(byId({...context,tanks:[...tanks.slice(0,4),tanks[0],{tankId:8,containerType:1}]}).tanks,'fail');
+ assert.equal(byId({}).tanks,'unknown');assert.equal(byId({}).level,'unknown');
+ assert.equal(activityRoute(row,{level:99,hour:17}),null);
+});
+
+test('login quest dates are independent from unresolved ticket expiry and actual claim availability',()=>{
+ const row=GIFTS_NATIVE_CATALOG.activities.find(row=>row.nId===351);
+ const state=iso=>sourceEventChecklist(row,{phase:'lobby',level:36,serverSeconds:Date.parse(iso)/1000});
+ for(const [iso,expected] of [['2024-12-31T23:59:59+07:00','fail'],['2025-01-01T00:00:00+07:00','pass'],['2030-12-31T23:59:59+07:00','pass'],['2031-01-01T00:00:00+07:00','fail']]){
+  const checks=state(iso);assert.equal(checks.find(r=>r.id==='login-period').state,expected);
+  assert.equal(checks.find(r=>r.id==='ticket-validity').state,'unknown');
+ }
+ assert.equal(sourceEventChecklist(row).find(r=>r.id==='login-period').state,'unknown');
+ assert.deepEqual(sourceEventChecklist({nId:1,nType:999}),[]);
+});
+
+test('finance preview preserves all seven reward days without borrowing the separate growth fund',()=>{
+ assert.equal(financeFundPreview.length,7);
+ assert.equal(financeFundPreview.reduce((sum,row)=>sum+row.gift,0),80);
+ assert.equal(financeFundPreview.at(-1).day,7);
+ assert.ok(Object.isFrozen(financeFundPreview)&&financeFundPreview.every(Object.isFrozen));
 });
