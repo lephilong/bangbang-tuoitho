@@ -1,0 +1,12 @@
+{
+  "campaignId": "finance-source-test-v1",
+  "purchaseStart": "2026-12-18T00:00:00+07:00",
+  "purchaseEnd": "2027-01-18T00:00:00+07:00",
+  "rewardEnd": "2027-01-25T00:00:00+07:00",
+  "price": 100,
+  "minimumLevel": 16,
+  "payment": "cash",
+  "dailyGift": [20, 10, 10, 10, 10, 10, 10],
+  "source": "MathScriptTemplate 93 PRICE2/MINLV; FundTemplate type 1; FundUtil.getDay/isHaveReward",
+  "localRules": "Kỳ thử nghiệm của máy chủ: trả 100 Xu Vàng, nhận tổng cộng 80 Xu Khóa trong 7 ngày lịch từ ngày mua. Lịch mở và loại tiền là cấu hình riêng, chưa xác minh với máy chủ gốc. Mỗi nhân vật mua một lần trong kỳ; quà ngày đã đến hạn được nhận bù trước khi hết hạn nhận thưởng."
+}

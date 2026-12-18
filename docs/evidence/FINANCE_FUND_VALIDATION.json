@@ -1,0 +1,48 @@
+{
+  "build": "bb-finance-20261219g",
+  "pythonSuite": {"run": 154, "failed": 0, "skipped": 1, "skipReason": "Local native combat fixture unavailable"},
+  "financeTargeted": {"run": 7, "failed": 0, "sourceAlignmentCaseAddedAfterFullSuite": true},
+  "javascriptSuite": {"run": 262, "failed": 0},
+  "stagingBrowser": {
+    "freshIsolatedAccount": true,
+    "realPurchase": true,
+    "realDailyReward": true,
+    "debitCash": 100,
+    "creditGift": 20,
+    "idempotentBuyAndClaim": true,
+    "reloadPreserved": true,
+    "authenticatedEndpoints": true,
+    "priceInjectionRejected": true,
+    "localRulesVisible": true,
+    "narrowViewport": true,
+    "pageErrors": []
+  },
+  "deployment": {
+    "baselineFilesVerified": 7,
+    "deployedFilesVerified": 7,
+    "nativeConnectionsBeforeDeploy": 0,
+    "databaseBackedUp": true,
+    "serverRestarted": true,
+    "healthy": true
+  },
+  "publicWebsite": {
+    "matchedFiles": ["index.html", "m834_activities.js", "m835_finance.js", "m8_ui.js"],
+    "freshIsolatedAccount": true,
+    "realPurchase": true,
+    "realDailyReward": true,
+    "debitCash": 100,
+    "creditGift": 20,
+    "idempotentBuyAndClaim": true,
+    "reloadPreserved": true,
+    "authenticatedEndpoints": true,
+    "priceInjectionRejected": true,
+    "localRulesVisible": true,
+    "narrowViewport": true,
+    "pageErrors": []
+  },
+  "limitations": [
+    "Finance campaign dates and payment currency are explicitly local test policy.",
+    "The other sixteen locked catalog entries are not enabled.",
+    "No claim of complete parity with the original commercial event server is made."
+  ]
+}

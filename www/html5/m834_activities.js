@@ -9,7 +9,7 @@ const unpublishedRules={
  99007:'Chưa có ngưỡng vắng mặt và gói quà được xác nhận.',
  99016:'Chưa có cấu hình từng đợt phát quà và phần thưởng.',
  99035:'Đã xác minh giá và mã gói quà trong bảng công thức. Còn thiếu cấu hình kỳ mua chung.',
- 99036:'Đã xác minh giá quỹ, cấp 16 và quà 7 ngày. Còn thiếu cấu hình kỳ mở và loại tiền thanh toán.',
+ 99036:'Đã mở kỳ thử nghiệm: mua quỹ, nhận quà 7 ngày. Lịch và Xu Vàng thanh toán là cấu hình riêng; xem rõ thể lệ trước khi mua.',
  99042:'Chưa có mốc thời gian online và bảng quà tương ứng.',
 };
 
@@ -17,7 +17,7 @@ const NAMES={1:'Đấu đội',2:'Siêu giải đấu',3:'Giải đấu vui vẻ
 const DESCRIPTIONS={1:'Cùng đồng đội tham gia giải đấu theo lịch sự kiện.',2:'Giải đấu theo lịch mở của máy chủ.',3:'Tham gia các trận đấu sự kiện để nhận vật phẩm.',4:'Trận đấu sự kiện với phần thưởng vật liệu và ngọc.',5:'Đối đầu Kẻ Hủy Diệt theo lịch sự kiện.',14:'Tham gia xếp hạng từ 09:00 đến 22:00 hằng ngày.',28:'Chế độ Hỏa lực theo lịch sự kiện.',32:'Chế độ Bóng lửa theo lịch sự kiện.',107:'Hàng hóa chung toàn máy chủ. Số lượng và kỳ làm mới được cập nhật trực tiếp.',137:'Dùng Vé Vòng Quay để quay thưởng; đổi Vé VP lấy trứng Tank.',135:'Vòng quay sự kiện riêng, mở theo lịch máy chủ.',7:'Quà tri ân dành cho người chơi quay trở lại.',16:'Phần thưởng online trong khung giờ cao điểm.',35:'Mua chung vật phẩm trong thời gian sự kiện.',36:'Gói đầu tư và quà theo mốc sự kiện.',42:'Phần thưởng trao theo giờ máy chủ.',124:'Quà theo cấp nhân vật, Tank và trợ thủ.',40:'Cùng tiếp lửa để mở các mốc thưởng toàn máy chủ.'};
 const el=(tag,text,cls)=>Object.assign(document.createElement(tag),{className:cls||'',...(text==null?{}:{textContent:String(text)})});
 
-const alwaysOpen={309:'mystery',990040:'bonfire',350:'wheel',99124:'growth'};
+const alwaysOpen={309:'mystery',990040:'bonfire',350:'wheel',99124:'growth',99036:'finance'};
 export function activityImplemented(row){return row.nId===39||row.nId===8||Object.hasOwn(alwaysOpen,row.nId);}
 export function filterActivities(rows,filter){
  return rows.filter(row=>filter==='available'?activityImplemented(row):filter==='locked'?!activityImplemented(row):true);
@@ -27,7 +27,7 @@ export function activityAvailability(row,{phase='lobby',level=1,hour=null}={}){
  if(phase!=='lobby')return {route:null,message:'Về sảnh để tham gia sự kiện.'};
  const route=row.nId===39?'ranked':row.nId===8?'worldboss':alwaysOpen[row.nId];
  if(!route)return {route:null,message:'Sự kiện này chưa mở trên máy chủ.'};
- const minLevel=Number(row.nLevel||1);
+ const minLevel=sourceEventMinimumLevel(row);
  if(level<minLevel)return {route:null,message:`Cần đạt cấp ${minLevel} để tham gia.`};
  if(route==='ranked'){
   if(hour===null)return {route:null,message:'Đang đồng bộ giờ máy chủ…'};
@@ -39,6 +39,7 @@ export function activityRoute(row,context){
  return activityAvailability(row,context).route;
 }
 function activityTime(row){
+ if(row.nId===99036)return 'Kỳ thử nghiệm · xem lịch và hạn nhận trong Quỹ';
  const source=sourceCompetition(row.nId);
  if(source)return source.text+' (giờ Việt Nam)';
  if(unpublishedRules[row.nId])return 'Chưa có lịch mở được xác nhận';
@@ -77,7 +78,7 @@ export class M834Activities extends M831Events{
   if(!guide||!this.data)return;
   const panel=this.dialog(NAMES[row.nType]||row.szName);
   panel.dataset.testid='activity-guide-dialog';
-  panel.append(el('p','Chưa mở để chơi hoặc nhận thưởng. Các điều kiện và bảng quà bên dưới đang được đối chiếu.','m831-total'));
+  panel.append(el('p',row.nId===99036?'Đã mở Quỹ thử nghiệm. Giá, cấp và quà theo nguồn; kỳ mở và loại tiền thanh toán là cấu hình riêng của máy chủ.':'Chưa mở để chơi hoặc nhận thưởng. Các điều kiện và bảng quà bên dưới đang được đối chiếu.','m831-total'));
   panel.append(el('h3','Luật sự kiện'));
   const list=el('ul');
   for(const fact of guide.facts)list.append(el('li',fact));
@@ -104,10 +105,10 @@ export class M834Activities extends M831Events{
    panel.append(el('h3','Quà theo ngày đã đối chiếu'));
    const table=el('table'),head=el('tr');head.append(el('th','Ngày'),el('th','Xu Khóa'));table.append(head);
    for(const reward of financeFundPreview){const tr=el('tr');tr.append(el('td',reward.day),el('td',reward.gift));table.append(tr);}
-   panel.append(table,el('p','Tổng 7 ngày: 80 Xu Khóa. Đây là bảng quà tham khảo; chưa thể mua quỹ hoặc nhận quà.'));
+   panel.append(table,el('p','Tổng 7 ngày: 80 Xu Khóa. Bấm Đi đến sự kiện để xem kỳ thử nghiệm, mua quỹ và nhận quà thật.'));
   }
   panel.append(el('h3','Phần chưa xác minh'),el('p',guide.missing));
-  panel.append(el('p','Sự kiện chưa mở để chơi hoặc nhận thưởng. Đủ cấp hay đúng khung giờ vẫn cần máy chủ hỗ trợ đầy đủ luật.'));
+  if(row.nId!==99036)panel.append(el('p','Sự kiện chưa mở để chơi hoặc nhận thưởng. Đủ cấp hay đúng khung giờ vẫn cần máy chủ hỗ trợ đầy đủ luật.'));
  }
  updateGuideConditions(){
   const list=this.modalPanel?.querySelector('[data-testid="activity-conditions"]');

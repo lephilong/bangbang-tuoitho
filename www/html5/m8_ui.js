@@ -246,6 +246,9 @@ export class M8UI {
             if(route==='worldboss')return this.navigate('worldboss');
             this.eventsTab=route;return this.navigate('events',true);
           }});
+        }else if(this.eventsTab==='finance'){
+          const {M835Finance}=await import('./m835_finance.js');if(this.screenToken!==token)return;
+          this.controller=new M835Finance({host:this.content,client:this.client,assets:this.assets,onClose:()=>this.navigate('lobby'),onStageSize:size=>{this.dialogStage=size;this.resize();}});
         }else if(this.eventsTab==='giftcode'){
           const {M834Gifts}=await import('./m834_gifts.js');if(this.screenToken!==token)return;
           this.controller=new M834Gifts({host:this.content,client:this.client,assets:this.assets,onClose:()=>this.navigate('lobby'),onStageSize:size=>{this.dialogStage=size;this.resize();},onMailbox:()=>this.navigate('mailbox')});

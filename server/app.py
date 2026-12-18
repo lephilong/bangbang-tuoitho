@@ -264,6 +264,12 @@ class Handler(SimpleHTTPRequestHandler):
                                                            recipient_id=int(recipient) if recipient else None))
             except ValueError as exc:
                 return self._json(400, {'success': False, 'message': str(exc)})
+        if path == '/api/finance-fund/status':
+            session=STORE.session_from_cookie(self._cookie())
+            if not session:return self._json(401,dict(success=False,message='Chưa đăng nhập.'))
+            import finance_fund
+            try:return self._json(200,finance_fund.status(session['username']))
+            except ValueError as exc:return self._json(400,dict(success=False,message=str(exc)))
         if path == '/api/netzone-gifts/status':
             session=STORE.session_from_cookie(self._cookie())
             if not session:return self._json(401,dict(success=False,message='Chưa đăng nhập.'))
@@ -475,6 +481,12 @@ class Handler(SimpleHTTPRequestHandler):
                 return self._json(200, netzone_meta.perform(session['username'], self._read_json()))
             except ValueError as exc:
                 return self._json(400, {'success': False, 'code': getattr(exc, 'code', 'event_invalid'), 'message': str(exc)})
+        if path == '/api/finance-fund/action':
+            session=STORE.session_from_cookie(self._cookie())
+            if not session:return self._json(401,dict(success=False,message='Chưa đăng nhập.'))
+            import finance_fund
+            try:return self._json(200,finance_fund.perform(session['username'],self._read_json()))
+            except ValueError as exc:return self._json(400,dict(success=False,code=getattr(exc,'code','fund_invalid'),message=str(exc)))
         if path == '/api/netzone-events/action':
             session = STORE.session_from_cookie(self._cookie())
             if not session:
@@ -705,6 +717,8 @@ def main() -> None:
     events_welfare.initialize()
     import netzone_events
     netzone_events.initialize()
+    import finance_fund
+    finance_fund.initialize()
     import netzone_meta
     netzone_meta.initialize()
     import netzone_quests

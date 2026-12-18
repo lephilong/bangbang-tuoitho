@@ -1,14 +1,14 @@
 # Sự kiện còn khóa: kết quả đối chiếu và dữ liệu còn thiếu
 
-Bản cập nhật `bb-event-math-20261219f` bổ sung kiểm tra điều kiện và cách tra cứu
-trong Trung tâm sự kiện. **Không có sự kiện khóa nào được mở chơi trong bản này.**
-Danh mục hiện có 23 mục: 6 mục đã có chức năng và 17 mục chưa có đủ luật máy chủ.
+Bản cập nhật `bb-finance-20261219g` mở **Quỹ đầu tư thử nghiệm chơi thật**, có mua,
+trừ tiền và nhận quà theo ngày; xem [luật và hướng dẫn](FINANCE_FUND.md).
+Danh mục hiện có 23 mục: 7 mục đã có chức năng và 16 mục chưa có đủ luật máy chủ.
 Không được dùng trạng thái “đạt điều kiện” của client để tự mở phòng, thu tiền,
 trừ vé hoặc phát thưởng.
 
 ## Thay đổi có thể kiểm tra trên web
 
-- Bộ lọc Tất cả / Sự kiện có sẵn / Sự kiện chưa mở, số lượng 23 / 6 / 17.
+- Bộ lọc Tất cả / Sự kiện có sẵn / Sự kiện chưa mở, số lượng 23 / 7 / 16.
 - Luật & điều kiện hiển thị cấp nhân vật, trạng thái sảnh, lịch giờ Việt Nam và
   số tank vĩnh viễn đang sở hữu. Tank thuê và bản trùng không đủ điều kiện 5 tank.
 - Điều kiện cập nhật khi thông tin tài khoản hoặc giờ máy chủ thay đổi; thiếu
@@ -54,7 +54,7 @@ Bộ dữ liệu đang có là snapshot mẫu của dự án đang sử dụng, 
 mại Bang Bang hoặc máy chủ Netzone hiện tại. Mã client mô tả giao thức và cách
 trình bày, không cung cấp toàn bộ cách tính thưởng của máy chủ.
 
-## Danh sách đầy đủ 17 mục chưa mở
+## Danh sách đầy đủ 16 mục chưa mở
 
 | ID hoạt động | Sự kiện | Đã tìm được | Còn thiếu để chơi và nhận thưởng đúng luật |
 | --- | --- | --- | --- |
@@ -68,11 +68,10 @@ trình bày, không cung cấp toàn bộ cách tính thưởng của máy chủ
 | 99007 | Người chơi quay lại | Stage loại 8, nhiệm vụ đăng nhập nhóm 70 và thắng nhóm 71 | Ngưỡng vắng mặt, các dòng Stage loại 8 và Quest nhóm 70/71 trong cấu hình phát thưởng |
 | 99016 | Online cao điểm | Thông báo bắt đầu và từng đợt từ máy chủ | Chu kỳ szParam1, lịch và phần thưởng từng đợt |
 | 99035 | Mua chung | RuleDescription 11; giới hạn mô tả 20 phần/ngày; MathScript 502 giá 100; 503 gói bảo đảm 3206016; 501 bốn hộp 3206019–3206022 | Loại tiền, tổng phần và limit từ szParam1/2, cách chọn hộp bảo đảm và người trúng |
-| 99036 | Quỹ đầu tư | Fund loại 1, bảy ngày 20/10/10/10/10/10/10; MathScript 93 PRICE2=100/MINLV=16; FundUtil tính theo ngày lịch và cho xem quà ngày trước chưa nhận | Loại tiền, kỳ mở và trạng thái mua/nhận ngày do máy chủ xác nhận |
 | 99042 | Thưởng giờ toàn máy chủ | NotifyGlobalTimeAwardInfo.m_awardTime | Giờ phát, điều kiện được nhận và bảng thưởng |
 
 Các dòng có nhiều ID là nhiều phiên lịch của cùng loại hoạt động, tổng cộng
-đúng 17 mục. Không dùng phần thưởng hiển thị trên nút/szDropItems làm định lượng
+đúng 16 mục. Không dùng phần thưởng hiển thị trên nút/szDropItems làm định lượng
 phần thưởng để cấp cho nhân vật.
 
 ### Mâu thuẫn vé vòng quay cần giữ rõ
@@ -85,7 +84,7 @@ khác trên máy chủ, nên không chuẩn hóa trọng số thành xác suất
 
 ## Xác minh bản cập nhật
 
-- 13 ca kiểm tra hoạt động: phân nhóm 23/6/17, ranh giới giờ/cấp/ngày, tank trùng
+- 13 ca kiểm tra hoạt động: phân nhóm 23/7/16, ranh giới giờ/cấp/ngày, tank trùng
   và tank thuê, trạng thái chưa đồng bộ, điều kiện đạt không mở sự kiện thiếu luật.
 - 4 ca Python kiểm tra bộ sinh hằng số, từ chối công thức thực thi, dòng/trường
   thiếu hoặc trùng và gói quà không khớp tham chiếu.
@@ -95,6 +94,8 @@ khác trên máy chủ, nên không chuẩn hóa trọng số thành xác suất
 - [Bằng chứng phát hành](evidence/EVENT_MATH_VALIDATION.json): cả bốn file
   công khai khớp SHA-256 của bản sửa, màn hình đăng nhập tải thành công.
 
-Phần PvE tổ đội hai người đã phát hành trước đó giữ nguyên. Bản cập nhật này
-chỉ thay client và tài liệu, không đổi database, phần thưởng, máy chủ trận hoặc
-khởi động lại dịch vụ đang có người chơi.
+Phần PvE tổ đội hai người đã phát hành trước đó giữ nguyên. Bản g bổ sung hai
+bảng riêng để lưu mua quỹ và ngày đã nhận, không chuyển đổi hay xóa dữ liệu cũ.
+Cần khởi động lại dịch vụ khi không còn người chơi để nạp API máy chủ mới.
+Kết quả kiểm tra bản f được giữ trong liên kết bằng chứng lịch sử ở trên;
+kết quả quỹ chơi thật được ghi trong hướng dẫn và bằng chứng phát hành bản g.

@@ -8,7 +8,7 @@ import {GIFTS_NATIVE_CATALOG} from '../www/html5/m834_gifts_catalog.js';
 
 test('activity center opens only implemented destinations and preserves closed events',()=>{
  for(const [id,route]of [[309,'mystery'],[350,'wheel'],[99124,'growth'],[990040,'bonfire'],[8,'worldboss']])assert.equal(activityRoute({nId:id,nLevel:1},{level:36,hour:15}),route);
- for(const id of [351,99007,99016,99035,99036,99042])assert.equal(activityRoute({nId:id},{level:36,hour:15}),null);
+ for(const id of [351,99007,99016,99035,99042])assert.equal(activityRoute({nId:id},{level:36,hour:15}),null);
  assert.equal(activityRoute({nId:309},{phase:'scene',level:36,hour:15}),null);
 });
 test('ranked center checks the exact opening boundary and source minimum level',()=>{
@@ -58,7 +58,7 @@ test('source guides cover the locked events without treating reference rules as 
   const row={nId,nType:Number(type),nLevel:1};
   assert.ok(sourceEventGuide(row).facts.length);
   assert.ok(sourceEventGuide(row).missing);
-  assert.equal(activityRoute(row,{level:36,hour:20}),null);
+  assert.equal(activityRoute(row,{level:36,hour:20}),nId===99036?'finance':null);
  }
  assert.equal(sourceEventGuide({nType:28}).permanentTanks,5);
  assert.match(sourceEventGuide({nType:35}).facts.join(' '),/20 phần\/ngày/);
@@ -80,7 +80,7 @@ test('roulette preview retains the conditional prize and full base weight table'
 test('event filters partition the real catalog without advertising locked events as playable',()=>{
  const all=GIFTS_NATIVE_CATALOG.activities;
  const available=filterActivities(all,'available'),locked=filterActivities(all,'locked');
- assert.equal(all.length,23);assert.equal(available.length,6);assert.equal(locked.length,17);
+ assert.equal(all.length,23);assert.equal(available.length,7);assert.equal(locked.length,16);
  assert.deepEqual(filterActivities(all,'all'),all);
  assert.equal(new Set([...available,...locked].map(row=>row.nId)).size,all.length);
  for(const row of locked){
@@ -132,7 +132,7 @@ test('source finance minimum is sixteen and the separate growth maximum is not a
  assert.equal(levelState(15),'fail');assert.equal(levelState(16),'pass');assert.equal(levelState(99),'pass');
  assert.deepEqual(EVENT_SOURCE_CONSTANTS.finance,{price:100,minimumLevel:16});
  assert.match(sourceEventGuide(row).facts.join(' '),/ngày lịch/);
- for(const level of [1,15,16,99])assert.equal(activityRoute(row,{level,hour:20}),null);
+ for(const level of [1,15,16,99])assert.equal(activityRoute(row,{level,hour:20}),level>=16?'finance':null);
 });
 
 test('cloud formula facts preserve the guaranteed wrapper and four related boxes without enabling a purchase',()=>{
