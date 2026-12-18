@@ -21,7 +21,7 @@ test('activity center explains each unavailable state and lets the boss panel sh
  assert.equal(activityRoute({nId:8,nLevel:1},{level:1,hour:9}),'worldboss');
 });
 
-import {sourceCompetition,sourceCompetitionPrizes,teamPveAwards} from '../www/html5/m834_original_rules.js';
+import {sourceCompetition,sourceCompetitionPrizes,teamPveAwards,sourceEventGuide,permanentTankCount,luckyRoulettePreview} from '../www/html5/m834_original_rules.js';
 
 test('source schedules distinguish two fire-power sessions and exclude days outside their mask',()=>{
  const time=(localISO)=>Date.parse(localISO+'+07:00')/1000;
@@ -42,4 +42,33 @@ test('displayed reference bonuses preserve count, silver, EXP and materials by s
  assert.deepEqual(sourceCompetitionPrizes(3).map(row=>row[1]),[186,177,168]);
  assert.equal(sourceCompetitionPrizes(4),null);
  assert.deepEqual(teamPveAwards.map(row=>[row.silver,row.exp,row.quantity]),[[2500,497,50],[2000,385,45],[1500,274,40]]);
+});
+
+
+test('source guides cover the locked events without treating reference rules as live',()=>{
+ const mappings={
+  1:[1],2:[2],3:[3,5],4:[4,6,7],28:[401,402],32:[403,404],7:[99007],
+  16:[99016],35:[99035],36:[99036],42:[99042],135:[351],
+ };
+ for(const [type,ids] of Object.entries(mappings))for(const nId of ids){
+  const row={nId,nType:Number(type),nLevel:1};
+  assert.ok(sourceEventGuide(row).facts.length);
+  assert.ok(sourceEventGuide(row).missing);
+  assert.equal(activityRoute(row,{level:36,hour:20}),null);
+ }
+ assert.equal(sourceEventGuide({nType:28}).permanentTanks,5);
+ assert.match(sourceEventGuide({nType:35}).facts.join(' '),/20 phần\/ngày/);
+ assert.match(sourceEventGuide({nType:32}).facts.join(' '),/8 tank/);
+ assert.equal(permanentTankCount(null),null);
+ const owned=[1,2,3,4,5,5].map(tankId=>({tankId,containerType:0}));
+ assert.equal(permanentTankCount([...owned,{tankId:6,containerType:1},null]),5);
+});
+
+
+test('roulette preview retains the conditional prize and full base weight table',()=>{
+ assert.equal(luckyRoulettePreview.length,12);
+ assert.equal(luckyRoulettePreview.reduce((total,row)=>total+row.weight,0),10000000);
+ assert.deepEqual(luckyRoulettePreview.filter(row=>row.requiredUses).map(row=>[row.id,row.requiredUses]),[[146,10]]);
+ assert.equal(luckyRoulettePreview.find(row=>row.id===155).weight,3000);
+ assert.equal(luckyRoulettePreview.find(row=>row.id===148).quantity,2);
 });

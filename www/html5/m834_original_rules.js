@@ -52,3 +52,63 @@ export const teamPveAwards=Object.freeze([
  {clear:2,silver:2000,exp:385,itemId:3000001,quantity:45},
  {clear:3,silver:1500,exp:274,itemId:3000001,quantity:40},
 ]);
+
+
+// RuleDescriptionTemplate 1, 2, 5, 11 and the original activity controllers.
+const guides = new Map([
+ [1, {facts:['Đấu đội dùng phòng thi đấu riêng. Bảng tổng kết có quà tăng thêm cho ba trận đầu.'],
+      missing:'Chưa có quy trình đăng ký đội và cách áp dụng thưởng theo từng vòng.'}],
+ [2, {facts:['Siêu giải đấu có khung giờ cuối tuần và quy định cấp tham gia riêng.'],
+      missing:'Chưa có thể thức xếp cặp, điều kiện thắng giải và bảng thưởng theo hạng.'}],
+ [3, {facts:['Thứ hạng cá nhân tính theo điểm. Phá vật cản hoặc đánh NPC trung lập có thể làm rơi thẻ điểm.',
+      'Nhặt thẻ để cộng điểm. Hạ người xếp trên mình cũng được cộng điểm.'],
+      missing:'Chưa xác minh bảng điểm từng hành động, tỷ lệ rơi thẻ và thưởng từng hạng.'}],
+ [4, {facts:['Loại sự kiện gốc là tăng thưởng rơi trong PvP. Bảng hoạt động liệt kê các bản đồ áp dụng.'],
+      missing:'Chưa có bảng rơi cơ sở và cách áp dụng hệ số theo máy chủ gốc.'}],
+ [28, {permanentTanks:5, facts:['Hỏa lực chia hai phe. Đồng đội phải chọn tank khác nhau.',
+       'Tank có nhiều máu hơn và bắn nhanh hơn. Hồi chiêu, thời gian chịu khống chế và thời gian hồi sinh ngắn hơn.'],
+       missing:'Chưa có các hệ số chiến đấu và bảng thưởng chính xác.'}],
+ [32, {facts:['Mỗi tuần máy chủ chọn 8 tank có thể xuất chiến. Đồng đội được dùng cùng tank.',
+       'Kỹ năng Q bắn bóng lửa đẩy lùi mục tiêu. Tank càng ít máu thì đẩy càng xa. Nhặt đạo cụ để đổi bóng lửa hoặc kỹ năng phím Cách.',
+       'Dung nham gây sát thương lớn, làm chậm và khóa các kỹ năng khác. Q vẫn dùng được.'],
+       missing:'Chưa có danh sách tank từng tuần, hệ số đẩy và bảng đạo cụ.'}],
+ [7, {facts:['Quà quay lại gồm mốc nhận thưởng và hai nhóm nhiệm vụ đăng nhập, thắng trận hằng ngày.'],
+      missing:'Bảng hiện có thiếu các dòng thưởng tương ứng và ngưỡng vắng mặt.'}],
+ [16, {facts:['Máy chủ thông báo từng đợt phát. Giờ phát phụ thuộc giờ bắt đầu và chu kỳ của đợt.'],
+       missing:'Chưa có chu kỳ, lịch từng đợt và quà đi kèm.'}],
+ [35, {facts:['Mỗi người mua tối đa 20 phần/ngày. Mỗi phần có một quà bảo đảm.',
+       'Khi đủ số phần, hệ thống mở thưởng và gửi quà qua Hòm thư. Nếu hết giờ khi chưa đủ phần, vẫn có lượt mở thưởng và có thể không có người trúng.'],
+       missing:'Thiếu giá, số phần mỗi đợt, quà bảo đảm và tỷ lệ chọn người trúng.'}],
+ [36, {facts:['Quỹ này trả 20 Xu Khóa ngày đầu, sau đó 10 Xu Khóa/ngày trong ngày 2 đến ngày 7.'],
+       missing:'Chưa có lịch mở, cấp tối thiểu và điều kiện nạp đã xác minh.'}],
+ [42, {facts:['Giờ trao thưởng toàn máy chủ được gửi từ máy chủ trong trạng thái sự kiện.'],
+       missing:'Chưa có giờ trao thưởng, điều kiện đủ lượt và bảng quà.'}],
+ [135, {facts:['Nhiệm vụ đăng nhập của vòng quay tham chiếu vé 2600054. Vé này dẫn đến 12 ô của RouletteTemplate loại 14.',
+        'Các tỷ lệ dưới đây lấy từ trọng số cơ sở trong bảng. Ô đầu có thêm điều kiện lượt quay chưa được xác minh.'],
+        missing:'Vé còn ghi hạn sử dụng cũ. Chưa xác minh giá vé, điều kiện mở vòng và cách áp dụng điều kiện lượt quay.'}],
+]);
+export function sourceEventGuide(row){
+ return guides.get(Number(row?.nType))||null;
+}
+export function permanentTankCount(tanks){
+ if(!Array.isArray(tanks))return null;
+ return new Set(tanks.filter(tank=>tank?.containerType===0&&Number.isInteger(tank.tankId)&&tank.tankId>0)
+  .map(tank=>tank.tankId)).size;
+}
+
+
+// Quest 27010 -> ticket 2600054 -> RouletteTemplate type 14.
+export const luckyRoulettePreview=Object.freeze([
+ {id:146,itemId:2000059,name:'Thủy Tinh',quantity:1,weight:1000,requiredUses:10},
+ {id:147,itemId:3000148,name:'Tinh thể Mặt Trời',quantity:1,weight:1400000},
+ {id:148,itemId:3800002,name:'Tinh Thể Siêu Năng II',quantity:2,weight:1400000},
+ {id:149,itemId:2004215,name:'Trứng Phượng Hoàng Lửa',quantity:1,weight:750000},
+ {id:150,itemId:3000151,name:'Phiếu skin tank',quantity:5,weight:700000},
+ {id:151,itemId:2002042,name:'Gói 188 Xu Khóa',quantity:1,weight:500000},
+ {id:152,itemId:2003017,name:'Heo đất',quantity:5,weight:1496000},
+ {id:153,itemId:2003022,name:'Túi Hồng Ngọc',quantity:1,weight:1200000},
+ {id:154,itemId:4400001,name:'Lõi Vạn Năng I',quantity:1,weight:1300000},
+ {id:155,itemId:2002063,name:'Gói 8.888 Xu Khóa',quantity:1,weight:3000},
+ {id:156,itemId:3900002,name:'Dung dịch tăng tỷ lệ No.2',quantity:1,weight:750000},
+ {id:157,itemId:2003079,name:'Trứng Thủy Tinh',quantity:1,weight:500000},
+]);
