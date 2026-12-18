@@ -34,6 +34,7 @@ from urllib.parse import parse_qs, urlsplit
 GUID = "258EAFA5-E914-47DA-95CA-C5AB0DC85B11"
 TCP_DESTINATION = ("127.0.0.1", 49119)
 MAX_FRAME = 1024 * 1024
+MAX_RELAY_CHUNK = 32 * 1024
 SESSION_CHECK_INTERVAL = 15.0
 CLIENT_IDLE_TIMEOUT = 90.0
 PING_REQUEST = 61
@@ -677,8 +678,15 @@ def handle_websocket(handler, *, session, store):
                 return
             if opcode == 8:
                 close_sent = True
-            handler.wfile.write(_pack_ws(data, opcode))
-            handler.wfile.flush()
+            if opcode == 2 and len(data) > MAX_RELAY_CHUNK:
+                # Release the write lock between native batches so a direct
+                # C61 reply can pass while a busy room is streaming packets.
+                for start in range(0, len(data), MAX_RELAY_CHUNK):
+                    handler.wfile.write(_pack_ws(data[start:start + MAX_RELAY_CHUNK], opcode))
+                    handler.wfile.flush()
+            else:
+                handler.wfile.write(_pack_ws(data, opcode))
+                handler.wfile.flush()
 
     def send_close(code, reason):
         try:
