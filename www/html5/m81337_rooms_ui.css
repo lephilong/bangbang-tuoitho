@@ -22,7 +22,7 @@
 .m81337-room-count{font-size:11px;text-align:right}
 .m81337-room-bot-label{font-size:10px;color:#b1fffc;text-shadow:0 1px 2px #003a46}
 .m81337-card-caption{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:white;font:10px Tahoma,Arial,sans-serif;pointer-events:none;white-space:nowrap}
-.m81337-invitation{position:absolute;top:58px;right:18px;z-index:75;box-sizing:border-box;width:310px;padding:11px 13px;color:white;border:2px solid #a0e6ff;border-radius:7px;background:linear-gradient(#0b87b5,#035a87);box-shadow:0 4px 15px #003752b0;font:13px/19px Tahoma,Arial,sans-serif}
+.m81337-invitation{pointer-events:auto;position:absolute;top:58px;right:18px;z-index:75;box-sizing:border-box;width:310px;padding:11px 13px;color:white;border:2px solid #a0e6ff;border-radius:7px;background:linear-gradient(#0b87b5,#035a87);box-shadow:0 4px 15px #003752b0;font:13px/19px Tahoma,Arial,sans-serif}
 .m81337-invitation[hidden]{display:none}
 .m81337-invitation strong{color:#fff386}.m81337-invitation p{margin:7px 0;overflow-wrap:anywhere}
 .m81337-invite-actions{display:flex;align-items:center;gap:7px}.m81337-invite-actions .m8-button{font-size:12px;padding:4px 9px;min-height:28px}

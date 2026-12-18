@@ -19,7 +19,7 @@ export function applyPvePacket(state,packet,{isPve=false}={}){
   if(packet.type==='pveRecord')return {...state,revision:state.revision+1,lastRecord:{
     mapId:packet.mapId,passTime:packet.passTime,useTime:packet.useTime,records:[],nativeStatus:packet.nativeStatus}};
   if(packet.type==='battleStart')return {...state,revision:state.revision+1,lastAward:null};
-  if(packet.type==='settleAward'&&packet.kind===1&&isPve)
+  if(packet.type==='settleAward'&&[1,14].includes(packet.kind)&&isPve)
     return {...state,revision:state.revision+1,lastAward:structuredClone(packet.award)};
   return state;
 }

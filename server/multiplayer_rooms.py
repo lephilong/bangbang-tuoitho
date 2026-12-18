@@ -42,7 +42,7 @@ _FIELDS = {
     'invite': {'account_id', 'camp', 'revision'},
     'accept': {'invite_id', 'password'}, 'decline': {'invite_id'},
     'rank_queue': set(), 'rank_cancel': set(),
-    'result_close': {'scene_id','scene_uuid'},
+    'result_close': {'scene_id','scene_uuid'}, 'team_pve_start': set(),
 }
 
 
@@ -84,7 +84,7 @@ def validate_request(value):
     if 'password' in value:validate_password(value['password'])
     if action == 'password' and ('password' not in value or 'revision' not in value):
         raise ValueError('Password and room revision are required')
-    if action == 'create' and value.get('kind', 'free') not in ('free', 'random'):
+    if action == 'create' and value.get('kind', 'free') not in ('free', 'random', 'team_pve'):
         raise ValueError('Unknown room kind')
     if 'camp' in value and not _integer(value['camp'], 1, 2):
         raise ValueError('Camp must be 1 or 2')
@@ -274,6 +274,12 @@ class RoomHub:
         return None
 
     def _join_slot(self, room, camp=None):
+        if room['config'].get('team_pve'):
+            from team_pve import SIZE
+            _need(camp in (None, 1), 'invalid_camp', 'Phòng PvE chỉ có một đội.')
+            slot = next((i for i in range(SIZE) if room['seats'][i] is None), None)
+            _need(slot is not None, 'room_full', 'Phòng PvE đã đủ hai người.')
+            return slot
         if room['config'].get('random_team'):
             _need(camp in (None, 1), 'random_team_locked', 'Đội ngẫu nhiên chỉ có một phe, tối đa 5 người.')
             camp = 1
@@ -445,14 +451,19 @@ class RoomHub:
         with self._guard:
             peer = self._peer(profile_id, generation)
             _need(self._available(peer), 'player_busy', 'Hãy rời phòng hoặc hàng chờ hiện tại trước.')
-            _need(kind in ('free', 'random'), 'invalid_kind', 'Chế độ phòng không hợp lệ.')
+            _need(kind in ('free', 'random', 'team_pve'), 'invalid_kind', 'Chế độ phòng không hợp lệ.')
             access = password_record(password)
             config = deepcopy(config)
             config.pop('password', None)
             if kind == 'random':
                 config.update(random_team=True, name='Phòng của '+peer['public']['name'], map_id=19, mode=3, room_type=3, camp=1)
                 bots = ()
+            if kind == 'team_pve':
+                import team_pve
+                config = team_pve.room()
+                bots = ()
             room = self._new_room(config);room['access'] = access
+            if kind == 'team_pve':room['config']['max_num'] = team_pve.SIZE
             if kind == 'random':room['config']['max_num'] = 5
             camp = config.get('camp', 1)
             _need(_integer(camp, 1, 2), 'invalid_camp', 'Phe chủ phòng không hợp lệ.')
@@ -621,8 +632,8 @@ class RoomHub:
             room['access'] = password_record(request['password'])
             self._changed(room, 'password_changed', profile)
             return
-        if room['config'].get('random_team'):
-            _need(action not in ('team', 'add_bot', 'remove_bot', 'bot_policy'), 'random_team_locked', 'Đội ngẫu nhiên giữ cùng phe và không thêm bot.')
+        if room['config'].get('random_team') or room['config'].get('team_pve'):
+            _need(action not in ('team', 'add_bot', 'remove_bot', 'bot_policy'), 'random_team_locked', 'Chế độ này giữ cùng phe và không thêm bot.')
         if action == 'team':
             target = request.get('account_id', profile)
             if target != profile:
@@ -883,8 +894,12 @@ class RoomHub:
             self._waiting(room)
             _need(not room['config'].get('random_team'), 'random_queue_required', 'Bấm tìm đối thủ để ghép ngẫu nhiên.')
             humans = self._human_seats(room)
-            _need(any(room['seats'][:5]) and any(room['seats'][5:]), 'empty_team',
-                  'Mỗi phe cần ít nhất một người hoặc bot để bắt đầu.')
+            if room['config'].get('team_pve'):
+                from team_pve import SIZE
+                _need(len(humans)==SIZE, 'empty_team', 'Mời thêm một người để bắt đầu PvE tổ đội.')
+            else:
+                _need(any(room['seats'][:5]) and any(room['seats'][5:]), 'empty_team',
+                      'Mỗi phe cần ít nhất một người hoặc bot để bắt đầu.')
             _need(all(s['connected'] and s['ready'] and not s.get('result_pending') for s in humans), 'players_not_ready',
                   'Hãy chờ tất cả người chơi sẵn sàng.')
             _need(type(seconds) in (int, float) and 1 <= seconds <= 60, 'invalid_deadline', 'Thời gian chọn xe không hợp lệ.')
@@ -1030,8 +1045,8 @@ class RoomHub:
                     revision=room['revision'], phase=room['phase'], ranked=room['ranked'],
                     map_id=config['map_id'], mode=config['mode'], name=config['name'],
                     room_type=config['room_type'], locked=room.get('access') is not None,
-                    kind='random' if config.get('random_team') else 'random_match' if config.get('random_match') else 'free',
-                    matching=bool(room.get('matching')), capacity=5 if config.get('random_team') else 10, bot_ai_camps=deepcopy(config['bot_ai_camps']),
+                    kind='team_pve' if config.get('team_pve') else 'random' if config.get('random_team') else 'random_match' if config.get('random_match') else 'free',
+                    matching=bool(room.get('matching')), capacity=config['max_num'], bot_ai_camps=deepcopy(config['bot_ai_camps']),
                     seats=seats, human_count=sum(s['kind'] == 'human' for s in seats),
                     bot_count=sum(s['kind'] == 'bot' for s in seats))
 
@@ -1163,6 +1178,10 @@ class RoomHub:
                     pass
                 elif action == 'create':
                     self.create(profile_id, generation, config, bots or (), kind=request.get('kind', 'free'), password=request.get('password', ''))
+                elif action == 'team_pve_start':
+                    room = self._room_for(profile_id)
+                    _need(room['config'].get('team_pve'), 'invalid_kind', 'Phòng hiện tại không phải PvE tổ đội.')
+                    self.begin_selection(profile_id, generation)
                 elif action == 'join':
                     self.join(profile_id, generation, request['code'], request.get('camp'), request.get('password', ''))
                 elif action in ('leave', 'ready', 'team', 'kick', 'remove_bot', 'add_bot', 'bot_policy', 'password'):

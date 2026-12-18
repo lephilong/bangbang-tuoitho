@@ -17,7 +17,7 @@ _profile = ContextVar('bangbang_profile', default=PROFILE_ID)
 # Old keys remain valid for Vua36; other characters get independent records.
 PERSONAL_SETTINGS = frozenset(('inventory', 'cosmetic_shop_profile', 'crystal_profile',
                                'pk_bot_setup', 'guild_skills', 'booster_profile', 'pve_progress',
-                               'pve_stamina'))
+                               'pve_stamina', 'character_progress'))
 
 
 def profile_id():

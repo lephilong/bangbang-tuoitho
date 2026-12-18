@@ -147,7 +147,9 @@ def entry_packets(state: dict, arena=None, viewer=None) -> list[tuple[int, bytes
         # static objects, including on reconnect; PvP camp-score S1710 is not
         # part of a solo PvE entry and must not leak from score_packets.
         ready=[packet for packet in score_packets(arena) if packet[0]==1561]
-        return [(1586,struct.pack('<IB',int(time.time())-elapsed,0))]+self_snapshot_packets(state,player)+[(1551,struct.pack('<H',0))]+static_packets(arena)+ready+locks
+        others=[actor_info(actor,now) for actor in arena.actors.values()
+                if actor is not player and actor.info.get('human') and actor.info.get('in_room',True)]
+        return [(1586,struct.pack('<IB',int(time.time())-elapsed,0))]+self_snapshot_packets(state,player)+[(1551,struct.pack('<H',len(others))+b''.join(others))]+static_packets(arena)+ready+locks
     if room['map_id'] in (1,4,7,9,10,12,14,17,18,19,20,21,30,40,34,35,36,37,50,70,169,170):
         if arena is None:raise ValueError('PK entry requires its authoritative arena')
         from pk_rules import static_packets,score_packets

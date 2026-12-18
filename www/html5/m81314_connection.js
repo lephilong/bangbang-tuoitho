@@ -1,7 +1,7 @@
 import {M8Connection} from './m8_connection.js';
 import {encodeCreateRoom,encodeRoomOp} from './room_protocol.js';
 import {encodeEquipCompanion,encodeFeedCompanion,encodeStrengthenCompanion,
-  encodeRankCompanion,encodeTransferCompanion,encodeEnterPve,encodePveRecord,encodeBuyThew,isPveRequestMap,pveNormalMapId} from './m81314_protocol.js';
+  encodeRankCompanion,encodeTransferCompanion,encodeEnterPve,encodePveRecord,encodeBuyThew,isPveRequestMap,pveNormalMapId,isPveMap} from './m81314_protocol.js';
 import {createCompanionState,createPveState,applyCompanionPacket,applyPvePacket,pveRoomDifficulty} from './m81314_state.js';
 
 export class M81314Connection extends M8Connection{
@@ -13,7 +13,7 @@ export class M81314Connection extends M8Connection{
     if(generation!==this.generation)return;
     if(role==='GATE'){
       this.state.companions=applyCompanionPacket(this.state.companions,packet);
-      this.state.pve=applyPvePacket(this.state.pve,packet,{isPve:this.state.play.scene?.roomType===4});
+      this.state.pve=applyPvePacket(this.state.pve,packet,{isPve:isPveMap(this.state.play.scene?.mapId)});
     }
     super.receive(packet,role,generation);
     if(role==='GATE'&&this.state.pve.staminaPurchaseUncertain){

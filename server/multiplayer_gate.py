@@ -608,7 +608,14 @@ class MultiplayerGate:
                 bot = self._add_bot(request) if request['action'] == 'add_bot' else None
                 prepared = None
                 if request['action'] == 'create':
-                    if request.get('kind') == 'random':
+                    if request.get('kind') == 'team_pve':
+                        if self.state.get('room') or self.state.get('battle'):
+                            raise ValueError('Hãy rời phòng hiện tại trước khi tạo phòng PvE tổ đội.')
+                        import team_pve
+                        if team_pve.daily_entries(self.db,self.profile,team_pve.day_key())>=team_pve.DAILY_LIMIT:
+                            raise ValueError('Bạn đã dùng hết lượt PvE tổ đội hôm nay.')
+                        prepared = dict(room=team_pve.room(), bots=[])
+                    elif request.get('kind') == 'random':
                         prepared = dict(room=dict(map_id=19,mode=3,room_type=3,camp=1),bots=[])
                     else:
                         prepared = self._prepare_casual()
@@ -636,7 +643,7 @@ class MultiplayerGate:
             if mid == 607:
                 rooms = [self.wire.serialize_room_info(room_id=r['room_id'], num=r['human_count'],
                     max_num=r['capacity'], map_id=0 if r['kind']=='random' else r['map_id'], mode=r['mode'], state=2 if r['matching'] else 0, is_validate=1, password=int(r['locked']),
-                    room_type=r['room_type'], name=r['name']) for r in self.hub.list_rooms()]
+                    room_type=r['room_type'], name=r['name']) for r in self.hub.list_rooms() if r['kind']!='team_pve']
                 self.conn.sendall(self.wire.make_hall_display_list(rooms=rooms))
                 return True
             if mid in (304, 350, 600, 601, 610) and room is None:
@@ -666,7 +673,7 @@ class MultiplayerGate:
                 if code:
                     self.hub.join(self.profile, self.generation, str(code), password=str(struct.unpack_from('<I', payload, 10)[0]) if struct.unpack_from('<I', payload, 10)[0] else '')
                 else:
-                    eligible = [r for r in self.hub.list_rooms() if r['human_count'] < r['capacity'] and not r['locked'] and not r['matching']]
+                    eligible = [r for r in self.hub.list_rooms() if r['kind']!='team_pve' and r['human_count'] < r['capacity'] and not r['locked'] and not r['matching']]
                     joined = False
                     for candidate in eligible:
                         try:

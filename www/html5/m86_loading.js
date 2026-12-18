@@ -55,7 +55,7 @@ export function loadingNameColors(vipLevel) {
  * spawned or a random tank. An unavailable original image stays unavailable;
  * the chapter's original sign is a labelled fallback, never another boss. */
 export function pveLoadingModel(flow,catalog={}) {
-  if(Number(flow?.roomType)!==4||!isPveMap(flow?.mapId))return null;
+  if(![3,4].includes(Number(flow?.roomType))||!isPveMap(flow?.mapId))return null;
   const map=catalog.maps?.[String(flow.mapId)];if(!map)return null;
   const resolve=value=>typeof value==='string'?catalog.assets?.[value]:value?.assetRef?catalog.assets?.[value.assetRef]:value;
   const source=String(map.raw?.szBossImage||'');
@@ -157,7 +157,7 @@ export class M86LoadingView {
     const catalog=this.assets.loadingPresentation||{},ranks=this.assets.flowPresentation||{};
     for(const camp of [1,2])for(const [i,c] of state.flow.roster.filter(c=>c.camp===camp).slice(0,5).entries()) {
       const solo=battleLoadingEnemyModel(state.flow,this.assets);
-      const [x,y]=solo&&camp===selfCamp&&i===0?[125,205]:LOADING_CAMP_POSITIONS[camp][i],model=loadingCardModel(c,selfCamp,catalog,ranks,this.assets.account.guildSkills);
+      const [x,y]=solo&&camp===selfCamp?(Number(state.flow.roomType)===3?[125,100+205*i]:i===0?[125,205]:LOADING_CAMP_POSITIONS[camp][i]):LOADING_CAMP_POSITIONS[camp][i],model=loadingCardModel(c,selfCamp,catalog,ranks,this.assets.account.guildSkills);
       const card=at(element('article',null,'m8-loading-player m86-loading-player'),x,y,235,190);
       card.dataset.accountId=String(c.accountId);card.dataset.camp=String(camp);card.dataset.self=String(c.accountId===state.accountId);
       const border=this.centered(model.borderKey,117.5,95);if(border){border.classList.add('m818-loading-border');card.append(border);}

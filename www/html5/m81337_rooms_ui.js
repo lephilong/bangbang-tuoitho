@@ -5,9 +5,13 @@ import {ROOM_SIDEBAR_PLAYER_LAYOUT as SIDEBAR,roomOrnamentRect} from './m81330_r
 export const BOT_AI_OPTIONS=Object.freeze([{value:'legacy',label:'Bot gốc'},{value:'elite_v1',label:'ProV3'}]);
 export const botAIName=value=>value==='elite_v1'?'ProV3':'Bot gốc';
 export function sharedWaitingRoom(state){return isManagedWaitingRoom(state?.multiplayer,state?.play)?state.multiplayer.room:null;}
-export function roomCanStart(room){return !!room&&[1,2].every(camp=>room.seats.some(row=>row.camp===camp&&row.kind!=='empty'))
+export function roomCanStart(room){return !!room&&(room.kind==='team_pve'?room.human_count===2:[1,2].every(camp=>room.seats.some(row=>row.camp===camp&&row.kind!=='empty')))
   &&room.seats.filter(row=>row.kind==='human').every(row=>row.ready&&row.connected&&!row.result_pending);}
-export function campAcceptsHuman(room,camp){return !!room&&(!room.matching)&&(room.kind!=='random'||camp===1)&&room.seats.some(row=>row.camp===camp&&row.kind!=='human');}
+export function campAcceptsHuman(room,camp){
+ if(!room||room.matching)return false;
+ if(room.kind==='team_pve')return camp===1&&room.human_count<room.capacity;
+ return (room.kind!=='random'||camp===1)&&room.seats.some(row=>row.camp===camp&&row.kind!=='human');
+}
 export function roomPerson(state,seat){
   if(!seat||seat.kind==='empty')return null;
   const native=state.flow.roster.find(row=>row.accountId===seat.account_id)||{};
@@ -91,8 +95,8 @@ export function createRoomsOnlineList(ui,list){
             {testId:'m84-sidebar-profile',className:'m81337-online-profile'}));
         }else if(owner&&!seat&&person.can_invite===true){
           const actions=at(element('div',null,'m81337-online-actions'),SIDEBAR.watch[0],SIDEBAR.watch[1],104,18);
-          for(const camp of (room.kind==='random'?[1]:[1,2])){
-            const title=`Mời ${character.name} vào phe ${camp}`;
+          for(const camp of (['random','team_pve'].includes(room.kind)?[1]:[1,2])){
+            const title=room.kind==='team_pve'?`Mời ${character.name} vào đội PvE`:`Mời ${character.name} vào phe ${camp}`;
             const invite=ui.imageButton('flow.button_2_s_blue',title,
               roomAction(ui,room.room_id,()=>ui.client.inviteRoomPlayer(person.account_id,camp)),(camp-1)*54,0,
               {width:50,height:18,className:'m81337-online-invite',testId:`room-invite-${person.account_id}-${camp}`});

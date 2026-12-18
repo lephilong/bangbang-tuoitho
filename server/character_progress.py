@@ -19,11 +19,15 @@ def snapshot(db,state):
     if row:
         value=json.loads(row[0])
     else:
-        exp=0
-        for r in db.execute('SELECT frame FROM lobby_frames ORDER BY ordinal'):
-            frame=bytes(r[0])
-            if len(frame)>=22 and struct.unpack_from('<H',frame,2)[0]==1016:
-                exp=max(0,struct.unpack_from('<i',frame,18)[0]);break
+        # Existing worlds can have a profile-local checkpoint made before EXP
+        # had a scoped settings key. Never copy the old shared key to a guest.
+        exp=state.get('char_exp')
+        if type(exp) is not int or not 0<=exp<=0x7fffffff:
+            exp=0
+            for r in db.execute('SELECT frame FROM lobby_frames ORDER BY ordinal'):
+                frame=bytes(r[0])
+                if len(frame)>=22 and struct.unpack_from('<H',frame,2)[0]==1016:
+                    exp=max(0,struct.unpack_from('<i',frame,18)[0]);break
         value=dict(level=state['level'],exp=exp)
     if (type(value.get('level')) is not int or not 1<=value['level']<=255 or
             type(value.get('exp')) is not int or not 0<=value['exp']<=0x7fffffff):

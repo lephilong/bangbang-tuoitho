@@ -1246,6 +1246,9 @@ def _client_handler(conn: socket.socket, addr) -> None:
                         try:
                             boosters.initialize()
                             pve_progress.initialize()
+                            import team_pve
+                            with storage.connection(write=True) as rewards_db:
+                                team_pve.deliver(rewards_db,session_state)
                         except ValueError as exc:
                             log.warning('[sixcube] Booster starter deferred: %s',exc)
                         session_state['booster_attack']=boosters.score(world_db)
@@ -1918,6 +1921,8 @@ def _serve(bind="0.0.0.0", ready=None) -> None:
     guild_war.initialize(recover=False)
     offline_mail.initialize()
     world_boss_store.initialize()
+    import team_pve
+    team_pve.initialize()
     ranked_matches.initialize()
     GATE_TEMPLATES = load_templates()
     load_tank_database()

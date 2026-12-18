@@ -248,7 +248,12 @@ class BattleArena:
         if self.geometry.id in (1,4,7,9,10,12,14,17,18,19,20,21,30,40,34,35,36,37,50,70,169,170):
             spawns={c:self.geometry.spawn(c) for c in (1,2)}
         if self.geometry.id in PVE_MAPS or self.geometry.id == 40002:
-            if state['room'].get('room_type') != (7 if self.geometry.id == 40002 else 4) or camp != 1:
+            if state['room'].get('team_pve'):
+                import team_pve
+                expected=team_pve.ROOM_TYPE if self.geometry.id==team_pve.MAP_ID else None
+            else:
+                expected=7 if self.geometry.id==40002 else 4
+            if state['room'].get('room_type') != expected or camp != 1:
                 raise ValueError('Map PvE chỉ nhận phòng PvE đơn, phe 1.')
             spawns={1:self.geometry.spawn(1)}
         self.player = classes[info['tank_id']](self, 1, info, camp, spawns[camp])
@@ -262,6 +267,8 @@ class BattleArena:
         if self.geometry.id in PVE_MAPS:
             from pve_rules import install as install_pve
             self.actors={1:self.player}
+            if state['room'].get('team_pve'):
+                self._add_shared_players(classes,{1:1,2:0})
             self.bot=None
             self.bot_attacks=False  # NPC scripts use the map tick, never the PvP roster.
             install_pve(self,self.clock())
@@ -272,20 +279,7 @@ class BattleArena:
             from robo_actions import RoboActions,MayaChieftain
             self.actors={1:self.player}
             indices={camp:1,3-camp:0}
-            for member in state.get('multiplayer_players', []):
-                ident, side, member_state = member['object_id'], member['camp'], member['state']
-                if ident == 1:continue
-                member_info = dict(acct_id=member_state['char_id'], name=member_state['name'],
-                    tank_id=member_state['tank_id'], tank_level=member_state['tank_level'],
-                    tank_strength=member_state.get('tank_strength',0), tank_ext=member_state.get('tank_ext',0),
-                    human=True, human_profile_id=member_state['char_id'], in_room=not member_state.get('multiplayer_left',False), object_id=ident,
-                    spawn_index=indices[side])
-                for source,target in (('crystal_build','crystals'),('military_build','military'),
-                                      ('guild_build','guild'),('booster_build','booster')):
-                    if member_state.get(source):member_info[target]=member_state[source]
-                actor=classes[member_info['tank_id']](self,ident,member_info,side,self.geometry.spawn(side,indices[side]))
-                indices[side]+=1
-                self.actors[ident]=actor
+            self._add_shared_players(classes,indices)
             for bot in room_bots(state):
                 side=bot.get('camp',camp if bot['side']=='allies' else 3-camp)
                 spawn=tuple(bot['test_spawn']) if self.tank_test else self.geometry.spawn(side,indices[side])
@@ -522,6 +516,27 @@ class BattleArena:
             from pk_rules import finish
             packets.extend(finish(self,deadline))
         return packets+sync_hint(self,now)
+
+    def _add_shared_players(self,classes,indices):
+        for member in self.state.get('multiplayer_players', []):
+            ident, side, member_state = member['object_id'], member['camp'], member['state']
+            if ident == 1:continue
+            member_info = dict(acct_id=member_state['char_id'], name=member_state['name'],
+                tank_id=member_state['tank_id'], tank_level=member_state['tank_level'],
+                tank_strength=member_state.get('tank_strength',0), tank_ext=member_state.get('tank_ext',0),
+                human=True, human_profile_id=member_state['char_id'], in_room=not member_state.get('multiplayer_left',False), object_id=ident,
+                spawn_index=indices[side])
+            for source,target in (('crystal_build','crystals'),('military_build','military'),
+                                  ('guild_build','guild'),('booster_build','booster')):
+                if member_state.get(source):member_info[target]=member_state[source]
+            if self.state['room'].get('team_pve'):
+                from team_pve import guest_spawn
+                spawn=guest_spawn(self.geometry,side,indices[side])
+            else:
+                spawn=self.geometry.spawn(side,indices[side])
+            actor=classes[member_info['tank_id']](self,ident,member_info,side,spawn)
+            indices[side]+=1
+            self.actors[ident]=actor
 
     def input_open(self, now, actor=None):
         """Input may outlive a tick that settled the match or replaced actors.
@@ -1577,7 +1592,11 @@ class TankActions:
             if self.arena.tank_test and self.info.get('test_spawn'):
                 self.spawn=tuple(self.info['test_spawn'])
             else:
-                self.spawn=self.arena.geometry.spawn(self.camp,self.info.get('spawn_index',0),respawn=True)
+                if self.id==2 and self.arena.state['room'].get('team_pve'):
+                    from team_pve import guest_spawn
+                    self.spawn=guest_spawn(self.arena.geometry,self.camp,self.info.get('spawn_index',0),respawn=True)
+                else:
+                    self.spawn=self.arena.geometry.spawn(self.camp,self.info.get('spawn_index',0),respawn=True)
                 from pve_catalog import CHAPTER2, CHAPTER3, CHAPTER4
                 if self.id==1 and self.arena.geometry.id in CHAPTER2+CHAPTER3+CHAPTER4:
                     from pve_chapter2 import respawn_position

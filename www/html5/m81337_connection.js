@@ -65,6 +65,9 @@ export class M81337Connection extends M81332Connection{
         await gate.until(history=>history.find(p=>p.sequence>after&&p.type==='roomEntered'&&p.roomId===roomId),
           'xác nhận vào phòng từ máy chủ');
       }
+      if(action==='team_pve_start'&&this.state.play.phase==='room')
+        await gate.until(history=>history.find(p=>p.sequence>after&&p.type==='prebattle'&&p.sceneId===packet.rooms.room?.room_id),
+          'xác nhận chọn tank PvE tổ đội');
       if(action==='leave'&&this.state.play.phase==='room')
         await gate.until(history=>history.find(p=>p.sequence>after&&(p.type==='backToMain'
           ||p.type==='roomOp'&&p.op===1&&(p.startAccountId===accountId||p.target===accountId))),
@@ -78,6 +81,11 @@ export class M81337Connection extends M81332Connection{
   async ensureRoomSupport(){if(!this.state.multiplayer.received)await this.roomCommand('status');}
   requireNoRankQueue(){if(this.state.multiplayer.queue.active)throw new Error('Hủy tìm trận rank trước khi vào phòng thường.');}
   async createRoom({kind='free',password=''}={}){this.requireNoRankQueue();await this.ensureRoomSupport();if(this.state.play.setup?.mode==='test_desert'&&kind==='free'){if(password)throw new Error('Luyện tập riêng không dùng mật khẩu.');return super.createRoom();}return this.roomCommand('create',{kind,password});}
+  startMatch(){
+    if(isManagedWaitingRoom(this.state.multiplayer,this.state.play)&&this.state.multiplayer.room.kind==='team_pve')
+      return this.roomCommand('team_pve_start');
+    return super.startMatch();
+  }
   async quickJoinRoom(){this.requireNoRankQueue();await this.ensureRoomSupport();return super.quickJoinRoom();}
   async joinRoom(roomId,password=''){return this.joinRoomCode(String(roomId),undefined,password);}
   async joinRoomCode(code,camp,password=''){this.requireNoRankQueue();await this.ensureRoomSupport();return this.roomCommand('join',{code,password,...(camp==null?{}:{camp})});}

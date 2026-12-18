@@ -9,7 +9,7 @@ export const PVE_RESULT_BITMAPS=Object.values(RESULT_ART).filter(asset=>asset!==
 const nonnegative=value=>Number.isFinite(Number(value))?Math.max(0,Math.trunc(Number(value))):0;
 
 export function pveResultModel(result,state={}){
-  if(Number(result?.roomType)!==4||!isPveMap(result?.mapId))return null;
+  if(![3,4].includes(Number(result?.roomType))||!isPveMap(result?.mapId))return null;
   const self=result.actors?.find(row=>Number(row.accountId)===Number(state.accountId));
   if(!self)return null;
   const scene=state.play?.scene;

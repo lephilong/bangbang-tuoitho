@@ -313,7 +313,7 @@ function createRoomCard(ui,person,slot,camp,selfCamp,seat=null){
   if(random){root.classList.add('m817-random-card');for(const frame of root.children)frame.style.height='318px';}
   if(!person){
     const a=get(ui,'avatar_card_waitplayer_t');root.append(art(ui,'avatar_card_waitplayer_t',(158-a.width)/2,((random?318:159)-a.height)/2));root.setAttribute('aria-label',`Phe ${camp} · Vị trí trống`);
-    if(host&&!random){const add=button(ui,'button_2_s_blue','Thêm bot phe '+camp,roomAction(ui,managed.room_id,()=>ui.client.addRoomBot(camp)),35,120,{testId:`room-add-bot-${seat.slot}`});
+    if(host&&!random&&managed.kind!=='team_pve'){const add=button(ui,'button_2_s_blue','Thêm bot phe '+camp,roomAction(ui,managed.room_id,()=>ui.client.addRoomBot(camp)),35,120,{testId:`room-add-bot-${seat.slot}`});
       add.append(element('span','+ Thêm bot','m81337-card-caption'));root.append(add);mutations.push(add);}
     return {root,mutations};
   }
@@ -339,7 +339,7 @@ function createRoomCard(ui,person,slot,camp,selfCamp,seat=null){
       const remove=button(ui,'avatar_card_button_s',seat.kind==='bot'?'Xóa bot':'Mời '+person.name+' rời phòng',
         roomAction(ui,managed.room_id,()=>ui.client.removeRoomSeat(seat.slot,seat.account_id)),120,12,{icon:'avatar_card_ico_quit_s',testId:`room-remove-${seat.slot}`});
       root.append(remove);mutations.push(remove);
-      if(seat.kind==='human'&&!random){
+      if(seat.kind==='human'&&!random&&managed.kind!=='team_pve'){
         const move=button(ui,'button_2_s_blue','Chuyển '+person.name+' sang phe '+(3-camp),
           roomAction(ui,managed.room_id,()=>ui.client.moveRoomPlayer(person.accountId,3-camp)),49,12,{width:64,height:24,testId:`room-move-${seat.account_id}`});
         move.append(element('span','Đổi phe','m81337-card-caption'));root.append(move);mutations.push(move);
@@ -389,21 +389,21 @@ export function updateNativeRoom(ui){
   const s=ui.state,managed=sharedWaitingRoom(s),roster=managed?managed.seats.map(row=>roomPerson(s,row)).filter(Boolean):s.flow.roster;
   const self=roster.find(c=>c.accountId===s.accountId),selfCamp=self?.camp||1;
   const busy=!!s.play.busy||s.phase!=='ready',owner=(managed?.owner_id||s.flow.creatorAccountId)===s.accountId;
-  const random=managed?.kind==='random',matching=!!managed?.matching;
+  const random=managed?.kind==='random',coop=managed?.kind==='team_pve',matching=!!managed?.matching;
   const readiness=roomLaunchReadiness(managed);
   setText(ui.roomLaunchHint,readiness.reason);
-  setText(ui.roomTitle,random?'Bản đồ ngẫu nhiên':mapName(s.flow.mapId));setText(ui.roomId,String(s.play.room?.roomId||s.flow.roomId||''));
-  ui.roomPolicies?.update();ui.randomMap.hidden=!random;ui.roomMap.hidden=random;ui.randomStatus.hidden=!random;ui.randomCancel.hidden=!random||!matching||!owner;ui.randomCancel.disabled=busy;
+  setText(ui.roomTitle,coop?'PvE tổ đội':random?'Bản đồ ngẫu nhiên':mapName(s.flow.mapId));setText(ui.roomId,String(s.play.room?.roomId||s.flow.roomId||''));
+  ui.roomPolicies?.update();ui.roomPolicies.root.hidden=coop;ui.randomMap.hidden=!random;ui.roomMap.hidden=random||coop;ui.roomMapFrame.hidden=coop;ui.randomStatus.hidden=!random;ui.randomCancel.hidden=!random||!matching||!owner;ui.randomCancel.disabled=busy;
   setText(ui.randomStatus,matching?'Đang tìm đội đối thủ cùng số người…':'Đội ngẫu nhiên · tối đa 5 người');
   ui.roomPassword.hidden=!managed;ui.roomPassword.disabled=busy||!owner||matching;ui.roomPassword.style.left=(random?650:545)+'px';
-  ui.roomPassword.setAttribute('aria-label',managed?.locked?'Đổi hoặc bỏ mật khẩu phòng':'Đặt mật khẩu phòng');ui.roomPassword.lastChild.textContent=managed?.locked?'🔒 Mật mã':'Mật mã';setText(ui.roomCount,managed?`Sẵn sàng ${readiness.ready}/${readiness.total} · ${managed.human_count} người${random?' / 5':` · ${managed.bot_count} bot`}`:'');
+  ui.roomPassword.setAttribute('aria-label',managed?.locked?'Đổi hoặc bỏ mật khẩu phòng':'Đặt mật khẩu phòng');ui.roomPassword.lastChild.textContent=managed?.locked?'🔒 Mật mã':'Mật mã';setText(ui.roomCount,managed?`Sẵn sàng ${readiness.ready}/${readiness.total} · ${managed.human_count} người${coop?' / 2':random?' / 5':` · ${managed.bot_count} bot`}`:'');
   ui.roomMapFrame.src=random?ROOM_ART.frame.url:get(ui,'startgame_background_t').url;
-  ui.roomSidebar?.update();ui.changeCamp.hidden=random;ui.changeCamp.disabled=busy||!isPKMap(s.flow.mapId);
+  ui.roomSidebar?.update();ui.changeCamp.hidden=random||coop;ui.changeCamp.disabled=busy||!isPKMap(s.flow.mapId);
   const preview=ui.assets.m3.maps[String(s.flow.mapId)]?.preview;
   if(preview&&ui.roomMap.getAttribute('src')!==preview.url)ui.roomMap.src=preview.url;
   ui.roomMap.alt=mapName(s.flow.mapId);
-  for(const [key,card] of ui.nativeRoomCards){if(random&&key.startsWith('2:')){card.dispose?.();card.root.remove();ui.nativeRoomCards.delete(key);}}
-  for(const camp of (random?[1]:[1,2]))for(let slot=0;slot<5;slot++){
+  for(const [key,card] of ui.nativeRoomCards){if(((random||coop)&&key.startsWith('2:'))||(coop&&Number(key.split(':')[1])>=2)){card.dispose?.();card.root.remove();ui.nativeRoomCards.delete(key);}}
+  for(const camp of (random||coop?[1]:[1,2]))for(let slot=0;slot<(coop?2:5);slot++){
     const seat=managed?.seats.find(row=>row.slot===(camp-1)*5+slot);
     const person=managed?roomPerson(s,seat):roster.filter(c=>c.camp===camp)[slot],key=camp+':'+slot;
     // Readiness, latency and busy changes must not detach a running timeline.

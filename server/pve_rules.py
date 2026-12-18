@@ -37,21 +37,22 @@ def record_hp(arena, target, before):
     """Only actual enemy PvE NPC HP loss; summons credit their own player."""
     if arena.pk['finished']: return
     loss = max(D(0), before-target.hp)
-    if target is arena.player:
-        arena.pk['stats'][1][13] += round(loss)
+    if target.id in arena.pk['stats']:
+        arena.pk['stats'][target.id][13] += round(loss)
     if (not loss or not target.info.get('pve_npc') or target.camp==arena.player.camp
             or target.info.get('pve_unscored')): return
     credit = getattr(target, 'damage_credit', None)
     source = arena.actors.get(credit[0]) if credit else None
     valid_source = bool(source and source.generation == credit[1] and source.camp != target.camp)
-    owner = (source if source is arena.player else arena.actors.get(source.info.get('owner'))) if valid_source else None
-    credited = owner is arena.player and owner.camp == source.camp
+    stats = arena.pk['stats']
+    owner = (source if source.id in stats else arena.actors.get(source.info.get('owner'))) if valid_source else None
+    credited = owner is not None and owner.id in stats and owner.camp == source.camp
     from pve_scoring import record_hp as record_score_hp
     record_score_hp(arena, target, before, credited)
     if not credited: return
     pve = arena.pk['pve']
     pve['damage'] = pve.get('damage', D(0)) + loss
-    arena.pk['stats'][1][6] = round(pve['damage'])
+    stats[owner.id][6] = stats[owner.id][6]+round(loss) if arena.state['room'].get('team_pve') else round(pve['damage'])
 
 
 def evaluation(arena):
@@ -73,9 +74,9 @@ def install(arena, now):
     from map_objects import install as objects
     ready = now+3000
     arena.pk = dict(begin=ready, end=ready+900000, intro_until=ready,
-                    intro_buffs=[(1, arena.new_id(6), arena.new_id(6), arena.new_id(6))],
-                    finished=False, winner=0, scores={1: 0, 2: 0}, stats={1: [0]*21},
-                    pve=dict(stage='ambush', triggered=False, lives=3, spawns=[]))
+                    intro_buffs=[(i, arena.new_id(6), arena.new_id(6), arena.new_id(6)) for i in arena.actors],
+                    finished=False, winner=0, scores={1: 0, 2: 0}, stats={i:[0]*21 for i in arena.actors},
+                    pve=dict(stage='ambush', triggered=False, lives=3*len(arena.actors), spawns=[]))
     objects(arena)
     if arena.geometry.id!=201:
         chapter(arena).initialize(arena)
@@ -86,7 +87,8 @@ def install(arena, now):
             # denominator must use the very same frozen health as spawns.
             arena.pk['pve']['damage_total'] = sum(
                 (hp_for(arena, template) for template in (1109, 1102, 1115, 1102, 1115, 1120)), D(0))
-    arena.queue(ready, arena.player.on_spawn)
+    for i in arena.pk['stats']:
+        arena.queue(ready, arena.actors[i].on_spawn)
     arena.queue(ready, arena._map_tick)
 
 
@@ -109,10 +111,10 @@ def ambush(arena, now):
 def death(arena, victim, now):
     pk, pve = arena.pk, arena.pk['pve']
     if pk['finished']: return []
-    if victim is arena.player:
-        pk['stats'][1][0] += 1
+    if victim.id in pk['stats']:
+        pk['stats'][victim.id][0] += 1
         pve['lives'] -= 1
-        packets = [(1560, struct.pack('<IBi', victim.info['acct_id'], 5, pve['lives']))]
+        packets = [(1560, struct.pack('<IBi', arena.actors[i].info['acct_id'], 5, pve['lives'])) for i in pk['stats']]
         if pve['lives'] == 0: packets += finish(arena, now, False)
         return packets  # Common TankActions supplies exactly one 5s respawn.
     if not victim.info.get('pve_npc'): return []
@@ -159,12 +161,15 @@ def tick(arena, now):
     if arena.geometry.id!=201:
         return chapter(arena).tick(arena,now)
     pve = arena.pk['pve']; packets = []
-    player = arena.player
-    if player.alive and not player.in_stasis() and not pve['triggered']:
-        x, y = player.position_at(now)
+    if not pve['triggered']:
         left, top, width, height = arena.geometry.data['pve_ambush_zone']
-        if left <= x <= left+width and top <= y <= top+height:
-            packets += ambush(arena, now)
+        for i in arena.pk['stats']:
+            player=arena.actors[i]
+            if not player.alive or player.in_stasis():continue
+            x,y=player.position_at(now)
+            if left<=x<=left+width and top<=y<=top+height:
+                packets+=ambush(arena,now)
+                break
     remaining = []
     for record in pve['spawns']:
         if now >= record['spawn_due_at']:
@@ -211,6 +216,8 @@ def finish(arena, now, won=False):
         actor.position, actor.motion = actor.position_at(now), None
     arena.pending.clear()
     arena.state['room']['state'] = 0  # RST_WAIT for the native return-to-room flow.
+    if arena.state['room'].get('team_pve'):
+        return [settlement(arena)]
     from pve_progress import reward_packet
     # S1708 clears isServerInBattle, but not Flash's isInBattle. EXIT_END
     # clears the latter without navigating away from the PvE result panel.
@@ -219,14 +226,19 @@ def finish(arena, now, won=False):
     return [exit_end, reward_packet(won, arena.state), settlement(arena)]
 
 
-def settlement(arena):
-    pk = arena.pk; actor = arena.player; won = pk['winner'] == 1
-    stats = pk['stats'][1]
-    row = struct.pack('<IIH21i4hi7B4H5B', actor.info['acct_id'], actor.info['tank_id'], 21, *stats,
-                      0, 0, 0, 0, 0, 0, int(won), 0, 0, actor.info['tank_level'], 1, 1,
-                      0, 0, 0, 0, *evaluation(arena))
+def settlement(arena, viewer=None):
+    pk = arena.pk; actor = viewer or arena.player; won = pk['winner'] == 1
+    coop = arena.state['room'].get('team_pve')
+    stats = pk['stats'][actor.id]
+    award = actor.state['battle'].get('team_award', {}) if coop else {}
+    row = struct.pack('<IIH21i4hi7B', actor.info['acct_id'], actor.info['tank_id'], 21, *stats,
+                      0, 0, 0, 0, 0, 0, int(won), 0, 0, actor.info['tank_level'], 2 if coop else 1, 1)
+    for key in ('exp','silver'):
+        value=award.get(key,0)
+        row+=struct.pack('<Hii',1,0,value) if value else struct.pack('<H',0)
+    row+=struct.pack('<2H5B',0,0,*evaluation(arena))
     uid = arena.state['battle']['pve_run'].encode()
-    header = struct.pack('<IIIBBBhhH', arena.scene_id, arena.geometry.id, pk['elapsed'], 4, pk['winner'], 1,
+    header = struct.pack('<IIIBBBhhH', arena.scene_id, arena.geometry.id, pk['elapsed'], 3 if coop else 4, pk['winner'], 1,
                          pk['pve']['lives'], 0, 1)
     tail = struct.pack('<HffB7IH', 0, 1., 1., 0, *([0]*7), len(uid)) + uid
     return 1708, header+row+tail

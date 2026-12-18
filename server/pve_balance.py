@@ -63,8 +63,13 @@ def _config():
 
 def requested_map(room):
     """Validate the saved room contract without interpreting a room display name."""
-    if room.get('room_type') != 4 or room.get('map_id') not in MAPS:
-        raise ValueError('PvE balance requires a supported solo room')
+    if room.get('team_pve'):
+        from team_pve import MAP_ID, ROOM_TYPE
+        allowed = room.get('room_type') == ROOM_TYPE and room.get('map_id') == MAP_ID
+    else:
+        allowed = room.get('room_type') == 4 and room.get('map_id') in MAPS
+    if not allowed:
+        raise ValueError('PvE balance requires a supported room and map')
     difficulty = room.get('pve_difficulty', 0)
     if type(difficulty) is not int or difficulty not in (0, 1):
         raise ValueError('Invalid PvE difficulty')

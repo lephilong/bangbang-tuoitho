@@ -307,7 +307,11 @@ class BattleService:
         try:
             db.execute('BEGIN IMMEDIATE')
             db.execute(DDL)
+            from team_pve import schema
+            schema(db)
             ranked_matches.maintain(db)
+            db.execute('''DELETE FROM team_pve_runs WHERE outcome IS NULL AND match_uuid IN
+                         (SELECT match_uuid FROM multiplayer_matches WHERE phase='loading')''')
             db.execute("UPDATE multiplayer_matches SET phase='interrupted' WHERE phase IN ('loading','battle')")
             for row in db.execute('SELECT profile_id,state FROM worlds').fetchall():
                 state=json.loads(row['state'])
@@ -346,10 +350,14 @@ class BattleService:
         room=dict(human_states[owner].get('room') or {})
         # Private native brief bytes never enter the persistent canonical world.
         room.update({k:deepcopy(v) for k,v in config.items() if k not in ('members','bots','private','config')})
-        room.update(room_id=room_id,room_type=9 if config.get('ranked',room.get('ranked')) else 2,
-                    max_num=10,multiplayer=True)
+        coop = config.get('team_pve') is True
+        if coop:
+            import team_pve
+        room.update(room_id=room_id,room_type=team_pve.ROOM_TYPE if coop else 9 if config.get('ranked',room.get('ranked')) else 2,
+                    max_num=team_pve.SIZE if coop else 10,multiplayer=True)
         room['ranked']=room['room_type']==9
-        if room.get('map_id') not in BOT_MAPS or room.get('tank_test'):
+        valid_map = room.get('map_id') == team_pve.MAP_ID if coop else room.get('map_id') in BOT_MAPS
+        if not valid_map or room.get('tank_test'):
             raise ValueError('Bản đồ này chưa hỗ trợ phòng nhiều người.')
         states,objects,occupied,camps={}, {}, set(), {1:0,2:0}
         for ident,original in human_states.items():
@@ -414,13 +422,18 @@ class BattleService:
             bot.update(camp=camp,side='allies' if camp==host_camp else 'enemies',in_room=True)
             if room['ranked']:
                 bot.setdefault('rank_owner_id',owner)
-        if not all(1<=count<=5 for count in camps.values()):
+        if coop and (camps!={1:team_pve.SIZE,2:0} or bots):
+            raise ValueError('PvE tổ đội cần hai người chơi cùng phe, không có bot đồng đội.')
+        if not coop and not all(1<=count<=5 for count in camps.values()):
             raise ValueError('Mỗi phe phải có từ 1 đến 5 người/bot.')
         match_uuid=uuid.uuid4().hex
         now_ms=time.time_ns()//1000000
         scene_id=self._fresh_scene_id()
         battle=dict(scene_id=scene_id,room_id=room_id,map_id=room['map_id'],loaded=0,
                     entered=False,shared=True,match_uuid=match_uuid,match_started_at=now_ms//1000)
+        if coop:
+            from pve_balance import profile_for_room
+            battle.update(pve_run=match_uuid, team_day=team_pve.day_key(), pve_balance=profile_for_room(room))
         policies=dict(room.get('bot_ai_camps') or {
             str(host_camp):room.get('bot_ai_allies',room.get('bot_ai','legacy')),
             str(3-host_camp):room.get('bot_ai_enemies',room.get('bot_ai','legacy'))})
@@ -703,9 +716,24 @@ class BattleService:
             db.execute('BEGIN IMMEDIATE')
             for match in matches:
                 settled=merged=None
+                personal={}
                 phase='finished' if match.arena.pk['finished'] else match.phase
-                if match.arena.pk['finished'] and not match.state['battle'].get('completed_recorded'):
-                    settled,merged=ranked_matches.settle_shared(db,match.states,match.arena)
+                battle=match.state['battle']
+                coop=match.state['room'].get('team_pve')
+                if coop and not match.world_json:
+                    import team_pve
+                    team_pve.reserve(db,battle['match_uuid'],match.states,battle['team_day'])
+                if match.arena.pk['finished'] and not battle.get('completed_recorded'):
+                    if coop:
+                        import team_pve
+                        ineligible=match.left|{i for i,state in match.states.items() if not state['battle'].get('entered')}
+                        personal,awards=team_pve.settle(db,battle['match_uuid'],match.states,ineligible,
+                            match.arena.pk['winner']==1,battle['team_day'])
+                        settled={ident:deepcopy(state) for ident,state in match.states.items()}
+                        for ident,state in settled.items():
+                            state['battle'].update(completed_recorded=True,team_award=awards.get(ident,{}))
+                    else:
+                        settled,merged=ranked_matches.settle_shared(db,match.states,match.arena)
                     war_id = (match.state.get('room') or {}).get('guild_war_id')
                     if war_id:
                         import guild_war
@@ -728,12 +756,17 @@ class BattleService:
                         db.execute('UPDATE worlds SET state=?,arena=NULL,updated_ms=? WHERE profile_id=?',
                                    (encoded,time.time_ns()//1000000,ident))
                         world_json[ident]=encoded
-                results.append((match,phase,settled,merged,world_json))
+                results.append((match,phase,settled,merged,world_json,personal))
             db.commit()
         except BaseException:
             db.rollback()
             raise
-        for match,phase,settled,merged,world_json in results:
+        for match,phase,settled,merged,world_json,personal in results:
+            if personal:
+                from battle_participants import private
+                for ident,packets in personal.items():
+                    actor=match.arena.actors[match.objects[ident]]
+                    match.pending.extend(private(actor,packet) for packet in packets)
             match.world_json.update(world_json)
             if settled is not None:
                 for ident,state in settled.items():
@@ -749,7 +782,14 @@ class BattleService:
         self._publish_committed(match)
 
     def _publish_committed(self,match):
-        if any(mid==1708 for mid,_ in match.pending):
+        if any(mid==1708 for mid,_ in match.pending) and match.state['room'].get('team_pve'):
+            from battle_participants import private
+            import team_pve
+            match.pending=[packet for packet in match.pending if packet[0]!=1708]
+            for ident in match.states.keys()-match.left:
+                actor=match.arena.actors[match.objects[ident]]
+                match.pending.extend(private(actor,packet) for packet in team_pve.result_packets(match.arena,actor))
+        elif any(mid==1708 for mid,_ in match.pending):
             from pk_rules import settlement
             match.pending=[packet for packet in match.pending if packet[0]!=1708]+[settlement(match.arena)]
             import ranked_matches
@@ -927,6 +967,9 @@ class BattleService:
                                  (_json(lobby),time.time_ns()//1000000,ident))
             self._db.execute('UPDATE multiplayer_matches SET phase=?,updated_ms=? WHERE room_id=?',
                              (phase,time.time_ns()//1000000,match.room_id))
+            if match.state['room'].get('team_pve') and match.phase=='loading':
+                import team_pve
+                team_pve.cancel_unstarted(self._db,match.state['battle']['match_uuid'])
             if match.state['room'].get('guild_war_id'):
                 import guild_war
                 guild_war.cancel(self._db, match.state['room']['guild_war_id'])

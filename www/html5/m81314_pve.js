@@ -589,7 +589,11 @@ export class M81314Pve {
       const itemName=this.assets.garage?.items?.[row.itemId]?.name||'Mảnh giáp sắt';
       list.append(element('li',`${row.silver.toLocaleString('vi-VN')} Bạc, ${row.exp} EXP và ${itemName} ×${row.quantity}`));
     }
-    panel.append(list,element('p','Bảng thưởng tham khảo. Máy chủ chưa mở phòng tổ đội và chưa phát các phần thưởng này.'));
+    panel.append(list,element('p','Chơi hai người ở màn Lính đánh thuê gian ác. Cả đội dùng chung 6 mạng. Thưởng theo lượt vượt ải của từng người.'));
+    panel.append(this.button('Tạo phòng PvE tổ đội',()=>{
+      this.teamInfoOpen=false;
+      return this.run(()=>this.perform('Tạo phòng PvE tổ đội',()=>this.client.createRoom({kind:'team_pve'})));
+    },{testId:'pve-team-create'}));
     panel.append(this.button('Đóng',()=>this.requestClose(),{testId:'pve-detail-close'}));
     shade.append(panel);
     return shade;
@@ -828,7 +832,7 @@ export class M81314Pve {
     if (data.hard) requirements.append(element('p', `${data.hardUnlocked ? '✓' : data.cityKnown ? '✗' : '?'} Khó: mở và hoàn thành màn thường này.`,
       !data.cityKnown ? 'is-unknown' : data.hardUnlocked ? 'is-met' : 'is-unmet'));
     if (!card.supported) requirements.append(element('p', 'Thiếu cấu hình / tài nguyên gốc.', 'is-unmet'));
-    body.append(requirements, element('p', 'PvE đơn; khó offline dùng bản đồ và cơ chế thường với chỉ số riêng. Tổ đội chưa mở. '
+    body.append(requirements, element('p', 'PvE đơn; chế độ khó dùng bản đồ thường với chỉ số riêng. Xem nút Tổ đội để chơi hai người. '
       + 'Thưởng và thể lực phía trên là dữ liệu tham khảo bản gốc; phần thưởng thực tế do máy chủ kết toán.', 'pve-hover-scope'));
     return tip;
   }

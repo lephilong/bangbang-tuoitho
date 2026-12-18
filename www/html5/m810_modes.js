@@ -31,7 +31,9 @@ export const battleMapName=(id,room=null)=>Number(id)===7&&isPracticeRoom(room)?
 export const battleObjectiveText=(id,room=null)=>{
   if(Number(id)===WORLD_BOSS_MAP)return 'Boss Thế Giới · HP chung toàn server · Hồi sinh 5 giây · Thu 8 năng lượng để thay kỹ năng E';
   if(Number(id)===7&&isPracticeRoom(room))return 'Luyện chiêu · 5 tank Lv6 · Hồi sinh sau 5 giây · Không giới hạn giờ';
-  if(isPveMap(id))return 'PvE đơn · 3 mạng · 15 phút · Hoàn thành mục tiêu của màn';
+  if(isPveMap(id))return Number(room?.roomType)===3
+    ?'PvE tổ đội · 6 mạng chung · 15 phút'
+    :'PvE đơn · 3 mạng · 15 phút · Hoàn thành mục tiêu của màn';
   if(isDeathMap(id))return 'Một mạng mỗi vòng · Thắng 2 vòng';
   const row=OBJECTIVE_MAPS.find(row=>row.mapId===Number(id));
   return row?.group==='Phá trụ'?'Phá hủy căn cứ đối phương · 15 phút'
