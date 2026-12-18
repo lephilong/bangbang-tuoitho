@@ -1,0 +1,679 @@
+{
+  "campaignId": "source-events-trial-v1",
+  "startsAt": "2026-12-18T00:00:00+07:00",
+  "endsAt": "2027-01-18T00:00:00+07:00",
+  "sourceSha256": "301148a200b341d1949f81d4a8e418ff58d7c53e8e932f7bc9041e4c8f0f1da1",
+  "roulette": {
+    "ticketPrice": 100,
+    "dailyBuyLimit": 20,
+    "rareAfterUses": 10,
+    "duplicateFragments": 5,
+    "prizes": [
+      {
+        "iCount": 1,
+        "nBuyItemID": 2600054,
+        "nDropRate": 1000,
+        "nGetUseCount": 10,
+        "nID": 146,
+        "nItemID": 2000059,
+        "nNeedItemId": 2600054,
+        "nType": 14
+      },
+      {
+        "iCount": 1,
+        "nBuyItemID": 2600054,
+        "nDropRate": 1400000,
+        "nID": 147,
+        "nItemID": 3000148,
+        "nNeedItemId": 2600054,
+        "nType": 14
+      },
+      {
+        "iCount": 2,
+        "nBuyItemID": 2600054,
+        "nDropRate": 1400000,
+        "nID": 148,
+        "nItemID": 3800002,
+        "nNeedItemId": 2600054,
+        "nType": 14
+      },
+      {
+        "iCount": 1,
+        "nBuyItemID": 2600054,
+        "nDropRate": 750000,
+        "nID": 149,
+        "nItemID": 2004215,
+        "nNeedItemId": 2600054,
+        "nType": 14
+      },
+      {
+        "iCount": 5,
+        "nBuyItemID": 2600054,
+        "nDropRate": 700000,
+        "nID": 150,
+        "nItemID": 3000151,
+        "nNeedItemId": 2600054,
+        "nType": 14
+      },
+      {
+        "iCount": 1,
+        "nBuyItemID": 2600054,
+        "nDropRate": 500000,
+        "nID": 151,
+        "nItemID": 2002042,
+        "nNeedItemId": 2600054,
+        "nType": 14
+      },
+      {
+        "iCount": 5,
+        "nBuyItemID": 2600054,
+        "nDropRate": 1496000,
+        "nID": 152,
+        "nItemID": 2003017,
+        "nNeedItemId": 2600054,
+        "nType": 14
+      },
+      {
+        "iCount": 1,
+        "nBuyItemID": 2600054,
+        "nDropRate": 1200000,
+        "nID": 153,
+        "nItemID": 2003022,
+        "nNeedItemId": 2600054,
+        "nType": 14
+      },
+      {
+        "iCount": 1,
+        "nBuyItemID": 2600054,
+        "nDropRate": 1300000,
+        "nID": 154,
+        "nItemID": 4400001,
+        "nNeedItemId": 2600054,
+        "nType": 14
+      },
+      {
+        "iCount": 1,
+        "nBuyItemID": 2600054,
+        "nDropRate": 3000,
+        "nID": 155,
+        "nItemID": 2002063,
+        "nNeedItemId": 2600054,
+        "nType": 14
+      },
+      {
+        "iCount": 1,
+        "nBuyItemID": 2600054,
+        "nDropRate": 750000,
+        "nID": 156,
+        "nItemID": 3900002,
+        "nNeedItemId": 2600054,
+        "nType": 14
+      },
+      {
+        "iCount": 1,
+        "nBuyItemID": 2600054,
+        "nDropRate": 500000,
+        "nID": 157,
+        "nItemID": 2003079,
+        "nNeedItemId": 2600054,
+        "nType": 14
+      }
+    ],
+    "rules": "Kỳ thử nghiệm: nhận 1 vé đăng nhập/ngày (cấp 1–99), mua tối đa 20 vé/ngày giá 100 Xu Vàng/vé. Vé lưu riêng theo kỳ, không dùng vé cũ hạn 2016; vé chưa dùng hết hạn cuối kỳ. Quay 1 hoặc 10 lượt. Ô Thủy Tinh tham gia từ lượt thứ 10 tích lũy, không bảo đảm trúng; trước đó trọng số ô này bằng 0 và các ô khác được chuẩn hóa lại. Tank Thủy Tinh trùng đổi 5 mảnh. Giá, hạn vé, cách áp dụng ô hiếm và quà trùng là cấu hình riêng, chưa xác minh với máy chủ gốc. BXH chỉ thống kê, chưa có thưởng hạng."
+  },
+  "cloud": {
+    "price": 100,
+    "capacity": 10,
+    "durationSeconds": 3600,
+    "dailyLimit": 20,
+    "mainRewards": [
+      {
+        "kind": "item",
+        "id": 3000151,
+        "quantity": 100
+      }
+    ],
+    "boxes": {
+      "3206019": [
+        {
+          "iBind": 1,
+          "iCount": 1,
+          "nGiveType": 1,
+          "nPresentId": 3206019,
+          "nReuseA": 2003247
+        },
+        {
+          "iBind": 1,
+          "iCount": 2,
+          "nGiveType": 1,
+          "nPresentId": 3206019,
+          "nReuseA": 8000245
+        },
+        {
+          "iBind": 1,
+          "iCount": 500,
+          "nGiveType": 1,
+          "nPresentId": 3206019,
+          "nReuseA": 8000014
+        },
+        {
+          "iBind": 1,
+          "iCount": 5,
+          "nGiveType": 1,
+          "nPresentId": 3206019,
+          "nReuseA": 2600004
+        }
+      ],
+      "3206020": [
+        {
+          "iBind": 1,
+          "iCount": 1,
+          "nGiveType": 1,
+          "nPresentId": 3206020,
+          "nReuseA": 2003255
+        },
+        {
+          "iBind": 1,
+          "iCount": 2,
+          "nGiveType": 1,
+          "nPresentId": 3206020,
+          "nReuseA": 8000245
+        },
+        {
+          "iBind": 1,
+          "iCount": 500,
+          "nGiveType": 1,
+          "nPresentId": 3206020,
+          "nReuseA": 8000014
+        },
+        {
+          "iBind": 1,
+          "iCount": 5,
+          "nGiveType": 1,
+          "nPresentId": 3206020,
+          "nReuseA": 2600004
+        }
+      ],
+      "3206021": [
+        {
+          "iBind": 1,
+          "iCount": 1,
+          "nGiveType": 1,
+          "nPresentId": 3206021,
+          "nReuseA": 2003268
+        },
+        {
+          "iBind": 1,
+          "iCount": 2,
+          "nGiveType": 1,
+          "nPresentId": 3206021,
+          "nReuseA": 8000245
+        },
+        {
+          "iBind": 1,
+          "iCount": 500,
+          "nGiveType": 1,
+          "nPresentId": 3206021,
+          "nReuseA": 8000014
+        },
+        {
+          "iBind": 1,
+          "iCount": 5,
+          "nGiveType": 1,
+          "nPresentId": 3206021,
+          "nReuseA": 2600004
+        }
+      ],
+      "3206022": [
+        {
+          "iBind": 1,
+          "iCount": 1,
+          "nGiveType": 1,
+          "nPresentId": 3206022,
+          "nReuseA": 2003505
+        },
+        {
+          "iBind": 1,
+          "iCount": 2,
+          "nGiveType": 1,
+          "nPresentId": 3206022,
+          "nReuseA": 8000245
+        },
+        {
+          "iBind": 1,
+          "iCount": 500,
+          "nGiveType": 1,
+          "nPresentId": 3206022,
+          "nReuseA": 8000014
+        },
+        {
+          "iBind": 1,
+          "iCount": 5,
+          "nGiveType": 1,
+          "nPresentId": 3206022,
+          "nReuseA": 2600004
+        }
+      ]
+    },
+    "rules": "Mua chung kỳ thử nghiệm: 100 Xu Vàng/suất, tối đa 20 suất/người/ngày; mỗi đợt 10 suất và tối đa 60 phút. Chọn 1 bộ quà bảo đảm, nội dung theo ItemPresent và nhận thẳng vào túi. Giải chính: 100 Phiếu skin Tank, gửi Hòm thư. Mỗi suất có xác suất trúng 1/10. Đủ 10 suất mở thưởng ngay; hết 60 phút khi chưa đủ vẫn chọn ngẫu nhiên trong 10 vị trí, vị trí chưa bán thì không có người trúng. Không hoàn Xu Vàng; quà bảo đảm vẫn giữ. Loại tiền, số suất, thời hạn, cách chọn bộ quà và giải chính là cấu hình riêng. Vé Siêu Quay và Quả cầu thần bí nhận được hiện lưu trong túi; tính năng sử dụng hai đạo cụ này chưa mở."
+  },
+  "fixedPacks": {
+    "2002042": [
+      {
+        "iBind": 1,
+        "iCount": 188,
+        "nGiveType": 2,
+        "nPresentId": 2002042,
+        "nReuseA": 3
+      }
+    ],
+    "2002063": [
+      {
+        "iBind": 1,
+        "iCount": 8888,
+        "nGiveType": 2,
+        "nPresentId": 2002063,
+        "nReuseA": 3
+      }
+    ],
+    "2003017": [
+      {
+        "iBind": 1,
+        "iCount": 10000,
+        "nGiveType": 2,
+        "nPresentId": 2003017,
+        "nReuseA": 2
+      }
+    ],
+    "2003022": [
+      {
+        "iBind": 1,
+        "iCount": 50,
+        "nGiveType": 1,
+        "nPresentId": 2003022,
+        "nReuseA": 3000052
+      }
+    ]
+  },
+  "items": {
+    "2000059": {
+      "iQuality": 4,
+      "iReuseA": 10000079,
+      "iSalePrice": 500,
+      "iStackMax": 1,
+      "nBulletFlag": 344,
+      "nContType": 2,
+      "nItemId": 2000059,
+      "nSaleCoinType": 3,
+      "nType": 46,
+      "szDesc": "在包裹中使用，获得“海妖”这辆坦克。",
+      "szIconPath1": "haiyao_pf_lock01.png",
+      "szName": "Thủy Tinh"
+    },
+    "2002042": {
+      "iQuality": 2,
+      "iSalePrice": -1,
+      "iStackMax": 9999,
+      "nContType": 2,
+      "nItemId": 2002042,
+      "nSaleCoinType": 2,
+      "nType": 20,
+      "szDesc": "使用后获得188礼券。",
+      "szIconPath1": "icon_liquan.png",
+      "szName": "188礼券"
+    },
+    "2002063": {
+      "iQuality": 4,
+      "iSalePrice": -1,
+      "iStackMax": 9999,
+      "nAutoUse": 1,
+      "nBulletFlag": 131070,
+      "nContType": 2,
+      "nItemId": 2002063,
+      "nSaleCoinType": 2,
+      "nType": 20,
+      "szBullet": "3-2000063",
+      "szDesc": "使用后获得8888礼券。",
+      "szIconPath1": "icon_liquan8888.png",
+      "szName": "8888礼券"
+    },
+    "2003017": {
+      "iQuality": 1,
+      "iSalePrice": -1,
+      "iStackMax": 9999,
+      "nContType": 2,
+      "nItemId": 2003017,
+      "nSaleCoinType": 2,
+      "nType": 20,
+      "szDesc": "晃一晃摇一摇，咦，里面含有10000银币呢！",
+      "szIconPath1": "chuxuguan.png",
+      "szName": "小猪储蓄罐"
+    },
+    "2003022": {
+      "iCanBuy": 1,
+      "iQuality": 2,
+      "iSalePrice": -1,
+      "iStackMax": 9999,
+      "nContType": 2,
+      "nItemId": 2003022,
+      "nSaleCoinType": 2,
+      "nType": 20,
+      "szDesc": "内含50个红宝石，装满了红宝石，晃一晃会哗哗响哟",
+      "szIconPath1": "hongbaoshidai.png",
+      "szName": "红宝石包"
+    },
+    "2003079": {
+      "iQuality": 4,
+      "iReuseA": 16021013,
+      "iReuseD": 10000079,
+      "iSalePrice": -1,
+      "iStackMax": 9999,
+      "nBulletFlag": 42328,
+      "nContType": 2,
+      "nItemId": 2003079,
+      "nSaleCoinType": 2,
+      "nType": 27,
+      "szDesc": "Trứng của Tank Thủy Tinh. Mở trứng: 90% nhận ngẫu nhiên 1–5 Mảnh Thủy Tinh, 5% nhận trực tiếp Tank Thủy Tinh LV1, 5% nhận ngẫu nhiên: 10.000 Xu Bạc, 50 Topaz, 50 Mảnh Sắt, 5 Thủy Tinh Moonlight hoặc 5 Thạch Anh Mặt Trời. Giá: 299 Xu vàng hoặc Xu khóa.",
+      "szIconPath1": "haiyaoegg.png",
+      "szName": "Trứng Thủy Tinh"
+    },
+    "2003247": {
+      "iQuality": 4,
+      "iSalePrice": 10000,
+      "iStackMax": 9999,
+      "nContType": 3,
+      "nItemId": 2003247,
+      "nSaleCoinType": 2,
+      "nType": 26,
+      "szDesc": "集齐一定数量赵云碎片即可兑换赵云。",
+      "szIconPath1": "ds_zhaoyun.png",
+      "szName": "赵云碎片"
+    },
+    "2003255": {
+      "iQuality": 4,
+      "iSalePrice": 10000,
+      "iStackMax": 9999,
+      "nContType": 3,
+      "nItemId": 2003255,
+      "nSaleCoinType": 2,
+      "nType": 26,
+      "szDesc": "集齐一定数量吕布碎片即可兑换坦克【吕布】。",
+      "szIconPath1": "ds_lvbu.png",
+      "szName": "吕布碎片"
+    },
+    "2003268": {
+      "iQuality": 4,
+      "iSalePrice": 10000,
+      "iStackMax": 9999,
+      "nContType": 3,
+      "nItemId": 2003268,
+      "nSaleCoinType": 2,
+      "nType": 26,
+      "szDesc": "集齐一定数量英雄王碎片即可兑换坦克【英雄王】。",
+      "szIconPath1": "ds_jinshanshan.png",
+      "szName": "英雄王碎片"
+    },
+    "2003505": {
+      "iQuality": 4,
+      "iReuseB": 10000112,
+      "iSalePrice": 2000,
+      "iStackMax": 9999,
+      "nBulletFlag": 16,
+      "nContType": 3,
+      "nItemId": 2003505,
+      "nSaleCoinType": 2,
+      "nType": 26,
+      "szDesc": "Thu thập 100 Mảnh Chu Du để đổi Tank Chu Du tại mục ĐỔI > TANK ITEM. Bán trong túi: 2.000 Bạc mỗi mảnh.",
+      "szIconPath1": "ds_zhouyu.png",
+      "szName": "Mảnh Chu Du"
+    },
+    "2004215": {
+      "iQuality": 4,
+      "iReuseA": 16020037,
+      "iSalePrice": -1,
+      "iStackMax": 9999,
+      "nContType": 2,
+      "nItemId": 2004215,
+      "nSaleCoinType": 2,
+      "nType": 27,
+      "szDesc": "打开有机会获得超能晶体，万能核心，纳米冷凝液，有机会开出稀有助手【炎凤】哦！",
+      "szIconPath1": "egg_yanfeng.png",
+      "szName": "炎凤蛋"
+    },
+    "2600004": {
+      "iQuality": 2,
+      "iSalePrice": -1,
+      "iStackMax": 9999,
+      "nBulletFlag": 16,
+      "nContType": 2,
+      "nItemId": 2600004,
+      "nSaleCoinType": 2,
+      "nType": 75,
+      "szDesc": "散发着神秘气息的水晶球，可以开启神秘大转盘，双击打开。",
+      "szIconPath1": "shenmiqiu.png",
+      "szName": "神秘球"
+    },
+    "2600054": {
+      "iQuality": 5,
+      "iReuseA": 2600054,
+      "iSalePrice": -1,
+      "iStackMax": 9999,
+      "nContType": 2,
+      "nItemId": 2600054,
+      "nOutChannel": 4,
+      "nSaleCoinType": 2,
+      "nType": 67,
+      "szDesc": "用于转动周年活动转盘",
+      "szIconPath1": "zhouniantouzi.png",
+      "szName": "1个转盘骰子",
+      "szTimeLimit": "2016-10-24 23:59:59"
+    },
+    "2900055": {
+      "iQuality": 4,
+      "iReuseA": 1,
+      "iReuseB": 10000079,
+      "iSalePrice": 2000,
+      "iStackMax": 9999,
+      "nBulletFlag": 16,
+      "nContType": 3,
+      "nItemId": 2900055,
+      "nSaleCoinType": 2,
+      "nType": 26,
+      "szDesc": "Thu thập 100 Mảnh Thủy Tinh để đổi Tank Thủy Tinh tại mục ĐỔI > TANK ITEM. Bán trong túi: 2.000 Bạc mỗi mảnh.",
+      "szIconPath1": "haiyao_pf_lock01.png",
+      "szName": "Mảnh Thủy Tinh"
+    },
+    "3000001": {
+      "iPackage": 2004075,
+      "iSalePrice": -1,
+      "iStackMax": 9999,
+      "nContType": 3,
+      "nItemId": 3000001,
+      "nSaleCoinType": 2,
+      "nType": 26,
+      "szDesc": "坦克一级通用材料。一块铁，哦，相信我，你一定见过它。",
+      "szIconPath1": "icon_upitem_a_01.png",
+      "szName": "铁装甲片"
+    },
+    "3000051": {
+      "iSalePrice": -1,
+      "iStackMax": 9999,
+      "nContType": 3,
+      "nItemId": 3000051,
+      "nSaleCoinType": 2,
+      "nType": 26,
+      "szDesc": "坦克一级升级材料。黄色的宝石，十分常见，据说有人拿它来装饰屋子。",
+      "szIconPath1": "icon_upitem_f_01.png",
+      "szName": "黄宝石"
+    },
+    "3000052": {
+      "iPackage": 2004074,
+      "iQuality": 1,
+      "iSalePrice": -1,
+      "iStackMax": 9999,
+      "nContType": 3,
+      "nItemId": 3000052,
+      "nSaleCoinType": 2,
+      "nType": 26,
+      "szDesc": "坦克二级升级材料。红色的宝石，亮晶晶的很好看，因此十分受首饰店的欢迎。",
+      "szIconPath1": "icon_upitem_f_02.png",
+      "szName": "红宝石"
+    },
+    "3000147": {
+      "iCanBuy": 1,
+      "iQuality": 2,
+      "iSalePrice": -1,
+      "iStackMax": 9999,
+      "nBulletFlag": 8320,
+      "nContType": 3,
+      "nItemId": 3000147,
+      "nSaleCoinType": 2,
+      "nType": 26,
+      "szDesc": "蕴含月亮精华，拥有月亮的能量级别的水晶，坦克升级的必备物品。",
+      "szIconPath1": "icon_superskillitem_01.png",
+      "szName": "月亮水晶"
+    },
+    "3000148": {
+      "iCanBuy": 1,
+      "iQuality": 3,
+      "iSalePrice": -1,
+      "iStackMax": 9999,
+      "nBulletFlag": 9344,
+      "nContType": 3,
+      "nItemId": 3000148,
+      "nSaleCoinType": 2,
+      "nType": 26,
+      "szDesc": "蕴含太阳精华，拥有太阳的能量级别的水晶，坦克升级的必备物品。",
+      "szIconPath1": "icon_skillitem_01.png",
+      "szName": "太阳水晶"
+    },
+    "3000151": {
+      "iCanBuy": 1,
+      "iQuality": 2,
+      "iSalePrice": -1,
+      "iStackMax": 9999,
+      "nContType": 3,
+      "nItemId": 3000151,
+      "nSaleCoinType": 2,
+      "nType": 26,
+      "szDesc": "坦克美容院消费用的消费券，可以在兑换系统里面兑换某些稀有特殊的坦克皮肤。",
+      "szIconPath1": "meirongquan.png",
+      "szName": "坦克皮肤消费券"
+    },
+    "3800002": {
+      "iCanBuy": 1,
+      "iQuality": 1,
+      "iSalePrice": 1000,
+      "iStackMax": 9999,
+      "nBulletFlag": 2,
+      "nContType": 3,
+      "nItemId": 3800002,
+      "nOutChannel": 1,
+      "nSaleCoinType": 2,
+      "nType": 38,
+      "szDesc": "用于强化次数为11到20的小助手强化，由多种珍贵矿物融合冶炼的晶体，蕴含着可怕的能量，能量强度2。",
+      "szIconPath1": "icon_zhushou_qianghua02.png",
+      "szName": "2级超能晶体"
+    },
+    "3900002": {
+      "iCanBuy": 1,
+      "iQuality": 2,
+      "iReuseA": 1000000,
+      "iReuseB": 1,
+      "iReuseC": 132,
+      "iSalePrice": -1,
+      "iStackMax": 9999,
+      "nContType": 3,
+      "nItemId": 3900002,
+      "nSaleCoinType": 2,
+      "nType": 39,
+      "szDesc": "小助手加3星和4星时，可以增加10%的加星成功率；放置多个会有额外的成功率加成：放置2个可增加40%的成功率，放置3个可增加90%的成功率。精细度达到纳米级的金属冷凝液，促使金属融合，编号No.2。",
+      "szIconPath1": "icon_zhushou_jinhua2.png",
+      "szName": "纳米冷凝液No.2"
+    },
+    "4400001": {
+      "iCanBuy": 1,
+      "iQuality": 2,
+      "iSalePrice": 1000,
+      "iStackMax": 9999,
+      "nBulletFlag": 2050,
+      "nContType": 3,
+      "nItemId": 4400001,
+      "nOutChannel": 1,
+      "nSaleCoinType": 2,
+      "nType": 41,
+      "szDesc": "可以作为助手1星和2星的升星材料，兼容性极强的能量核心，助手的动力来源。",
+      "szIconPath1": "icon_jiaxingcailiao01.png",
+      "szName": "万能核心No.1"
+    },
+    "4441008": {
+      "iQuality": 4,
+      "iReuseA": 44014,
+      "iReuseD": 440022,
+      "iSalePrice": -1,
+      "iStackMax": 1,
+      "nBulletFlag": 16730,
+      "nContType": 5,
+      "nItemId": 4441008,
+      "nSaleCoinType": 2,
+      "nSplitDropId": 1120040,
+      "nType": 36,
+      "szDesc": "绚丽的羽毛并不代表它已经成年，尽管如此它却完美地传承了不为人知的火焰能力。#ENTER##COLOR_fff333_拆解可获得2~3个H8型AI残片。_END#",
+      "szIconPath1": "icon_zs_fenghuang03.png",
+      "szName": "炎凤"
+    },
+    "8000014": {
+      "iQuality": 3,
+      "iSalePrice": -1,
+      "iStackMax": 99999,
+      "nContType": 3,
+      "nItemId": 8000014,
+      "nSaleCoinType": 2,
+      "nType": 26,
+      "szDesc": "能量水晶：可在坦克皮肤界面兑换A和S级坦克皮肤哦！#COLOR_fff333_参与挑战赛，争霸赛，团队战役可获得。_END#",
+      "szIconPath1": "nengliangshuijing.png",
+      "szName": "能量水晶"
+    },
+    "8000245": {
+      "iQuality": 5,
+      "iSalePrice": -1,
+      "iStackMax": 999,
+      "nContType": 2,
+      "nItemId": 8000245,
+      "nSaleCoinType": 2,
+      "nType": 75,
+      "szDesc": "可以在【超级幸运转盘】中抽取奖励。20级以后可开启幸运转盘抽取月石等好礼！",
+      "szIconPath1": "letouquan.png",
+      "szName": "超级抽奖券"
+    }
+  },
+  "names": {
+    "2000059": "Tank Thủy Tinh",
+    "2002042": "Gói 188 Xu Khóa",
+    "2002063": "Gói 8.888 Xu Khóa",
+    "2003017": "Heo đất",
+    "2003022": "Túi Hồng Ngọc",
+    "2003079": "Trứng Thủy Tinh",
+    "2003247": "Mảnh Triệu Vân",
+    "2003255": "Mảnh Lữ Bố",
+    "2003268": "Mảnh Anh Hùng Vương",
+    "2003505": "Mảnh Chu Du",
+    "2004215": "Trứng Phượng Hoàng Lửa",
+    "2600004": "Quả cầu thần bí",
+    "2600054": "Vé quay kỳ thử nghiệm",
+    "2900055": "Mảnh Thủy Tinh",
+    "3000001": "Mảnh giáp sắt",
+    "3000051": "Hoàng Ngọc",
+    "3000052": "Hồng Ngọc",
+    "3000147": "Tinh thể Ánh Trăng",
+    "3000148": "Tinh thể Mặt Trời",
+    "3000151": "Phiếu skin Tank",
+    "3800002": "Tinh Thể Siêu Năng II",
+    "3900002": "Dung dịch tăng tỷ lệ No.2",
+    "4400001": "Lõi Vạn Năng I",
+    "4441008": "Trợ thủ Phượng Hoàng Lửa",
+    "8000014": "Tinh thể năng lượng",
+    "8000245": "Vé Siêu Quay"
+  },
+  "eggRules": "Mở trứng trong bảng này dùng tỷ lệ riêng: Thủy Tinh 90% nhận 1–5 mảnh, 5% tank (trùng đổi 5 mảnh), 5% vật liệu. Phượng Hoàng Lửa: 5% trợ thủ 4441008, 95% chọn đều Lõi I, Siêu Năng II hoặc dung dịch No.2. Tỷ lệ mở trứng chưa được xác minh với máy chủ gốc. Vé Siêu Quay và Quả cầu thần bí từ bộ quà được giữ trong túi; tính năng dùng hai đạo cụ này chưa mở."
+}

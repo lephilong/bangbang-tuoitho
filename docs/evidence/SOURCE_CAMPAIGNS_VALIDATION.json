@@ -1,0 +1,55 @@
+{
+  "build": "bb-source-events-20261219h",
+  "python": {"run": 164, "failed": 0, "skipped": 1, "skipReason": "Local native combat fixture unavailable"},
+  "eventTransactionCases": 9,
+  "javascript": {"run": 264, "failed": 0},
+  "stagingBrowser": {
+    "freshIsolatedAccount": true,
+    "realLoginTicket": true,
+    "realTicketPurchase": true,
+    "realSpins": 10,
+    "cloudPartsPurchased": 10,
+    "cloudGuaranteedRewardsReceived": true,
+    "cloudPrizeMailDelivered": true,
+    "cloudPrizeClaimedThroughNativeMailbox": true,
+    "idempotent": true,
+    "reloadPreserved": true,
+    "authenticated": true,
+    "narrowViewportWidth": 390,
+    "pageErrors": []
+  },
+  "isolatedSourceDatabase": {
+    "originalDatabaseModified": false,
+    "allTwelveSourceSlots": true,
+    "fixedPacksExpanded": true,
+    "phoenixHelperNativeAttributes": true,
+    "waterEggRealFragments": true,
+    "unownedTankPermanentLevelOne": true
+  },
+  "deployment": {
+    "verifiedFiles": 9,
+    "nativeConnectionsBeforeDeploy": 0,
+    "codeAndDatabaseBackedUp": true,
+    "serverRestarted": true,
+    "healthy": true
+  },
+  "publicWebsite": {
+    "matchedFiles": ["index.html", "m834_activities.js", "m836_campaigns.js", "m8_ui.js"],
+    "freshIsolatedAccount": true,
+    "realLoginTicket": true,
+    "realSpin": true,
+    "idempotent": true,
+    "reloadPreserved": true,
+    "cloudLiveData": true,
+    "cloudPurchaseNotPerformed": true,
+    "authenticated": true,
+    "pageErrors": []
+  },
+  "limitations": [
+    "Roulette ticket purchase/expiry, rare-use gate, duplicate conversion and egg opening rates are disclosed local policy.",
+    "Cloud campaign capacity, deadline, payment currency, box choice, winner selection and main prize are disclosed local policy.",
+    "Roulette leaderboard has no rank prizes.",
+    "Native super-lottery tickets and mystery balls from guaranteed packages are stored but their consumers are not implemented.",
+    "Fourteen other catalog entries remain locked."
+  ]
+}

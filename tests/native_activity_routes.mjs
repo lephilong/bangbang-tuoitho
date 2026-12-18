@@ -8,7 +8,7 @@ import {GIFTS_NATIVE_CATALOG} from '../www/html5/m834_gifts_catalog.js';
 
 test('activity center opens only implemented destinations and preserves closed events',()=>{
  for(const [id,route]of [[309,'mystery'],[350,'wheel'],[99124,'growth'],[990040,'bonfire'],[8,'worldboss']])assert.equal(activityRoute({nId:id,nLevel:1},{level:36,hour:15}),route);
- for(const id of [351,99007,99016,99035,99042])assert.equal(activityRoute({nId:id},{level:36,hour:15}),null);
+ for(const id of [99007,99016,99042])assert.equal(activityRoute({nId:id},{level:36,hour:15}),null);
  assert.equal(activityRoute({nId:309},{phase:'scene',level:36,hour:15}),null);
 });
 test('ranked center checks the exact opening boundary and source minimum level',()=>{
@@ -49,7 +49,7 @@ test('displayed reference bonuses preserve count, silver, EXP and materials by s
 });
 
 
-test('source guides cover the locked events without treating reference rules as live',()=>{
+test('source guides distinguish missing source rules from the implemented local trials',()=>{
  const mappings={
   1:[1],2:[2],3:[3,5],4:[4,6,7],28:[401,402],32:[403,404],7:[99007],
   16:[99016],35:[99035],36:[99036],42:[99042],135:[351],
@@ -58,7 +58,7 @@ test('source guides cover the locked events without treating reference rules as 
   const row={nId,nType:Number(type),nLevel:1};
   assert.ok(sourceEventGuide(row).facts.length);
   assert.ok(sourceEventGuide(row).missing);
-  assert.equal(activityRoute(row,{level:36,hour:20}),nId===99036?'finance':null);
+  assert.equal(activityRoute(row,{level:36,hour:20}),({99036:'finance',99035:'cloud',351:'roulette14'})[nId]||null);
  }
  assert.equal(sourceEventGuide({nType:28}).permanentTanks,5);
  assert.match(sourceEventGuide({nType:35}).facts.join(' '),/20 phần\/ngày/);
@@ -80,7 +80,7 @@ test('roulette preview retains the conditional prize and full base weight table'
 test('event filters partition the real catalog without advertising locked events as playable',()=>{
  const all=GIFTS_NATIVE_CATALOG.activities;
  const available=filterActivities(all,'available'),locked=filterActivities(all,'locked');
- assert.equal(all.length,23);assert.equal(available.length,7);assert.equal(locked.length,16);
+ assert.equal(all.length,23);assert.equal(available.length,9);assert.equal(locked.length,14);
  assert.deepEqual(filterActivities(all,'all'),all);
  assert.equal(new Set([...available,...locked].map(row=>row.nId)).size,all.length);
  for(const row of locked){
@@ -135,10 +135,10 @@ test('source finance minimum is sixteen and the separate growth maximum is not a
  for(const level of [1,15,16,99])assert.equal(activityRoute(row,{level,hour:20}),level>=16?'finance':null);
 });
 
-test('cloud formula facts preserve the guaranteed wrapper and four related boxes without enabling a purchase',()=>{
+test('cloud formula facts preserve the guaranteed wrapper and four related boxes for the trial handler',()=>{
  assert.deepEqual(EVENT_SOURCE_CONSTANTS.cloud,{price:100,packageId:3206016,boxIds:[3206019,3206020,3206021,3206022]});
  const row=GIFTS_NATIVE_CATALOG.activities.find(row=>row.nId===99035);
  assert.match(sourceEventGuide(row).facts.join(' '),/Loại tiền thanh toán chưa được xác minh/);
  assert.equal(sourceEventChecklist(row).find(r=>r.id==='payment-currency').state,'unknown');
- assert.equal(activityRoute(row,{level:99,hour:20}),null);
+ assert.equal(activityRoute(row,{level:99,hour:20}),'cloud');
 });

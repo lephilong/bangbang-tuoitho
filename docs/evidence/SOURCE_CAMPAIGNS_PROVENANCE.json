@@ -1,0 +1,87 @@
+{
+  "notice": "Recovered client template snapshot and controllers, not the commercial event server implementation. No player data.",
+  "inputTablesSha256": "301148a200b341d1949f81d4a8e418ff58d7c53e8e932f7bc9041e4c8f0f1da1",
+  "runtimeCatalogSha256": "d291b2af3f1984d1d5ec4cd6e58a0e4c4390bd8147e88310c9fab403f6694d1c",
+  "controllers": [
+    {
+      "path": "view/roulette/LuckRouletteView.as",
+      "sha256": "01397660068f5bce161b0cd88f0cd8ff5fe0db3f8f941a88a25c7b997c7c0fd8"
+    },
+    {
+      "path": "view/roulette/SlotRewardProxy.as",
+      "sha256": "3a74228196b975978068b9e1a6da8d9d02999b41a8f9babab0a94c987cd73b9b"
+    },
+    {
+      "path": "II/model/cloudshop/CloudShopUtil.as",
+      "sha256": "aba8cd6d5a139347a5e97f79e85a79ac780c43007e91563c63922378fa1a2516"
+    },
+    {
+      "path": "II/view/reward/CloudGuaranteedItemProxy.as",
+      "sha256": "a128f0f7a9d810b040c906ef4f8785a068d0e63e6e1d65e34bdffbb7a94a84ea"
+    },
+    {
+      "path": "II/model/cloudshop/CloudShopModel.as",
+      "sha256": "1153ed00a0888ec5a7fcaf130582385ee80217fe0d5d68ee82e0a54a7b178781"
+    }
+  ],
+  "verified": {
+    "rouletteType": 14,
+    "slotIds": [
+      146,
+      147,
+      148,
+      149,
+      150,
+      151,
+      152,
+      153,
+      154,
+      155,
+      156,
+      157
+    ],
+    "weightTotal": 10000000,
+    "loginQuest": 27010,
+    "nativeTicket": 2600054,
+    "sourceTicketExpiry": "2016-10-24 23:59:59",
+    "cloudExpressions": [
+      501,
+      502,
+      503
+    ],
+    "guaranteedWrapper": 3206016,
+    "guaranteedBoxes": [
+      3206019,
+      3206020,
+      3206021,
+      3206022
+    ],
+    "guaranteedItemPresentRows": 16
+  },
+  "unverifiedSourceRules": [
+    "Meaning of nGetUseCount=10 on the original server",
+    "Replacement expiry, purchase price and currency for roulette tickets",
+    "Original egg opening rates",
+    "Cloud szParam1/2/3 campaign settings, winner-selection algorithm and actual main prize",
+    "Rank reward tables and deadlines"
+  ],
+  "localPolicies": {
+    "source": "server/source_campaigns_catalog.json",
+    "publishedInInterface": true,
+    "rouletteTicketPriceCash": 100,
+    "rouletteDailyPurchaseLimit": 20,
+    "rareEligibleFromUse": 10,
+    "duplicateTankFragments": 5,
+    "cloudPriceCash": 100,
+    "cloudCapacity": 10,
+    "cloudDurationSeconds": 3600,
+    "cloudDailyLimit": 20,
+    "cloudMainRewards": [
+      {
+        "kind": "item",
+        "id": 3000151,
+        "quantity": 100
+      }
+    ]
+  }
+}

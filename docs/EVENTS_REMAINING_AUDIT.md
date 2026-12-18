@@ -1,14 +1,15 @@
 # Sự kiện còn khóa: kết quả đối chiếu và dữ liệu còn thiếu
 
-Bản cập nhật `bb-finance-20261219g` mở **Quỹ đầu tư thử nghiệm chơi thật**, có mua,
-trừ tiền và nhận quà theo ngày; xem [luật và hướng dẫn](FINANCE_FUND.md).
-Danh mục hiện có 23 mục: 7 mục đã có chức năng và 16 mục chưa có đủ luật máy chủ.
+Bản `bb-source-events-20261219h` mở thêm **Vòng quay may mắn riêng và Mua chung
+chơi thật**; xem [luật nguồn, cấu hình riêng và hướng dẫn](SOURCE_ROULETTE_CLOUD.md).
+Quỹ đầu tư đã mở trước đó: [hướng dẫn](FINANCE_FUND.md).
+Danh mục hiện có 23 mục: 9 mục đã có chức năng và 14 mục chưa có đủ luật máy chủ.
 Không được dùng trạng thái “đạt điều kiện” của client để tự mở phòng, thu tiền,
 trừ vé hoặc phát thưởng.
 
 ## Thay đổi có thể kiểm tra trên web
 
-- Bộ lọc Tất cả / Sự kiện có sẵn / Sự kiện chưa mở, số lượng 23 / 7 / 16.
+- Bộ lọc Tất cả / Sự kiện có sẵn / Sự kiện chưa mở, số lượng 23 / 9 / 14.
 - Luật & điều kiện hiển thị cấp nhân vật, trạng thái sảnh, lịch giờ Việt Nam và
   số tank vĩnh viễn đang sở hữu. Tank thuê và bản trùng không đủ điều kiện 5 tank.
 - Điều kiện cập nhật khi thông tin tài khoản hoặc giờ máy chủ thay đổi; thiếu
@@ -21,8 +22,8 @@ trừ vé hoặc phát thưởng.
 - Xác minh giá nguồn 100 cho Quỹ đầu tư và Mua chung; chưa gắn loại tiền khi
   chưa có bằng chứng. Mua chung có gói bảo đảm 3206016, tham chiếu bốn hộp
   3206019/3206020/3206021/3206022. Chưa suy ra tỷ lệ hoặc cách chọn hộp.
-- Vòng quay riêng hiển thị 12 ô bằng trọng số nguyên trong nguồn, không quảng
-  cáo tỷ lệ trúng khi chưa biết cách áp dụng điều kiện của ô hiếm.
+- Vòng quay riêng đã nhận vé/quay/mở trứng thật. Tỷ lệ hiển thị theo luật kỳ thử
+  nghiệm, công bố rõ cách áp dụng trường ô hiếm chưa xác minh từ máy chủ gốc.
 - Escape đóng bảng chi tiết và trả focus về nút mở; cửa sổ hẹp vẫn cuộn được.
 
 “Sự kiện có sẵn” chỉ là các chức năng đã có máy chủ hỗ trợ. Điều kiện cấp,
@@ -54,7 +55,7 @@ Bộ dữ liệu đang có là snapshot mẫu của dự án đang sử dụng, 
 mại Bang Bang hoặc máy chủ Netzone hiện tại. Mã client mô tả giao thức và cách
 trình bày, không cung cấp toàn bộ cách tính thưởng của máy chủ.
 
-## Danh sách đầy đủ 16 mục chưa mở
+## Danh sách đầy đủ 14 mục chưa mở
 
 | ID hoạt động | Sự kiện | Đã tìm được | Còn thiếu để chơi và nhận thưởng đúng luật |
 | --- | --- | --- | --- |
@@ -64,14 +65,12 @@ trình bày, không cung cấp toàn bộ cách tính thưởng của máy chủ
 | 4, 6, 7 | Tăng rơi PvP | Enum AT_PVP_MATCH_MULTI_DROP, danh sách map và tham số | Bảng rơi cơ sở, ý nghĩa và cách áp dụng tham số, quyết toán chống nhận trùng |
 | 401, 402 | Hỏa lực | RuleDescription 2, cấp 8, 5 tank vĩnh viễn, đồng đội không trùng tank | Hệ số máu/tốc bắn/hồi chiêu/khống chế/hồi sinh và thưởng trận |
 | 403, 404 | Bóng lửa | RuleDescription 5, cấp 8, Q/đạo cụ/dung nham, 8 tank theo tuần | Danh sách tank do máy chủ chọn, lực đẩy theo HP, bảng rơi, sát thương và thưởng |
-| 351 | Lucky Roulette riêng | Quest 27010 → vé 2600054 → Roulette loại 14; 12 ô, tổng trọng số 10.000.000 | Hạn vé thay thế, điều kiện nGetUseCount=10 của ô 146, mua/đổi vé và bảng xếp hạng |
 | 99007 | Người chơi quay lại | Stage loại 8, nhiệm vụ đăng nhập nhóm 70 và thắng nhóm 71 | Ngưỡng vắng mặt, các dòng Stage loại 8 và Quest nhóm 70/71 trong cấu hình phát thưởng |
 | 99016 | Online cao điểm | Thông báo bắt đầu và từng đợt từ máy chủ | Chu kỳ szParam1, lịch và phần thưởng từng đợt |
-| 99035 | Mua chung | RuleDescription 11; giới hạn mô tả 20 phần/ngày; MathScript 502 giá 100; 503 gói bảo đảm 3206016; 501 bốn hộp 3206019–3206022 | Loại tiền, tổng phần và limit từ szParam1/2, cách chọn hộp bảo đảm và người trúng |
 | 99042 | Thưởng giờ toàn máy chủ | NotifyGlobalTimeAwardInfo.m_awardTime | Giờ phát, điều kiện được nhận và bảng thưởng |
 
 Các dòng có nhiều ID là nhiều phiên lịch của cùng loại hoạt động, tổng cộng
-đúng 16 mục. Không dùng phần thưởng hiển thị trên nút/szDropItems làm định lượng
+đúng 14 mục. Không dùng phần thưởng hiển thị trên nút/szDropItems làm định lượng
 phần thưởng để cấp cho nhân vật.
 
 ### Mâu thuẫn vé vòng quay cần giữ rõ
@@ -84,11 +83,12 @@ khác trên máy chủ, nên không chuẩn hóa trọng số thành xác suất
 
 ## Xác minh bản cập nhật
 
-- 13 ca kiểm tra hoạt động: phân nhóm 23/7/16, ranh giới giờ/cấp/ngày, tank trùng
+- 13 ca kiểm tra hoạt động: phân nhóm 23/9/14, ranh giới giờ/cấp/ngày, tank trùng
   và tank thuê, trạng thái chưa đồng bộ, điều kiện đạt không mở sự kiện thiếu luật.
 - 4 ca Python kiểm tra bộ sinh hằng số, từ chối công thức thực thi, dòng/trường
   thiếu hoặc trùng và gói quà không khớp tham chiếu.
-- Toàn bộ bộ kiểm tra JavaScript thông thường: 262 ca đạt.
+- Toàn bộ bộ kiểm tra JavaScript hiện tại: 264 ca đạt. Python: 164 ca, 1 bỏ qua,
+  không thất bại. Chi tiết sự kiện mới trong hướng dẫn liên kết ở đầu báo cáo.
 - Trình duyệt staging kiểm tra 7 bảng chi tiết, ba bộ lọc, giữ khóa nhận thưởng,
   Escape trả focus và cửa sổ 1280/390 px. Không có lỗi JavaScript.
 - [Bằng chứng phát hành](evidence/EVENT_MATH_VALIDATION.json): cả bốn file
@@ -96,6 +96,8 @@ khác trên máy chủ, nên không chuẩn hóa trọng số thành xác suất
 
 Phần PvE tổ đội hai người đã phát hành trước đó giữ nguyên. Bản g bổ sung hai
 bảng riêng để lưu mua quỹ và ngày đã nhận, không chuyển đổi hay xóa dữ liệu cũ.
-Cần khởi động lại dịch vụ khi không còn người chơi để nạp API máy chủ mới.
+Bản h bổ sung các bảng vé, lượt quay, đợt và suất Mua chung riêng; xem hướng dẫn
+đầu báo cáo. Cần khởi động lại dịch vụ khi không còn người chơi để nạp API mới.
 Kết quả kiểm tra bản f được giữ trong liên kết bằng chứng lịch sử ở trên;
-kết quả quỹ chơi thật được ghi trong hướng dẫn và bằng chứng phát hành bản g.
+kết quả chơi thật của bản g/h có trong hướng dẫn từng sự kiện và bằng chứng
+phát hành tương ứng.

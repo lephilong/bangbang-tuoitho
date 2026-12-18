@@ -83,7 +83,8 @@ def catalog(db):
     levels = {(_number(r['nTankId']), _number(r['nLevel'])): r
               for r in rows(db, 'TankUpTemplate_table.xml')}
     pets = {_number(r['nId']): r for r in rows(db, 'BoosterTemplate_table.xml')}
-    material_ids = {2600002, 2600003, 2600006, 2600007, 8000002, 8000024, 4000001}
+    material_ids = {2600002, 2600003, 2600006, 2600007, 8000002, 8000024, 4000001,
+                    3000151}  # Reviewed native skin coupons; cloud trial mail prize.
     for filename in ('TankUpTemplate_table.xml', 'TankStrengthenTemplate_table.xml'):
         for row in rows(db, filename):
             if _number(row.get('nTankId')) not in AI_TANKS:

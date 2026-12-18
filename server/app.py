@@ -264,6 +264,12 @@ class Handler(SimpleHTTPRequestHandler):
                                                            recipient_id=int(recipient) if recipient else None))
             except ValueError as exc:
                 return self._json(400, {'success': False, 'message': str(exc)})
+        if path == '/api/source-campaigns/status':
+            session=STORE.session_from_cookie(self._cookie())
+            if not session:return self._json(401,dict(success=False,message='Chưa đăng nhập.'))
+            import source_campaigns
+            try:return self._json(200,source_campaigns.status(session['username']))
+            except ValueError as exc:return self._json(400,dict(success=False,message=str(exc)))
         if path == '/api/finance-fund/status':
             session=STORE.session_from_cookie(self._cookie())
             if not session:return self._json(401,dict(success=False,message='Chưa đăng nhập.'))
@@ -481,6 +487,12 @@ class Handler(SimpleHTTPRequestHandler):
                 return self._json(200, netzone_meta.perform(session['username'], self._read_json()))
             except ValueError as exc:
                 return self._json(400, {'success': False, 'code': getattr(exc, 'code', 'event_invalid'), 'message': str(exc)})
+        if path == '/api/source-campaigns/action':
+            session=STORE.session_from_cookie(self._cookie())
+            if not session:return self._json(401,dict(success=False,message='Chưa đăng nhập.'))
+            import source_campaigns
+            try:return self._json(200,source_campaigns.perform(session['username'],self._read_json()))
+            except ValueError as exc:return self._json(400,dict(success=False,code=getattr(exc,'code','event_invalid'),message=str(exc)))
         if path == '/api/finance-fund/action':
             session=STORE.session_from_cookie(self._cookie())
             if not session:return self._json(401,dict(success=False,message='Chưa đăng nhập.'))
@@ -719,6 +731,8 @@ def main() -> None:
     netzone_events.initialize()
     import finance_fund
     finance_fund.initialize()
+    import source_campaigns
+    source_campaigns.initialize()
     import netzone_meta
     netzone_meta.initialize()
     import netzone_quests
