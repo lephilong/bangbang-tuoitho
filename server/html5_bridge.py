@@ -36,6 +36,18 @@ TCP_DESTINATION = ("127.0.0.1", 49119)
 MAX_FRAME = 1024 * 1024
 SESSION_CHECK_INTERVAL = 15.0
 CLIENT_IDLE_TIMEOUT = 90.0
+PING_REQUEST = 61
+PING_REPLY = 1003
+
+def _direct_ping_frame():
+    # sixcube_server answers C61 with a stateless UTC clock packet. Replying
+    # at the authenticated websocket edge avoids a second loop through the
+    # native worker when the room is busy.
+    now_ms = time.time_ns() // 1_000_000
+    payload = struct.pack('<QI', now_ms, now_ms // 1000)
+    inner = struct.pack('<H', PING_REPLY) + struct.pack('<I', 0) + payload
+    return struct.pack('<H', 2 + len(inner)) + inner
+
 # Only operations exposed by the current outside-match UI. No chat messages,
 # arbitrary native commands, alternate TCP targets or authentication shortcuts.
 M8_MESSAGES = frozenset((60000, 60002, 60004, 60006, 60008, 350, 556, 557, 68, 69, 75, 76, 77, 78, 79, 88, 153, 155, 156, 157, 158, 159, 166, 200, 203, 204, 207, 210, 250, 304, 558,
@@ -747,7 +759,10 @@ def handle_websocket(handler, *, session, store):
                     raise WebSocketError("Web session expired", 1008)
                 next_check = now + SESSION_CHECK_INTERVAL
             for frame in guard.feed(payload):
-                native.sendall(frame)
+                if role == 'GATE' and len(frame) >= 8 and struct.unpack_from('<H', frame, 2)[0] == PING_REQUEST:
+                    send_ws(_direct_ping_frame())
+                else:
+                    native.sendall(frame)
     except WebSocketError as exc:
         send_close(exc.code, str(exc))
     except socket.timeout:
