@@ -1,5 +1,5 @@
 """Frozen player / opted-in bot crystals; native combat rules stay authoritative."""
-from combat_math import D
+from combat_math import D, ZERO
 from bot_loadouts import eligible
 
 FLAT = {2: ('iArmor', 'iEgArmor'), 4: ('iAttack',), 5: ('iEgAtk',),
@@ -7,10 +7,11 @@ FLAT = {2: ('iArmor', 'iEgArmor'), 4: ('iAttack',), 5: ('iEgAtk',),
 
 
 def bonus(actor, attributes, value_type=2):
-    if not eligible(actor.id, actor.info):
-        return D(0)
-    return sum((D(value) for attr, kind, value in actor.info.get('crystals', [])
-                if kind == value_type and attr in attributes), D(0))
+    crystals = actor.info.get('crystals')
+    if not crystals or not eligible(actor.id, actor.info):
+        return ZERO
+    return sum((D(value) for attr, kind, value in crystals
+                if kind == value_type and attr in attributes), ZERO)
 
 
 def apply_flat(stats, info):

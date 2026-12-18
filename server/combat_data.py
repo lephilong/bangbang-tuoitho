@@ -8,7 +8,7 @@ Missing fields remain absent. Consumers must not silently invent a stat/skill.
 from __future__ import annotations
 
 from functools import lru_cache
-from storage import template_rows, database_path, database_path_str, database_path_str
+from storage import template_rows, database_path, database_path_str
 
 
 class _TableRows(tuple):
@@ -66,6 +66,11 @@ def _matching_row(filename: str, database: str, keys: tuple) -> dict:
 def _row_readonly(filename: str, **keys: int) -> dict[str, str]:
     key_items = tuple(keys.items()) if len(keys) <= 1 else tuple(sorted(keys.items()))
     return _matching_row(filename, database_path_str(), key_items)
+
+
+def buff_row_readonly(template: int) -> dict[str, str]:
+    # Most hot buff lookups use a single integer ID.
+    return _matching_row('BuffTemplate_table.xml', database_path_str(), (('nBuffId', template),))
 
 
 def table_row(filename: str, **keys: int) -> dict[str, str]:

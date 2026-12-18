@@ -8,6 +8,7 @@ import unittest
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'server'))
 from battle_runtime import BattleArena
 from bot_ai import walk
+from types import SimpleNamespace
 from storage import database_path
 
 ROSTER = (10000087, 10000002, 10000106, 10000080, 10000101,
@@ -26,6 +27,35 @@ class BattleBudget(unittest.TestCase):
                 raise AssertionError("Recomputed speed before the active motion completed")
 
         self.assertEqual(walk(None, Moving(), {}, (300, 300), 50), [])
+
+    def test_single_bot_step_only_calculates_speed_once(self):
+        class Walker:
+            id = 2
+            camp = 1
+            motion = None
+            info = {'tank_id': 10000002}
+            speed_reads = 0
+
+            def blocked(self, action, now):
+                return False
+
+            def position_at(self, now):
+                return 12, 12
+
+            def _speed(self, now):
+                self.speed_reads += 1
+                return 300
+
+        actor = Walker()
+        arena = SimpleNamespace(
+            geometry=SimpleNamespace(id=19, walk_end=lambda start, end, water: end),
+            navigation=SimpleNamespace(),
+            _walk_cache=(100, (), {}),
+        )
+        brain = {'path': [(96, 12)], 'repath_at': 500}
+        self.assertTrue(walk(arena, actor, brain, (96, 12), 100))
+        self.assertEqual(actor.motion, ((12, 12), (36, 12), 100, 180))
+        self.assertEqual(actor.speed_reads, 1)
 
     @unittest.skipUnless(database_path().is_file(), 'Needs deployed combat tables')
     def test_5v5_robo_packet_stream(self):

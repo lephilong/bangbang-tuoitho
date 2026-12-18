@@ -14,7 +14,7 @@ import time
 
 from battle_entry import _tank_info, self_snapshot_packets
 from battle_map import BattleMap
-from combat_data import _row_readonly, table_row, tank_stats, active_buff_effect_types
+from combat_data import _row_readonly, table_row, tank_stats, active_buff_effect_types, buff_row_readonly
 from combat_geometry import actor_contact, circle_contact, point_at, rect_contact
 from combat_math import D, Shield, apply_damage, damage_amount, heal, quantize
 from combat_protocol import move_event, skill_event, scene, stop_move
@@ -786,7 +786,7 @@ class TankActions:
                 continue  # Frozen Guild passives are already in base stats.
             if end<=now or template in (416412,416413,416415,416416,388112,336106,344207,358923,305110,305111,305112,305314,381203,381204,391103,391104,391105,330122):
                 continue  # Borrowed values are in stat_loans, these buffs show stacks.
-            row = _row_readonly('BuffTemplate_table.xml',nBuffId=template)
+            row = buff_row_readonly(template)
             attribute = 10 if template==358607 else int(row.get('nTypeParam',0))
             if row.get('nEffectType')=='201' and attribute in attributes:
                 amount = D(row.get('fEffectValA','0'))+D(row.get('iStackAdd','0'))*(self.buff_stacks.get(template,1)-1)
@@ -812,6 +812,8 @@ class TankActions:
         return max(D(0),value) if key not in ('iArmor','iEgArmor') else value
 
     def fire_interval(self, now):
+        if not self.active_buffs.owner_items(self.id) and not self.info.get('crystals'):
+            return max(1, int(self.stats['iFireInterv']))
         from guild_combat import weaken_factor
         return max(1,round(int(self.stats['iFireInterv'])/max(D('.01'),(1+self.attr_bonus((10,),now))*weaken_factor(self,(10,),now))))
 
@@ -892,13 +894,18 @@ class TankActions:
         if self.in_stasis() or (getattr(self,'dracula_ritual',None) or getattr(self,'caocao_hostage',None)):
             # SelfTank movement uses S1560/selfSpeed, not the root buff alone.
             return 0
+        buffs = self.active_buffs.owner_items(self.id)
+        if not buffs and not self.info.get('crystals'):
+            # Empty active buffs also exclude guild weakness. The actor can
+            # use base speed without building stacks or decimal modifiers.
+            return round(max(0, int(self.stats['iSpeed'])*1.0))
         from crystal_combat import bonus
         bonuses, slows = [float(bonus(self, (11,)))], []
         flat = 0
-        for template, (_, end) in self.active_buffs.owner_items(self.id):
+        for template, (_, end) in buffs:
             if end <= now:
                 continue
-            row = _row_readonly('BuffTemplate_table.xml',nBuffId=template)
+            row = buff_row_readonly(template)
             if row.get('nEffectType') == '36':
                 return 0
             if 500101 <= template <= 508109 or 510801 <= template <= 510839:
@@ -970,7 +977,7 @@ class TankActions:
         if not mask:return False
         for template,(_,end) in self.active_buffs.owner_items(self.id):
             if end<=now:continue
-            row = _row_readonly('BuffTemplate_table.xml',nBuffId=template)
+            row = buff_row_readonly(template)
             effect = int(row['nEffectType'])
             if effect==66 or effect==35 and slot!=0:
                 bits = int(row.get('fEffectValB',0))
@@ -1067,7 +1074,7 @@ class TankActions:
                 for template, (_, end) in buffs.owner_items(self.id):
                     if end > now:
                         if end < min_end: min_end = end
-                        row = _row_readonly('BuffTemplate_table.xml', nBuffId=template)
+                        row = buff_row_readonly(template)
                         if row.get('fTimeEffectValA') and int(row.get('iCoolTime', 0)) > 0:
                             has_time_fx = True
                 self._spd_rev = rev

@@ -138,6 +138,8 @@ class Navigation:
         bounds=((min(p[0] for p in blockers)-64,min(p[1] for p in blockers)-64,
                  max(p[0] for p in blockers)+64,max(p[1] for p in blockers)+64)
                 if blockers else None)
+        distance_cost = {}
+        infinity = math.inf
         for _ in range(4500):
             if not queue:break
             _,g,p=heapq.heappop(queue)
@@ -155,9 +157,14 @@ class Navigation:
                 if p_limits and bounds[0]<q[0]<bounds[2] and bounds[1]<q[1]<bounds[3]:
                     qx,qy=q
                     if any((qx-bx)**2+(qy-by)**2<lim for bx,by,lim in p_limits):continue
-                danger=sum(max(0,1-math.dist(q,tp)/360) for tp in threats) if threats else 0
-                ng=g+step_cost+danger*48
-                if ng<cost.get(q,float('inf')):
+                danger = 0
+                if threats:
+                    danger = distance_cost.get(q)
+                    if danger is None:
+                        danger = sum(max(0, 1-math.dist(q,tp)/360) for tp in threats)
+                        distance_cost[q] = danger
+                ng = g+step_cost+danger*48
+                if ng < cost.get(q, infinity):
                     cost[q]=ng;parent[q]=p
                     dx,dy=abs(q[0]-ex),abs(q[1]-ey)
                     heapq.heappush(queue,(ng+max(dx,dy)+0.4142135623730951*min(dx,dy),ng,q))
@@ -324,7 +331,11 @@ def walk(arena,actor,brain,goal,now):
     # An in-progress step cannot issue another move. Reassess buffs and
     # speed when a step is actually eligible, including on its end tick.
     if actor.motion and actor.motion[3]>now:return []
-    if actor.blocked('move',now) or actor._speed(now)<=0:return []
+    if actor.blocked('move', now):
+        return []
+    speed = actor._speed(now)
+    if speed <= 0:
+        return []
     pos=actor.position_at(now)
     if actor.info.get('pve_trap'):
         from pve_chapter1 import trap_patrol_goal
@@ -373,11 +384,12 @@ def walk(arena,actor,brain,goal,now):
         return []
     if water is None:water=arena.water_rects(now)
     def forward_step(waypoint):
+        current_distance = math.dist(pos, waypoint)
         steps=sorted((math.dist((pos[0]+24*dx,pos[1]+24*dy),waypoint),i,(pos[0]+24*dx,pos[1]+24*dy))
                      for i,(dx,dy) in enumerate(DIRECTIONS[:8]))
         # A dash/CC can leave a bot off the A* grid. Its closest diagonal may
         # clip a corner; all candidates still use native walking collision.
-        return next((s for s in steps if s[0]<math.dist(pos,waypoint)
+        return next((s for s in steps if s[0]<current_distance
                      and arena.geometry.walk_end(pos,s[2],water)==s[2]),None)
     step=forward_step(path[0])
     if step is None and len(path)>1 and math.dist(pos,path[0])<24:
@@ -400,7 +412,6 @@ def walk(arena,actor,brain,goal,now):
             brain['path']=arena.navigation.path(pos,goal,brain.get('repair_threats',()),nearby)
             brain['repath_at']=brain['avoid_repath_at']=now+1000
         return stop(actor,now)
-    speed=actor._speed(now)
     actor.position=pos;actor.motion=(pos,dest,now,now+max(1,round(math.dist(pos,dest)*1000/speed)))
     actor.motion_kind=0
     packets=actor._activity(now) if actor.info['tank_id']==bot_ai14.PEA else []

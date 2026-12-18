@@ -3,7 +3,7 @@ import math
 import struct
 
 from combat_data import table_row
-from combat_math import D
+from combat_math import D, ONE
 from bot_loadouts import eligible
 from combat_geometry import rect_contact
 from combat_protocol import props, scene, stop_move
@@ -32,7 +32,7 @@ def weaken_buff(template):
 
 
 def weaken_factor(actor, attributes, now):
-    factor=D(1)
+    factor = ONE
     for buff in actor.buff_started:
         if not weaken_buff(buff) or not actor.has_buff(buff,now):continue
         row=table_row('BuffTemplate_table.xml',nBuffId=buff)
