@@ -1,0 +1,81 @@
+{
+  "notice": "Client template/controller evidence, not a recovered commercial server implementation. No player data.",
+  "sourceTablesSha256": "301148a200b341d1949f81d4a8e418ff58d7c53e8e932f7bc9041e4c8f0f1da1",
+  "runtimeCatalogSha256": "c2a1d46baa3b1d23aaf174f1dbcd6a56d878d63f7362a3fe4071e2aee3eba596",
+  "controllers": [
+    {
+      "path": "view/roulette/LuckRouletteView.as",
+      "sha256": "01397660068f5bce161b0cd88f0cd8ff5fe0db3f8f941a88a25c7b997c7c0fd8"
+    },
+    {
+      "path": "mxml/roulette/RouletteRankRewardFrame.as",
+      "sha256": "815fc671ef6e96829596a1f4d7f9b7752efef4a289638a1f560456efb98751c4"
+    },
+    {
+      "path": "view/roulette/GamblingWindow.as",
+      "sha256": "7737d1ef523a6dfb9417780f05ae5b2f0aa0ac74faf90a02c1716d24c34a8865"
+    },
+    {
+      "path": "sixcube/protocol/BulkDataEnum/ROULETTE_TYPE.as",
+      "sha256": "646783a29182c6e786dc702f2bfc34c261dc08085142c488d8834e19a61743ed"
+    }
+  ],
+  "sourceFacts": {
+    "rankTiers": [
+      [
+        1,
+        1
+      ],
+      [
+        2,
+        2
+      ],
+      [
+        3,
+        5
+      ],
+      [
+        6,
+        10
+      ]
+    ],
+    "rankPresentIds": [
+      2004461,
+      2004462,
+      2004463,
+      2004464
+    ],
+    "missingRankPresentRows": true,
+    "superItemId": 8000245,
+    "superMinimumLevelFromDescription": 20,
+    "rouletteRowForSuperTicketMissing": true,
+    "ballItemId": 2600004,
+    "ballOuterRows": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "ballInnerRows": [
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "outerWeightTotal": 10000000,
+    "innerWeightTotal": 10000000
+  },
+  "localPolicy": [
+    "Daily rank period, tie break, minimum score and rank prize amounts",
+    "Eight-slot super ticket reward pool and weights",
+    "Always enabling double ring with independent outcomes for the ball",
+    "Raw crystal auto-open quantity one and 50/50 moon/sun choice"
+  ]
+}

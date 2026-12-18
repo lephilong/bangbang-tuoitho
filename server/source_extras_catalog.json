@@ -1,0 +1,612 @@
+{
+  "sourceSha256": "301148a200b341d1949f81d4a8e418ff58d7c53e8e932f7bc9041e4c8f0f1da1",
+  "items": {
+    "2002063": {
+      "iQuality": 4,
+      "iSalePrice": -1,
+      "iStackMax": 9999,
+      "nAutoUse": 1,
+      "nBulletFlag": 131070,
+      "nContType": 2,
+      "nItemId": 2002063,
+      "nSaleCoinType": 2,
+      "nType": 20,
+      "szBullet": "3-2000063",
+      "szDesc": "使用后获得8888礼券。",
+      "szIconPath1": "icon_liquan8888.png",
+      "szName": "8888礼券"
+    },
+    "2003017": {
+      "iQuality": 1,
+      "iSalePrice": -1,
+      "iStackMax": 9999,
+      "nContType": 2,
+      "nItemId": 2003017,
+      "nSaleCoinType": 2,
+      "nType": 20,
+      "szDesc": "晃一晃摇一摇，咦，里面含有10000银币呢！",
+      "szIconPath1": "chuxuguan.png",
+      "szName": "小猪储蓄罐"
+    },
+    "2004004": {
+      "iSalePrice": -1,
+      "iStackMax": 9999,
+      "nAutoUse": 1,
+      "nContType": 2,
+      "nItemId": 2004004,
+      "nSaleCoinType": 2,
+      "nType": 20,
+      "szDesc": "内含1000银币，打开即可获得",
+      "szIconPath1": "yinbi1000.png",
+      "szName": "1000银币"
+    },
+    "2004044": {
+      "iSalePrice": -1,
+      "iStackMax": 9999,
+      "nBulletFlag": 512,
+      "nContType": 2,
+      "nItemId": 2004044,
+      "nSaleCoinType": 2,
+      "nType": 26,
+      "szDesc": "制造坦克动力系统的原料，可以用来兑换稀有的坦克或者道具哦",
+      "szIconPath1": "tankejingshi.png",
+      "szName": "坦克之源"
+    },
+    "2004045": {
+      "iSalePrice": -1,
+      "iStackMax": 9999,
+      "nContType": 2,
+      "nItemId": 2004045,
+      "nSaleCoinType": 2,
+      "nType": 26,
+      "szDesc": "制造坦克防御系统的原料，可以用来兑换稀有的坦克或者道具哦",
+      "szIconPath1": "tankezhixin.png",
+      "szName": "坦克晶石"
+    },
+    "2004046": {
+      "iSalePrice": -1,
+      "iStackMax": 9999,
+      "nContType": 2,
+      "nItemId": 2004046,
+      "nSaleCoinType": 2,
+      "nType": 26,
+      "szDesc": "制造坦克操纵系统的原料，可以用来兑换稀有的坦克或者道具哦",
+      "szIconPath1": "tankehunpo.png",
+      "szName": "坦克魂魄"
+    },
+    "2004047": {
+      "iSalePrice": -1,
+      "iStackMax": 9999,
+      "nBulletFlag": 512,
+      "nContType": 2,
+      "nItemId": 2004047,
+      "nSaleCoinType": 2,
+      "nType": 26,
+      "szDesc": "制造坦克攻击系统的原料，可以用来兑换稀有的坦克或者道具哦",
+      "szIconPath1": "icon_upitem_e_01.png",
+      "szName": "坦克之心"
+    },
+    "2004504": {
+      "iQuality": 4,
+      "iSalePrice": -1,
+      "iStackMax": 9999,
+      "nAutoUse": 1,
+      "nBulletFlag": 131070,
+      "nContType": 2,
+      "nItemId": 2004504,
+      "nSaleCoinType": 2,
+      "nType": 20,
+      "szDesc": "内含1000礼券，打开即可获得",
+      "szIconPath1": "icon_liquan.png",
+      "szName": "1000礼券"
+    },
+    "2600004": {
+      "iQuality": 2,
+      "iSalePrice": -1,
+      "iStackMax": 9999,
+      "nBulletFlag": 16,
+      "nContType": 2,
+      "nItemId": 2600004,
+      "nSaleCoinType": 2,
+      "nType": 75,
+      "szDesc": "散发着神秘气息的水晶球，可以开启神秘大转盘，双击打开。",
+      "szIconPath1": "shenmiqiu.png",
+      "szName": "神秘球"
+    },
+    "3000001": {
+      "iPackage": 2004075,
+      "iSalePrice": -1,
+      "iStackMax": 9999,
+      "nContType": 3,
+      "nItemId": 3000001,
+      "nSaleCoinType": 2,
+      "nType": 26,
+      "szDesc": "坦克一级通用材料。一块铁，哦，相信我，你一定见过它。",
+      "szIconPath1": "icon_upitem_a_01.png",
+      "szName": "铁装甲片"
+    },
+    "3000052": {
+      "iPackage": 2004074,
+      "iQuality": 1,
+      "iSalePrice": -1,
+      "iStackMax": 9999,
+      "nContType": 3,
+      "nItemId": 3000052,
+      "nSaleCoinType": 2,
+      "nType": 26,
+      "szDesc": "坦克二级升级材料。红色的宝石，亮晶晶的很好看，因此十分受首饰店的欢迎。",
+      "szIconPath1": "icon_upitem_f_02.png",
+      "szName": "红宝石"
+    },
+    "3000147": {
+      "iCanBuy": 1,
+      "iQuality": 2,
+      "iSalePrice": -1,
+      "iStackMax": 9999,
+      "nBulletFlag": 8320,
+      "nContType": 3,
+      "nItemId": 3000147,
+      "nSaleCoinType": 2,
+      "nType": 26,
+      "szDesc": "蕴含月亮精华，拥有月亮的能量级别的水晶，坦克升级的必备物品。",
+      "szIconPath1": "icon_superskillitem_01.png",
+      "szName": "月亮水晶"
+    },
+    "3000148": {
+      "iCanBuy": 1,
+      "iQuality": 3,
+      "iSalePrice": -1,
+      "iStackMax": 9999,
+      "nBulletFlag": 9344,
+      "nContType": 3,
+      "nItemId": 3000148,
+      "nSaleCoinType": 2,
+      "nType": 26,
+      "szDesc": "蕴含太阳精华，拥有太阳的能量级别的水晶，坦克升级的必备物品。",
+      "szIconPath1": "icon_skillitem_01.png",
+      "szName": "太阳水晶"
+    },
+    "3000151": {
+      "iCanBuy": 1,
+      "iQuality": 2,
+      "iSalePrice": -1,
+      "iStackMax": 9999,
+      "nContType": 3,
+      "nItemId": 3000151,
+      "nSaleCoinType": 2,
+      "nType": 26,
+      "szDesc": "坦克美容院消费用的消费券，可以在兑换系统里面兑换某些稀有特殊的坦克皮肤。",
+      "szIconPath1": "meirongquan.png",
+      "szName": "坦克皮肤消费券"
+    },
+    "3000153": {
+      "iQuality": 2,
+      "iReuseA": 16010030,
+      "iSalePrice": -1,
+      "iStackMax": 9999,
+      "nBulletFlag": 400,
+      "nContType": 2,
+      "nItemId": 3000153,
+      "nSaleCoinType": 2,
+      "nType": 27,
+      "szDesc": "闪烁着璀璨光芒的水晶原石，经过打磨之后可以获得太阳水晶或者月亮水晶",
+      "szIconPath1": "icon_levelitem.png",
+      "szName": "璀璨原石"
+    },
+    "3700002": {
+      "iQuality": 1,
+      "iReuseA": 100,
+      "iSalePrice": -1,
+      "iStackMax": 99999,
+      "nContType": 3,
+      "nItemId": 3700002,
+      "nOutChannel": 1024,
+      "nSaleCoinType": 2,
+      "nType": 37,
+      "szDesc": "可以增加小助手100点经验，用珍贵材料制造的超导芯片，用于储存机密资料，编号No.2，",
+      "szIconPath1": "icon_zhushou_jingyan02.png",
+      "szName": "超导芯片No.2"
+    },
+    "3700005": {
+      "iQuality": 3,
+      "iReuseA": 5000,
+      "iSalePrice": -1,
+      "iStackMax": 99999,
+      "nBulletFlag": 84002,
+      "nContType": 3,
+      "nItemId": 3700005,
+      "nOutChannel": 1024,
+      "nSaleCoinType": 2,
+      "nType": 37,
+      "szDesc": "可以增加小助手5000点经验，用珍贵材料制造的超导芯片，用于储存机密资料，编号No.5，",
+      "szIconPath1": "icon_zhushou_jingyan05.png",
+      "szName": "超导芯片No.5"
+    },
+    "3800001": {
+      "iCanBuy": 1,
+      "iQuality": 1,
+      "iSalePrice": 500,
+      "iStackMax": 9999,
+      "nBulletFlag": 2,
+      "nContType": 3,
+      "nItemId": 3800001,
+      "nOutChannel": 1,
+      "nSaleCoinType": 2,
+      "nType": 38,
+      "szDesc": "用于强化次数为1到10的小助手强化，由多种珍贵矿物融合冶炼的晶体，蕴含着可怕的能量，能量强度1。",
+      "szIconPath1": "icon_zhushou_qianghua01.png",
+      "szName": "1级超能晶体"
+    },
+    "3800002": {
+      "iCanBuy": 1,
+      "iQuality": 1,
+      "iSalePrice": 1000,
+      "iStackMax": 9999,
+      "nBulletFlag": 2,
+      "nContType": 3,
+      "nItemId": 3800002,
+      "nOutChannel": 1,
+      "nSaleCoinType": 2,
+      "nType": 38,
+      "szDesc": "用于强化次数为11到20的小助手强化，由多种珍贵矿物融合冶炼的晶体，蕴含着可怕的能量，能量强度2。",
+      "szIconPath1": "icon_zhushou_qianghua02.png",
+      "szName": "2级超能晶体"
+    },
+    "4400001": {
+      "iCanBuy": 1,
+      "iQuality": 2,
+      "iSalePrice": 1000,
+      "iStackMax": 9999,
+      "nBulletFlag": 2050,
+      "nContType": 3,
+      "nItemId": 4400001,
+      "nOutChannel": 1,
+      "nSaleCoinType": 2,
+      "nType": 41,
+      "szDesc": "可以作为助手1星和2星的升星材料，兼容性极强的能量核心，助手的动力来源。",
+      "szIconPath1": "icon_jiaxingcailiao01.png",
+      "szName": "万能核心No.1"
+    },
+    "8000014": {
+      "iQuality": 3,
+      "iSalePrice": -1,
+      "iStackMax": 99999,
+      "nContType": 3,
+      "nItemId": 8000014,
+      "nSaleCoinType": 2,
+      "nType": 26,
+      "szDesc": "能量水晶：可在坦克皮肤界面兑换A和S级坦克皮肤哦！#COLOR_fff333_参与挑战赛，争霸赛，团队战役可获得。_END#",
+      "szIconPath1": "nengliangshuijing.png",
+      "szName": "能量水晶"
+    },
+    "8000245": {
+      "iQuality": 5,
+      "iSalePrice": -1,
+      "iStackMax": 999,
+      "nContType": 2,
+      "nItemId": 8000245,
+      "nSaleCoinType": 2,
+      "nType": 75,
+      "szDesc": "可以在【超级幸运转盘】中抽取奖励。20级以后可开启幸运转盘抽取月石等好礼！",
+      "szIconPath1": "letouquan.png",
+      "szName": "超级抽奖券"
+    }
+  },
+  "names": {
+    "4400001": "Lõi Vạn Năng I",
+    "3000001": "Mảnh giáp sắt",
+    "3800001": "Tinh Thể Siêu Năng I",
+    "3800002": "Tinh Thể Siêu Năng II",
+    "2600004": "Quả cầu thần bí",
+    "2003017": "Heo đất",
+    "2004044": "Nguồn Tank",
+    "2004045": "Tinh Thạch Tank",
+    "8000014": "Tinh thể năng lượng",
+    "2002063": "Gói 8.888 Xu Khóa",
+    "2004046": "Hồn Tank",
+    "2004047": "Tim Tank",
+    "3000147": "Tinh thể Ánh Trăng",
+    "3000148": "Tinh thể Mặt Trời",
+    "3000151": "Phiếu skin Tank",
+    "2004504": "Gói 1.000 Xu Khóa",
+    "3000153": "Đá Thô Lấp Lánh",
+    "3700002": "Chip EXP trợ thủ No.2",
+    "2004004": "Gói 1.000 Bạc",
+    "3700005": "Chip EXP trợ thủ No.5",
+    "3000052": "Hồng Ngọc",
+    "8000245": "Vé Siêu Quay"
+  },
+  "fixedPacks": {
+    "2004504": [
+      {
+        "iBind": 1,
+        "iCount": 1000,
+        "nGiveType": 2,
+        "nPresentId": 2004504,
+        "nReuseA": 3
+      }
+    ],
+    "2004004": [
+      {
+        "iBind": 1,
+        "iCount": 1000,
+        "nGiveType": 2,
+        "nPresentId": 2004004,
+        "nReuseA": 2
+      }
+    ]
+  },
+  "tools": {
+    "8000245": {
+      "name": "Vé Siêu Quay",
+      "minimumLevel": 20,
+      "outer": [
+        {
+          "nID": 10001,
+          "nItemID": 3000147,
+          "iCount": 5,
+          "nDropRate": 2500
+        },
+        {
+          "nID": 10002,
+          "nItemID": 3000148,
+          "iCount": 5,
+          "nDropRate": 2000
+        },
+        {
+          "nID": 10003,
+          "nItemID": 3000151,
+          "iCount": 10,
+          "nDropRate": 1500
+        },
+        {
+          "nID": 10004,
+          "nItemID": 8000014,
+          "iCount": 100,
+          "nDropRate": 2000
+        },
+        {
+          "nID": 10005,
+          "nItemID": 3800002,
+          "iCount": 2,
+          "nDropRate": 1000
+        },
+        {
+          "nID": 10006,
+          "nItemID": 4400001,
+          "iCount": 2,
+          "nDropRate": 500
+        },
+        {
+          "nID": 10007,
+          "nItemID": 3700005,
+          "iCount": 1,
+          "nDropRate": 490
+        },
+        {
+          "nID": 10008,
+          "nItemID": 2002063,
+          "iCount": 1,
+          "nDropRate": 10
+        }
+      ],
+      "inner": [],
+      "rules": "Mỗi lượt dùng 1 Vé Siêu Quay; cần cấp 20 theo mô tả vật phẩm gốc. Bảng 8 ô và xác suất là cấu hình riêng, hiển thị đầy đủ bên dưới; chưa xác minh được bảng thưởng gốc cho loại vé này. Chọn 10 lượt dùng đúng 10 vé. Dùng vé không cộng điểm BXH Vòng Quay May Mắn."
+    },
+    "2600004": {
+      "name": "Quả cầu thần bí",
+      "minimumLevel": 1,
+      "outer": [
+        {
+          "iCount": 1,
+          "nBuyItemID": 2600004,
+          "nDropRate": 19613,
+          "nID": 1,
+          "nItemID": 2004504,
+          "nNeedItemId": 2600004,
+          "nShowLucky": 2,
+          "nSpecialType": 2,
+          "nType": 1
+        },
+        {
+          "iCount": 1,
+          "nBuyItemID": 2600004,
+          "nDropRate": 1716105,
+          "nID": 2,
+          "nItemID": 3000151,
+          "nNeedItemId": 2600004,
+          "nType": 1
+        },
+        {
+          "iCount": 1,
+          "nBuyItemID": 2600004,
+          "nDropRate": 150097,
+          "nID": 3,
+          "nItemID": 4400001,
+          "nNeedItemId": 2600004,
+          "nShowLucky": 1,
+          "nType": 1
+        },
+        {
+          "iCount": 5,
+          "nBuyItemID": 2600004,
+          "nDropRate": 1961262,
+          "nID": 4,
+          "nItemID": 3000001,
+          "nNeedItemId": 2600004,
+          "nSpecialType": 1,
+          "nType": 1
+        },
+        {
+          "iCount": 1,
+          "nBuyItemID": 2600004,
+          "nDropRate": 145279,
+          "nID": 5,
+          "nItemID": 3700005,
+          "nNeedItemId": 2600004,
+          "nShowLucky": 1,
+          "nType": 1
+        },
+        {
+          "iCount": 2,
+          "nBuyItemID": 2600004,
+          "nDropRate": 1961262,
+          "nID": 6,
+          "nItemID": 3000052,
+          "nNeedItemId": 2600004,
+          "nSpecialType": 2,
+          "nType": 1
+        },
+        {
+          "iCount": 1,
+          "nBuyItemID": 2600004,
+          "nDropRate": 200128,
+          "nID": 7,
+          "nItemID": 3800001,
+          "nNeedItemId": 2600004,
+          "nShowLucky": 1,
+          "nType": 1
+        },
+        {
+          "iCount": 1,
+          "nBuyItemID": 2600004,
+          "nDropRate": 2179181,
+          "nID": 8,
+          "nItemID": 3700002,
+          "nNeedItemId": 2600004,
+          "nSpecialType": 1,
+          "nType": 1
+        },
+        {
+          "iCount": 1,
+          "nBuyItemID": 2600004,
+          "nDropRate": 196126,
+          "nID": 9,
+          "nItemID": 3000153,
+          "nNeedItemId": 2600004,
+          "nShowLucky": 1,
+          "nType": 1
+        },
+        {
+          "iCount": 1,
+          "nBuyItemID": 2600004,
+          "nDropRate": 1470947,
+          "nID": 10,
+          "nItemID": 2003017,
+          "nNeedItemId": 2600004,
+          "nType": 1
+        }
+      ],
+      "inner": [
+        {
+          "iCount": 1,
+          "nBuyItemID": 2600004,
+          "nDropRate": 4185151,
+          "nID": 11,
+          "nItemID": 2004004,
+          "nNeedItemId": 2600004,
+          "nShowLucky": 1,
+          "nSpecialType": 1,
+          "nType": 2
+        },
+        {
+          "iCount": 1,
+          "nBuyItemID": 2600004,
+          "nDropRate": 139505,
+          "nID": 12,
+          "nItemID": 2004044,
+          "nNeedItemId": 2600004,
+          "nShowLucky": 1,
+          "nSpecialType": 1,
+          "nType": 2
+        },
+        {
+          "iCount": 1,
+          "nBuyItemID": 2600004,
+          "nDropRate": 3348121,
+          "nID": 13,
+          "nItemID": 2004045,
+          "nNeedItemId": 2600004,
+          "nShowLucky": 1,
+          "nSpecialType": 1,
+          "nType": 2
+        },
+        {
+          "iCount": 1,
+          "nBuyItemID": 2600004,
+          "nDropRate": 653163,
+          "nID": 14,
+          "nItemID": 2004047,
+          "nNeedItemId": 2600004,
+          "nShowLucky": 1,
+          "nSpecialType": 1,
+          "nType": 2
+        },
+        {
+          "iCount": 1,
+          "nBuyItemID": 2600004,
+          "nDropRate": 1674060,
+          "nID": 15,
+          "nItemID": 2004046,
+          "nNeedItemId": 2600004,
+          "nType": 2
+        }
+      ],
+      "rules": "Mỗi lượt dùng 1 Quả cầu, nhận một ô ngoài và một ô trong. Giữ ô và trọng số nguồn; việc bật hai vòng, rút độc lập là cấu hình riêng. Đá Thô mở ngay thành 1 Tinh thể Ánh Trăng hoặc 1 Tinh thể Mặt Trời, tỷ lệ 50/50 riêng. Chọn 10 quả là 10 lượt thường; không cộng điểm BXH Vòng Quay May Mắn."
+    }
+  },
+  "rank": {
+    "firstDay": "2026-12-18",
+    "tiers": [
+      {
+        "min": 1,
+        "max": 1,
+        "sourcePresentId": 2004461,
+        "rewards": [
+          {
+            "kind": "item",
+            "id": 3000151,
+            "quantity": 100
+          }
+        ]
+      },
+      {
+        "min": 2,
+        "max": 2,
+        "sourcePresentId": 2004462,
+        "rewards": [
+          {
+            "kind": "item",
+            "id": 3000151,
+            "quantity": 70
+          }
+        ]
+      },
+      {
+        "min": 3,
+        "max": 5,
+        "sourcePresentId": 2004463,
+        "rewards": [
+          {
+            "kind": "item",
+            "id": 3000151,
+            "quantity": 40
+          }
+        ]
+      },
+      {
+        "min": 6,
+        "max": 10,
+        "sourcePresentId": 2004464,
+        "rewards": [
+          {
+            "kind": "item",
+            "id": 3000151,
+            "quantity": 20
+          }
+        ]
+      }
+    ],
+    "rules": "BXH chốt lúc 00:00 giờ Việt Nam mỗi ngày, tính lượt Vòng Quay May Mắn đã hoàn tất trong ngày; cần ít nhất 1 lượt. Đồng lượt ưu tiên người đạt số lượt đó trước. Bốn nhóm hạng 1, 2, 3–5, 6–10 theo giao diện gốc; thiếu nội dung gói thưởng gốc nên dùng quà riêng: 100/70/40/20 Phiếu skin Tank. Lịch ngày, cách phá hòa và lượng quà là cấu hình riêng. Quà tự gửi Hòm thư; hòm thư đầy vẫn giữ giải để gửi lại. Các ngày có lượt từ 18/12/2026 được xét một lần."
+  }
+}

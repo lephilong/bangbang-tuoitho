@@ -314,6 +314,7 @@ export class M8AccountUI {
       else {const shopIcon=normalShopIcon(normalShopOffer(this,selected.templateId)?.icon,title,'m8-account-item-preview',125,130);if(shopIcon)detail.append(shopIcon);}
       detail.append(note(nativeText(cosmetic?.description||definition.description||'')),note(`Số lượng: ${numberText(selected.count)}`));
       appendNormalShopBoxAction(this,detail,selected,this.bag);
+      if([8000245,2600004].includes(selected.templateId))detail.append(this.button('Sử dụng đạo cụ vòng quay',()=>this.onEvent('event_tools',selected.templateId),{disabled:!this.canMutate(),testId:'inventory-native-tool'}));
       if(EVENT_ITEMS.eggInfo[selected.templateId]||[3205528,8400008].includes(selected.templateId)||Object.values(EVENT_ITEMS.eggInfo).some(e=>e.fragmentId===selected.templateId))detail.append(this.button('Mở Vòng Quay / Túi sự kiện',()=>this.onEvent(),{testId:'inventory-event-bag'}));
       if([2000601,2000602,2000603,2000604,2000605,2000606,2000607,2000650,2000651,2000652].includes(selected.templateId))detail.append(this.button('Mở quà điểm danh',()=>this.onEvent('signin'),{testId:'inventory-signin-packs'}));
       if([3205525,3205526,2001513,2001515,2001517,2001519].includes(selected.templateId))detail.append(this.button('Dùng tại Lửa trại / Mở rương',()=>this.onEvent('bonfire'),{testId:'inventory-bonfire'}));

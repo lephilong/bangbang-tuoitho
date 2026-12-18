@@ -1,7 +1,9 @@
 # Sự kiện còn khóa: kết quả đối chiếu và dữ liệu còn thiếu
 
-Bản `bb-source-events-20261219h` mở thêm **Vòng quay may mắn riêng và Mua chung
+Bản `bb-source-events-20261219h` mở **Vòng quay may mắn riêng và Mua chung
 chơi thật**; xem [luật nguồn, cấu hình riêng và hướng dẫn](SOURCE_ROULETTE_CLOUD.md).
+Bản mới `bb-source-extras-20261219i` có **thưởng BXH ngày, Vé Siêu Quay và
+Quả cầu thần bí dùng được**; [hướng dẫn và giới hạn nguồn](ROULETTE_RANK_AND_TOOLS.md).
 Quỹ đầu tư đã mở trước đó: [hướng dẫn](FINANCE_FUND.md).
 Danh mục hiện có 23 mục: 9 mục đã có chức năng và 14 mục chưa có đủ luật máy chủ.
 Không được dùng trạng thái “đạt điều kiện” của client để tự mở phòng, thu tiền,

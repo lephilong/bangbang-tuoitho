@@ -5,6 +5,9 @@ hoặc **Cloud Purchase / Mua Chung → Đi đến sự kiện**. Hai bảng cũ
 qua lại. Đây là hai kỳ thử nghiệm chơi thật, có điều kiện và cấu hình riêng
 hiển thị trong giao diện, không phải tuyên bố đã khôi phục mọi luật máy chủ gốc.
 
+Bản `bb-source-extras-20261219i` đã bổ sung **thưởng BXH ngày và dùng hai đạo cụ**;
+xem [luật nguồn, phần cấu hình riêng và cách dùng](ROULETTE_RANK_AND_TOOLS.md).
+
 ## Vòng quay riêng, loại 14
 
 - Nhận 1 vé đăng nhập/ngày, cấp 1–99 theo Quest 27010; không tự phát lại khi reload.
@@ -29,7 +32,7 @@ hiển thị trong giao diện, không phải tuyên bố đã khôi phục mọ
 | Tank Thủy Tinh trùng | Đổi thành 5 Mảnh Thủy Tinh, không nhân bản tank |
 | Trứng Thủy Tinh | 90% nhận đều 1–5 mảnh; 5% tank (trùng đổi 5 mảnh); 5% chọn đều một phần vật liệu như mô tả hiện có |
 | Trứng Phượng Hoàng Lửa | 5% trợ thủ 4441008; 95% chọn đều 1 Lõi I, 1 Siêu Năng II hoặc 1 dung dịch No.2 |
-| BXH | Chỉ thống kê lượt quay thật trong kỳ, chưa có thưởng hạng |
+| BXH | Bản i có thưởng theo ngày; xem hướng dẫn BXH liên kết ở trên |
 
 Tỷ lệ ô thường lấy từ bảng có sẵn. Ý nghĩa đầy đủ của nGetUseCount trên máy
 chủ thương mại, giá vé và xác suất mở trứng chưa tìm được trong source; cách
@@ -65,8 +68,9 @@ nhận vẫn giữ. Luật này hiện trước bước xác nhận thanh toán.
 Mỗi bộ quà bảo đảm có 1 mảnh tank tương ứng, 2 Vé Siêu Quay, 500 Tinh thể năng
 lượng và 5 Quả cầu thần bí theo ItemPresent. Đặc biệt, hộp 3206021 trỏ đến vật
 phẩm 2003268 (Mảnh Anh Hùng Vương); không đổi thành mảnh Gia Cát chỉ vì tên hộp.
-**Vé Siêu Quay và Quả cầu thần bí hiện chỉ lưu trong túi, chưa mở tính năng sử
-dụng.** Giới hạn này được ghi cả trong bảng Mua chung và hộp xác nhận.
+**Bản i đã mở sử dụng Vé Siêu Quay và Quả cầu thần bí**, qua tab Dùng đạo cụ
+hoặc nút Sử dụng trong Túi. Vé Siêu Quay yêu cầu cấp 20; xem bảng thưởng và
+cấu hình riêng của từng loại trước khi xác nhận.
 
 ## Giao dịch, khôi phục và kiểm thử
 

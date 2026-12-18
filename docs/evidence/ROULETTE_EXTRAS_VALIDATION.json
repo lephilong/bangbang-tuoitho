@@ -1,0 +1,74 @@
+{
+  "build": "bb-source-extras-20261219i",
+  "python": {
+    "run": 171,
+    "failed": 0,
+    "skipped": 1,
+    "skipReason": "Local native combat fixture unavailable"
+  },
+  "javascript": {
+    "run": 264,
+    "failed": 0
+  },
+  "newPythonGroups": 7,
+  "stagingBrowser": {
+    "rankRulesAndFourSourceTiers": true,
+    "superTicketConsumed": true,
+    "ballConsumed": true,
+    "twoBallRings": true,
+    "toolUseDoesNotScoreRank": true,
+    "idempotent": true,
+    "inventoryUseRoute": true,
+    "reloadPreserved": true,
+    "narrowViewportWidth": 390,
+    "pageErrors": []
+  },
+  "isolatedSourceDatabase": {
+    "originalDatabaseModified": false,
+    "allEightSuperSlots": true,
+    "allTenOuterBallSlots": true,
+    "allFiveInnerBallSlots": true,
+    "nativeItemsConsumed": true,
+    "toolsDoNotScoreRank": true,
+    "dailyRankSettled": true,
+    "rankMailClaimed": true,
+    "noDuplicateAward": true
+  },
+  "deployment": {
+    "verifiedFiles": 10,
+    "nativeConnectionsBeforeDeploy": 0,
+    "codeAndDatabaseBackedUp": true,
+    "serverRestarted": true,
+    "healthy": true
+  },
+  "publicWebsite": {
+    "matchedFiles": [
+      "index.html",
+      "m836_campaigns.js",
+      "m8_account_ui.js",
+      "m8_ui.js"
+    ],
+    "publicLogin": true,
+    "freshIsolatedAccount": true,
+    "rankFourTiers": true,
+    "bothNativeTools": true,
+    "emptyInventoryBlocked": true,
+    "authenticated": true,
+    "noProductionSpinOrPurchase": true,
+    "pageErrors": []
+  },
+  "readOnlyProductionInspection": {
+    "closedDays": 1,
+    "awards": 1,
+    "deliveredAwards": 1,
+    "healthy": true
+  },
+  "limitations": [
+    "Original rank package contents are absent. Daily timing, tie breaking and 100/70/40/20 skin coupon amounts are disclosed local policy.",
+    "Super-lottery ticket has no RouletteTemplate mapping. Its eight-slot pool and weights are disclosed local policy; level 20 is source evidence.",
+    "Mystery ball preserves source type-1/type-2 slots and weights. Enabling independent double rings and raw-gem 50/50 conversion are local policy.",
+    "Type-3 VIP dial and separate whole-campaign ranking awards are not implemented.",
+    "Timed native item instances are left unchanged.",
+    "Fourteen other catalog entries remain locked."
+  ]
+}

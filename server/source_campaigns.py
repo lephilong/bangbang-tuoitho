@@ -44,6 +44,8 @@ def initialize(*,start_worker=True):
         db.execute('CREATE TABLE IF NOT EXISTS bb_r14_daily(profile_id INTEGER NOT NULL,campaign TEXT NOT NULL,day TEXT NOT NULL,login INTEGER NOT NULL DEFAULT 0,bought INTEGER NOT NULL DEFAULT 0,PRIMARY KEY(profile_id,campaign,day))')
         db.execute('CREATE TABLE IF NOT EXISTS bb_r14_spins(id INTEGER PRIMARY KEY AUTOINCREMENT,profile_id INTEGER NOT NULL,campaign TEXT NOT NULL,created_at INTEGER NOT NULL,awards TEXT NOT NULL)')
     import cloud_purchase
+    import native_event_tools,roulette_rank
+    native_event_tools.initialize();roulette_rank.initialize()
     cloud_purchase.initialize(start_worker=start_worker)
 
 
@@ -60,7 +62,8 @@ def available(db):
         if cont not in (2,3):continue  # Helpers retain the existing runtime consumer guard.
         result['item:'+key]=dict(key='item:'+key,kind='item',id=int(key),name=source['names'][key],category='event',
             unique=False,level=0,container=cont,stack_max=row['iStackMax'],max_quantity=1_000_000)
-    return result
+    import native_event_tools
+    return native_event_tools.extend_available(result)
 
 
 def public_rewards(rows,allowed):return [events._public_reward(r,allowed) for r in events._rewards(rows)]
@@ -102,7 +105,9 @@ def weights(uses):
     return [r['nDropRate'] if r['nID']!=146 or uses+1>=catalog()['roulette']['rareAfterUses'] else 0 for r in catalog()['roulette']['prizes']]
 
 
-def spin(db,ident,count,allowed):
+def spin(db,ident,count,allowed,stamp=None):
+    import roulette_rank
+    stamp=now() if stamp is None else stamp;roulette_rank.ensure_open(db,stamp)
     source=catalog();current=bank(db,ident)
     if current['tickets']<count:raise RewardError('tickets_missing','Không đủ vé của kỳ này; chưa trừ gì.')
     owned=owned_water(db);proof=[]
@@ -123,7 +128,7 @@ def spin(db,ident,count,allowed):
         awards.append(dict(slot=slot,sourceItemId=p['nItemID'],quantity=p['iCount'],name=source['names'][str(p['nItemID'])],rewards=public_rewards(rows,allowed)))
     value=events._plan(db,events._rewards(grants),allowed)
     db.execute('UPDATE bb_r14_bank SET tickets=tickets-?,uses=uses+? WHERE profile_id=? AND campaign=?',(count,count,ident,source['campaignId']))
-    db.execute('INSERT INTO bb_r14_spins(profile_id,campaign,created_at,awards) VALUES(?,?,?,?)',(ident,source['campaignId'],now(),events._json(awards)))
+    db.execute('INSERT INTO bb_r14_spins(profile_id,campaign,created_at,awards) VALUES(?,?,?,?)',(ident,source['campaignId'],stamp,events._json(awards)))
     return value,awards
 
 
@@ -146,7 +151,7 @@ def open_egg(db,item_id,allowed):
 
 
 def _status(db,ident,state,stamp,allowed):
-    import cloud_purchase
+    import cloud_purchase,native_event_tools,roulette_rank
     source=catalog();current=bank(db,ident);today=daily(db,ident,stamp)
     level=character_progress.snapshot(db,state)['level'];lobby=finance_fund._lobby(state);opened=active(stamp) and lobby
     w=weights(current['uses']);total=sum(w);bags=inventory.load(db)
@@ -156,10 +161,10 @@ def _status(db,ident,state,stamp,allowed):
     history=[dict(createdAt=r['created_at'],awards=json.loads(r['awards'])) for r in db.execute('SELECT created_at,awards FROM bb_r14_spins WHERE profile_id=? AND campaign=? ORDER BY id DESC LIMIT 3',(ident,source['campaignId']))]
     eggs=[dict(itemId=i,name=source['names'][str(i)],count=events._count(bags,i)) for i in (2003079,2004215)]
     return dict(success=True,profileId=ident,campaignId=source['campaignId'],serverNow=stamp,endsAt=source['end'],level=level,
-        currency=cosmetic_shop.snapshot(db)['currency'][:3],open=opened,eggRules=source['eggRules'],
+        currency=cosmetic_shop.snapshot(db)['currency'][:3],open=opened,toolsOpen=lobby,eggRules=source['eggRules'],
         roulette=dict(**current,ticketPrice=source['roulette']['ticketPrice'],dailyBuyRemaining=source['roulette']['dailyBuyLimit']-today['bought'],
             canLogin=opened and 1<=level<=99 and not today['login'],loginClaimed=bool(today['login']),rules=source['roulette']['rules'],prizes=prizes,history=history,leaders=leaders,eggs=eggs),
-        cloud=cloud_purchase.snapshot(db,ident,stamp,allowed))
+        cloud=cloud_purchase.snapshot(db,ident,stamp,allowed),tools=native_event_tools.snapshot(db,ident,state,stamp,allowed),rank=roulette_rank.snapshot(db,ident,stamp,allowed))
 
 
 def status(username):
@@ -175,14 +180,14 @@ def status(username):
 
 def intent(payload):
     if not isinstance(payload,dict):raise RewardError('intent_invalid','Thao tác sự kiện không hợp lệ.')
-    action=payload.get('action');extra={'roulette_login':set(),'roulette_buy':{'count'},'roulette_spin':{'count'},'event_egg':{'itemId'},'cloud_buy':{'count','boxId','roundId'}}
+    action=payload.get('action');extra={'roulette_login':set(),'roulette_buy':{'count'},'roulette_spin':{'count'},'event_egg':{'itemId'},'tool_spin':{'itemId','count'},'cloud_buy':{'count','boxId','roundId'}}
     if (not isinstance(action,str) or action not in extra or set(payload)!={'action','operationId','campaignId'}|extra[action]
         or not isinstance(payload.get('operationId'),str) or not events.ID.fullmatch(payload['operationId'])
         or not isinstance(payload.get('campaignId'),str) or not events.ID.fullmatch(payload['campaignId'])):
         raise RewardError('intent_invalid','Thao tác sự kiện không hợp lệ.')
     for key in extra[action]:
         if type(payload[key]) is not int or not 1<=payload[key]<=0x7fffffff:raise RewardError('intent_invalid','Số lượng hoặc mã sự kiện không hợp lệ.')
-    if 'count' in payload and not (payload['count'] in (1,10) if action=='roulette_spin' else payload['count']<=20):raise RewardError('intent_invalid','Số lượt không hợp lệ.')
+    if 'count' in payload and not (payload['count'] in (1,10) if action in ('roulette_spin','tool_spin') else payload['count']<=20):raise RewardError('intent_invalid','Số lượt không hợp lệ.')
     return {k:v for k,v in payload.items() if k!='operationId'}
 
 
@@ -199,7 +204,7 @@ def perform(username,payload):
                 receipt=json.loads(old['result']);packets=normal_shop._snapshot_packets(db,state)
             else:
                 if value_intent['campaignId']!=source['campaignId']:raise RewardError('campaign_changed','Kỳ đã đổi; mở lại bảng sự kiện.')
-                if not active(stamp):raise RewardError('campaign_closed','Ngoài thời gian của kỳ thử nghiệm.')
+                if not active(stamp) and value_intent['action']!='tool_spin':raise RewardError('campaign_closed','Ngoài thời gian của kỳ thử nghiệm.')
                 if not finance_fund._lobby(state):raise RewardError('event_phase','Về sảnh để dùng sự kiện.')
                 action=value_intent['action'];daily_row=daily(db,ident,stamp);count=value_intent.get('count',1);rows=[];paid=None
                 if action=='cloud_buy':
@@ -223,7 +228,10 @@ def perform(username,payload):
                         db.execute('UPDATE bb_r14_bank SET tickets=tickets+? WHERE profile_id=? AND campaign=?',(count,ident,source['campaignId']))
                         paid=dict(currency='cash',quantity=cost);extra=dict(ticketsAdded=count,message='Đã mua vé của kỳ thử nghiệm.');packets=normal_shop._snapshot_packets(db,state)
                     else:
-                        if action=='roulette_spin':value,awards=spin(db,ident,count,allowed)
+                        if action=='roulette_spin':value,awards=spin(db,ident,count,allowed,stamp=stamp)
+                        elif action=='tool_spin':
+                            import native_event_tools
+                            value,awards=native_event_tools.use(db,ident,state,value_intent['itemId'],count,stamp,allowed)
                         else:value=open_egg(db,value_intent['itemId'],allowed)
                         rows=events._rewards(value['rewards']);packets=mail_rewards.commit_plan(db,state,value)
                 receipt=dict(operationId=op,profileId=ident,intent=value_intent,rewards=public_rewards(rows,allowed),awards=awards,paid=paid,createdAt=stamp,**extra)

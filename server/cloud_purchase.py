@@ -80,6 +80,8 @@ def maintain(db,stamp,*,create):
     rows=db.execute("SELECT * FROM bb_cloud_rounds WHERE status='open' AND ends_at<=?",(stamp,)).fetchall()
     for row in rows:_settle(db,row,stamp)
     changed=_deliver(db,stamp)
+    import roulette_rank
+    changed.update(roulette_rank.maintain(db,stamp))
     if create and shared.active(stamp) and not db.execute("SELECT 1 FROM bb_cloud_rounds WHERE campaign=? AND status='open'",(campaign,)).fetchone():
         config=shared.catalog()['cloud']
         terms={k:config[k] for k in ('price','capacity','durationSeconds','dailyLimit','mainRewards','boxes','rules')}
@@ -128,7 +130,11 @@ def snapshot(db,ident,stamp,allowed):
     for row in db.execute("SELECT r.*,json_extract(w.state,'$.name') winner_name FROM bb_cloud_rounds r LEFT JOIN worlds w ON w.profile_id=r.winner WHERE r.campaign=? AND r.status='settled' ORDER BY r.id DESC LIMIT 5",(campaign,)):
         last.append(dict(id=row['id'],sold=row['sold'],capacity=json.loads(row['terms'])['capacity'],winner=row['winner_name'],mine=row['winner']==ident,
             delivered=bool(row['mail_id']),settledAt=row['settled_at'],position=row['draw_index']+1))
-    return dict(rules=terms['rules'],roundId=current['id'] if current else None,endsAt=current['ends_at'] if current else None,
+    # Financial terms stay frozen. Replace the historical consumer-availability
+    # notice now that these two native tools have a working consumer.
+    rules=terms['rules'].replace('Vé Siêu Quay và Quả cầu thần bí nhận được hiện lưu trong túi; tính năng sử dụng hai đạo cụ này chưa mở.',
+        'Vé Siêu Quay và Quả cầu thần bí dùng được tại tab Dùng đạo cụ; Vé Siêu Quay cần cấp 20.')
+    return dict(rules=rules,roundId=current['id'] if current else None,endsAt=current['ends_at'] if current else None,
         capacity=terms['capacity'],sold=current['sold'] if current else 0,mine=mine,price=terms['price'],
         dailyRemaining=max(0,terms['dailyLimit']-daily_bought(db,ident,stamp)),
         mainRewards=shared.public_rewards(terms['mainRewards'],allowed),

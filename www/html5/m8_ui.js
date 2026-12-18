@@ -246,9 +246,9 @@ export class M8UI {
             if(route==='worldboss')return this.navigate('worldboss');
             this.eventsTab=route;return this.navigate('events',true);
           }});
-        }else if(['roulette14','cloud'].includes(this.eventsTab)){
+        }else if(['roulette14','cloud','event_tools'].includes(this.eventsTab)){
           const {M836Campaigns}=await import('./m836_campaigns.js');if(this.screenToken!==token)return;
-          this.controller=new M836Campaigns({host:this.content,client:this.client,assets:this.assets,mode:this.eventsTab,onClose:()=>this.navigate('lobby'),onStageSize:size=>{this.dialogStage=size;this.resize();},onMode:mode=>{this.eventsTab=mode;this.navigate('events',true);},onMailbox:()=>this.navigate('mailbox')});
+          this.controller=new M836Campaigns({host:this.content,client:this.client,assets:this.assets,mode:this.eventsTab,initialToolId:this.selectedEventTool,onClose:()=>this.navigate('lobby'),onStageSize:size=>{this.dialogStage=size;this.resize();},onMode:mode=>{this.eventsTab=mode;this.navigate('events',true);},onMailbox:()=>this.navigate('mailbox')});
         }else if(this.eventsTab==='finance'){
           const {M835Finance}=await import('./m835_finance.js');if(this.screenToken!==token)return;
           this.controller=new M835Finance({host:this.content,client:this.client,assets:this.assets,onClose:()=>this.navigate('lobby'),onStageSize:size=>{this.dialogStage=size;this.resize();}});
@@ -290,7 +290,7 @@ export class M8UI {
         const {M8AccountUI}=await import('./m8_account_ui.js');if(this.screenToken!==token)return;
         const accountReturn=previousScreen==='worldboss'?'worldboss':'lobby';
         this.controller=new M8AccountUI({host:this.content,client:this.client,catalog:this.assets.account,
-          assets:this.assets,run:this.run,section:screen,onSettings:()=>this.showSettings(),onNavigate:next=>this.navigate(next),onClose:()=>this.navigate(accountReturn),onEvent:mode=>{this.eventsTab=mode||'wheel';this.navigate('events');},onSection:section=>{this.screen=section;this.menuAudio.setScreen(section,this.state?.play?.phase);this.host.dataset.screen=section;this.resize();this.updateChrome(section);}});
+          assets:this.assets,run:this.run,section:screen,onSettings:()=>this.showSettings(),onNavigate:next=>this.navigate(next),onClose:()=>this.navigate(accountReturn),onEvent:(mode,toolId)=>{this.eventsTab=mode||'wheel';this.selectedEventTool=toolId;this.navigate('events');},onSection:section=>{this.screen=section;this.menuAudio.setScreen(section,this.state?.play?.phase);this.host.dataset.screen=section;this.resize();this.updateChrome(section);}});
       }
     } catch(error){if(token===this.screenToken)this.content.append(note(error.message,'error'));}
     if(this.state)this.renderCurrent();
