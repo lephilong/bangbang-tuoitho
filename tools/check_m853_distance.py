@@ -5,6 +5,7 @@ The benchmark only reads static assets and creates no sessions or characters.
 """
 import argparse
 import json
+import re
 from playwright.sync_api import sync_playwright
 
 
@@ -72,8 +73,16 @@ def main():
     with sync_playwright() as driver:
         browser = driver.chromium.launch(channel="chrome", headless=True)
         page = browser.new_page()
-        # Same-origin static document without booting the lobby or a game socket.
-        page.goto(args.base_url.rstrip("/") + "/m86_loading.css")
+        # Use the live module versions without starting the lobby.
+        base = args.base_url.rstrip("/")
+        index = page.request.get(base + "/", headers={"Cache-Control": "no-cache"})
+        match = re.search(r'<script\b[^>]*\btype="importmap"[^>]*>.*?</script>', index.text(), re.DOTALL)
+        if not index.ok or not match:
+            raise RuntimeError("Cannot read the deployed import map")
+        fixture_url = base + "/m86_loading.css"
+        page.route(fixture_url, lambda route: route.fulfill(
+            content_type="text/html", body="<!doctype html>" + match.group()))
+        page.goto(fixture_url)
         result = page.evaluate(COMPARE)
         browser.close()
     print(json.dumps(result, indent=2))
