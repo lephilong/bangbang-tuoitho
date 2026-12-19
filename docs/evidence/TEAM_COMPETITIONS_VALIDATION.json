@@ -41,7 +41,27 @@
     "pageErrors": []
   },
   "publication": {
-    "state": "Prepared combined j+k+l idle-only release; website checked separately"
+    "runtimeCommit": "54c4a560f0c180e76e9cfdcae80eb364ed7068d3",
+    "githubPushed": true,
+    "githubBranches": [
+      "master",
+      "codex/lobby-hud-reference"
+    ],
+    "liveBaseline": "4cc4ba4844f9a6155367fb4787aba2e69d612eb4",
+    "includesUnreleasedJAndK": true,
+    "websiteState": "waiting",
+    "nativeConnectionsAtLastInspection": 2,
+    "verifiedRuntimeFiles": 28,
+    "idleWatcherConfirmedRunning": true,
+    "publicHeadlessVerifierConfirmedRunning": true,
+    "publicFilesToVerify": 9,
+    "quietObservationsRequired": 3,
+    "observationIntervalSeconds": 15,
+    "expiresAfterHours": 24,
+    "backupCodeAndDatabase": true,
+    "rollbackOnFailure": true,
+    "originHealthAndHashChecks": true,
+    "inspectionUtc": "2026-12-19T01:12:29.396322+00:00"
   },
   "limitations": [
     "Six combat-event entries remain locked; only two of the eight requested entries are implemented in this release.",

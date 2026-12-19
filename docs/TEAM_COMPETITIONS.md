@@ -118,3 +118,20 @@ Sáu mục còn khóa: Giải đấu vui vẻ (3,5), Hỏa lực (401,402), Bón
 Chưa có đủ luật tính điểm/thẻ rơi, hệ số chiến đấu hoặc luật đẩy/đạo cụ để xác
 minh và đưa vào các engine hiện có. Bản này không coi chúng là đã chơi được.
 [Chi tiết kiểm tra/phát hành](evidence/TEAM_COMPETITIONS_VALIDATION.json).
+
+## Trạng thái phát hành tại lần ghi báo cáo
+
+Runtime `54c4a56` đã được đẩy cả master và codex/lobby-hud-reference. Website
+vẫn giữ baseline i trong lần kiểm tra, còn hai kết nối native. Hàng chờ k đã
+được thay bằng bản gộp j+k+l; không khởi động lại máy chủ đang có kết nối.
+
+Đã xác nhận tiến trình phát hành trên máy chủ và tiến trình kiểm tra trình
+duyệt headless riêng đang chạy. Máy chủ cần ba lần không kết nối, cách nhau
+15 giây, trước khi kiểm tra hash live/staging, sao lưu mã/database và cập nhật.
+Có kiểm tra health/hash origin, khôi phục mã nếu triển khai lỗi. Hàng chờ hết
+hạn sau 24 giờ nếu không có khoảng rảnh; thay đổi mã live/staging sẽ làm dừng
+hàng chờ để tránh ghi đè bản khác. Sau cập nhật, kiểm tra trình duyệt sẽ đối
+chiếu build, đăng nhập và hash chín tệp với commit runtime.
+
+Chưa đánh dấu website đã lên bản l hoặc đã qua kiểm tra công khai trong bản
+ghi này. Trạng thái staging và phát hành được tách riêng trong bằng chứng.

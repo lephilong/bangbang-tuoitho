@@ -99,3 +99,6 @@ chờ triển khai xong mới kiểm tra màn hình đăng nhập và hash năm 
 so với commit runtime. Chưa ghi nhận deployment/public verification thành công
 trong báo cáo này. Không dùng lỗi 403 từ urllib trên máy chủ làm kết luận rằng
 người chơi không vào được web: kiểm tra trình duyệt công khai đã trả HTTP 200.
+
+Bổ sung bản l: hàng chờ k được thay bằng bản gộp j+k+l. Xem [trạng thái thi đấu
+đội](TEAM_COMPETITIONS.md) và thời điểm kiểm tra đi kèm; phần trên là lịch sử.
