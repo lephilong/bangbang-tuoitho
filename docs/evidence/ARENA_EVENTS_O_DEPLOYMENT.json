@@ -1,0 +1,32 @@
+{
+  "checkedAt": "2026-12-19T07:57:30.495335+00:00",
+  "build": "bb-arena-20261219o",
+  "runtimeCommit": "1eddd3c5762d304c0a7fa95dad4f2a0f66a05bf7",
+  "githubBranches": [
+    "master",
+    "codex/lobby-hud-reference"
+  ],
+  "githubPushed": true,
+  "productionState": "waiting_for_idle",
+  "productionNativeConnections": 2,
+  "productionHealthy": true,
+  "baselineBuild": "bb-source-extras-20261219i",
+  "baselineCommit": "4cc4ba4844f9a6155367fb4787aba2e69d612eb4",
+  "verifiedStageFiles": 83,
+  "stageStopped": true,
+  "queueFolder": "/srv/bb-html5/backups/queued-arena-1eddd3c5762d",
+  "watcherPid": 10624,
+  "deployCodeHashValid": true,
+  "condition": {
+    "zeroConnectionObservations": 3,
+    "intervalSeconds": 15,
+    "expiresAfterHours": 24
+  },
+  "publicVerification": {
+    "pid": 3868,
+    "pinnedFiles": 45,
+    "state": "waiting"
+  },
+  "supersededRelease": "79fbdd60f760a4d8e25a01a225d7c503ac4d768b",
+  "note": "Website is not yet verified on o. Do not report this queued release as live. Stage DB is never deployed."
+}
