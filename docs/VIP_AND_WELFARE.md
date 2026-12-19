@@ -81,3 +81,15 @@ ghi riêng unit test, trình duyệt, bản sao dữ liệu và trạng thái ph
 Tăng rơi PvP (4,6,7), Hỏa lực (401,402), Bóng lửa (403,404).
 Chưa có đủ luật xếp cặp/điểm/rơi/hệ số và phần thưởng trận; không mở lại phòng
 PvP thường dưới tên sự kiện rồi coi là đã triển khai luật gốc.
+
+## Trạng thái phát hành tại lần ghi báo cáo
+
+Mã runtime `fdfbc2b` đã đẩy cả master và codex/lobby-hud-reference.
+Website đang chờ hết hai kết nối native. Đã xác nhận tiến trình phát hành
+chờ trên máy chủ: cần ba lần kiểm tra không kết nối, cách nhau 15 giây, mới
+kiểm tra lại hash, sao lưu mã/database, khởi động lại và kiểm tra health/origin.
+Nếu mã live hoặc staging đã khác bản được duyệt thì dừng, không ghi đè.
+Nếu triển khai lỗi thì khôi phục mã cũ. Hàng chờ hết hạn sau 24 giờ nếu không
+có lúc rảnh; không ngắt người chơi để ép triển khai. Sau khi triển khai có
+kiểm tra hash bốn tệp qua tên miền công khai. Chưa đánh dấu website đã nâng
+cấp hoặc xác minh công khai trong báo cáo này.

@@ -34,8 +34,25 @@
     "totalRankMailClaimed": true
   },
   "publication": {
-    "github": "Pending commit/push at evidence generation",
-    "website": "Pending idle release: two native connections observed; do not restart with active players"
+    "runtimeCommit": "fdfbc2b6c625cc358b56a261ad09ed6f1a912b14",
+    "githubBranches": [
+      "master",
+      "codex/lobby-hud-reference"
+    ],
+    "githubPushed": true,
+    "website": "Queued; production still has two native connections at last inspection",
+    "idleRelease": {
+      "watcherConfirmedRunning": true,
+      "zeroConnectionObservationsRequired": 3,
+      "observationIntervalSeconds": 15,
+      "expiresAfterHours": 24,
+      "checksBaselineAndStageHashes": true,
+      "codeAndDatabaseBackup": true,
+      "healthAndOriginHashChecks": true,
+      "rollbackOnError": true,
+      "publicHashVerificationQueued": true
+    },
+    "inspectionUtc": "2026-12-19T00:18:43.293421+00:00"
   },
   "limitations": [
     "VIP random eggs, ingot and guild token are granted as inventory items; their new consumers are not part of this release.",
