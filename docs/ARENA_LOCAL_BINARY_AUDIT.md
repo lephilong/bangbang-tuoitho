@@ -59,3 +59,27 @@ Ba gói đầu dùng Unity 6000.1.10f1. Gói cuối là bản Tanks 0.1 dùng Un
 Đợt 2 của map 81 chứa bốn lệnh loại 5, cho các điểm sinh 10, 14, 17 và 20, rồi đến một lệnh loại 6 mở lời thoại 3104. Hai bộ AS3 xử lý loại 6 trong client. Cả hai xếp loại 5, START_BIRTH và WAVE_AI_DEAD vào các nhánh không có thao tác trong trình xử lý kịch bản client. Có thể xác nhận thao tác hiển thị lời thoại phía client. Chưa thể suy ra máy chủ gốc giữ hay xóa NPC đang sống khi khóa điểm, hoặc điều kiện máy chủ chuyển đợt. [Bản ghi đợt trong dữ liệu thử](../server/arena_event_maps.json) · [Bộ xử lý thử hiện tại](../server/santa_rules.py#L36-L61)
 
 Điểm đối chiếu local nằm ở extracted_as3_v105/scripts/tool/ScriptTool.as dòng 72–86 và bb_light_server/_decomp_tanklib/scripts/control/script/ScriptTool.as dòng 73–94. Website công bố riêng kết quả này trong hướng dẫn kiểm thử.
+
+## Đối chiếu các SWF lỗi và xuất xứ mã máy chủ
+
+### 348 mục SWF còn sót
+
+| Kết quả kiểm tra lại | Số mục |
+| --- | ---: |
+| Đầu tệp chưa nhận dạng được dưới dạng SWF hoặc zlib thông thường | 234 |
+| Chữ ký SWF đi kèm phiên bản khai báo không hợp lệ | 38 |
+| Luồng zlib lỗi và chưa đọc được phần dữ liệu ổn định | 70 |
+| Đọc được phần dữ liệu trước chỗ bị cắt | 5 |
+| Độ dài khai báo ngoài phạm vi bộ đọc | 1 |
+
+- 70 mục lỗi zlib thu về 35 cặp trùng từng byte giữa hai thư mục cache. Trong 25 mục có tên dạng lát cắt MiniClient, 17 mục có offset cộng kích thước đúng bằng kích thước bộ cài. Đây là dấu hiệu chúng là phần đuôi của tệp chứa, chưa phải 17 gói SWF độc lập đã xác minh.
+- Bốn trong năm bản bị cắt là bản sao cùng một hiệu ứng giao diện đấu trường, halperEffect.swf. Mục còn lại là first_charge_tank_effect.swf. Có một bản cùng tên đọc được toàn bộ tại official_rez/zh_CN/swf/ui/first_charge_tank_effect.swf. Kích thước khai báo và nội dung khác bản bị cắt. Các phần dữ liệu đã đọc và bản cùng tên không có đầu tệp map 130 hay dấu hiệu script Santa.
+
+### Xuất xứ mã máy chủ
+
+- Kho local bb_light_server tự mô tả là máy chủ dựng lại. bb_light.py còn ghi rõ phần PvE dùng trong thử nghiệm là mô phỏng. Trong tệp chạy máy chủ này chưa tìm thấy tên script suicide01_ai, lệnh wave, mã map 130 hay phần xử lý mẫu NPC Santa đang tìm. Ba bản bb_server, server và mock_server phục vụ tài nguyên, tài khoản hoặc mô phỏng điều phối kết nối.
+- Bản BangBang_Offline có 237 tệp Python dưới server. Cả 237 đường dẫn có tệp tương ứng trong dự án hiện tại, trong đó 201 blob trùng byte. Cây nguồn công khai đã kiểm chưa có ba tệp arena_events.py, fireball_rules.py và santa_rules.py của bản thử hiện tại. [Revision BangBang_Offline đã đối chiếu](https://github.com/VuongGiaKayn98/BangBang_Offline/tree/c1cf0f2bec9a35ee16066c47800703027d9b80e2/server)
+- BangBang Classic tự mô tả là dự án tái hiện. Ở phiên bản đã đọc, lệnh chuyển đợt trong battle_engine.js giới hạn ở chế độ kill_ai của PvE. Nhánh Happy gửi dữ liệu điểm. Quy tắc PvE này chưa xác minh điều kiện chuyển đợt của Santa trên map 81. [README dự án](https://github.com/JunnDung/BangBang-Classic/blob/7e67a137324fcd280fa5cc2f70f38fdee85d472c/README.md) · [Nhánh gửi dữ liệu](https://github.com/JunnDung/BangBang-Classic/blob/7e67a137324fcd280fa5cc2f70f38fdee85d472c/server/battle_engine.js#L2646-L2662) · [Bộ xử lý đợt PvE](https://github.com/JunnDung/BangBang-Classic/blob/7e67a137324fcd280fa5cc2f70f38fdee85d472c/server/battle_engine.js#L6711-L6722)
+- Cây công khai tkt-ce ở revision đã kiểm có 15 tệp, chưa có thư mục mã máy chủ hoặc dữ liệu map tương ứng. Trang chính thức của Sixcube xác nhận nhà phát triển của 坦克堂 và giới thiệu game. Trang này chưa cung cấp phần mã máy chủ cần đối chiếu. [Cây tệp tkt-ce](https://github.com/Flurando/tkt-ce/tree/d19818b67dc5f843ae415878081d5e2da242d3a3) · [Trang sản phẩm Sixcube](https://www.sixcube.cn/index.php?act=tkt&mod=games)
+
+Chưa có bản hình học map 130, điều kiện chuyển đợt của máy chủ gốc hoặc phần thực thi AI ném quà Santa trong các nguồn đã kiểm. Các mốc Santa và map 34 trên trang kiểm thử vẫn là cấu hình của bản đang chạy.
