@@ -83,3 +83,27 @@ Ba gói đầu dùng Unity 6000.1.10f1. Gói cuối là bản Tanks 0.1 dùng Un
 - Cây công khai tkt-ce ở revision đã kiểm có 15 tệp, chưa có thư mục mã máy chủ hoặc dữ liệu map tương ứng. Trang chính thức của Sixcube xác nhận nhà phát triển của 坦克堂 và giới thiệu game. Trang này chưa cung cấp phần mã máy chủ cần đối chiếu. [Cây tệp tkt-ce](https://github.com/Flurando/tkt-ce/tree/d19818b67dc5f843ae415878081d5e2da242d3a3) · [Trang sản phẩm Sixcube](https://www.sixcube.cn/index.php?act=tkt&mod=games)
 
 Chưa có bản hình học map 130, điều kiện chuyển đợt của máy chủ gốc hoặc phần thực thi AI ném quà Santa trong các nguồn đã kiểm. Các mốc Santa và map 34 trên trang kiểm thử vẫn là cấu hình của bản đang chạy.
+
+## Đối chiếu kho lưu trữ cũ
+
+### Bản lưu đã mở và đọc được
+
+Wayback giữ ba bản của tankLoader.html trên rez.vn.tanktang.com vào ngày 09/10, 10/11 và 11/11/2016. Đã đọc phần nội dung của cả ba bản, cùng 7.594 byte và SHA-256 bắt đầu bằng 73dc8dddf3ad60e5. Trang nhúng TankLoader.swf. Bản lưu ThreeDContext.html ngày 09/10/2016 nhúng ThreeDContext.swf. Hai trang xác nhận đây là bộ khởi chạy Flash. Chúng chưa cung cấp bản đồ hay luật vận hành trận. [Bản lưu TankLoader ngày 11/11/2016](https://web.archive.org/web/20161111185734id_/http://rez.vn.tanktang.com/tankLoader.html) · [Bản lưu ThreeDContext ngày 09/10/2016](https://web.archive.org/web/20161009120716id_/http://rez.vn.tanktang.com/ThreeDContext.html)
+
+### Tra trực tiếp tên tài nguyên
+
+Đã tra data130.map, data130.xml và hai tên lưu từ manifest, dùng các đường dẫn có và không có thư mục rez khi có căn cứ. Các host lịch sử được thử gồm Tanktang Việt Nam, Tanktang YYTY, 4399, KUL apk105 và CGame VNMB. Giữ riêng phản hồi tra cứu rỗng và lỗi truy cập.
+
+| Chỉ mục | Phạm vi và kết quả |
+| --- | --- |
+| Wayback CDX | 16/32 truy vấn URL đích phản hồi thành công và chưa trả bản lưu map 130. 16 truy vấn còn lại không trả kết quả đọc được. Năm URL map 81 dùng làm đối chứng cũng không có bản lưu trong chỉ mục này. |
+| Wayback Availability | 10 truy vấn chính xác phản hồi thành công và chưa thấy bản lưu map 130. Các truy vấn bổ sung cho URL còn lỗi ở CDX trả 503 hoặc hết thời gian. |
+| Arquivo.pt | 20 tra cứu lịch sử URL và 5 truy vấn tiền tố thư mục map trong chỉ mục CDX trả danh sách rỗng. Chỉ mục CDX trả ba bản ghi đối chứng cho chuyên mục 4399. Tìm toàn văn theo suicide01_ai không có mục khớp. |
+| Common Crawl | 12 truy vấn URL đích ở ba đợt lập chỉ mục 2017-51, 2019-51 và 2021-49 đều hết thời gian, kể cả truy vấn đối chứng riêng. Phạm vi này chưa được xác minh. |
+| Danh mục Internet Archive | Sáu truy vấn giới hạn theo tên trò chơi, tên gói và bộ sưu tập Flash chưa trả mục khớp. |
+
+Các truy vấn bổ sung có tính tới hậu tố phiên bản trên URL và các tệp được trang khởi chạy dẫn tới chưa trả được nội dung có thể đối chiếu. Các dịch vụ công bố cách phân biệt kết quả rỗng với lỗi truy cập trong tài liệu chỉ mục. [Tài liệu Arquivo.pt](https://arquivo.pt/api) · [Chỉ mục Common Crawl](https://index.commoncrawl.org/)
+
+### Tài liệu về cơ chế trận
+
+Danh mục lưu trữ 4399 và bài giới thiệu cùng thời ghi nhận tên các chế độ và cách chơi Bóng lửa. Bài Santa tháng 12/2017 mô tả chiếc tank do người chơi điều khiển. Chưa có tài liệu đọc được về điều kiện chuyển đợt hoặc cách NPC Santa chọn điểm ném quà trên map 81. Chưa có bản lưu xác minh được hình học map 130. Bản game đang dùng các mốc Santa và map 34 được ghi trên trang kiểm thử. [Giới thiệu Bóng lửa năm 2016](https://kknews.cc/zh-tw/game/e99zlby.html) · [Bài kỹ năng tank Santa năm 2017](https://m.juxia.com/news/2017-12-23/260946.html)
