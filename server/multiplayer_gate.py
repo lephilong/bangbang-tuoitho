@@ -426,6 +426,9 @@ class MultiplayerGate:
                 state.pop('tank_selection', None)
                 humans[member['profile_id']] = state
             config = dict(room['config'], owner_id=room['owner_id'])
+            if config.get('competition_id'):
+                import team_competitions
+                team_competitions.validate_start(self.db,config['competition_id'],humans)
             if config.get('guild_war_id'):
                 import guild_war
                 guild_war.validate_start(self.db, config['guild_war_id'], humans)
@@ -485,7 +488,7 @@ class MultiplayerGate:
         if status['scene_id']!=scene_id or status.get('match_uuid')!=match_uuid or not status['finished']:
             raise ValueError('Trận chưa kết thúc hoặc mã kết quả đã thay đổi.')
         room=self._room()
-        keep=bool(room and room.get('kind','free')=='free' and not room['ranked'] and not room['config'].get('guild_war_id'))
+        keep=bool(room and room.get('kind','free')=='free' and not room['ranked'] and not room['config'].get('guild_war_id') and not room['config'].get('competition_id'))
         if not keep:
             self._leave(forfeit=False)
             self.state['last_result_close']=dict(scene_id=scene_id,match_uuid=match_uuid,room_id=None)

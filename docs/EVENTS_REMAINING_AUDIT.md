@@ -9,13 +9,15 @@ Bản `bb-vip-welfare-20261219j` thêm vòng VIP, BXH tổng kỳ và ba mục q
 cấu hình riêng: [luật và giới hạn](VIP_AND_WELFARE.md).
 Bản `bb-pvp-drops-20261219k` gộp j và bổ sung ba phiên Tăng rơi PvP thật bằng
 gói vật liệu riêng: [luật, kiểm tra và tám mục còn thiếu](PVP_DROP_EVENTS.md).
-Danh mục hiện có 23 mục: 15 mục có chức năng và 8 mục thi đấu còn khóa.
+Bản `bb-team-events-20261219l` thêm Đấu đội và cup bốn đội: [luật nguồn và
+cấu hình riêng](TEAM_COMPETITIONS.md).
+Danh mục mã hiện có 23 mục: 17 mục có chức năng và 6 mục thi đấu còn khóa.
 Không được dùng trạng thái “đạt điều kiện” của client để tự mở phòng, thu tiền,
 trừ vé hoặc phát thưởng.
 
 ## Thay đổi có thể kiểm tra trên web
 
-- Bộ lọc Tất cả / Sự kiện có sẵn / Sự kiện chưa mở, số lượng 23 / 15 / 8.
+- Bộ lọc Tất cả / Sự kiện có sẵn / Sự kiện chưa mở, số lượng 23 / 17 / 6.
 - Luật & điều kiện hiển thị cấp nhân vật, trạng thái sảnh, lịch giờ Việt Nam và
   số tank vĩnh viễn đang sở hữu. Tank thuê và bản trùng không đủ điều kiện 5 tank.
 - Điều kiện cập nhật khi thông tin tài khoản hoặc giờ máy chủ thay đổi; thiếu
@@ -61,18 +63,16 @@ Bộ dữ liệu đang có là snapshot mẫu của dự án đang sử dụng, 
 mại Bang Bang hoặc máy chủ Netzone hiện tại. Mã client mô tả giao thức và cách
 trình bày, không cung cấp toàn bộ cách tính thưởng của máy chủ.
 
-## Danh sách đầy đủ 8 mục thi đấu chưa mở
+## Danh sách đầy đủ 6 mục thi đấu chưa mở
 
 | ID hoạt động | Sự kiện | Đã tìm được | Còn thiếu để chơi và nhận thưởng đúng luật |
 | --- | --- | --- | --- |
-| 1 | Đấu đội | Thách đấu trong 10 hạng trên, thắng đổi hạng/thua giữ hạng; lịch/cấp và ba dòng thưởng thêm loại 4 | Đăng ký/lưu BXH đội, xác nhận thách đấu và quyết toán thưởng |
-| 2 | Siêu giải đấu | Lịch cuối tuần/cấp | Xếp cặp, thể thức thắng giải, thưởng từng hạng |
 | 3, 5 | Giải đấu vui vẻ | RuleDescription 1, lịch/cấp, ba dòng thưởng thêm loại 0 | Điểm từng hành động, xác suất thẻ điểm, thưởng theo hạng và quyết toán trận |
 | 401, 402 | Hỏa lực | RuleDescription 2, cấp 8, 5 tank vĩnh viễn, đồng đội không trùng tank | Hệ số máu/tốc bắn/hồi chiêu/khống chế/hồi sinh và thưởng trận |
 | 403, 404 | Bóng lửa | RuleDescription 5, cấp 8, Q/đạo cụ/dung nham, 8 tank theo tuần | Danh sách tank do máy chủ chọn, lực đẩy theo HP, bảng rơi, sát thương và thưởng |
 
 Các dòng có nhiều ID là nhiều phiên lịch của cùng loại hoạt động, tổng cộng
-đúng 8 mục. Không dùng phần thưởng hiển thị trên nút/szDropItems làm định lượng
+đúng 6 mục. Không dùng phần thưởng hiển thị trên nút/szDropItems làm định lượng
 phần thưởng để cấp cho nhân vật.
 
 ### Mâu thuẫn vé vòng quay cần giữ rõ
@@ -114,3 +114,8 @@ quà riêng trong bản k; tám mục còn lại được liệt kê đầy đ�
 Bản k: Python 188 ca (1 bỏ qua), JavaScript 266 ca đạt; kiểm tra trận và thư
 thưởng thật trên bản sao dữ liệu, UI 15/8 trên staging. Trạng thái website
 được ghi riêng trong [báo cáo phát hành](PVP_DROP_EVENTS.md).
+
+Bản l phục hồi đủ mười gói tuần Đấu đội từ source; Bạc/EXP ngày giữ trường
+nguồn, vật liệu xem trước được dùng làm quà cố định riêng. Hai handler 1/2 đã
+có trận và thưởng thật; sáu mục còn lại vẫn khóa. Trạng thái website ghi riêng
+trong [báo cáo thi đấu đội](TEAM_COMPETITIONS.md).

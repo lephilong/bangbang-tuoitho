@@ -737,6 +737,10 @@ class BattleService:
                             state['battle'].update(completed_recorded=True,team_award=awards.get(ident,{}))
                     else:
                         settled,merged=ranked_matches.settle_shared(db,match.states,match.arena)
+                    competition_id=match.state['room'].get('competition_id')
+                    if competition_id:
+                        import team_competitions
+                        team_competitions.settle(db,competition_id,match.states,match.arena)
                     war_id = (match.state.get('room') or {}).get('guild_war_id')
                     if war_id:
                         import guild_war
@@ -904,6 +908,7 @@ class BattleService:
             match.states[profile]['battle']['forfeit']=True
             self._commit_and_publish(match,[settlement(match.arena)])
         elif not match.arena.pk['finished']:
+            if forfeit:match.states[profile]['battle']['forfeit']=True
             from combat_protocol import scene
             actor.position=actor.position_at(match.clock());actor.motion=None
             actor.generation+=1;actor.info['in_room']=False
@@ -973,6 +978,9 @@ class BattleService:
             if match.state['room'].get('team_pve') and match.phase=='loading':
                 import team_pve
                 team_pve.cancel_unstarted(self._db,match.state['battle']['match_uuid'])
+            if match.state['room'].get('competition_id'):
+                import team_competitions
+                team_competitions._cancel(self._db,match.state['room']['competition_id'])
             if match.state['room'].get('guild_war_id'):
                 import guild_war
                 guild_war.cancel(self._db, match.state['room']['guild_war_id'])

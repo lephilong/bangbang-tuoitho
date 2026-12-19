@@ -1,0 +1,317 @@
+{
+  "version": "team-events-trial-v1",
+  "size": 5,
+  "offerSeconds": 60,
+  "selectionWaitSeconds": 900,
+  "minimumSeconds": 60,
+  "mapId": 7,
+  "mode": 2,
+  "daily": [
+    {
+      "rewards": [
+        {
+          "kind": "currency",
+          "id": "golden",
+          "quantity": 1000
+        },
+        {
+          "kind": "item",
+          "id": 3000051,
+          "quantity": 20
+        },
+        {
+          "kind": "item",
+          "id": 3000001,
+          "quantity": 20
+        }
+      ],
+      "exp": 308
+    },
+    {
+      "rewards": [
+        {
+          "kind": "currency",
+          "id": "golden",
+          "quantity": 900
+        },
+        {
+          "kind": "item",
+          "id": 3000051,
+          "quantity": 15
+        },
+        {
+          "kind": "item",
+          "id": 3000001,
+          "quantity": 15
+        }
+      ],
+      "exp": 270
+    },
+    {
+      "rewards": [
+        {
+          "kind": "currency",
+          "id": "golden",
+          "quantity": 800
+        },
+        {
+          "kind": "item",
+          "id": 3000051,
+          "quantity": 10
+        },
+        {
+          "kind": "item",
+          "id": 3000001,
+          "quantity": 10
+        }
+      ],
+      "exp": 231
+    }
+  ],
+  "weekly": {
+    "1": [
+      {
+        "kind": "currency",
+        "id": "gift",
+        "quantity": 200
+      },
+      {
+        "kind": "item",
+        "id": 3000001,
+        "quantity": 250
+      },
+      {
+        "kind": "item",
+        "id": 3000052,
+        "quantity": 200
+      },
+      {
+        "kind": "item",
+        "id": 2004051,
+        "quantity": 100
+      }
+    ],
+    "2": [
+      {
+        "kind": "currency",
+        "id": "gift",
+        "quantity": 150
+      },
+      {
+        "kind": "item",
+        "id": 3000001,
+        "quantity": 200
+      },
+      {
+        "kind": "item",
+        "id": 3000052,
+        "quantity": 150
+      },
+      {
+        "kind": "item",
+        "id": 2004051,
+        "quantity": 70
+      }
+    ],
+    "3": [
+      {
+        "kind": "currency",
+        "id": "gift",
+        "quantity": 100
+      },
+      {
+        "kind": "item",
+        "id": 3000001,
+        "quantity": 150
+      },
+      {
+        "kind": "item",
+        "id": 3000052,
+        "quantity": 100
+      },
+      {
+        "kind": "item",
+        "id": 2004051,
+        "quantity": 50
+      }
+    ],
+    "4": [
+      {
+        "kind": "currency",
+        "id": "gift",
+        "quantity": 50
+      },
+      {
+        "kind": "item",
+        "id": 3000001,
+        "quantity": 100
+      },
+      {
+        "kind": "item",
+        "id": 3000052,
+        "quantity": 50
+      },
+      {
+        "kind": "item",
+        "id": 2004051,
+        "quantity": 30
+      }
+    ],
+    "5": [
+      {
+        "kind": "currency",
+        "id": "gift",
+        "quantity": 50
+      },
+      {
+        "kind": "item",
+        "id": 3000001,
+        "quantity": 100
+      },
+      {
+        "kind": "item",
+        "id": 3000052,
+        "quantity": 50
+      },
+      {
+        "kind": "item",
+        "id": 2004051,
+        "quantity": 30
+      }
+    ],
+    "6": [
+      {
+        "kind": "currency",
+        "id": "gift",
+        "quantity": 50
+      },
+      {
+        "kind": "item",
+        "id": 3000001,
+        "quantity": 100
+      },
+      {
+        "kind": "item",
+        "id": 3000052,
+        "quantity": 50
+      },
+      {
+        "kind": "item",
+        "id": 2004051,
+        "quantity": 30
+      }
+    ],
+    "7": [
+      {
+        "kind": "currency",
+        "id": "gift",
+        "quantity": 50
+      },
+      {
+        "kind": "item",
+        "id": 3000001,
+        "quantity": 100
+      },
+      {
+        "kind": "item",
+        "id": 3000052,
+        "quantity": 50
+      },
+      {
+        "kind": "item",
+        "id": 2004051,
+        "quantity": 30
+      }
+    ],
+    "8": [
+      {
+        "kind": "currency",
+        "id": "gift",
+        "quantity": 50
+      },
+      {
+        "kind": "item",
+        "id": 3000001,
+        "quantity": 100
+      },
+      {
+        "kind": "item",
+        "id": 3000052,
+        "quantity": 50
+      },
+      {
+        "kind": "item",
+        "id": 2004051,
+        "quantity": 30
+      }
+    ],
+    "9": [
+      {
+        "kind": "currency",
+        "id": "gift",
+        "quantity": 50
+      },
+      {
+        "kind": "item",
+        "id": 3000001,
+        "quantity": 100
+      },
+      {
+        "kind": "item",
+        "id": 3000052,
+        "quantity": 50
+      },
+      {
+        "kind": "item",
+        "id": 2004051,
+        "quantity": 30
+      }
+    ],
+    "10": [
+      {
+        "kind": "currency",
+        "id": "gift",
+        "quantity": 50
+      },
+      {
+        "kind": "item",
+        "id": 3000001,
+        "quantity": 100
+      },
+      {
+        "kind": "item",
+        "id": 3000052,
+        "quantity": 50
+      },
+      {
+        "kind": "item",
+        "id": 2004051,
+        "quantity": 30
+      }
+    ]
+  },
+  "cupPrizes": {
+    "1": [
+      {
+        "kind": "item",
+        "id": 3000151,
+        "quantity": 200
+      }
+    ],
+    "2": [
+      {
+        "kind": "item",
+        "id": 3000151,
+        "quantity": 100
+      }
+    ],
+    "3": [
+      {
+        "kind": "item",
+        "id": 3000151,
+        "quantity": 50
+      }
+    ]
+  },
+  "rules": "Đấu đội: mở hằng ngày 20:00–21:02 giờ Việt Nam, cấp 5. Cần 5 người thật cùng đội Guild, từng người đăng ký; đội trưởng/chủ hoặc phó Guild chốt đội hình. Đội xếp dưới được thách đấu đội xếp trên tối đa 10 hạng; đối thủ có 60 giây xác nhận. Thắng đổi hạng, thua/hòa giữ nguyên. Ba trận đủ điều kiện đầu ngày giữ Bạc và EXP theo trường nguồn; vật liệu cố định theo số xem trước là cấu hình thử nghiệm vì thiếu bảng FirstDrop. EXP nhận cùng thư, không cấp lại khi gửi lại giao dịch. Quà BXH tuần dùng gói nguồn hạng 1–10, gửi từng thành viên của đội hình cuối cùng đã thi đấu đủ điều kiện tuần đó. Siêu giải đấu: Thứ Bảy/Chủ Nhật 19:00–20:00, cấp 5. Bản thử nghiệm dùng 4 đội từ 4 Guild, hai bán kết và chung kết; hạng 3 đồng hạng. Quy mô 5v5, seeding theo BXH, xác nhận 60 giây, bản đồ Việt Dã, tối thiểu 60 giây, giải cup 200/100/50 Phiếu skin mỗi người, lịch chốt tuần Thứ Hai 00:00 và cách chọn người nhận quà tuần là cấu hình riêng. Hòa trong cup ưu tiên seed cao hơn. Nhánh đã mở đúng giờ được chơi tiếp sau giờ đóng; không thu phí. Kết quả và quà chỉ do trận máy chủ quyết toán, quà qua Hòm thư. Trận bị hủy hoặc không đủ điều kiện không đổi BXH/không phát quà; cup có trận bị hủy thì hủy giải, không tự chọn người thắng. Khi khởi động lại, hủy nhánh chưa kết thúc; kết quả đã chốt và thư chờ giữ nguyên. Mỗi ngày cần chốt lại đội hình; đội trưởng có thể hủy đội hình chưa khóa để đăng ký lại. Huân chương tuần là vật phẩm trong túi, không tự đổi thành điểm Guild. Cup hòa vẫn hiển thị hòa trên tổng kết trận; nhánh giải xét seed cao hơn theo luật riêng."
+}

@@ -489,11 +489,17 @@ def _mail(db, ident):
     return row
 
 
+def _competition_exp(db,mail_id,profile):
+    if db is None or not db.execute("SELECT 1 FROM sqlite_master WHERE name='bb_comp_mail_exp'").fetchone():return 0
+    row=db.execute('SELECT amount FROM bb_comp_mail_exp WHERE mail_id=? AND profile_id=?',(mail_id,profile)).fetchone()
+    return row[0] if row else 0
+
+
 def detail(row,db=None):
     bonus=_gift_bonus(db,row['id'],row['profile_id'])
     return dict(id=row['id'], recipient=json.loads(row['recipient']), subject=row['subject'],
                 body=row['body'], sender='Hệ thống Bang Bang' if bonus is not None else SENDER, rewards=json.loads(row['rewards']),
-                stamina_bonus=bonus or 0,
+                stamina_bonus=bonus or 0,experience_bonus=_competition_exp(db,row['id'],row['profile_id']),
                 created_at=row['created_at'], read=row['read_at'] is not None,
                 claimed=row['claimed_at'] is not None, claimed_at=row['claimed_at'],
                 expires_at=row['claimed_at'] + CLAIM_RETENTION_SECONDS if row['claimed_at'] is not None else None,
@@ -571,13 +577,20 @@ def apply(state, body, db):
                             import pve_stamina
                             stamina=pve_stamina.snapshot(db)
                             if stamina['thew']>pve_stamina.MAX_THEW-bonus:raise RewardError('stamina_overflow','Thể lực vượt giới hạn native; toàn bộ quà được giữ trong thư.')
+                        experience=_competition_exp(db,row['id'],storage.profile_id())
+                        character=None
+                        if experience:
+                            import character_progress
+                            character=character_progress.plan(db,state,experience)
                         value = mail_rewards.plan(db, storage.profile_id(), json.loads(row['rewards']))
                         native = mail_rewards.commit_plan(db, state, value)
+                        if character is not None:
+                            character_progress.commit(db,character);native.append(character_progress.packet(db,state,character))
                         if bonus:
                             stamina=dict(stamina,thew=stamina['thew']+bonus);pve_stamina._save(db,stamina);native.append(pve_stamina.notify(stamina))
                         receipt = dict(version=1, profile_id=storage.profile_id(),
                                        rewards=mail_rewards.bare(value['rewards']),
-                                       stamina_bonus=bonus,
+                                       stamina_bonus=bonus,experience_bonus=experience,
                                        tank_uuids=[t['uuid'] for _, t in value['new_tanks']])
                         db.execute('UPDATE offline_mail_v1 SET claimed_at=?,claim_receipt=? '
                                    'WHERE id=? AND profile_id=? AND claimed_at IS NULL',

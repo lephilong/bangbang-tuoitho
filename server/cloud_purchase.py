@@ -42,6 +42,8 @@ def _maintenance():
         try:
             with storage.connection(write=True) as db:targets=maintain(db,shared.now(),create=False)
             for target in targets:offline_mail.notify(target)
+            import team_competitions
+            team_competitions.advance()
         except Exception:
             _log.exception('Cloud round maintenance failed; persisted awards remain pending')
 
@@ -86,6 +88,8 @@ def maintain(db,stamp,*,create):
     source_welfare.maintain(db,stamp)
     import pvp_drop_events
     changed.update(pvp_drop_events.maintain(db,stamp))
+    import team_competitions
+    changed.update(team_competitions.maintain(db,stamp))
     if create and shared.active(stamp) and not db.execute("SELECT 1 FROM bb_cloud_rounds WHERE campaign=? AND status='open'",(campaign,)).fetchone():
         config=shared.catalog()['cloud']
         terms={k:config[k] for k in ('price','capacity','durationSeconds','dailyLimit','mainRewards','boxes','rules')}

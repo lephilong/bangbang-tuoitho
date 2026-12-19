@@ -1,0 +1,55 @@
+{
+  "build": "bb-team-events-20261219l",
+  "python": {
+    "run": 200,
+    "failed": 0,
+    "skipped": 1,
+    "skipReason": "Local native combat fixture unavailable",
+    "focusedAfterFinalValidationReview": 11
+  },
+  "javascript": {
+    "run": 268,
+    "failed": 0
+  },
+  "newPythonGroups": 12,
+  "isolatedSourceDatabase": {
+    "originalDatabaseModified": false,
+    "twentyNativeProfiles": true,
+    "realFiveVsFiveArenas": 4,
+    "ladderChallengeAccepted": true,
+    "ladderRankSwapped": true,
+    "dailyMaterialAndExpClaimed": true,
+    "twoSemisAndFinalCompleted": true,
+    "twentyCupPrizes": true,
+    "sourceWeeklyPackClaimed": true,
+    "noDuplicateAwardOrExp": true
+  },
+  "stagingBrowser": {
+    "availableEvents": 17,
+    "lockedEvents": 6,
+    "realSelfRegistration": true,
+    "idempotent": true,
+    "captainReset": true,
+    "incompleteTeamCannotReady": true,
+    "sourceAndLocalRulesVisible": true,
+    "cupPrizesVisible": true,
+    "narrowViewportWidth": 390,
+    "authenticated": true,
+    "nativeExpMailVisible": true,
+    "nativeExpClaimed": true,
+    "expPreservedAfterReload": true,
+    "pageErrors": []
+  },
+  "publication": {
+    "state": "Prepared combined j+k+l idle-only release; website checked separately"
+  },
+  "limitations": [
+    "Six combat-event entries remain locked; only two of the eight requested entries are implemented in this release.",
+    "Five-person rosters, one four-team cup/day, map 7, seed tie-break, timeouts and minimum duration are disclosed local policy.",
+    "Daily silver and EXP are direct source fields; materials are fixed from szShowItems preview because FirstDrop is absent.",
+    "Weekly 2007101-2007110 pack contents are source evidence; Monday cutoff and eligible-recipient selection are local policy.",
+    "Cup 200/100/50 skin-coupon prizes are local policy, not the server-supplied original League arrPrize.",
+    "Unfinished brackets are cancelled on restart; completed results and awards remain durable.",
+    "The EXP-mail browser test uses a QA-only seeded award on staging; actual battle generation is separately tested with real arenas in a copied source DB."
+  ]
+}

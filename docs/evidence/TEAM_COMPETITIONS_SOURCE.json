@@ -1,0 +1,623 @@
+{
+  "build": "bb-team-events-20261219l",
+  "sourceTablesSha256": "301148a200b341d1949f81d4a8e418ff58d7c53e8e932f7bc9041e4c8f0f1da1",
+  "weeklyPackageIds": [
+    2007101,
+    2007102,
+    2007103,
+    2007104,
+    2007105,
+    2007106,
+    2007107,
+    2007108,
+    2007109,
+    2007110
+  ],
+  "weeklyPackages": {
+    "1": [
+      {
+        "kind": "currency",
+        "id": "gift",
+        "quantity": 200
+      },
+      {
+        "kind": "item",
+        "id": 3000001,
+        "quantity": 250
+      },
+      {
+        "kind": "item",
+        "id": 3000052,
+        "quantity": 200
+      },
+      {
+        "kind": "item",
+        "id": 2004051,
+        "quantity": 100
+      }
+    ],
+    "2": [
+      {
+        "kind": "currency",
+        "id": "gift",
+        "quantity": 150
+      },
+      {
+        "kind": "item",
+        "id": 3000001,
+        "quantity": 200
+      },
+      {
+        "kind": "item",
+        "id": 3000052,
+        "quantity": 150
+      },
+      {
+        "kind": "item",
+        "id": 2004051,
+        "quantity": 70
+      }
+    ],
+    "3": [
+      {
+        "kind": "currency",
+        "id": "gift",
+        "quantity": 100
+      },
+      {
+        "kind": "item",
+        "id": 3000001,
+        "quantity": 150
+      },
+      {
+        "kind": "item",
+        "id": 3000052,
+        "quantity": 100
+      },
+      {
+        "kind": "item",
+        "id": 2004051,
+        "quantity": 50
+      }
+    ],
+    "4": [
+      {
+        "kind": "currency",
+        "id": "gift",
+        "quantity": 50
+      },
+      {
+        "kind": "item",
+        "id": 3000001,
+        "quantity": 100
+      },
+      {
+        "kind": "item",
+        "id": 3000052,
+        "quantity": 50
+      },
+      {
+        "kind": "item",
+        "id": 2004051,
+        "quantity": 30
+      }
+    ],
+    "5": [
+      {
+        "kind": "currency",
+        "id": "gift",
+        "quantity": 50
+      },
+      {
+        "kind": "item",
+        "id": 3000001,
+        "quantity": 100
+      },
+      {
+        "kind": "item",
+        "id": 3000052,
+        "quantity": 50
+      },
+      {
+        "kind": "item",
+        "id": 2004051,
+        "quantity": 30
+      }
+    ],
+    "6": [
+      {
+        "kind": "currency",
+        "id": "gift",
+        "quantity": 50
+      },
+      {
+        "kind": "item",
+        "id": 3000001,
+        "quantity": 100
+      },
+      {
+        "kind": "item",
+        "id": 3000052,
+        "quantity": 50
+      },
+      {
+        "kind": "item",
+        "id": 2004051,
+        "quantity": 30
+      }
+    ],
+    "7": [
+      {
+        "kind": "currency",
+        "id": "gift",
+        "quantity": 50
+      },
+      {
+        "kind": "item",
+        "id": 3000001,
+        "quantity": 100
+      },
+      {
+        "kind": "item",
+        "id": 3000052,
+        "quantity": 50
+      },
+      {
+        "kind": "item",
+        "id": 2004051,
+        "quantity": 30
+      }
+    ],
+    "8": [
+      {
+        "kind": "currency",
+        "id": "gift",
+        "quantity": 50
+      },
+      {
+        "kind": "item",
+        "id": 3000001,
+        "quantity": 100
+      },
+      {
+        "kind": "item",
+        "id": 3000052,
+        "quantity": 50
+      },
+      {
+        "kind": "item",
+        "id": 2004051,
+        "quantity": 30
+      }
+    ],
+    "9": [
+      {
+        "kind": "currency",
+        "id": "gift",
+        "quantity": 50
+      },
+      {
+        "kind": "item",
+        "id": 3000001,
+        "quantity": 100
+      },
+      {
+        "kind": "item",
+        "id": 3000052,
+        "quantity": 50
+      },
+      {
+        "kind": "item",
+        "id": 2004051,
+        "quantity": 30
+      }
+    ],
+    "10": [
+      {
+        "kind": "currency",
+        "id": "gift",
+        "quantity": 50
+      },
+      {
+        "kind": "item",
+        "id": 3000001,
+        "quantity": 100
+      },
+      {
+        "kind": "item",
+        "id": 3000052,
+        "quantity": 50
+      },
+      {
+        "kind": "item",
+        "id": 2004051,
+        "quantity": 30
+      }
+    ]
+  },
+  "dailyBattleSettleType4": [
+    {
+      "_ordinal": 12,
+      "nCount": "1",
+      "nExp": "308",
+      "nFirstDropId": "250000",
+      "nGolden": "1000",
+      "nSettleType": "4",
+      "szContent": "战队赛日常奖励",
+      "szRequest": "参加战队赛前3场可以获得额外的奖励",
+      "szShowItems": "3000051$20,3000001$20"
+    },
+    {
+      "_ordinal": 13,
+      "nCount": "2",
+      "nExp": "270",
+      "nFirstDropId": "250001",
+      "nGolden": "900",
+      "nSettleType": "4",
+      "szContent": null,
+      "szRequest": null,
+      "szShowItems": "3000051$15,3000001$15"
+    },
+    {
+      "_ordinal": 14,
+      "nCount": "3",
+      "nExp": "231",
+      "nFirstDropId": "250002",
+      "nGolden": "800",
+      "nSettleType": "4",
+      "szContent": null,
+      "szRequest": null,
+      "szShowItems": "3000051$10,3000001$10"
+    }
+  ],
+  "weeklyLabelEvidence": [
+    {
+      "_ordinal": 2126,
+      "iCanBuy": null,
+      "iCanSent": null,
+      "iPackage": null,
+      "iPresentBltCount": null,
+      "iQuality": "4",
+      "iReuseA": null,
+      "iReuseB": null,
+      "iReuseC": null,
+      "iReuseD": null,
+      "iReuseE": null,
+      "iReuseF": null,
+      "iSalePrice": "-1",
+      "iStackMax": "9999",
+      "nAutoUse": "1",
+      "nBulletFlag": null,
+      "nContType": "2",
+      "nItemId": "2007101",
+      "nNotShowAfterAutoUse": null,
+      "nOutChannel": null,
+      "nSaleCoinType": "2",
+      "nSplitDropId": null,
+      "nType": "20",
+      "szBullet": null,
+      "szDesc": "战队赛周排行第一的奖励",
+      "szIconPath1": "gift_juntuan_01.png",
+      "szName": "战队赛周排行第1奖励",
+      "szTimeLimit": null,
+      "szUrl": null
+    },
+    {
+      "_ordinal": 2127,
+      "iCanBuy": null,
+      "iCanSent": null,
+      "iPackage": null,
+      "iPresentBltCount": null,
+      "iQuality": "3",
+      "iReuseA": null,
+      "iReuseB": null,
+      "iReuseC": null,
+      "iReuseD": null,
+      "iReuseE": null,
+      "iReuseF": null,
+      "iSalePrice": "-1",
+      "iStackMax": "9999",
+      "nAutoUse": "1",
+      "nBulletFlag": null,
+      "nContType": "2",
+      "nItemId": "2007102",
+      "nNotShowAfterAutoUse": null,
+      "nOutChannel": null,
+      "nSaleCoinType": "2",
+      "nSplitDropId": null,
+      "nType": "20",
+      "szBullet": null,
+      "szDesc": "战队赛周排行第二的奖励",
+      "szIconPath1": "gift_juntuan_02.png",
+      "szName": "战队赛周排行第2奖励",
+      "szTimeLimit": null,
+      "szUrl": null
+    },
+    {
+      "_ordinal": 2128,
+      "iCanBuy": null,
+      "iCanSent": null,
+      "iPackage": null,
+      "iPresentBltCount": null,
+      "iQuality": "3",
+      "iReuseA": null,
+      "iReuseB": null,
+      "iReuseC": null,
+      "iReuseD": null,
+      "iReuseE": null,
+      "iReuseF": null,
+      "iSalePrice": "-1",
+      "iStackMax": "9999",
+      "nAutoUse": "1",
+      "nBulletFlag": null,
+      "nContType": "2",
+      "nItemId": "2007103",
+      "nNotShowAfterAutoUse": null,
+      "nOutChannel": null,
+      "nSaleCoinType": "2",
+      "nSplitDropId": null,
+      "nType": "20",
+      "szBullet": null,
+      "szDesc": "战队赛周排行第三的奖励",
+      "szIconPath1": "gift_juntuan_03.png",
+      "szName": "战队赛周排行第3奖励",
+      "szTimeLimit": null,
+      "szUrl": null
+    },
+    {
+      "_ordinal": 2129,
+      "iCanBuy": null,
+      "iCanSent": null,
+      "iPackage": null,
+      "iPresentBltCount": null,
+      "iQuality": "2",
+      "iReuseA": null,
+      "iReuseB": null,
+      "iReuseC": null,
+      "iReuseD": null,
+      "iReuseE": null,
+      "iReuseF": null,
+      "iSalePrice": "-1",
+      "iStackMax": "9999",
+      "nAutoUse": "1",
+      "nBulletFlag": null,
+      "nContType": "2",
+      "nItemId": "2007104",
+      "nNotShowAfterAutoUse": null,
+      "nOutChannel": null,
+      "nSaleCoinType": "2",
+      "nSplitDropId": null,
+      "nType": "20",
+      "szBullet": null,
+      "szDesc": "战队赛周排行第四的奖励",
+      "szIconPath1": "gift_juntuan_04.png",
+      "szName": "战队赛周排行第4奖励",
+      "szTimeLimit": null,
+      "szUrl": null
+    },
+    {
+      "_ordinal": 2130,
+      "iCanBuy": null,
+      "iCanSent": null,
+      "iPackage": null,
+      "iPresentBltCount": null,
+      "iQuality": "2",
+      "iReuseA": null,
+      "iReuseB": null,
+      "iReuseC": null,
+      "iReuseD": null,
+      "iReuseE": null,
+      "iReuseF": null,
+      "iSalePrice": "-1",
+      "iStackMax": "9999",
+      "nAutoUse": "1",
+      "nBulletFlag": null,
+      "nContType": "2",
+      "nItemId": "2007105",
+      "nNotShowAfterAutoUse": null,
+      "nOutChannel": null,
+      "nSaleCoinType": "2",
+      "nSplitDropId": null,
+      "nType": "20",
+      "szBullet": null,
+      "szDesc": "战队赛周排行第五的奖励",
+      "szIconPath1": "gift_juntuan_05.png",
+      "szName": "战队赛周排行第5奖励",
+      "szTimeLimit": null,
+      "szUrl": null
+    },
+    {
+      "_ordinal": 2131,
+      "iCanBuy": null,
+      "iCanSent": null,
+      "iPackage": null,
+      "iPresentBltCount": null,
+      "iQuality": "2",
+      "iReuseA": null,
+      "iReuseB": null,
+      "iReuseC": null,
+      "iReuseD": null,
+      "iReuseE": null,
+      "iReuseF": null,
+      "iSalePrice": "-1",
+      "iStackMax": "9999",
+      "nAutoUse": "1",
+      "nBulletFlag": null,
+      "nContType": "2",
+      "nItemId": "2007106",
+      "nNotShowAfterAutoUse": null,
+      "nOutChannel": null,
+      "nSaleCoinType": "2",
+      "nSplitDropId": null,
+      "nType": "20",
+      "szBullet": null,
+      "szDesc": "战队赛周排行第六的奖励",
+      "szIconPath1": "gift_juntuan_06.png",
+      "szName": "战队赛周排行第6奖励",
+      "szTimeLimit": null,
+      "szUrl": null
+    },
+    {
+      "_ordinal": 2132,
+      "iCanBuy": null,
+      "iCanSent": null,
+      "iPackage": null,
+      "iPresentBltCount": null,
+      "iQuality": "2",
+      "iReuseA": null,
+      "iReuseB": null,
+      "iReuseC": null,
+      "iReuseD": null,
+      "iReuseE": null,
+      "iReuseF": null,
+      "iSalePrice": "-1",
+      "iStackMax": "9999",
+      "nAutoUse": "1",
+      "nBulletFlag": null,
+      "nContType": "2",
+      "nItemId": "2007107",
+      "nNotShowAfterAutoUse": null,
+      "nOutChannel": null,
+      "nSaleCoinType": "2",
+      "nSplitDropId": null,
+      "nType": "20",
+      "szBullet": null,
+      "szDesc": "战队赛周排行第七的奖励",
+      "szIconPath1": "gift_juntuan_07.png",
+      "szName": "战队赛周排行第7奖励",
+      "szTimeLimit": null,
+      "szUrl": null
+    },
+    {
+      "_ordinal": 2133,
+      "iCanBuy": null,
+      "iCanSent": null,
+      "iPackage": null,
+      "iPresentBltCount": null,
+      "iQuality": "2",
+      "iReuseA": null,
+      "iReuseB": null,
+      "iReuseC": null,
+      "iReuseD": null,
+      "iReuseE": null,
+      "iReuseF": null,
+      "iSalePrice": "-1",
+      "iStackMax": "9999",
+      "nAutoUse": "1",
+      "nBulletFlag": null,
+      "nContType": "2",
+      "nItemId": "2007108",
+      "nNotShowAfterAutoUse": null,
+      "nOutChannel": null,
+      "nSaleCoinType": "2",
+      "nSplitDropId": null,
+      "nType": "20",
+      "szBullet": null,
+      "szDesc": "战队赛周排行第八的奖励",
+      "szIconPath1": "gift_juntuan_08.png",
+      "szName": "战队赛周排行第8奖励",
+      "szTimeLimit": null,
+      "szUrl": null
+    },
+    {
+      "_ordinal": 2134,
+      "iCanBuy": null,
+      "iCanSent": null,
+      "iPackage": null,
+      "iPresentBltCount": null,
+      "iQuality": "2",
+      "iReuseA": null,
+      "iReuseB": null,
+      "iReuseC": null,
+      "iReuseD": null,
+      "iReuseE": null,
+      "iReuseF": null,
+      "iSalePrice": "-1",
+      "iStackMax": "9999",
+      "nAutoUse": "1",
+      "nBulletFlag": null,
+      "nContType": "2",
+      "nItemId": "2007109",
+      "nNotShowAfterAutoUse": null,
+      "nOutChannel": null,
+      "nSaleCoinType": "2",
+      "nSplitDropId": null,
+      "nType": "20",
+      "szBullet": null,
+      "szDesc": "战队赛周排行第九的奖励",
+      "szIconPath1": "gift_juntuan_09.png",
+      "szName": "战队赛周排行第9奖励",
+      "szTimeLimit": null,
+      "szUrl": null
+    },
+    {
+      "_ordinal": 2135,
+      "iCanBuy": null,
+      "iCanSent": null,
+      "iPackage": null,
+      "iPresentBltCount": null,
+      "iQuality": "2",
+      "iReuseA": null,
+      "iReuseB": null,
+      "iReuseC": null,
+      "iReuseD": null,
+      "iReuseE": null,
+      "iReuseF": null,
+      "iSalePrice": "-1",
+      "iStackMax": "9999",
+      "nAutoUse": "1",
+      "nBulletFlag": null,
+      "nContType": "2",
+      "nItemId": "2007110",
+      "nNotShowAfterAutoUse": null,
+      "nOutChannel": null,
+      "nSaleCoinType": "2",
+      "nSplitDropId": null,
+      "nType": "20",
+      "szBullet": null,
+      "szDesc": "战队赛周排行第十的奖励",
+      "szIconPath1": "gift_juntuan_10.png",
+      "szName": "战队赛周排行第10奖励",
+      "szTimeLimit": null,
+      "szUrl": null
+    }
+  ],
+  "leaguePrizeListIsServerSupplied": true,
+  "runtimeCatalogSha256": "0e16bfb65b9c4e26efa527218c120c5977543afdd8e4a4a50561fad0db2a4d39",
+  "controllers": [
+    {
+      "path": "view/league/LeagueRewardView.as",
+      "sha256": "0902acb5a951def2a62c076e7546463be6da68e3555921d35335241966630950"
+    },
+    {
+      "path": "view/league/LeagueRuleView.as",
+      "sha256": "bdd92c20fef0109a763c294ac17bf0a2d6815ba7186e2456160cf96fc8e8a784"
+    },
+    {
+      "path": "view/league/LeagueRoundRuleWindow.as",
+      "sha256": "5a2d306963cee949eef5b92e2e38eb49615d5c34f1f34655a9c12910025a53a3"
+    },
+    {
+      "path": "view/main/room/LeagueChallengeChoiseWindow.as",
+      "sha256": "d1ace70dc9c87a117d3f83831d3ba35a3ae274afa9b27ec53a1ebb5e4ee3d08c"
+    }
+  ],
+  "weeklyPackRows": 40,
+  "weeklyTimedRows": 0,
+  "weeklyBindFlags": [
+    1
+  ],
+  "localPolicyFields": [
+    "teamSize",
+    "fourTeamCup",
+    "cupPrizes",
+    "mapSelection",
+    "seedAndDrawTieBreak",
+    "weeklyCutoff",
+    "weeklyRecipientSelection",
+    "minimumDuration",
+    "offerAndSelectionTimeouts",
+    "fixedDailyMaterialPreview",
+    "mailDeliveryAndExperienceSidecar"
+  ]
+}

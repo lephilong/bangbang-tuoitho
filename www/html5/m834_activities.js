@@ -5,6 +5,8 @@ import {WORLD_BOSS_REWARDS} from './m81330_worldboss_ui.js';
 import {sourceCompetition,sourceCompetitionPrizes,sourceEventGuide,sourceEventChecklist,sourceEventMinimumLevel,luckyRoulettePreview,financeFundPreview} from './m834_original_rules.js';
 
 const unpublishedRules={
+ 1:'Đã mở Đấu đội: đăng ký 5 người cùng đội Guild, thách đấu đội xếp trên trong 10 hạng. Xem phần cấu hình riêng và phần thưởng.',
+ 2:'Đã mở Siêu giải đấu thử nghiệm 4 đội: bán kết và chung kết, phần thưởng qua Hòm thư. Quy mô nhánh và quà cup là cấu hình riêng.',
  4:'Đã mở thưởng Tăng rơi PvP thử nghiệm cho trận ghép ngẫu nhiên. Gói cơ sở, giới hạn và điều kiện thời lượng là cấu hình riêng.',
  6:'Đã mở thưởng Tăng rơi PvP thử nghiệm cho trận ghép ngẫu nhiên. Xem luật và quà trước khi tham gia.',
  7:'Đã mở thưởng Tăng rơi PvP thử nghiệm cho trận ghép ngẫu nhiên. Xem luật và quà trước khi tham gia.',
@@ -20,7 +22,7 @@ const NAMES={1:'Đấu đội',2:'Siêu giải đấu',3:'Giải đấu vui vẻ
 const DESCRIPTIONS={1:'Cùng đồng đội tham gia giải đấu theo lịch sự kiện.',2:'Giải đấu theo lịch mở của máy chủ.',3:'Tham gia các trận đấu sự kiện để nhận vật phẩm.',4:'Trận đấu sự kiện với phần thưởng vật liệu và ngọc.',5:'Đối đầu Kẻ Hủy Diệt theo lịch sự kiện.',14:'Tham gia xếp hạng từ 09:00 đến 22:00 hằng ngày.',28:'Chế độ Hỏa lực theo lịch sự kiện.',32:'Chế độ Bóng lửa theo lịch sự kiện.',107:'Hàng hóa chung toàn máy chủ. Số lượng và kỳ làm mới được cập nhật trực tiếp.',137:'Dùng Vé Vòng Quay để quay thưởng; đổi Vé VP lấy trứng Tank.',135:'Vòng quay sự kiện riêng, mở theo lịch máy chủ.',7:'Quà tri ân dành cho người chơi quay trở lại.',16:'Phần thưởng online trong khung giờ cao điểm.',35:'Mua chung vật phẩm trong thời gian sự kiện.',36:'Gói đầu tư và quà theo mốc sự kiện.',42:'Phần thưởng trao theo giờ máy chủ.',124:'Quà theo cấp nhân vật, Tank và trợ thủ.',40:'Cùng tiếp lửa để mở các mốc thưởng toàn máy chủ.'};
 const el=(tag,text,cls)=>Object.assign(document.createElement(tag),{className:cls||'',...(text==null?{}:{textContent:String(text)})});
 
-const alwaysOpen={309:'mystery',990040:'bonfire',350:'wheel',99124:'growth',99036:'finance',351:'roulette14',99035:'cloud',99007:'returning',99016:'online_peak',99042:'online_rewards',4:'pvp_drop',6:'pvp_drop',7:'pvp_drop'};
+const alwaysOpen={309:'mystery',990040:'bonfire',350:'wheel',99124:'growth',99036:'finance',351:'roulette14',99035:'cloud',99007:'returning',99016:'online_peak',99042:'online_rewards',4:'pvp_drop',6:'pvp_drop',7:'pvp_drop',1:'team_ladder',2:'team_cup'};
 export function activityImplemented(row){return row.nId===39||row.nId===8||Object.hasOwn(alwaysOpen,row.nId);}
 export function filterActivities(rows,filter){
  return rows.filter(row=>filter==='available'?activityImplemented(row):filter==='locked'?!activityImplemented(row):true);
@@ -42,7 +44,7 @@ export function activityRoute(row,context){
  return activityAvailability(row,context).route;
 }
 function activityTime(row){
- if([99036,351,99035,99007,99016,99042,4,6,7].includes(row.nId))return 'Kỳ thử nghiệm · xem lịch và luật trước khi tham gia';
+ if([99036,351,99035,99007,99016,99042,4,6,7,1,2].includes(row.nId))return 'Kỳ thử nghiệm · xem lịch và luật trước khi tham gia';
  const source=sourceCompetition(row.nId);
  if(source)return source.text+' (giờ Việt Nam)';
  if(unpublishedRules[row.nId])return 'Chưa có lịch mở được xác nhận';
@@ -81,7 +83,7 @@ export class M834Activities extends M831Events{
   if(!guide||!this.data)return;
   const panel=this.dialog(NAMES[row.nType]||row.szName);
   panel.dataset.testid='activity-guide-dialog';
-  const trial=[99036,351,99035,99007,99016,99042,4,6,7].includes(row.nId);
+  const trial=[99036,351,99035,99007,99016,99042,4,6,7,1,2].includes(row.nId);
   panel.append(el('p',trial?'Đã mở kỳ thử nghiệm chơi thật. Các luật chưa xác minh có cấu hình riêng được công bố trong bảng sự kiện trước khi dùng vé hoặc tiền.':'Chưa mở để chơi hoặc nhận thưởng. Các điều kiện và bảng quà bên dưới đang được đối chiếu.','m831-total'));
   panel.append(el('h3','Luật sự kiện'));
   const list=el('ul');
@@ -208,8 +210,8 @@ export class M834Activities extends M831Events{
   let detail=message;
   if(competition&&state?.play?.phase==='lobby'){
    if((state.meta?.character?.level||1)<competition.level)detail=`Cần cấp ${competition.level} · Chưa mở thi đấu.`;
-   else if(competition.inWindow)detail=route==='pvp_drop'?'Đang mở thưởng thử nghiệm · Xem luật và tạo đội ghép ngẫu nhiên.':'Đúng khung giờ nguồn · Máy chủ chưa mở thi đấu.';
-   else if(competition.next)detail=`Lịch tiếp theo: ${competition.next.weekday} ${competition.next.time} · ${route==='pvp_drop'?'Có thể xem luật và quà thử nghiệm':'Chưa mở thi đấu'}.`;
+   else if(competition.inWindow)detail=['team_ladder','team_cup'].includes(route)?'Đang mở đăng ký thi đấu · Xem luật và đội hình.':route==='pvp_drop'?'Đang mở thưởng thử nghiệm · Xem luật và tạo đội ghép ngẫu nhiên.':'Đúng khung giờ nguồn · Máy chủ chưa mở thi đấu.';
+   else if(competition.next)detail=`Lịch tiếp theo: ${competition.next.weekday} ${competition.next.time} · ${['pvp_drop','team_ladder','team_cup'].includes(route)?'Có thể xem luật và quà thử nghiệm':'Chưa mở thi đấu'}.`;
   }
   if(this.data&&this.statusLine.textContent!==detail)this.notice(detail);
  }

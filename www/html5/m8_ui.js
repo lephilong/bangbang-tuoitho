@@ -246,6 +246,9 @@ export class M8UI {
             if(route==='worldboss')return this.navigate('worldboss');
             this.eventsTab=route;return this.navigate('events',true);
           }});
+        }else if(['team_ladder','team_cup'].includes(this.eventsTab)){
+            const {M838TeamCompetitions}=await import('./m838_team_competitions.js');if(this.screenToken!==token)return;
+            this.controller=new M838TeamCompetitions({host:this.content,client:this.client,assets:this.assets,mode:this.eventsTab,onClose:()=>this.navigate('lobby'),onStageSize:size=>{this.dialogStage=size;this.resize();},onMode:mode=>{this.eventsTab=mode;this.navigate('events',true);},onMailbox:()=>this.navigate('mailbox')});
         }else if(['roulette14','cloud','event_tools','returning','online_peak','online_rewards','pvp_drop'].includes(this.eventsTab)){
           const {M836Campaigns}=await import('./m836_campaigns.js');if(this.screenToken!==token)return;
           this.controller=new M836Campaigns({host:this.content,client:this.client,assets:this.assets,mode:this.eventsTab,initialToolId:this.selectedEventTool,onPvp:()=>this.run(()=>this.client.createRoom({kind:'random',password:''})),onClose:()=>this.navigate('lobby'),onStageSize:size=>{this.dialogStage=size;this.resize();},onMode:mode=>{this.eventsTab=mode;this.navigate('events',true);},onMailbox:()=>this.navigate('mailbox')});

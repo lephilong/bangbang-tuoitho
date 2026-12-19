@@ -233,6 +233,9 @@ class Handler(SimpleHTTPRequestHandler):
 
     def do_GET(self) -> None:
         path = urlparse(self.path).path
+        if path in ('/api/team-competitions/status','/api/team-competitions/action'):
+            import team_competitions
+            return team_competitions.handle(self,STORE)
         if path == '/api/guild-war':
             import guild_war
             return guild_war.handle(self, STORE)
@@ -432,6 +435,9 @@ class Handler(SimpleHTTPRequestHandler):
             import admin_buff
             return admin_buff.handle(self)
         self._drain_post_body()
+        if path in ('/api/team-competitions/status','/api/team-competitions/action'):
+            import team_competitions
+            return team_competitions.handle(self,STORE)
         if path == '/api/guild-war':
             import guild_war
             return guild_war.handle(self, STORE)

@@ -28,3 +28,12 @@ test('all three source multi-drop sessions reach the actual random PvP event pan
   assert.equal(activityRoute(row,{phase:'scene',level:36,hour:10}),null);
  }
 });
+
+test('team ladder and weekend cup open only their server-backed competition panels',()=>{
+ for(const [id,route] of [[1,'team_ladder'],[2,'team_cup']]){
+  const row=C.activities.find(r=>r.nId===id);
+  assert.equal(activityRoute(row,{level:5,hour:20}),route);
+  assert.equal(activityRoute(row,{level:4,hour:20}),null);
+  assert.equal(activityRoute(row,{phase:'scene',level:36,hour:20}),null);
+ }
+});

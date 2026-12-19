@@ -50,6 +50,8 @@ def initialize(*,start_worker=True):
     source_welfare.initialize()
     import pvp_drop_events
     pvp_drop_events.initialize()
+    import team_competitions
+    team_competitions.initialize(recover=start_worker)
     cloud_purchase.initialize(start_worker=start_worker)
 
 
@@ -67,7 +69,10 @@ def available(db):
         result['item:'+key]=dict(key='item:'+key,kind='item',id=int(key),name=source['names'][key],category='event',
             unique=False,level=0,container=cont,stack_max=row['iStackMax'],max_quantity=1_000_000)
     import native_event_tools
-    return native_event_tools.extend_available(result)
+    result=native_event_tools.extend_available(result)
+    # Honor medals are a native stackable material, not a grant of Guild points.
+    if 'item:2004051' in result:result['item:2004051']['name']='Huân chương danh dự đội'
+    return result
 
 
 def public_rewards(rows,allowed):return [events._public_reward(r,allowed) for r in events._rewards(rows)]

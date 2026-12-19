@@ -38,7 +38,7 @@ test('source schedules distinguish two fire-power sessions and exclude days outs
  assert.deepEqual(sourceCompetition(401,time('2026-12-16T17:30:00')).next,{weekday:'Thứ Năm',time:'17:00'});
  assert.deepEqual(sourceCompetition(2,time('2026-12-13T20:00:00')).next,{weekday:'Thứ Bảy',time:'19:00'});
  assert.equal(sourceCompetition(99042),null);
- for(const id of [3,5,2,1,401,402,403,404])assert.equal(activityRoute({nId:id},{level:99,hour:20}),null);
+ for(const id of [3,5,401,402,403,404])assert.equal(activityRoute({nId:id},{level:99,hour:20}),null);
 });
 
 test('displayed reference bonuses preserve count, silver, EXP and materials by settlement type',()=>{
@@ -58,7 +58,7 @@ test('source guides distinguish missing source rules from the implemented local 
   const row={nId,nType:Number(type),nLevel:1};
   assert.ok(sourceEventGuide(row).facts.length);
   assert.ok(sourceEventGuide(row).missing);
-  assert.equal(activityRoute(row,{level:36,hour:20}),({99036:'finance',99035:'cloud',351:'roulette14',99007:'returning',99016:'online_peak',99042:'online_rewards',4:'pvp_drop',6:'pvp_drop',7:'pvp_drop'})[nId]||null);
+  assert.equal(activityRoute(row,{level:36,hour:20}),({99036:'finance',99035:'cloud',351:'roulette14',99007:'returning',99016:'online_peak',99042:'online_rewards',4:'pvp_drop',6:'pvp_drop',7:'pvp_drop',1:'team_ladder',2:'team_cup'})[nId]||null);
  }
  assert.equal(sourceEventGuide({nType:28}).permanentTanks,5);
  assert.match(sourceEventGuide({nType:35}).facts.join(' '),/20 phần\/ngày/);
@@ -80,7 +80,7 @@ test('roulette preview retains the conditional prize and full base weight table'
 test('event filters partition the real catalog without advertising locked events as playable',()=>{
  const all=GIFTS_NATIVE_CATALOG.activities;
  const available=filterActivities(all,'available'),locked=filterActivities(all,'locked');
- assert.equal(all.length,23);assert.equal(available.length,15);assert.equal(locked.length,8);
+ assert.equal(all.length,23);assert.equal(available.length,17);assert.equal(locked.length,6);
  assert.deepEqual(filterActivities(all,'all'),all);
  assert.equal(new Set([...available,...locked].map(row=>row.nId)).size,all.length);
  for(const row of locked){

@@ -59,9 +59,9 @@ export const teamPveAwards=Object.freeze([
 // RuleDescriptionTemplate 1, 2, 5, 11 and the original activity controllers.
 const guides = new Map([
  [1, {facts:['Đấu đội dùng BXH đội: được thách đấu đội xếp trên trong phạm vi 10 hạng; thắng thì hai đội đổi hạng, thua giữ nguyên. Bảng tổng kết có quà tăng thêm cho ba trận đầu.'],
-      missing:'Chưa có cơ chế đăng ký/lưu BXH đội, xác nhận thách đấu và bảng thưởng quyết toán đã xác minh.'}],
+      missing:'Đã có bản thử nghiệm: đăng ký đội, xác nhận thách đấu, đổi hạng và quà qua Hòm thư. Quy mô, bản đồ, chốt tuần và người nhận quà dùng cấu hình riêng công bố trong bảng thi đấu.'}],
  [2, {facts:['Siêu giải đấu có khung giờ cuối tuần và quy định cấp tham gia riêng.'],
-      missing:'Chưa có thể thức xếp cặp, điều kiện thắng giải và bảng thưởng theo hạng.'}],
+      missing:'Bản thử nghiệm dùng 4 đội, bán kết/chung kết và quà riêng được công bố. Source gửi thể thức/quà từ máy chủ nên chưa khẳng định là luật giải thương mại gốc.'}],
  [3, {facts:['Thứ hạng cá nhân tính theo điểm. Phá vật cản hoặc đánh NPC trung lập có thể làm rơi thẻ điểm.',
       'Nhặt thẻ để cộng điểm. Hạ người xếp trên mình cũng được cộng điểm.'],
       missing:'Chưa xác minh bảng điểm từng hành động, tỷ lệ rơi thẻ và thưởng từng hạng.'}],

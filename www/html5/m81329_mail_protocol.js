@@ -25,7 +25,7 @@ function detail(row){return object(row)&&mailId(row.id)&&text(row.subject,80,240
   &&(row.claimed_at==null||integer(row.claimed_at,0xffffffff))&&object(row.recipient)&&integer(row.recipient.id,0xffffffff)
   &&(row.expires_at==null||integer(row.expires_at,0xffffffff))
   &&text(row.recipient.name,128)&&Array.isArray(row.rewards)&&row.rewards.length>0&&row.rewards.length<=16
-  &&row.rewards.every(reward)&&(row.stamina_bonus===undefined||integer(row.stamina_bonus,32767))&&row.claim_policy==='all_or_nothing';}
+  &&row.rewards.every(reward)&&(row.stamina_bonus===undefined||integer(row.stamina_bonus,32767))&&(row.experience_bonus===undefined||integer(row.experience_bonus))&&row.claim_policy==='all_or_nothing';}
 export function encodeMailboxRequest(action,request_id,values={}){
   if(!['list','read','claim','delete','delete_read'].includes(action)||!requestId(request_id))throw new RangeError('Yêu cầu hòm thư không hợp lệ.');
   const data={v:1,request_id,action};

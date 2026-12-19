@@ -102,3 +102,13 @@ class PvpDropTests(QuestFixture):
             status=game.status('user1');self.assertTrue(status['pvpDrop']['active']);self.assertEqual(status['pvpDrop']['dailyRemaining'],3)
             with self.assertRaises(ValueError):game.perform('user1',dict(action='pvp_drop_claim',operationId='forged-result',campaignId=game.catalog()['campaignId'],duration=60))
         self.assertEqual(self.count_awards(),0)
+
+    def test_leaving_casual_combat_marks_forfeit_before_its_checkpoint(self):
+        from multiplayer_battle import BattleService
+        actor=SimpleNamespace(id=1,generation=0,info={},position_at=lambda n:(0,0))
+        match=SimpleNamespace(state={'room':{}},states={1:{'battle':{}}},arena=SimpleNamespace(pk={'finished':False},actors={1:actor}),objects={1:1},clock=lambda:1000)
+        service=BattleService();service._match=lambda p:match;service._advance_clock=lambda *args:None
+        def barrier(*args):raise RuntimeError('checkpoint boundary')
+        service._commit_and_publish=barrier
+        with self.assertRaisesRegex(RuntimeError,'checkpoint boundary'):service._leave(1,True)
+        self.assertTrue(match.states[1]['battle']['forfeit'])

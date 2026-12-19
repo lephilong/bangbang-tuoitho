@@ -7,7 +7,7 @@ export const campaignQuantity=(text,remaining)=>eventQuantity(text,Math.min(20,r
 const rewardText=rows=>rows.map(r=>r.name+' ×'+fmt(r.quantity)).join(' · ');
 
 export class M836Campaigns extends M831Events{
- constructor(options){super({...options,mode:options.mode||'roulette14',nativeComponent:'GrowthGiftFrame',stageSize:{width:902,height:592},apiBase:'/api/source-campaigns/',storagePrefix:'bb-source-campaign-pending:'});this.onMode=options.onMode||(()=>{});this.onMailbox=options.onMailbox||(()=>{});this.onPvp=options.onPvp||(()=>{});this.toolId=Number(options.initialToolId)||8000245;this.toolVip=false;}
+ constructor(options){super({...options,mode:options.mode||'roulette14',nativeComponent:'GrowthGiftFrame',stageSize:{width:902,height:592},apiBase:options.apiBase||'/api/source-campaigns/',storagePrefix:options.storagePrefix||'bb-source-campaign-pending:'});this.onMode=options.onMode||(()=>{});this.onMailbox=options.onMailbox||(()=>{});this.onPvp=options.onPvp||(()=>{});this.toolId=Number(options.initialToolId)||8000245;this.toolVip=false;}
  initExtra(){
   this.root.setAttribute('aria-label',this.mode==='pvp_drop'?'Tăng rơi PvP':['returning','online_peak','online_rewards','pvp_drop'].includes(this.mode)?'Quà online và người chơi quay lại':this.mode==='event_tools'?'Dùng đạo cụ vòng quay':this.mode==='cloud'?'Mua chung · Kỳ thử nghiệm':'Vòng quay may mắn · Kỳ thử nghiệm');
   const close=this.q('btnClose');this.root.append(close);close.dataset.testid='campaign-close';
@@ -205,7 +205,7 @@ export class M836Campaigns extends M831Events{
    const rings=(payload.action==='tool_vip_spin'?this.data?.tools.find(t=>t.id===payload.itemId)?.vip:this.data?.tools.find(t=>t.id===payload.itemId))?.history[0]?.awards.at(-1)?.rings||[];
    this.toolCards?.forEach(c=>c.style.borderColor=rings.some(r=>r.sourceRow===Number(c.dataset.sourceRow))?'#ffe34c':'#4291ba');
   }else{
-   const slot=this.data?.roulette.history[0]?.awards.at(-1)?.slot;
+   const slot=this.data?.roulette?.history[0]?.awards.at(-1)?.slot;
    this.cards?.forEach((c,i)=>c.style.borderColor=i===slot?'#ffe34c':'#4291ba');
   }
  }
