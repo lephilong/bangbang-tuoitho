@@ -134,3 +134,34 @@ Trong năm bản XML/JSON đọc được, các mục map 130 khớp nhau về t
 Wayback CDX và Arquivo.pt đều trả danh sách rỗng khi tra bốn đường dẫn TankLoader.swf, loaderConfig.cub, rez/fileList.xml và rez/resConfig.cub trên host Tanktang Việt Nam. Wayback Availability cũng trả danh sách rỗng cho 12 lượt tra bốn đường dẫn đó trên các host 4399, KUL apk105 và CGame VNMB. Các lượt tra cấu hình với hậu tố 180302 và tám lượt tra tên thường, tên ánh xạ của stage130.aset và stage130.set không có bản lưu. Kết quả này chưa khôi phục được nội dung map hoặc thiết lập địa hình.
 
 Bốn nhóm SWF local có định danh thông báo đợt, nhưng chưa tìm thấy tên script suicide01_ai trong các chuỗi đã đối chiếu. Năm manifest đọc được cũng chưa có mục tên script này. Với Santa, dữ liệu map 81 vẫn xác nhận các bản ghi sinh NPC và lệnh theo đợt. Điều kiện máy chủ đổi đợt và thuật toán ném quà chưa xác minh được.
+
+## Đối chiếu theo nội dung trong cache và CDN
+
+Hai tệp đối chứng có mã MD5 nội dung đúng bằng tên lưu trong manifest. Với `data80.map` là `4f8ca8541147b8e5bf649dee6f5e7f27`, với `data81.map` là `bda130551eed67a88ab181218c08724c`. Nhờ phép đối chứng này, có thể tìm bản sao nguyên byte dù cache đã đổi tên tệp.
+
+Đã đọc 783 tệp thường và đối chiếu thêm 22 nội dung giải nén gzip/zlib trong 20 cây cache và mirror ở ổ E. Không nội dung nào khớp hai mã map 130 hay có header hợp lệ mang ID 130. Phép kiểm tìm lại được cả map 80 và 81 trong `bangbanglight_cache/named_full`. Giới hạn là 8 MiB mỗi tệp trong các nhóm map, XML, cache, dữ liệu và manifest đã chọn. Có 29 tệp rỗng, hai tệp DAT vượt giới hạn và một gói ZIP BangBang Origin Portable dung lượng 1 MiB thiếu thư mục trung tâm nên chưa kiểm được nội dung gói đó. Các mục chỉ tồn tại bên trong cấu trúc chưa đọc được vẫn chưa nằm trong phép đối chiếu theo nội dung.
+
+Nhật ký `official_rez/_download_failures.log` dòng 10283–10284 ghi HTTP 404 cho hai tên lưu. Hai tên xuất hiện trong danh sách tải của `bb_server_mirror/_dl_urls.tsv` và vẫn có trong ba danh sách tệp thiếu của mirror. Các bản ghi này xác nhận đã từng thử tải bằng đúng tên manifest.
+
+| Nguồn được thử bằng tên lưu | data130.map | data130.xml | Map 81 đối chứng |
+| --- | --- | --- | --- |
+| Tanktang Việt Nam | Hết thời gian | Hết thời gian | Hết thời gian |
+| Tanktang YYTY, 4399, KUL apk105, CGame VNMB | Lỗi phân giải tên miền trên cả bốn host | Lỗi phân giải tên miền trên cả bốn host | Lỗi phân giải tên miền trên cả bốn host |
+| Netzone và CF4VN | HTTP 404 trên cả hai host | HTTP 404 trên cả hai host | CF4VN trả 32.562 byte, khớp mã manifest. Netzone trả 404. |
+| Website Bang Bang HTML5 | HTTP 404 | HTTP 200, 80 byte, XML mẫu `config/localDatas` | HTTP 404 tại đường dẫn tên lưu đã thử |
+
+XML mẫu trên website có SHA-256 `f2f0ee853da2f9b15293db8dc110b464a30451539920820c4a0b12b5c791d48c`, trùng phản hồi mẫu đã ghi trong đợt rà trước. Map 81 trên CF4VN có SHA-256 `28908f9238728acd63feb4c95ff9c0c7e09b380e4d80ab53dd7ce46865a45485`, trùng bản đối chứng đã có. [Phản hồi map 81 làm đối chứng](https://cf4vn.bar/rez/zh_CN/map/bda130551eed67a88ab181218c08724c.map)
+
+### Chuỗi định danh Santa và thông báo đổi đợt
+
+Đã đối chiếu ba bảng `AINpcTemplate`, `AINpcArmsTemplate` và `SkillTemplate` giữa cache BangBangLight, mirror và bản Netzone. Mỗi bảng có hai bản khác nội dung toàn tệp. Ba bản ghi Santa được chọn trong mỗi bảng khớp các trường đã trích.
+
+| NPC | Mẫu vũ khí | Kỹ năng | `iFireInterv` |
+| --- | --- | --- | --- |
+| 2421 | 6130107 | 1000068 | 1.000 ms |
+| 2422 | 6130108 | 1000067 | 2.000 ms |
+| 2424 | 6130110 | 1000070 | 3.000 ms |
+
+Ba mẫu vũ khí đều khai báo `szAIScript=suicide01_ai`. Ba kỹ năng dùng `iBulletEffectId=316`, `iRange=120`, `iFlyRange=120` và `iLifeTime=1000`. Đây là tham số nguồn. Cách AI chọn điểm đáp, thời điểm ném lần đầu và thời gian bay thực tế vẫn chưa xác minh được.
+
+Trong client v105, `MSG_NOTIFY_AINPC_WAVE` mang mã 1621. Nội dung thông báo có hai số nguyên `m_iWave` và `m_iWaveMax`. Khi nhận thông báo, client cập nhật đợt đang hiển thị và đọc nhóm lệnh `WaveStartScript` theo chỉ số đợt. Chưa tìm thấy điều kiện bên máy chủ phát thông báo này hoặc phần thực thi `suicide01_ai`. Lịch 0/120/180 giây trên trang kiểm thử là cấu hình của bản hiện tại.
