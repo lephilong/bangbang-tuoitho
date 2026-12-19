@@ -1,6 +1,12 @@
+test('scheduled team events disable entry outside their server window while keeping the guide available',()=>{
+ const row=C.activities.find(r=>r.nId===1);
+ assert.equal(activityRoute(row,{level:5,hour:20,serverSeconds:1770000000}),null);
+ assert.match(activityAvailability(row,{level:5,hour:20,serverSeconds:1770000000}).message,/Ngoài giờ thi đấu|Lịch tiếp theo/);
+});
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {campaignQuantity} from '../www/html5/m836_campaigns.js';
+import {activityAvailability} from '../www/html5/m834_activities.js';
 import {activityRoute} from '../www/html5/m834_activities.js';
 import {GIFTS_NATIVE_CATALOG as C} from '../www/html5/m834_gifts_catalog.js';
 

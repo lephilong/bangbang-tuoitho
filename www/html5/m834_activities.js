@@ -28,7 +28,7 @@ export function filterActivities(rows,filter){
  return rows.filter(row=>filter==='available'?activityImplemented(row):filter==='locked'?!activityImplemented(row):true);
 }
 const vnHour=seconds=>Math.floor(seconds/3600+7)%24;
-export function activityAvailability(row,{phase='lobby',level=1,hour=null}={}){
+export function activityAvailability(row,{phase='lobby',level=1,hour=null,serverSeconds=null}={}){
  if(phase!=='lobby')return {route:null,message:'Về sảnh để tham gia sự kiện.'};
  const route=row.nId===39?'ranked':row.nId===8?'worldboss':alwaysOpen[row.nId];
  if(!route)return {route:null,message:'Sự kiện này chưa mở trên máy chủ.'};
@@ -37,6 +37,11 @@ export function activityAvailability(row,{phase='lobby',level=1,hour=null}={}){
  if(route==='ranked'){
   if(hour===null)return {route:null,message:'Đang đồng bộ giờ máy chủ…'};
   if(hour<9||hour>=22)return {route:null,message:'Xếp hạng mở từ 09:00 đến 22:00 giờ Việt Nam.'};
+ }
+ const schedule=sourceCompetition(row.nId,serverSeconds);
+ if(schedule&&Number.isFinite(serverSeconds)&&schedule.inWindow===false){
+  const next=schedule.next?(' Lịch tiếp theo: '+schedule.next.weekday+' '+schedule.next.time+'.'):'';
+  return {route:null,message:'Ngoài giờ thi đấu của sự kiện.'+next};
  }
  return {route,message:''};
 }
@@ -239,7 +244,7 @@ export class M834Activities extends M831Events{
   if(!row)return;
   const state=this.client.state,seconds=nativeServerSeconds(this);
   const {route,message}=activityAvailability(row,{
-   phase:state?.play?.phase,level:state?.meta?.character?.level||1,hour:seconds===null?null:vnHour(seconds),
+   phase:state?.play?.phase,level:state?.meta?.character?.level||1,hour:seconds===null?null:vnHour(seconds),serverSeconds:seconds,
   });
   this.route=this.data&&route;
   this.goButton.disabled=!this.route;
