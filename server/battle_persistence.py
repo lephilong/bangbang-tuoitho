@@ -490,4 +490,7 @@ def resume_packets(arena, viewer=None):
     if arena.geometry.id in (31202,31403):
         from pve_local_late import resume as local_pve_resume
         packets+=local_pve_resume(arena,now)
+    if (arena.pk or {}).get('arena_event',{}).get('santa'):
+        import santa_rules
+        packets+=santa_rules.entry(arena,now)
     return packets+sync(arena,now,reset=True,viewer=player)

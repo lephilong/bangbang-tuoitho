@@ -27,10 +27,15 @@ export function drawArenaProjectile(view,state,bullet,now,layer){
 }
 export function drawArenaHud(view,state){
  const event=state.arenaEvent;if(!event)return;
- const c=view.context;c.save();c.font='bold 13px Arial';c.textAlign='left';c.fillStyle='#08233ee8';const x=Math.max(8,view.width/2-155);c.fillRect(x,72,310,event.mode==='happy'?48:64);c.fillStyle='#fff0a5';
+ const c=view.context;c.save();c.font='bold 13px Arial';c.textAlign='left';c.fillStyle='#08233ee8';const w=Math.min(310,view.width-16),x=(view.width-w)/2;c.fillRect(x,72,w,event.santa?68:event.mode==='happy'?48:64);c.fillStyle='#fff0a5';
  if(event.mode==='happy'){
   const rank=arenaRanking(state),mine=rank.findIndex(r=>r.id===state.selfAccountId);c.fillText(`Vui vẻ · ${mine>=0?rank[mine].score:0} điểm · Hạng ${mine>=0&&rank[mine].score>0?mine+1:'—'}`,x+10,90);
-  c.font='12px Arial';c.fillStyle='white';c.fillText(rank.slice(0,3).map((r,i)=>`${i+1}. ${r.name}: ${r.score}`).join(' · ').slice(0,75),x+10,109);
+  c.font='12px Arial';c.fillStyle='white';c.fillText(rank.slice(0,3).map((r,i)=>`${i+1}. ${r.name.slice(0,12)}: ${r.score}`).join(' · '),x+10,109,w-20);
+  if(event.santa){c.fillStyle='#fff0a5';c.fillText(`Santa · Wave ${event.santa.wave}/3 · Lịch chuyển wave thử nghiệm`,x+10,129,w-20);
+   const notice=event.santa.notice;if(notice&&Number(serverTimeAt(state,performance.now()))<notice.end){
+    const nw=Math.min(390,view.width-16);c.fillStyle='#08233eee';c.fillRect((view.width-nw)/2,148,nw,30);c.fillStyle='white';c.textAlign='center';c.fillText(notice.text,view.width/2,168,nw-16);
+   }
+  }
  }else{
   const load=event.loadouts.find(r=>r.objectId===state.selfObjectId),q={1040061:'Thường',1040071:'Cầu lớn',1040081:'Tỏa 3',1040091:'Đẩy mạnh',1040101:'Liên xạ'};
   c.fillText('Bóng lửa · Đấu trường riêng · Tránh vùng dung nham',x+10,90);c.font='12px Arial';c.fillStyle='white';c.fillText(`Q / Chuột: ${q[load?.q]||'Thường'}${load?.qUses?' ×'+load.qUses:''} · Space: ${names[load?.space]||'Chiêu tank'}`,x+10,109);c.fillText('Nhặt đạo cụ để thay Q hoặc Space · HP ×3',x+10,126);

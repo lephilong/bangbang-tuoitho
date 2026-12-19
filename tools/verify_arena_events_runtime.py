@@ -85,15 +85,43 @@ with tempfile.TemporaryDirectory(prefix='firepower-qa-') as tmp:
      assert len({a.camp for a in humans})==count
      assert len({a.spawn for a in humans})==count,[(a.id,a.spawn) for a in humans]
      if map_id==81:
-      values={34:402,43:401,52:400}
-      for second in (11,31,34,41,43,51,52,101,102,161,163):
-       match.clock_ms=start+second*1000;arena.tick(match.clock_ms)
+      import santa_rules
+      values={52:400,102:400,163:401}
+      for second in (11,49,50,51,52,100,101,102,120,151,159,160,162,163,180,209,210,213):
+       match.clock_ms=start+second*1000;packets=arena.tick(match.clock_ms)
        living=[a for a in arena.actors.values() if a.info.get('happy_santa') and a.alive]
-       if second>=31:
-        assert len(living)==1
+       if second in (49,120,151,159,180,209):assert not living,(second,len(living))
+       if second in (50,51,52,100,101,102,160,162,163,210,213):
+        assert len(living)==1,(second,len(living))
         assert living[0].hp==-1 and living[0].damage_immune('true',match.clock_ms)
        if second in values:assert any(d['template']==values[second] for d in arena.pk['arena_event']['drops'].values()),(second,arena.pk['arena_event']['drops'])
-      assert len([a for a in arena.actors.values() if a.info.get('happy_santa')])==5
+       if second==120:
+        assert arena.pk['arena_event']['santa']['disabled_points']=={10,14,17,20}
+        cow=next(a for a in arena.actors.values() if a.info.get('npc_template')==2417)
+        assert cow.alive
+        cow.commit_hp(0,match.clock_ms)
+       if second==151:assert not cow.alive,'Removed creation point respawned a cow'
+      assert len([a for a in arena.actors.values() if a.info.get('happy_santa')])==4
+      match.clock_ms=start+213500;arena.tick(match.clock_ms)
+      e=arena.pk['arena_event'];flight=next(f for f in e['gift_flights'] if f['template']==402)
+      assert not any(d['template']==402 for d in e['drops'].values()),'Flying gift was pickable'
+      from battle_persistence import resume_packets
+      import base64
+      viewer=arena.actors[match.objects[profiles[0]]]
+      resume=rules.entry_packets(match.states[profiles[0]],arena,viewer)+resume_packets(arena,viewer)
+      fixtures['santaFlight']=dict(scene=dict(sceneId=arena.scene_id,mapId=81,roomType=2,arenaMode=mode,
+        characters=[dict(accountId=a.info['acct_id'],name=a.info['name'],camp=a.camp,tankId=a.info['tank_id'],tankLevel=a.info['tank_level'],externalId=a.info['tank_ext']) for a in humans]),
+        accountId=viewer.info['acct_id'],serverTimeMs=match.clock_ms,packets=[dict(msgId=mid,payload=base64.b64encode(body).decode()) for mid,body in resume],
+        room=dict(roomId=room['room_id'],mapId=81,roomType=2,name=room['config']['name']))
+      snap=dump_arena(arena);restored=restore_arena(copy.deepcopy(match.state),snap,clock=lambda:match.clock_ms+7000)
+      re=restored.pk['arena_event'];assert re['santa']['wave']==3 and re['santa']['disabled_points']=={10,14,17,20}
+      rf=next(f for f in re['gift_flights'] if f['id']==flight['id'])
+      assert rf['finish']==flight['finish']+7000 and santa_rules.entry(restored,match.clock_ms+7000)
+      before=len(re['drops']);santa_rules.land(restored,rf['finish']);assert len(re['drops'])==before+1
+      santa_rules.land(restored,rf['finish']+1);assert len(re['drops'])==before+1
+      match.clock_ms=start+214000;landing=arena.tick(match.clock_ms)
+      fixtures['santaFlight']['landingPackets']=[dict(msgId=mid,payload=base64.b64encode(body).decode()) for mid,body in landing]
+      assert any(d['template']==402 for d in e['drops'].values())
      else:
       match.clock_ms=start+16000;arena.tick(match.clock_ms)
      npcs=[a for a in arena.actors.values() if a.info.get('happy_npc')];assert len(npcs)>=5
@@ -111,7 +139,7 @@ with tempfile.TemporaryDirectory(prefix='firepower-qa-') as tmp:
      e['points']={i:10 for i in e['points']}
      assert rules.score_order(arena)==sorted(e['points'],key=lambda i:arena.actors[i].info['acct_id'])
      match.clock_ms+=5100;arena.tick(match.clock_ms);assert b.alive
-     output[tag]=dict(humans=count,individualCamps=True,uniqueSourceSpawns=True,nativeNPCs=len(npcs),patrol=True,cardsAndBounty=True,nativeScore1573=True,respawn5s=True)
+     output[tag]=dict(humans=count,individualCamps=True,uniqueSourceSpawns=True,nativeNPCs=len(npcs),patrol=True,waveScoped=map_id==81,sourceDialogues=map_id==81,giftFlightAndRebasedCheckpoint=map_id==81,cardsAndBounty=True,nativeScore1573=True,respawn5s=True)
     else:
      from combat_data import tank_stats
      for a in humans:
@@ -174,7 +202,7 @@ with tempfile.TemporaryDirectory(prefix='firepower-qa-') as tmp:
     if mode=='happy':assert rules.scores_packet(restored)==rules.scores_packet(arena)
     if map_id==81:
      assert len([a for a in restored.actors.values() if a.info.get('happy_santa') and a.alive])==1
-     assert sum(a.info.get('retired',False) for a in restored.actors.values())==4
+     assert sum(a.info.get('retired',False) for a in restored.actors.values())==3
     output[tag]['checkpoint']=True
     import base64
     viewer=arena.actors[match.objects[profiles[0]]]

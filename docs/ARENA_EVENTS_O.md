@@ -1,3 +1,5 @@
+> Lịch Santa/quà tại tài liệu này là lịch sử bản o. Xem [bản p](ARENA_EVENTS_P.md) cho thay đổi và giới hạn hiện tại.
+
 # Map81/Santa và hiệu ứng Bóng lửa — bb-arena-20261219o
 
 Map81 đã chơi được trong cùng hàng chờ Giải đấu vui vẻ. Map130 chưa khôi phục

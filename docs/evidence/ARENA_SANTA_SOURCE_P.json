@@ -1,0 +1,105 @@
+{
+  "checkedAt": "2026-12-19T08:56:29.630838+00:00",
+  "build": "bb-arena-20261219p",
+  "sourceParityComplete": false,
+  "sourceClasses": {
+    "tankMapLib/model/script/ScriptType.as": {
+      "sha256": "4966f3fb266537a5d3ffea0e2abfceedfc8957b5e18c687b71b5a25f4b58234b",
+      "bytes": 1459
+    },
+    "tankMapLib/model/script/WaveStartScript.as": {
+      "sha256": "0f74760f5dae79ff0f227fc1422fecae355d7719cbd3499913ce875d02dabcb5",
+      "bytes": 267
+    },
+    "tankMapLib/model/path/PathChunk.as": {
+      "sha256": "00248624406e91620a8c41bdb76d0bdea4ed5e2d30b9e5c243b51a9654d86d6c",
+      "bytes": 15205
+    },
+    "control/script/ScriptTool.as": {
+      "sha256": "e737275f05d1573c54d5061708344973be498bd5a03db228334e05dc7f07c571",
+      "bytes": 3845
+    }
+  },
+  "sourceMovie": {
+    "logical": "TankLib.dat",
+    "sha256": "a7cd29e8edac47f15c19ba2febece888c298550051b30eb69f65978c28695056"
+  },
+  "verified": {
+    "waveIndexField": true,
+    "commands": {
+      "5": "REMOVE_CREATE_AI_POINT",
+      "6": "SHOW_DIALOG",
+      "8": "WAVE_AI_DEAD"
+    },
+    "dialogueIds": [
+      3101,
+      3102,
+      3103,
+      3104,
+      3105
+    ],
+    "dialogueDelaySeconds": [
+      50,
+      100,
+      160,
+      40,
+      30
+    ],
+    "dialogueDurationSeconds": 5,
+    "gift": {
+      "exhibit": 316,
+      "logical": "zh_CN/tank/bullet/libao.png",
+      "sha256": "1d9f2c1f998e4c288c739392094f846b0253fb39ec20173e2dccb839fcea040a",
+      "bytes": 16492,
+      "width": 720,
+      "height": 120,
+      "frames": 6,
+      "lifetimeMs": 1000,
+      "range": 120
+    }
+  },
+  "map130": {
+    "result": "not_recovered",
+    "githubRepository": "VuongGiaKayn98/BangBang_Offline",
+    "githubPathHistory": [
+      {
+        "path": "www/rez/zh_CN/map/9f52f89c383ac78421a247ed546787bc.map",
+        "commits": []
+      },
+      {
+        "path": "www/rez/zh_CN/tank/bullet/6509ea750cc125790918a53b37086399.png",
+        "commits": []
+      },
+      {
+        "path": "www/rez/zh_CN/tank/bullet/0f74e79ca40d14441933bf2faa545842.png",
+        "commits": []
+      }
+    ],
+    "productionGeometrySetting130": false,
+    "productionGeometrySettingCount": 71,
+    "previousPublicPathProbes": "ARENA_MAP130_PROBES_O.json",
+    "trialMap": 34
+  },
+  "localPolicy": {
+    "waveStartsSeconds": [
+      0,
+      120,
+      180
+    ],
+    "transitionCondition": "elapsed clock, NOT recovered original server condition",
+    "canceledSourceRecord": "wave1 Santa2422 and dialogue3103 scheduled at wave1+160s are canceled after trial transition at120s",
+    "replacement": "retire current Santa on wave transition or new Santa birth",
+    "giftTarget": "uniform among16 walkable landing directions at source range120",
+    "pointRemoval": "stop future spawn/respawn; preserve existing living cows",
+    "route": "authored source waypoints; permit carrier to exit its own central movement block"
+  },
+  "unresolved": [
+    "data130.map geometry",
+    "original server suicide01_ai targeting/lifetime",
+    "original wave transition trigger and REMOVE_CREATE_AI_POINT live-actor semantics",
+    "large/strong fireball PNGs",
+    "butterfly1233 timeline",
+    "visible appearance51 for NPC2406",
+    "pixel parity with running original Flash"
+  ]
+}

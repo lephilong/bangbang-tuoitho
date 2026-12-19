@@ -102,3 +102,15 @@ test('source cast atlas is complete, intact and scatter only plays one cast per 
  assert.equal(sounds,1);assert.equal(movies,1);
  for(const row of Object.values(extra.bindings.mapNPCs))assert.equal(row.raw.nTemplateId,row.nTemplateId);
 });
+
+
+test('Santa presentation accepts source wave notices and rejects unbounded extensions',()=>{
+ const santa={wave:1,begin:1000,end:121000,notice:{id:3101,text:'Santa',end:56000}};
+ assert.equal(decodeCombatPacket(60010,bytes({...event,santa})).santa.wave,1);
+ for(const change of [{wave:4},{end:999},{notice:{id:3106,text:'x',end:5000}},{notice:{id:3101,text:'x'.repeat(201),end:5000}},{notice:{id:3101,text:'x',end:999999}},{serverAI:true}])assert.throws(()=>decodeCombatPacket(60010,bytes({...event,santa:{...santa,...change}})),RangeError);
+ assert.throws(()=>decodeCombatPacket(60010,bytes({...event,mode:'fireball',santa})),RangeError);
+ assert.deepEqual(extra.runtime.skill['1000068'].logicalResources.slice().sort(),['zh_CN/swf/skills/fxstart_atkclose.swf','zh_CN/swf/skills/normal_bullet_blow.swf','zh_CN/tank/bullet/libao.png'].sort());
+ assert.equal(extra.bindings.exhibits['316'].nBulletImageFrame,6);
+ assert.ok(extra.dependencies['81'].logicalResources.includes('zh_CN/tank/bullet/libao.png'));
+ assert.ok(!extra.dependencies['80'].logicalResources.includes('zh_CN/tank/bullet/libao.png'));
+});

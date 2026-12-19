@@ -236,6 +236,9 @@ def main():
             spawns=spawn,respawns=respawn,robos=[], npcTemplates={}, sourceRefs=[], skillIds=[],buffIds=[],exhibitIds=[])
         hud_maps[str(n)] = deepcopy(json.loads((WWW/'m89_pk_catalog.json').read_text(encoding='utf-8'))['hudMaps']['4'])
         hud_maps[str(n)].update(mapId=n,minimap=minimap,airPoints=[],dataMapSha256=server_maps[str(n)]['sourceSha256'])
+    server_maps['81']['santa_dialogs']={r['nId']:dict(delayMs=int(r['nDelayTime'])*1000,
+        durationMs=int(r['iTime'])*1000,nativeText=r['szContent'],
+        text='Các bạn, quà đã tới! Ai đến trước nhận trước!') for r in evidence['tables']['DialogTemplate']}
     for row in evidence['tables']['AINpcTemplate']:
         if int(row['nTemplateId']) in (2404,2405,2406,2407,2408,2409,2417,2421,2422,2424):
             extra_bindings['aiNPCs'][row['nTemplateId']] = number_row(row)
@@ -277,6 +280,13 @@ def main():
     assets[cast['logical']]=cast
     for row in evidence['tables']['BulletExhibit']:
         ident=int(row['nBulletId'])
+        if ident==316:
+            gift=resolve('zh_CN/tank/bullet/libao.png')
+            if (gift['width'],gift['height'])!=(720,120):raise ValueError('Unreviewed Santa gift sheet')
+            extra_bindings['exhibits']['316']=dict(number_row(row),resources={
+                'szBulletImage':{'assetRef':gift['logical']},
+                'szExplodeFileName':{'assetRef':'zh_CN/swf/skills/normal_bullet_blow.swf'},
+                'szFireEffectSwf':{'assetRef':'zh_CN/swf/skills/fxstart_atkclose.swf'}})
         if ident in (59401,59402,59403):extra_bindings['exhibits'][str(ident)]=dict(number_row(row),resources={
             'szFireEffectSwf':{'assetRef':cast['logical']},'szFireSound':{'assetRef':'zh_CN/sound/bullet/tianmahuixingquan.mp3'}})
     santa=deepcopy(bindings['appearances']['1154'])
@@ -308,6 +318,9 @@ def main():
         logicalResources=logicals(bindings['exhibits'][str(exhibit)]),missing=[])
         for skill,exhibit in ((1040171,458),(1040181,41132))}
     for skill in (1040061,1040071,1040081,1040091,1040101):runtime_skills[str(skill)]=dict(nativeSupport='ready',typedIds={'skill':[skill]},logicalResources=[cast['logical'],'zh_CN/sound/bullet/tianmahuixingquan.mp3'],missing=[])
+    for skill in (1000067,1000068,1000070):
+        runtime_skills[str(skill)]=dict(nativeSupport='ready',typedIds={'skill':[skill]},logicalResources=logicals(extra_bindings['exhibits']['316']),missing=[])
+    deps_by_map['81']+=runtime_skills['1000068']['logicalResources']
     document=dict(schemaVersion=1, source=dict(mapSha256=server_maps['80']['sourceSha256'],
         mapHashes={k:v['sourceSha256'] for k,v in server_maps.items()},binaryDurationSeconds=header[6],tableDurationSeconds=raw['iTime'],omittedDecorations=[1233]),
         maps=maps,hudMaps=hud_maps,assets=assets,bindings=extra_bindings,

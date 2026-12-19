@@ -1,6 +1,6 @@
 export async function loadArenaAssets(catalog,hydrate){
  if(catalog.arenaPresentation)return catalog;
- const response=await fetch('./m840_event_maps_catalog.json?v=bb-arena-20261219o',{cache:'default'});
+ const response=await fetch('./m840_event_maps_catalog.json?v=bb-arena-20261219p',{cache:'default'});
  if(!response.ok)throw new Error('Không tải được bản đồ sự kiện.');
  const extra=await response.json();
  if(extra.schemaVersion!==1||extra.source?.mapSha256!=='7eecff52c2e15a313e0fdb7f359bb0e5261b6c6cd9fa13c6eaea0fc9586ab60a'||Object.keys(extra.maps).join()!=='80,81'||extra.source?.mapHashes?.['81']!=='28908f9238728acd63feb4c95ff9c0c7e09b380e4d80ab53dd7ce46865a45485')throw new Error('Bản đồ sự kiện không khớp source.');

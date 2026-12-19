@@ -96,6 +96,12 @@
     "sourceUrl": "https://raw.githubusercontent.com/VuongGiaKayn98/BangBang_Offline/main/www/rez/zh_CN/swf/skills/c0ca0a951d5a4bb2832cfee4435dc87e.swf"
   },
   {
+    "logical": "zh_CN/tank/bullet/libao.png",
+    "sha256": "1d9f2c1f998e4c288c739392094f846b0253fb39ec20173e2dccb839fcea040a",
+    "bytes": 16492,
+    "sourceUrl": "https://raw.githubusercontent.com/VuongGiaKayn98/BangBang_Offline/main/www/rez/zh_CN/tank/bullet/ceb4652ba78c36062a0aa980aec418f2.png"
+  },
+  {
     "logical": "zh_CN/tank/body/shengdanlaoren_body.png",
     "sha256": "bea04350fb0178cafdc44386e442a12619d5171cc985c6405123780ffb7b3ba4",
     "bytes": 233241,

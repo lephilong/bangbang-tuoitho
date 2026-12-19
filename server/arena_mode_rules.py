@@ -38,7 +38,8 @@ class HappySanta(RoboActions):
         self.stats.update(iHp='-1',iMp='0',iSpeed=arms['iSpeed'],iFireInterv=arms['iFireInterv'])
         self.hp=self.max_hp=D(-1);self.last_speed=int(arms['iSpeed'])
         self.info.update(happy_npc=True,happy_santa=True,mascot=True,name=row['szName'],hp=-1,max_hp=-1,
-            gift_template=item,gift_interval_ms=int(arms['iFireInterv']),retired=False)
+            gift_template=item,gift_interval_ms=int(arms['iFireInterv']),gift_skill=int(arms['nSkillId']),
+            gift_range=int(skill['iRange']),gift_lifetime_ms=int(skill['iLifeTime']),retired=False)
         self.next_tick_at=arena.clock()+self.info['gift_interval_ms']
 
     @property
@@ -85,6 +86,11 @@ class HappyNpc(RoboActions):
         self.info.update(happy_npc=True, mascot=True, name=row['szName'], hp=math.ceil(self.hp), max_hp=math.ceil(self.max_hp),
                          happy_respawn_ms=int(row['iRelive']), happy_drop=int(row.get('iDropId') or 401))
         self.last_speed = int(self.stats['iSpeed'])
+
+    def _respawn(self,now,generation):
+        state=(self.arena.pk or {}).get('arena_event',{}).get('santa')
+        if state and self.info['point'] in state['disabled_points']:return []
+        return super()._respawn(now,generation)
 
 
 def construct(arena, classes):
@@ -136,6 +142,9 @@ def construct(arena, classes):
             if row['point'] not in first or row['beginSeconds'] < first[row['point']]['beginSeconds']:
                 first[row['point']] = row
         arena.pk['arena_event']['spawners'] = [dict(definition=r, spawn_due_at=arena.pk['begin']+r['beginSeconds']*1000, spawned=False) for r in sorted([*first.values(),*santa],key=lambda r:r['beginSeconds'])]
+        if arena.geometry.id==81 and terms.get('map81WaveStarts'):
+            import santa_rules
+            santa_rules.install(arena)
         from bot_ai import Navigation
         arena.navigation = Navigation(arena.geometry)
         arena.bot_attacks = True  # Only non-attacking neutral patrols; no human-slot bots.
@@ -167,6 +176,9 @@ def state_packet(arena):
         drops=[dict(id=i,kind=r['kind'],template=r.get('template',0),value=r.get('value',0),x=r['pos'][0],y=r['pos'][1],end=r['end']) for i,r in e['drops'].items()],
         lava=e.get('lava',[]),areas=[dict(x=r['pos'][0],y=r['pos'][1],radius=r['radius'],end=r['end']) for r in e['areas']],
         loadouts=[dict(objectId=i,q=r.get('q',1040061),qUses=r.get('q_uses',0),space=r.get('space','')) for i,r in e['loadouts'].items()])
+    if e.get('santa'):
+        from santa_rules import presentation
+        values['santa']=presentation(arena)
     body=json.dumps(values,separators=(',',':'),ensure_ascii=False).encode()
     if len(body)>16000:
         raise ValueError('Event presentation exceeded its bounded contract')
@@ -253,8 +265,14 @@ def tick(arena,now):
     if now>=arena.pk.get('intro_until',0):
         packets += [(1559,struct.pack('<II',actor,ident)) for actor,*ids in arena.pk.pop('intro_buffs',[]) for ident in ids]
     if e['mode']=='happy':
+        if e.get('santa'):
+            import santa_rules
+            packets+=santa_rules.advance(arena,now)+santa_rules.land(arena,now)
         for spawn in e['spawners']:
-            if spawn['spawned'] or now<spawn['spawn_due_at']:
+            if e.get('santa'):
+                from santa_rules import birth_ready
+                if not birth_ready(arena,spawn,now):continue
+            elif spawn['spawned'] or now<spawn['spawn_due_at']:
                 continue
             definition=spawn['definition'];paths=arena.geometry.data['happy_paths']
             logic=next(r['edges'] for r in paths['logics'] if r['id']==definition['logic'])
@@ -275,8 +293,11 @@ def tick(arena,now):
                 packets+=actor.patrol(now)
             if actor.info.get('happy_santa') and actor.alive and now>=actor.next_tick_at:
                 actor.next_tick_at=now+actor.info['gift_interval_ms']
-                template=actor.info['gift_template']
-                add_drop(arena,actor.position_at(now),template=template,value={400:5,401:10,402:20}[template],now=now)
+                if e.get('santa'):
+                    packets+=santa_rules.throw(arena,actor,now)
+                else:
+                    template=actor.info['gift_template']
+                    add_drop(arena,actor.position_at(now),template=template,value={400:5,401:10,402:20}[template],now=now)
     else:
         import fireball_rules
         packets += fireball_rules.tick(arena,now)
