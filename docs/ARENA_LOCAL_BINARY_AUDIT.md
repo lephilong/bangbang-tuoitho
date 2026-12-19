@@ -165,3 +165,26 @@ XML mẫu trên website có SHA-256 `f2f0ee853da2f9b15293db8dc110b464a3045153992
 Ba mẫu vũ khí đều khai báo `szAIScript=suicide01_ai`. Ba kỹ năng dùng `iBulletEffectId=316`, `iRange=120`, `iFlyRange=120` và `iLifeTime=1000`. Đây là tham số nguồn. Cách AI chọn điểm đáp, thời điểm ném lần đầu và thời gian bay thực tế vẫn chưa xác minh được.
 
 Trong client v105, `MSG_NOTIFY_AINPC_WAVE` mang mã 1621. Nội dung thông báo có hai số nguyên `m_iWave` và `m_iWaveMax`. Khi nhận thông báo, client cập nhật đợt đang hiển thị và đọc nhóm lệnh `WaveStartScript` theo chỉ số đợt. Chưa tìm thấy điều kiện bên máy chủ phát thông báo này hoặc phần thực thi `suicide01_ai`. Lịch 0/120/180 giây trên trang kiểm thử là cấu hình của bản hiện tại.
+
+## Hai tệp DAT và gói BangBang Origin Portable
+
+Đã đọc trọn hai tệp DAT vượt giới hạn 8 MiB của đợt trước. Đã tìm tên thường, hai tên lưu trong manifest, dấu hiệu header map 130 và các định danh đổi đợt và AI bằng ASCII và UTF-16 trong nội dung đọc được.
+
+| Tệp | Dung lượng | Kết quả xác định |
+| --- | --- | --- |
+| `bangbang_legacy_assets/Il2CppData/Metadata/global-metadata.dat` | 14.881.584 byte | Metadata Unity IL2CPP phiên bản 31. Đã đối chiếu bảng tên và chuỗi gốc, chưa thấy các định danh cần tìm hoặc header map 130. SHA-256 bắt đầu bằng `dd47bac845d68398`. |
+| `BangBangGameClient_extracted/BangBangGameClient/BangBangGameClient/icudtl.dat` | 10.717.392 byte | Gói ICU Common Data, định dạng `CmnD`, có 2.226 mục trong bảng nội dung. Chưa thấy dấu hiệu map 130 hay mã Santa. SHA-256 bắt đầu bằng `f5170aa2b388d23b`. |
+
+ICU lưu dữ liệu Unicode, ngôn ngữ và vùng. Hai tệp trên lần lượt thuộc metadata Unity và dữ liệu ICU của trình khởi chạy. [Tài liệu định dạng dữ liệu ICU](https://unicode-org.github.io/icu/userguide/icu_data/)
+
+### Phần còn đọc được trong ZIP
+
+- Bản `downloads/BangBang-Origin-Portable-1.0.1.0.zip` tại ổ E dài 1.048.576 byte. Đọc tuần tự các mục theo header ZIP và xác minh CRC của 14 tệp còn nguyên. Trong đó có một trang khởi chạy, một ảnh logo và 12 gói ngôn ngữ. Gói tiếp theo `locales/es.pak` thiếu 26.446 byte dữ liệu nén và tệp ZIP thiếu thư mục trung tâm.
+- Trang khởi chạy trong ZIP trỏ tới MiniClient CMN với mã game 53. URL đó trả HTTP 410 khi kiểm tra trực tiếp. 14 tệp đọc được chưa có nội dung hoặc định danh về map 130, điều kiện chuyển đợt hay `suicide01_ai`.
+- Bộ cài EXE tại ổ E dài 84.673.688 byte, có thông tin phiên bản 1.0.1.0 và tên sản phẩm CMN MiniClient. Đã kiểm tra tĩnh metadata và nội dung đọc trực tiếp. Chưa đọc được danh sách toàn bộ tệp cài từ bộ cài này. Bản MSI ở thư mục downloads cũng chỉ dài 1 MiB và không mở được như gói MSI hoàn chỉnh.
+
+### Tìm bản ZIP đầy đủ
+
+Đã đọc bản lưu teaser chính thức ngày 19/01/2023. Nút tải của teaser và trang Taimienphi cùng dẫn tới `bangbangorigin.cmn.vn/download`. Tên miền tải trực tiếp không phân giải được trong lượt kiểm tra. Wayback CDX và Arquivo.pt trả kết quả rỗng cho URL trang tải đã tra. Wayback phát lại đường dẫn HTTPS của trang tải trả 404, còn lượt HTTP trả 429. [Teaser CMN ngày 19/01/2023](https://web.archive.org/web/20230119185844id_/https://bangbangorigin.cmn.vn/teaser) · [Trang tải Taimienphi](https://taimienphi.vn/download-bangbang-origin-95831/cho-pc-phien-ban)
+
+Danh mục Download.com.vn trỏ tới bộ cài EXE 1.0.1.0. Trong các bản sao local và chỉ mục đã kiểm chưa tìm được bản ZIP Portable đầy đủ. Hình học map 130, điều kiện chuyển đợt Santa và phần thực thi `suicide01_ai` vẫn chưa xác minh được. [Danh mục tải BangBang Origin 1.0.1.0](https://download.com.vn/download/bangbang-origin-168717)
