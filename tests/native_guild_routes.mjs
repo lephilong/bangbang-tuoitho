@@ -67,3 +67,10 @@ test('all published Guild bitmap and logical bindings resolve to their local ver
   assert.equal(createHash('sha256').update(body).digest('hex'),resource.sha256,resource.url);
  }
 });
+test('Guild invite dialog can choose a recipient from the authenticated friend list',()=>{
+ const source=readFileSync(new URL('../www/html5/m81_guild_invite.js',import.meta.url),'utf8');
+ assert.match(source,/fetch\('\/api\/friends'/);
+ assert.match(source,/data\.friends/);
+ assert.match(source,/guild-invite-friend-\$\{peer\.id\}/);
+ assert.doesNotMatch(source,/Danh sách bạn bè chưa được hỗ trợ/);
+});
