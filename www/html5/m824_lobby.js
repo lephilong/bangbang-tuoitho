@@ -18,7 +18,7 @@ export class M824Lobby extends M836NativeChat{
   constructor(ui,catalog){
     super();
     this.ui=ui;this.host=document.createElement('div');this.host.className='m824-lobby';this.host.hidden=true;
-    ui.viewport.prepend(this.host);this.native=new M824NativeUI(this.host,catalog,(id,node)=>this.action(id,node));
+    ui.stageBounds.prepend(this.host);this.native=new M824NativeUI(this.host,catalog,(id,node)=>this.action(id,node));
     this.root=this.native.root;this.root.classList.add('m824-native');
     this.query=(id,root=this.root)=>root.querySelector(`[data-native-id="${id}"]`);
     for(const selector of ['[data-component="SystemSetBar"]','[data-component="CommunityMenuFrame"]','[data-component="NumTipFrame"]','[data-native-id="cvsInviteQQFriend"]','[data-native-id="subLine"]','[data-native-id="btnCmInput"]','[data-native-id="cvsAcc"]','[data-component="MainQQFrame"]','[data-native-id="cvsReactiveQQFriend"]','[data-native-id="btnLevelUpTank"]','[data-component="NewYearGiftItem"]','[data-native-id="frmLevelGift"]'])

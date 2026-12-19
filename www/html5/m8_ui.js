@@ -56,7 +56,18 @@ export class M8UI {
     this.back=actionButton('Về sảnh',()=>this.navigate('lobby'),{className:'m8-back',testId:'m8-back'});
     this.stage.append(nativeMenuFilters(),this.worldBackground,this.underlay,this.content,this.header,this.footer,this.modalShade,this.back,this.status,this.error);
     this.roomInvitations=createRoomInvitationBanner(this);this.stage.append(this.roomInvitations.root);
-    this.viewport.append(this.stage);host.replaceChildren(this.viewport);
+    this.stageBounds=element('div',null,'m856-stage-bounds');
+    this.stageBounds.append(this.stage);
+    this.viewport.append(this.stageBounds);
+    this.zoomControl=actionButton('Phóng to',()=>{
+      this.menuZoom=!this.menuZoom;
+      this.resize();
+      if(this.menuZoom){
+        this.viewport.scrollLeft=(this.viewport.scrollWidth-this.viewport.clientWidth)/2;
+        this.viewport.scrollTop=(this.viewport.scrollHeight-this.viewport.clientHeight)/2;
+      }
+    },{className:'m856-zoom-control',testId:'ui-zoom'});
+    host.replaceChildren(this.viewport,this.zoomControl);
     this.resizeObserver=new ResizeObserver(()=>this.resize());this.resizeObserver.observe(host);this.resize();
     this.content.append(element('h1','BANG BANG','m8-boot-title'),note('Đang tải giao diện…','m8-boot-note'));
     this.ready=this.assets.load().then(async()=>{
@@ -72,7 +83,21 @@ export class M8UI {
   }
   resize() {
     const width=this.host.clientWidth||innerWidth,height=this.host.clientHeight||innerHeight;
-    const native=this.dialogStage||outsideStageSize(this.screen),layout=flashOutsideLayout(width,height,native,(['garage','shop','hall','room','selecting'].includes(this.screen)||this.screen==='events')?1.125:1);
+    const native=this.dialogStage||outsideStageSize(this.screen);
+    const maxScale=(['garage','shop','hall','room','selecting','events'].includes(this.screen))?1.125:1;
+    const fit=flashOutsideLayout(width,height,native,maxScale);
+    const canZoom=fit.scale<0.72&&!['boot','login','loading','battle','scene'].includes(this.screen);
+    const zoom=canZoom&&this.menuZoom;
+    const scaledWidth=zoom?Math.max(width,Math.ceil(Math.max(1000,native.width)*0.72)):width;
+    const scaledHeight=zoom?Math.max(height,Math.ceil(Math.max(600,native.height)*0.72)):height;
+    const layout=zoom?flashOutsideLayout(scaledWidth,scaledHeight,native,maxScale):fit;
+    this.stageBounds.style.width=scaledWidth+'px';
+    this.stageBounds.style.height=scaledHeight+'px';
+    this.viewport.classList.toggle('m856-pan',!!zoom);
+    if(!zoom){this.viewport.scrollLeft=0;this.viewport.scrollTop=0;}
+    this.zoomControl.hidden=!canZoom;
+    this.zoomControl.textContent=zoom?'Vừa màn hình':'Phóng to';
+    this.zoomControl.setAttribute('aria-pressed',String(!!zoom));
     this.layout=layout;this.stage.style.width=`${layout.width}px`;this.stage.style.height=`${layout.height}px`;
     this.viewport.style.width=`${width}px`;this.viewport.style.height=`${height}px`;
     this.stage.style.transform=`scale(${layout.scale})`;

@@ -13,7 +13,7 @@ export class M833Quests extends M831Events{
   Object.assign(this.retry.style,{left:'575px',top:'484px',width:'210px',height:'24px'});
   this.section=0;this.selected=null;
   for(const id of ['swfGotoFx','cvsChooseReward','frmQuestDiffer'])this.hide(id);
-  const extra=el('button','Tiếp tế máy chủ','m833-legacy');extra.type='button';extra.onclick=()=>this.onLegacy();extra.dataset.testid='quest-legacy';this.root.append(extra);
+  const extra=el('button','Tiếp tế máy chủ','m833-legacy');extra.type='button';extra.onclick=()=>this.onLegacy();extra.dataset.testid='quest-legacy';this.supplyButton=extra;
  }
  render(){if(!this.data)return;
   const titles=['Nhiệm vụ chính','Nhiệm vụ phụ','Nhiệm vụ hoạt động'];
@@ -21,9 +21,11 @@ export class M833Quests extends M831Events{
   const list=this.q('accQuestTitle'),scroll=list.querySelector('.m833-quest-rows')?.scrollTop||0;list.replaceChildren();list.classList.add('m833-quest-groups');
   const rows=groups[this.section];if(!rows.some(q=>q.id===this.selected))this.selected=rows[0]?.id;
   groups.forEach((quests,index)=>{const active=index===this.section,b=el('button',titles[index]+(quests.some(q=>q.ready)?' (Được nhận)':''),'m833-quest-header');b.type='button';b.setAttribute('aria-expanded',String(active));b.onclick=()=>{this.section=index;this.selected=null;this.render();};list.append(b);if(!active)return;
-   const area=el('div',null,'m833-quest-rows');list.append(area);for(const q of quests){const button=el('button',q.name,'m833-quest-entry'+(q.ready?' is-ready':'')+(q.claimed?' is-claimed':''));button.type='button';button.title=q.name;button.setAttribute('aria-pressed',String(q.id===this.selected));button.dataset.questId=q.id;button.onclick=()=>{this.selected=q.id;this.render();};area.append(button);}if(!quests.length)area.append(el('p','Hiện chưa có nhiệm vụ.'));area.scrollTop=scroll;
+   const area=el('div',null,'m833-quest-rows');list.append(area);for(const q of quests){const button=el('button',q.name,'m833-quest-entry'+(q.ready?' is-ready':'')+(q.claimed?' is-claimed':''));button.type='button';button.title=q.name;button.setAttribute('aria-pressed',String(q.id===this.selected));button.dataset.questId=q.id;button.onclick=()=>{this.selected=q.id;this.render();};area.append(button);}if(!quests.length)area.append(el('p','Hiện chưa có nhiệm vụ.'));
   });
+  list.append(this.supplyButton);
   this.details();this.native.layout();this.refresh();
+  list.querySelector('.m833-quest-rows').scrollTop=scroll;
  }
  details(){const q=this.data.quests.find(q=>q.id===this.selected),content=this.q('vboxQuest');content.hidden=!q;this.q('lblNoQuest').hidden=!!q;
   if(!q){for(const id of ['btnGetReward','btnAlreadyGetReward','btnGoTo'])this.hide(id);this.t('lblNoQuest','Hiện chưa có nhiệm vụ trong nhóm này.');return;}

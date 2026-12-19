@@ -39,7 +39,8 @@ export class M831Events{
   this.statusLine=at(el('div',null,'m831-notice'),mode==='growth'?153:480,mode==='growth'?106:78,mode==='growth'?675:310,24);this.statusLine.setAttribute('role','status');this.statusLine.setAttribute('aria-live','polite');this.root.append(this.statusLine);
   this.retry=at(this.button('Kiểm tra giao dịch',()=>this.perform(this.pending), 'event-retry'),mode==='growth'?666:680,mode==='growth'?108:174,165,28);this.root.append(this.retry);this.retry.hidden=!this.pending;
   this.root.addEventListener('keydown',e=>{e.stopPropagation();if(e.key==='Escape'){e.preventDefault();if(this.modal)this.closeModal();else this.onClose();}});
-  if(mode==='growth')this.initGrowth();else if(mode==='wheel')this.initWheel();else this.initExtra();this.native.layout();this.root.focus({preventScroll:true});
+  if(mode==='growth')this.initGrowth();else if(mode==='wheel')this.initWheel();else this.initExtra();this.native.layout();
+  if(mode==='wheel')this.initWheelStatus();else this.root.focus({preventScroll:true});
   this.load();this.timer=setInterval(()=>{if(!this.busy&&!this.modal&&!document.hidden)this.load(true);},15000);
  }
  current(){return welfareSessionCurrent(this);}
@@ -48,15 +49,47 @@ export class M831Events{
  button(text,action,testId){const b=el('button',text,'m831-button');b.type='button';b.onclick=action;if(testId)b.dataset.testid=testId;return b;}
  notice(text,error=false){this.statusLine.textContent=text||'';this.statusLine.classList.toggle('is-error',error);this.statusLine.title=text||'';}
  async request(path,options={}){
-  const response=await fetch(this.apiBase+path,{credentials:'same-origin',cache:'no-store',signal:this.abort.signal,headers:options.body?{'Content-Type':'application/json'}:undefined,...options});
-  let data;try{data=await response.json();}catch{throw new Error('Chưa đọc được phản hồi. Hãy kiểm tra lại giao dịch.');}
+  const signal=path==='status'?AbortSignal.any([this.abort.signal,AbortSignal.timeout(12000)]):this.abort.signal;
+  const response=await fetch(this.apiBase+path,{credentials:'same-origin',cache:'no-store',signal,headers:options.body?{'Content-Type':'application/json'}:undefined,...options});
+  let data;try{data=await response.json();}catch(error){if(signal.aborted)throw signal.reason;throw new Error(path==='status'?'Máy chủ trả về dữ liệu không hợp lệ.':'Chưa đọc được phản hồi. Hãy kiểm tra lại giao dịch.');}
   if(!response.ok||data.success===false){const error=new Error(data.message||'Không thực hiện được giao dịch.');error.confirmed=response.status>=400&&response.status<500;throw error;}
   const profile=data.status?.profileId??data.profileId;if(profile!==this.accountId)throw new Error('Phiên tài khoản đã đổi. Hãy mở lại sự kiện.');return data;
  }
  async load(quiet=false){
-  if(!this.current()||this.busy||this.loading)return;this.loading=true;const version=this.requestVersion;if(!quiet)this.notice('Đang tải dữ liệu…');
-  try{const data=await this.request('status');if(!this.current()||version!==this.requestVersion||this.busy)return;this.data=data;this.onStatusChange(data);if(!quiet)this.notice(this.pending?'Có giao dịch chưa nhận phản hồi. Bấm “Kiểm tra giao dịch” để nhận lại biên nhận.':'');this.render();}
-  catch(e){if(this.current())this.notice(e.message,true);}finally{this.loading=false;}
+  if(!this.current()||this.busy||this.loading)return;
+  this.loading=true;
+  const version=this.requestVersion,initial=!this.data;
+  if(!quiet)this.notice('Đang tải dữ liệu…');
+  if(initial&&this.wheelStatus){
+   this.wheelStatusText.textContent='Đang tải phần thưởng và số vé…';
+   this.wheelReload.disabled=true;
+  }
+  try{
+   const data=await this.request('status');
+   if(!this.current()||version!==this.requestVersion||this.busy)return;
+   if(this.mode==='wheel'&&(!Array.isArray(data.prizes)||data.prizes.length!==this.cells.length||
+      !Array.isArray(data.history)||!Array.isArray(data.eggs)||!Array.isArray(data.missions))){
+    throw new Error('Máy chủ chưa trả về đủ dữ liệu vòng quay.');
+   }
+   this.data=data;
+   this.onStatusChange(data);
+   if(initial||!quiet)this.notice(this.pending?'Có giao dịch chưa nhận phản hồi. Bấm “Kiểm tra giao dịch” để nhận lại biên nhận.':'');
+   this.render();
+   if(initial&&this.wheelStatus){
+    const focused=this.wheelStatus.contains(document.activeElement)||document.activeElement===document.body;
+    this.wheelStatus.hidden=true;
+    this.root.hidden=false;
+    if(focused)this.q('btnClose').focus({preventScroll:true});
+   }
+  }catch(error){
+   if(!this.current()||version!==this.requestVersion)return;
+   const message=error.name==='TimeoutError'?'Máy chủ phản hồi chậm. Vui lòng thử lại.':error.message;
+   if(!quiet||initial)this.notice(message,true);
+   if(initial&&this.wheelStatus)this.wheelStatusText.textContent=message;
+  }finally{
+   this.loading=false;
+   if(this.wheelReload)this.wheelReload.disabled=false;
+  }
  }
  async perform(payload){
   if(!this.current()||this.busy||!payload)return;
@@ -71,6 +104,24 @@ export class M831Events{
    this.savePending(null);this.data=result.status;this.onStatusChange(this.data);this.stopSpin(result.receipt.awards);this.notice('Đã nhận: '+receiptText(result.receipt));this.render();this.showReceipt(result.receipt);
   }catch(e){if(!this.current())return;if(e.confirmed){this.savePending(null);this.needsRefresh=true;}this.stopSpin();this.notice(e.message+(this.pending?' Kiểm tra lại để tránh trừ thêm vé/tiền.':''),true);}
   finally{this.busy=false;if(this.current()){this.refresh();if(this.needsRefresh){this.needsRefresh=false;await this.load(true);}}}
+ }
+ initWheelStatus(){
+  this.root.hidden=true;
+  this.wheelStatus=el('section',null,'m856-wheel-status');
+  this.wheelStatus.setAttribute('role','dialog');
+  this.wheelStatus.setAttribute('aria-label','Vòng quay 23 trứng');
+  this.wheelStatusText=el('p');
+  this.wheelStatusText.setAttribute('role','status');
+  const actions=el('div',null,'m856-wheel-status-actions');
+  this.wheelReload=this.button('Tải lại',()=>this.load(),'event-load-retry');
+  const close=this.button('Đóng',()=>this.onClose(),'event-load-close');
+  actions.append(this.wheelReload,close);
+  this.wheelStatus.append(el('h2','Vòng quay 23 trứng'),this.wheelStatusText,actions);
+  this.wheelStatus.addEventListener('keydown',event=>{
+   if(event.key==='Escape'){event.stopPropagation();this.onClose();}
+  });
+  this.surface.append(this.wheelStatus);
+  close.focus({preventScroll:true});
  }
  initWheel(){
   const roulette=this.q('frmRoulette');this.native.applyState(roulette,'itemuse',false);for(const id of ['lstRank','imgStart','imgStop'])this.hide(id);this.hide('cimagechecklocal2',roulette);this.root.children[1].hidden=true;
@@ -99,10 +150,10 @@ export class M831Events{
  prizeArt(p){return CATALOG.art[['xu','coin','crystal','jackpot'].includes(p.kind)?p.kind:'item:'+p.itemId]||CATALOG.art.ticket;}
  renderPage(){
   if(!this.data)return;this.page=eventPage(this.page,this.data.eggs.length);this.group=Math.max(0,Math.min(this.page-2,Math.ceil(this.data.eggs.length/4)-5));this.pages.hidden=this.tasks;
-  this.pageButtons.slice(0,5).forEach((node,i)=>{this.t('lblNum',this.group+i+1,node);this.native.setSelected(this.q('btnBack',node),this.page===this.group+i);this.q('btnBack',node).setAttribute('aria-label','Trang trứng '+(this.group+i+1));});
-  this.q('btnPrePage').hidden=this.tasks||this.page===0;this.q('btnNextPage').hidden=this.tasks||this.page===Math.ceil(this.data.eggs.length/4)-1;
+  this.pageButtons.slice(0,5).forEach((node,i)=>{node.hidden=this.group+i>=Math.ceil(this.data.eggs.length/4);this.t('lblNum',this.group+i+1,node);this.native.setSelected(this.q('btnBack',node),this.page===this.group+i);this.q('btnBack',node).setAttribute('aria-label','Trang trứng '+(this.group+i+1));});
+  this.q('btnPrePage').hidden=this.tasks||this.page===0;this.q('btnNextPage').hidden=this.tasks||this.page>=Math.ceil(this.data.eggs.length/4)-1;
   this.tasksButton.textContent=this.tasks?'Đổi Quà':'Nhiệm vụ';this.t('_VNLuckSoltFrame_Label2',this.tasks?'Nhiệm vụ':'Đổi Quà');
-  this.rows.forEach(({row,btn},i)=>{const egg=this.data.eggs[this.page*4+i],mission=this.data.missions[i];row.hidden=!this.tasks&&!egg;if(row.hidden)return;const item=this.q('frmNewItem',row),ident=this.tasks?3205528:egg.itemId;
+  this.rows.forEach(({row,btn},i)=>{const egg=this.data.eggs[this.page*4+i],mission=this.data.missions[i];row.hidden=this.tasks?!mission:!egg;if(row.hidden)return;const item=this.q('frmNewItem',row),ident=this.tasks?3205528:egg.itemId;
    row.dataset.egg=String(ident);row.classList.toggle('m831-mission',this.tasks);this.native.setImage(this.q('imgItem',item),{...this.itemArt(ident),width:60,height:60});this.hide('cimagechecklocal1',item);this.q('imgItem',row).hidden=this.tasks;
    this.native.setImage(this.q('imgQuality',item),{...CATALOG.art['quality:'+Math.min(5,Math.max(2,EVENT_ITEMS.items[ident]?.quality||5))],width:56,height:56});
    this.t('lblItemName',this.tasks?mission.name:egg.name,row);row.title=this.tasks?mission.name:egg.name;this.t('lblItemCnt',this.tasks?mission.progress+'/'+mission.need:this.data.exchangePrice,row);this.t('lblNum',this.tasks?mission.reward:1,item);this.q('lblNum',item).hidden=false;
@@ -117,7 +168,7 @@ export class M831Events{
   for(const id of ['rbtOne','rbtTen','btnStart'])this.q(id).disabled=blocked;
   this.native.setSelected(this.q('rbtOne'),this.count===1);this.native.setSelected(this.q('rbtTen'),this.count===10);
   this.t('lblItemCount',this.data?'Vé quay '+this.data.tickets+'/'+this.count:'Đang tải…');
-  this.rows?.forEach(({row,btn},i)=>{if(!this.data){btn.disabled=true;return;}const m=this.data.missions[i];btn.disabled=blocked||(this.tasks?m.claimed||m.progress<m.need:this.data.vp<this.data.exchangePrice);});
+  this.rows?.forEach(({row,btn},i)=>{if(!this.data){btn.disabled=true;return;}const m=this.data.missions[i];btn.disabled=blocked||(this.tasks?!m||m.claimed||m.progress<m.need:this.data.vp<this.data.exchangePrice);});
  }
  action(id){
   if(id==='btnClose')return this.onClose();

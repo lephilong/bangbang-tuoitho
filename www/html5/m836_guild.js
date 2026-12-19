@@ -54,10 +54,23 @@ export function renderNetzoneGuild(ui,body){
   for(const id of ['btnCorpsGift','btnBuyBack']){const n=q(id);if(n){n.disabled=true;n.title='Chưa mở tại bản tham khảo';n.setAttribute('aria-label',n.title);}}
   hide('lblActTime');
  }else{
-  const join=q('canvas3');join.replaceChildren();size(join,788,350);
+  const join=q('canvas3');join.replaceChildren();size(join,788,299);
   const delegated=element('div',null,'m836-guild-join');ui.renderGuildJoin(delegated);
   const list=delegated.querySelector('.m8-account-columns')?.firstElementChild;
-  if(list){list.querySelector('h3')?.remove();list.querySelector('.m8-account-pager')?.remove();list.querySelector('label')?.remove();join.append(list);}
+  if(list){
+   list.classList.add('m856-guild-directory');
+   list.querySelector('h3')?.remove();list.querySelector('.m8-account-pager')?.remove();list.querySelector('label')?.remove();
+   const search=list.querySelector('input');
+   search.setAttribute('aria-label','Tên Guild');
+   const toolbar=element('div',null,'m856-guild-search');
+   const searchButton=list.querySelector('[data-testid="guild-search"]');
+   toolbar.append(search,searchButton);
+   search.addEventListener('keydown',event=>{if(event.key==='Enter')searchButton.click();});
+   const results=element('div',null,'m856-guild-results');
+   results.append(...list.children);
+   list.append(toolbar,results);
+   join.append(list);
+  }
   bind('btnCreateCorps',()=>ui.openGuildCreation(false),'guild-native-create','Tạo Guild');
   bind('btnSearchCorps',()=>list?.querySelector('input')?.focus(),'guild-native-search','Tìm Guild');
   const filter=bind('cbShowCanJoin',()=>{ui.guildJoinable=!ui.guildJoinable;ui.guildPage=0;ui.loadSection();},'guild-joinable','Chỉ Guild có thể gia nhập');
@@ -101,7 +114,7 @@ export function renderNetzoneGuild(ui,body){
   }else renderPlayers(online.map(p=>({id:p.account_id,name:p.name,level:p.level,avatarId:p.avatar_id,status:{lobby:'Ở sảnh',waiting:'Trong phòng',selecting:'Chọn tank',battle:'Đang đấu'}[p.status]||'Đang bận'})),'Chưa có người chơi online.');
  };
  if(sidebar&&players){
-  players.style.overflow='auto';for(const[id,key]of [['btnHall','hall'],['btnFriend','friends'],['btnClan','guild']]){const node=q(id,sidebar);if(node){node.onclick=()=>sidebarTab(key);node.dataset.testid='guild-sidebar-'+key;node.setAttribute('aria-label',({hall:'Người chơi online',friends:'Bạn bè',guild:'Thành viên Guild'})[key]);}}
+  players.classList.add('m856-guild-players');players.style.overflow='auto';for(const[id,key]of [['btnHall','hall'],['btnFriend','friends'],['btnClan','guild']]){const node=q(id,sidebar);if(node){node.onclick=()=>sidebarTab(key);node.dataset.testid='guild-sidebar-'+key;node.setAttribute('aria-label',({hall:'Người chơi online',friends:'Bạn bè',guild:'Thành viên Guild'})[key]);}}
   sidebarTab(ui.guildSidebarTab||'hall');
  }
  let presenceKey=JSON.stringify(ui.snapshot.multiplayer?.online||[]);

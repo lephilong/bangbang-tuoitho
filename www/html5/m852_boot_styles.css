@@ -1870,3 +1870,166 @@ body :is(.m8-shell,.m81-settings,.m8-account) select option:disabled{background:
 .m836-guild .m824-chat-log{color:#eee}
 .m836-guild-management{color:white}
 .m81-guild-root>.m8-account-status{top:6px;bottom:auto;left:35px;right:auto;max-width:370px;min-height:0;padding:2px 7px;font-size:12px;color:#17465b;background:#d9f4ff;border-radius:4px;white-space:normal}
+
+/* Shared menu contrast and scrollable native stage. */
+.m8-shell {
+  --bb-panel: #102839;
+  --bb-raised: #183b50;
+  --bb-edge: #4b809c;
+  --bb-text: #edf7ff;
+  --bb-soft: #bbd4e5;
+  --bb-gold: #ffe197;
+}
+.m856-stage-bounds { position: relative; overflow: clip; }
+.m8-viewport.m856-pan { overflow: auto; overscroll-behavior: contain; scrollbar-width: thin; }
+.m8-shell .m856-zoom-control {
+  position: absolute; bottom: max(12px, env(safe-area-inset-bottom)); right: max(12px, env(safe-area-inset-right));
+  z-index: 10; min-height: 40px; padding: 7px 13px; background: #102a3f; color: var(--bb-text);
+  border: 1px solid #73acc8; border-radius: 8px; box-shadow: 0 2px 12px #071522b3;
+}
+.m856-zoom-control:focus-visible,
+.m856-activity-panel :focus-visible,
+.m856-guild-directory :focus-visible,
+.m856-wheel-status :focus-visible {
+  outline: 2px solid var(--bb-gold); outline-offset: 2px;
+}
+
+/* Event center uses DOM layout inside the existing game window. */
+.m856-activity-panel {
+  position: absolute; z-index: 1; inset: 55px 29px 24px;
+  display: grid; grid-template-columns: 225px minmax(0,1fr); gap: 12px; padding: 10px;
+  border: 1px solid #7ab6d1; border-radius: 12px; background: #102e43; color: var(--bb-text);
+  text-align: left; font: 14px/1.35 Arial,sans-serif; pointer-events: auto;
+}
+.m856-activity-sidebar,.m856-activity-main { display: grid; min-height: 0; gap: 9px; }
+.m856-activity-sidebar { grid-template-rows: auto minmax(0,1fr); }
+.m856-activity-main { grid-template-rows: minmax(0,1fr) auto; padding: 0 6px; }
+body .m8-shell .m856-activity-sidebar select {
+  min-height: 35px; width: 100%; padding: 0 10px; color: var(--bb-text);
+  background: var(--bb-raised); border: 1px solid var(--bb-edge); border-radius: 6px; color-scheme: dark; font: inherit;
+}
+.m856-activity-sidebar .m834-activity-list,.m856-activity-details {
+  min-height: 0; overflow: auto; scrollbar-width: thin; scrollbar-color: #6194ad #153044;
+}
+.m856-activity-sidebar .m834-activity-list { display: block; padding: 2px 5px 3px 2px; }
+.m856-activity-entry {
+  display: block; width: 100%; min-height: 41px; margin: 0 0 6px; padding: 7px 10px;
+  background: var(--bb-raised); color: var(--bb-text); border: 1px solid #39647d;
+  border-radius: 6px; text-align: left; font: inherit; cursor: pointer;
+}
+.m856-activity-entry:hover { background: #22536a; }
+.m856-activity-entry[aria-pressed=true] {
+  background: #294c60; border-color: #ecc77e; color: var(--bb-gold);
+}
+.m856-activity-entry span { display: block; margin-top: 3px; font-size: 12px; color: var(--bb-soft); }
+.m856-activity-details { padding: 7px 9px 6px 5px; }
+.m856-activity-details h2 { margin: 0 0 13px; color: var(--bb-gold); font-size: 20px; }
+.m856-activity-details h3 { margin: 14px 0 6px; color: #e4f4ff; font-size: 15px; }
+.m856-activity-details p { margin: 0; }
+.m856-activity-meta {
+  display: grid; grid-template-columns: max-content 1fr; gap: 5px 12px; margin: 0;
+  padding: 8px 10px; border: 1px solid #3a6177; border-radius: 6px; background: #153348;
+}
+.m856-activity-meta dt { color: var(--bb-soft); }
+.m856-activity-meta dd { margin: 0; }
+.m856-activity-rewards { display: flex; flex-wrap: wrap; gap: 6px; }
+.m856-activity-rewards p { flex-basis: 100%; color: var(--bb-soft); }
+.m856-activity-footer { border-top: 1px solid #41657b; padding-top: 9px; }
+.m856-activity-footer .m831-notice {
+  display: block; min-height: 18px; margin: 0 0 8px; padding: 0; background: transparent; border: 0;
+  color: var(--bb-soft); white-space: normal; font: 13px/1.25 Arial,sans-serif;
+}
+.m856-activity-actions { display: flex; justify-content: flex-end; gap: 8px; }
+.m856-activity-actions .m831-button { min-height: 33px; padding: 6px 11px; font-size: 13px; }
+.m856-activity-actions [data-testid=activity-go]:not(:disabled) {
+  background: linear-gradient(#ffdc8e,#e3a84b); border-color: #ffdc97; color: #392208; text-shadow: none;
+}
+
+/* Ranked. Keep the existing hall, chat and queue state. */
+.m8-shell .m813-rank-panel {
+  display: grid; grid-template-rows: auto minmax(0,1fr) auto; gap: 8px; padding: 11px 14px;
+  border-color: var(--bb-edge); background: linear-gradient(145deg,#183c53,#102839); color: var(--bb-text);
+}
+.m856-rank-header { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+.m856-rank-header .m813-season { position: static; margin: 0; color: var(--bb-gold); font-size: 13px; }
+.m856-rank-details { min-width: 0; min-height: 0; overflow: auto; scrollbar-width: thin; }
+.m856-rank-details .m813-rank-card {
+  height: 91px; margin: 0 0 8px; gap: 12px; padding: 8px 10px;
+  background: #133348; border-color: var(--bb-edge);
+}
+.m856-rank-details .m813-rank-card > div:last-child { flex: 1; min-width: 0; }
+.m856-rank-details .m813-rank-card h3 { color: var(--bb-gold); font-size: 20px; }
+.m856-rank-details .m813-rank-card progress { width: min(400px,100%); }
+.m856-rank-details .m813-rank-rule { color: var(--bb-soft); }
+.m856-rank-details .m813-rank-history { position: static; min-height: 100%; padding: 7px; background: #132f42; }
+.m8-shell .m813-rank-actions { position: static; padding-top: 5px; flex-wrap: wrap; }
+.m8-shell .m813-rank-actions button { min-height: 31px; }
+
+/* Guild territory and recruitment. */
+.guild-war .guild-war-body { padding: 21px; background: #0d2232; color: var(--bb-text); }
+.guild-war .guild-war-heading {
+  gap: 12px; margin-bottom: 16px; padding: 0 0 12px; border-bottom: 1px solid #34576e;
+}
+.guild-war .guild-war-panel { border: 1px solid #355a71; border-radius: 10px; }
+.guild-war .guild-war-heading h1 { margin: 0; color: var(--bb-gold); }
+.guild-war .guild-war-heading button { flex: none; margin: 0; }
+.guild-war .guild-war-columns { grid-template-columns: 1.15fr 1fr; gap: 12px; }
+.guild-war .guild-war-territory,.guild-war .guild-war-roster,.guild-war .guild-war-history {
+  border: 1px solid #41647b; border-radius: 9px; background-color: #153145; padding: 14px 16px;
+}
+.guild-war .guild-war-territory { min-height: 157px; border-color: #987b50; }
+.guild-war .guild-war-territory > p { margin: 4px 0; }
+.guild-war .guild-war-history { margin-top: 12px; }
+.guild-war .guild-war-body .m8-note { font-size: 13px; color: var(--bb-soft); }
+.guild-war .guild-war-body [role=alert] { color: #ffd0b8; }
+.guild-war .guild-war-members li + li { border-top: 1px solid #34536a; }
+.m836-guild .m856-guild-directory {
+  height: 100%; display: flex; flex-direction: column; gap: 8px; padding: 9px;
+  color: var(--bb-text); background: #123549; border: 1px solid #5788a0; border-radius: 8px;
+}
+.m856-guild-search { display: flex; gap: 8px; align-items: stretch; }
+.m856-guild-search input {
+  width: min(290px,75%); min-height: 32px; padding: 5px 8px; color: #fff;
+  background: #0e2638; border: 1px solid var(--bb-edge); border-radius: 5px; font: inherit;
+}
+.m856-guild-search input::placeholder { color: var(--bb-soft); }
+.m856-guild-results { min-height: 0; flex: 1; overflow: auto; scrollbar-width: thin; }
+.m856-guild-results .m8-account-table th { position: sticky; top: 0; background: #22506a; }
+.m856-guild-results .m8-account-table tbody tr:nth-child(even) { background: #1b4056; }
+.m856-guild-results .m8-account-table td { border-color: #39647d; padding: 7px 6px; }
+.m856-guild-results .m8-account-table td:first-child { white-space: pre-line; }
+.m836-guild .m856-guild-players { background: #123548; border-radius: 7px; }
+
+/* Quests, attendance and the reward wheel. */
+.m833-quests .m833-quest-groups { gap: 3px; padding: 3px; background: #15394f; border-radius: 6px; }
+.m833-quests .m833-legacy {
+  position: static; flex: none; width: 100%; height: auto; min-height: 30px;
+  background: #1c4660; border-color: #6195b0; font-weight: bold;
+}
+.m833-quests .m833-quest-header { min-height: 32px; padding: 4px 8px; }
+.m833-quests .m833-quest-entry { padding: 6px 8px; font-size: 13px; }
+.m833-quests .m833-quest-entry[aria-pressed=true] { border-left: 3px solid #ffcf79; }
+.m833-quests .m833-quest-entry.is-ready[aria-pressed=true] { color: #fff4b5; }
+.m833-quests [data-native-id=txtQuestDesc] { font-size: 14px!important; }
+.m833-quests [data-native-id=lblCheckDesc] { height: auto!important; min-height: 25px; }
+.m833-quests .m833-quest-reward { background: #123449; border-color: #6694af; }
+.m832-signin .m856-is-today { outline: 2px solid #ffdb7a; outline-offset: -2px; z-index: 1; }
+.m832-signin .m856-is-past [data-native-id=imgItem] { filter: saturate(.45); opacity: .72; }
+.m832-signin .m856-is-signed [data-native-id=lblDay] { color: #dcffb9!important; }
+.m832-signin [data-component=SigninDayFrame] [data-native-id=lblDay] {
+  height: 19px!important; padding-right: 3px; color: #fff!important;
+  font: bold 16px/19px Arial,sans-serif!important; text-shadow: 0 1px 3px #051325,0 0 4px #051325;
+}
+.m832-signin .m832-signin-preview > strong { color: var(--bb-gold); font-size: 12px; }
+.m832-signin .m832-signin-preview > div { background: #133951; color: var(--bb-text); }
+.m832-signin .m832-signin-preview span { padding: 0 3px; border-radius: 4px 0 0; background: #133046; }
+.m856-wheel-status {
+  position: absolute; top: 50%; left: 50%; width: 430px; transform: translate(-50%,-50%);
+  padding: 22px; color: #fff4d9; background: linear-gradient(145deg,#5b2d21,#301c1d);
+  border: 1px solid #d9a770; border-radius: 12px; box-shadow: 0 15px 40px #09090b8c;
+  text-align: left; font: 16px/1.45 Arial,sans-serif;
+}
+.m856-wheel-status h2 { margin: 0 0 9px; color: #ffe09b; font-size: 23px; }
+.m856-wheel-status p { min-height: 2.8em; margin: 0 0 14px; }
+.m856-wheel-status-actions { display: flex; justify-content: flex-end; gap: 8px; }
+.m856-wheel-status-actions button { min-height: 38px; padding: 6px 12px; }

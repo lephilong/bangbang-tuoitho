@@ -60,30 +60,53 @@ function activityTime(row){
 
 export class M834Activities extends M831Events{
  constructor(options){super({...options,mode:'activities',nativeComponent:'ActivityCenterFrame',nativeCatalog:C,stageSize:{width:1000,height:600},apiBase:'/api/netzone-gifts/',storagePrefix:'bb-m834-activities:'});this.onNavigate=options.onNavigate||(()=>{});}
- initExtra(){Object.assign(this.surface.style,{inset:'auto',left:'94px',top:'44px',width:'812px',height:'512px'});this.root.classList.add('m834-activities');this.root.setAttribute('aria-label','Trung tâm sự kiện');this.list=this.q('lstAct');this.list._native.flowLayout='rows';this.list.classList.add('m834-activity-list');for(const id of ['cbSelected','_ActivityCenterFrame_Text3','lblTimeCount'])this.hide(id);this.selectedActivity=C.activities[0];Object.assign(this.statusLine.style,{left:'280px',top:'485px',width:'475px',height:'22px'});this.q('btnClose').dataset.testid='activity-close';this.q('btnGoTo').dataset.testid='activity-go';this.activityTimer=setInterval(()=>this.refresh(),1000);
-  this.rulesButton=this.button('Luật & điều kiện',()=>this.showSourceGuide(),'activity-source-guide');
-  Object.assign(this.rulesButton.style,{position:'absolute',left:'593px',top:'451px',width:'134px',height:'32px'});
-  this.rulesButton.hidden=true;
-  this.root.append(this.rulesButton);
-  this.eventFilter=el('select');this.eventFilter.dataset.testid='activity-filter';
+ initExtra(){
+  Object.assign(this.surface.style,{inset:'auto',left:'94px',top:'44px',width:'812px',height:'512px'});
+  this.root.classList.add('m834-activities');
+  this.root.setAttribute('aria-label','Trung tâm sự kiện');
+  for(const id of ['lstAct','vboxQuest','btnGoTo','cbSelected','_ActivityCenterFrame_Text3','lblTimeCount'])this.hide(id);
+  this.q('btnClose').dataset.testid='activity-close';
+  this.selectedActivity=C.activities[0];
+  const panel=el('div',null,'m856-activity-panel');
+  const sidebar=el('aside',null,'m856-activity-sidebar');
+  this.eventFilter=el('select');
+  this.eventFilter.dataset.testid='activity-filter';
   this.eventFilter.setAttribute('aria-label','Lọc sự kiện');
-  Object.assign(this.eventFilter.style,{position:'absolute',left:'47px',top:'53px',width:'204px',height:'25px',font:'13px Arial'});
   for(const [value,label] of [['all','Tất cả sự kiện'],['available','Sự kiện có sẵn'],['locked','Sự kiện chưa mở']]){
-   const option=el('option',`${label} (${filterActivities(C.activities,value).length})`);option.value=value;this.eventFilter.append(option);
+   const option=el('option',label+' ('+filterActivities(C.activities,value).length+')');
+   option.value=value;
+   this.eventFilter.append(option);
   }
   this.eventFilter.onchange=()=>{
    const rows=filterActivities(C.activities,this.eventFilter.value);
    if(!rows.includes(this.selectedActivity))this.selectedActivity=rows[0];
-   this.list.scrollTop=0;this.render();
+   this.list.scrollTop=0;
+   this.render();
   };
-  this.root.append(this.eventFilter);
+  this.list=el('div',null,'m834-activity-list');
+  sidebar.append(this.eventFilter,this.list);
+  const main=el('section',null,'m856-activity-main');
+  this.activityDetails=el('div',null,'m856-activity-details');
+  const footer=el('footer',null,'m856-activity-footer');
+  this.statusLine.removeAttribute('style');
+  const actions=el('div',null,'m856-activity-actions');
+  this.rulesButton=this.button('Luật & điều kiện',()=>this.showSourceGuide(),'activity-source-guide');
+  this.rulesButton.hidden=true;
+  this.goButton=this.button('Đến sự kiện',()=>this.action('btnGoTo'),'activity-go');
+  this.goButton.disabled=true;
+  actions.append(this.rulesButton,this.goButton);
+  footer.append(this.statusLine,actions);
+  main.append(this.activityDetails,footer);
+  panel.append(sidebar,main);
+  this.root.append(panel);
+  this.activityTimer=setInterval(()=>this.refresh(),1000);
  }
  showSourceGuide(){
   const row=this.selectedActivity,guide=sourceEventGuide(row);
   if(!guide||!this.data)return;
   const panel=this.dialog(NAMES[row.nType]||row.szName);
   panel.dataset.testid='activity-guide-dialog';
-  const trial=[99036,351,99035,99007,99016,99042,4,6,7,1,2].includes(row.nId);
+  const trial=activityImplemented(row);
   panel.append(el('p',trial?'Đã mở kỳ thử nghiệm chơi thật. Các luật chưa xác minh có cấu hình riêng được công bố trong bảng sự kiện trước khi dùng vé hoặc tiền.':'Chưa mở để chơi hoặc nhận thưởng. Các điều kiện và bảng quà bên dưới đang được đối chiếu.','m831-total'));
   panel.append(el('h3','Luật sự kiện'));
   const list=el('ul');
@@ -135,33 +158,52 @@ export class M834Activities extends M831Events{
   super.closeModal();
   if(sourceGuide&&this.rulesButton?.isConnected)this.rulesButton.focus({preventScroll:true});
  }
- render(){if(!this.data)return;const scroll=this.list.scrollTop;this.list.replaceChildren();for(const activity of filterActivities(C.activities,this.eventFilter.value)){const row=this.native.component('ActivityCenterItemFrame');row.dataset.activity=activity.nId;const name=NAMES[activity.nType]||activity.szName;this.t('lblActName',name,row);const label=this.q('lblActName',row);Object.assign(label._native.description.properties,{width:162,height:30});Object.assign(label.style,{fontSize:name.length>14?'14px':'19px',whiteSpace:'nowrap',textOverflow:'ellipsis',overflow:'hidden',textAlign:'center'});this.hide('lblTime',row);this.hide('imgState',row);const button=this.q('chighlightbutton1',row);button.setAttribute('aria-label',name);button.setAttribute('aria-pressed',String(activity===this.selectedActivity));if(activity===this.selectedActivity)this.native.applyState(row,'SELECTED',false);const select=()=>{
-   this.selectedActivity=activity;
-   this.render();
-   this.list.querySelector(`[data-activity="${activity.nId}"] [data-native-id="chighlightbutton1"]`)?.focus({preventScroll:true});
-  };
-  button.addEventListener('click',event=>{event.stopPropagation();select();});
-  row.onclick=select;this.list.append(row);}this.list.scrollTop=scroll;
+ render(){
+  if(!this.data)return;
+  const scroll=this.list.scrollTop;
+  const activities=filterActivities(C.activities,this.eventFilter.value);
+  const repeated=new Set(activities.filter((activity,index)=>activities.slice(0,index).some(other=>other.nType===activity.nType)).map(row=>row.nType));
+  this.list.replaceChildren(...activities.map(activity=>{
+   const row=el('div');
+   row.dataset.activity=activity.nId;
+   const name=NAMES[activity.nType]||activity.szName;
+   const button=el('button',null,'m856-activity-entry');
+   button.type='button';
+   button.setAttribute('aria-pressed',String(activity===this.selectedActivity));
+   button.append(el('strong',name));
+   if(repeated.has(activity.nType)){
+    const schedule=sourceCompetition(activity.nId)?.text;
+    if(schedule)button.append(el('span',schedule));
+   }
+   button.onclick=()=>{
+    this.selectedActivity=activity;
+    this.render();
+    this.list.querySelector('[data-activity="'+activity.nId+'"] button')?.focus({preventScroll:true});
+   };
+   row.append(button);
+   return row;
+  }));
+  this.list.scrollTop=scroll;
   const row=this.selectedActivity;
+  this.activityDetails.replaceChildren();
+  this.rulesButton.hidden=!row||!sourceEventGuide(row);
+  if(!row){
+   this.route=null;
+   this.goButton.disabled=true;
+   this.activityDetails.append(el('h2','Không có sự kiện phù hợp'),el('p','Chọn bộ lọc khác để xem các sự kiện.'));
+   this.notice('');
+   return;
+  }
   const name=NAMES[row.nType]||row.szName;
   const prizes=sourceCompetitionPrizes(row.nType);
-  this.rulesButton.hidden=!sourceEventGuide(row);
-  this.t('lblActName',name);
-  this.t('lblStartLevel','Lv '+sourceEventMinimumLevel(row));
-  this.t('lblActTime',activityTime(row));
   const description=row.nId===8?'Cùng đánh vào HP chung của Kẻ Hủy Diệt. Gây sát thương để nhận quà khi lượt đấu kết thúc.'
    :unpublishedRules[row.nId]||(prizes?'Ba trận đầu ngày có thưởng thêm theo bảng gốc.':DESCRIPTIONS[row.nType])
    ||'Sự kiện được mở theo lịch máy chủ.';
-  this.t('txtQuestDesc',description);
-  Object.assign(this.q('txtQuestDesc')._native.description.properties,{height:51});
-  this.q('txtQuestDesc').style.whiteSpace='normal';
-  const rewards=this.q('vboxReward');
-  rewards.replaceChildren();
-  Object.assign(rewards._native.description.properties,{width:390,height:120});
-  this.q('cvsStaticReward')._native.description.properties.height=145;
-  rewards.classList.add('m834-activity-rewards');
-  rewards.style.flexDirection=prizes?'column':'row';
-
+  this.activityDetails.scrollTop=0;
+  const meta=el('dl',null,'m856-activity-meta');
+  meta.append(el('dt','Cấp yêu cầu'),el('dd',sourceEventMinimumLevel(row)),el('dt','Thời gian'),el('dd',activityTime(row)));
+  const rewards=el('div',null,'m856-activity-rewards');
+  this.activityDetails.append(el('h2',name),meta,el('h3','Quy tắc'),el('p',description),el('h3','Phần thưởng'),rewards);
   const garage=this.assets.garage.items;
   if(prizes){
    for(const [index,[silver,exp,items]] of prizes.entries()){
@@ -170,14 +212,10 @@ export class M834Activities extends M831Events{
      return name+' ×'+count;
     }).join(' · ');
     const line=el('p',`Trận ${index+1} · ${silver.toLocaleString('vi-VN')} Bạc · ${exp} EXP · ${materials}`);
-    Object.assign(line.style,{margin:'0',padding:'3px 4px',font:'12px/16px Arial',color:'white',whiteSpace:'normal'});
     rewards.append(line);
    }
   }else if(row.nId===99036){
-   rewards.style.flexDirection='column';
    const line=el('p','Ngày 1: 20 Xu Khóa · Ngày 2–7: 10 Xu Khóa/ngày.');
-   line.style.margin='4px';
-   line.style.color='white';
    rewards.append(line);
   }else if(!unpublishedRules[row.nId]){
    const eventRewards=row.nId===8?WORLD_BOSS_REWARDS.map(reward=>({
@@ -192,7 +230,8 @@ export class M834Activities extends M831Events{
     tile.append(image,el('span',name));tile.title=name;rewards.append(tile);
    }
   }
-  this.native.layout();this.refresh();
+  if(!rewards.childElementCount)rewards.append(el('p',sourceEventGuide(row)?'Xem bảng luật và điều kiện để biết quà của sự kiện.':'Xem quà hiện có trong bảng sự kiện.'));
+  this.refresh();
  }
  refresh(){
   this.updateGuideConditions();
@@ -203,15 +242,14 @@ export class M834Activities extends M831Events{
    phase:state?.play?.phase,level:state?.meta?.character?.level||1,hour:seconds===null?null:vnHour(seconds),
   });
   this.route=this.data&&route;
-  const button=this.q('btnGoTo');
-  button.disabled=!this.route;
-  button.setAttribute('aria-label','Đi đến sự kiện');
+  this.goButton.disabled=!this.route;
   const competition=sourceCompetition(row.nId,seconds);
   let detail=message;
   if(competition&&state?.play?.phase==='lobby'){
    if((state.meta?.character?.level||1)<competition.level)detail=`Cần cấp ${competition.level} · Chưa mở thi đấu.`;
-   else if(competition.inWindow)detail=['team_ladder','team_cup'].includes(route)?'Đang mở đăng ký thi đấu · Xem luật và đội hình.':route==='firepower'?'Đang mở ghép Hỏa lực · Xem luật và tìm trận 5v5.':route==='pvp_drop'?'Đang mở thưởng thử nghiệm · Xem luật và tạo đội ghép ngẫu nhiên.':'Đúng khung giờ nguồn · Máy chủ chưa mở thi đấu.';
-   else if(competition.next)detail=`Lịch tiếp theo: ${competition.next.weekday} ${competition.next.time} · ${['pvp_drop','team_ladder','team_cup','firepower'].includes(route)?'Có thể xem luật và quà thử nghiệm':'Chưa mở thi đấu'}.`;
+   else if(competition.inWindow)detail=['team_ladder','team_cup'].includes(route)?'Đang mở đăng ký thi đấu · Xem luật và đội hình.':route==='firepower'?'Đang mở ghép Hỏa lực · Xem luật và tìm trận 5v5.':route==='pvp_drop'?'Đang mở thưởng thử nghiệm · Xem luật và tạo đội ghép ngẫu nhiên.':
+    route==='happy'||route==='fireball'?'Đang mở thi đấu · Xem luật và tìm trận.':'Đúng khung giờ nguồn · Máy chủ chưa mở thi đấu.';
+   else if(competition.next)detail=`Lịch tiếp theo: ${competition.next.weekday} ${competition.next.time} · ${['pvp_drop','team_ladder','team_cup','firepower','happy','fireball'].includes(route)?'Có thể xem luật và quà thử nghiệm':'Chưa mở thi đấu'}.`;
   }
   if(this.data&&this.statusLine.textContent!==detail)this.notice(detail);
  }
