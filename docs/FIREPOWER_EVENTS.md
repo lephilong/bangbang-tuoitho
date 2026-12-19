@@ -93,3 +93,25 @@ Bản trước và bản này được gộp trong cùng ứng viên phát hành
 khởi động lại sau ba lần kiểm tra không còn kết nối native, cách nhau 15 giây.
 Trạng thái cụ thể được ghi trong evidence kiểm tra; không coi “đã xếp hàng” là
 “đã lên website”. GitHub có mã nguồn mới ngay sau khi push thành công.
+
+
+### Trạng thái đã kiểm tra khi bàn giao
+
+Mã runtime [b58f27a](https://github.com/lephilong/bangbang-tuoitho/commit/b58f27a9d2d2fc73c85e7bf4cc6e9a2ca9666b82)
+đã đẩy lên `master` và `codex/lobby-hud-reference`. Đã xác minh cả 35 file
+ứng viên trên staging và preimage production khớp baseline i. Bản này gộp cả
+các thay đổi j/k/l chưa được phát hành trước đó.
+
+**Website chưa chạy bản m tại lần kiểm tra này.** Trình duyệt riêng tải website
+HTTP 200, thấy đăng nhập và build `bb-source-extras-20261219i`. Máy chủ vẫn có
+2 kết nối native, dịch vụ production khỏe và chưa bị khởi động lại.
+
+Job `/srv/bb-html5/backups/queued-firepower-b58f27a9d2d2` đã chạy, thay job l
+đang chờ trước đó. Khi đủ khoảng trống, job kiểm tra hash, sao lưu code/DB,
+triển khai và kiểm tra origin; có rollback code nếu thất bại. Job chờ tối đa
+24 giờ. Một trình kiểm tra headless riêng chờ triển khai xong để so hash 11
+file công khai và kiểm tra đăng nhập. Trạng thái remote nằm trong `status.json`
+và `public-status.json` của job; không tự coi các bước đang chờ là đã thành công.
+
+[Bằng chứng kiểm tra và trạng thái bàn giao](evidence/FIREPOWER_VALIDATION.json)
+giữ riêng phần đã đạt và phần chưa xác minh.

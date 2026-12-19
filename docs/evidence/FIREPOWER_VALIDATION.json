@@ -1,0 +1,92 @@
+{
+  "schemaVersion": 1,
+  "checkedAt": "2026-12-19T02:02:30.608665+00:00",
+  "runtimeRelease": "b58f27a9d2d2fc73c85e7bf4cc6e9a2ca9666b82",
+  "build": "bb-firepower-20261219m",
+  "scope": {
+    "implementedEventIds": [
+      401,
+      402
+    ],
+    "remainingLockedEventIds": [
+      3,
+      5,
+      403,
+      404
+    ],
+    "availableHandlers": 19,
+    "totalEntries": 23,
+    "allSixCompleted": false
+  },
+  "python": {
+    "run": 209,
+    "skipped": 1,
+    "failures": 0,
+    "finalFocusedTests": 9,
+    "finalFocusedFailures": 0
+  },
+  "javascript": {
+    "tests": 269,
+    "passed": 269,
+    "failed": 0
+  },
+  "isolatedService": {
+    "isolatedDatabase": true,
+    "productionDatabaseModified": false,
+    "tenAuthenticatedHumans": true,
+    "uniqueTankSelection": true,
+    "realFiveVsFiveArena": true,
+    "sourceHpAndFireRate": true,
+    "sourceCooldownsAll91Tanks": 91,
+    "sourceSilenceDuration": true,
+    "checkpointModifiersPreserved": true,
+    "nativeRespawnOneSecond": true,
+    "tenRewardMailsClaimed": true,
+    "idempotentClaim": true
+  },
+  "browser": {
+    "staging": true,
+    "availableEvents": 19,
+    "lockedEvents": 4,
+    "authenticated": true,
+    "unauthenticatedRejected": true,
+    "sourceAndLocalPolicyVisible": true,
+    "closedWindowEnforced": true,
+    "narrowViewport": true,
+    "pageErrors": []
+  },
+  "limitations": [
+    "No ten-browser simultaneous network battle soak test",
+    "Happy FFA runtime, points/drop odds/rank awards not completed",
+    "Original map 80/81 recovered from CF4VN but not converted into runtime; binary 300 seconds differs from offline table 240",
+    "Fireball map130/runtime/full prop chains and weekly roster not verified",
+    "Firepower map/respawn/reward/limit and bonus composition disclosed as local policy"
+  ],
+  "publication": {
+    "githubBranches": [
+      "master",
+      "codex/lobby-hud-reference"
+    ],
+    "githubPushed": true,
+    "productionPublicBuild": "bb-source-extras-20261219i",
+    "productionLoginHttpStatus": 200,
+    "productionLoginVisible": true,
+    "productionHealthy": true,
+    "liveNewRelease": false,
+    "deploymentState": "waiting",
+    "nativeConnections": 2,
+    "quietObservations": 0,
+    "watcherRunning": true,
+    "queueFolder": "/srv/bb-html5/backups/queued-firepower-b58f27a9d2d2",
+    "watcherPid": 19000,
+    "condition": "three zero-native-connection checks, 15 seconds apart; expires after 24 hours; rechecks before stop; validates hashes/backups/health",
+    "combinedRuntimeFiles": 35,
+    "baselineCommit": "4cc4ba4844f9a6155367fb4787aba2e69d612eb4",
+    "publicVerifier": {
+      "running": true,
+      "pid": 10000,
+      "state": "waiting",
+      "expectedPublicFiles": 11
+    }
+  }
+}
