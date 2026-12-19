@@ -1,8 +1,9 @@
 /* RoomFrame.PVE / RoomPlayerFrame / RoomTipsFrame, native 1018×618.
  * Only presentation and the existing solo-PvE waiting-room actions live here.
  * Room ID, map, difficulty, character, tank and companion come from accepted
- * snapshots. Stamina purchases and Guild selection use explicit server ACKs;
- * VIP/payment, room passwords and multiplayer remain unavailable.
+ * snapshots. Stamina purchases, Guild selection and the VIP welfare entry use
+ * explicit server-backed actions. Solo-room passwords remain disabled in this
+ * native frame, while team PvE uses the shared room password flow.
  */
 import {element, assetImage, nativeText, setText} from './m8_ui_helpers.js';
 import {selectedPrimaryTank} from './m8_meta_state.js';
@@ -217,8 +218,8 @@ export class PveRoomView {
     if (banner) frame.content.append(this.art('room.tipVip', Math.round((284 - banner.width) / 2), 17));
     const backing = this.asset('room.buyVipBackground');
     if (backing) frame.content.append(this.art('room.buyVipBackground', Math.round((284 - backing.width) / 2), 109));
-    const vip = this.button('public.orange100', 'Mua VIP chưa được hỗ trợ trong bản offline', null, 92, 115,
-      {icon: 'room.buyVipLabel', unavailable: true, testId: 'pve-room-vip-unavailable'});
+    const vip = this.button('public.orange100', 'Mở phúc lợi VIP', () => this.owner.onVip?.(), 92, 115,
+      {icon: 'room.buyVipLabel', testId: 'pve-room-vip'});
     if (!this.asset('room.buyVipLabel')) vip.append(label('MUA VIP', 0, 4, 100, 24, 'pve-room-vip-label'));
     frame.content.append(vip); this.root.append(this.tips);
   }

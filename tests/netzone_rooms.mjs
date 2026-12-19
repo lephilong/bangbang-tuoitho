@@ -33,6 +33,17 @@ test('room launch status stays wrapped and is associated with the host action',(
  assert.match(flow,/ui\.startButton\.setAttribute\('aria-describedby',ui\.roomLaunchHint\.id\)/);
  assert.match(flow,/aria-label',startAction/);
 });
+test('team PvE creation carries an optional room password and the solo room opens the working VIP welfare panel',()=>{
+ const pve=fs.readFileSync(new URL('../www/html5/m81314_pve.js',import.meta.url),'utf8');
+ const room=fs.readFileSync(new URL('../www/html5/m8_ui.js',import.meta.url),'utf8');
+ const solo=fs.readFileSync(new URL('../www/html5/m81327_pve_room.js',import.meta.url),'utf8');
+ assert.match(pve,/password\.dataset\.testid='pve-team-password'/);
+ assert.match(pve,/createRoom\(\{kind:'team_pve',password:value\}\)/);
+ assert.match(room,/this\.eventsTab='vip_welfare'/);
+ assert.match(room,/initialTab:'vip'/);
+ assert.match(solo,/testId:\s*'pve-room-vip'/);
+ assert.doesNotMatch(solo,/pve-room-vip-unavailable/);
+});
 test('late ready acknowledgement cannot start after account, room, phase or peer changes',async()=>{
  for(const edit of [ui=>ui.client.generation++,ui=>ui.state.accountId=3,ui=>ui.state.play.phase='selecting',ui=>ui.state.multiplayer.room={...ui.state.multiplayer.room,room_id:456789},ui=>ui.state.multiplayer.room.seats[1].ready=false]){
   const{ui,room,calls}=fixture();ui.client.setReady=async()=>{calls.push(['ready',true]);room.seats[0].ready=true;edit(ui);};await launchWaitingRoom(ui);assert.deepEqual(calls,[['ready',true]]);

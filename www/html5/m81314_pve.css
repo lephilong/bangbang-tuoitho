@@ -78,4 +78,8 @@
 .m81314-pve .pve-team-info h3{font-size:16px}
 .m81314-pve .pve-team-info ol{padding-left:24px}
 .m81314-pve .pve-team-info li{margin:6px 0}
+.m81314-pve .pve-team-password-label{display:flex;align-items:center;gap:12px;margin:12px 0 4px;font-size:13px;color:#ffe6a5}
+.m81314-pve .pve-team-password-label input{box-sizing:border-box;width:205px;height:30px;padding:4px 8px;border:1px solid #8bc9e8;border-radius:4px;background:#0b263b;color:#fff;font:14px Arial,sans-serif}
+.m81314-pve .pve-team-password-label input:focus{outline:2px solid #fff29b;outline-offset:2px}
+.m81314-pve .pve-team-info-status{min-height:20px;margin:4px 0 10px;color:#c7e7f8;font-size:12px}
 .m81314-pve .pve-team-info button{display:block;margin-left:auto}

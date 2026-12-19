@@ -1,5 +1,5 @@
 import {teamPveAwards,teamPveLimit} from './m834_original_rules.js';
-import {element, actionButton, assetImage, nativeText} from './m8_ui_helpers.js';
+import {element, actionButton, assetImage, nativeText, textInput} from './m8_ui_helpers.js';
 import {PVE_MAP_IDS, isPveRequestMap, pveNormalMapId, pveHardMapId} from './m81314_protocol.js';
 import {cityUnlocked, cityCleared, cityHardUnlocked, pveRoomDifficulty, pveGrade} from './m81314_state.js';
 import {PANEL_ART} from './m81316_panel_art.js';
@@ -137,10 +137,10 @@ export function pveTooltipPlacement(anchor, measuredWidth = 440, measuredHeight 
 /** Solo chapters with a separate offline hard variant. Server city flags,
  * never local successful-click state, decide whether enter is available. */
 export class M81314Pve {
-  constructor({host, client, assets, catalog, run, onClose = () => {}, onCompanions = null, onNavigate = null, onInteractionLock = () => {}}) {
+  constructor({host, client, assets, catalog, run, onClose = () => {}, onCompanions = null, onNavigate = null, onVip = null, onInteractionLock = () => {}}) {
     this.host = host; this.client = client; this.assets = assets; this.catalog = catalog || {};
     this.run = run || (work => work()); this.onClose = onClose; this.onCompanions = onCompanions;
-    this.onNavigate = onNavigate; this.onInteractionLock = onInteractionLock;
+    this.onNavigate = onNavigate; this.onVip = onVip; this.onInteractionLock = onInteractionLock;
     this.cards = pveCards(this.catalog);
     this.tipTables = pveTipTables(this.catalog); this.tipBindings = [];
     this.tip = null; this.tipAnchor = null; this.tipMode = null; this.tipReveal = null; this.tipPlacement = null;
@@ -590,9 +590,16 @@ export class M81314Pve {
       list.append(element('li',`${row.silver.toLocaleString('vi-VN')} Bạc, ${row.exp} EXP và ${itemName} ×${row.quantity}`));
     }
     panel.append(list,element('p','Chơi hai người ở màn Lính đánh thuê gian ác. Cả đội dùng chung 6 mạng. Thưởng theo lượt vượt ải của từng người.'));
+    const passwordLabel=element('label',null,'pve-team-password-label');
+    passwordLabel.append(element('span','Mật khẩu phòng (tùy chọn)'));
+    const password=textInput('',{type:'password',maxLength:16,placeholder:'1–16 ký tự, không có khoảng trắng'});
+    password.dataset.testid='pve-team-password';password.autocomplete='new-password';password.setAttribute('aria-label','Mật khẩu phòng PvE tổ đội');passwordLabel.append(password);panel.append(passwordLabel);
+    const status=element('p','Phòng để trống mật khẩu sẽ cho phép người chơi được mời vào trực tiếp.','pve-team-info-status');status.setAttribute('role','status');status.setAttribute('aria-live','polite');panel.append(status);
     panel.append(this.button('Tạo phòng PvE tổ đội',()=>{
+      const value=password.value;
+      if(value&&!/^\S{1,16}$/.test(value)){status.textContent='Mật khẩu cần 1–16 ký tự, không có khoảng trắng.';password.focus();return;}
       this.teamInfoOpen=false;
-      return this.run(()=>this.perform('Tạo phòng PvE tổ đội',()=>this.client.createRoom({kind:'team_pve'})));
+      return this.run(()=>this.perform('Tạo phòng PvE tổ đội',()=>this.client.createRoom({kind:'team_pve',password:value})));
     },{testId:'pve-team-create'}));
     panel.append(this.button('Đóng',()=>this.requestClose(),{testId:'pve-detail-close'}));
     shade.append(panel);
