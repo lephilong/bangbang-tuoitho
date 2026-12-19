@@ -72,7 +72,7 @@ export class BattleEffects {
   }
 
   reset() {
-    this.effects = []; this.floats = []; this.feed = []; this.lastFire = new Map();
+    this.effects = []; this.floats = []; this.feed = []; this.lastFire = new Map();this.arenaScatterVolley=new Map();
     this.history = []; this.nextId = 0; this.played = 0; this.completed = 0;
     this.normalClock = new NativeEffectClock();
     this.chargeSkills = new Map(); this.unstableSkills = new Map();
@@ -152,6 +152,10 @@ export class BattleEffects {
       if (isOfflineBossCue(event, state)) continue;
       if (event.kind === 'fire') {
         this.lastFire.set(event.packet.objectId, now);
+        if(state.arenaEvent?.mode==='fireball'&&event.packet.templateId===1040081){
+          if(now-(this.arenaScatterVolley.get(event.packet.objectId)??-Infinity)<500)continue;
+          this.arenaScatterVolley.set(event.packet.objectId,now);
+        }
         const bullet = state.projectiles[String(event.packet.bulletId)] || event.packet;
         const exhibit = bulletExhibit(catalog, bullet, state);
         if (exhibit) {

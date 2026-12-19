@@ -12,6 +12,8 @@ import {arenaRanking,drawArenaProjectile} from '../www/html5/m840_arena_battle.j
 import {postmatchModel} from '../www/html5/m86_postmatch.js';
 import {BattleInput} from '../www/html5/battle_input.js';
 import {selectionMode} from '../www/html5/m6_control_contract.js';
+import {actorLifeBarVisible,actorAppearance} from '../www/html5/tank_appearance.js';
+import {BattleEffects} from '../www/html5/battle_effects.js';
 const read=name=>fs.readFileSync(new URL('../'+name,import.meta.url));
 const extra=JSON.parse(read('www/html5/m840_event_maps_catalog.json'));
 const event={v:1,sceneId:123,mode:'happy',begin:1000,end:241000,drops:[],lava:[],areas:[],loadouts:[]};
@@ -73,4 +75,30 @@ test('browser permits fireball Q through lava seal while other skills remain sea
  assert.equal(BattleInput.prototype.resolveCast.call(input,0,0,{state,self,geometry}).ready,true);
  assert.equal(BattleInput.prototype.resolveCast.call(input,1,0,{state,self,geometry}).ready,false);
  for(const row of Object.values(extra.bindings.skills))assert.ok(selectionMode(row,row.nId),row.nId);
+});
+test('Santa uses source body directions and negative-HP NPC sentinel stays visible',()=>{
+ const s=makeState(),objectId=(5<<26)|91;
+ applyCombatPacket(s,{type:'sceneObjectAdd',sceneId:123,object:{objectId,templateId:2421,x:828,y:828,hp:-1,maxHp:-1,camp:0,buffs:[],mp:0,maxMp:0,shield:0}},0);
+ const actor=s.objects[objectId],catalog=extra.bindings;
+ assert.equal(actor.dead,false);assert.equal(actorLifeBarVisible(catalog,actor),false);
+ assert.equal(actorAppearance(catalog,actor,s).externalId,1158);
+ const body=catalog.appearances[1158].body;assert.equal(body.directionLayout.framesPerDirection,8);assert.equal(body.frames.length,64);
+ assert.deepEqual([body.frames[63].sx,body.frames[63].sy],[1050,1050]);
+});
+test('fireball sprite advances at the source normalTick rather than 80ms',()=>{
+ const image={width:1074,height:303},draws=[];const view={camera:{zoom:1},screenPoint:(x,y)=>({x,y}),prepared:{catalog:{arenaPresentation:extra}},store:{image:()=>image},surface:{draw:(i,p)=>draws.push(p)}};
+ drawArenaProjectile(view,{arenaEvent:{mode:'fireball'}},{templateId:1040061,startX:0,startY:0,destX:528,destY:0,speed:528,startedAt:0},100,'above-actors');
+ assert.equal(draws[0].sx,179*2);
+});
+test('source cast atlas is complete, intact and scatter only plays one cast per volley',()=>{
+ const meta=extra.assets['zh_CN/swf/skills/fxstart_huoqiushu.swf'].derived;
+ assert.equal(meta.frames.length,18);assert.equal(meta.headerFps,24);
+ for(const row of meta.assets){const data=read('www'+row.url);assert.equal(createHash('sha256').update(data).digest('hex'),row.sha256);}
+ let sounds=0,movies=0;
+ const fx=new BattleEffects({catalog:{skills:{1040081:{iBulletEffectId:59401}},exhibits:{59401:{resources:{szFireSound:{},szFireEffectSwf:{}}}}}},()=>sounds++);
+ fx.add=()=>movies++;
+ const events=[1,2,3].map(i=>({id:i,receivedAt:100+i*.2,kind:'fire',casterPosition:{x:10,y:20},packet:{objectId:1,bulletId:i,templateId:1040081,startX:10,startY:20,destX:100,destY:20}}));
+ fx.consume(events,{mapId:34,arenaEvent:{mode:'fireball'},projectiles:{},actors:{},objects:{}},{},100);
+ assert.equal(sounds,1);assert.equal(movies,1);
+ for(const row of Object.values(extra.bindings.mapNPCs))assert.equal(row.raw.nTemplateId,row.nTemplateId);
 });

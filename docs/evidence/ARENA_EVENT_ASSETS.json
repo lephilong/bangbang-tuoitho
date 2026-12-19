@@ -18,6 +18,42 @@
     "sourceUrl": "https://cf4vn.bar/rez/zh_CN/map/4f8ca8541147b8e5bf649dee6f5e7f27.map"
   },
   {
+    "logical": "zh_CN/npc/libao001.png",
+    "sha256": "2f3f13b69ca509ec253d519a85b073d7ffaac596fbcdc57018391ac0fe33ac94",
+    "bytes": 3722,
+    "sourceUrl": "https://raw.githubusercontent.com/VuongGiaKayn98/BangBang_Offline/main/www/rez/zh_CN/npc/1c065ef43b7d958b3ae31e024f576941.png"
+  },
+  {
+    "logical": "zh_CN/npc/libao001_break1.png",
+    "sha256": "a9cdd838168e4f11c1063e4ea5fba4c46d41372ad3e6dd05739d0963aa7b58d2",
+    "bytes": 3341,
+    "sourceUrl": "https://raw.githubusercontent.com/VuongGiaKayn98/BangBang_Offline/main/www/rez/zh_CN/npc/5042d870cbdfe58fc16b0fc4fd74515a.png"
+  },
+  {
+    "logical": "zh_CN/npc/totem_red_break4.png",
+    "sha256": "8d5f3be9fe6cd922315721801f08af98fed4880aa539d5f8f50b9474463ddfff",
+    "bytes": 2763,
+    "sourceUrl": "https://raw.githubusercontent.com/VuongGiaKayn98/BangBang_Offline/main/www/rez/zh_CN/npc/3e148a6b0cd229f7caecbbca63fb54eb.png"
+  },
+  {
+    "logical": "zh_CN/map/stage81.jpg",
+    "sha256": "3e26769d5dc8209e1d98ce1d7aeef51204be267de45abb985dd481be18e04c64",
+    "bytes": 298876,
+    "sourceUrl": "https://cf4vn.bar/rez/zh_CN/map/6216dc4a4ea20c6dc028cb278e07af77.jpg"
+  },
+  {
+    "logical": "zh_CN/map/stage81_small.jpg",
+    "sha256": "e903dddbd3cd7713f3a8b07b13a945d168756111f0481396d435c950e26e039b",
+    "bytes": 12250,
+    "sourceUrl": "https://cf4vn.bar/rez/zh_CN/map/a977c45ed38d584c5d4f267956456565.jpg"
+  },
+  {
+    "logical": "zh_CN/map/data81.map",
+    "sha256": "28908f9238728acd63feb4c95ff9c0c7e09b380e4d80ab53dd7ce46865a45485",
+    "bytes": 32562,
+    "sourceUrl": "https://cf4vn.bar/rez/zh_CN/map/bda130551eed67a88ab181218c08724c.map"
+  },
+  {
     "logical": "zh_CN/icon/scene/5.png",
     "sha256": "c67c628d9c781f393537a187df5199d8220a851865c634bee081aedb4f2a9e44",
     "bytes": 2674,
@@ -52,5 +88,17 @@
     "sha256": "1804bd5f22b1149c8227c89501a54431cb99572f3be0794623d127371156bb41",
     "bytes": 94988,
     "sourceUrl": "https://raw.githubusercontent.com/VuongGiaKayn98/BangBang_Offline/main/www/rez/zh_CN/tank/bullet/bf9a9d779cc1060cd702d0d302f99ff8.png"
+  },
+  {
+    "logical": "zh_CN/swf/skills/fxstart_huoqiushu.swf",
+    "sha256": "a5830ae2eed06fd3b1ee40382d1c61958cf9ace90a9c4f2b3bfbb0b587fd06ba",
+    "bytes": 146897,
+    "sourceUrl": "https://raw.githubusercontent.com/VuongGiaKayn98/BangBang_Offline/main/www/rez/zh_CN/swf/skills/c0ca0a951d5a4bb2832cfee4435dc87e.swf"
+  },
+  {
+    "logical": "zh_CN/tank/body/shengdanlaoren_body.png",
+    "sha256": "bea04350fb0178cafdc44386e442a12619d5171cc985c6405123780ffb7b3ba4",
+    "bytes": 233241,
+    "sourceUrl": "https://cf4vn.bar/rez/zh_CN/tank/body/16dc468a098395cf766bfc30fdd9acef.png"
   }
 ]

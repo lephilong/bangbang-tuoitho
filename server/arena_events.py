@@ -124,12 +124,19 @@ def _queue(hub, mode, stamp):
     return queue
 
 
+def choose_happy_map():
+    pool=catalog()['happy']['mapPool']
+    return random.SystemRandom().choices(pool,weights=[r['weight'] for r in pool],k=1)[0]
+
+
 def _match(db, hub, mode, stamp):
     queue, cfg = _queue(hub, mode, stamp), catalog()[mode]
     if len(queue) < cfg['minimumPlayers']:
         return
     if len(queue) < cfg['maximumPlayers'] and stamp - next(iter(queue.values()))['at'] < cfg['matchWaitSeconds']:
         return
+    selected_map=choose_happy_map() if mode=='happy' else None
+    maximum=selected_map['maximumPlayers'] if selected_map else cfg['maximumPlayers']
     roster = weekly_tanks(db, stamp) if mode == 'fireball' else []
     initial, candidates = {}, []
     for profile in list(queue):
@@ -145,12 +152,13 @@ def _match(db, hub, mode, stamp):
         preferred = peer['tank_id']
         initial[str(profile)] = preferred if preferred in owned else min(owned)
         candidates.append((profile, queue[profile]['generation']))
-        if len(candidates) == cfg['maximumPlayers']:
+        if len(candidates) == maximum:
             break
     if len(candidates) < cfg['minimumPlayers']:
         return
     excluded = {'rules', 'source', 'local', 'windows', 'minimumLevel', 'queueSeconds', 'matchWaitSeconds'}
     terms = json.loads(events._json({k: v for k, v in cfg.items() if k not in excluded}))
+    if selected_map:terms.update(mapId=selected_map['id'],maximumPlayers=maximum)
     context = dict(mode=mode, eventId=window(mode, stamp)['id'], terms=terms,
                    initialTanks=initial, weeklyTanks=roster, week=week_key(stamp))
     config = dict(map_id=terms['mapId'], mode=1, room_type=2, arena_event=context,

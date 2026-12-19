@@ -53,10 +53,13 @@ with tempfile.TemporaryDirectory(prefix='firepower-qa-') as tmp:
      r=dict(donor,tank_id=tank,level=1,uuid=f'qa-{ident}-{tank}',cont_type=0)
      db.execute('INSERT INTO garage VALUES(?,?,?,?,?)',(ident,100+tank,r['uuid'],tank,json.dumps(r)))
   output={};fixtures={}
-  def play(mode,count,at):
+  def play(mode,count,at,map_id=80):
    global fixed
+   tag='happy81' if mode=='happy' and map_id==81 else mode
    fixed=at;game_clock.return_value=at
-   for ident in profiles[:count]:events.action(ident,dict(action='join',mode=mode,operationId=f'qa-{mode}-join-{ident}'),hub=hub)
+   if mode=='happy':events.choose_happy_map=lambda:dict(id=map_id,weight=50,maximumPlayers=6 if map_id==81 else 8)
+   for ident in profiles[:count]:events.action(ident,dict(action='join',mode=mode,operationId=f'qa-{mode}-{map_id}-join-{ident}'),hub=hub)
+   fixed+=8;game_clock.return_value=fixed;events.advance(hub)
    room=hub.room_for(profiles[0]);assert room and room['phase']=='selecting',(mode,room)
    for ident in profiles[:count]:
     state=states[ident];member=next(m for m in room['members'] if m['profile_id']==ident)
@@ -81,8 +84,18 @@ with tempfile.TemporaryDirectory(prefix='firepower-qa-') as tmp:
     if mode=='happy':
      assert len({a.camp for a in humans})==count
      assert len({a.spawn for a in humans})==count,[(a.id,a.spawn) for a in humans]
-     npcs=[a for a in arena.actors.values() if a.info.get('happy_npc')];assert npcs
-     match.clock_ms=start+16000;arena.tick(match.clock_ms)
+     if map_id==81:
+      values={34:402,43:401,52:400}
+      for second in (11,31,34,41,43,51,52,101,102,161,163):
+       match.clock_ms=start+second*1000;arena.tick(match.clock_ms)
+       living=[a for a in arena.actors.values() if a.info.get('happy_santa') and a.alive]
+       if second>=31:
+        assert len(living)==1
+        assert living[0].hp==-1 and living[0].damage_immune('true',match.clock_ms)
+       if second in values:assert any(d['template']==values[second] for d in arena.pk['arena_event']['drops'].values()),(second,arena.pk['arena_event']['drops'])
+      assert len([a for a in arena.actors.values() if a.info.get('happy_santa')])==5
+     else:
+      match.clock_ms=start+16000;arena.tick(match.clock_ms)
      npcs=[a for a in arena.actors.values() if a.info.get('happy_npc')];assert len(npcs)>=5
      assert any(a.motion or a.route_queue for a in npcs),'Source neutral patrol did not run'
      a,b=humans[:2]
@@ -98,7 +111,7 @@ with tempfile.TemporaryDirectory(prefix='firepower-qa-') as tmp:
      e['points']={i:10 for i in e['points']}
      assert rules.score_order(arena)==sorted(e['points'],key=lambda i:arena.actors[i].info['acct_id'])
      match.clock_ms+=5100;arena.tick(match.clock_ms);assert b.alive
-     output[mode]=dict(humans=count,individualCamps=True,uniqueSourceSpawns=True,nativeNPCs=len(npcs),patrol=True,cardsAndBounty=True,nativeScore1573=True,respawn5s=True)
+     output[tag]=dict(humans=count,individualCamps=True,uniqueSourceSpawns=True,nativeNPCs=len(npcs),patrol=True,cardsAndBounty=True,nativeScore1573=True,respawn5s=True)
     else:
      from combat_data import tank_stats
      for a in humans:
@@ -143,47 +156,63 @@ with tempfile.TemporaryDirectory(prefix='firepower-qa-') as tmp:
      assert owned_q and all(struct.unpack_from('<I',body)[0]==1040101 for body in owned_q)
      # A tank's later cooldown packet also cannot overwrite its active prop.
      assert struct.unpack_from('<I',for_viewer([a._cooldown(0)],a)[0][1])[0]==1040101
-     output[mode]=dict(humans=count,weeklyOwnedRoster=True,hp3=True,fireball5Percent=True,knockback=True,lava15Percent=True,qAllowedInLava=True,all10Props=True,sixSpace=True,respawnAndFormBinding=True)
+     output[tag]=dict(humans=count,weeklyOwnedRoster=True,hp3=True,fireball5Percent=True,knockback=True,lava15Percent=True,qAllowedInLava=True,all10Props=True,sixSpace=True,respawnAndFormBinding=True)
+    if map_id==81:
+     carrier=next(a for a in arena.actors.values() if a.info.get('happy_santa') and a.alive)
+     seen_move=False
+     for offset in range(50,1050,50):
+      match.clock_ms+=50
+      for mid,body in arena.tick(match.clock_ms):
+       if mid==1564 and any(struct.unpack_from('<I',body,2+i*12)[0]==carrier.id for i in range(struct.unpack_from('<H',body)[0])):seen_move=True
+     assert seen_move or carrier.position_at(match.clock_ms)!=carrier.spawn,dict(position=carrier.position_at(match.clock_ms),spawn=carrier.spawn,routePoint=carrier.route_point,routeQueue=carrier.route_queue[:2],brain=arena.bot_brains.get(carrier.id),speed=carrier._speed(match.clock_ms))
+     from battle_persistence import resume_packets
+     fixture_resume=resume_packets(arena,arena.actors[match.objects[profiles[0]]])
     # Exact graph reconstruction incl. dynamic NPC classes and new state.
     snapshot=dump_arena(arena);restored=restore_arena(match.state,snapshot,clock=match.clock)
     assert set(restored.actors)==set(arena.actors)
     assert restored.pk['arena_event']['mode']==mode
     if mode=='happy':assert rules.scores_packet(restored)==rules.scores_packet(arena)
-    output[mode]['checkpoint']=True
+    if map_id==81:
+     assert len([a for a in restored.actors.values() if a.info.get('happy_santa') and a.alive])==1
+     assert sum(a.info.get('retired',False) for a in restored.actors.values())==4
+    output[tag]['checkpoint']=True
     import base64
     viewer=arena.actors[match.objects[profiles[0]]]
-    fixture_packets=rules.entry_packets(match.states[profiles[0]],arena,viewer)
-    fixtures[mode]=dict(scene=dict(sceneId=arena.scene_id,mapId=arena.geometry.id,roomType=2,arenaMode=mode,
+    fixture_packets=rules.entry_packets(match.states[profiles[0]],arena,viewer)+(fixture_resume if map_id==81 else [])
+    fixtures[tag]=dict(scene=dict(sceneId=arena.scene_id,mapId=arena.geometry.id,roomType=2,arenaMode=mode,
        characters=[dict(accountId=a.info['acct_id'],name=a.info['name'],camp=a.camp,tankId=a.info['tank_id'],tankLevel=a.info['tank_level'],externalId=a.info['tank_ext']) for a in humans]),
        accountId=viewer.info['acct_id'],serverTimeMs=match.clock_ms,packets=[dict(msgId=mid,payload=base64.b64encode(body).decode()) for mid,body in fixture_packets],
        room=dict(roomId=room['room_id'],mapId=arena.geometry.id,roomType=2,name=room['config']['name']))
-    match.clock_ms=start+61000
+    match.clock_ms=max(match.clock_ms+1000,start+(181000 if map_id==81 else 61000))
     if mode=='fireball':arena.pk['scores']={1:25,2:0}
     pk_rules.finish(arena,match.clock_ms);service._persist(match);service._persist(match)
    hub.close_room(room['room_id'])
    return match
   happy=play('happy',8,fixed)
-  # Reset native state for new queue; never reuse the previous encounter state.
+  for ident in profiles:
+   for key in ('battle','room','tank_selection','multiplayer_room_id','started_room','last_result_close'):states[ident].pop(key,None)
+   hub.update_peer(ident,generations[ident],private=dict(state=states[ident]))
+  santa=play('happy',6,int(datetime.fromisoformat('2026-12-19T13:00:00+07:00').timestamp()),81)
   for ident in profiles:
    for key in ('battle','room','tank_selection','multiplayer_room_id','started_room','last_result_close'):states[ident].pop(key,None)
    hub.update_peer(ident,generations[ident],private=dict(state=states[ident]))
   fireball=play('fireball',10,int(datetime.fromisoformat('2026-12-21T12:00:00+07:00').timestamp()))
   with storage.connection(write=True) as db:
-   assert db.execute('SELECT count(*) FROM bb_arena_awards').fetchone()[0]==18
-   events.maintain(db,fixed+62);assert db.execute('SELECT count(*) FROM bb_arena_awards WHERE mail_id IS NOT NULL').fetchone()[0]==18
+   assert db.execute('SELECT count(*) FROM bb_arena_awards').fetchone()[0]==24
+   events.maintain(db,fixed+62);events.maintain(db,fixed+63);assert db.execute('SELECT count(*) FROM bb_arena_awards WHERE mail_id IS NOT NULL').fetchone()[0]==24
    db.commit()
    for ident in profiles:
     mails=list(db.execute('SELECT mail_id,mode FROM bb_arena_awards WHERE profile_id=?',(ident,)))
     state=json.loads(db.execute('SELECT state FROM worlds WHERE profile_id=?',(ident,)).fetchone()[0]);state.update(battle=None,room=None,tank_selection=None);state.pop('multiplayer_room_id',None)
     for mail in mails:
-     raw=json.dumps(dict(v=1,action='claim',request_id='arena-claim-'+mail['mode']+'-'+str(ident),mail_id=mail['mail_id'])).encode();body=struct.pack('<H',len(raw))+raw
+     raw=json.dumps(dict(v=1,action='claim',request_id='arena-claim-'+str(mail['mail_id']),mail_id=mail['mail_id'])).encode();body=struct.pack('<H',len(raw))+raw
      with storage.for_profile(ident):
       _,error=offline_mail.apply(state,body,db);assert error is None,error
       _,error=offline_mail.apply(state,body,db);assert error is None,error
     with storage.for_profile(ident):
      bag=inventory.load(db);assert game.events._count(bag,3000052)>=20
-     progress=character_progress.snapshot(db,state);assert progress['exp']==(186 if ident in profiles[:8] else 0),progress
-  output.update(isolatedDatabase=True,originalDatabaseModified=False,eighteenMailsClaimed=True,idempotent=True)
+     progress=character_progress.snapshot(db,state);assert progress['exp']==(363 if ident in profiles[:6] else 186 if ident in profiles[:8] else 0),progress
+  output.update(isolatedDatabase=True,originalDatabaseModified=False,twentyFourMailsClaimed=True,idempotent=True)
   if args.output:
    args.output.write_text(json.dumps(output,indent=2),encoding='utf-8')
    args.output.with_suffix('.fixtures.json').write_text(json.dumps(fixtures),encoding='utf-8')

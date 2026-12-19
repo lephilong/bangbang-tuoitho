@@ -571,9 +571,9 @@ export class M6Assets extends BattleAssets {
     const generation=this.sceneGeneration;
     const catalog = await this.loadCatalog();
     if(generation!==this.sceneGeneration)throw new DOMException('Scene closed','AbortError');
-    if(Number(scene.mapId)===80||scene.arenaMode==='fireball'){
+    if([80,81].includes(Number(scene.mapId))||scene.arenaMode==='fireball'){
       await loadArenaAssets(catalog,hydrateM6Catalog);
-      if(scene.arenaMode==='fireball')await this.loadLogicalResources(Object.values(catalog.arenaPresentation.fireballSprites).map(r=>r.asset.logical));
+      if(scene.arenaMode==='fireball')await this.loadLogicalResources([...Object.values(catalog.arenaPresentation.fireballSprites).map(r=>r.asset.logical),...(catalog.dependencyManifests.runtime.skill['1040061']?.logicalResources||[])]);
     }
     const selected = sceneDependencies(catalog, scene, accountId);
     if (!selected.supported) return {...selected, catalog};

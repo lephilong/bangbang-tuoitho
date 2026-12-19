@@ -1,0 +1,192 @@
+{
+  "build": "bb-arena-20261219o",
+  "checkedAt": "2026-12-19T07:49:04.825469+00:00",
+  "sourceParityComplete": false,
+  "python": {
+    "run": 219,
+    "skipped": 1,
+    "failures": 0
+  },
+  "javascript": {
+    "passed": 280,
+    "failures": 0
+  },
+  "service": {
+    "happy": {
+      "humans": 8,
+      "individualCamps": true,
+      "uniqueSourceSpawns": true,
+      "nativeNPCs": 7,
+      "patrol": true,
+      "cardsAndBounty": true,
+      "nativeScore1573": true,
+      "respawn5s": true,
+      "checkpoint": true
+    },
+    "happy81": {
+      "humans": 6,
+      "individualCamps": true,
+      "uniqueSourceSpawns": true,
+      "nativeNPCs": 9,
+      "patrol": true,
+      "cardsAndBounty": true,
+      "nativeScore1573": true,
+      "respawn5s": true,
+      "checkpoint": true
+    },
+    "fireball": {
+      "humans": 10,
+      "weeklyOwnedRoster": true,
+      "hp3": true,
+      "fireball5Percent": true,
+      "knockback": true,
+      "lava15Percent": true,
+      "qAllowedInLava": true,
+      "all10Props": true,
+      "sixSpace": true,
+      "respawnAndFormBinding": true,
+      "checkpoint": true
+    },
+    "isolatedDatabase": true,
+    "originalDatabaseModified": false,
+    "twentyFourMailsClaimed": true,
+    "idempotent": true
+  },
+  "browser": {
+    "staging": true,
+    "availableEvents": 23,
+    "lockedEvents": 0,
+    "panels": [
+      {
+        "event": 3,
+        "mode": "happy",
+        "active": false,
+        "sourceAndPolicyVisible": true
+      },
+      {
+        "event": 5,
+        "mode": "happy",
+        "active": false,
+        "sourceAndPolicyVisible": true
+      },
+      {
+        "event": 403,
+        "mode": "fireball",
+        "active": false,
+        "sourceAndPolicyVisible": true
+      },
+      {
+        "event": 404,
+        "mode": "fireball",
+        "active": false,
+        "sourceAndPolicyVisible": true
+      }
+    ],
+    "pageErrors": []
+  },
+  "renderer": [
+    {
+      "mode": "happy",
+      "supported": true,
+      "mapId": 80,
+      "renderedFrames": 17,
+      "error": null,
+      "objects": 175,
+      "loadMs": 16408,
+      "integrityFailures": 0,
+      "missing": []
+    },
+    {
+      "mode": "happy",
+      "supported": true,
+      "mapId": 81,
+      "renderedFrames": 23,
+      "error": null,
+      "objects": 125,
+      "loadMs": 4011,
+      "integrityFailures": 0,
+      "missing": []
+    },
+    {
+      "mode": "fireball",
+      "supported": true,
+      "mapId": 34,
+      "renderedFrames": 30,
+      "error": null,
+      "objects": 91,
+      "loadMs": 5622,
+      "integrityFailures": 0,
+      "missing": [],
+      "sourceCast": {
+        "id": 1,
+        "logical": "zh_CN/swf/skills/fxstart_huoqiushu.swf",
+        "exhibitId": null,
+        "kind": "fire",
+        "skillId": null,
+        "casterId": 1,
+        "targetId": null,
+        "x": 522,
+        "y": 900,
+        "startedAt": 7034.300000000745,
+        "frameCount": 18,
+        "lastFrame": 7,
+        "loop": false,
+        "nativeTimeline": true,
+        "playbackStartedAt": 7039.5,
+        "normalTicks": 7,
+        "expectedDurationMs": 708.3333333333333,
+        "firstDrawAt": 7039.5,
+        "framesDrawn": 30
+      }
+    }
+  ],
+  "santaVisual": [
+    {
+      "mode": "happy",
+      "supported": true,
+      "mapId": 81,
+      "renderedFrames": 29,
+      "error": null,
+      "objects": 125,
+      "loadMs": 10858,
+      "integrityFailures": 0,
+      "missing": [],
+      "santaDraws": [
+        {
+          "logical": "zh_CN/tank/body/shengdanlaoren_body.png",
+          "drawn": true,
+          "frames": [
+            {
+              "index": 54,
+              "drawn": true
+            }
+          ],
+          "timeline": {
+            "frame": 6,
+            "state": "idle",
+            "counter": 0,
+            "totalFrames": 8,
+            "lastTick": 431,
+            "commandKey": "2:1:end"
+          }
+        }
+      ]
+    }
+  ],
+  "publicAtStart": {
+    "httpStatus": 200,
+    "build": "bb-source-extras-20261219i",
+    "loginVisible": true,
+    "nativeConnections": 2,
+    "newReleaseLive": false
+  },
+  "unverified": [
+    "Map130 original data/geometry/art not recovered",
+    "Original Santa wave conditions and suicide01_ai decision behavior",
+    "Santa throw angles/positions and gift throw movie",
+    "Large/strong ball artwork, butterfly1233, NPC2406 appearance",
+    "Some fireball knockback/Space coefficients and private server rewards/drop odds",
+    "Frame-by-frame comparison with original Flash runtime"
+  ],
+  "santaMotionNativePacketsVerified": true
+}

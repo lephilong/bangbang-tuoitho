@@ -7,6 +7,7 @@ from combat_data import table_row
 from combat_math import D
 from combat_protocol import scene
 from robo_actions import RoboActions
+from battle_runtime import DIRECTIONS
 
 STATE_PACKET = 60010  # HTML5 arena-events-v1 presentation extension, never input.
 
@@ -21,6 +22,48 @@ def is_happy(arena):
 
 def is_fireball(arena):
     return bool(context(arena) and context(arena)['mode'] == 'fireball')
+
+
+class HappySanta(RoboActions):
+    """Invulnerable source Santa carrier; wave sequencing is published policy."""
+    def __init__(self,arena,ident,info,camp,spawn):
+        super().__init__(arena,ident,info,camp,spawn)
+        row=table_row('AINpcTemplate_table.xml',nTemplateId=info['npc_template'])
+        arms=table_row('AINpcArmsTemplate_table.xml',nTemplateId=int(row['nArmsId']))
+        if arms['szAIScript']!='suicide01_ai' or D(arms['fHpCoef'])!=-1:raise ValueError('Unreviewed Santa carrier')
+        skill=table_row('SkillTemplate_table.xml',nId=int(arms['nSkillId']))
+        effect=table_row('EffectTemplate_table.xml',nId=int(skill['fEffect']))
+        item=int(effect['fEffectVal'])
+        if int(effect['iEffect'])!=52 or item not in (400,401,402):raise ValueError('Unreviewed Santa gift effect')
+        self.stats.update(iHp='-1',iMp='0',iSpeed=arms['iSpeed'],iFireInterv=arms['iFireInterv'])
+        self.hp=self.max_hp=D(-1);self.last_speed=int(arms['iSpeed'])
+        self.info.update(happy_npc=True,happy_santa=True,mascot=True,name=row['szName'],hp=-1,max_hp=-1,
+            gift_template=item,gift_interval_ms=int(arms['iFireInterv']),retired=False)
+        self.next_tick_at=arena.clock()+self.info['gift_interval_ms']
+
+    @property
+    def alive(self):return not self.info.get('retired',False)
+    def is_untargetable(self):return True
+    def damage_immune(self,school,now):return True
+    def commit_hp(self,hp,now,*,critical=False):return []
+
+    def patrol(self,now):
+        if self.motion and self.motion[3]>now:return []
+        self.position=self.position_at(now);self.motion=None
+        from bot_ai import decide_robo
+        brain={};decide_robo(self.arena,self,brain,[],now)
+        dest=brain.get('goal',self.position)
+        distance=math.dist(self.position,dest)
+        if distance<1:return []
+        # Source Santa starts inside map81's movement-only central block.
+        # This carrier follows only its authored route, separately from the
+        # tank walking navigator. Player and ordinary-NPC collisions persist.
+        step=tuple(round(a+(b-a)*min(1,24/distance)) for a,b in zip(self.position,dest))
+        dx,dy=(b-a for a,b in zip(self.position,step))
+        direction=DIRECTIONS.index(((dx>0)-(dx<0),(dy>0)-(dy<0)))
+        speed=int(self.stats['iSpeed'])
+        self.motion=(self.position,step,now,now+max(1,round(math.dist(self.position,step)*1000/speed)));self.motion_kind=0
+        return [scene(moves=(struct.pack('<IhhhBB',self.id,*self.position,speed,direction,0),))]
 
 
 class HappyNpc(RoboActions):
@@ -47,7 +90,7 @@ class HappyNpc(RoboActions):
 def construct(arena, classes):
     config = context(arena)
     terms, mode = config['terms'], config['mode']
-    if mode == 'happy' and arena.geometry.id != 80 or mode == 'fireball' and arena.geometry.id != terms['mapId']:
+    if mode == 'happy' and arena.geometry.id not in (80,81) or arena.geometry.id != terms['mapId']:
         raise ValueError('Event arena and geometry disagree')
     members = arena.state.get('multiplayer_players', [])
     if not terms['minimumPlayers'] <= len(members) <= terms['maximumPlayers']:
@@ -81,17 +124,18 @@ def construct(arena, classes):
     from map_objects import install
     install(arena)
     if mode == 'happy':
-        # Source map80 has several scripts for the same creation point. This
-        # trial explicitly uses its earliest source entry, not guessed waves.
         first = {}
+        santa=[]
         for row in arena.geometry.data['happy_paths']['creates']:
+            if row['npcs'] and row['npcs'][0] in (2421,2422,2424):
+                santa.append(row);continue
             # 2406 points to appearance51 with no body/cannon in the available
             # source. Do not create an invisible damageable NPC as a substitute.
-            if not row['npcs'] or row['npcs'][0] not in (2404,2405,2407,2408,2409):
+            if not row['npcs'] or row['npcs'][0] not in (2404,2405,2407,2408,2409,2417):
                 continue
             if row['point'] not in first or row['beginSeconds'] < first[row['point']]['beginSeconds']:
                 first[row['point']] = row
-        arena.pk['arena_event']['spawners'] = [dict(definition=r, spawn_due_at=arena.pk['begin']+r['beginSeconds']*1000, spawned=False) for r in first.values()]
+        arena.pk['arena_event']['spawners'] = [dict(definition=r, spawn_due_at=arena.pk['begin']+r['beginSeconds']*1000, spawned=False) for r in sorted([*first.values(),*santa],key=lambda r:r['beginSeconds'])]
         from bot_ai import Navigation
         arena.navigation = Navigation(arena.geometry)
         arena.bot_attacks = True  # Only non-attacking neutral patrols; no human-slot bots.
@@ -216,9 +260,23 @@ def tick(arena,now):
             logic=next(r['edges'] for r in paths['logics'] if r['id']==definition['logic'])
             info=dict(npc_template=definition['npcs'][0],template=definition['npcs'][0],point=definition['point'],logic=logic,paths=paths['paths'])
             ident=arena.new_id(5)
-            actor=HappyNpc(arena,ident,info,0,(definition['x'],definition['y']))
+            if definition['npcs'][0] in (2421,2422,2424):
+                for old in arena.actors.values():
+                    if old.info.get('happy_santa') and old.alive:
+                        old.info['retired']=True;old.motion=None
+                        packets.append(scene(removed=(struct.pack('<I',old.id),)))
+                actor=HappySanta(arena,ident,info,0,(definition['x'],definition['y']))
+                actor.next_tick_at=now+actor.info['gift_interval_ms']
+            else:actor=HappyNpc(arena,ident,info,0,(definition['x'],definition['y']))
             arena.actors[ident]=actor;spawn['spawned']=True
             packets.append(actor.snapshot(now))
+        for actor in arena.actors.values():
+            if actor.info.get('happy_santa') and actor.alive:
+                packets+=actor.patrol(now)
+            if actor.info.get('happy_santa') and actor.alive and now>=actor.next_tick_at:
+                actor.next_tick_at=now+actor.info['gift_interval_ms']
+                template=actor.info['gift_template']
+                add_drop(arena,actor.position_at(now),template=template,value={400:5,401:10,402:20}[template],now=now)
     else:
         import fireball_rules
         packets += fireball_rules.tick(arena,now)

@@ -186,6 +186,9 @@ def restore_arena(state, text, clock=None):
     arena.bot_brains=rebase(data.get('bot_brains',{}))
     arena.bot_attacks=data.get('bot_attacks',bool(arena.bot_brains))
     for ident,fields in data['actors'].items():
+        if ident not in arena.actors and fields['info'].get('happy_santa'):
+            from arena_mode_rules import HappySanta
+            arena.actors[ident]=HappySanta(arena,ident,dict(fields['info']),fields['camp'],fields['spawn'])
         if ident not in arena.actors and fields['info'].get('happy_npc'):
             from arena_mode_rules import HappyNpc
             arena.actors[ident]=HappyNpc(arena,ident,dict(fields['info']),fields['camp'],fields['spawn'])

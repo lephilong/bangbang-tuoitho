@@ -1,5 +1,8 @@
 # Giải đấu vui vẻ và Bóng lửa — bb-arena-20261219n
 
+Tài liệu này ghi nhận bản n. Bản mới hơn có map81/Santa và hiệu ứng niệm
+Bóng lửa: xem [ARENA_EVENTS_O.md](ARENA_EVENTS_O.md).
+
 Bốn phiên Activity 3, 5, 403, 404 có hàng chờ và trận chơi thật. Đây là
 bản triển khai theo source client hiện có, kết hợp cấu hình thử nghiệm máy chủ;
 không tuyên bố đã khôi phục toàn bộ luật thương mại gốc.

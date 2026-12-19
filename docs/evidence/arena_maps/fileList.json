@@ -70,5 +70,7 @@
   "zh_CN/npc/totem_red_break4.png": "zh_CN/npc/3e148a6b0cd229f7caecbbca63fb54eb.png",
   "zh_CN/tank/bullet/chaodahuoqiu.png": "zh_CN/tank/bullet/6509ea750cc125790918a53b37086399.png",
   "zh_CN/tank/bullet/chaonenghuoqiu.png": "zh_CN/tank/bullet/0f74e79ca40d14441933bf2faa545842.png",
-  "zh_CN/tank/bullet/putonghuoqiu.png": "zh_CN/tank/bullet/bf9a9d779cc1060cd702d0d302f99ff8.png"
+  "zh_CN/tank/bullet/putonghuoqiu.png": "zh_CN/tank/bullet/bf9a9d779cc1060cd702d0d302f99ff8.png",
+  "zh_CN/tank/body/shengdanlaoren_body.png": "zh_CN/tank/body/16dc468a098395cf766bfc30fdd9acef.png",
+  "zh_CN/swf/skills/fxstart_huoqiushu.swf": "zh_CN/swf/skills/c0ca0a951d5a4bb2832cfee4435dc87e.swf"
 }

@@ -16,6 +16,19 @@ ROSTER = (10000087, 10000002, 10000106, 10000080, 10000101,
 
 
 class BattleBudget(unittest.TestCase):
+    def test_happy_authored_adjacent_waypoint_survives_empty_navigation_path(self):
+        class Walker:
+            id=2;camp=0;motion=None
+            info={'tank_id':10000019,'robo':True,'happy_npc':True}
+            def blocked(self,action,now):return False
+            def position_at(self,now):return (12,12)
+            def _speed(self,now):return 100
+        actor=Walker()
+        arena=SimpleNamespace(geometry=SimpleNamespace(id=81,walk_end=lambda start,end,water:end),navigation=SimpleNamespace(),_walk_cache=(100,(),{}))
+        brain={'path':[],'repath_at':500}
+        self.assertTrue(walk(arena,actor,brain,(12,36),100))
+        self.assertEqual(actor.motion,((12,12),(12,36),100,340))
+
     def test_moving_bot_does_not_recompute_speed_or_start_a_second_grid_step(self):
         class Moving:
             motion = ((0, 0), (24, 0), 0, 120)

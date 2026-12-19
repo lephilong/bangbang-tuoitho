@@ -1,0 +1,398 @@
+{
+  "sourceSha256": "a5830ae2eed06fd3b1ee40382d1c61958cf9ace90a9c4f2b3bfbb0b587fd06ba",
+  "sourceLogical": "zh_CN/swf/skills/fxstart_huoqiushu.swf",
+  "mode": "root-timeline",
+  "rootFrameCount": 18,
+  "sourceFrameCount": 18,
+  "headerFps": 24.0,
+  "viewport": [
+    -214,
+    -206,
+    218,
+    165
+  ],
+  "nativeBounds": [
+    -194.0,
+    -186.0,
+    198.0,
+    145.0
+  ],
+  "pivot": {
+    "x": 0,
+    "y": 0
+  },
+  "asset": {
+    "url": "/html5/assets_m840/cast_a5830ae2eed06fd3b1ee.png",
+    "width": 2048,
+    "height": 528,
+    "bytes": 408162,
+    "sha256": "c1b70827351d96218b34dbdee4c826027d8031ec8e43b16625dc3613a10611c3",
+    "category": "derived-swf-atlas"
+  },
+  "assets": [
+    {
+      "url": "/html5/assets_m840/cast_a5830ae2eed06fd3b1ee.png",
+      "width": 2048,
+      "height": 528,
+      "bytes": 408162,
+      "sha256": "c1b70827351d96218b34dbdee4c826027d8031ec8e43b16625dc3613a10611c3",
+      "category": "derived-swf-atlas"
+    }
+  ],
+  "frames": [
+    {
+      "sx": 1,
+      "sy": 1,
+      "w": 194,
+      "h": 187,
+      "offsetX": -95,
+      "offsetY": -95,
+      "sourceFrame": 1,
+      "empty": false,
+      "url": "/html5/assets_m840/cast_a5830ae2eed06fd3b1ee.png",
+      "asset": {
+        "url": "/html5/assets_m840/cast_a5830ae2eed06fd3b1ee.png",
+        "width": 2048,
+        "height": 528,
+        "bytes": 408162,
+        "sha256": "c1b70827351d96218b34dbdee4c826027d8031ec8e43b16625dc3613a10611c3",
+        "category": "derived-swf-atlas"
+      }
+    },
+    {
+      "sx": 196,
+      "sy": 1,
+      "w": 194,
+      "h": 187,
+      "offsetX": -95,
+      "offsetY": -95,
+      "sourceFrame": 2,
+      "empty": false,
+      "url": "/html5/assets_m840/cast_a5830ae2eed06fd3b1ee.png",
+      "asset": {
+        "url": "/html5/assets_m840/cast_a5830ae2eed06fd3b1ee.png",
+        "width": 2048,
+        "height": 528,
+        "bytes": 408162,
+        "sha256": "c1b70827351d96218b34dbdee4c826027d8031ec8e43b16625dc3613a10611c3",
+        "category": "derived-swf-atlas"
+      }
+    },
+    {
+      "sx": 391,
+      "sy": 1,
+      "w": 198,
+      "h": 230,
+      "offsetX": -97,
+      "offsetY": -106,
+      "sourceFrame": 3,
+      "empty": false,
+      "url": "/html5/assets_m840/cast_a5830ae2eed06fd3b1ee.png",
+      "asset": {
+        "url": "/html5/assets_m840/cast_a5830ae2eed06fd3b1ee.png",
+        "width": 2048,
+        "height": 528,
+        "bytes": 408162,
+        "sha256": "c1b70827351d96218b34dbdee4c826027d8031ec8e43b16625dc3613a10611c3",
+        "category": "derived-swf-atlas"
+      }
+    },
+    {
+      "sx": 590,
+      "sy": 1,
+      "w": 198,
+      "h": 230,
+      "offsetX": -97,
+      "offsetY": -106,
+      "sourceFrame": 4,
+      "empty": false,
+      "url": "/html5/assets_m840/cast_a5830ae2eed06fd3b1ee.png",
+      "asset": {
+        "url": "/html5/assets_m840/cast_a5830ae2eed06fd3b1ee.png",
+        "width": 2048,
+        "height": 528,
+        "bytes": 408162,
+        "sha256": "c1b70827351d96218b34dbdee4c826027d8031ec8e43b16625dc3613a10611c3",
+        "category": "derived-swf-atlas"
+      }
+    },
+    {
+      "sx": 789,
+      "sy": 1,
+      "w": 392,
+      "h": 322,
+      "offsetX": -194,
+      "offsetY": -186,
+      "sourceFrame": 5,
+      "empty": false,
+      "url": "/html5/assets_m840/cast_a5830ae2eed06fd3b1ee.png",
+      "asset": {
+        "url": "/html5/assets_m840/cast_a5830ae2eed06fd3b1ee.png",
+        "width": 2048,
+        "height": 528,
+        "bytes": 408162,
+        "sha256": "c1b70827351d96218b34dbdee4c826027d8031ec8e43b16625dc3613a10611c3",
+        "category": "derived-swf-atlas"
+      }
+    },
+    {
+      "sx": 1182,
+      "sy": 1,
+      "w": 392,
+      "h": 322,
+      "offsetX": -194,
+      "offsetY": -186,
+      "sourceFrame": 6,
+      "empty": false,
+      "url": "/html5/assets_m840/cast_a5830ae2eed06fd3b1ee.png",
+      "asset": {
+        "url": "/html5/assets_m840/cast_a5830ae2eed06fd3b1ee.png",
+        "width": 2048,
+        "height": 528,
+        "bytes": 408162,
+        "sha256": "c1b70827351d96218b34dbdee4c826027d8031ec8e43b16625dc3613a10611c3",
+        "category": "derived-swf-atlas"
+      }
+    },
+    {
+      "sx": 1575,
+      "sy": 1,
+      "w": 193,
+      "h": 221,
+      "offsetX": -97,
+      "offsetY": -76,
+      "sourceFrame": 7,
+      "empty": false,
+      "url": "/html5/assets_m840/cast_a5830ae2eed06fd3b1ee.png",
+      "asset": {
+        "url": "/html5/assets_m840/cast_a5830ae2eed06fd3b1ee.png",
+        "width": 2048,
+        "height": 528,
+        "bytes": 408162,
+        "sha256": "c1b70827351d96218b34dbdee4c826027d8031ec8e43b16625dc3613a10611c3",
+        "category": "derived-swf-atlas"
+      }
+    },
+    {
+      "sx": 1769,
+      "sy": 1,
+      "w": 193,
+      "h": 221,
+      "offsetX": -97,
+      "offsetY": -76,
+      "sourceFrame": 8,
+      "empty": false,
+      "url": "/html5/assets_m840/cast_a5830ae2eed06fd3b1ee.png",
+      "asset": {
+        "url": "/html5/assets_m840/cast_a5830ae2eed06fd3b1ee.png",
+        "width": 2048,
+        "height": 528,
+        "bytes": 408162,
+        "sha256": "c1b70827351d96218b34dbdee4c826027d8031ec8e43b16625dc3613a10611c3",
+        "category": "derived-swf-atlas"
+      }
+    },
+    {
+      "sx": 1,
+      "sy": 324,
+      "w": 187,
+      "h": 203,
+      "offsetX": -89,
+      "offsetY": -62,
+      "sourceFrame": 9,
+      "empty": false,
+      "url": "/html5/assets_m840/cast_a5830ae2eed06fd3b1ee.png",
+      "asset": {
+        "url": "/html5/assets_m840/cast_a5830ae2eed06fd3b1ee.png",
+        "width": 2048,
+        "height": 528,
+        "bytes": 408162,
+        "sha256": "c1b70827351d96218b34dbdee4c826027d8031ec8e43b16625dc3613a10611c3",
+        "category": "derived-swf-atlas"
+      }
+    },
+    {
+      "sx": 189,
+      "sy": 324,
+      "w": 187,
+      "h": 203,
+      "offsetX": -89,
+      "offsetY": -62,
+      "sourceFrame": 10,
+      "empty": false,
+      "url": "/html5/assets_m840/cast_a5830ae2eed06fd3b1ee.png",
+      "asset": {
+        "url": "/html5/assets_m840/cast_a5830ae2eed06fd3b1ee.png",
+        "width": 2048,
+        "height": 528,
+        "bytes": 408162,
+        "sha256": "c1b70827351d96218b34dbdee4c826027d8031ec8e43b16625dc3613a10611c3",
+        "category": "derived-swf-atlas"
+      }
+    },
+    {
+      "sx": 377,
+      "sy": 324,
+      "w": 196,
+      "h": 143,
+      "offsetX": -96,
+      "offsetY": -43,
+      "sourceFrame": 11,
+      "empty": false,
+      "url": "/html5/assets_m840/cast_a5830ae2eed06fd3b1ee.png",
+      "asset": {
+        "url": "/html5/assets_m840/cast_a5830ae2eed06fd3b1ee.png",
+        "width": 2048,
+        "height": 528,
+        "bytes": 408162,
+        "sha256": "c1b70827351d96218b34dbdee4c826027d8031ec8e43b16625dc3613a10611c3",
+        "category": "derived-swf-atlas"
+      }
+    },
+    {
+      "sx": 574,
+      "sy": 324,
+      "w": 196,
+      "h": 143,
+      "offsetX": -96,
+      "offsetY": -43,
+      "sourceFrame": 12,
+      "empty": false,
+      "url": "/html5/assets_m840/cast_a5830ae2eed06fd3b1ee.png",
+      "asset": {
+        "url": "/html5/assets_m840/cast_a5830ae2eed06fd3b1ee.png",
+        "width": 2048,
+        "height": 528,
+        "bytes": 408162,
+        "sha256": "c1b70827351d96218b34dbdee4c826027d8031ec8e43b16625dc3613a10611c3",
+        "category": "derived-swf-atlas"
+      }
+    },
+    {
+      "sx": 771,
+      "sy": 324,
+      "w": 148,
+      "h": 138,
+      "offsetX": -90,
+      "offsetY": -38,
+      "sourceFrame": 13,
+      "empty": false,
+      "url": "/html5/assets_m840/cast_a5830ae2eed06fd3b1ee.png",
+      "asset": {
+        "url": "/html5/assets_m840/cast_a5830ae2eed06fd3b1ee.png",
+        "width": 2048,
+        "height": 528,
+        "bytes": 408162,
+        "sha256": "c1b70827351d96218b34dbdee4c826027d8031ec8e43b16625dc3613a10611c3",
+        "category": "derived-swf-atlas"
+      }
+    },
+    {
+      "sx": 920,
+      "sy": 324,
+      "w": 148,
+      "h": 138,
+      "offsetX": -90,
+      "offsetY": -38,
+      "sourceFrame": 14,
+      "empty": false,
+      "url": "/html5/assets_m840/cast_a5830ae2eed06fd3b1ee.png",
+      "asset": {
+        "url": "/html5/assets_m840/cast_a5830ae2eed06fd3b1ee.png",
+        "width": 2048,
+        "height": 528,
+        "bytes": 408162,
+        "sha256": "c1b70827351d96218b34dbdee4c826027d8031ec8e43b16625dc3613a10611c3",
+        "category": "derived-swf-atlas"
+      }
+    },
+    {
+      "sx": 1069,
+      "sy": 324,
+      "w": 105,
+      "h": 116,
+      "offsetX": -56,
+      "offsetY": -36,
+      "sourceFrame": 15,
+      "empty": false,
+      "url": "/html5/assets_m840/cast_a5830ae2eed06fd3b1ee.png",
+      "asset": {
+        "url": "/html5/assets_m840/cast_a5830ae2eed06fd3b1ee.png",
+        "width": 2048,
+        "height": 528,
+        "bytes": 408162,
+        "sha256": "c1b70827351d96218b34dbdee4c826027d8031ec8e43b16625dc3613a10611c3",
+        "category": "derived-swf-atlas"
+      }
+    },
+    {
+      "sx": 1175,
+      "sy": 324,
+      "w": 105,
+      "h": 116,
+      "offsetX": -56,
+      "offsetY": -36,
+      "sourceFrame": 16,
+      "empty": false,
+      "url": "/html5/assets_m840/cast_a5830ae2eed06fd3b1ee.png",
+      "asset": {
+        "url": "/html5/assets_m840/cast_a5830ae2eed06fd3b1ee.png",
+        "width": 2048,
+        "height": 528,
+        "bytes": 408162,
+        "sha256": "c1b70827351d96218b34dbdee4c826027d8031ec8e43b16625dc3613a10611c3",
+        "category": "derived-swf-atlas"
+      }
+    },
+    {
+      "sx": 1281,
+      "sy": 324,
+      "w": 97,
+      "h": 116,
+      "offsetX": -48,
+      "offsetY": -36,
+      "sourceFrame": 17,
+      "empty": false,
+      "url": "/html5/assets_m840/cast_a5830ae2eed06fd3b1ee.png",
+      "asset": {
+        "url": "/html5/assets_m840/cast_a5830ae2eed06fd3b1ee.png",
+        "width": 2048,
+        "height": 528,
+        "bytes": 408162,
+        "sha256": "c1b70827351d96218b34dbdee4c826027d8031ec8e43b16625dc3613a10611c3",
+        "category": "derived-swf-atlas"
+      }
+    },
+    {
+      "sx": 1379,
+      "sy": 324,
+      "w": 97,
+      "h": 116,
+      "offsetX": -48,
+      "offsetY": -36,
+      "sourceFrame": 18,
+      "empty": false,
+      "url": "/html5/assets_m840/cast_a5830ae2eed06fd3b1ee.png",
+      "asset": {
+        "url": "/html5/assets_m840/cast_a5830ae2eed06fd3b1ee.png",
+        "width": 2048,
+        "height": 528,
+        "bytes": 408162,
+        "sha256": "c1b70827351d96218b34dbdee4c826027d8031ec8e43b16625dc3613a10611c3",
+        "category": "derived-swf-atlas"
+      }
+    }
+  ],
+  "timing": {
+    "clock": "ProcessManager.normalTick",
+    "ticksPerFrame": 1,
+    "nominalTickMs": 41.666666666666664
+  },
+  "provenance": {
+    "originalUntouched": true,
+    "originalHashVerified": true,
+    "clippingCheckedAllFrames": true,
+    "flashRuntimeCompared": false
+  },
+  "tool": "JPEXS 26.4.0; viewport-only copy, alpha trim and lossless atlas pack"
+}

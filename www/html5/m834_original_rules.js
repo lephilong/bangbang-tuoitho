@@ -64,7 +64,7 @@ const guides = new Map([
       missing:'Bản thử nghiệm dùng 4 đội, bán kết/chung kết và quà riêng được công bố. Source gửi thể thức/quà từ máy chủ nên chưa khẳng định là luật giải thương mại gốc.'}],
  [3, {facts:['Thứ hạng cá nhân tính theo điểm. Phá vật cản hoặc đánh NPC trung lập có thể làm rơi thẻ điểm.',
       'Nhặt thẻ để cộng điểm. Hạ người xếp trên mình cũng được cộng điểm.'],
-      missing:'Đã có bản thử nghiệm trên bản đồ Nông trường 80: ghép 2–8 người thật, điểm cá nhân, NPC/thẻ và thư thưởng. Tỷ lệ rơi, điểm hạ hạng cao, Ruby/sắt và lịch xuất hiện NPC dùng cấu hình riêng; chưa xác minh sóng NPC, bản đồ Giáng sinh 81 timeline bướm và NPC 2406 (ngoại hình rỗng).'}],
+      missing:'Đã có map80 Nông trường và map81 Giáng sinh, chọn 50/50 theo Activity. Santa đặt thẻ 5/10/20 theo chuỗi kỹ năng nguồn. Giới hạn 8/6 người, tỷ lệ rơi, bounty, phần quà và cách diễn giải mốc/wave Santa vẫn có cấu hình riêng công bố trong bảng sự kiện.'}],
  [4, {facts:['Loại sự kiện gốc là tăng thưởng rơi trong PvP. Bảng hoạt động liệt kê các bản đồ áp dụng.'],
       missing:'Bản thử nghiệm dùng gói vật liệu cơ sở và giới hạn riêng, ghi rõ trong bảng Tăng rơi PvP; vẫn chưa có bảng rơi PK gốc và ý nghĩa tham số sau từng mã bản đồ.'}],
  [28, {permanentTanks:5, facts:['Hỏa lực chia hai phe. Đồng đội phải chọn tank khác nhau.',

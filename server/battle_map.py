@@ -23,10 +23,10 @@ def _static_map_caches(database, map_id):
 
 @lru_cache(maxsize=8)
 def _definition(database, map_id):
-    if map_id == 80:
+    if map_id in (80,81):
         import json
         from pathlib import Path
-        return json.loads(Path(__file__).with_name('arena_event_maps.json').read_text(encoding='utf-8'))['80']
+        return json.loads(Path(__file__).with_name('arena_event_maps.json').read_text(encoding='utf-8'))[str(map_id)]
     if map_id == 40002:
         from world_boss_data import geometry
         return geometry()

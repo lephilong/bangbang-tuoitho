@@ -1,3 +1,4 @@
+import {NORMAL_TICK_MS} from './battle_effects.js';
 import {serverTimeAt} from './combat_state.js';
 const names={super:'Cầu lớn',scatter:'Tỏa 3',strong:'Đẩy mạnh',rapid:'Liên xạ',blink:'Dịch chuyển',haste:'Tăng tốc',blackhole:'Hố đen',reflect:'Phản xạ',hook:'Móc kéo',wave:'Sóng đẩy'};
 export const arenaRemaining=(state,now)=>state.arenaEvent?Math.max(0,(state.arenaEvent.end-Number(serverTimeAt(state,now)))/1000):null;
@@ -20,7 +21,7 @@ export function drawArenaProjectile(view,state,bullet,now,layer){
  const end={x:bullet.destX,y:bullet.destY},distance=Math.hypot(end.x-bullet.startX,end.y-bullet.startY),t=bullet.speed>0?Math.max(0,Math.min(1,(now-bullet.startedAt)*bullet.speed/1000/Math.max(1,distance))):1;
  const p=view.screenPoint(bullet.startX+(end.x-bullet.startX)*t,bullet.startY+(end.y-bullet.startY)*t);
  const meta=view.prepared.catalog.arenaPresentation?.fireballSprites?.[bullet.templateId]||view.prepared.catalog.arenaPresentation?.fireballSprites?.[1040061],image=meta&&view.store.image(meta.asset);
- if(image){const w=image.width/meta.frames,frame=Math.floor((now-bullet.startedAt)/80)%meta.frames,scale=(meta.scale||1)*view.camera.zoom;
+ if(image){const w=image.width/meta.frames,frame=Math.floor((now-bullet.startedAt)/(NORMAL_TICK_MS*(Number(view.prepared.catalog.exhibits?.[bullet.templateId===1040091?59402:bullet.templateId===1040071?59403:59401]?.nBulletRefreshFrame)||1)))%meta.frames,scale=(meta.scale||1)*view.camera.zoom;
   view.surface.draw(image,{sx:frame*w,sy:0,sw:w,sh:image.height,x:p.x,y:p.y,width:60*scale,height:100*scale,rotation:Math.atan2(end.y-bullet.startY,end.x-bullet.startX)+Math.PI/2});
  }return true;
 }

@@ -1,0 +1,184 @@
+{
+  "probes": [
+    {
+      "logical": "zh_CN/map/data130.map",
+      "url": "https://cf4vn.bar/rez/zh_CN/map/9f52f89c383ac78421a247ed546787bc.map",
+      "error": "HTTPError",
+      "status": 404
+    },
+    {
+      "logical": "zh_CN/map/data130.map",
+      "url": "https://netzone.id.vn/rez/zh_CN/map/9f52f89c383ac78421a247ed546787bc.map",
+      "error": "HTTPError",
+      "status": 404
+    },
+    {
+      "logical": "zh_CN/map/data130.map",
+      "url": "https://bangbang.goltong.io.vn/rez/zh_CN/map/9f52f89c383ac78421a247ed546787bc.map",
+      "error": "HTTPError",
+      "status": 404
+    },
+    {
+      "logical": "zh_CN/map/data130.map",
+      "url": "https://bangbangunit.unitglobalvn.com/rez/zh_CN/map/9f52f89c383ac78421a247ed546787bc.map",
+      "error": "HTTPError",
+      "status": 403
+    },
+    {
+      "logical": "zh_CN/map/data130.map",
+      "url": "https://raw.githubusercontent.com/VuongGiaKayn98/BangBang_Offline/main/www/rez/zh_CN/map/9f52f89c383ac78421a247ed546787bc.map",
+      "error": "HTTPError",
+      "status": 404
+    },
+    {
+      "logical": "zh_CN/map/stage130.jpg",
+      "url": "https://cf4vn.bar/rez/zh_CN/map/f65bab41c5971c0840c6bf91c746845c.jpg",
+      "error": "HTTPError",
+      "status": 404
+    },
+    {
+      "logical": "zh_CN/map/stage130.jpg",
+      "url": "https://netzone.id.vn/rez/zh_CN/map/f65bab41c5971c0840c6bf91c746845c.jpg",
+      "error": "HTTPError",
+      "status": 404
+    },
+    {
+      "logical": "zh_CN/map/stage130.jpg",
+      "url": "https://bangbang.goltong.io.vn/rez/zh_CN/map/f65bab41c5971c0840c6bf91c746845c.jpg",
+      "status": 200,
+      "bytes": 14567,
+      "sha256": "1665d0533d552a81ac5b69a756de9136b6d2a3291b11d2ab6edaa1ca6cc8231f",
+      "verifiedPlain": true
+    },
+    {
+      "logical": "zh_CN/map/stage130.jpg",
+      "url": "https://bangbangunit.unitglobalvn.com/rez/zh_CN/map/f65bab41c5971c0840c6bf91c746845c.jpg",
+      "error": "HTTPError",
+      "status": 403
+    },
+    {
+      "logical": "zh_CN/map/stage130.jpg",
+      "url": "https://raw.githubusercontent.com/VuongGiaKayn98/BangBang_Offline/main/www/rez/zh_CN/map/f65bab41c5971c0840c6bf91c746845c.jpg",
+      "status": 200,
+      "bytes": 14567,
+      "sha256": "1665d0533d552a81ac5b69a756de9136b6d2a3291b11d2ab6edaa1ca6cc8231f",
+      "verifiedPlain": true
+    },
+    {
+      "logical": "zh_CN/map/stage130_small.jpg",
+      "url": "https://cf4vn.bar/rez/zh_CN/map/c4728430c93287dc989170c8baa1b202.jpg",
+      "error": "HTTPError",
+      "status": 404
+    },
+    {
+      "logical": "zh_CN/map/stage130_small.jpg",
+      "url": "https://netzone.id.vn/rez/zh_CN/map/c4728430c93287dc989170c8baa1b202.jpg",
+      "error": "HTTPError",
+      "status": 404
+    },
+    {
+      "logical": "zh_CN/map/stage130_small.jpg",
+      "url": "https://bangbang.goltong.io.vn/rez/zh_CN/map/c4728430c93287dc989170c8baa1b202.jpg",
+      "status": 200,
+      "bytes": 14567,
+      "sha256": "1665d0533d552a81ac5b69a756de9136b6d2a3291b11d2ab6edaa1ca6cc8231f",
+      "verifiedPlain": true
+    },
+    {
+      "logical": "zh_CN/map/stage130_small.jpg",
+      "url": "https://bangbangunit.unitglobalvn.com/rez/zh_CN/map/c4728430c93287dc989170c8baa1b202.jpg",
+      "error": "HTTPError",
+      "status": 403
+    },
+    {
+      "logical": "zh_CN/map/stage130_small.jpg",
+      "url": "https://raw.githubusercontent.com/VuongGiaKayn98/BangBang_Offline/main/www/rez/zh_CN/map/c4728430c93287dc989170c8baa1b202.jpg",
+      "status": 200,
+      "bytes": 14567,
+      "sha256": "1665d0533d552a81ac5b69a756de9136b6d2a3291b11d2ab6edaa1ca6cc8231f",
+      "verifiedPlain": true
+    },
+    {
+      "logical": "zh_CN/tank/bullet/chaodahuoqiu.png",
+      "url": "https://cf4vn.bar/rez/zh_CN/tank/bullet/6509ea750cc125790918a53b37086399.png",
+      "error": "HTTPError",
+      "status": 404
+    },
+    {
+      "logical": "zh_CN/tank/bullet/chaodahuoqiu.png",
+      "url": "https://netzone.id.vn/rez/zh_CN/tank/bullet/6509ea750cc125790918a53b37086399.png",
+      "error": "HTTPError",
+      "status": 404
+    },
+    {
+      "logical": "zh_CN/tank/bullet/chaodahuoqiu.png",
+      "url": "https://bangbang.goltong.io.vn/rez/zh_CN/tank/bullet/6509ea750cc125790918a53b37086399.png",
+      "error": "HTTPError",
+      "status": 404
+    },
+    {
+      "logical": "zh_CN/tank/bullet/chaodahuoqiu.png",
+      "url": "https://bangbangunit.unitglobalvn.com/rez/zh_CN/tank/bullet/6509ea750cc125790918a53b37086399.png",
+      "error": "HTTPError",
+      "status": 403
+    },
+    {
+      "logical": "zh_CN/tank/bullet/chaodahuoqiu.png",
+      "url": "https://raw.githubusercontent.com/VuongGiaKayn98/BangBang_Offline/main/www/rez/zh_CN/tank/bullet/6509ea750cc125790918a53b37086399.png",
+      "error": "HTTPError",
+      "status": 404
+    },
+    {
+      "logical": "zh_CN/tank/bullet/chaonenghuoqiu.png",
+      "url": "https://cf4vn.bar/rez/zh_CN/tank/bullet/0f74e79ca40d14441933bf2faa545842.png",
+      "error": "HTTPError",
+      "status": 404
+    },
+    {
+      "logical": "zh_CN/tank/bullet/chaonenghuoqiu.png",
+      "url": "https://netzone.id.vn/rez/zh_CN/tank/bullet/0f74e79ca40d14441933bf2faa545842.png",
+      "error": "HTTPError",
+      "status": 404
+    },
+    {
+      "logical": "zh_CN/tank/bullet/chaonenghuoqiu.png",
+      "url": "https://bangbang.goltong.io.vn/rez/zh_CN/tank/bullet/0f74e79ca40d14441933bf2faa545842.png",
+      "error": "HTTPError",
+      "status": 404
+    },
+    {
+      "logical": "zh_CN/tank/bullet/chaonenghuoqiu.png",
+      "url": "https://bangbangunit.unitglobalvn.com/rez/zh_CN/tank/bullet/0f74e79ca40d14441933bf2faa545842.png",
+      "error": "HTTPError",
+      "status": 403
+    },
+    {
+      "logical": "zh_CN/tank/bullet/chaonenghuoqiu.png",
+      "url": "https://raw.githubusercontent.com/VuongGiaKayn98/BangBang_Offline/main/www/rez/zh_CN/tank/bullet/0f74e79ca40d14441933bf2faa545842.png",
+      "error": "HTTPError",
+      "status": 404
+    }
+  ],
+  "imageReview": {
+    "sha256": "1665d0533d552a81ac5b69a756de9136b6d2a3291b11d2ab6edaa1ca6cc8231f",
+    "verifiedOriginalMap130": false,
+    "reason": "Image visibly reads Hoang Da Dai Bi Canh; identical bytes for stage130 and stage130_small, not used as Fireball arena"
+  },
+  "castProbes": [
+    {
+      "url": "https://cf4vn.bar/rez/zh_CN/swf/skills/c0ca0a951d5a4bb2832cfee4435dc87e.swf",
+      "status": 404,
+      "error": "HTTPError"
+    },
+    {
+      "url": "https://bangbang.goltong.io.vn/rez/zh_CN/swf/skills/c0ca0a951d5a4bb2832cfee4435dc87e.swf",
+      "bytes": 146897,
+      "plainSWF": true
+    },
+    {
+      "url": "https://raw.githubusercontent.com/VuongGiaKayn98/BangBang_Offline/main/www/rez/zh_CN/swf/skills/c0ca0a951d5a4bb2832cfee4435dc87e.swf",
+      "bytes": 146897,
+      "plainSWF": true
+    }
+  ]
+}

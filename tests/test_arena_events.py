@@ -50,6 +50,7 @@ class ArenaTests(QuestFixture):
         self.addCleanup(lambda: fire._queues.pop(self.hub, None))
 
         arena.initialize()
+        patch.object(arena,'choose_happy_map',return_value=dict(id=80,weight=50,maximumPlayers=8)).start()
         arena._queues.pop(self.hub,None)
         self.addCleanup(lambda:arena._queues.pop(self.hub,None))
 
@@ -77,6 +78,17 @@ class ArenaTests(QuestFixture):
         room=self.matched(8);self.assertEqual(len(room['members']),8)
         self.assertEqual(room['config']['map_id'],80)
         self.assertFalse(any(m.get('bot') for m in room['members']))
+
+    def test_santa_map_pool_uses_source_weights_and_bounds_native_roster(self):
+        self.assertEqual([(r['id'],r['weight']) for r in arena.catalog()['happy']['mapPool']],[(80,50),(81,50)])
+        arena.choose_happy_map.return_value=dict(id=81,weight=50,maximumPlayers=6)
+        room=self.matched(8)
+        self.assertEqual(room['config']['map_id'],81)
+        self.assertEqual(room['config']['arena_event']['terms']['maximumPlayers'],6)
+        self.assertEqual(len(room['members']),6)
+        remaining=self.hub.room_for(7)
+        self.assertNotEqual(remaining['room_id'],room['room_id'])
+        self.assertEqual(len(remaining['members']),2)
 
     def test_generation_expiry_busy_and_closure(self):
         first=self.act(1,op='arena-retry-one');self.assertEqual(first['receipt'],self.act(1,op='arena-retry-one')['receipt'])

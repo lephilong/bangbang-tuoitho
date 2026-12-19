@@ -377,6 +377,11 @@ def walk(arena,actor,brain,goal,now):
             from map_portals import route as portal_route
             brain['path']=portal_route(arena,actor,brain,goal,brain['path'],now)
         brain['repath_at']=now+1000
+    # Happy's authored routes contain adjacent 24px waypoints. The coarser
+    # navigation grid can collapse both ends into one cell and return no
+    # path. Keep this source waypoint; forward_step still checks real walls.
+    if actor.info.get('happy_npc') and math.dist(pos,goal)<=48:
+        brain['path']=[tuple(goal)]
     path=brain['path']
     while path and math.dist(pos,path[0])<18:path.pop(0)
     if not path:
@@ -1103,6 +1108,7 @@ def tick(arena,now):
     try:
 
         for actor in list(arena.actors.values()):
+            if actor.info.get('happy_santa'):continue  # Authored route in arena_mode_rules, including its source spawn block.
             if human(actor) or not actor.alive or (actor.info.get('npc_template') and not (actor.info.get('robo') or actor.info.get('base_robot') or actor.info.get('mascot') or actor.info.get('map_spider'))):continue
             brain=arena.bot_brains.setdefault(actor.id,dict(generation=actor.generation,notice_at=now+arena.rng.randint(180,350),observations=[],path=[]))
             if brain['generation']!=actor.generation:
