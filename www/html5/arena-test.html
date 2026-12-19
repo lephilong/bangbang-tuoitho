@@ -18,6 +18,10 @@
     h1 { font-size: clamp(1.9rem, 7vw, 2.7rem); }
     section + section { margin-top: 2rem; }
     a { text-underline-offset: .18em; }
+    table { width: 100%; border-collapse: collapse; }
+    caption { margin-bottom: .5rem; font-weight: 650; text-align: left; }
+    th, td { border-bottom: 1px solid GrayText; padding: .5rem; text-align: left; vertical-align: top; }
+    tbody th { width: 6rem; }
     .play {
       display: inline-block;
       margin: .25rem 0 1.5rem;
@@ -31,14 +35,23 @@
 <body>
   <main>
     <h1>Kiểm thử sự kiện</h1>
-    <p>Hướng dẫn cho bản game <strong>bb-arena-20261219q</strong>. Đăng nhập rồi vào PvP → Sự kiện. Giờ bên dưới là giờ Việt Nam.</p>
-    <a class="play" href="./?v=bb-arena-20261219q">Mở game</a>
+    <p>Đăng nhập rồi vào PvP → Sự kiện. Giờ mở sự kiện bên dưới là giờ Việt Nam.</p>
+    <a class="play" href="./">Mở game</a>
 
     <section aria-labelledby="playing">
       <h2 id="playing">Cách vào trận</h2>
       <h3>Giải đấu vui vẻ</h3>
       <p>Mở mỗi ngày từ 13:00 đến 14:00 và 19:00 đến 20:00. Cần cấp 3 và ít nhất 2 người chơi. Hàng chờ chọn ngẫu nhiên map80 hoặc map81 với trọng số bằng nhau.</p>
-      <p>Khi vào map81, có thể kiểm tra nhãn đợt, lời thoại và thẻ điểm xuất hiện sau khi quà đáp. Mốc 0, 120 và 180 giây là lịch thử nghiệm của bản này.</p>
+      <p>Nếu vào map 81, hãy theo dõi nhãn đợt, lời thoại và thời điểm thẻ điểm xuất hiện sau khi quà đáp. Bản thử chạy 240 giây.</p>
+      <table>
+        <caption>Mốc kiểm thử Santa trên website</caption>
+        <thead><tr><th scope="col">Sau khi trận bắt đầu</th><th scope="col">Điều có thể quan sát</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">0:50, 1:40</th><td>Đợt 1 có Santa mang thẻ 5 điểm.</td></tr>
+          <tr><th scope="row">2:00, 2:40</th><td>Chuyển sang đợt 2 ở 2:00. Santa mang thẻ 10 điểm xuất hiện ở 2:40.</td></tr>
+          <tr><th scope="row">3:00, 3:30</th><td>Chuyển sang đợt 3 ở 3:00. Santa mang thẻ 20 điểm xuất hiện ở 3:30.</td></tr>
+        </tbody>
+      </table>
       <h3>Bóng lửa</h3>
       <p>Mở thứ Hai, thứ Tư và thứ Sáu từ 12:00 đến 13:00 và 17:00 đến 18:00. Cần cấp 8, ít nhất 2 người chơi và sở hữu vĩnh viễn một tank trong danh sách tuần. Đấu trường thử dùng map34. Dùng Q để đẩy đối thủ và nhặt đạo cụ để đổi kỹ năng.</p>
     </section>
@@ -46,11 +59,12 @@
     <section aria-labelledby="references">
       <h2 id="references">Kết quả đối chiếu</h2>
       <ul>
+        <li>Map 81 chứa dữ liệu tạo NPC theo từng đợt. Mã client AS3 nhận số đợt hiện tại và tổng số đợt từ máy chủ rồi chạy kịch bản tương ứng. Điều kiện chuyển đợt và cách AI Santa chọn hướng ném quà vẫn chưa xác minh được.</li>
+        <li>Bảng map Bóng lửa ghi ID 130. Lượt rà SWF, PAK và WebGL local chưa tìm thấy tệp có hình học, vùng va chạm hoặc điểm sinh của map này.</li>
         <li>Tư liệu ra mắt Bóng lửa mô tả cơ chế phối hợp đẩy đối thủ vào dung nham. <a href="https://kknews.cc/zh-tw/game/e99zlby.html">Bài giới thiệu năm 2016</a></li>
         <li>Thông báo năm 2017 ghi nhận lịch Bóng lửa và Giải đấu vui vẻ từng được điều chỉnh ở bản Trung Quốc. Lịch chạy trên website được ghi ở trên. <a href="https://bbs.360.cn/thread-15085155-1-1.html">Thông báo vận hành ngày 14/07/2017</a></li>
       </ul>
-      <p>Chưa xác minh được bố cục, vùng va chạm và điểm sinh của map130, cũng như điều kiện chuyển đợt và cách AI Santa chọn hướng ném quà trong trận gốc.</p>
-      <p><a href="https://github.com/lephilong/bangbang-tuoitho/blob/master/docs/ARENA_REFERENCE_FINDINGS.md">Xem ghi chép đối chiếu trên GitHub</a></p>
+      <p><a href="https://github.com/lephilong/bangbang-tuoitho/blob/master/docs/ARENA_LOCAL_BINARY_AUDIT.md">Xem phạm vi và bằng chứng rà gói trên GitHub</a></p>
     </section>
   </main>
 </body>
