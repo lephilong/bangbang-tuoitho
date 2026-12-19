@@ -44,7 +44,27 @@
     "pageErrors": []
   },
   "publication": {
-    "state": "Prepared for combined idle-only release of j and k; publication verified separately"
+    "runtimeCommit": "cbcec055fa1e3caa55740716439caab3935c79ee",
+    "githubPushed": true,
+    "githubBranches": [
+      "master",
+      "codex/lobby-hud-reference"
+    ],
+    "combinedFromLiveBaseline": "4cc4ba4844f9a6155367fb4787aba2e69d612eb4",
+    "includesUnreleasedJ": true,
+    "websiteState": "waiting",
+    "nativeConnectionsAtLastInspection": 2,
+    "watcherConfirmedRunning": true,
+    "quietObservationsRequired": 3,
+    "observationIntervalSeconds": 15,
+    "expiresAfterHours": 24,
+    "baselineAndStageHashesChecked": true,
+    "backupCodeAndDatabase": true,
+    "rollbackOnFailure": true,
+    "originHashAndHealthChecks": true,
+    "publicHeadlessBrowserVerifierConfirmedRunning": true,
+    "publicBrowserVerification": "pending; five pinned files and login are checked only after deployment",
+    "inspectionUtc": "2026-12-19T00:35:22.532720+00:00"
   },
   "limitations": [
     "Only three of the eleven locked battle entries have been implemented in this release. Eight remain locked.",

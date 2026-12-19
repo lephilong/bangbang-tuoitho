@@ -83,13 +83,13 @@ Không tự xóa hạn hoặc phát vé vô hạn để làm nhiệm vụ trông
 Ô thưởng 146 có `nGetUseCount=10`; chưa biết đó là điều kiện, hạn mức hay cơ chế
 khác trên máy chủ, nên không chuẩn hóa trọng số thành xác suất thực tế.
 
-## Xác minh bản cập nhật
+## Xác minh lịch sử trước bản k
 
 - 13 ca kiểm tra hoạt động: phân nhóm 23/9/14, ranh giới giờ/cấp/ngày, tank trùng
   và tank thuê, trạng thái chưa đồng bộ, điều kiện đạt không mở sự kiện thiếu luật.
 - 4 ca Python kiểm tra bộ sinh hằng số, từ chối công thức thực thi, dòng/trường
   thiếu hoặc trùng và gói quà không khớp tham chiếu.
-- Toàn bộ bộ kiểm tra JavaScript hiện tại: 264 ca đạt. Python: 164 ca, 1 bỏ qua,
+- Bộ kiểm tra tại lần rà cũ: JavaScript 264 ca đạt. Python: 164 ca, 1 bỏ qua,
   không thất bại. Chi tiết sự kiện mới trong hướng dẫn liên kết ở đầu báo cáo.
 - Trình duyệt staging kiểm tra 7 bảng chi tiết, ba bộ lọc, giữ khóa nhận thưởng,
   Escape trả focus và cửa sổ 1280/390 px. Không có lỗi JavaScript.
@@ -110,3 +110,7 @@ ngưỡng và lượng quà riêng đó là cấu hình Netzone.
 
 Báo cáo bản j là lịch sử khi còn 11 mục khóa. Ba phiên 4/6/7 đã có luật
 quà riêng trong bản k; tám mục còn lại được liệt kê đầy đủ ở trên.
+
+Bản k: Python 188 ca (1 bỏ qua), JavaScript 266 ca đạt; kiểm tra trận và thư
+thưởng thật trên bản sao dữ liệu, UI 15/8 trên staging. Trạng thái website
+được ghi riêng trong [báo cáo phát hành](PVP_DROP_EVENTS.md).

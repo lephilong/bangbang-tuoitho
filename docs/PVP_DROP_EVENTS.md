@@ -81,3 +81,21 @@ giờ; đồng hồ/quà máy chủ không đổi. Kiểm thử trận/thưởng
 nói trên, không tuyên bố đã đánh trận qua trình duyệt trong giờ production.
 
 [Chi tiết kết quả kiểm tra và trạng thái phát hành](evidence/PVP_DROP_VALIDATION.json).
+
+## Trạng thái phát hành tại lần ghi báo cáo
+
+Runtime `cbcec05` đã lên cả master và codex/lobby-hud-reference. Lần kiểm tra
+công khai thấy website vẫn là bản i; bản j riêng chưa được áp dụng vì còn hai
+kết nối. Đã thay hàng chờ j bằng bản gộp j+k, giữ nguyên máy chủ đang chạy.
+
+Tiến trình trên máy chủ đã xác nhận đang chờ: cần ba lần không kết nối cách
+nhau 15 giây; trước khi cập nhật kiểm tra hash live/staging, sao lưu mã/database,
+khởi động lại và kiểm tra health/hash origin. Nếu lỗi triển khai thì khôi phục
+mã cũ. Hàng chờ dừng sau 24 giờ nếu không có khoảng rảnh. Nếu live hoặc staging
+đã thay đổi so với bản được ghim thì dừng để tránh ghi đè bản khác.
+
+Một tiến trình kiểm tra trình duyệt headless riêng đã xác nhận đang chạy,
+chờ triển khai xong mới kiểm tra màn hình đăng nhập và hash năm file công khai
+so với commit runtime. Chưa ghi nhận deployment/public verification thành công
+trong báo cáo này. Không dùng lỗi 403 từ urllib trên máy chủ làm kết luận rằng
+người chơi không vào được web: kiểm tra trình duyệt công khai đã trả HTTP 200.

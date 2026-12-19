@@ -93,3 +93,8 @@ Nếu triển khai lỗi thì khôi phục mã cũ. Hàng chờ hết hạn sau 
 có lúc rảnh; không ngắt người chơi để ép triển khai. Sau khi triển khai có
 kiểm tra hash bốn tệp qua tên miền công khai. Chưa đánh dấu website đã nâng
 cấp hoặc xác minh công khai trong báo cáo này.
+
+Bổ sung ở bản k: hàng chờ j riêng đã được thay bằng bản gộp j+k. Trạng thái mới
+và bằng chứng nằm trong [báo cáo Tăng rơi PvP](PVP_DROP_EVENTS.md). Nội dung
+trạng thái phía trên là bản ghi lịch sử tại lúc phát hành mã j, chưa phải
+xác nhận website đã chạy j.
