@@ -103,3 +103,30 @@ class SantaWaveTests(unittest.TestCase):
         self.assertNotEqual(rules.entry(self.arena,60500),rules.entry(self.arena,60000))
         with patch('arena_mode_rules.add_drop') as add:
             rules.land(self.arena,61000);add.assert_called_once()
+
+    def test_other_drop_cannot_take_a_flying_gifts_reserved_slot(self):
+        from arena_mode_rules import add_drop
+        self.arena.state['room']['arena_event']['terms']['dropLifetimeMs']=20000
+        self.event['drops']={i:dict(template=401) for i in range(23)}
+        rules.throw(self.arena,self.actor(),60000)
+        self.assertEqual(len(self.event['gift_flights']),1)
+        add_drop(self.arena,(500,500),template=402,value=20,now=60500)
+        self.assertEqual(len(self.event['drops']),23,'Another drop consumed a reserved landing slot')
+        rules.land(self.arena,61000)
+        self.assertEqual(len(self.event['drops']),24)
+        self.assertEqual(self.event['drops'][123]['template'],400)
+        self.assertEqual(self.event['drops'][123]['end'],81000)
+        rules.land(self.arena,62000)
+        self.assertEqual(len(self.event['drops']),24)
+
+    def test_finished_match_cannot_keep_patrolling_or_spawn_more_gifts(self):
+        from arena_mode_rules import tick
+        from unittest.mock import Mock
+        actor=self.actor();actor.info['happy_santa']=True;actor.alive=True
+        actor.patrol=Mock(return_value=[(1564,b'continued movement')])
+        actor.next_tick_at=999999
+        self.event['mode']='happy'
+        for s in self.event['spawners']:s['spawned']=True
+        self.arena.pk['finished']=True
+        self.assertEqual(tick(self.arena,100000),[])
+        actor.patrol.assert_not_called()

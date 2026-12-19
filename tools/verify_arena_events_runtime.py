@@ -117,7 +117,12 @@ with tempfile.TemporaryDirectory(prefix='firepower-qa-') as tmp:
       re=restored.pk['arena_event'];assert re['santa']['wave']==3 and re['santa']['disabled_points']=={10,14,17,20}
       rf=next(f for f in re['gift_flights'] if f['id']==flight['id'])
       assert rf['finish']==flight['finish']+7000 and santa_rules.entry(restored,match.clock_ms+7000)
-      before=len(re['drops']);santa_rules.land(restored,rf['finish']);assert len(re['drops'])==before+1
+      terms=restored.state['room']['arena_event']['terms']
+      while len(re['drops'])+len(re['gift_flights'])<terms['maxDrops']:
+       rules.add_drop(restored,restored.geometry.spawn(1,0),now=match.clock_ms+7000)
+      before=len(re['drops']);rules.add_drop(restored,restored.geometry.spawn(1,0),now=match.clock_ms+7000)
+      assert len(re['drops'])==before,'Another drop stole a flying Santa gift slot'
+      santa_rules.land(restored,rf['finish']);assert len(re['drops'])==before+1
       santa_rules.land(restored,rf['finish']+1);assert len(re['drops'])==before+1
       match.clock_ms=start+214000;landing=arena.tick(match.clock_ms)
       fixtures['santaFlight']['landingPackets']=[dict(msgId=mid,payload=base64.b64encode(body).decode()) for mid,body in landing]
@@ -214,6 +219,7 @@ with tempfile.TemporaryDirectory(prefix='firepower-qa-') as tmp:
     match.clock_ms=max(match.clock_ms+1000,start+(181000 if map_id==81 else 61000))
     if mode=='fireball':arena.pk['scores']={1:25,2:0}
     pk_rules.finish(arena,match.clock_ms);service._persist(match);service._persist(match)
+    serial=arena.serial;assert rules.tick(arena,match.clock_ms+5000)==[] and arena.serial==serial,'Finished arena kept running'
    hub.close_room(room['room_id'])
    return match
   happy=play('happy',8,fixed)

@@ -1,0 +1,250 @@
+{
+  "checkedAt": "2026-12-19T09:13:01.014806+00:00",
+  "map130Recovered": false,
+  "originalSantaAIRecovered": false,
+  "upstream": {
+    "repository": "VuongGiaKayn98/BangBang_Offline",
+    "revision": "c1cf0f2bec9a35ee16066c47800703027d9b80e2",
+    "branches": [
+      "main"
+    ],
+    "releases": 0,
+    "forksListed": 161,
+    "forksWithPushAfterUpstream": 13,
+    "reviewedForks": [
+      {
+        "treeUrl": "https://api.github.com/repos/anhhglo/BangBang_Offline/git/trees/main?recursive=1",
+        "revision": "c1cf0f2bec9a35ee16066c47800703027d9b80e2",
+        "treeTruncated": false,
+        "newOrChangedRelevantPaths": []
+      },
+      {
+        "treeUrl": "https://api.github.com/repos/quang7190/BangBang_Offline/git/trees/main?recursive=1",
+        "revision": "e88fd0f394938fde6ed2623eda98d098f410ad7b",
+        "treeTruncated": false,
+        "newOrChangedRelevantPaths": []
+      },
+      {
+        "treeUrl": "https://api.github.com/repos/JYComet/BangBang-Offline-ZH/git/trees/main?recursive=1",
+        "revision": "4f9e582f0621a4130c952def58217f79c5682867",
+        "treeTruncated": false,
+        "newOrChangedRelevantPaths": []
+      },
+      {
+        "treeUrl": "https://api.github.com/repos/superkink3124/BangBang_Offline/git/trees/main?recursive=1",
+        "revision": "6eaa63da02ba072b12e8bcdeab9d0dd860a34d48",
+        "treeTruncated": false,
+        "newOrChangedRelevantPaths": []
+      },
+      {
+        "treeUrl": "https://api.github.com/repos/SonK4m3/BangBang_Offline/git/trees/main?recursive=1",
+        "revision": "af7ed2888aac065d7bccad2411f68d160ccad2f9",
+        "treeTruncated": false,
+        "newOrChangedRelevantPaths": []
+      },
+      {
+        "treeUrl": "https://api.github.com/repos/NguyenNguyen0/BangBangOffline/git/trees/main?recursive=1",
+        "revision": "49839c13253cf2b1700e147248668c207ab69c6a",
+        "treeTruncated": false,
+        "newOrChangedRelevantPaths": []
+      },
+      {
+        "treeUrl": "https://api.github.com/repos/tmanhococ/BangBang_Offline_m/git/trees/main?recursive=1",
+        "revision": "5119d99cc707666312e8b41faccc7cc4b68a2c85",
+        "treeTruncated": false,
+        "newOrChangedRelevantPaths": []
+      },
+      {
+        "treeUrl": "https://api.github.com/repos/bpduong6203/BangBang_Offline/git/trees/main?recursive=1",
+        "revision": "5be8b1d3fe7a5b5456555b3aff75597ee4c3c229",
+        "treeTruncated": false,
+        "newOrChangedRelevantPaths": []
+      },
+      {
+        "treeUrl": "https://api.github.com/repos/tannc28/bangbang_offline/git/trees/main?recursive=1",
+        "revision": "8147949b296a5c58de0535bb1c09a4ed6f0ead8f",
+        "treeTruncated": false,
+        "newOrChangedRelevantPaths": []
+      },
+      {
+        "treeUrl": "https://api.github.com/repos/dauvannam1804/BangBang_Offline/git/trees/main?recursive=1",
+        "revision": "a6585d8a7457fd5cd02acbece15b60d7e7c53709",
+        "treeTruncated": false,
+        "newOrChangedRelevantPaths": []
+      },
+      {
+        "treeUrl": "https://api.github.com/repos/anh3214/BangBang_Offline/git/trees/main?recursive=1",
+        "revision": "c1cf0f2bec9a35ee16066c47800703027d9b80e2",
+        "treeTruncated": false,
+        "newOrChangedRelevantPaths": []
+      },
+      {
+        "treeUrl": "https://api.github.com/repos/quanlinh234/BangBang_Offline/git/trees/main?recursive=1",
+        "revision": "c1cf0f2bec9a35ee16066c47800703027d9b80e2",
+        "treeTruncated": false,
+        "newOrChangedRelevantPaths": []
+      },
+      {
+        "treeUrl": "https://api.github.com/repos/beru0707/BangBang_Offline/git/trees/main?recursive=1",
+        "revision": "6f84f00aaf014b798982ec422939823c0e91631d",
+        "treeTruncated": false,
+        "newOrChangedRelevantPaths": []
+      }
+    ]
+  },
+  "mapHeaders": {
+    "report": "ARENA_MAP_HEADERS_Q.json",
+    "inspected": 133,
+    "failures": [],
+    "candidate130": [],
+    "headerVersions": {
+      "1006": 104,
+      "1009": 23,
+      "1010": 5,
+      "1007": 1
+    },
+    "limitation": "Only identifiers in36byte headers inspected; no geometry recovered. HeaderID0 is not evidence for any specific map identity."
+  },
+  "communityPort": {
+    "repository": "JunnDung/BangBang-Classic",
+    "revision": "7e67a137324fcd280fa5cc2f70f38fdee85d472c",
+    "reviewedFiles": [
+      {
+        "path": "README.md",
+        "bytes": 4494,
+        "sha256": "e8c7b0f92dbae343636f1a393ac44e7ce0236014a8c0217b6b8e0aa0228e4950",
+        "url": "https://raw.githubusercontent.com/JunnDung/BangBang-Classic/7e67a137324fcd280fa5cc2f70f38fdee85d472c/README.md"
+      },
+      {
+        "path": "LICENSE",
+        "bytes": 1065,
+        "sha256": "82ea3373a253062a7b4af7eb888c576d802280220438086168f910427da4b217",
+        "url": "https://raw.githubusercontent.com/JunnDung/BangBang-Classic/7e67a137324fcd280fa5cc2f70f38fdee85d472c/LICENSE"
+      },
+      {
+        "path": "server/data/battle_world.json",
+        "bytes": 1239310,
+        "sha256": "5b452928fb1742b56b88046a0421f00be738badca7876e57028eb3e5c8b32ea2",
+        "url": "https://raw.githubusercontent.com/JunnDung/BangBang-Classic/7e67a137324fcd280fa5cc2f70f38fdee85d472c/server/data/battle_world.json"
+      },
+      {
+        "path": "server/data/maps.json",
+        "bytes": 108597,
+        "sha256": "3125d460c6e17071fe0409d6a2f87675140add89aeac8eb2d4a5d2703fdf3d45",
+        "url": "https://raw.githubusercontent.com/JunnDung/BangBang-Classic/7e67a137324fcd280fa5cc2f70f38fdee85d472c/server/data/maps.json"
+      },
+      {
+        "path": "server/battle_engine.js",
+        "bytes": 313356,
+        "sha256": "434556c324556f8760cfec9df5924cdbc8a1d5fdf000f1541f317e656e9dec39",
+        "url": "https://raw.githubusercontent.com/JunnDung/BangBang-Classic/7e67a137324fcd280fa5cc2f70f38fdee85d472c/server/battle_engine.js"
+      },
+      {
+        "path": "server/room_manager.js",
+        "bytes": 564837,
+        "sha256": "08659dc1b35079ba218a9f5c1b563cdae6a7b4ca9cf86b13e6400fe2c78a6de1",
+        "url": "https://raw.githubusercontent.com/JunnDung/BangBang-Classic/7e67a137324fcd280fa5cc2f70f38fdee85d472c/server/room_manager.js"
+      },
+      {
+        "path": "server/bot_ai.js",
+        "bytes": 52261,
+        "sha256": "7955ba8ad4c0e7d57ff5aede6c75965b84aff3f4d847df9092ad1d2df64bbaff",
+        "url": "https://raw.githubusercontent.com/JunnDung/BangBang-Classic/7e67a137324fcd280fa5cc2f70f38fdee85d472c/server/bot_ai.js"
+      },
+      {
+        "path": "server/pve_engine.js",
+        "bytes": 74223,
+        "sha256": "8586a58c83a4e653d11ce668b6e71d8554afad158db76b892e266f28b1ffeaa9",
+        "url": "https://raw.githubusercontent.com/JunnDung/BangBang-Classic/7e67a137324fcd280fa5cc2f70f38fdee85d472c/server/pve_engine.js"
+      }
+    ],
+    "map130": {
+      "id": 130,
+      "name": "Đấu Cầu Lửa",
+      "hasMapJson": false,
+      "baseMapId": 0,
+      "width": 1800,
+      "height": 1368,
+      "backgroundImg": "stage130.jpg",
+      "smallMapImg": "stage130_small.jpg"
+    },
+    "originalServerEvidence": false,
+    "conclusion": "hasMapJson=false; no server/public/godot/a/m/130/map.json in complete tree. Metadata/preview is not geometry and community code is not original AI."
+  },
+  "sourceTableSearch": {
+    "tables": {
+      "client_AINpcArmsTemplate_table": {
+        "count": 1076,
+        "matchingRows": 11
+      },
+      "client_AINpcLevelTemplate_table": {
+        "count": 2107,
+        "matchingRows": 0
+      },
+      "client_AINpcTemplate_table": {
+        "count": 1783,
+        "matchingRows": 0
+      },
+      "client_MapDropTemplate_table": {
+        "count": 157,
+        "matchingRows": 0
+      },
+      "client_MapOutputItems": {
+        "count": 0,
+        "matchingRows": 0
+      },
+      "client_MapTemplate_table": {
+        "count": 150,
+        "matchingRows": 1
+      },
+      "client_MathScriptTemplate_table": {
+        "count": 174,
+        "matchingRows": 0
+      },
+      "client_NpcTemplate_table": {
+        "count": 433,
+        "matchingRows": 0
+      },
+      "client_RuleDescriptionTemplate_table": {
+        "count": 17,
+        "matchingRows": 0
+      },
+      "client_TankActParamTemplate_table": {
+        "count": 87,
+        "matchingRows": 0
+      }
+    },
+    "aiScriptName": "suicide01_ai",
+    "implementationFound": false
+  },
+  "verifiedSource": {
+    "waveIndexField": true,
+    "beginSecondValues": true,
+    "dialogDelayValues": true,
+    "originalWaveTransitionTrigger": false,
+    "originalBirthClockOrigin": false,
+    "originalGiftTargeting": false,
+    "skillLifeTimeMs": 1000,
+    "originalGiftFlightDuration": false
+  },
+  "retainedTrialPolicy": {
+    "matchSeconds": 240,
+    "waveStartsSeconds": [
+      0,
+      120,
+      180
+    ],
+    "birthClock": "wave-relative",
+    "giftFlightMs": 1000,
+    "maximumGroundAndFlyingGifts": 24,
+    "originalParity": false
+  },
+  "unresolved": [
+    "data130 geometry",
+    "suicide01_ai implementation",
+    "wave transition condition",
+    "whether birth beginSecond is match-relative or wave-relative on original server",
+    "original throw direction/speed/lifetime",
+    "live actor removal semantics for REMOVE_CREATE_AI_POINT"
+  ]
+}

@@ -1,0 +1,2539 @@
+{
+  "repository": "VuongGiaKayn98/BangBang_Offline",
+  "revision": "c1cf0f2bec9a35ee16066c47800703027d9b80e2",
+  "treeTruncated": false,
+  "inspected": 133,
+  "headerBytes": 36,
+  "geometryRecovered": false,
+  "candidate130": [],
+  "failures": [],
+  "files": [
+    {
+      "path": "www/html5/assets/m81314/original/122fd2a058a2734d4f901bf797e7e887492606a3ae4af572d9c92e24415e4412.map",
+      "url": "https://raw.githubusercontent.com/VuongGiaKayn98/BangBang_Offline/c1cf0f2bec9a35ee16066c47800703027d9b80e2/www/html5/assets/m81314/original/122fd2a058a2734d4f901bf797e7e887492606a3ae4af572d9c92e24415e4412.map",
+      "treeBlobSha": "57cddc73aa6046b9cac1b0da3a86b6bc17f38f25",
+      "httpStatus": 206,
+      "contentRange": "bytes 0-35/31928",
+      "header": [
+        1006,
+        31303,
+        2784,
+        2256,
+        31928,
+        12,
+        900,
+        3,
+        0
+      ],
+      "headerSha256": "3f45f461cf9e06edd9aed46fc9c0fda49a810ea1a5fd8d8836bec547b4231f02"
+    },
+    {
+      "path": "www/html5/assets/m81314/original/1256fb0a52ae33575ce669891090e257de620f7037cc6ce2799363e8e1b3370c.map",
+      "url": "https://raw.githubusercontent.com/VuongGiaKayn98/BangBang_Offline/c1cf0f2bec9a35ee16066c47800703027d9b80e2/www/html5/assets/m81314/original/1256fb0a52ae33575ce669891090e257de620f7037cc6ce2799363e8e1b3370c.map",
+      "treeBlobSha": "bb5affad9f94931368423d17aa95601eff9bcfb6",
+      "httpStatus": 206,
+      "contentRange": "bytes 0-35/48228",
+      "header": [
+        1006,
+        0,
+        1728,
+        3888,
+        48228,
+        12,
+        900,
+        3,
+        0
+      ],
+      "headerSha256": "d95db59f69873fd493cd8ceb9fec3af3fe47249d89155fa85fd8cf8493a3498c"
+    },
+    {
+      "path": "www/html5/assets/m81314/original/126998ff568dd9bc8af57e276f562d2be002bd36e0adedd1ba2970752200ebbd.map",
+      "url": "https://raw.githubusercontent.com/VuongGiaKayn98/BangBang_Offline/c1cf0f2bec9a35ee16066c47800703027d9b80e2/www/html5/assets/m81314/original/126998ff568dd9bc8af57e276f562d2be002bd36e0adedd1ba2970752200ebbd.map",
+      "treeBlobSha": "46431849c0f43a64a0a99f5a63933afc3fdba706",
+      "httpStatus": 206,
+      "contentRange": "bytes 0-35/40078",
+      "header": [
+        1006,
+        0,
+        1728,
+        3384,
+        40078,
+        12,
+        480,
+        3,
+        0
+      ],
+      "headerSha256": "ac83a6bf649c94502e88c5655a0dfa748b754cc05387ddcbe074ecdde054fa83"
+    },
+    {
+      "path": "www/html5/assets/m81314/original/1328764804a2487ff44a0cea97846c6587c4e0af712b8db03051bd129f3838a5.map",
+      "url": "https://raw.githubusercontent.com/VuongGiaKayn98/BangBang_Offline/c1cf0f2bec9a35ee16066c47800703027d9b80e2/www/html5/assets/m81314/original/1328764804a2487ff44a0cea97846c6587c4e0af712b8db03051bd129f3838a5.map",
+      "treeBlobSha": "61f10efc1fd1e773e06e8eaca7217a722ce1e3ca",
+      "httpStatus": 206,
+      "contentRange": "bytes 0-35/36150",
+      "header": [
+        1006,
+        403,
+        1488,
+        2400,
+        36150,
+        12,
+        600,
+        3,
+        0
+      ],
+      "headerSha256": "cf4cd72ccfd6ce43c81b0dd1a14762617c0d05605c8afad28b82d31a2cffcb67"
+    },
+    {
+      "path": "www/html5/assets/m81314/original/15bb7e3f0adaf054656088ced6ffbde6ec1502cab466f03880349c262a47ec5c.map",
+      "url": "https://raw.githubusercontent.com/VuongGiaKayn98/BangBang_Offline/c1cf0f2bec9a35ee16066c47800703027d9b80e2/www/html5/assets/m81314/original/15bb7e3f0adaf054656088ced6ffbde6ec1502cab466f03880349c262a47ec5c.map",
+      "treeBlobSha": "8328d43f6e85a78c737ea1eab1a5af6e27c8ad38",
+      "httpStatus": 206,
+      "contentRange": "bytes 0-35/14886",
+      "header": [
+        1006,
+        0,
+        1440,
+        1992,
+        14886,
+        12,
+        600,
+        3,
+        0
+      ],
+      "headerSha256": "395d3d49d6665abc6ce967b660fafbcfcb64b94dfe33a3cb57a42f6d62983384"
+    },
+    {
+      "path": "www/html5/assets/m81314/original/1712595558f68d367ea3576c7e2a61e2f9ef2ec8ef6bf3f1265f933a84dcc13f.map",
+      "url": "https://raw.githubusercontent.com/VuongGiaKayn98/BangBang_Offline/c1cf0f2bec9a35ee16066c47800703027d9b80e2/www/html5/assets/m81314/original/1712595558f68d367ea3576c7e2a61e2f9ef2ec8ef6bf3f1265f933a84dcc13f.map",
+      "treeBlobSha": "b2e1f127e74844e4abe531e388db904b15f47b38",
+      "httpStatus": 206,
+      "contentRange": "bytes 0-35/40998",
+      "header": [
+        1006,
+        31402,
+        2928,
+        2160,
+        40998,
+        12,
+        900,
+        3,
+        0
+      ],
+      "headerSha256": "76e86b8a51769039fb1808ba6a8b11d1286cc835901ce6109ef32a73cd7b187c"
+    },
+    {
+      "path": "www/html5/assets/m81314/original/184f690f3dc68e7f595adf6a82ae948154d8f1391b74986a196473c3ace67d3f.map",
+      "url": "https://raw.githubusercontent.com/VuongGiaKayn98/BangBang_Offline/c1cf0f2bec9a35ee16066c47800703027d9b80e2/www/html5/assets/m81314/original/184f690f3dc68e7f595adf6a82ae948154d8f1391b74986a196473c3ace67d3f.map",
+      "treeBlobSha": "928c3f4da163547c7b972197859cffd4796efdc5",
+      "httpStatus": 206,
+      "contentRange": "bytes 0-35/42678",
+      "header": [
+        1006,
+        603,
+        1748,
+        3140,
+        42678,
+        12,
+        900,
+        3,
+        0
+      ],
+      "headerSha256": "6004ce119a83706cd2252bfae0f647457105c268427df1a70b61288ec56f56e0"
+    },
+    {
+      "path": "www/html5/assets/m81314/original/20dbdaf01048ed8b13c3f38fa11e766ec52674038d67492a59f2320a447f57e4.map",
+      "url": "https://raw.githubusercontent.com/VuongGiaKayn98/BangBang_Offline/c1cf0f2bec9a35ee16066c47800703027d9b80e2/www/html5/assets/m81314/original/20dbdaf01048ed8b13c3f38fa11e766ec52674038d67492a59f2320a447f57e4.map",
+      "treeBlobSha": "67aa7023fb3225ec96dd86080e6db540c657cd0c",
+      "httpStatus": 206,
+      "contentRange": "bytes 0-35/57866",
+      "header": [
+        1006,
+        306,
+        1728,
+        3888,
+        57866,
+        12,
+        1200,
+        3,
+        0
+      ],
+      "headerSha256": "29ba2f3b1e66242c36ffce849dd2138b35a67a1fcf0ace94b58cda0f72be9d2c"
+    },
+    {
+      "path": "www/html5/assets/m81314/original/2361ac1a2106b5927cf04eabd30d7d97762b1dc412eeefbe369ebf87cd69a771.map",
+      "url": "https://raw.githubusercontent.com/VuongGiaKayn98/BangBang_Offline/c1cf0f2bec9a35ee16066c47800703027d9b80e2/www/html5/assets/m81314/original/2361ac1a2106b5927cf04eabd30d7d97762b1dc412eeefbe369ebf87cd69a771.map",
+      "treeBlobSha": "6aeed2282cc982914119d16ef39b6e36da9a78d9",
+      "httpStatus": 206,
+      "contentRange": "bytes 0-35/29248",
+      "header": [
+        1006,
+        202,
+        1800,
+        1872,
+        29248,
+        12,
+        600,
+        3,
+        0
+      ],
+      "headerSha256": "cf608d45dc7f72a8a605beb8757232071c96a5fb7d8db5c20b8afb83d0ee5b66"
+    },
+    {
+      "path": "www/html5/assets/m81314/original/2828c13b9b2b445b3f886fbec6909b8e32ed72ec4653207ef32c44fe8a70d0d7.map",
+      "url": "https://raw.githubusercontent.com/VuongGiaKayn98/BangBang_Offline/c1cf0f2bec9a35ee16066c47800703027d9b80e2/www/html5/assets/m81314/original/2828c13b9b2b445b3f886fbec6909b8e32ed72ec4653207ef32c44fe8a70d0d7.map",
+      "treeBlobSha": "b838756eb357ed4850c63ac8ad0c1807e44e5e28",
+      "httpStatus": 206,
+      "contentRange": "bytes 0-35/36596",
+      "header": [
+        1006,
+        31601,
+        2928,
+        2160,
+        36596,
+        12,
+        900,
+        3,
+        0
+      ],
+      "headerSha256": "e9e9878362c46ef3a36d1dc1973bd37c319563dcd1a228c11050a312d3c7657a"
+    },
+    {
+      "path": "www/html5/assets/m81314/original/29cd00d2e500300c858b3814206a34f514a835d6dc536f9df284c6cc782ce772.map",
+      "url": "https://raw.githubusercontent.com/VuongGiaKayn98/BangBang_Offline/c1cf0f2bec9a35ee16066c47800703027d9b80e2/www/html5/assets/m81314/original/29cd00d2e500300c858b3814206a34f514a835d6dc536f9df284c6cc782ce772.map",
+      "treeBlobSha": "c9da16d8dd6207580f479468afefa0e3d6613047",
+      "httpStatus": 206,
+      "contentRange": "bytes 0-35/48318",
+      "header": [
+        1006,
+        211,
+        1440,
+        2701,
+        48318,
+        12,
+        900,
+        3,
+        0
+      ],
+      "headerSha256": "92e2f26e427961ee9579b45303a6c667257bf965ed0a182bf46ce9defbb6037e"
+    },
+    {
+      "path": "www/html5/assets/m81314/original/2a8a01303af3586674c8f41fdb0844569ebc59f5be01eab8259ce7704464ffc0.map",
+      "url": "https://raw.githubusercontent.com/VuongGiaKayn98/BangBang_Offline/c1cf0f2bec9a35ee16066c47800703027d9b80e2/www/html5/assets/m81314/original/2a8a01303af3586674c8f41fdb0844569ebc59f5be01eab8259ce7704464ffc0.map",
+      "treeBlobSha": "d1dea6287e26a5ca12909aeec6c7d26014fdc95c",
+      "httpStatus": 206,
+      "contentRange": "bytes 0-35/44544",
+      "header": [
+        1006,
+        702,
+        1440,
+        4752,
+        44544,
+        12,
+        900,
+        3,
+        0
+      ],
+      "headerSha256": "fc8960ec6281e2a6e0c8c65f37a5b7453ed946fe40aa2be6177bb70b9884379d"
+    },
+    {
+      "path": "www/html5/assets/m81314/original/2debebed38e2ce5cc748edb7ba5a3d7d3ec19e3756d188d8272b09c135b043e6.map",
+      "url": "https://raw.githubusercontent.com/VuongGiaKayn98/BangBang_Offline/c1cf0f2bec9a35ee16066c47800703027d9b80e2/www/html5/assets/m81314/original/2debebed38e2ce5cc748edb7ba5a3d7d3ec19e3756d188d8272b09c135b043e6.map",
+      "treeBlobSha": "00eb635b1536fecdcf8d34af3afdf98144a152ac",
+      "httpStatus": 206,
+      "contentRange": "bytes 0-35/41814",
+      "header": [
+        1006,
+        31503,
+        3264,
+        2880,
+        41814,
+        12,
+        900,
+        3,
+        0
+      ],
+      "headerSha256": "7e0da713323fe09612fd69f23f4026b89c17ec97d6d3cff3207fe1516fe91f3a"
+    },
+    {
+      "path": "www/html5/assets/m81314/original/2e41f780d42a25b9cc67a1ae79409b22cf17e1e3363da9d12fe2403663c54e03.map",
+      "url": "https://raw.githubusercontent.com/VuongGiaKayn98/BangBang_Offline/c1cf0f2bec9a35ee16066c47800703027d9b80e2/www/html5/assets/m81314/original/2e41f780d42a25b9cc67a1ae79409b22cf17e1e3363da9d12fe2403663c54e03.map",
+      "treeBlobSha": "e48c5d6a9bc0588989679bc19f6630fc8c2dbe37",
+      "httpStatus": 206,
+      "contentRange": "bytes 0-35/61354",
+      "header": [
+        1006,
+        501,
+        2400,
+        2400,
+        61354,
+        12,
+        900,
+        3,
+        0
+      ],
+      "headerSha256": "e9a519ca6050408058dba88308c06ed9890d82baec632c165bc9747643981635"
+    },
+    {
+      "path": "www/html5/assets/m81314/original/3361dcb7a29619360007a85d3c6ca71ddb5fc281bf7f439ca43c39fc6f7880ec.map",
+      "url": "https://raw.githubusercontent.com/VuongGiaKayn98/BangBang_Offline/c1cf0f2bec9a35ee16066c47800703027d9b80e2/www/html5/assets/m81314/original/3361dcb7a29619360007a85d3c6ca71ddb5fc281bf7f439ca43c39fc6f7880ec.map",
+      "treeBlobSha": "1fd728a34ae8a2328212ab21453d710840362e09",
+      "httpStatus": 206,
+      "contentRange": "bytes 0-35/19760",
+      "header": [
+        1006,
+        31602,
+        1656,
+        2160,
+        19760,
+        12,
+        900,
+        3,
+        0
+      ],
+      "headerSha256": "007056e58ad578cf7ced5686cf1b2c7de346556afbdb3ce14859c57e21db22fa"
+    },
+    {
+      "path": "www/html5/assets/m81314/original/3a931857336ecae7e0486df5133f8ef1cca7382f5366b377eba3b9ebe4d2ac15.map",
+      "url": "https://raw.githubusercontent.com/VuongGiaKayn98/BangBang_Offline/c1cf0f2bec9a35ee16066c47800703027d9b80e2/www/html5/assets/m81314/original/3a931857336ecae7e0486df5133f8ef1cca7382f5366b377eba3b9ebe4d2ac15.map",
+      "treeBlobSha": "0edd1a0d636d18abe8d8ba442ce8e03eab5c7039",
+      "httpStatus": 206,
+      "contentRange": "bytes 0-35/46284",
+      "header": [
+        1006,
+        212,
+        1728,
+        3240,
+        46284,
+        12,
+        900,
+        3,
+        0
+      ],
+      "headerSha256": "83cb8a07d93efba0c8f960ee3a5a0491ddabfb70721c8ec7c6f8e12f88d9c417"
+    },
+    {
+      "path": "www/html5/assets/m81314/original/43f0025fe3774507108bc3649780d86a199b22a6210bcc476dcf6d62072e03f2.map",
+      "url": "https://raw.githubusercontent.com/VuongGiaKayn98/BangBang_Offline/c1cf0f2bec9a35ee16066c47800703027d9b80e2/www/html5/assets/m81314/original/43f0025fe3774507108bc3649780d86a199b22a6210bcc476dcf6d62072e03f2.map",
+      "treeBlobSha": "57bbc112e86921232c2c58c6ec6b4a1272dfa28d",
+      "httpStatus": 206,
+      "contentRange": "bytes 0-35/40782",
+      "header": [
+        1006,
+        602,
+        1728,
+        3295,
+        40782,
+        12,
+        900,
+        3,
+        0
+      ],
+      "headerSha256": "db97df2a7664c40a1ba998a1c8f970f93d43ad691185c95abf84e204d02ba0eb"
+    },
+    {
+      "path": "www/html5/assets/m81314/original/4eb5e93cba7658182e88f527b9649657d7b98dd701b1dd427dabab868fb71df0.map",
+      "url": "https://raw.githubusercontent.com/VuongGiaKayn98/BangBang_Offline/c1cf0f2bec9a35ee16066c47800703027d9b80e2/www/html5/assets/m81314/original/4eb5e93cba7658182e88f527b9649657d7b98dd701b1dd427dabab868fb71df0.map",
+      "treeBlobSha": "64ae72db6f1e96de57f5de4513ca639d37305cb8",
+      "httpStatus": 206,
+      "contentRange": "bytes 0-35/61438",
+      "header": [
+        1006,
+        501,
+        2400,
+        2400,
+        61438,
+        13,
+        900,
+        3,
+        0
+      ],
+      "headerSha256": "8c2523864e1d7fc7a088718198305da6e0719c136dd2cd8177f6dd36fe0c70d9"
+    },
+    {
+      "path": "www/html5/assets/m81314/original/53b8df05d5741ac37de6dbba9cf2085032dfb264f3d6ab2d0e04d2244e2536cc.map",
+      "url": "https://raw.githubusercontent.com/VuongGiaKayn98/BangBang_Offline/c1cf0f2bec9a35ee16066c47800703027d9b80e2/www/html5/assets/m81314/original/53b8df05d5741ac37de6dbba9cf2085032dfb264f3d6ab2d0e04d2244e2536cc.map",
+      "treeBlobSha": "516ab45a3e69e4d1ce8466c5c68b31b60e84cfed",
+      "httpStatus": 206,
+      "contentRange": "bytes 0-35/34674",
+      "header": [
+        1006,
+        31401,
+        2928,
+        2160,
+        34674,
+        12,
+        900,
+        3,
+        0
+      ],
+      "headerSha256": "070ab7608c642d596828c4e881428d1687ff1e55ed0e2a220d315e5e07612136"
+    },
+    {
+      "path": "www/html5/assets/m81314/original/56cd5383937d4006ce2babcaf5ee64266932d43465a433ccf8a0b0f421744366.map",
+      "url": "https://raw.githubusercontent.com/VuongGiaKayn98/BangBang_Offline/c1cf0f2bec9a35ee16066c47800703027d9b80e2/www/html5/assets/m81314/original/56cd5383937d4006ce2babcaf5ee64266932d43465a433ccf8a0b0f421744366.map",
+      "treeBlobSha": "927e71ccc609058d27e83482fd4c97952e7e6a9d",
+      "httpStatus": 206,
+      "contentRange": "bytes 0-35/59496",
+      "header": [
+        1006,
+        0,
+        2160,
+        4536,
+        59496,
+        12,
+        900,
+        3,
+        0
+      ],
+      "headerSha256": "5f06a466ae2c808bf65c88c6cba8f4b0d7593ea871d596142c5d9407ba5180bc"
+    },
+    {
+      "path": "www/html5/assets/m81314/original/5da632eb27d585667991674fb97f8a7ea63bff8563d90330e68c1780ffe9345d.map",
+      "url": "https://raw.githubusercontent.com/VuongGiaKayn98/BangBang_Offline/c1cf0f2bec9a35ee16066c47800703027d9b80e2/www/html5/assets/m81314/original/5da632eb27d585667991674fb97f8a7ea63bff8563d90330e68c1780ffe9345d.map",
+      "treeBlobSha": "8cb2c329b2bd62eaf92d969d3840e1246092b95c",
+      "httpStatus": 206,
+      "contentRange": "bytes 0-35/63404",
+      "header": [
+        1006,
+        502,
+        2400,
+        2400,
+        63404,
+        13,
+        900,
+        3,
+        0
+      ],
+      "headerSha256": "fe57a1689423cd1fe7c759c9eb4b29deedf397067f0b40b66634764931edf127"
+    },
+    {
+      "path": "www/html5/assets/m81314/original/6bcf8cdaa9e20a058b25cbdc7bb909fbdb9a1dd6f2bbf329c73ca4bf22cc1289.map",
+      "url": "https://raw.githubusercontent.com/VuongGiaKayn98/BangBang_Offline/c1cf0f2bec9a35ee16066c47800703027d9b80e2/www/html5/assets/m81314/original/6bcf8cdaa9e20a058b25cbdc7bb909fbdb9a1dd6f2bbf329c73ca4bf22cc1289.map",
+      "treeBlobSha": "a12163ca16cc1944d73cf973536f946abab47883",
+      "httpStatus": 206,
+      "contentRange": "bytes 0-35/38340",
+      "header": [
+        1006,
+        0,
+        1728,
+        2880,
+        38340,
+        12,
+        900,
+        3,
+        0
+      ],
+      "headerSha256": "cbf19c9eff4e4f57eb4a2643a63ca7d0ae62ba88697d0fc7f6b7c75094fa6562"
+    },
+    {
+      "path": "www/html5/assets/m81314/original/70a2bda77b57aff038429a66b0a7aebc1e0192d6160c1e53613dfa500e4ecfc2.map",
+      "url": "https://raw.githubusercontent.com/VuongGiaKayn98/BangBang_Offline/c1cf0f2bec9a35ee16066c47800703027d9b80e2/www/html5/assets/m81314/original/70a2bda77b57aff038429a66b0a7aebc1e0192d6160c1e53613dfa500e4ecfc2.map",
+      "treeBlobSha": "918305753f3222154adb319032816ef1869742f1",
+      "httpStatus": 206,
+      "contentRange": "bytes 0-35/37128",
+      "header": [
+        1006,
+        31201,
+        2976,
+        1920,
+        37128,
+        12,
+        900,
+        3,
+        0
+      ],
+      "headerSha256": "9743958bcbcefb29989729c137d52c8713190e9052e1438c14a3e2d63e23867a"
+    },
+    {
+      "path": "www/html5/assets/m81314/original/7484fd5b48227166ede79f372c5957c9c19382892cb6bc07c3271bec98b711d5.map",
+      "url": "https://raw.githubusercontent.com/VuongGiaKayn98/BangBang_Offline/c1cf0f2bec9a35ee16066c47800703027d9b80e2/www/html5/assets/m81314/original/7484fd5b48227166ede79f372c5957c9c19382892cb6bc07c3271bec98b711d5.map",
+      "treeBlobSha": "e0a14c1969f1308699e697b3e6b007c41654bd2e",
+      "httpStatus": 206,
+      "contentRange": "bytes 0-35/30590",
+      "header": [
+        1006,
+        31202,
+        2976,
+        1920,
+        30590,
+        12,
+        900,
+        3,
+        0
+      ],
+      "headerSha256": "27db5657261c31fa2aeba057f66fa79c32fbce81855833b0c7a3a5d3d7162ab3"
+    },
+    {
+      "path": "www/html5/assets/m81314/original/77594140837da09ca9e6e9967a86f26485c25ca6f7ef963e70c1850045d1c5fe.map",
+      "url": "https://raw.githubusercontent.com/VuongGiaKayn98/BangBang_Offline/c1cf0f2bec9a35ee16066c47800703027d9b80e2/www/html5/assets/m81314/original/77594140837da09ca9e6e9967a86f26485c25ca6f7ef963e70c1850045d1c5fe.map",
+      "treeBlobSha": "5e2d67398b5eb0181f8c64b1414dae793319bfea",
+      "httpStatus": 206,
+      "contentRange": "bytes 0-35/57692",
+      "header": [
+        1006,
+        503,
+        2400,
+        2400,
+        57692,
+        12,
+        900,
+        3,
+        0
+      ],
+      "headerSha256": "ff1ac168f5845e650f5c7dcbe5b0155fc74059d06475dacd1eba7f178dbea968"
+    },
+    {
+      "path": "www/html5/assets/m81314/original/7d462a521ed9fa3ff79c452982b6e9f1f4462fe9b255c4f0a9c262e038227d0f.map",
+      "url": "https://raw.githubusercontent.com/VuongGiaKayn98/BangBang_Offline/c1cf0f2bec9a35ee16066c47800703027d9b80e2/www/html5/assets/m81314/original/7d462a521ed9fa3ff79c452982b6e9f1f4462fe9b255c4f0a9c262e038227d0f.map",
+      "treeBlobSha": "d087a2326a81f88483b9b1ddef7debb38a1c6e76",
+      "httpStatus": 206,
+      "contentRange": "bytes 0-35/32944",
+      "header": [
+        1006,
+        31501,
+        2784,
+        2304,
+        32944,
+        12,
+        900,
+        3,
+        0
+      ],
+      "headerSha256": "c91aa0242b220a3f4e11e3573a7257e77e2e0bd3c05d15c6903edebfb0cfc563"
+    },
+    {
+      "path": "www/html5/assets/m81314/original/89720ff8c167f4ffbcd4c68323cf75f220def7a395369b35764e1136e155b76c.map",
+      "url": "https://raw.githubusercontent.com/VuongGiaKayn98/BangBang_Offline/c1cf0f2bec9a35ee16066c47800703027d9b80e2/www/html5/assets/m81314/original/89720ff8c167f4ffbcd4c68323cf75f220def7a395369b35764e1136e155b76c.map",
+      "treeBlobSha": "6de04b4d47b76e2c0bdf165e454cddc501842b09",
+      "httpStatus": 206,
+      "contentRange": "bytes 0-35/42762",
+      "header": [
+        1006,
+        603,
+        1748,
+        3140,
+        42762,
+        13,
+        900,
+        3,
+        0
+      ],
+      "headerSha256": "f7214851e52c72712186c55b037135549965a6b79563dde5089b3cbd77836d88"
+    },
+    {
+      "path": "www/html5/assets/m81314/original/8a0556a7ecb109fa0ffce2ad2739c0532aba30a9616778659907e4efbac16041.map",
+      "url": "https://raw.githubusercontent.com/VuongGiaKayn98/BangBang_Offline/c1cf0f2bec9a35ee16066c47800703027d9b80e2/www/html5/assets/m81314/original/8a0556a7ecb109fa0ffce2ad2739c0532aba30a9616778659907e4efbac16041.map",
+      "treeBlobSha": "b5b52744714456cdd28673f30d1cbf63661fdecc",
+      "httpStatus": 206,
+      "contentRange": "bytes 0-35/61154",
+      "header": [
+        1006,
+        305,
+        1728,
+        3888,
+        61154,
+        12,
+        900,
+        3,
+        0
+      ],
+      "headerSha256": "37fb2dc62378d9220f805a2457db0eb02043950cf8350d6631fa9c0ebe9b4989"
+    },
+    {
+      "path": "www/html5/assets/m81314/original/91da59ec5b5f9112f3d8274ddcb9d42be82b1d8e83895c608b6f458702fdf7fc.map",
+      "url": "https://raw.githubusercontent.com/VuongGiaKayn98/BangBang_Offline/c1cf0f2bec9a35ee16066c47800703027d9b80e2/www/html5/assets/m81314/original/91da59ec5b5f9112f3d8274ddcb9d42be82b1d8e83895c608b6f458702fdf7fc.map",
+      "treeBlobSha": "87c623204431cea260191dc73076f6859d327f00",
+      "httpStatus": 206,
+      "contentRange": "bytes 0-35/28032",
+      "header": [
+        1006,
+        30103,
+        1632,
+        2880,
+        28032,
+        12,
+        900,
+        3,
+        0
+      ],
+      "headerSha256": "43645490596dc22f711170500a25b9eefb3b6f1120fbdf1694eeb5e5bb8852b3"
+    },
+    {
+      "path": "www/html5/assets/m81314/original/963e098e46c2f911dc52311fd41d70b6634c170ef66e2506837cd9b981425dba.map",
+      "url": "https://raw.githubusercontent.com/VuongGiaKayn98/BangBang_Offline/c1cf0f2bec9a35ee16066c47800703027d9b80e2/www/html5/assets/m81314/original/963e098e46c2f911dc52311fd41d70b6634c170ef66e2506837cd9b981425dba.map",
+      "treeBlobSha": "a8570ff73a5cb1a3c020f5fe22d4dd364e03f388",
+      "httpStatus": 206,
+      "contentRange": "bytes 0-35/30478",
+      "header": [
+        1006,
+        31302,
+        1968,
+        2640,
+        30478,
+        12,
+        900,
+        3,
+        0
+      ],
+      "headerSha256": "0358c22b508460bfc06bf34366fa681c1ce7e3eaf7c302dd3986239a3612cb96"
+    },
+    {
+      "path": "www/html5/assets/m81314/original/96726d13fcb4d180f68d9899309e072340cb4450b094a76ac6b61b48bf54aa1f.map",
+      "url": "https://raw.githubusercontent.com/VuongGiaKayn98/BangBang_Offline/c1cf0f2bec9a35ee16066c47800703027d9b80e2/www/html5/assets/m81314/original/96726d13fcb4d180f68d9899309e072340cb4450b094a76ac6b61b48bf54aa1f.map",
+      "treeBlobSha": "a10580180b07c7d372f95e47509eda21a3e593e3",
+      "httpStatus": 206,
+      "contentRange": "bytes 0-35/36154",
+      "header": [
+        1006,
+        401,
+        1752,
+        2400,
+        36154,
+        12,
+        600,
+        3,
+        0
+      ],
+      "headerSha256": "ffe8883f49533be9aae78b242ed4910e45257f955ce614aae265d588cbebcc0d"
+    },
+    {
+      "path": "www/html5/assets/m81314/original/972a549eba075400e70ccb8d9b40dd3fce395a2afd0fc07c52fd1fa284e69fee.map",
+      "url": "https://raw.githubusercontent.com/VuongGiaKayn98/BangBang_Offline/c1cf0f2bec9a35ee16066c47800703027d9b80e2/www/html5/assets/m81314/original/972a549eba075400e70ccb8d9b40dd3fce395a2afd0fc07c52fd1fa284e69fee.map",
+      "treeBlobSha": "a6f83107f004bca85e4454a984dcc0331da6eb3d",
+      "httpStatus": 206,
+      "contentRange": "bytes 0-35/33304",
+      "header": [
+        1006,
+        31203,
+        2976,
+        1920,
+        33304,
+        12,
+        900,
+        3,
+        0
+      ],
+      "headerSha256": "e2c4b314de3acf6f3dcef4851ead22f3cb500d9ce363b7a7b6b4ca6d4d104678"
+    },
+    {
+      "path": "www/html5/assets/m81314/original/a68071b4d629b15155aea717bbc7eb0120bf015b08808f9c0f743cd23c9cd441.map",
+      "url": "https://raw.githubusercontent.com/VuongGiaKayn98/BangBang_Offline/c1cf0f2bec9a35ee16066c47800703027d9b80e2/www/html5/assets/m81314/original/a68071b4d629b15155aea717bbc7eb0120bf015b08808f9c0f743cd23c9cd441.map",
+      "treeBlobSha": "c439b17ad23cba81c05609652fffb59a720b3d77",
+      "httpStatus": 206,
+      "contentRange": "bytes 0-35/27450",
+      "header": [
+        1006,
+        31403,
+        1488,
+        2352,
+        27450,
+        12,
+        900,
+        3,
+        0
+      ],
+      "headerSha256": "85b7a084a14888664e200ad1863da434a01ccadd334e377a16b2c73fc76dc953"
+    },
+    {
+      "path": "www/html5/assets/m81314/original/a7fcae916b6d85d38c0353e9dacba8a4ad8ef795ad82a5552ee85c427a88140b.map",
+      "url": "https://raw.githubusercontent.com/VuongGiaKayn98/BangBang_Offline/c1cf0f2bec9a35ee16066c47800703027d9b80e2/www/html5/assets/m81314/original/a7fcae916b6d85d38c0353e9dacba8a4ad8ef795ad82a5552ee85c427a88140b.map",
+      "treeBlobSha": "3c892f9283311e7049a538989a4d9e72ffad16e2",
+      "httpStatus": 206,
+      "contentRange": "bytes 0-35/27864",
+      "header": [
+        1006,
+        31502,
+        1968,
+        2448,
+        27864,
+        12,
+        900,
+        3,
+        0
+      ],
+      "headerSha256": "aaf6eb0e6c3c42bde1c4f5a728fecd3cabe3f4eafc8072dde07c573e988c076f"
+    },
+    {
+      "path": "www/html5/assets/m81314/original/aa6b91f33527390a1234cce77c6717ec50ef4f90befda411ce902ded8308f5f2.map",
+      "url": "https://raw.githubusercontent.com/VuongGiaKayn98/BangBang_Offline/c1cf0f2bec9a35ee16066c47800703027d9b80e2/www/html5/assets/m81314/original/aa6b91f33527390a1234cce77c6717ec50ef4f90befda411ce902ded8308f5f2.map",
+      "treeBlobSha": "03f7eb2c676dec9e3027e8d571ae8dae8940aaed",
+      "httpStatus": 206,
+      "contentRange": "bytes 0-35/63320",
+      "header": [
+        1006,
+        502,
+        2400,
+        2400,
+        63320,
+        12,
+        900,
+        3,
+        0
+      ],
+      "headerSha256": "5de54cb5d76cbbe3cc28092dd27765ef7e5f72cbfcd2c593aa948bdd97fff6ad"
+    },
+    {
+      "path": "www/html5/assets/m81314/original/af152ddc6f77e8837012cb4a0f90acdc968c2c6508b65e0cebd7ce65f40ffada.map",
+      "url": "https://raw.githubusercontent.com/VuongGiaKayn98/BangBang_Offline/c1cf0f2bec9a35ee16066c47800703027d9b80e2/www/html5/assets/m81314/original/af152ddc6f77e8837012cb4a0f90acdc968c2c6508b65e0cebd7ce65f40ffada.map",
+      "treeBlobSha": "a6fb2b6a97f0f2f300fe856f3e42c8c705b74b50",
+      "httpStatus": 206,
+      "contentRange": "bytes 0-35/56644",
+      "header": [
+        1006,
+        302,
+        1728,
+        3888,
+        56644,
+        12,
+        900,
+        3,
+        0
+      ],
+      "headerSha256": "8c39be1b850db1c1d5a614eac7b0c81520de128108da48f9f1c30a2da86daacc"
+    },
+    {
+      "path": "www/html5/assets/m81314/original/b546e0b4562ee5e33d0ef748571f1cf1753eabb3665f36cdf52ed8c2d8a00961.map",
+      "url": "https://raw.githubusercontent.com/VuongGiaKayn98/BangBang_Offline/c1cf0f2bec9a35ee16066c47800703027d9b80e2/www/html5/assets/m81314/original/b546e0b4562ee5e33d0ef748571f1cf1753eabb3665f36cdf52ed8c2d8a00961.map",
+      "treeBlobSha": "81ccfbf7e0a2f9f401ab0cc79e2e7532d52ef4e0",
+      "httpStatus": 206,
+      "contentRange": "bytes 0-35/50016",
+      "header": [
+        1006,
+        504,
+        2400,
+        2400,
+        50016,
+        12,
+        900,
+        3,
+        0
+      ],
+      "headerSha256": "c3ef051d1c87e8a5ebdf3187a37977269d9eeae15898a51d1a17bbb8a9c3b7fb"
+    },
+    {
+      "path": "www/html5/assets/m81314/original/b823feee19827bbc76deefc86ffa13536c52a4e6d2f9c71eba9330440c354640.map",
+      "url": "https://raw.githubusercontent.com/VuongGiaKayn98/BangBang_Offline/c1cf0f2bec9a35ee16066c47800703027d9b80e2/www/html5/assets/m81314/original/b823feee19827bbc76deefc86ffa13536c52a4e6d2f9c71eba9330440c354640.map",
+      "treeBlobSha": "ac0d78854470176a93b4285ce3701b25d3d24f87",
+      "httpStatus": 206,
+      "contentRange": "bytes 0-35/21104",
+      "header": [
+        1006,
+        203,
+        1440,
+        1632,
+        21104,
+        12,
+        600,
+        3,
+        0
+      ],
+      "headerSha256": "a8382843642fcb5acbc861f0d846054734d92c4b6c9f83e4c3dd30f5872fa9f8"
+    },
+    {
+      "path": "www/html5/assets/m81314/original/bbcb32edbce556d51be581b16a8466afbfd638364e29dde70a5fa62573bb829a.map",
+      "url": "https://raw.githubusercontent.com/VuongGiaKayn98/BangBang_Offline/c1cf0f2bec9a35ee16066c47800703027d9b80e2/www/html5/assets/m81314/original/bbcb32edbce556d51be581b16a8466afbfd638364e29dde70a5fa62573bb829a.map",
+      "treeBlobSha": "8adc044bc5de9de46c9ceb9258b087f36e6b351d",
+      "httpStatus": 206,
+      "contentRange": "bytes 0-35/50832",
+      "header": [
+        1006,
+        505,
+        2400,
+        2400,
+        50832,
+        12,
+        900,
+        3,
+        0
+      ],
+      "headerSha256": "6d2672bf7dfdaea6d1fcdd2453eba1f40dbb51debf86655217d30f60a05fb4b0"
+    },
+    {
+      "path": "www/html5/assets/m81314/original/bc329b9cdc7bb155f389146b9cb38e05f1f605b7553395b0e46dba41acb16093.map",
+      "url": "https://raw.githubusercontent.com/VuongGiaKayn98/BangBang_Offline/c1cf0f2bec9a35ee16066c47800703027d9b80e2/www/html5/assets/m81314/original/bc329b9cdc7bb155f389146b9cb38e05f1f605b7553395b0e46dba41acb16093.map",
+      "treeBlobSha": "1e560e783f558e597ee0cdce724e86e381e55a97",
+      "httpStatus": 206,
+      "contentRange": "bytes 0-35/46838",
+      "header": [
+        1006,
+        303,
+        1728,
+        3888,
+        46838,
+        12,
+        900,
+        3,
+        0
+      ],
+      "headerSha256": "8bada77e549d3b6dd4adb604079467905ec76039f93f8bda4ecb1a9e222d1e44"
+    },
+    {
+      "path": "www/html5/assets/m81314/original/c15e8b02de72afe300a2f1e92bfc8571f48ae2b22a4869291b1836782e14a4f0.map",
+      "url": "https://raw.githubusercontent.com/VuongGiaKayn98/BangBang_Offline/c1cf0f2bec9a35ee16066c47800703027d9b80e2/www/html5/assets/m81314/original/c15e8b02de72afe300a2f1e92bfc8571f48ae2b22a4869291b1836782e14a4f0.map",
+      "treeBlobSha": "80204a1d67f4e080d1e96a4b69468e9d416f3566",
+      "httpStatus": 206,
+      "contentRange": "bytes 0-35/25448",
+      "header": [
+        1006,
+        406,
+        1704,
+        1704,
+        25448,
+        12,
+        600,
+        3,
+        0
+      ],
+      "headerSha256": "086c4e141dffacd2d1217679144e2fd65a9bc0c9238db8fa3a673c958e678e85"
+    },
+    {
+      "path": "www/html5/assets/m81314/original/c9ccdf09c27259729bbf68e40a977f6e3d4130c93123666cbfa7167100b8385e.map",
+      "url": "https://raw.githubusercontent.com/VuongGiaKayn98/BangBang_Offline/c1cf0f2bec9a35ee16066c47800703027d9b80e2/www/html5/assets/m81314/original/c9ccdf09c27259729bbf68e40a977f6e3d4130c93123666cbfa7167100b8385e.map",
+      "treeBlobSha": "668feff64f94678fe77f3f7814b2e63b42172fda",
+      "httpStatus": 206,
+      "contentRange": "bytes 0-35/27846",
+      "header": [
+        1006,
+        30101,
+        3168,
+        1392,
+        27846,
+        12,
+        900,
+        3,
+        0
+      ],
+      "headerSha256": "105979ac99b8e1a57776bc2ad9ecdeeae3f7fad4bde8945a403474e55bcc66e4"
+    },
+    {
+      "path": "www/html5/assets/m81314/original/c9d355360a909880eaba7c9a561b1eed33ba3db7a7fb76b596c21091ee8ed1d9.map",
+      "url": "https://raw.githubusercontent.com/VuongGiaKayn98/BangBang_Offline/c1cf0f2bec9a35ee16066c47800703027d9b80e2/www/html5/assets/m81314/original/c9d355360a909880eaba7c9a561b1eed33ba3db7a7fb76b596c21091ee8ed1d9.map",
+      "treeBlobSha": "e9d3207abf65967dee160e525db4b53e737bac3e",
+      "httpStatus": 206,
+      "contentRange": "bytes 0-35/27870",
+      "header": [
+        1006,
+        405,
+        1968,
+        1440,
+        27870,
+        12,
+        600,
+        3,
+        0
+      ],
+      "headerSha256": "ecd1015ea27f95c2d35c0ccde12170d4af797448779576133293d39276eba1c5"
+    },
+    {
+      "path": "www/html5/assets/m81314/original/cd5762b325096ad5735f4a3a263b231d1fca7ecc94b5e3fb341916fbee93d0ad.map",
+      "url": "https://raw.githubusercontent.com/VuongGiaKayn98/BangBang_Offline/c1cf0f2bec9a35ee16066c47800703027d9b80e2/www/html5/assets/m81314/original/cd5762b325096ad5735f4a3a263b231d1fca7ecc94b5e3fb341916fbee93d0ad.map",
+      "treeBlobSha": "c880300e0cacc76398bb7370ecbccc7ec4b92630",
+      "httpStatus": 206,
+      "contentRange": "bytes 0-35/62312",
+      "header": [
+        1006,
+        506,
+        2424,
+        2016,
+        62312,
+        12,
+        900,
+        3,
+        0
+      ],
+      "headerSha256": "6493c5b2af8beea4a08a0c80bf36f6f7dd77c9ca841e56db18e2bb0b807ff7b7"
+    },
+    {
+      "path": "www/html5/assets/m81314/original/cd8a8061ac92547bd8141c5fd8396555fc823974750fb28561eae3368e587177.map",
+      "url": "https://raw.githubusercontent.com/VuongGiaKayn98/BangBang_Offline/c1cf0f2bec9a35ee16066c47800703027d9b80e2/www/html5/assets/m81314/original/cd8a8061ac92547bd8141c5fd8396555fc823974750fb28561eae3368e587177.map",
+      "treeBlobSha": "cef945148abf962ce4a721361c69d443ed8ed1c3",
+      "httpStatus": 206,
+      "contentRange": "bytes 0-35/32866",
+      "header": [
+        1006,
+        0,
+        1728,
+        2624,
+        32866,
+        12,
+        0,
+        3,
+        0
+      ],
+      "headerSha256": "08206db9c4c344142c1f75894c71f104131dc1ad554cd7f597870d825fb74390"
+    },
+    {
+      "path": "www/html5/assets/m81314/original/de6730b5f2ddc3fa8b6e56fd1cb0f102dbcaed0d6a90db9f3b7b658ade31a119.map",
+      "url": "https://raw.githubusercontent.com/VuongGiaKayn98/BangBang_Offline/c1cf0f2bec9a35ee16066c47800703027d9b80e2/www/html5/assets/m81314/original/de6730b5f2ddc3fa8b6e56fd1cb0f102dbcaed0d6a90db9f3b7b658ade31a119.map",
+      "treeBlobSha": "3683fffd1ace43e690fc508b93e64d4d46e0eff8",
+      "httpStatus": 206,
+      "contentRange": "bytes 0-35/29336",
+      "header": [
+        1006,
+        402,
+        1488,
+        2304,
+        29336,
+        12,
+        600,
+        3,
+        0
+      ],
+      "headerSha256": "1eab0bc0fac9ba496249b70ed17dd0cc83871a9bf08ff865b18df6f0ab2ca9b2"
+    },
+    {
+      "path": "www/html5/assets/m81314/original/df5f5fe3bc4d9961d61e0ad0e82777574e1119ecc846b859a3bf9ae29c6d9466.map",
+      "url": "https://raw.githubusercontent.com/VuongGiaKayn98/BangBang_Offline/c1cf0f2bec9a35ee16066c47800703027d9b80e2/www/html5/assets/m81314/original/df5f5fe3bc4d9961d61e0ad0e82777574e1119ecc846b859a3bf9ae29c6d9466.map",
+      "treeBlobSha": "8aec5391b252599de1694c6203b5430e7358a620",
+      "httpStatus": 206,
+      "contentRange": "bytes 0-35/32650",
+      "header": [
+        1006,
+        30102,
+        2736,
+        2256,
+        32650,
+        12,
+        900,
+        3,
+        0
+      ],
+      "headerSha256": "1a1fd5b218ffb616d545cbc9cab7fd2fe12fc5b479a6a925fb705ade39b699cb"
+    },
+    {
+      "path": "www/html5/assets/m81314/original/dfa6712f09097be8f2390e667eccc7e8b9b956a22ea4c23d7d566ebd564f1962.map",
+      "url": "https://raw.githubusercontent.com/VuongGiaKayn98/BangBang_Offline/c1cf0f2bec9a35ee16066c47800703027d9b80e2/www/html5/assets/m81314/original/dfa6712f09097be8f2390e667eccc7e8b9b956a22ea4c23d7d566ebd564f1962.map",
+      "treeBlobSha": "94096af489645231969cdb05e24aed47881f31aa",
+      "httpStatus": 206,
+      "contentRange": "bytes 0-35/17632",
+      "header": [
+        1006,
+        0,
+        1440,
+        1320,
+        17632,
+        12,
+        600,
+        3,
+        0
+      ],
+      "headerSha256": "60636e01b463910b450f604ed2a89f0e708ce753ee2317fdb94733fec6ee2b48"
+    },
+    {
+      "path": "www/html5/assets/m81314/original/e2401b0eca7e046c9ca193fa3e16bedcc2e852b242b704610880c2f0e0ce6753.map",
+      "url": "https://raw.githubusercontent.com/VuongGiaKayn98/BangBang_Offline/c1cf0f2bec9a35ee16066c47800703027d9b80e2/www/html5/assets/m81314/original/e2401b0eca7e046c9ca193fa3e16bedcc2e852b242b704610880c2f0e0ce6753.map",
+      "treeBlobSha": "4ca95e0bb78c901c156c50e0dbc4d429a7a8739c",
+      "httpStatus": 206,
+      "contentRange": "bytes 0-35/31370",
+      "header": [
+        1006,
+        31301,
+        2784,
+        1920,
+        31370,
+        12,
+        900,
+        3,
+        0
+      ],
+      "headerSha256": "4b982dec585c09a1fa58c0dfa2d379f8977f1d889bfb5f3142334ab36f0c878f"
+    },
+    {
+      "path": "www/html5/assets/m81314/original/e47d3e8acffd5f6059c26d4f799dbfd851e56466b845eaa856bb37a86b2c6a68.map",
+      "url": "https://raw.githubusercontent.com/VuongGiaKayn98/BangBang_Offline/c1cf0f2bec9a35ee16066c47800703027d9b80e2/www/html5/assets/m81314/original/e47d3e8acffd5f6059c26d4f799dbfd851e56466b845eaa856bb37a86b2c6a68.map",
+      "treeBlobSha": "a2a98b599bd1351e085ca062f04bc616d82b17be",
+      "httpStatus": 206,
+      "contentRange": "bytes 0-35/28468",
+      "header": [
+        1006,
+        0,
+        1440,
+        2280,
+        28468,
+        12,
+        600,
+        3,
+        0
+      ],
+      "headerSha256": "5b8f84cc23d4b97a3deb751c8a09390517baa71ca5cd23cff906068231ae4143"
+    },
+    {
+      "path": "www/html5/assets/m81314/original/f9141debfde341bc9437b63025bca140874a48d9504141a82ddc98d8c76447c4.map",
+      "url": "https://raw.githubusercontent.com/VuongGiaKayn98/BangBang_Offline/c1cf0f2bec9a35ee16066c47800703027d9b80e2/www/html5/assets/m81314/original/f9141debfde341bc9437b63025bca140874a48d9504141a82ddc98d8c76447c4.map",
+      "treeBlobSha": "4d8781c88d2739dff50a632444cb147b2ee75e2a",
+      "httpStatus": 206,
+      "contentRange": "bytes 0-35/60942",
+      "header": [
+        1006,
+        0,
+        1440,
+        4680,
+        60942,
+        12,
+        600,
+        3,
+        0
+      ],
+      "headerSha256": "f882adb9672e76590d9d25e298ee557075b6827b69cbb9b30162e4441cf3f312"
+    },
+    {
+      "path": "www/html5/assets/m81314/original/fbdde9c2fa90dc5c11f7be0eb928c06d2efbef857d258ac31556f802a50e33d6.map",
+      "url": "https://raw.githubusercontent.com/VuongGiaKayn98/BangBang_Offline/c1cf0f2bec9a35ee16066c47800703027d9b80e2/www/html5/assets/m81314/original/fbdde9c2fa90dc5c11f7be0eb928c06d2efbef857d258ac31556f802a50e33d6.map",
+      "treeBlobSha": "9482b2ec3ce79be1d7eb240f1071d4b3deabe0e7",
+      "httpStatus": 206,
+      "contentRange": "bytes 0-35/30562",
+      "header": [
+        1006,
+        31302,
+        1968,
+        2640,
+        30562,
+        13,
+        900,
+        3,
+        0
+      ],
+      "headerSha256": "a09a7786946e842bcdfe388e13933b9cd41ed26e27863b29bb4ba751bbed4015"
+    },
+    {
+      "path": "www/html5/assets/m81314/original/fe9e1edd4c48b17716aae710ea3d7bfa93fa239cdb2c25f6155f27c663af822c.map",
+      "url": "https://raw.githubusercontent.com/VuongGiaKayn98/BangBang_Offline/c1cf0f2bec9a35ee16066c47800703027d9b80e2/www/html5/assets/m81314/original/fe9e1edd4c48b17716aae710ea3d7bfa93fa239cdb2c25f6155f27c663af822c.map",
+      "treeBlobSha": "25a4c1933865a7036c2c8fc06f0cef0bb2de6f87",
+      "httpStatus": 206,
+      "contentRange": "bytes 0-35/45418",
+      "header": [
+        1006,
+        301,
+        1728,
+        3888,
+        45418,
+        12,
+        900,
+        3,
+        0
+      ],
+      "headerSha256": "02450e0ae7a094f6c9930ef53f630ec5444decdec632f2164e6814c17a0ae4cd"
+    },
+    {
+      "path": "www/html5/assets/m81330/worldboss/original/155d5ce8d46fba41f61e261fedeb74b96ba35c11485ea7664c60d750d277f8e2.map",
+      "url": "https://raw.githubusercontent.com/VuongGiaKayn98/BangBang_Offline/c1cf0f2bec9a35ee16066c47800703027d9b80e2/www/html5/assets/m81330/worldboss/original/155d5ce8d46fba41f61e261fedeb74b96ba35c11485ea7664c60d750d277f8e2.map",
+      "treeBlobSha": "b15ed66b349d5494d66653b92997c8a089a5aff5",
+      "httpStatus": 206,
+      "contentRange": "bytes 0-35/11980",
+      "header": [
+        1006,
+        40002,
+        1440,
+        1008,
+        11980,
+        12,
+        4200,
+        3,
+        0
+      ],
+      "headerSha256": "5d3a30fbc0177a96199742630e438fe569092e78523d41e29073132430ecdc5c"
+    },
+    {
+      "path": "www/rez/zh_CN/map/000c04dd0c2695faedafbcfc8a793228.map",
+      "url": "https://raw.githubusercontent.com/VuongGiaKayn98/BangBang_Offline/c1cf0f2bec9a35ee16066c47800703027d9b80e2/www/rez/zh_CN/map/000c04dd0c2695faedafbcfc8a793228.map",
+      "treeBlobSha": "c26495aff57551f7604b4a9323ffbc1c3b78648a",
+      "httpStatus": 206,
+      "contentRange": "bytes 0-35/29320",
+      "header": [
+        1006,
+        5402,
+        1488,
+        2304,
+        29320,
+        12,
+        600,
+        3,
+        0
+      ],
+      "headerSha256": "79f403a41947a4b82415c17000a8b730a725a8f7c8a391e85ff9346b10c1ece4"
+    },
+    {
+      "path": "www/rez/zh_CN/map/004454b0fcd352459e3dc32d63bc07ed.map",
+      "url": "https://raw.githubusercontent.com/VuongGiaKayn98/BangBang_Offline/c1cf0f2bec9a35ee16066c47800703027d9b80e2/www/rez/zh_CN/map/004454b0fcd352459e3dc32d63bc07ed.map",
+      "treeBlobSha": "610210529766099b55277e080985d05d50a1a640",
+      "httpStatus": 206,
+      "contentRange": "bytes 0-35/63316",
+      "header": [
+        1006,
+        0,
+        2400,
+        2400,
+        63316,
+        12,
+        600,
+        3,
+        0
+      ],
+      "headerSha256": "23aca039a74d3f03388eb176f2ba7776167fe7e175d7ceaf95e7904404259a9b"
+    },
+    {
+      "path": "www/rez/zh_CN/map/07ce7551542b9c6deba35667406ebf13.map",
+      "url": "https://raw.githubusercontent.com/VuongGiaKayn98/BangBang_Offline/c1cf0f2bec9a35ee16066c47800703027d9b80e2/www/rez/zh_CN/map/07ce7551542b9c6deba35667406ebf13.map",
+      "treeBlobSha": "6aeed2282cc982914119d16ef39b6e36da9a78d9",
+      "httpStatus": 206,
+      "contentRange": "bytes 0-35/29248",
+      "header": [
+        1006,
+        202,
+        1800,
+        1872,
+        29248,
+        12,
+        600,
+        3,
+        0
+      ],
+      "headerSha256": "cf608d45dc7f72a8a605beb8757232071c96a5fb7d8db5c20b8afb83d0ee5b66"
+    },
+    {
+      "path": "www/rez/zh_CN/map/094de36fd1fff9c22f19ea5bc33aa5bc.map",
+      "url": "https://raw.githubusercontent.com/VuongGiaKayn98/BangBang_Offline/c1cf0f2bec9a35ee16066c47800703027d9b80e2/www/rez/zh_CN/map/094de36fd1fff9c22f19ea5bc33aa5bc.map",
+      "treeBlobSha": "99ab5360836488285254ab1fec9b369a16ff8f09",
+      "httpStatus": 206,
+      "contentRange": "bytes 0-35/32064",
+      "header": [
+        1009,
+        0,
+        2664,
+        1368,
+        32052,
+        14,
+        240,
+        4,
+        25
+      ],
+      "headerSha256": "7da124246187608413af6fa9812333058d57673cb9c6025c7bde809b3d31c4f9"
+    },
+    {
+      "path": "www/rez/zh_CN/map/0a3a35bbc6211a1c3a0970f8892a40e1.map",
+      "url": "https://raw.githubusercontent.com/VuongGiaKayn98/BangBang_Offline/c1cf0f2bec9a35ee16066c47800703027d9b80e2/www/rez/zh_CN/map/0a3a35bbc6211a1c3a0970f8892a40e1.map",
+      "treeBlobSha": "8328d43f6e85a78c737ea1eab1a5af6e27c8ad38",
+      "httpStatus": 206,
+      "contentRange": "bytes 0-35/14886",
+      "header": [
+        1006,
+        0,
+        1440,
+        1992,
+        14886,
+        12,
+        600,
+        3,
+        0
+      ],
+      "headerSha256": "395d3d49d6665abc6ce967b660fafbcfcb64b94dfe33a3cb57a42f6d62983384"
+    },
+    {
+      "path": "www/rez/zh_CN/map/113d76b9f4288796cafcaf2e5d5a58c8.map",
+      "url": "https://raw.githubusercontent.com/VuongGiaKayn98/BangBang_Offline/c1cf0f2bec9a35ee16066c47800703027d9b80e2/www/rez/zh_CN/map/113d76b9f4288796cafcaf2e5d5a58c8.map",
+      "treeBlobSha": "ac0d78854470176a93b4285ce3701b25d3d24f87",
+      "httpStatus": 206,
+      "contentRange": "bytes 0-35/21104",
+      "header": [
+        1006,
+        203,
+        1440,
+        1632,
+        21104,
+        12,
+        600,
+        3,
+        0
+      ],
+      "headerSha256": "a8382843642fcb5acbc861f0d846054734d92c4b6c9f83e4c3dd30f5872fa9f8"
+    },
+    {
+      "path": "www/rez/zh_CN/map/1887434c165ea82e544afe8a9c2e82e6.map",
+      "url": "https://raw.githubusercontent.com/VuongGiaKayn98/BangBang_Offline/c1cf0f2bec9a35ee16066c47800703027d9b80e2/www/rez/zh_CN/map/1887434c165ea82e544afe8a9c2e82e6.map",
+      "treeBlobSha": "52f5a6e79663d206f78f63d48a8db25c987c53b8",
+      "httpStatus": 206,
+      "contentRange": "bytes 0-35/56644",
+      "header": [
+        1006,
+        302,
+        1728,
+        3888,
+        56644,
+        12,
+        600,
+        3,
+        0
+      ],
+      "headerSha256": "cbc76e6b5159ca9c42b74b6238dc117dfac2feb0ec6544f86e69fa45dc6d77dd"
+    },
+    {
+      "path": "www/rez/zh_CN/map/1942500098c5d4db14994547f83e79a4.map",
+      "url": "https://raw.githubusercontent.com/VuongGiaKayn98/BangBang_Offline/c1cf0f2bec9a35ee16066c47800703027d9b80e2/www/rez/zh_CN/map/1942500098c5d4db14994547f83e79a4.map",
+      "treeBlobSha": "ce1c58e14724fda42bbd04de14634f0f2794b134",
+      "httpStatus": 206,
+      "contentRange": "bytes 0-35/53020",
+      "header": [
+        1009,
+        0,
+        2412,
+        2412,
+        53008,
+        14,
+        240,
+        4,
+        25
+      ],
+      "headerSha256": "4642eed9da59fef7285ff003a7a8fb6f51b235faf4102a74b6064b122c95cb00"
+    },
+    {
+      "path": "www/rez/zh_CN/map/1945101928e0ebd13c608dfce2871a04.map",
+      "url": "https://raw.githubusercontent.com/VuongGiaKayn98/BangBang_Offline/c1cf0f2bec9a35ee16066c47800703027d9b80e2/www/rez/zh_CN/map/1945101928e0ebd13c608dfce2871a04.map",
+      "treeBlobSha": "61f10efc1fd1e773e06e8eaca7217a722ce1e3ca",
+      "httpStatus": 206,
+      "contentRange": "bytes 0-35/36150",
+      "header": [
+        1006,
+        403,
+        1488,
+        2400,
+        36150,
+        12,
+        600,
+        3,
+        0
+      ],
+      "headerSha256": "cf4cd72ccfd6ce43c81b0dd1a14762617c0d05605c8afad28b82d31a2cffcb67"
+    },
+    {
+      "path": "www/rez/zh_CN/map/1c42da20b3375e0b20fbae6268d8f24c.map",
+      "url": "https://raw.githubusercontent.com/VuongGiaKayn98/BangBang_Offline/c1cf0f2bec9a35ee16066c47800703027d9b80e2/www/rez/zh_CN/map/1c42da20b3375e0b20fbae6268d8f24c.map",
+      "treeBlobSha": "94e5c32e3a051890d8b550e1cd27c9f940eb135a",
+      "httpStatus": 206,
+      "contentRange": "bytes 0-35/23592",
+      "header": [
+        1009,
+        23101,
+        1704,
+        1704,
+        23580,
+        14,
+        900,
+        3,
+        0
+      ],
+      "headerSha256": "dcc9d8c5a4ae92f7463e61d70181c475119fa88c29193257cce75be25c481a9f"
+    },
+    {
+      "path": "www/rez/zh_CN/map/1eb46f5a6e60e90cc83620eba352bce1.map",
+      "url": "https://raw.githubusercontent.com/VuongGiaKayn98/BangBang_Offline/c1cf0f2bec9a35ee16066c47800703027d9b80e2/www/rez/zh_CN/map/1eb46f5a6e60e90cc83620eba352bce1.map",
+      "treeBlobSha": "e48c5d6a9bc0588989679bc19f6630fc8c2dbe37",
+      "httpStatus": 206,
+      "contentRange": "bytes 0-35/61354",
+      "header": [
+        1006,
+        501,
+        2400,
+        2400,
+        61354,
+        12,
+        900,
+        3,
+        0
+      ],
+      "headerSha256": "e9a519ca6050408058dba88308c06ed9890d82baec632c165bc9747643981635"
+    },
+    {
+      "path": "www/rez/zh_CN/map/285822f2ef4ef404b64336592010e91a.map",
+      "url": "https://raw.githubusercontent.com/VuongGiaKayn98/BangBang_Offline/c1cf0f2bec9a35ee16066c47800703027d9b80e2/www/rez/zh_CN/map/285822f2ef4ef404b64336592010e91a.map",
+      "treeBlobSha": "b5b52744714456cdd28673f30d1cbf63661fdecc",
+      "httpStatus": 206,
+      "contentRange": "bytes 0-35/61154",
+      "header": [
+        1006,
+        305,
+        1728,
+        3888,
+        61154,
+        12,
+        900,
+        3,
+        0
+      ],
+      "headerSha256": "37fb2dc62378d9220f805a2457db0eb02043950cf8350d6631fa9c0ebe9b4989"
+    },
+    {
+      "path": "www/rez/zh_CN/map/36d3ab2ec24a450e16a091d5d31ec93b.map",
+      "url": "https://raw.githubusercontent.com/VuongGiaKayn98/BangBang_Offline/c1cf0f2bec9a35ee16066c47800703027d9b80e2/www/rez/zh_CN/map/36d3ab2ec24a450e16a091d5d31ec93b.map",
+      "treeBlobSha": "e753213b8dc2edb14771f27b8165a8e45041f689",
+      "httpStatus": 206,
+      "contentRange": "bytes 0-35/17124",
+      "header": [
+        1009,
+        7,
+        1800,
+        1512,
+        17112,
+        14,
+        600,
+        2,
+        1000
+      ],
+      "headerSha256": "793b69806f2cc9cf7c91dc36ae42dc1d915fdf7d78e12fa15eb301042de78ba9"
+    },
+    {
+      "path": "www/rez/zh_CN/map/371d8ebb8557e65842acf504606fcc93.map",
+      "url": "https://raw.githubusercontent.com/VuongGiaKayn98/BangBang_Offline/c1cf0f2bec9a35ee16066c47800703027d9b80e2/www/rez/zh_CN/map/371d8ebb8557e65842acf504606fcc93.map",
+      "treeBlobSha": "971d97f6913581f8d7d6437ba16d7ae8cb9642b2",
+      "httpStatus": 206,
+      "contentRange": "bytes 0-35/271478",
+      "header": [
+        1009,
+        12,
+        2304,
+        1944,
+        271466,
+        14,
+        900,
+        2,
+        0
+      ],
+      "headerSha256": "205cdc26c8c1f8ffafc7649c0865e2fc8e96e8adb30b52a84d728ad2f3e87368"
+    },
+    {
+      "path": "www/rez/zh_CN/map/42cb3725b532d18485eed04f985de12b.map",
+      "url": "https://raw.githubusercontent.com/VuongGiaKayn98/BangBang_Offline/c1cf0f2bec9a35ee16066c47800703027d9b80e2/www/rez/zh_CN/map/42cb3725b532d18485eed04f985de12b.map",
+      "treeBlobSha": "c9da16d8dd6207580f479468afefa0e3d6613047",
+      "httpStatus": 206,
+      "contentRange": "bytes 0-35/48318",
+      "header": [
+        1006,
+        211,
+        1440,
+        2701,
+        48318,
+        12,
+        900,
+        3,
+        0
+      ],
+      "headerSha256": "92e2f26e427961ee9579b45303a6c667257bf965ed0a182bf46ce9defbb6037e"
+    },
+    {
+      "path": "www/rez/zh_CN/map/4805f5db83fb64da0d0ca28b3ac8ce96.map",
+      "url": "https://raw.githubusercontent.com/VuongGiaKayn98/BangBang_Offline/c1cf0f2bec9a35ee16066c47800703027d9b80e2/www/rez/zh_CN/map/4805f5db83fb64da0d0ca28b3ac8ce96.map",
+      "treeBlobSha": "c1007cf94b949de85b5284ae627022edab0cf1a9",
+      "httpStatus": 206,
+      "contentRange": "bytes 0-35/18078",
+      "header": [
+        1006,
+        0,
+        1464,
+        1416,
+        18078,
+        12,
+        900,
+        3,
+        0
+      ],
+      "headerSha256": "9a2cc80af0477779753229adae93a18012651abb9add4bfde304ec9eef63df4e"
+    },
+    {
+      "path": "www/rez/zh_CN/map/4fac4225858cfcc8db1d651e96aef3c7.map",
+      "url": "https://raw.githubusercontent.com/VuongGiaKayn98/BangBang_Offline/c1cf0f2bec9a35ee16066c47800703027d9b80e2/www/rez/zh_CN/map/4fac4225858cfcc8db1d651e96aef3c7.map",
+      "treeBlobSha": "a2a98b599bd1351e085ca062f04bc616d82b17be",
+      "httpStatus": 206,
+      "contentRange": "bytes 0-35/28468",
+      "header": [
+        1006,
+        0,
+        1440,
+        2280,
+        28468,
+        12,
+        600,
+        3,
+        0
+      ],
+      "headerSha256": "5b8f84cc23d4b97a3deb751c8a09390517baa71ca5cd23cff906068231ae4143"
+    },
+    {
+      "path": "www/rez/zh_CN/map/513acd4c190601694e938c2922e27722.map",
+      "url": "https://raw.githubusercontent.com/VuongGiaKayn98/BangBang_Offline/c1cf0f2bec9a35ee16066c47800703027d9b80e2/www/rez/zh_CN/map/513acd4c190601694e938c2922e27722.map",
+      "treeBlobSha": "b22b25cb3854ebcdca9ce7282c23ae0953c22f83",
+      "httpStatus": 206,
+      "contentRange": "bytes 0-35/59496",
+      "header": [
+        1006,
+        703,
+        2160,
+        4536,
+        59496,
+        12,
+        600,
+        3,
+        0
+      ],
+      "headerSha256": "7a3713310d50f891dff6a74759fdd13ace6083a7cb632afc2ebea4dcea65b95a"
+    },
+    {
+      "path": "www/rez/zh_CN/map/5580ae187f65d8f25ba573db3205b2af.map",
+      "url": "https://raw.githubusercontent.com/VuongGiaKayn98/BangBang_Offline/c1cf0f2bec9a35ee16066c47800703027d9b80e2/www/rez/zh_CN/map/5580ae187f65d8f25ba573db3205b2af.map",
+      "treeBlobSha": "dcf4181605be4f10a775e2abaf3f333be39ef079",
+      "httpStatus": 206,
+      "contentRange": "bytes 0-35/35678",
+      "header": [
+        1009,
+        12,
+        2304,
+        1944,
+        35666,
+        14,
+        900,
+        2,
+        0
+      ],
+      "headerSha256": "ca2642331c026797ee3f88fb10e6fbf968c427d846dc84ead2802e443e8bc5a1"
+    },
+    {
+      "path": "www/rez/zh_CN/map/57a0ab986b5b21e424ac62e0886b7af1.map",
+      "url": "https://raw.githubusercontent.com/VuongGiaKayn98/BangBang_Offline/c1cf0f2bec9a35ee16066c47800703027d9b80e2/www/rez/zh_CN/map/57a0ab986b5b21e424ac62e0886b7af1.map",
+      "treeBlobSha": "9e8ed38734906734b7def2b873565094e71b97b2",
+      "httpStatus": 206,
+      "contentRange": "bytes 0-35/45404",
+      "header": [
+        1009,
+        0,
+        2472,
+        2150,
+        45392,
+        14,
+        600,
+        2,
+        1000
+      ],
+      "headerSha256": "569edd667126176c564622a7c7299179edfb0ec73cb95f05846d8c775f45184b"
+    },
+    {
+      "path": "www/rez/zh_CN/map/57c2bf89314a9d3f4b06106e37c4b9c7.map",
+      "url": "https://raw.githubusercontent.com/VuongGiaKayn98/BangBang_Offline/c1cf0f2bec9a35ee16066c47800703027d9b80e2/www/rez/zh_CN/map/57c2bf89314a9d3f4b06106e37c4b9c7.map",
+      "treeBlobSha": "053a26f9606c3c6783369b2cdec9f529b7a0eb8e",
+      "httpStatus": 206,
+      "contentRange": "bytes 0-35/13792",
+      "header": [
+        1009,
+        103,
+        1872,
+        1152,
+        13780,
+        14,
+        900,
+        2,
+        1000
+      ],
+      "headerSha256": "a1bdbc5d64f53a3f8df2cdde36292afd1f71f8b17f5d694c755bb6124dd7ec5f"
+    },
+    {
+      "path": "www/rez/zh_CN/map/5b8d02c18f4fe72b255b27a4dcd8dc07.map",
+      "url": "https://raw.githubusercontent.com/VuongGiaKayn98/BangBang_Offline/c1cf0f2bec9a35ee16066c47800703027d9b80e2/www/rez/zh_CN/map/5b8d02c18f4fe72b255b27a4dcd8dc07.map",
+      "treeBlobSha": "00c3d071731533bb2302b77e30f281f6146cc6ea",
+      "httpStatus": 206,
+      "contentRange": "bytes 0-35/33322",
+      "header": [
+        1009,
+        0,
+        2328,
+        1776,
+        33310,
+        14,
+        0,
+        4,
+        25
+      ],
+      "headerSha256": "87435618f1907f28381f548df1480e8751a67575e5265a85ebdd4ca515d3f87f"
+    },
+    {
+      "path": "www/rez/zh_CN/map/5ee5f9af48782e06ff4e6067c71a7ef5.map",
+      "url": "https://raw.githubusercontent.com/VuongGiaKayn98/BangBang_Offline/c1cf0f2bec9a35ee16066c47800703027d9b80e2/www/rez/zh_CN/map/5ee5f9af48782e06ff4e6067c71a7ef5.map",
+      "treeBlobSha": "02d829484645777d7817fff7ed6c81644fa45529",
+      "httpStatus": 206,
+      "contentRange": "bytes 0-35/26964",
+      "header": [
+        1009,
+        0,
+        2880,
+        1296,
+        26952,
+        14,
+        600,
+        2,
+        1000
+      ],
+      "headerSha256": "ffadbcd313b13b062d2c24c9168fe49d5bd8fc1b5c4a377c3a0e891bcafb05a5"
+    },
+    {
+      "path": "www/rez/zh_CN/map/644e288dea899e09066fa15910e9d709.map",
+      "url": "https://raw.githubusercontent.com/VuongGiaKayn98/BangBang_Offline/c1cf0f2bec9a35ee16066c47800703027d9b80e2/www/rez/zh_CN/map/644e288dea899e09066fa15910e9d709.map",
+      "treeBlobSha": "f28b606a735af389b51dc11335eaf836feb174a9",
+      "httpStatus": 206,
+      "contentRange": "bytes 0-35/38340",
+      "header": [
+        1006,
+        601,
+        1728,
+        2880,
+        38340,
+        12,
+        600,
+        3,
+        0
+      ],
+      "headerSha256": "c3419ba3eff232d780279ee260c11ce2772e5d632e0fc7d5130141ef9c54b2f5"
+    },
+    {
+      "path": "www/rez/zh_CN/map/647cd5f86ad59d90978101f532189c6a.map",
+      "url": "https://raw.githubusercontent.com/VuongGiaKayn98/BangBang_Offline/c1cf0f2bec9a35ee16066c47800703027d9b80e2/www/rez/zh_CN/map/647cd5f86ad59d90978101f532189c6a.map",
+      "treeBlobSha": "4d8781c88d2739dff50a632444cb147b2ee75e2a",
+      "httpStatus": 206,
+      "contentRange": "bytes 0-35/60942",
+      "header": [
+        1006,
+        0,
+        1440,
+        4680,
+        60942,
+        12,
+        600,
+        3,
+        0
+      ],
+      "headerSha256": "f882adb9672e76590d9d25e298ee557075b6827b69cbb9b30162e4441cf3f312"
+    },
+    {
+      "path": "www/rez/zh_CN/map/65ff61bf2cf916fe62453057ddc28a9e.map",
+      "url": "https://raw.githubusercontent.com/VuongGiaKayn98/BangBang_Offline/c1cf0f2bec9a35ee16066c47800703027d9b80e2/www/rez/zh_CN/map/65ff61bf2cf916fe62453057ddc28a9e.map",
+      "treeBlobSha": "a464e84618a64a2ab401188882b97f3c6e563668",
+      "httpStatus": 206,
+      "contentRange": "bytes 0-35/27870",
+      "header": [
+        1006,
+        405,
+        1968,
+        1440,
+        27870,
+        12,
+        600,
+        3,
+        0
+      ],
+      "headerSha256": "ecd1015ea27f95c2d35c0ccde12170d4af797448779576133293d39276eba1c5"
+    },
+    {
+      "path": "www/rez/zh_CN/map/6723135fc78732bbf23430d28fb5054e.map",
+      "url": "https://raw.githubusercontent.com/VuongGiaKayn98/BangBang_Offline/c1cf0f2bec9a35ee16066c47800703027d9b80e2/www/rez/zh_CN/map/6723135fc78732bbf23430d28fb5054e.map",
+      "treeBlobSha": "6c1e1ff6f5c76a27304081bb7079e11c02bf18e7",
+      "httpStatus": 206,
+      "contentRange": "bytes 0-35/46838",
+      "header": [
+        1006,
+        303,
+        1728,
+        3888,
+        46838,
+        12,
+        600,
+        3,
+        0
+      ],
+      "headerSha256": "f9b9431a1a09cceff1e59cc7afccaea76238a059947fb79b9b85dd8792fa8563"
+    },
+    {
+      "path": "www/rez/zh_CN/map/6a6f94a26bbb021ad2ae7e4607922f0a.map",
+      "url": "https://raw.githubusercontent.com/VuongGiaKayn98/BangBang_Offline/c1cf0f2bec9a35ee16066c47800703027d9b80e2/www/rez/zh_CN/map/6a6f94a26bbb021ad2ae7e4607922f0a.map",
+      "treeBlobSha": "a10580180b07c7d372f95e47509eda21a3e593e3",
+      "httpStatus": 206,
+      "contentRange": "bytes 0-35/36154",
+      "header": [
+        1006,
+        401,
+        1752,
+        2400,
+        36154,
+        12,
+        600,
+        3,
+        0
+      ],
+      "headerSha256": "ffe8883f49533be9aae78b242ed4910e45257f955ce614aae265d588cbebcc0d"
+    },
+    {
+      "path": "www/rez/zh_CN/map/6de631d4b44d6344e5bf329d8409b377.map",
+      "url": "https://raw.githubusercontent.com/VuongGiaKayn98/BangBang_Offline/c1cf0f2bec9a35ee16066c47800703027d9b80e2/www/rez/zh_CN/map/6de631d4b44d6344e5bf329d8409b377.map",
+      "treeBlobSha": "ce55670c213e15951eb1ebcc3a002f9a63e3f98f",
+      "httpStatus": 206,
+      "contentRange": "bytes 0-35/48752",
+      "header": [
+        1006,
+        170,
+        3000,
+        2000,
+        48776,
+        12,
+        600,
+        2,
+        1000
+      ],
+      "headerSha256": "5637b167458fdedee635a78c0359a9e8747ec91c94557fb90d3fd78bc4fc35aa"
+    },
+    {
+      "path": "www/rez/zh_CN/map/6e059e41051dee71acbb49c6be496d08.map",
+      "url": "https://raw.githubusercontent.com/VuongGiaKayn98/BangBang_Offline/c1cf0f2bec9a35ee16066c47800703027d9b80e2/www/rez/zh_CN/map/6e059e41051dee71acbb49c6be496d08.map",
+      "treeBlobSha": "3683fffd1ace43e690fc508b93e64d4d46e0eff8",
+      "httpStatus": 206,
+      "contentRange": "bytes 0-35/29336",
+      "header": [
+        1006,
+        402,
+        1488,
+        2304,
+        29336,
+        12,
+        600,
+        3,
+        0
+      ],
+      "headerSha256": "1eab0bc0fac9ba496249b70ed17dd0cc83871a9bf08ff865b18df6f0ab2ca9b2"
+    },
+    {
+      "path": "www/rez/zh_CN/map/726dc3b4d1a70f2969cf5b7057e825df.map",
+      "url": "https://raw.githubusercontent.com/VuongGiaKayn98/BangBang_Offline/c1cf0f2bec9a35ee16066c47800703027d9b80e2/www/rez/zh_CN/map/726dc3b4d1a70f2969cf5b7057e825df.map",
+      "treeBlobSha": "fc31d969b7a54d9a22dcb320da5d72366604459b",
+      "httpStatus": 206,
+      "contentRange": "bytes 0-35/16838",
+      "header": [
+        1009,
+        30,
+        2200,
+        1700,
+        16826,
+        14,
+        900,
+        4,
+        100
+      ],
+      "headerSha256": "fc5e2ecb3a9e4caa50995eb2fcbf5e6cd1088cee4d75930597a6a324aac935a4"
+    },
+    {
+      "path": "www/rez/zh_CN/map/74c52bd24655164666567a16068c8666.map",
+      "url": "https://raw.githubusercontent.com/VuongGiaKayn98/BangBang_Offline/c1cf0f2bec9a35ee16066c47800703027d9b80e2/www/rez/zh_CN/map/74c52bd24655164666567a16068c8666.map",
+      "treeBlobSha": "3b21de5ce402f44072b894c133d583234039c057",
+      "httpStatus": 206,
+      "contentRange": "bytes 0-35/19642",
+      "header": [
+        1010,
+        0,
+        1800,
+        1368,
+        19630,
+        14,
+        0,
+        4,
+        3
+      ],
+      "headerSha256": "2347d200c52fc89705d9c9e49254bbbe9203ca49960761f832c0079ee324f2a3"
+    },
+    {
+      "path": "www/rez/zh_CN/map/74ccb22f7551403a70f6c0d203577dec.map",
+      "url": "https://raw.githubusercontent.com/VuongGiaKayn98/BangBang_Offline/c1cf0f2bec9a35ee16066c47800703027d9b80e2/www/rez/zh_CN/map/74ccb22f7551403a70f6c0d203577dec.map",
+      "treeBlobSha": "94096af489645231969cdb05e24aed47881f31aa",
+      "httpStatus": 206,
+      "contentRange": "bytes 0-35/17632",
+      "header": [
+        1006,
+        0,
+        1440,
+        1320,
+        17632,
+        12,
+        600,
+        3,
+        0
+      ],
+      "headerSha256": "60636e01b463910b450f604ed2a89f0e708ce753ee2317fdb94733fec6ee2b48"
+    },
+    {
+      "path": "www/rez/zh_CN/map/7f31c7efa9ef6398c8dc00245eeebebd.map",
+      "url": "https://raw.githubusercontent.com/VuongGiaKayn98/BangBang_Offline/c1cf0f2bec9a35ee16066c47800703027d9b80e2/www/rez/zh_CN/map/7f31c7efa9ef6398c8dc00245eeebebd.map",
+      "treeBlobSha": "1e560e783f558e597ee0cdce724e86e381e55a97",
+      "httpStatus": 206,
+      "contentRange": "bytes 0-35/46838",
+      "header": [
+        1006,
+        303,
+        1728,
+        3888,
+        46838,
+        12,
+        900,
+        3,
+        0
+      ],
+      "headerSha256": "8bada77e549d3b6dd4adb604079467905ec76039f93f8bda4ecb1a9e222d1e44"
+    },
+    {
+      "path": "www/rez/zh_CN/map/86b654d31293a443d63e85edf96785eb.map",
+      "url": "https://raw.githubusercontent.com/VuongGiaKayn98/BangBang_Offline/c1cf0f2bec9a35ee16066c47800703027d9b80e2/www/rez/zh_CN/map/86b654d31293a443d63e85edf96785eb.map",
+      "treeBlobSha": "ec78c509d1a0b50d71f1b5d2b9024c48fe9d4728",
+      "httpStatus": 206,
+      "contentRange": "bytes 0-35/32260",
+      "header": [
+        1009,
+        0,
+        2688,
+        1776,
+        32248,
+        14,
+        180,
+        4,
+        6
+      ],
+      "headerSha256": "afbc06f5d893315a3c4b3a63806571c367f7ec4d4455db44144340ae5f4d40ec"
+    },
+    {
+      "path": "www/rez/zh_CN/map/874099df7bfe00a4385b04b5a4768363.map",
+      "url": "https://raw.githubusercontent.com/VuongGiaKayn98/BangBang_Offline/c1cf0f2bec9a35ee16066c47800703027d9b80e2/www/rez/zh_CN/map/874099df7bfe00a4385b04b5a4768363.map",
+      "treeBlobSha": "cf9bd9abcc830c11ccfaab7dc595b93d9632a604",
+      "httpStatus": 206,
+      "contentRange": "bytes 0-35/25644",
+      "header": [
+        1009,
+        40,
+        2184,
+        1680,
+        25632,
+        14,
+        900,
+        4,
+        100
+      ],
+      "headerSha256": "60942f7f55202676e70cb8c5585f3c0b7fea5ecdc7aceee0841f9c3e8f11a8a7"
+    },
+    {
+      "path": "www/rez/zh_CN/map/8745ac7cb22cd0626b5df88defd0b169.map",
+      "url": "https://raw.githubusercontent.com/VuongGiaKayn98/BangBang_Offline/c1cf0f2bec9a35ee16066c47800703027d9b80e2/www/rez/zh_CN/map/8745ac7cb22cd0626b5df88defd0b169.map",
+      "treeBlobSha": "46431849c0f43a64a0a99f5a63933afc3fdba706",
+      "httpStatus": 206,
+      "contentRange": "bytes 0-35/40078",
+      "header": [
+        1006,
+        0,
+        1728,
+        3384,
+        40078,
+        12,
+        480,
+        3,
+        0
+      ],
+      "headerSha256": "ac83a6bf649c94502e88c5655a0dfa748b754cc05387ddcbe074ecdde054fa83"
+    },
+    {
+      "path": "www/rez/zh_CN/map/8d4e46b21e9b9fe8b32c037625987583.map",
+      "url": "https://raw.githubusercontent.com/VuongGiaKayn98/BangBang_Offline/c1cf0f2bec9a35ee16066c47800703027d9b80e2/www/rez/zh_CN/map/8d4e46b21e9b9fe8b32c037625987583.map",
+      "treeBlobSha": "0edd1a0d636d18abe8d8ba442ce8e03eab5c7039",
+      "httpStatus": 206,
+      "contentRange": "bytes 0-35/46284",
+      "header": [
+        1006,
+        212,
+        1728,
+        3240,
+        46284,
+        12,
+        900,
+        3,
+        0
+      ],
+      "headerSha256": "83cb8a07d93efba0c8f960ee3a5a0491ddabfb70721c8ec7c6f8e12f88d9c417"
+    },
+    {
+      "path": "www/rez/zh_CN/map/8d87f83a0a5f3c9fd26f0fabec9d2a37.map",
+      "url": "https://raw.githubusercontent.com/VuongGiaKayn98/BangBang_Offline/c1cf0f2bec9a35ee16066c47800703027d9b80e2/www/rez/zh_CN/map/8d87f83a0a5f3c9fd26f0fabec9d2a37.map",
+      "treeBlobSha": "60cf8e9d072d1000038cde92825e4c3b628b3d5d",
+      "httpStatus": 206,
+      "contentRange": "bytes 0-35/25448",
+      "header": [
+        1006,
+        406,
+        1704,
+        1704,
+        25448,
+        12,
+        600,
+        3,
+        0
+      ],
+      "headerSha256": "086c4e141dffacd2d1217679144e2fd65a9bc0c9238db8fa3a673c958e678e85"
+    },
+    {
+      "path": "www/rez/zh_CN/map/8e752bb24aa36346edd09785fecf371d.map",
+      "url": "https://raw.githubusercontent.com/VuongGiaKayn98/BangBang_Offline/c1cf0f2bec9a35ee16066c47800703027d9b80e2/www/rez/zh_CN/map/8e752bb24aa36346edd09785fecf371d.map",
+      "treeBlobSha": "67aa7023fb3225ec96dd86080e6db540c657cd0c",
+      "httpStatus": 206,
+      "contentRange": "bytes 0-35/57866",
+      "header": [
+        1006,
+        306,
+        1728,
+        3888,
+        57866,
+        12,
+        1200,
+        3,
+        0
+      ],
+      "headerSha256": "29ba2f3b1e66242c36ffce849dd2138b35a67a1fcf0ace94b58cda0f72be9d2c"
+    },
+    {
+      "path": "www/rez/zh_CN/map/8e99137972780cecb59ed41b4f2a370d.map",
+      "url": "https://raw.githubusercontent.com/VuongGiaKayn98/BangBang_Offline/c1cf0f2bec9a35ee16066c47800703027d9b80e2/www/rez/zh_CN/map/8e99137972780cecb59ed41b4f2a370d.map",
+      "treeBlobSha": "976ced102324ba429ca0f53e64bbeef60724955e",
+      "httpStatus": 206,
+      "contentRange": "bytes 0-35/27722",
+      "header": [
+        1007,
+        102,
+        1992,
+        1512,
+        27710,
+        13,
+        900,
+        2,
+        0
+      ],
+      "headerSha256": "17be99953904023d6388c299ad13c786e1202a02f0c7397e58b013dc790064da"
+    },
+    {
+      "path": "www/rez/zh_CN/map/8e9e24a82852d4a3bad9501bbc9d13c3.map",
+      "url": "https://raw.githubusercontent.com/VuongGiaKayn98/BangBang_Offline/c1cf0f2bec9a35ee16066c47800703027d9b80e2/www/rez/zh_CN/map/8e9e24a82852d4a3bad9501bbc9d13c3.map",
+      "treeBlobSha": "d1dea6287e26a5ca12909aeec6c7d26014fdc95c",
+      "httpStatus": 206,
+      "contentRange": "bytes 0-35/44544",
+      "header": [
+        1006,
+        702,
+        1440,
+        4752,
+        44544,
+        12,
+        900,
+        3,
+        0
+      ],
+      "headerSha256": "fc8960ec6281e2a6e0c8c65f37a5b7453ed946fe40aa2be6177bb70b9884379d"
+    },
+    {
+      "path": "www/rez/zh_CN/map/95291615e5f2614b90013a10023fed6d.map",
+      "url": "https://raw.githubusercontent.com/VuongGiaKayn98/BangBang_Offline/c1cf0f2bec9a35ee16066c47800703027d9b80e2/www/rez/zh_CN/map/95291615e5f2614b90013a10023fed6d.map",
+      "treeBlobSha": "03f7eb2c676dec9e3027e8d571ae8dae8940aaed",
+      "httpStatus": 206,
+      "contentRange": "bytes 0-35/63320",
+      "header": [
+        1006,
+        502,
+        2400,
+        2400,
+        63320,
+        12,
+        900,
+        3,
+        0
+      ],
+      "headerSha256": "5de54cb5d76cbbe3cc28092dd27765ef7e5f72cbfcd2c593aa948bdd97fff6ad"
+    },
+    {
+      "path": "www/rez/zh_CN/map/999dc88a1399649f70547c5a6d8a026d.map",
+      "url": "https://raw.githubusercontent.com/VuongGiaKayn98/BangBang_Offline/c1cf0f2bec9a35ee16066c47800703027d9b80e2/www/rez/zh_CN/map/999dc88a1399649f70547c5a6d8a026d.map",
+      "treeBlobSha": "1b98aaf9ef666f5af156150c69badbac37a4bfcc",
+      "httpStatus": 206,
+      "contentRange": "bytes 0-35/143308",
+      "header": [
+        1010,
+        0,
+        5088,
+        5088,
+        143296,
+        14,
+        0,
+        0,
+        0
+      ],
+      "headerSha256": "be45fd7e8667fb1907d4c537139d833970d237a159191347817ecb3872ef1916"
+    },
+    {
+      "path": "www/rez/zh_CN/map/9a91ffae43e8862814fc19a4a70b5ab4.map",
+      "url": "https://raw.githubusercontent.com/VuongGiaKayn98/BangBang_Offline/c1cf0f2bec9a35ee16066c47800703027d9b80e2/www/rez/zh_CN/map/9a91ffae43e8862814fc19a4a70b5ab4.map",
+      "treeBlobSha": "7ee369a9db14b5627709fb879920a4f07785af08",
+      "httpStatus": 206,
+      "contentRange": "bytes 0-35/45058",
+      "header": [
+        1009,
+        0,
+        2232,
+        1944,
+        45046,
+        14,
+        900,
+        2,
+        0
+      ],
+      "headerSha256": "510577c9172e8c5be7471a0c1825b4afd9e7fe495c238afe8aeba01ac16362aa"
+    },
+    {
+      "path": "www/rez/zh_CN/map/9b42dcdc989bd4d62bee759559c8da13.map",
+      "url": "https://raw.githubusercontent.com/VuongGiaKayn98/BangBang_Offline/c1cf0f2bec9a35ee16066c47800703027d9b80e2/www/rez/zh_CN/map/9b42dcdc989bd4d62bee759559c8da13.map",
+      "treeBlobSha": "b15ed66b349d5494d66653b92997c8a089a5aff5",
+      "httpStatus": 206,
+      "contentRange": "bytes 0-35/11980",
+      "header": [
+        1006,
+        40002,
+        1440,
+        1008,
+        11980,
+        12,
+        4200,
+        3,
+        0
+      ],
+      "headerSha256": "5d3a30fbc0177a96199742630e438fe569092e78523d41e29073132430ecdc5c"
+    },
+    {
+      "path": "www/rez/zh_CN/map/9cce787a3343359061559be706cca078.map",
+      "url": "https://raw.githubusercontent.com/VuongGiaKayn98/BangBang_Offline/c1cf0f2bec9a35ee16066c47800703027d9b80e2/www/rez/zh_CN/map/9cce787a3343359061559be706cca078.map",
+      "treeBlobSha": "cbbc13d6920243fcf638063e85e3fee2a543376b",
+      "httpStatus": 206,
+      "contentRange": "bytes 0-35/24692",
+      "header": [
+        1009,
+        0,
+        2088,
+        1584,
+        24680,
+        14,
+        180,
+        4,
+        25
+      ],
+      "headerSha256": "b7f3921e310dfac6b897204d76e4a88919ea52d897f42ba6e02d0fadf7a2d041"
+    },
+    {
+      "path": "www/rez/zh_CN/map/a0b1b66ed047c7a53910d1d59338bc0a.map",
+      "url": "https://raw.githubusercontent.com/VuongGiaKayn98/BangBang_Offline/c1cf0f2bec9a35ee16066c47800703027d9b80e2/www/rez/zh_CN/map/a0b1b66ed047c7a53910d1d59338bc0a.map",
+      "treeBlobSha": "a31600361894405c56b5df58ba22c23b9ed42ac0",
+      "httpStatus": 206,
+      "contentRange": "bytes 0-35/146064",
+      "header": [
+        1010,
+        0,
+        5088,
+        5088,
+        146052,
+        14,
+        0,
+        0,
+        0
+      ],
+      "headerSha256": "dc5506ea0c6621aade2caab7f2ef90a6cb71d1fcb7c721e11f4b083eae69d3d0"
+    },
+    {
+      "path": "www/rez/zh_CN/map/a9fb1422445cf72c13293cb5da09409f.map",
+      "url": "https://raw.githubusercontent.com/VuongGiaKayn98/BangBang_Offline/c1cf0f2bec9a35ee16066c47800703027d9b80e2/www/rez/zh_CN/map/a9fb1422445cf72c13293cb5da09409f.map",
+      "treeBlobSha": "ce6e0245da0c662af9f6370a60d07a0bc59426de",
+      "httpStatus": 206,
+      "contentRange": "bytes 0-35/69452",
+      "header": [
+        1009,
+        0,
+        2400,
+        2400,
+        69440,
+        14,
+        240,
+        4,
+        25
+      ],
+      "headerSha256": "08a2a2aad0fd91fe4b8a9140b276b68db9c0475c95b5c9272e35245bd7609196"
+    },
+    {
+      "path": "www/rez/zh_CN/map/ab4037633e44dfa29c7794245deb68bc.map",
+      "url": "https://raw.githubusercontent.com/VuongGiaKayn98/BangBang_Offline/c1cf0f2bec9a35ee16066c47800703027d9b80e2/www/rez/zh_CN/map/ab4037633e44dfa29c7794245deb68bc.map",
+      "treeBlobSha": "01e5fca7947b3487b5ef6a474ad0559ecd068029",
+      "httpStatus": 206,
+      "contentRange": "bytes 0-35/49696",
+      "header": [
+        1009,
+        0,
+        3000,
+        2000,
+        49684,
+        14,
+        600,
+        2,
+        1000
+      ],
+      "headerSha256": "65e1e84dd17cfa11bcf2311827dc9952894e3fb7de0b2f7b0b0e0f80f8b49707"
+    },
+    {
+      "path": "www/rez/zh_CN/map/abdda0695c45801f49b5c433ed5c0ac8.map",
+      "url": "https://raw.githubusercontent.com/VuongGiaKayn98/BangBang_Offline/c1cf0f2bec9a35ee16066c47800703027d9b80e2/www/rez/zh_CN/map/abdda0695c45801f49b5c433ed5c0ac8.map",
+      "treeBlobSha": "409004b858180e3c9a6dc14f1a16885e004785cc",
+      "httpStatus": 206,
+      "contentRange": "bytes 0-35/57692",
+      "header": [
+        1006,
+        503,
+        2400,
+        2400,
+        57692,
+        12,
+        600,
+        3,
+        0
+      ],
+      "headerSha256": "d9a467156c7de406de221052b158a24e3d270845d573f583ea5d8a7ba4a28ccb"
+    },
+    {
+      "path": "www/rez/zh_CN/map/ac2667d98757ebde2c650ebf951d3418.map",
+      "url": "https://raw.githubusercontent.com/VuongGiaKayn98/BangBang_Offline/c1cf0f2bec9a35ee16066c47800703027d9b80e2/www/rez/zh_CN/map/ac2667d98757ebde2c650ebf951d3418.map",
+      "treeBlobSha": "ac4b6e48f4d2c22ea427f13ec2802b8f47ab29cc",
+      "httpStatus": 206,
+      "contentRange": "bytes 0-35/27528",
+      "header": [
+        1009,
+        0,
+        1992,
+        1512,
+        27516,
+        14,
+        900,
+        2,
+        0
+      ],
+      "headerSha256": "fd53fabca3d2afa677e70d347f432d3d64848b3b51ba15ed4d5d374bd9ab4ab7"
+    },
+    {
+      "path": "www/rez/zh_CN/map/b061e7a58036ac1c19174f63e258af4b.map",
+      "url": "https://raw.githubusercontent.com/VuongGiaKayn98/BangBang_Offline/c1cf0f2bec9a35ee16066c47800703027d9b80e2/www/rez/zh_CN/map/b061e7a58036ac1c19174f63e258af4b.map",
+      "treeBlobSha": "94299e619a027fba70c9d4d8378f5bdbe6118330",
+      "httpStatus": 206,
+      "contentRange": "bytes 0-35/48228",
+      "header": [
+        1006,
+        304,
+        1728,
+        3888,
+        48228,
+        12,
+        600,
+        3,
+        0
+      ],
+      "headerSha256": "4b6bb05c6979a8384958232b4b449ffee4e495e6f46c114a219a5ea02431bb7c"
+    },
+    {
+      "path": "www/rez/zh_CN/map/b08e7ea9742c44626f1a432b0c99ac44.map",
+      "url": "https://raw.githubusercontent.com/VuongGiaKayn98/BangBang_Offline/c1cf0f2bec9a35ee16066c47800703027d9b80e2/www/rez/zh_CN/map/b08e7ea9742c44626f1a432b0c99ac44.map",
+      "treeBlobSha": "7b0a9b883c5f357cc13328938c5e0b55ecf88598",
+      "httpStatus": 206,
+      "contentRange": "bytes 0-35/57132",
+      "header": [
+        1009,
+        0,
+        2808,
+        1800,
+        57120,
+        14,
+        900,
+        2,
+        0
+      ],
+      "headerSha256": "9923c2356c98a5e92a7f7ea3ee9af03b28e12113a22364ad1f8eede0188d4c42"
+    },
+    {
+      "path": "www/rez/zh_CN/map/b3dacc8e72e69dbac39e867e1a327786.map",
+      "url": "https://raw.githubusercontent.com/VuongGiaKayn98/BangBang_Offline/c1cf0f2bec9a35ee16066c47800703027d9b80e2/www/rez/zh_CN/map/b3dacc8e72e69dbac39e867e1a327786.map",
+      "treeBlobSha": "ae36c1c3f6d0669bc5e505316609af9a28563e0b",
+      "httpStatus": 206,
+      "contentRange": "bytes 0-35/45418",
+      "header": [
+        1006,
+        301,
+        1728,
+        3888,
+        45418,
+        12,
+        600,
+        3,
+        0
+      ],
+      "headerSha256": "f0259d7cd93bcb56606418101cc197bfe39662daa633edd47a827f7d24029238"
+    },
+    {
+      "path": "www/rez/zh_CN/map/b48d57ac4b2ab6005b63b04a35832251.map",
+      "url": "https://raw.githubusercontent.com/VuongGiaKayn98/BangBang_Offline/c1cf0f2bec9a35ee16066c47800703027d9b80e2/www/rez/zh_CN/map/b48d57ac4b2ab6005b63b04a35832251.map",
+      "treeBlobSha": "daafcd6d33f1256822a13c99ff9e607d12a31ed0",
+      "httpStatus": 206,
+      "contentRange": "bytes 0-35/57866",
+      "header": [
+        1006,
+        306,
+        1728,
+        3888,
+        57866,
+        12,
+        600,
+        3,
+        0
+      ],
+      "headerSha256": "f9f03fc4677dbd6639f9654d4e65dc4f03c256632f486ebc70cf9ce19a78ea46"
+    },
+    {
+      "path": "www/rez/zh_CN/map/b5c94198c24a5a780ec8fe95957b69f6.map",
+      "url": "https://raw.githubusercontent.com/VuongGiaKayn98/BangBang_Offline/c1cf0f2bec9a35ee16066c47800703027d9b80e2/www/rez/zh_CN/map/b5c94198c24a5a780ec8fe95957b69f6.map",
+      "treeBlobSha": "5b9c001d4e081d36557b1c8b8655276f859b9279",
+      "httpStatus": 206,
+      "contentRange": "bytes 0-35/44544",
+      "header": [
+        1006,
+        702,
+        1440,
+        4752,
+        44544,
+        12,
+        600,
+        3,
+        0
+      ],
+      "headerSha256": "bf701bb22b1cbd648316d07b079511282bb458dbc501cec314295c5b1b9a8700"
+    },
+    {
+      "path": "www/rez/zh_CN/map/b6507b119fcc8e3fd72af309cb55ac5c.map",
+      "url": "https://raw.githubusercontent.com/VuongGiaKayn98/BangBang_Offline/c1cf0f2bec9a35ee16066c47800703027d9b80e2/www/rez/zh_CN/map/b6507b119fcc8e3fd72af309cb55ac5c.map",
+      "treeBlobSha": "d8801c49673377914b2fe15c6a4d96fcaf5c3f61",
+      "httpStatus": 206,
+      "contentRange": "bytes 0-35/37024",
+      "header": [
+        1009,
+        0,
+        2352,
+        1536,
+        37012,
+        14,
+        180,
+        4,
+        25
+      ],
+      "headerSha256": "185cbca1d01103ee3fc6f093c3812dad86afe22dbf75e6eef849fb66086ec3ad"
+    },
+    {
+      "path": "www/rez/zh_CN/map/b72ce5d69c240f7eab9bd79935b13d36.map",
+      "url": "https://raw.githubusercontent.com/VuongGiaKayn98/BangBang_Offline/c1cf0f2bec9a35ee16066c47800703027d9b80e2/www/rez/zh_CN/map/b72ce5d69c240f7eab9bd79935b13d36.map",
+      "treeBlobSha": "a12163ca16cc1944d73cf973536f946abab47883",
+      "httpStatus": 206,
+      "contentRange": "bytes 0-35/38340",
+      "header": [
+        1006,
+        0,
+        1728,
+        2880,
+        38340,
+        12,
+        900,
+        3,
+        0
+      ],
+      "headerSha256": "cbf19c9eff4e4f57eb4a2643a63ca7d0ae62ba88697d0fc7f6b7c75094fa6562"
+    },
+    {
+      "path": "www/rez/zh_CN/map/be62eac11d5b095a6b6d128e4c2b9c11.map",
+      "url": "https://raw.githubusercontent.com/VuongGiaKayn98/BangBang_Offline/c1cf0f2bec9a35ee16066c47800703027d9b80e2/www/rez/zh_CN/map/be62eac11d5b095a6b6d128e4c2b9c11.map",
+      "treeBlobSha": "bb5affad9f94931368423d17aa95601eff9bcfb6",
+      "httpStatus": 206,
+      "contentRange": "bytes 0-35/48228",
+      "header": [
+        1006,
+        0,
+        1728,
+        3888,
+        48228,
+        12,
+        900,
+        3,
+        0
+      ],
+      "headerSha256": "d95db59f69873fd493cd8ceb9fec3af3fe47249d89155fa85fd8cf8493a3498c"
+    },
+    {
+      "path": "www/rez/zh_CN/map/c33ac9f5c8aa7b0aa12b3ae3de8e733e.map",
+      "url": "https://raw.githubusercontent.com/VuongGiaKayn98/BangBang_Offline/c1cf0f2bec9a35ee16066c47800703027d9b80e2/www/rez/zh_CN/map/c33ac9f5c8aa7b0aa12b3ae3de8e733e.map",
+      "treeBlobSha": "e9d3207abf65967dee160e525db4b53e737bac3e",
+      "httpStatus": 206,
+      "contentRange": "bytes 0-35/27870",
+      "header": [
+        1006,
+        405,
+        1968,
+        1440,
+        27870,
+        12,
+        600,
+        3,
+        0
+      ],
+      "headerSha256": "ecd1015ea27f95c2d35c0ccde12170d4af797448779576133293d39276eba1c5"
+    },
+    {
+      "path": "www/rez/zh_CN/map/cc46dd1df3a62b6c1bc7d304392ab3ff.map",
+      "url": "https://raw.githubusercontent.com/VuongGiaKayn98/BangBang_Offline/c1cf0f2bec9a35ee16066c47800703027d9b80e2/www/rez/zh_CN/map/cc46dd1df3a62b6c1bc7d304392ab3ff.map",
+      "treeBlobSha": "85b2c57c2bc67aeeba274188f593f15ffae32c82",
+      "httpStatus": 206,
+      "contentRange": "bytes 0-35/28132",
+      "header": [
+        1006,
+        0,
+        1440,
+        2280,
+        28132,
+        12,
+        480,
+        3,
+        0
+      ],
+      "headerSha256": "fa4c72716db13385fb6440314fb96da853f8976326f1016cde61a4fea7acace4"
+    },
+    {
+      "path": "www/rez/zh_CN/map/cf648cd10e1bfea585f2fdf0fae8f397.map",
+      "url": "https://raw.githubusercontent.com/VuongGiaKayn98/BangBang_Offline/c1cf0f2bec9a35ee16066c47800703027d9b80e2/www/rez/zh_CN/map/cf648cd10e1bfea585f2fdf0fae8f397.map",
+      "treeBlobSha": "2e4351ff35a428b497b6e21b5dc158dd0b47ec40",
+      "httpStatus": 206,
+      "contentRange": "bytes 0-35/48490",
+      "header": [
+        1006,
+        211,
+        1440,
+        2701,
+        48490,
+        12,
+        600,
+        3,
+        0
+      ],
+      "headerSha256": "5b6bfdee9e91d346bc936090c3926a2697732436652164e61bc993f177e83049"
+    },
+    {
+      "path": "www/rez/zh_CN/map/cfdc9199b2a34d043204df85d04c1716.map",
+      "url": "https://raw.githubusercontent.com/VuongGiaKayn98/BangBang_Offline/c1cf0f2bec9a35ee16066c47800703027d9b80e2/www/rez/zh_CN/map/cfdc9199b2a34d043204df85d04c1716.map",
+      "treeBlobSha": "927e71ccc609058d27e83482fd4c97952e7e6a9d",
+      "httpStatus": 206,
+      "contentRange": "bytes 0-35/59496",
+      "header": [
+        1006,
+        0,
+        2160,
+        4536,
+        59496,
+        12,
+        900,
+        3,
+        0
+      ],
+      "headerSha256": "5f06a466ae2c808bf65c88c6cba8f4b0d7593ea871d596142c5d9407ba5180bc"
+    },
+    {
+      "path": "www/rez/zh_CN/map/d03c0100380b46ebc410489a4b7388a6.map",
+      "url": "https://raw.githubusercontent.com/VuongGiaKayn98/BangBang_Offline/c1cf0f2bec9a35ee16066c47800703027d9b80e2/www/rez/zh_CN/map/d03c0100380b46ebc410489a4b7388a6.map",
+      "treeBlobSha": "d9acbc7f0e2eb2556f1c37530833ac6cf2217357",
+      "httpStatus": 206,
+      "contentRange": "bytes 0-35/14236",
+      "header": [
+        1006,
+        0,
+        1440,
+        936,
+        14260,
+        12,
+        0,
+        4,
+        3
+      ],
+      "headerSha256": "73037fe96b189eefba38f06919849e3ddcea3cba70d06dd736205f42f9fa7531"
+    },
+    {
+      "path": "www/rez/zh_CN/map/d43cf71db0070c4eeb91da31308fdbfd.map",
+      "url": "https://raw.githubusercontent.com/VuongGiaKayn98/BangBang_Offline/c1cf0f2bec9a35ee16066c47800703027d9b80e2/www/rez/zh_CN/map/d43cf71db0070c4eeb91da31308fdbfd.map",
+      "treeBlobSha": "cdcbafecf9c43e6157db294c78a90348a2a2758f",
+      "httpStatus": 206,
+      "contentRange": "bytes 0-35/36040",
+      "header": [
+        1009,
+        0,
+        2160,
+        1872,
+        36028,
+        14,
+        900,
+        2,
+        0
+      ],
+      "headerSha256": "30ad6bbbc1bb9b1cb0cc269503192de283967f954cca68341963ce16d27346cc"
+    },
+    {
+      "path": "www/rez/zh_CN/map/d9e7332a50ea6acfd906b7159b125226.map",
+      "url": "https://raw.githubusercontent.com/VuongGiaKayn98/BangBang_Offline/c1cf0f2bec9a35ee16066c47800703027d9b80e2/www/rez/zh_CN/map/d9e7332a50ea6acfd906b7159b125226.map",
+      "treeBlobSha": "21457fab1d696250d501516653a0c5e39d40d41a",
+      "httpStatus": 206,
+      "contentRange": "bytes 0-35/36154",
+      "header": [
+        1006,
+        401,
+        1752,
+        2400,
+        36154,
+        12,
+        600,
+        3,
+        0
+      ],
+      "headerSha256": "ffe8883f49533be9aae78b242ed4910e45257f955ce614aae265d588cbebcc0d"
+    },
+    {
+      "path": "www/rez/zh_CN/map/data70.map",
+      "url": "https://raw.githubusercontent.com/VuongGiaKayn98/BangBang_Offline/c1cf0f2bec9a35ee16066c47800703027d9b80e2/www/rez/zh_CN/map/data70.map",
+      "treeBlobSha": "7ee369a9db14b5627709fb879920a4f07785af08",
+      "httpStatus": 206,
+      "contentRange": "bytes 0-35/45058",
+      "header": [
+        1009,
+        0,
+        2232,
+        1944,
+        45046,
+        14,
+        900,
+        2,
+        0
+      ],
+      "headerSha256": "510577c9172e8c5be7471a0c1825b4afd9e7fe495c238afe8aeba01ac16362aa"
+    },
+    {
+      "path": "www/rez/zh_CN/map/e10dd62477e0e612c68312ba8d137feb.map",
+      "url": "https://raw.githubusercontent.com/VuongGiaKayn98/BangBang_Offline/c1cf0f2bec9a35ee16066c47800703027d9b80e2/www/rez/zh_CN/map/e10dd62477e0e612c68312ba8d137feb.map",
+      "treeBlobSha": "d907045078314c57529590129e836ccb9eb28bdc",
+      "httpStatus": 206,
+      "contentRange": "bytes 0-35/60942",
+      "header": [
+        1006,
+        0,
+        1440,
+        4680,
+        60942,
+        12,
+        600,
+        3,
+        0
+      ],
+      "headerSha256": "f882adb9672e76590d9d25e298ee557075b6827b69cbb9b30162e4441cf3f312"
+    },
+    {
+      "path": "www/rez/zh_CN/map/e2b913ebde2ce94fcbec04211b6e5f64.map",
+      "url": "https://raw.githubusercontent.com/VuongGiaKayn98/BangBang_Offline/c1cf0f2bec9a35ee16066c47800703027d9b80e2/www/rez/zh_CN/map/e2b913ebde2ce94fcbec04211b6e5f64.map",
+      "treeBlobSha": "cef945148abf962ce4a721361c69d443ed8ed1c3",
+      "httpStatus": 206,
+      "contentRange": "bytes 0-35/32866",
+      "header": [
+        1006,
+        0,
+        1728,
+        2624,
+        32866,
+        12,
+        0,
+        3,
+        0
+      ],
+      "headerSha256": "08206db9c4c344142c1f75894c71f104131dc1ad554cd7f597870d825fb74390"
+    },
+    {
+      "path": "www/rez/zh_CN/map/e4f54dbba750ece10902f93182aa4c2f.map",
+      "url": "https://raw.githubusercontent.com/VuongGiaKayn98/BangBang_Offline/c1cf0f2bec9a35ee16066c47800703027d9b80e2/www/rez/zh_CN/map/e4f54dbba750ece10902f93182aa4c2f.map",
+      "treeBlobSha": "681fe784cde37992eeeaf0b446ab13c8377089e2",
+      "httpStatus": 206,
+      "contentRange": "bytes 0-35/21120",
+      "header": [
+        1006,
+        4,
+        1800,
+        1368,
+        21156,
+        12,
+        180,
+        4,
+        25
+      ],
+      "headerSha256": "d44b55def28f1c8519bb21716c898b32288887657d586d422ea6c54d9b4b50e5"
+    },
+    {
+      "path": "www/rez/zh_CN/map/e822513366ef45aa252ca205dc812658.map",
+      "url": "https://raw.githubusercontent.com/VuongGiaKayn98/BangBang_Offline/c1cf0f2bec9a35ee16066c47800703027d9b80e2/www/rez/zh_CN/map/e822513366ef45aa252ca205dc812658.map",
+      "treeBlobSha": "b1cc034a6edf63474a04e8e00241ff9aa67ca9f1",
+      "httpStatus": 206,
+      "contentRange": "bytes 0-35/40782",
+      "header": [
+        1006,
+        602,
+        1728,
+        3295,
+        40782,
+        12,
+        600,
+        3,
+        0
+      ],
+      "headerSha256": "a4db3bc4d83402f5ff29397903c1164d7883a9ef2cce48dffdae9f2979a72509"
+    },
+    {
+      "path": "www/rez/zh_CN/map/e9a0c63e5dbb60d64b77740fe04b3d22.map",
+      "url": "https://raw.githubusercontent.com/VuongGiaKayn98/BangBang_Offline/c1cf0f2bec9a35ee16066c47800703027d9b80e2/www/rez/zh_CN/map/e9a0c63e5dbb60d64b77740fe04b3d22.map",
+      "treeBlobSha": "01a5e269ab4c95cfca19ec98f544e5ee8ec2b60d",
+      "httpStatus": 206,
+      "contentRange": "bytes 0-35/40078",
+      "header": [
+        1006,
+        0,
+        1728,
+        3384,
+        40078,
+        12,
+        480,
+        3,
+        0
+      ],
+      "headerSha256": "ac83a6bf649c94502e88c5655a0dfa748b754cc05387ddcbe074ecdde054fa83"
+    },
+    {
+      "path": "www/rez/zh_CN/map/ebd051539f96d0ee31d463a90e338ee8.map",
+      "url": "https://raw.githubusercontent.com/VuongGiaKayn98/BangBang_Offline/c1cf0f2bec9a35ee16066c47800703027d9b80e2/www/rez/zh_CN/map/ebd051539f96d0ee31d463a90e338ee8.map",
+      "treeBlobSha": "fbe468cdc5f4ca01e09ed0d9079885b2ff541edb",
+      "httpStatus": 206,
+      "contentRange": "bytes 0-35/46204",
+      "header": [
+        1006,
+        212,
+        1728,
+        3240,
+        46204,
+        12,
+        600,
+        3,
+        0
+      ],
+      "headerSha256": "16f82d426da0cf24c2f7d8a18454e2a69c4cc381dad0a290ce239b601df3bfce"
+    },
+    {
+      "path": "www/rez/zh_CN/map/ee8918a403d66dad93bcd67a51008a75.map",
+      "url": "https://raw.githubusercontent.com/VuongGiaKayn98/BangBang_Offline/c1cf0f2bec9a35ee16066c47800703027d9b80e2/www/rez/zh_CN/map/ee8918a403d66dad93bcd67a51008a75.map",
+      "treeBlobSha": "a0e07d81d1a90c5204aa03d5d525d19f842040ce",
+      "httpStatus": 206,
+      "contentRange": "bytes 0-35/61154",
+      "header": [
+        1006,
+        305,
+        1728,
+        3888,
+        61154,
+        12,
+        600,
+        3,
+        0
+      ],
+      "headerSha256": "9d88949db4207697a73d5c871ecd73033a807c5b3b31d3fe2764514532031e7d"
+    },
+    {
+      "path": "www/rez/zh_CN/map/f2580a492da3fd53a79ed5e277903994.map",
+      "url": "https://raw.githubusercontent.com/VuongGiaKayn98/BangBang_Offline/c1cf0f2bec9a35ee16066c47800703027d9b80e2/www/rez/zh_CN/map/f2580a492da3fd53a79ed5e277903994.map",
+      "treeBlobSha": "d4c76425f24b31ec8b3d474227ba2ed55a1d0109",
+      "httpStatus": 206,
+      "contentRange": "bytes 0-35/22948",
+      "header": [
+        1009,
+        21,
+        2160,
+        1440,
+        22936,
+        14,
+        240,
+        4,
+        25
+      ],
+      "headerSha256": "f7577fb249bdcf309cc3fd7b9703aa3499365d92308cb9ee775ab41acf6ea0ea"
+    },
+    {
+      "path": "www/rez/zh_CN/map/f44ddf88cf11387b99de08ae2e4b5652.map",
+      "url": "https://raw.githubusercontent.com/VuongGiaKayn98/BangBang_Offline/c1cf0f2bec9a35ee16066c47800703027d9b80e2/www/rez/zh_CN/map/f44ddf88cf11387b99de08ae2e4b5652.map",
+      "treeBlobSha": "e0a1eca70080ec19f202139a6cdc9685cf1a1615",
+      "httpStatus": 206,
+      "contentRange": "bytes 0-35/36174",
+      "header": [
+        1006,
+        0,
+        1488,
+        2400,
+        36174,
+        12,
+        600,
+        3,
+        0
+      ],
+      "headerSha256": "2a393701f6ba8ab27bfabda847f62c1fe2f6f958ec74796a9b6d873ec9a6d739"
+    },
+    {
+      "path": "www/rez/zh_CN/map/f569555899f8c6ba859a12a268287d70.map",
+      "url": "https://raw.githubusercontent.com/VuongGiaKayn98/BangBang_Offline/c1cf0f2bec9a35ee16066c47800703027d9b80e2/www/rez/zh_CN/map/f569555899f8c6ba859a12a268287d70.map",
+      "treeBlobSha": "8e0831f0307674f039ff6539ab71dc4ef4bbce35",
+      "httpStatus": 206,
+      "contentRange": "bytes 0-35/22264",
+      "header": [
+        1010,
+        0,
+        3000,
+        2000,
+        22252,
+        14,
+        360,
+        4,
+        10
+      ],
+      "headerSha256": "0751c89646c0c94ce99b1a656c2f5393073af29d220b508b9486537c3b5ff6a0"
+    },
+    {
+      "path": "www/rez/zh_CN/map/fe4558542f5557e57dbc6e7f176eb5e1.map",
+      "url": "https://raw.githubusercontent.com/VuongGiaKayn98/BangBang_Offline/c1cf0f2bec9a35ee16066c47800703027d9b80e2/www/rez/zh_CN/map/fe4558542f5557e57dbc6e7f176eb5e1.map",
+      "treeBlobSha": "a4d098f7b6680e84459e6ce00a7d80eaef2a6a15",
+      "httpStatus": 206,
+      "contentRange": "bytes 0-35/24826",
+      "header": [
+        1010,
+        0,
+        2160,
+        1413,
+        24814,
+        14,
+        240,
+        4,
+        25
+      ],
+      "headerSha256": "bbd39842d7542b15f23f89fcfc472989ec425d0647d535e716a3a8a0630bf323"
+    }
+  ]
+}

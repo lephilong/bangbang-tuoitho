@@ -1,0 +1,189 @@
+{
+  "build": "bb-arena-20261219q",
+  "checkedAt": "2026-12-19T09:14:07.480714+00:00",
+  "sourceParityComplete": false,
+  "python": {
+    "run": 227,
+    "skipped": 1,
+    "failures": 0
+  },
+  "javascript": {
+    "passed": 281,
+    "failures": 0
+  },
+  "service": {
+    "happy": {
+      "humans": 8,
+      "individualCamps": true,
+      "uniqueSourceSpawns": true,
+      "nativeNPCs": 7,
+      "patrol": true,
+      "waveScoped": false,
+      "sourceDialogues": false,
+      "giftFlightAndRebasedCheckpoint": false,
+      "cardsAndBounty": true,
+      "nativeScore1573": true,
+      "respawn5s": true,
+      "checkpoint": true
+    },
+    "happy81": {
+      "humans": 6,
+      "individualCamps": true,
+      "uniqueSourceSpawns": true,
+      "nativeNPCs": 8,
+      "patrol": true,
+      "waveScoped": true,
+      "sourceDialogues": true,
+      "giftFlightAndRebasedCheckpoint": true,
+      "cardsAndBounty": true,
+      "nativeScore1573": true,
+      "respawn5s": true,
+      "checkpoint": true
+    },
+    "fireball": {
+      "humans": 10,
+      "weeklyOwnedRoster": true,
+      "hp3": true,
+      "fireball5Percent": true,
+      "knockback": true,
+      "lava15Percent": true,
+      "qAllowedInLava": true,
+      "all10Props": true,
+      "sixSpace": true,
+      "respawnAndFormBinding": true,
+      "checkpoint": true
+    },
+    "isolatedDatabase": true,
+    "originalDatabaseModified": false,
+    "twentyFourMailsClaimed": true,
+    "idempotent": true
+  },
+  "additionalNativeAssertions": {
+    "flyingGiftReservationAtCapacity": true,
+    "reconnectFlightRebasedAndLandedOnce": true,
+    "finishedArenaEmitsNothing": true
+  },
+  "panels": {
+    "staging": true,
+    "availableEvents": 23,
+    "lockedEvents": 0,
+    "panels": [
+      {
+        "event": 3,
+        "mode": "happy",
+        "active": false,
+        "sourceAndPolicyVisible": true
+      },
+      {
+        "event": 5,
+        "mode": "happy",
+        "active": false,
+        "sourceAndPolicyVisible": true
+      },
+      {
+        "event": 403,
+        "mode": "fireball",
+        "active": false,
+        "sourceAndPolicyVisible": true
+      },
+      {
+        "event": 404,
+        "mode": "fireball",
+        "active": false,
+        "sourceAndPolicyVisible": true
+      }
+    ],
+    "pageErrors": []
+  },
+  "santaGift": [
+    {
+      "mode": "happy",
+      "supported": true,
+      "mapId": 81,
+      "renderedFrames": 27,
+      "error": null,
+      "objects": 124,
+      "loadMs": 12002,
+      "integrityFailures": 0,
+      "missing": [],
+      "santaDraws": [
+        {
+          "logical": "zh_CN/tank/body/shengdanlaoren_body.png",
+          "drawn": true,
+          "frames": [
+            {
+              "index": 1,
+              "drawn": true
+            }
+          ],
+          "timeline": {
+            "frame": 1,
+            "state": "idle",
+            "counter": 0,
+            "totalFrames": 8,
+            "lastTick": 463,
+            "commandKey": "2:1:end"
+          }
+        }
+      ],
+      "giftDraws": [
+        {
+          "key": "bullet:134217921:18830.5",
+          "kind": "projectile",
+          "objectId": 134217921,
+          "templateId": 1000070,
+          "casterId": 335544512,
+          "nativeReceivedAt": 18830.5,
+          "logical": "zh_CN/tank/bullet/libao.png",
+          "sha256": "1d9f2c1f998e4c288c739392094f846b0253fb39ec20173e2dccb839fcea040a",
+          "firstDrawAt": 18833.5,
+          "framesDrawn": 27,
+          "lastDrawAt": 19291.8,
+          "lastFrame": 4,
+          "lastFrameEmpty": false
+        }
+      ],
+      "wave": {
+        "wave": 3,
+        "begin": 1797660180000,
+        "end": 1797660240000,
+        "notice": {
+          "id": 3105,
+          "text": "Các bạn, quà đã tới! Ai đến trước nhận trước!",
+          "end": 1797660215000
+        }
+      },
+      "landingEffects": [
+        {
+          "id": 10,
+          "logical": "zh_CN/swf/skills/normal_bullet_blow.swf",
+          "exhibitId": null,
+          "kind": "explode",
+          "skillId": null,
+          "casterId": null,
+          "targetId": null,
+          "x": 540,
+          "y": 711.7319999997318,
+          "startedAt": 19299.400000002235,
+          "frameCount": 10,
+          "lastFrame": 4,
+          "loop": false,
+          "nativeTimeline": true,
+          "playbackStartedAt": 19300.2,
+          "normalTicks": 4,
+          "expectedDurationMs": 375,
+          "firstDrawAt": 19300.2,
+          "framesDrawn": 19
+        }
+      ],
+      "landedTwentyPointGift": true
+    }
+  ],
+  "stageBuildVerified": "bb-arena-20261219q",
+  "verificationLimits": [
+    "QA database is a private temporary copy; no QA database deploy",
+    "Browser proof replays real QA service snapshots and native gift flight/landing packets",
+    "No original running Flash pixel comparison or original server AI execution comparison",
+    "Original wave trigger/birth clock and map130 geometry remain unavailable"
+  ]
+}

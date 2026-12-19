@@ -1,8 +1,8 @@
 """Map81 wave-scoped source births/dialogs and authoritative gift flight.
 
-The source describes wave membership, delayed births and scripts, but not
-the original server's transition condition or throw-direction algorithm.
-Those two policies are explicitly frozen trial configuration.
+The source stores wave membership, birth seconds and scripts. The original
+server's transition condition, birth-clock origin and throw algorithm are
+unknown. Wave-relative births and1000ms flight are frozen trial policies.
 """
 import math
 import struct

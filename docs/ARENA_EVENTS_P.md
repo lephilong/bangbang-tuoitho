@@ -1,3 +1,5 @@
+> Báo cáo tiếp theo và phần diễn giải nguồn đã làm rõ: [bản q](ARENA_EVENTS_Q.md).
+
 # Santa wave và quà bay — bb-arena-20261219p
 
 Bản p tiếp tục bản [o](ARENA_EVENTS_O.md). Map130 vẫn chưa có geometry dùng được;

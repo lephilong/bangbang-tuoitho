@@ -206,7 +206,9 @@ def entry_packets(state, arena, player):
 
 def add_drop(arena, pos, *, kind='points', template=400, value=5, now=None):
     terms=context(arena)['terms'];e=arena.pk['arena_event']
-    if len(e['drops'])>=terms['maxDrops'] or arena.pk['finished']:
+    # A Santa gift already in flight owns one slot until it lands/expires.
+    # Other drops cannot consume that slot and make the gift vanish on landing.
+    if len(e['drops'])+len(e.get('gift_flights',()))>=terms['maxDrops'] or arena.pk['finished']:
         return
     now=arena.clock() if now is None else now
     ident=arena.new_id(4)
@@ -261,6 +263,7 @@ def happy_death(arena,victim,now):
 
 
 def tick(arena,now):
+    if arena.pk['finished']:return []
     e=arena.pk['arena_event'];packets=[]
     if now>=arena.pk.get('intro_until',0):
         packets += [(1559,struct.pack('<II',actor,ident)) for actor,*ids in arena.pk.pop('intro_buffs',[]) for ident in ids]
