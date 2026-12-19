@@ -1,3 +1,5 @@
+> Website đã chạy bản q và đã xác minh trực tiếp. Xem [trạng thái triển khai và rà nguồn mới nhất](ARENA_Q_LIVE_AND_SOURCE_S.md).
+
 > Rà nguồn bổ sung và trạng thái website mới hơn: [báo cáo r](ARENA_SOURCE_REVIEW_R.md). Build game vẫn là q đang chờ, không có build r.
 
 # Santa: bảo toàn quà và kiểm tra nguồn — bb-arena-20261219q

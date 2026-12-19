@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-19T10:00:16.783632+00:00",
+  "checkedAt": "2026-12-19T10:53:14.014599+00:00",
   "build": "bb-arena-20261219q",
   "runtimeCommit": "c6c82a083bc994241d15742504cdaa4bcb998fe8",
   "githubBranches": [
@@ -7,10 +7,10 @@
     "codex/lobby-hud-reference"
   ],
   "githubPushed": true,
-  "productionState": "waiting_for_idle",
-  "productionNativeConnections": 2,
+  "productionState": "verified_live",
+  "productionNativeConnections": 0,
   "productionHealthy": true,
-  "publicObservedBuild": "bb-source-extras-20261219i",
+  "publicObservedBuild": "bb-arena-20261219q",
   "publicLoginVerified": true,
   "baselineCommit": "4cc4ba4844f9a6155367fb4787aba2e69d612eb4",
   "verifiedLiveBaselineFiles": 85,
@@ -18,7 +18,7 @@
   "stageStopped": true,
   "queueFolder": "/srv/bb-html5/backups/queued-arena-c6c82a083bc9",
   "watcherPid": 12401,
-  "watcherRunning": true,
+  "watcherRunning": false,
   "deployCodeHashValid": true,
   "condition": {
     "zeroConnectionObservations": 3,
@@ -26,13 +26,33 @@
     "expiresAfterHours": 24
   },
   "publicVerification": {
-    "pid": 19372,
-    "pinnedFiles": 46,
-    "state": "waiting"
+    "state": "verified",
+    "publicLogin": true,
+    "pageErrors": [],
+    "exactPublicFileHashes": 45,
+    "applicationHtmlMatches": true,
+    "edgeHtmlDifference": "One observed Cloudflare analytics script; all other HTML is byte-identical",
+    "evidence": "ARENA_Q_PUBLIC_VERIFICATION_S.json"
   },
   "supersededRelease": "e12f4cabce331e2daf39b72bb6c1b5fef0feb157",
-  "note": "The queued q release is NOT yet live. The p release was superseded before deployment. Code/database backup, hash/health/HTTP checks and rollback are retained. Never deploy QA database.",
+  "note": "q is now verified live. The owner confirmed all game tabs closed; old owner web sessions were backed up privately and released. Production code/database were backed up by deployment; no QA database was deployed. Original source parity remains incomplete.",
   "queuedAtApprox": 1797671735,
   "expiresAtApprox": 1797758135,
-  "latestSourceReview": "ARENA_SOURCE_AUDIT_R.json"
+  "latestSourceReview": "ARENA_SOURCE_AUDIT_S.json",
+  "serverRestarted": true,
+  "deployedAt": "2026-12-19T10:44:18+00:00",
+  "deploymentBackup": "/srv/bb-html5/backups/before-battle-net-deploy-20261219T104409Z",
+  "verifiedOriginRuntimeFiles": 85,
+  "sourceReview": "ARENA_SOURCE_AUDIT_S.json",
+  "ownerOldWebSessionsReleased": true,
+  "characterProgressChangedBySessionCleanup": false,
+  "apiSmoke": {
+    "happyStatusWithoutSession": 401,
+    "fireballStatusWithoutSession": 401,
+    "schemaTablesReady": [
+      "bb_arena_requests",
+      "bb_arena_weeks",
+      "bb_arena_awards"
+    ]
+  }
 }

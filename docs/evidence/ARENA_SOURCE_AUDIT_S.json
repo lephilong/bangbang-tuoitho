@@ -1,0 +1,318 @@
+{
+  "checkedAt": "2026-12-19T10:53:14.014599+00:00",
+  "runtimeBuild": "bb-arena-20261219q",
+  "newRuntimeChange": false,
+  "originalMap130Recovered": false,
+  "originalSantaAIRecovered": false,
+  "githubCodeSearch": [
+    {
+      "query": "suicide01_ai",
+      "total": 10,
+      "incomplete": false,
+      "exactMapFileResults": [],
+      "independentSantaResults": []
+    },
+    {
+      "query": "suicide01_ai -repo:lephilong/bangbang-tuoitho",
+      "total": 0,
+      "incomplete": false,
+      "exactMapFileResults": [],
+      "independentSantaResults": []
+    },
+    {
+      "query": "suicide01_ai fork:true -repo:lephilong/bangbang-tuoitho",
+      "total": 0,
+      "incomplete": false,
+      "exactMapFileResults": [],
+      "independentSantaResults": []
+    },
+    {
+      "query": "filename:data130.xml",
+      "total": 2,
+      "incomplete": false,
+      "exactMapFileResults": [],
+      "independentSantaResults": []
+    },
+    {
+      "query": "filename:data81.xml",
+      "total": 1,
+      "incomplete": false,
+      "exactMapFileResults": [],
+      "independentSantaResults": []
+    }
+  ],
+  "branchInventory": [
+    {
+      "repo": "anhhglo/BangBang_Offline",
+      "branches": [
+        {
+          "name": "main",
+          "sha": "c1cf0f2bec9a35ee16066c47800703027d9b80e2"
+        },
+        {
+          "name": "perf-batched-persist",
+          "sha": "96629a0ca8c80494055cf18f8697d39a473c439f"
+        },
+        {
+          "name": "security-hardening",
+          "sha": "aed570558937a276f748132d5a3c49ef3efd9025"
+        },
+        {
+          "name": "speed-static",
+          "sha": "e01048e8ac7a46dba9d4d52ba03e93b3cfc8b388"
+        }
+      ],
+      "possiblyTruncated": false
+    },
+    {
+      "repo": "quang7190/BangBang_Offline",
+      "branches": [
+        {
+          "name": "feature/admin-combat-balance",
+          "sha": "bd6729c6c011e8c4a54990561e2e74d1dd2f4d92"
+        },
+        {
+          "name": "fix/bangbang-gameplay-and-asset-cache",
+          "sha": "71532202f885583ada0a94f0e2c430db01f3a9e1"
+        },
+        {
+          "name": "main",
+          "sha": "e88fd0f394938fde6ed2623eda98d098f410ad7b"
+        }
+      ],
+      "possiblyTruncated": false
+    },
+    {
+      "repo": "JYComet/BangBang-Offline-ZH",
+      "branches": [
+        {
+          "name": "main",
+          "sha": "4f9e582f0621a4130c952def58217f79c5682867"
+        }
+      ],
+      "possiblyTruncated": false
+    },
+    {
+      "repo": "superkink3124/BangBang_Offline",
+      "branches": [
+        {
+          "name": "main",
+          "sha": "6eaa63da02ba072b12e8bcdeab9d0dd860a34d48"
+        }
+      ],
+      "possiblyTruncated": false
+    },
+    {
+      "repo": "SonK4m3/BangBang_Offline",
+      "branches": [
+        {
+          "name": "main",
+          "sha": "af7ed2888aac065d7bccad2411f68d160ccad2f9"
+        }
+      ],
+      "possiblyTruncated": false
+    },
+    {
+      "repo": "NguyenNguyen0/BangBangOffline",
+      "branches": [
+        {
+          "name": "docs/flash-guide",
+          "sha": "49839c13253cf2b1700e147248668c207ab69c6a"
+        },
+        {
+          "name": "main",
+          "sha": "49839c13253cf2b1700e147248668c207ab69c6a"
+        }
+      ],
+      "possiblyTruncated": false
+    },
+    {
+      "repo": "tmanhococ/BangBang_Offline_m",
+      "branches": [
+        {
+          "name": "main",
+          "sha": "5119d99cc707666312e8b41faccc7cc4b68a2c85"
+        },
+        {
+          "name": "v2_balance",
+          "sha": "4b6465ac8ea16f74947454dd4fb54aa9e7e67d4b"
+        }
+      ],
+      "possiblyTruncated": false
+    },
+    {
+      "repo": "bpduong6203/BangBang_Offline",
+      "branches": [
+        {
+          "name": "main",
+          "sha": "5be8b1d3fe7a5b5456555b3aff75597ee4c3c229"
+        }
+      ],
+      "possiblyTruncated": false
+    },
+    {
+      "repo": "tannc28/bangbang_offline",
+      "branches": [
+        {
+          "name": "main",
+          "sha": "8147949b296a5c58de0535bb1c09a4ed6f0ead8f"
+        }
+      ],
+      "possiblyTruncated": false
+    },
+    {
+      "repo": "dauvannam1804/BangBang_Offline",
+      "branches": [
+        {
+          "name": "main",
+          "sha": "a6585d8a7457fd5cd02acbece15b60d7e7c53709"
+        }
+      ],
+      "possiblyTruncated": false
+    },
+    {
+      "repo": "anh3214/BangBang_Offline",
+      "branches": [
+        {
+          "name": "main",
+          "sha": "c1cf0f2bec9a35ee16066c47800703027d9b80e2"
+        }
+      ],
+      "possiblyTruncated": false
+    },
+    {
+      "repo": "quanlinh234/BangBang_Offline",
+      "branches": [
+        {
+          "name": "main",
+          "sha": "c1cf0f2bec9a35ee16066c47800703027d9b80e2"
+        }
+      ],
+      "possiblyTruncated": false
+    },
+    {
+      "repo": "beru0707/BangBang_Offline",
+      "branches": [
+        {
+          "name": "claude/safe-remote-assets",
+          "sha": "73f6a59d2b098bc9e7f9f4d4bd079eebbc2fda66"
+        },
+        {
+          "name": "main",
+          "sha": "6f84f00aaf014b798982ec422939823c0e91631d"
+        }
+      ],
+      "possiblyTruncated": false
+    },
+    {
+      "repo": "JunnDung/BangBang-Classic",
+      "branches": [
+        {
+          "name": "main",
+          "sha": "7e67a137324fcd280fa5cc2f70f38fdee85d472c"
+        }
+      ],
+      "possiblyTruncated": false
+    },
+    {
+      "repo": "Flurando/tkt-ce",
+      "branches": [
+        {
+          "name": "main",
+          "sha": "d19818b67dc5f843ae415878081d5e2da242d3a3"
+        }
+      ],
+      "possiblyTruncated": false
+    }
+  ],
+  "branchComparisons": [
+    {
+      "repo": "anhhglo/BangBang_Offline",
+      "branch": "perf-batched-persist",
+      "revision": "96629a0ca8c80494055cf18f8697d39a473c439f",
+      "comparedFiles": 7,
+      "possiblyTruncated": false,
+      "relevantFiles": []
+    },
+    {
+      "repo": "anhhglo/BangBang_Offline",
+      "branch": "security-hardening",
+      "revision": "aed570558937a276f748132d5a3c49ef3efd9025",
+      "comparedFiles": 4,
+      "possiblyTruncated": false,
+      "relevantFiles": []
+    },
+    {
+      "repo": "anhhglo/BangBang_Offline",
+      "branch": "speed-static",
+      "revision": "e01048e8ac7a46dba9d4d52ba03e93b3cfc8b388",
+      "comparedFiles": 8,
+      "possiblyTruncated": false,
+      "relevantFiles": []
+    },
+    {
+      "repo": "quang7190/BangBang_Offline",
+      "branch": "feature/admin-combat-balance",
+      "revision": "bd6729c6c011e8c4a54990561e2e74d1dd2f4d92",
+      "comparedFiles": 70,
+      "possiblyTruncated": false,
+      "relevantFiles": []
+    },
+    {
+      "repo": "quang7190/BangBang_Offline",
+      "branch": "fix/bangbang-gameplay-and-asset-cache",
+      "revision": "71532202f885583ada0a94f0e2c430db01f3a9e1",
+      "comparedFiles": 7,
+      "possiblyTruncated": false,
+      "relevantFiles": []
+    },
+    {
+      "repo": "NguyenNguyen0/BangBangOffline",
+      "branch": "docs/flash-guide",
+      "revision": "49839c13253cf2b1700e147248668c207ab69c6a",
+      "comparedFiles": 6,
+      "possiblyTruncated": false,
+      "relevantFiles": []
+    },
+    {
+      "repo": "tmanhococ/BangBang_Offline_m",
+      "branch": "v2_balance",
+      "revision": "4b6465ac8ea16f74947454dd4fb54aa9e7e67d4b",
+      "comparedFiles": 62,
+      "possiblyTruncated": false,
+      "relevantFiles": []
+    },
+    {
+      "repo": "beru0707/BangBang_Offline",
+      "branch": "claude/safe-remote-assets",
+      "revision": "73f6a59d2b098bc9e7f9f4d4bd079eebbc2fda66",
+      "comparedFiles": 1,
+      "possiblyTruncated": false,
+      "relevantFiles": []
+    }
+  ],
+  "scopeLimits": [
+    "GitHub code search is not a complete index of binary/large files or all history. Zero results do not establish global absence.",
+    "The unqualified Santa query returned only this project documentation/implementation; these are not independent evidence of original AI.",
+    "Branch comparisons inspect changed filenames for map/XML/Lua/Santa candidates. They are not proof that all code in every branch was audited."
+  ],
+  "retainedTrialRules": {
+    "matchSeconds": 240,
+    "waveStartsSeconds": [
+      0,
+      120,
+      180
+    ],
+    "beginSecondClock": "wave-relative trial interpretation",
+    "giftFlightMs": 1000,
+    "giftDirection": "16 walkable directions; local policy"
+  },
+  "remainingUnverified": [
+    "data130 geometry",
+    "suicide01_ai implementation",
+    "original wave transition trigger",
+    "original beginSecond clock origin",
+    "original gift throw direction/speed",
+    "REMOVE_CREATE_AI_POINT treatment of living NPCs"
+  ]
+}

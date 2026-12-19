@@ -1,0 +1,379 @@
+{
+  "state": "verified",
+  "build": "bb-arena-20261219q",
+  "release": "c6c82a083bc994241d15742504cdaa4bcb998fe8",
+  "checkedAt": 1797677526,
+  "publicLogin": true,
+  "browserVerification": "Own in-app browser: login visible, DOM meta q, no console errors",
+  "matchedPublicFiles": [
+    {
+      "path": "www/html5/app.js",
+      "sha256": "99a952646d8992150442ef6948719beab01632e3ec0b07dbd3cff53f68892e16",
+      "expectedSha256": "99a952646d8992150442ef6948719beab01632e3ec0b07dbd3cff53f68892e16",
+      "bytes": 20572,
+      "match": "exact-bytes",
+      "publicUrl": "https://bangbang.goltong.io.vn/html5/app.js?v=bb-arena-20261219p"
+    },
+    {
+      "path": "www/html5/assets_m840/1804bd5f22b1149c8227c895.png",
+      "sha256": "1804bd5f22b1149c8227c89501a54431cb99572f3be0794623d127371156bb41",
+      "expectedSha256": "1804bd5f22b1149c8227c89501a54431cb99572f3be0794623d127371156bb41",
+      "bytes": 94988,
+      "match": "exact-bytes",
+      "publicUrl": "https://bangbang.goltong.io.vn/html5/assets_m840/1804bd5f22b1149c8227c895.png"
+    },
+    {
+      "path": "www/html5/assets_m840/1d9f2c1f998e4c288c739392.png",
+      "sha256": "1d9f2c1f998e4c288c739392094f846b0253fb39ec20173e2dccb839fcea040a",
+      "expectedSha256": "1d9f2c1f998e4c288c739392094f846b0253fb39ec20173e2dccb839fcea040a",
+      "bytes": 16492,
+      "match": "exact-bytes",
+      "publicUrl": "https://bangbang.goltong.io.vn/html5/assets_m840/1d9f2c1f998e4c288c739392.png"
+    },
+    {
+      "path": "www/html5/assets_m840/28908f9238728acd63feb4c9.map",
+      "sha256": "28908f9238728acd63feb4c95ff9c0c7e09b380e4d80ab53dd7ce46865a45485",
+      "expectedSha256": "28908f9238728acd63feb4c95ff9c0c7e09b380e4d80ab53dd7ce46865a45485",
+      "bytes": 32562,
+      "match": "exact-bytes",
+      "publicUrl": "https://bangbang.goltong.io.vn/html5/assets_m840/28908f9238728acd63feb4c9.map"
+    },
+    {
+      "path": "www/html5/assets_m840/2f3f13b69ca509ec253d519a.png",
+      "sha256": "2f3f13b69ca509ec253d519a85b073d7ffaac596fbcdc57018391ac0fe33ac94",
+      "expectedSha256": "2f3f13b69ca509ec253d519a85b073d7ffaac596fbcdc57018391ac0fe33ac94",
+      "bytes": 3722,
+      "match": "exact-bytes",
+      "publicUrl": "https://bangbang.goltong.io.vn/html5/assets_m840/2f3f13b69ca509ec253d519a.png"
+    },
+    {
+      "path": "www/html5/assets_m840/3158723a2efd49e9fcd03190.png",
+      "sha256": "3158723a2efd49e9fcd0319024cf80e1cbd9e17835415c5ae773f90b69a38e01",
+      "expectedSha256": "3158723a2efd49e9fcd0319024cf80e1cbd9e17835415c5ae773f90b69a38e01",
+      "bytes": 3006,
+      "match": "exact-bytes",
+      "publicUrl": "https://bangbang.goltong.io.vn/html5/assets_m840/3158723a2efd49e9fcd03190.png"
+    },
+    {
+      "path": "www/html5/assets_m840/3335de726a58073dae579ff9.jpg",
+      "sha256": "3335de726a58073dae579ff98b87deb8ce144bf422b20a778d8537a3ad8765c2",
+      "expectedSha256": "3335de726a58073dae579ff98b87deb8ce144bf422b20a778d8537a3ad8765c2",
+      "bytes": 252255,
+      "match": "exact-bytes",
+      "publicUrl": "https://bangbang.goltong.io.vn/html5/assets_m840/3335de726a58073dae579ff9.jpg"
+    },
+    {
+      "path": "www/html5/assets_m840/37875d52e27a485fdd13ec9d.png",
+      "sha256": "37875d52e27a485fdd13ec9dbdd04ad11eb03f67111aa6341d292d3009b79785",
+      "expectedSha256": "37875d52e27a485fdd13ec9dbdd04ad11eb03f67111aa6341d292d3009b79785",
+      "bytes": 3136,
+      "match": "exact-bytes",
+      "publicUrl": "https://bangbang.goltong.io.vn/html5/assets_m840/37875d52e27a485fdd13ec9d.png"
+    },
+    {
+      "path": "www/html5/assets_m840/3e26769d5dc8209e1d98ce1d.jpg",
+      "sha256": "3e26769d5dc8209e1d98ce1d7aeef51204be267de45abb985dd481be18e04c64",
+      "expectedSha256": "3e26769d5dc8209e1d98ce1d7aeef51204be267de45abb985dd481be18e04c64",
+      "bytes": 298876,
+      "match": "exact-bytes",
+      "publicUrl": "https://bangbang.goltong.io.vn/html5/assets_m840/3e26769d5dc8209e1d98ce1d.jpg"
+    },
+    {
+      "path": "www/html5/assets_m840/3f0ce5b951ea29554e5cb300.png",
+      "sha256": "3f0ce5b951ea29554e5cb300f043681f872f99d64979716633c7c84c6a5b7f98",
+      "expectedSha256": "3f0ce5b951ea29554e5cb300f043681f872f99d64979716633c7c84c6a5b7f98",
+      "bytes": 3371,
+      "match": "exact-bytes",
+      "publicUrl": "https://bangbang.goltong.io.vn/html5/assets_m840/3f0ce5b951ea29554e5cb300.png"
+    },
+    {
+      "path": "www/html5/assets_m840/6e66410d0c6afa381a41aeae.jpg",
+      "sha256": "6e66410d0c6afa381a41aeae3807e32e397aadb74b6b3a6ccdc3bc6edef364cb",
+      "expectedSha256": "6e66410d0c6afa381a41aeae3807e32e397aadb74b6b3a6ccdc3bc6edef364cb",
+      "bytes": 8671,
+      "match": "exact-bytes",
+      "publicUrl": "https://bangbang.goltong.io.vn/html5/assets_m840/6e66410d0c6afa381a41aeae.jpg"
+    },
+    {
+      "path": "www/html5/assets_m840/75695ce54f5081ca031a570e.png",
+      "sha256": "75695ce54f5081ca031a570e73a13ec157e01aee904fdb977ff87e8fb3e92f05",
+      "expectedSha256": "75695ce54f5081ca031a570e73a13ec157e01aee904fdb977ff87e8fb3e92f05",
+      "bytes": 3488,
+      "match": "exact-bytes",
+      "publicUrl": "https://bangbang.goltong.io.vn/html5/assets_m840/75695ce54f5081ca031a570e.png"
+    },
+    {
+      "path": "www/html5/assets_m840/7eecff52c2e15a313e0fdb7f.map",
+      "sha256": "7eecff52c2e15a313e0fdb7f359bb0e5261b6c6cd9fa13c6eaea0fc9586ab60a",
+      "expectedSha256": "7eecff52c2e15a313e0fdb7f359bb0e5261b6c6cd9fa13c6eaea0fc9586ab60a",
+      "bytes": 39034,
+      "match": "exact-bytes",
+      "publicUrl": "https://bangbang.goltong.io.vn/html5/assets_m840/7eecff52c2e15a313e0fdb7f.map"
+    },
+    {
+      "path": "www/html5/assets_m840/8d5f3be9fe6cd92231572180.png",
+      "sha256": "8d5f3be9fe6cd922315721801f08af98fed4880aa539d5f8f50b9474463ddfff",
+      "expectedSha256": "8d5f3be9fe6cd922315721801f08af98fed4880aa539d5f8f50b9474463ddfff",
+      "bytes": 2763,
+      "match": "exact-bytes",
+      "publicUrl": "https://bangbang.goltong.io.vn/html5/assets_m840/8d5f3be9fe6cd92231572180.png"
+    },
+    {
+      "path": "www/html5/assets_m840/a5830ae2eed06fd3b1ee4038.swf",
+      "sha256": "a5830ae2eed06fd3b1ee40382d1c61958cf9ace90a9c4f2b3bfbb0b587fd06ba",
+      "expectedSha256": "a5830ae2eed06fd3b1ee40382d1c61958cf9ace90a9c4f2b3bfbb0b587fd06ba",
+      "bytes": 146897,
+      "match": "exact-bytes",
+      "publicUrl": "https://bangbang.goltong.io.vn/html5/assets_m840/a5830ae2eed06fd3b1ee4038.swf"
+    },
+    {
+      "path": "www/html5/assets_m840/a9cdd838168e4f11c1063e4e.png",
+      "sha256": "a9cdd838168e4f11c1063e4ea5fba4c46d41372ad3e6dd05739d0963aa7b58d2",
+      "expectedSha256": "a9cdd838168e4f11c1063e4ea5fba4c46d41372ad3e6dd05739d0963aa7b58d2",
+      "bytes": 3341,
+      "match": "exact-bytes",
+      "publicUrl": "https://bangbang.goltong.io.vn/html5/assets_m840/a9cdd838168e4f11c1063e4e.png"
+    },
+    {
+      "path": "www/html5/assets_m840/bea04350fb0178cafdc44386.png",
+      "sha256": "bea04350fb0178cafdc44386e442a12619d5171cc985c6405123780ffb7b3ba4",
+      "expectedSha256": "bea04350fb0178cafdc44386e442a12619d5171cc985c6405123780ffb7b3ba4",
+      "bytes": 233241,
+      "match": "exact-bytes",
+      "publicUrl": "https://bangbang.goltong.io.vn/html5/assets_m840/bea04350fb0178cafdc44386.png"
+    },
+    {
+      "path": "www/html5/assets_m840/c67c628d9c781f393537a187.png",
+      "sha256": "c67c628d9c781f393537a187df5199d8220a851865c634bee081aedb4f2a9e44",
+      "expectedSha256": "c67c628d9c781f393537a187df5199d8220a851865c634bee081aedb4f2a9e44",
+      "bytes": 2674,
+      "match": "exact-bytes",
+      "publicUrl": "https://bangbang.goltong.io.vn/html5/assets_m840/c67c628d9c781f393537a187.png"
+    },
+    {
+      "path": "www/html5/assets_m840/cast_a5830ae2eed06fd3b1ee.png",
+      "sha256": "c1b70827351d96218b34dbdee4c826027d8031ec8e43b16625dc3613a10611c3",
+      "expectedSha256": "c1b70827351d96218b34dbdee4c826027d8031ec8e43b16625dc3613a10611c3",
+      "bytes": 408162,
+      "match": "exact-bytes",
+      "publicUrl": "https://bangbang.goltong.io.vn/html5/assets_m840/cast_a5830ae2eed06fd3b1ee.png"
+    },
+    {
+      "path": "www/html5/assets_m840/e903dddbd3cd7713f3a8b07b.jpg",
+      "sha256": "e903dddbd3cd7713f3a8b07b13a945d168756111f0481396d435c950e26e039b",
+      "expectedSha256": "e903dddbd3cd7713f3a8b07b13a945d168756111f0481396d435c950e26e039b",
+      "bytes": 12250,
+      "match": "exact-bytes",
+      "publicUrl": "https://bangbang.goltong.io.vn/html5/assets_m840/e903dddbd3cd7713f3a8b07b.jpg"
+    },
+    {
+      "path": "www/html5/battle_effects.js",
+      "sha256": "d16f03c5cb18c1a19e2a662f80b995fd1c45d6ce9eec6d21d88b52d248a91a18",
+      "expectedSha256": "d16f03c5cb18c1a19e2a662f80b995fd1c45d6ce9eec6d21d88b52d248a91a18",
+      "bytes": 26424,
+      "match": "exact-bytes",
+      "publicUrl": "https://bangbang.goltong.io.vn/html5/battle_effects.js?v=bb-arena-20261219p"
+    },
+    {
+      "path": "www/html5/battle_input.js",
+      "sha256": "64fd2d5b291b68dfba40d52fafb4b5c2f9732d5f3ea4d882bdf21ac520e0caca",
+      "expectedSha256": "64fd2d5b291b68dfba40d52fafb4b5c2f9732d5f3ea4d882bdf21ac520e0caca",
+      "bytes": 35501,
+      "match": "exact-bytes",
+      "publicUrl": "https://bangbang.goltong.io.vn/html5/battle_input.js?v=bb-arena-20261219p"
+    },
+    {
+      "path": "www/html5/battle_view.js",
+      "sha256": "13fb64839382b541ec2984a1f5e42301f4fefcbf040cee229bcd28a06f1f85e7",
+      "expectedSha256": "13fb64839382b541ec2984a1f5e42301f4fefcbf040cee229bcd28a06f1f85e7",
+      "bytes": 85575,
+      "match": "exact-bytes",
+      "publicUrl": "https://bangbang.goltong.io.vn/html5/battle_view.js?v=bb-arena-20261219p"
+    },
+    {
+      "path": "www/html5/combat_protocol.js",
+      "sha256": "a8c75bae020e9419ca4c94a77801089a2004318ccaee529fbb8937f827ad6060",
+      "expectedSha256": "a8c75bae020e9419ca4c94a77801089a2004318ccaee529fbb8937f827ad6060",
+      "bytes": 10011,
+      "match": "exact-bytes",
+      "publicUrl": "https://bangbang.goltong.io.vn/html5/combat_protocol.js?v=bb-arena-20261219p"
+    },
+    {
+      "path": "www/html5/combat_state.js",
+      "sha256": "ce28fa3fdadada5489ef6dedd75cdd2f7c9bffef2f42a01dd3e470935be5579e",
+      "expectedSha256": "ce28fa3fdadada5489ef6dedd75cdd2f7c9bffef2f42a01dd3e470935be5579e",
+      "bytes": 63470,
+      "match": "exact-bytes",
+      "publicUrl": "https://bangbang.goltong.io.vn/html5/combat_state.js?v=bb-arena-20261219p"
+    },
+    {
+      "path": "www/html5/index.html",
+      "sha256": "d2bbb172e5ab04164816b24c5b6dbd47bdb79aff01338c61a3971e99f4ed7446",
+      "expectedSha256": "9fc8c6a21191fc03cd2c9fd2c3104808e3a7b9c9af298a2cd9135164ad597c3f",
+      "bytes": 34139,
+      "match": "exact-application-html-plus-one-cloudflare-analytics-script",
+      "publicUrl": "https://bangbang.goltong.io.vn/html5/?v=bb-arena-20261219q"
+    },
+    {
+      "path": "www/html5/m6_assets.js",
+      "sha256": "97330b499c7847f2815bac0d37b4570a07a14eb6456b359177f3cf91be8c2bfe",
+      "expectedSha256": "97330b499c7847f2815bac0d37b4570a07a14eb6456b359177f3cf91be8c2bfe",
+      "bytes": 38064,
+      "match": "exact-bytes",
+      "publicUrl": "https://bangbang.goltong.io.vn/html5/m6_assets.js?v=bb-arena-20261219p"
+    },
+    {
+      "path": "www/html5/m7_assets.js",
+      "sha256": "68fb41681ddb1aa1b700a0547e95012b0f792e3fc46de4b8445b72632bf7d7a7",
+      "expectedSha256": "68fb41681ddb1aa1b700a0547e95012b0f792e3fc46de4b8445b72632bf7d7a7",
+      "bytes": 22743,
+      "match": "exact-bytes",
+      "publicUrl": "https://bangbang.goltong.io.vn/html5/m7_assets.js?v=bb-arena-20261219p"
+    },
+    {
+      "path": "www/html5/m7_robo_hud.js",
+      "sha256": "7c94c4aa37322fe09db1a7b2449a6589b78a06fc873dc39a005adb22b02beab7",
+      "expectedSha256": "7c94c4aa37322fe09db1a7b2449a6589b78a06fc873dc39a005adb22b02beab7",
+      "bytes": 71790,
+      "match": "exact-bytes",
+      "publicUrl": "https://bangbang.goltong.io.vn/html5/m7_robo_hud.js?v=bb-arena-20261219p"
+    },
+    {
+      "path": "www/html5/m810_modes.js",
+      "sha256": "68de3b74ba38db66ce373c288c92d12eb62b7d761f98dc6af47af77584218a66",
+      "expectedSha256": "68de3b74ba38db66ce373c288c92d12eb62b7d761f98dc6af47af77584218a66",
+      "bytes": 6825,
+      "match": "exact-bytes",
+      "publicUrl": "https://bangbang.goltong.io.vn/html5/m810_modes.js?v=bb-arena-20261219p"
+    },
+    {
+      "path": "www/html5/m81329_mail_protocol.js",
+      "sha256": "ea61cb9ef5fe8494b0d85d897e8cd98c77e5c9c135b0d9b3a25f35897c7f66c6",
+      "expectedSha256": "ea61cb9ef5fe8494b0d85d897e8cd98c77e5c9c135b0d9b3a25f35897c7f66c6",
+      "bytes": 7189,
+      "match": "exact-bytes",
+      "publicUrl": "https://bangbang.goltong.io.vn/html5/m81329_mail_protocol.js?v=bb-arena-20261219p"
+    },
+    {
+      "path": "www/html5/m81329_mail_ui.js",
+      "sha256": "05b7e2873d8468432b53b7533cb133dc0cd072c791d68ae618e2f6abbc876815",
+      "expectedSha256": "05b7e2873d8468432b53b7533cb133dc0cd072c791d68ae618e2f6abbc876815",
+      "bytes": 13200,
+      "match": "exact-bytes",
+      "publicUrl": "https://bangbang.goltong.io.vn/html5/m81329_mail_ui.js?v=bb-arena-20261219p"
+    },
+    {
+      "path": "www/html5/m828_result.js",
+      "sha256": "37a9bc3f4c2941fe1f043e808950449297cf68df9663f17fbfe2bb01084a2c22",
+      "expectedSha256": "37a9bc3f4c2941fe1f043e808950449297cf68df9663f17fbfe2bb01084a2c22",
+      "bytes": 13336,
+      "match": "exact-bytes",
+      "publicUrl": "https://bangbang.goltong.io.vn/html5/m828_result.js?v=bb-arena-20261219p"
+    },
+    {
+      "path": "www/html5/m834_activities.js",
+      "sha256": "4dc43365c1f7d63986c9de792019cee2785d0947b13f839404deff75498c2a36",
+      "expectedSha256": "4dc43365c1f7d63986c9de792019cee2785d0947b13f839404deff75498c2a36",
+      "bytes": 17585,
+      "match": "exact-bytes",
+      "publicUrl": "https://bangbang.goltong.io.vn/html5/m834_activities.js?v=bb-arena-20261219p"
+    },
+    {
+      "path": "www/html5/m834_mailbox.js",
+      "sha256": "1088ff1ca88612e862c54a37a95c22f3c82b2c7ba29733ae95de4a2ee6d7ff33",
+      "expectedSha256": "1088ff1ca88612e862c54a37a95c22f3c82b2c7ba29733ae95de4a2ee6d7ff33",
+      "bytes": 7024,
+      "match": "exact-bytes",
+      "publicUrl": "https://bangbang.goltong.io.vn/html5/m834_mailbox.js?v=bb-arena-20261219p"
+    },
+    {
+      "path": "www/html5/m834_original_rules.js",
+      "sha256": "7c061e9b20e7e8da1cf34a766faa770deb72ea71a5794ce5f0aa1d89f343bbf7",
+      "expectedSha256": "7c061e9b20e7e8da1cf34a766faa770deb72ea71a5794ce5f0aa1d89f343bbf7",
+      "bytes": 12553,
+      "match": "exact-bytes",
+      "publicUrl": "https://bangbang.goltong.io.vn/html5/m834_original_rules.js?v=bb-arena-20261219p"
+    },
+    {
+      "path": "www/html5/m836_campaigns.js",
+      "sha256": "360a108506c5d13093f6f2152d4f8f421bfec393e4264e706782124a76f8cbdf",
+      "expectedSha256": "360a108506c5d13093f6f2152d4f8f421bfec393e4264e706782124a76f8cbdf",
+      "bytes": 23568,
+      "match": "exact-bytes",
+      "publicUrl": "https://bangbang.goltong.io.vn/html5/m836_campaigns.js?v=bb-arena-20261219p"
+    },
+    {
+      "path": "www/html5/m838_team_competitions.js",
+      "sha256": "1d0ab6df98877dfc2fef06920b036cd4b0ed5c02d0b63ebecb3c7f7e2dd2c09e",
+      "expectedSha256": "1d0ab6df98877dfc2fef06920b036cd4b0ed5c02d0b63ebecb3c7f7e2dd2c09e",
+      "bytes": 6324,
+      "match": "exact-bytes",
+      "publicUrl": "https://bangbang.goltong.io.vn/html5/m838_team_competitions.js?v=bb-arena-20261219p"
+    },
+    {
+      "path": "www/html5/m839_firepower.js",
+      "sha256": "61064dabf95ed7f0d3825a4d70b5558dea8c7885cb36a2055a03b1ddfc8c8d2b",
+      "expectedSha256": "61064dabf95ed7f0d3825a4d70b5558dea8c7885cb36a2055a03b1ddfc8c8d2b",
+      "bytes": 2758,
+      "match": "exact-bytes",
+      "publicUrl": "https://bangbang.goltong.io.vn/html5/m839_firepower.js?v=bb-arena-20261219p"
+    },
+    {
+      "path": "www/html5/m840_arena_assets.js",
+      "sha256": "fe13224c28527c813c1d0d58f185f6ff8e86b5d80850d1f356d86c7e756edcf6",
+      "expectedSha256": "fe13224c28527c813c1d0d58f185f6ff8e86b5d80850d1f356d86c7e756edcf6",
+      "bytes": 1711,
+      "match": "exact-bytes",
+      "publicUrl": "https://bangbang.goltong.io.vn/html5/m840_arena_assets.js?v=bb-arena-20261219p"
+    },
+    {
+      "path": "www/html5/m840_arena_battle.js",
+      "sha256": "b4156962f3cb80cb907ebb42c271bd8edf510bfb07f3448a072a3e1f632e2a79",
+      "expectedSha256": "b4156962f3cb80cb907ebb42c271bd8edf510bfb07f3448a072a3e1f632e2a79",
+      "bytes": 4904,
+      "match": "exact-bytes",
+      "publicUrl": "https://bangbang.goltong.io.vn/html5/m840_arena_battle.js?v=bb-arena-20261219p"
+    },
+    {
+      "path": "www/html5/m840_arena_events.js",
+      "sha256": "61cbc51c00154de81ffc4e4acb175dcfa2ae7ce7802eeaa993130dea2db8f750",
+      "expectedSha256": "61cbc51c00154de81ffc4e4acb175dcfa2ae7ce7802eeaa993130dea2db8f750",
+      "bytes": 3387,
+      "match": "exact-bytes",
+      "publicUrl": "https://bangbang.goltong.io.vn/html5/m840_arena_events.js?v=bb-arena-20261219p"
+    },
+    {
+      "path": "www/html5/m840_arena_protocol.js",
+      "sha256": "78a9794b9aa9a338c3a17e949b33caa13c9c3a3630eeb8860c6e8611140174a3",
+      "expectedSha256": "78a9794b9aa9a338c3a17e949b33caa13c9c3a3630eeb8860c6e8611140174a3",
+      "bytes": 2278,
+      "match": "exact-bytes",
+      "publicUrl": "https://bangbang.goltong.io.vn/html5/m840_arena_protocol.js?v=bb-arena-20261219p"
+    },
+    {
+      "path": "www/html5/m840_event_maps_catalog.json",
+      "sha256": "b7f12138c4f5797a64e37521b24af7a2cde00980bc8f20c03506e03a2e91203e",
+      "expectedSha256": "b7f12138c4f5797a64e37521b24af7a2cde00980bc8f20c03506e03a2e91203e",
+      "bytes": 203041,
+      "match": "exact-bytes",
+      "publicUrl": "https://bangbang.goltong.io.vn/html5/m840_event_maps_catalog.json?v=bb-arena-20261219p"
+    },
+    {
+      "path": "www/html5/m86_postmatch.js",
+      "sha256": "0bf19a0c4a946faaebbec25d525cd4352291585e24b430e21f6bfc93b0213aa6",
+      "expectedSha256": "0bf19a0c4a946faaebbec25d525cd4352291585e24b430e21f6bfc93b0213aa6",
+      "bytes": 34109,
+      "match": "exact-bytes",
+      "publicUrl": "https://bangbang.goltong.io.vn/html5/m86_postmatch.js?v=bb-arena-20261219p"
+    },
+    {
+      "path": "www/html5/m8_ui.js",
+      "sha256": "c7a1679ca1732c79dff773edd5ea21476cea50129b020d0acbca0c51d066c77e",
+      "expectedSha256": "c7a1679ca1732c79dff773edd5ea21476cea50129b020d0acbca0c51d066c77e",
+      "bytes": 78667,
+      "match": "exact-bytes",
+      "publicUrl": "https://bangbang.goltong.io.vn/html5/m8_ui.js?v=bb-arena-20261219p"
+    }
+  ],
+  "pageErrors": []
+}

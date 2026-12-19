@@ -1,3 +1,5 @@
+> Website đã chạy bản q và đã xác minh trực tiếp. Xem [trạng thái triển khai và rà nguồn mới nhất](ARENA_Q_LIVE_AND_SOURCE_S.md).
+
 # Rà nguồn bổ sung — giữ nguyên bản game q
 
 Lần rà này chưa tìm được geometry map130 hoặc phần thực thi `suicide01_ai`
