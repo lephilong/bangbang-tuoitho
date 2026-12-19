@@ -20,3 +20,11 @@ test('the separate source roulette and cloud use their real handlers and cannot 
  }
  assert.equal(activityRoute(C.activities.find(r=>r.nId===350),{level:36}),'wheel');
 });
+
+test('all three source multi-drop sessions reach the actual random PvP event panel',()=>{
+ for(const id of [4,6,7]){
+  const row=C.activities.find(r=>r.nId===id);
+  assert.equal(activityRoute(row,{level:1,hour:10}),'pvp_drop');
+  assert.equal(activityRoute(row,{phase:'scene',level:36,hour:10}),null);
+ }
+});

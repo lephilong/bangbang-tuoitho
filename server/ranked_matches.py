@@ -400,6 +400,9 @@ def _settle(db, state, arena, now, *, player=None):
                    delta=after - before, forfeit=bool(battle.get('forfeit')),
                    roster=rows, scores={str(k): v for k, v in pk['scores'].items()},
                    rank_results=rank_result)
+    import pvp_drop_events
+    event_rewards=pvp_drop_events.record(db,ident,state,arena,summary)
+    if event_rewards:summary['pvp_event_rewards']=event_rewards
     db.execute('INSERT INTO match_history VALUES(?,?,?,?,?,?)',
                (ident, battle['match_uuid'], season, int(now * 1000), ranked, _json(summary)))
     import netzone_events

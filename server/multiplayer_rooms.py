@@ -743,7 +743,8 @@ class RoomHub:
                           and len(self._human_seats(self._rooms[rid])) == len(humans)
                           and all(s['ready'] and s['connected'] for s in self._human_seats(self._rooms[rid]))), None)
             if other is None:return
-            config = dict(map_id=secrets.choice((1,4,17,18,19,20,21,34,35,36)), mode=3, room_type=2,
+            import pvp_drop_events
+            config = dict(map_id=secrets.choice(pvp_drop_events.maps(self._wall(),(1,4,17,18,19,20,21,34,35,36))), mode=3, room_type=2,
                           random_match=True, name='Đối chiến ngẫu nhiên')
             matched = self._new_room(config)
             matched['owner_id'] = other['owner_id']

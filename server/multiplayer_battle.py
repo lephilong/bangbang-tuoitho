@@ -431,6 +431,9 @@ class BattleService:
         scene_id=self._fresh_scene_id()
         battle=dict(scene_id=scene_id,room_id=room_id,map_id=room['map_id'],loaded=0,
                     entered=False,shared=True,match_uuid=match_uuid,match_started_at=now_ms//1000)
+        import pvp_drop_events
+        drop=pvp_drop_events.freeze(self._db,room,states,now_ms//1000)
+        if drop:battle['pvp_drop']=drop
         if coop:
             from pve_balance import profile_for_room
             battle.update(pve_run=match_uuid, team_day=team_pve.day_key(), pve_balance=profile_for_room(room))

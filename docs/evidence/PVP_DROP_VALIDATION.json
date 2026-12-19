@@ -1,0 +1,56 @@
+{
+  "build": "bb-pvp-drops-20261219k",
+  "python": {
+    "run": 188,
+    "failed": 0,
+    "skipped": 1,
+    "skipReason": "Local native combat fixture unavailable"
+  },
+  "javascript": {
+    "run": 266,
+    "failed": 0
+  },
+  "newPythonGroups": 8,
+  "initialPublicInspection": {
+    "httpStatus": 200,
+    "publicBuild": "bb-source-extras-20261219i",
+    "loginVisible": true,
+    "jQueueStateAtInspection": "waiting",
+    "nativeConnections": 2,
+    "jQueueSupersededWithoutRestart": true
+  },
+  "isolatedSourceDatabase": {
+    "originalDatabaseModified": false,
+    "realBattleArena": true,
+    "twoHumanCamps": true,
+    "sourceWindowFrozen": true,
+    "finishedAfterWindow": true,
+    "authoritativeSettlement": true,
+    "twoAwardRows": true,
+    "matchHistoryIncludesRewards": true,
+    "idempotent": true,
+    "bothPlayersClaimedRealMail": true
+  },
+  "stagingBrowser": {
+    "availableEvents": 15,
+    "lockedEvents": 8,
+    "teamChallengeSourceRule": true,
+    "closedWindowLocked": true,
+    "localPolicyVisible": true,
+    "narrowViewportWidth": 390,
+    "realRandomTeamCreated": true,
+    "uiEligibilitySimulatedForCreateOnly": true,
+    "noTestAwardsOnStaging": true,
+    "pageErrors": []
+  },
+  "publication": {
+    "state": "Prepared for combined idle-only release of j and k; publication verified separately"
+  },
+  "limitations": [
+    "Only three of the eleven locked battle entries have been implemented in this release. Eight remain locked.",
+    "The base material bundle, daily cap, minimum duration and matchmaking-only eligibility are local policy.",
+    "Source map parameter weights are not interpreted as drop probabilities.",
+    "No source PK random drop table was recovered; this trial grants a fixed doubled bundle.",
+    "Browser room-creation eligibility was simulated only in the UI outside event hours. Actual settlement and mail were tested in an isolated source DB using real BattleArena."
+  ]
+}

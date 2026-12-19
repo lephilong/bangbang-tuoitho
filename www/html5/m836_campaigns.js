@@ -7,9 +7,9 @@ export const campaignQuantity=(text,remaining)=>eventQuantity(text,Math.min(20,r
 const rewardText=rows=>rows.map(r=>r.name+' ×'+fmt(r.quantity)).join(' · ');
 
 export class M836Campaigns extends M831Events{
- constructor(options){super({...options,mode:options.mode||'roulette14',nativeComponent:'GrowthGiftFrame',stageSize:{width:902,height:592},apiBase:'/api/source-campaigns/',storagePrefix:'bb-source-campaign-pending:'});this.onMode=options.onMode||(()=>{});this.onMailbox=options.onMailbox||(()=>{});this.toolId=Number(options.initialToolId)||8000245;this.toolVip=false;}
+ constructor(options){super({...options,mode:options.mode||'roulette14',nativeComponent:'GrowthGiftFrame',stageSize:{width:902,height:592},apiBase:'/api/source-campaigns/',storagePrefix:'bb-source-campaign-pending:'});this.onMode=options.onMode||(()=>{});this.onMailbox=options.onMailbox||(()=>{});this.onPvp=options.onPvp||(()=>{});this.toolId=Number(options.initialToolId)||8000245;this.toolVip=false;}
  initExtra(){
-  this.root.setAttribute('aria-label',['returning','online_peak','online_rewards'].includes(this.mode)?'Quà online và người chơi quay lại':this.mode==='event_tools'?'Dùng đạo cụ vòng quay':this.mode==='cloud'?'Mua chung · Kỳ thử nghiệm':'Vòng quay may mắn · Kỳ thử nghiệm');
+  this.root.setAttribute('aria-label',this.mode==='pvp_drop'?'Tăng rơi PvP':['returning','online_peak','online_rewards','pvp_drop'].includes(this.mode)?'Quà online và người chơi quay lại':this.mode==='event_tools'?'Dùng đạo cụ vòng quay':this.mode==='cloud'?'Mua chung · Kỳ thử nghiệm':'Vòng quay may mắn · Kỳ thử nghiệm');
   const close=this.q('btnClose');this.root.append(close);close.dataset.testid='campaign-close';
   Object.assign(close._native.description.properties,{x:850,y:14,width:24,height:24});
   for(const child of [...this.root.children])if(![close,this.statusLine,this.retry].includes(child))child.hidden=true;
@@ -27,16 +27,16 @@ export class M836Campaigns extends M831Events{
  render(){
   if(!this.data)return;
   this.body.replaceChildren();this.controls=[];const data=this.data;
-  const title=el('h2',['returning','online_peak','online_rewards'].includes(this.mode)?'QUÀ ONLINE / NGƯỜI CHƠI QUAY LẠI':this.mode==='event_tools'?'DÙNG VÉ SIÊU QUAY / QUẢ CẦU THẦN BÍ':this.mode==='cloud'?'MUA CHUNG · KỲ THỬ NGHIỆM':'VÒNG QUAY MAY MẮN · KỲ THỬ NGHIỆM');title.style.margin='0 0 5px';this.body.append(title);
+  const title=el('h2',this.mode==='pvp_drop'?'TĂNG RƠI PVP · KỲ THỬ NGHIỆM':['returning','online_peak','online_rewards','pvp_drop'].includes(this.mode)?'QUÀ ONLINE / NGƯỜI CHƠI QUAY LẠI':this.mode==='event_tools'?'DÙNG VÉ SIÊU QUAY / QUẢ CẦU THẦN BÍ':this.mode==='cloud'?'MUA CHUNG · KỲ THỬ NGHIỆM':'VÒNG QUAY MAY MẮN · KỲ THỬ NGHIỆM');title.style.margin='0 0 5px';this.body.append(title);
   const tabs=el('div');tabs.append(this.control('Vòng quay','campaign-tab-roulette',()=>this.onMode('roulette14')),this.control('Mua chung','campaign-tab-cloud',()=>this.onMode('cloud')),
-   this.control('Dùng đạo cụ','campaign-tab-tools',()=>this.onMode('event_tools')),this.control('Quà online / Quay lại','campaign-tab-welfare',()=>this.onMode('online_rewards')),this.control('Hòm thư','campaign-mailbox',()=>this.onMailbox()));this.body.append(tabs);
-  const period=['returning','online_peak','online_rewards'].includes(this.mode)?'Theo lịch riêng của từng sự kiện':this.mode==='event_tools'?'Đạo cụ sử dụng từ túi của nhân vật':`Hết kỳ: ${when(data.endsAt)} (VN)`;
+   this.control('Dùng đạo cụ','campaign-tab-tools',()=>this.onMode('event_tools')),this.control('Quà online / Quay lại','campaign-tab-welfare',()=>this.onMode('online_rewards')),this.control('PvP tăng rơi','campaign-tab-pvp',()=>this.onMode('pvp_drop')),this.control('Hòm thư','campaign-mailbox',()=>this.onMailbox()));this.body.append(tabs);
+  const period=['returning','online_peak','online_rewards','pvp_drop'].includes(this.mode)?'Theo lịch riêng của từng sự kiện':this.mode==='event_tools'?'Đạo cụ sử dụng từ túi của nhân vật':`Hết kỳ: ${when(data.endsAt)} (VN)`;
   const money=this.paragraph(`Xu Vàng: ${fmt(data.currency[0])} · Bạc: ${fmt(data.currency[1])} · Xu Khóa: ${fmt(data.currency[2])} · ${period}`);
   money.dataset.testid='campaign-wallet';this.body.append(money);
   const rules=el('details');rules.append(el('summary','Luật nguồn & cấu hình riêng của kỳ thử nghiệm'));
-  rules.append(this.paragraph(['returning','online_peak','online_rewards'].includes(this.mode)?'Các mục này dùng lịch, điều kiện và phần thưởng cấu hình riêng vì source hiện có thiếu bảng máy chủ. Xem thể lệ cụ thể bên dưới.':this.mode==='event_tools'?'Xem bảng thưởng, cấp yêu cầu và cấu hình riêng của từng đạo cụ bên dưới. Đạo cụ còn trong túi vẫn dùng được khi kỳ thử nghiệm đã kết thúc.':this.mode==='cloud'?data.cloud.rules:data.roulette.rules));rules.dataset.testid='campaign-rules';this.body.append(rules);
-  if(!((this.mode==='event_tools'||['returning','online_peak','online_rewards'].includes(this.mode))?data.toolsOpen:data.open))this.body.append(this.paragraph('Ngoài thời gian mở kỳ hoặc cần về sảnh để sử dụng.'));
-  if(['returning','online_peak','online_rewards'].includes(this.mode))this.renderWelfare();else if(this.mode==='event_tools')this.renderTools();else if(this.mode==='cloud')this.renderCloud();else this.renderRoulette();
+  rules.append(this.paragraph(this.mode==='pvp_drop'?'Lịch và đường vào ghép PvP có trong source. Gói vật liệu, hạn mức và điều kiện thời lượng là cấu hình riêng vì thiếu bảng rơi PK.':['returning','online_peak','online_rewards','pvp_drop'].includes(this.mode)?'Các mục này dùng lịch, điều kiện và phần thưởng cấu hình riêng vì source hiện có thiếu bảng máy chủ. Xem thể lệ cụ thể bên dưới.':this.mode==='event_tools'?'Xem bảng thưởng, cấp yêu cầu và cấu hình riêng của từng đạo cụ bên dưới. Đạo cụ còn trong túi vẫn dùng được khi kỳ thử nghiệm đã kết thúc.':this.mode==='cloud'?data.cloud.rules:data.roulette.rules));rules.dataset.testid='campaign-rules';this.body.append(rules);
+  if(!((this.mode==='event_tools'||['returning','online_peak','online_rewards','pvp_drop'].includes(this.mode))?data.toolsOpen:data.open))this.body.append(this.paragraph('Ngoài thời gian mở kỳ hoặc cần về sảnh để sử dụng.'));
+  if(this.mode==='pvp_drop')this.renderPvpDrop();else if(['returning','online_peak','online_rewards'].includes(this.mode))this.renderWelfare();else if(this.mode==='event_tools')this.renderTools();else if(this.mode==='cloud')this.renderCloud();else this.renderRoulette();
   this.refresh();
  }
  renderRoulette(){
@@ -77,6 +77,15 @@ export class M836Campaigns extends M831Events{
   for(const p of c.leaders)panel.append(this.paragraph(`${p.rank}. ${p.name} · ${p.uses} lượt`));
   if(c.award)panel.append(this.paragraph(`Giải tổng kỳ: ${rewardText(c.award.rewards)} · ${c.award.delivered?'Đã gửi Hòm thư':'Đang giữ giải để gửi lại'}`));
   panel.append(this.button('Mở Hòm thư',()=>this.onMailbox(),'rank-mailbox'));
+ }
+ renderPvpDrop(){
+  const p=this.data.pvpDrop;this.body.append(el('h3','Thưởng trận ghép ngẫu nhiên'),this.paragraph(p.rules));
+  const status=this.paragraph(`${p.active?'Đang trong giờ sự kiện':'Đợt kế tiếp: '+when(p.nextAt)+' (VN)'} · Còn ${p.dailyRemaining}/3 trận đủ điều kiện hôm nay.`);status.dataset.testid='pvp-drop-status';this.body.append(status,this.paragraph('Quà mỗi trận đủ điều kiện: '+rewardText(p.rewards)));
+  this.body.append(this.control('Tạo đội ghép ngẫu nhiên','pvp-drop-enter',()=>this.onPvp(),this.data.toolsOpen&&p.active&&p.dailyRemaining>0));
+  this.body.append(this.paragraph('Sau khi tạo đội, chờ mọi thành viên sẵn sàng rồi bấm Vào game để ghép đội đối thủ cùng số người. Cần người chơi thật ở cả hai phe. Quà gửi Hòm thư sau khi máy chủ quyết toán.'));
+  this.body.append(el('h3','Các trận đã giữ quà của bạn'));
+  if(!p.history.length)this.body.append(this.paragraph('Chưa có trận đủ điều kiện.'));
+  for(const h of p.history)this.body.append(this.paragraph(`${when(h.createdAt)} · ${rewardText(h.rewards)} · ${h.delivered?'Đã gửi Hòm thư':'Đã giữ quà, đang chờ gửi Hòm thư'}`));
  }
  renderWelfare(){
   const w=this.data.welfare,selected={returning:99007,online_peak:99016,online_rewards:99042}[this.mode];

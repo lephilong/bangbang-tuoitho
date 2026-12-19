@@ -48,6 +48,8 @@ def initialize(*,start_worker=True):
     native_event_tools.initialize();roulette_rank.initialize()
     import source_welfare
     source_welfare.initialize()
+    import pvp_drop_events
+    pvp_drop_events.initialize()
     cloud_purchase.initialize(start_worker=start_worker)
 
 
@@ -166,7 +168,7 @@ def _status(db,ident,state,stamp,allowed):
         currency=cosmetic_shop.snapshot(db)['currency'][:3],open=opened,toolsOpen=lobby,eggRules=source['eggRules'],
         roulette=dict(**current,ticketPrice=source['roulette']['ticketPrice'],dailyBuyRemaining=source['roulette']['dailyBuyLimit']-today['bought'],
             canLogin=opened and 1<=level<=99 and not today['login'],loginClaimed=bool(today['login']),rules=source['roulette']['rules'],prizes=prizes,history=history,leaders=leaders,eggs=eggs),
-        cloud=cloud_purchase.snapshot(db,ident,stamp,allowed),tools=native_event_tools.snapshot(db,ident,state,stamp,allowed),rank=roulette_rank.snapshot(db,ident,stamp,allowed),welfare=__import__('source_welfare').snapshot(db,ident,stamp,allowed))
+        cloud=cloud_purchase.snapshot(db,ident,stamp,allowed),tools=native_event_tools.snapshot(db,ident,state,stamp,allowed),rank=roulette_rank.snapshot(db,ident,stamp,allowed),welfare=__import__('source_welfare').snapshot(db,ident,stamp,allowed),pvpDrop=__import__('pvp_drop_events').snapshot(db,ident,stamp,allowed))
 
 
 def status(username):

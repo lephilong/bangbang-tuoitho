@@ -1,0 +1,90 @@
+{
+  "version": "pvp-drop-trial-v1",
+  "dailyLimit": 3,
+  "minimumSeconds": 60,
+  "baseRewards": [
+    {
+      "kind": "item",
+      "id": 3000051,
+      "quantity": 20
+    },
+    {
+      "kind": "item",
+      "id": 3000001,
+      "quantity": 20
+    }
+  ],
+  "multiplier": 2,
+  "windows": [
+    {
+      "id": 4,
+      "startMinute": 600,
+      "durationMinutes": 60,
+      "minimumLevel": 1,
+      "sourceMaps": [
+        1,
+        4,
+        7,
+        9,
+        10,
+        12,
+        14,
+        169,
+        17,
+        18,
+        19,
+        20,
+        21,
+        50,
+        70
+      ]
+    },
+    {
+      "id": 6,
+      "startMinute": 900,
+      "durationMinutes": 60,
+      "minimumLevel": 1,
+      "sourceMaps": [
+        1,
+        4,
+        7,
+        9,
+        10,
+        12,
+        14,
+        169,
+        17,
+        18,
+        19,
+        20,
+        21,
+        50,
+        70
+      ]
+    },
+    {
+      "id": 7,
+      "startMinute": 1260,
+      "durationMinutes": 60,
+      "minimumLevel": 1,
+      "sourceMaps": [
+        1,
+        4,
+        7,
+        9,
+        10,
+        12,
+        14,
+        169,
+        17,
+        18,
+        19,
+        20,
+        21,
+        50,
+        70
+      ]
+    }
+  ],
+  "rules": "Kỳ thử nghiệm dùng lịch nguồn 10:00–11:00, 15:00–16:00, 21:00–22:00 hằng ngày giờ Việt Nam. Chỉ trận ghép ngẫu nhiên PvP thường có người thật ở cả hai phe, bản đồ hợp lệ và đã vào trận được xét; trận xếp hạng, tự tạo/tập với bot, bỏ cuộc không được thưởng. Máy chủ khóa luật theo giờ bắt đầu chiến đấu; trận kết thúc sau giờ đóng vẫn được xét nếu bắt đầu đúng giờ. Thiếu bảng rơi PK gốc nên dùng cấu hình riêng: cơ sở 20 Topaz + 20 Mảnh Sắt, tăng gấp đôi thành 40 + 40 mỗi trận; tối thiểu 60 giây chiến đấu, tối đa 3 trận đủ điều kiện/ngày tính chung ba phiên, ngày theo giờ bắt đầu. Quà qua Hòm thư, không thu phí và không đổi điểm rank. Lựa chọn bản đồ đều trong nhóm PK đang hỗ trợ thuộc danh sách nguồn; giá trị sau dấu hai chấm chưa được giải nghĩa nên không dùng làm tỷ lệ rơi."
+}

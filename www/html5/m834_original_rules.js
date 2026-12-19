@@ -58,15 +58,15 @@ export const teamPveAwards=Object.freeze([
 
 // RuleDescriptionTemplate 1, 2, 5, 11 and the original activity controllers.
 const guides = new Map([
- [1, {facts:['Đấu đội dùng phòng thi đấu riêng. Bảng tổng kết có quà tăng thêm cho ba trận đầu.'],
-      missing:'Chưa có quy trình đăng ký đội và cách áp dụng thưởng theo từng vòng.'}],
+ [1, {facts:['Đấu đội dùng BXH đội: được thách đấu đội xếp trên trong phạm vi 10 hạng; thắng thì hai đội đổi hạng, thua giữ nguyên. Bảng tổng kết có quà tăng thêm cho ba trận đầu.'],
+      missing:'Chưa có cơ chế đăng ký/lưu BXH đội, xác nhận thách đấu và bảng thưởng quyết toán đã xác minh.'}],
  [2, {facts:['Siêu giải đấu có khung giờ cuối tuần và quy định cấp tham gia riêng.'],
       missing:'Chưa có thể thức xếp cặp, điều kiện thắng giải và bảng thưởng theo hạng.'}],
  [3, {facts:['Thứ hạng cá nhân tính theo điểm. Phá vật cản hoặc đánh NPC trung lập có thể làm rơi thẻ điểm.',
       'Nhặt thẻ để cộng điểm. Hạ người xếp trên mình cũng được cộng điểm.'],
       missing:'Chưa xác minh bảng điểm từng hành động, tỷ lệ rơi thẻ và thưởng từng hạng.'}],
  [4, {facts:['Loại sự kiện gốc là tăng thưởng rơi trong PvP. Bảng hoạt động liệt kê các bản đồ áp dụng.'],
-      missing:'Chưa có bảng rơi cơ sở và cách áp dụng hệ số theo máy chủ gốc.'}],
+      missing:'Bản thử nghiệm dùng gói vật liệu cơ sở và giới hạn riêng, ghi rõ trong bảng Tăng rơi PvP; vẫn chưa có bảng rơi PK gốc và ý nghĩa tham số sau từng mã bản đồ.'}],
  [28, {permanentTanks:5, facts:['Hỏa lực chia hai phe. Đồng đội phải chọn tank khác nhau.',
        'Tank có nhiều máu hơn và bắn nhanh hơn. Hồi chiêu, thời gian chịu khống chế và thời gian hồi sinh ngắn hơn.'],
        missing:'Chưa có các hệ số chiến đấu và bảng thưởng chính xác.'}],

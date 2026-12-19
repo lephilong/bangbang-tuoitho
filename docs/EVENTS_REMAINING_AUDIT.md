@@ -7,13 +7,15 @@ Quả cầu thần bí dùng được**; [hướng dẫn và giới hạn nguồ
 Quỹ đầu tư đã mở trước đó: [hướng dẫn](FINANCE_FUND.md).
 Bản `bb-vip-welfare-20261219j` thêm vòng VIP, BXH tổng kỳ và ba mục quà bằng
 cấu hình riêng: [luật và giới hạn](VIP_AND_WELFARE.md).
-Danh mục hiện có 23 mục: 12 mục có chức năng và 11 mục thi đấu còn khóa.
+Bản `bb-pvp-drops-20261219k` gộp j và bổ sung ba phiên Tăng rơi PvP thật bằng
+gói vật liệu riêng: [luật, kiểm tra và tám mục còn thiếu](PVP_DROP_EVENTS.md).
+Danh mục hiện có 23 mục: 15 mục có chức năng và 8 mục thi đấu còn khóa.
 Không được dùng trạng thái “đạt điều kiện” của client để tự mở phòng, thu tiền,
 trừ vé hoặc phát thưởng.
 
 ## Thay đổi có thể kiểm tra trên web
 
-- Bộ lọc Tất cả / Sự kiện có sẵn / Sự kiện chưa mở, số lượng 23 / 12 / 11.
+- Bộ lọc Tất cả / Sự kiện có sẵn / Sự kiện chưa mở, số lượng 23 / 15 / 8.
 - Luật & điều kiện hiển thị cấp nhân vật, trạng thái sảnh, lịch giờ Việt Nam và
   số tank vĩnh viễn đang sở hữu. Tank thuê và bản trùng không đủ điều kiện 5 tank.
 - Điều kiện cập nhật khi thông tin tài khoản hoặc giờ máy chủ thay đổi; thiếu
@@ -59,19 +61,18 @@ Bộ dữ liệu đang có là snapshot mẫu của dự án đang sử dụng, 
 mại Bang Bang hoặc máy chủ Netzone hiện tại. Mã client mô tả giao thức và cách
 trình bày, không cung cấp toàn bộ cách tính thưởng của máy chủ.
 
-## Danh sách đầy đủ 11 mục thi đấu chưa mở
+## Danh sách đầy đủ 8 mục thi đấu chưa mở
 
 | ID hoạt động | Sự kiện | Đã tìm được | Còn thiếu để chơi và nhận thưởng đúng luật |
 | --- | --- | --- | --- |
-| 1 | Đấu đội | Lịch/cấp, ba dòng thưởng thêm DailyBattleSettle loại 4 | Đăng ký đội, xếp vòng, cách gắn thưởng với kết quả từng vòng |
+| 1 | Đấu đội | Thách đấu trong 10 hạng trên, thắng đổi hạng/thua giữ hạng; lịch/cấp và ba dòng thưởng thêm loại 4 | Đăng ký/lưu BXH đội, xác nhận thách đấu và quyết toán thưởng |
 | 2 | Siêu giải đấu | Lịch cuối tuần/cấp | Xếp cặp, thể thức thắng giải, thưởng từng hạng |
 | 3, 5 | Giải đấu vui vẻ | RuleDescription 1, lịch/cấp, ba dòng thưởng thêm loại 0 | Điểm từng hành động, xác suất thẻ điểm, thưởng theo hạng và quyết toán trận |
-| 4, 6, 7 | Tăng rơi PvP | Enum AT_PVP_MATCH_MULTI_DROP, danh sách map và tham số | Bảng rơi cơ sở, ý nghĩa và cách áp dụng tham số, quyết toán chống nhận trùng |
 | 401, 402 | Hỏa lực | RuleDescription 2, cấp 8, 5 tank vĩnh viễn, đồng đội không trùng tank | Hệ số máu/tốc bắn/hồi chiêu/khống chế/hồi sinh và thưởng trận |
 | 403, 404 | Bóng lửa | RuleDescription 5, cấp 8, Q/đạo cụ/dung nham, 8 tank theo tuần | Danh sách tank do máy chủ chọn, lực đẩy theo HP, bảng rơi, sát thương và thưởng |
 
 Các dòng có nhiều ID là nhiều phiên lịch của cùng loại hoạt động, tổng cộng
-đúng 11 mục. Không dùng phần thưởng hiển thị trên nút/szDropItems làm định lượng
+đúng 8 mục. Không dùng phần thưởng hiển thị trên nút/szDropItems làm định lượng
 phần thưởng để cấp cho nhân vật.
 
 ### Mâu thuẫn vé vòng quay cần giữ rõ
@@ -106,3 +107,6 @@ phát hành tương ứng.
 Ba mục quà 99007/99016/99042 trước đây khóa do thiếu bảng máy chủ đã mở
 bằng luật riêng công bố trong bản j. Không có thêm bằng chứng rằng các lịch,
 ngưỡng và lượng quà riêng đó là cấu hình Netzone.
+
+Báo cáo bản j là lịch sử khi còn 11 mục khóa. Ba phiên 4/6/7 đã có luật
+quà riêng trong bản k; tám mục còn lại được liệt kê đầy đủ ở trên.
