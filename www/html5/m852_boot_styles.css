@@ -1430,7 +1430,7 @@ body :is(.m8-shell,.m81-settings,.m8-account) select option:disabled{background:
 .m8-shell input.m826-password-check:focus-visible{opacity:.6;outline:2px solid #ffe279}
 .m8-shell .m826-room-code{padding:0;margin:0;min-height:0;min-width:0;border:0;border-radius:4px;background:transparent;box-shadow:none;color:#fff;font:700 13px/22px Arial,sans-serif;text-align:left}
 .m8-shell .m826-room-code:hover{background:#ffffff20}
-.m826-launch-hint{color:#c9f8ff;text-align:center;font:11px/18px Arial,sans-serif;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.m826-launch-hint{display:flex;align-items:center;justify-content:center;box-sizing:border-box;padding:1px 5px;color:#e2faff;text-align:center;font:11px/13px Arial,sans-serif;overflow-wrap:anywhere;white-space:normal;overflow:hidden;text-shadow:0 1px 2px #00405c}
 .m826-native-card .m81331-room-vip-name{background-clip:text;-webkit-background-clip:text;color:transparent!important;text-shadow:none;filter:drop-shadow(0 1px 1px #483000)}
 
 /* m86_loading.css */
@@ -1598,6 +1598,22 @@ body :is(.m8-shell,.m81-settings,.m8-account) select option:disabled{background:
 .m813-character-rank .m81-rank-row>span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .m813-season-picker{background:white!important;color:#111!important;border:1px solid #3985ab;border-radius:4px;font-size:14px}
 .m813-season-picker option{background:white;color:#111}.m813-season-picker option:checked{background:#0679ce;color:#fff}
+.m8-shell .m813-rank-notice{margin:0;flex-basis:100%;min-width:0;color:var(--bb-soft);font-size:13px;line-height:1.35;overflow-wrap:anywhere}
+.m8-shell .m813-rank-notice[hidden]{display:none}
+.m8-shell .m813-rank-actions button:focus-visible,.m8-shell #rank-play:focus-visible,.m8-shell [data-testid=rank-play]:focus-visible{outline:2px solid var(--bb-gold);outline-offset:3px}
+@media(max-width:720px){
+ .m8-shell .m856-rank-header{align-items:flex-start}
+ .m8-shell .m856-rank-header h2{font-size:19px}
+ .m8-shell .m856-rank-header .m813-season{font-size:11px;text-align:right;max-width:57%}
+ .m8-shell .m856-rank-details .m813-rank-card{gap:7px;padding:6px;height:auto;min-height:75px}
+ .m8-shell .m856-rank-details .m813-rank-badge{width:62px;height:54px}
+ .m8-shell .m856-rank-details .m813-rank-card h3{font-size:16px}
+ .m8-shell .m856-rank-details .m813-rank-card p{font-size:12px;line-height:1.3}
+ .m8-shell .m856-rank-details .m813-rank-card progress{max-width:100%}
+ .m8-shell .m813-rank-actions{gap:5px}
+ .m8-shell .m813-rank-actions button{flex:1 1 110px;min-width:0;padding-inline:6px;font-size:12px;white-space:normal}
+}
+.m8-shell .m813-rank-join-hint.is-error{color:#ffd08f;text-shadow:0 1px 2px #39230c}
 
 /* m81330_room.css */
 /* Room-local registration fixes; no global modal/button/portrait override. */
@@ -1802,6 +1818,16 @@ body :is(.m8-shell,.m81-settings,.m8-account) select option:disabled{background:
 .guild-war-history { margin-top: 20px; }
 .guild-war-result { padding: 6px 0; border-top: 1px solid #ffffff25; }
 
+@media (max-width: 760px) {
+  .guild-war { inset: 5px; }
+  .guild-war .guild-war-body { padding: 12px; }
+  .guild-war .guild-war-columns { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  .guild-war-territory { padding: 14px; }
+  .guild-war .guild-war-heading { align-items: flex-start; }
+  .guild-war-result { align-items: flex-start; flex-direction: column; gap: 4px; }
+  .guild-war h1 { font-size: 19px; }
+}
+
 /* m81345_shop.css */
 /* M45 normal shop only. Existing Fashion/Decoration selectors are unchanged. */
 .m81345-shop-card .m84-shop-card-name{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
@@ -1819,7 +1845,16 @@ body :is(.m8-shell,.m81-settings,.m8-account) select option:disabled{background:
 .m81345-shop-choices{display:flex;gap:12px;align-items:center;flex-shrink:0}
 .m81345-shop-choices label{white-space:nowrap}.m81345-shop-choices input{width:75px;height:31px;margin-left:5px}
 .m81345-shop-choices select{height:31px;flex:1;min-width:0}
+.m81345-shop-summary{display:grid;grid-template-columns:1.25fr 1fr .8fr;gap:6px;flex-shrink:0;margin:0;padding:0}
+.m81345-shop-summary>div{min-width:0;padding:6px 9px;background:#e7f5fe;border:1px solid #84bdde;border-radius:7px}
+.m81345-shop-summary dt{font-size:11px;font-weight:700;line-height:1.3;color:#254a69}
+.m81345-shop-summary dd{margin:3px 0 0;font-size:14px;font-weight:800;line-height:1.25;color:#123b61;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+.m81345-shop-confirm button:focus-visible,.m81345-shop-confirm input:focus-visible,.m81345-shop-confirm select:focus-visible{outline:2px solid #8b4c05;outline-offset:2px}
 .m81345-shop-dialog-details{overflow:auto;min-height:36px;flex:1;padding:9px 12px;background:#d8f5ff;border:1px solid #71bfdf;border-radius:5px;scrollbar-color:#54b7df #d6f4ff}
+.m81345-shop-dialog-details:empty{display:none}
+@media(max-width:520px) and (min-height:560px){
+ .m81345-shop-overlay .m81345-shop-confirm{transform:scale(1.42);transform-origin:center}
+}
 .m81345-shop-rewards strong{display:block;margin:4px 0;color:#075b88}.m81345-shop-rewards ul{margin:4px 0 7px;padding-left:20px;line-height:1.5}
 .m81345-shop-dialog-status{padding:8px 10px;background:#e5f8ff;border:1px solid #77c6e2;border-radius:4px;flex-shrink:0;color:#064a72}
 .m81345-shop-dialog-footer{display:flex;justify-content:flex-end;gap:12px}
@@ -1973,7 +2008,7 @@ body .m8-shell .m856-activity-sidebar select {
 .guild-war .guild-war-panel { border: 1px solid #355a71; border-radius: 10px; }
 .guild-war .guild-war-heading h1 { margin: 0; color: var(--bb-gold); }
 .guild-war .guild-war-heading button { flex: none; margin: 0; }
-.guild-war .guild-war-columns { grid-template-columns: 1.15fr 1fr; gap: 12px; }
+@media (min-width: 761px) { .guild-war .guild-war-columns { grid-template-columns: 1.15fr 1fr; gap: 12px; } }
 .guild-war .guild-war-territory,.guild-war .guild-war-roster,.guild-war .guild-war-history {
   border: 1px solid #41647b; border-radius: 9px; background-color: #153145; padding: 14px 16px;
 }

@@ -389,13 +389,25 @@ export class M8AccountUI {
     if(this.loading.has('guildList'))list.append(note('Đang tải danh sách Guild…'));
     else if(data?.queryError)list.append(note(data.queryError,'error'));
     const rows=data?.datas||[];
-    const search=this.input('guildSearch','',{placeholder:'Tên Guild chính xác…',maxLength:80});
-    list.append(search,this.button('Tìm',()=>this.queryServer('guildSearchResult','cGuildInfo.php',{gn:search.value.trim()},true),{disabled:!search.value.trim(),testId:'guild-search'}));
+    const search=this.input('guildSearch',this.fields.guildSearch||'',{placeholder:'Tên Guild chính xác…',maxLength:80});
+    const lookupParams={gn:search.value.trim()};
+    const lookupQuery=JSON.stringify(['cGuildInfo.php',lookupParams]);
+    const lookupTicket=this.queryTickets.guildSearchResult;
+    const lookupIsCurrent=!!lookupParams.gn&&lookupTicket?.query===lookupQuery;
+    const lookupBusy=lookupIsCurrent&&this.loading.has('guildSearchResult');
+    const lookupResult=lookupIsCurrent&&!lookupBusy&&Object.hasOwn(this.cache,'guildSearchResult');
+    const searchButton=this.button(lookupBusy?'Đang tìm…':'Tìm',()=>this.queryServer('guildSearchResult','cGuildInfo.php',{gn:search.value.trim()},true),{disabled:!lookupParams.gn||lookupBusy,testId:'guild-search'});
+    list.append(search,searchButton);
     search.addEventListener('input',()=>{this.fields.guildSearch=search.value;this.render();});
+    search.addEventListener('keydown',event=>{
+      if(event.key!=='Enter'||event.isComposing)return;
+      event.preventDefault();
+      if(!searchButton.disabled)searchButton.click();
+    });
     const filter=element('label',null,'m8-account-inline');const joinable=element('input');joinable.type='checkbox';joinable.checked=!!this.guildJoinable;
     joinable.addEventListener('change',()=>{this.guildJoinable=joinable.checked;this.guildPage=0;this.loadSection();});filter.append(joinable,element('span','Chỉ Guild có thể gia nhập'),this.button('Làm mới',()=>this.refresh()));list.append(filter);
-    if(this.loading.has('guildSearchResult'))list.append(note('Đang tìm Guild…'));
-    else if(Object.hasOwn(this.cache,'guildSearchResult')){
+    if(lookupBusy){const status=note(`Đang tìm Guild “${lookupParams.gn}”…`);status.setAttribute('role','status');list.append(status);}
+    else if(lookupResult){
       const found=this.cache.guildSearchResult;
       if(found?.nGuildId)list.append(note(`${found.szGuildName} · Cấp ${found.nGuildLv} · ${found.nGuildNumMember} thành viên · Chủ Guild ${found.szGuildLeader}`),this.button('Xin tham gia',()=>this.confirm('Xin tham gia Guild',found.szGuildName,()=>this.client.guildAction('apply',{guildId:found.nGuildId,inviter:'',fast:0}),{success:'Đã gửi yêu cầu tham gia.'}),{disabled:!this.canMutate(),testId:'guild-search-apply'}));
       else list.append(note(found?.queryError||'Không tìm thấy Guild có tên này.'));

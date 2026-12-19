@@ -3,6 +3,7 @@ import {createNativePanel} from './m81_native_panel.js';
 import {at,panelArt,panelAsset,nativeLabel,nativeButton,createCharacterAppearance,characterAsset,decorationAsset,nativeCharacterBonus} from './m84_character.js';
 import {normalShopType,renderNormalShopGoods,renderNormalShopRecovery} from './m81345_shop_ui.js';
 import {fitShopPortrait} from './m815_garage_shop_layout.js';
+import {searchText} from './m825_menu_model.js';
 
 const P='zh_CN/gui_summer/controls/';
 export const SHOP_NATIVE_GEOMETRY=Object.freeze({size:[1020,620],avatar:[16,49,210,302],inside:[225,85,776,446],
@@ -52,7 +53,8 @@ export function renderNativeShop(ui,body,{purchaseState,previewAppearance,curren
     testId:'shop-inventory',onClick:()=>ui.setSection('inventory')}));
   if(normalShopType(ui.shopType))renderNormalShopGoods(ui,body);
   else {
-  const rows=(ui.catalog.cosmetics||[]).filter(row=>row.containerType===ui.shopType&&nativeText(row.name).toLocaleLowerCase('vi').includes((ui.query||'').toLocaleLowerCase('vi')));
+  const query=searchText(ui.query);
+  const rows=(ui.catalog.cosmetics||[]).filter(row=>row.containerType===ui.shopType&&searchText(nativeText(row.name)).includes(query));
   const pages=Math.max(1,Math.ceil(rows.length/3));ui.page=Math.max(0,Math.min(Number(ui.page)||0,pages-1));
   const cards=at(element('div',null,'m84-shop-cards'),235,139,750,380);
   for(const [index,goods] of rows.slice(ui.page*3,ui.page*3+3).entries()){
@@ -101,7 +103,7 @@ export function renderNativeShop(ui,body,{purchaseState,previewAppearance,curren
   searchButton.setAttribute('aria-keyshortcuts','/');body.append(searchButton);
   {
     const box=at(element('div',null,'m84-shop-search m825-shop-search'),542,101,328,28);box.setAttribute('role','search');
-    const input=textInput(ui.query,{placeholder:'Tìm theo tên…',maxLength:80});input.dataset.accountField='shop-search';input.setAttribute('aria-label','Tìm vật phẩm');
+    const input=textInput(ui.query,{placeholder:'Tìm vật phẩm…',maxLength:80});input.dataset.accountField='shop-search';input.setAttribute('aria-label','Tìm vật phẩm');
     input.addEventListener('input',()=>{ui.query=input.value;ui.page=0;ui.render();});
     const close=()=>{ui.query='';ui.page=0;ui.render();ui.host.querySelector('[data-account-field="shop-search"]')?.focus();};
     box.append(input,ui.button('×',close,{testId:'shop-search-close',title:'Xóa tìm kiếm'}));box.addEventListener('keydown',event=>{if(event.key==='Escape'){event.stopPropagation();event.preventDefault();close();}});body.append(box);

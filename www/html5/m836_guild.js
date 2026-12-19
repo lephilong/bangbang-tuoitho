@@ -65,7 +65,6 @@ export function renderNetzoneGuild(ui,body){
    const toolbar=element('div',null,'m856-guild-search');
    const searchButton=list.querySelector('[data-testid="guild-search"]');
    toolbar.append(search,searchButton);
-   search.addEventListener('keydown',event=>{if(event.key==='Enter')searchButton.click();});
    const results=element('div',null,'m856-guild-results');
    results.append(...list.children);
    list.append(toolbar,results);
@@ -80,8 +79,9 @@ export function renderNetzoneGuild(ui,body){
   const prev=bind('btnPreviousPage',()=>move(-1),'guild-page-prev','Trang trước'),next=bind('btnNextPage',()=>move(1),'guild-page-next','Trang sau');
   if(prev)prev.disabled=page<=0;if(next)next.disabled=page+1>=pages;
   text('lblPage',`${page+1}/${pages}`);
-  const quick=bind('btnJoinCorps',()=>{const row=(ui.cache.guildList?.datas||[]).find(r=>r.auto_join&&list?.querySelector(`[data-testid="guild-join-${r.guild_id}"]`)?.disabled===false);if(row)list.querySelector(`[data-testid="guild-join-${row.guild_id}"]`).click();},'guild-native-quick-join','Vào nhanh Guild');
-  if(quick)quick.disabled=!(ui.cache.guildList?.datas||[]).some(r=>r.auto_join&&list?.querySelector(`[data-testid="guild-join-${r.guild_id}"]`)?.disabled===false);
+  const eligible=()=> (ui.cache.guildList?.datas||[]).find(r=>r.auto_join&&list?.querySelector(`[data-testid="guild-join-${r.guild_id}"]`)?.disabled===false);
+  const quick=bind('btnJoinCorps',()=>{const row=eligible();if(row)list.querySelector(`[data-testid="guild-join-${row.guild_id}"]`).click();},'guild-native-quick-join','Vào nhanh Guild');
+  if(quick)quick.disabled=!eligible();
  }
  const close=bind('btnClose',()=>ui.onClose(),'guild-close','Đóng Guild');
  if(close){size(close,24,24);close.style.background='transparent url("'+ui.assets.ui.assets['public.close'].url+'") center/contain no-repeat';}

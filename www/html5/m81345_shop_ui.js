@@ -3,7 +3,7 @@ import {at,panelArt,nativeButton,nativeLabel} from './m84_character.js';
 import {createNativePanel} from './m81_native_panel.js';
 import {canonicalShopIntent,shopItemReference} from './m81345_shop_protocol.js';
 import {shopPageLayout} from './m815_garage_shop_layout.js';
-import {shopOfferPayment,shopOfferOwned,shopOfferTank} from './m825_menu_model.js';
+import {searchText,shopOfferPayment,shopOfferOwned,shopOfferTank} from './m825_menu_model.js';
 import {appendShopTank,openShopTankPreview} from './m825_shop_preview.js';
 
 const P='zh_CN/gui_summer/controls/';
@@ -11,6 +11,12 @@ export const NORMAL_SHOP_TABS=Object.freeze([1,2,4,5,6,7]);
 export const normalShopType=value=>typeof value==='string'&&/^normal:(1|2|4|5|6|7)$/.test(value);
 export const shopCurrencyName=type=>({1:'Xu',2:'Bạc',3:'Xu Khóa'})[type]||'Tiền';
 const currencyField=type=>({1:'cash',2:'golden',3:'silver'})[type];
+const shopBalance=(ui,payment)=>Number(ui.snapshot.meta?.character?.currency?.[currencyField(payment.coinType)]||0);
+function purchasablePayment(ui,offer){
+  const preferred=shopOfferPayment(offer,ui.shopSub);
+  if(ui.shopSub==='gift')return preferred.coinType===3&&shopBalance(ui,preferred)>=preferred.price?preferred:null;
+  return offer.payments.find(payment=>shopBalance(ui,payment)>=payment.price)||null;
+}
 const whole=(value,min=0,max=0x7fffffff)=>Number.isSafeInteger(value)&&value>=min&&value<=max;
 const object=value=>value!==null&&typeof value==='object'&&!Array.isArray(value);
 const label=value=>typeof value==='string'&&value.length<=10000;
@@ -82,7 +88,8 @@ function openDialog(ui,values){
 }
 export function openNormalShopPurchase(ui,offer){
   if(!canUseNormalShop(ui)||!offer?.available||shopOfferOwned(ui.snapshot.meta,offer))return;
-  openDialog(ui,{mode:'buy',goods:structuredClone(offer),payment:shopOfferPayment(offer,ui.shopSub).key,quantity:1});
+  const payment=purchasablePayment(ui,offer);
+  if(payment)openDialog(ui,{mode:'buy',goods:structuredClone(offer),payment:payment.key,quantity:1});
 }
 export function openNormalShopBox(ui,item,container){
   if(!canUseNormalShop(ui)||!normalShopBox(ui,item.templateId))return;
@@ -102,14 +109,16 @@ export function renderNormalShopRecovery(ui,parent,{shop=false}={}){
 }
 export function renderNormalShopGoods(ui,body){
   const catalog=ui.cache.normalShop,tab=Number(ui.shopType.split(':')[1]);
-  const rows=(catalog?.offers||[]).filter(offer=>offer.tab===tab&&nativeText(offer.name).toLocaleLowerCase('vi').includes((ui.query||'').toLocaleLowerCase('vi'))
+  const query=searchText(ui.query);
+  const rows=(catalog?.offers||[]).filter(offer=>offer.tab===tab&&searchText(nativeText(offer.name)).includes(query)
     &&(ui.shopSub!=='gift'||offer.payments.some(payment=>payment.coinType===3)));
   const layout=shopPageLayout(rows,tab,ui.page),{pages,compact}=layout;ui.page=layout.page;
   const cards=at(element('div',null,'m84-shop-cards m81345-shop-cards'),235,139,750,380);
   cards.dataset.layout=compact?'compact':'portrait';
   for(const [index,offer] of layout.items.entries()){
     const cell=layout.cells[index];
-    const card=at(element('article',null,'m84-shop-card m81345-shop-card'),cell.x,cell.y,cell.width,cell.height),name=nativeText(offer.name),payment=shopOfferPayment(offer,ui.shopSub),box=normalShopBox(ui,offer.boxId||offer.itemId),owned=shopOfferOwned(ui.snapshot.meta,offer),tank=shopOfferTank(ui.assets.garage,offer);
+    const availablePayment=purchasablePayment(ui,offer);
+    const card=at(element('article',null,'m84-shop-card m81345-shop-card'),cell.x,cell.y,cell.width,cell.height),name=nativeText(offer.name),payment=availablePayment||shopOfferPayment(offer,ui.shopSub),box=normalShopBox(ui,offer.boxId||offer.itemId),owned=shopOfferOwned(ui.snapshot.meta,offer),tank=shopOfferTank(ui.assets.garage,offer);
     card.dataset.goodsId=String(offer.goodsId);card.dataset.itemId=String(offer.itemId);
     if(compact){
       card.classList.add('m815-compact-shop-card');
@@ -129,7 +138,7 @@ export function renderNormalShopGoods(ui,body){
     const coinKey=P+`shop/${payment.coinType===1?'money':payment.coinType===3?'coupon':'diamond'}.png`,coin=ui.assets.get(coinKey);
     if(coin){const image=panelArt(ui,coin,0,0,24,22);image.style.position='static';price.append(image);}
     price.append(element('span',numberText(payment.price)));card.append(price);
-    const affordable=(ui.shopSub==='gift'?[payment]:offer.payments).some(p=>Number(ui.snapshot.meta?.character?.currency?.[currencyField(p.coinType)]||0)>=p.price);
+    const affordable=!!availablePayment;
     if(owned)card.append(nativeLabel('Đã sở hữu',compact?123:24,compact?137:340,145,24,{align:'left',color:'#eb7619',size:14,className:'m825-shop-owned'}));
     else card.append(nativeButton(ui,{skin:P+'shop/'+(compact||offer.grantKind==='tank'?'button_buy_s_t.png':'button_buy_t.png'),label:'Mua '+name,x:compact?123:offer.grantKind==='tank'?24:32,y:compact?133:336,width:compact||offer.grantKind==='tank'?60:90,height:32,testId:'normal-shop-buy-'+offer.goodsId,
       disabled:!canUseNormalShop(ui)||!affordable,title:!canUseNormalShop(ui)?blocker(ui):affordable?'Mua '+name:'Chưa đủ tiền.',
@@ -209,6 +218,7 @@ export function renderNormalShopConfirmation(ui,value){
     if(pending.invalid)body.append(note('Không đọc được bản ghi cục bộ. Giữ nguyên dữ liệu trình duyệt để kiểm tra.','error'));
     primary=button('Kiểm tra kết quả',()=>runDialog(ui,value,'status'),'normal-shop-reconcile',!!pending.invalid||!canRecover(ui));
   }else if(value.stage!=='done'&&value.mode!=='recover'){
+    let canPreview=canUseNormalShop(ui);
     const icon=value.mode==='buy'?value.goods.icon:normalShopOffer(ui,value.item.templateId)?.icon,hero=element('div',null,'m81345-shop-hero');
     if(icon){const image=normalShopIcon(icon,'','',82,82);if(image)hero.append(image);}
     const info=element('div');
@@ -225,8 +235,21 @@ export function renderNormalShopConfirmation(ui,value){
       paymentSelect.dataset.testid='normal-shop-payment';paymentSelect.dataset.accountField='normal-shop-payment';paymentSelect.disabled=value.busy||value.stage==='confirm';
       paymentSelect.addEventListener('change',()=>{if(!current()||value.busy||value.stage==='confirm')return;value.payment=paymentSelect.value;value.preview=null;ui.render();});
       choices.append(quantityLabel,paymentSelect);body.append(choices);
-      const balance=Number(ui.snapshot.meta?.character?.currency?.[currencyField(payment.coinType)]||0),quantityValid=whole(value.quantity,1,maxQuantity(value.goods));
-      body.append(note(quantityValid?`Tổng: ${numberText(payment.price*value.quantity)} ${shopCurrencyName(payment.coinType)} · Nhận ${numberText(payment.quantity*value.quantity)} đơn vị. Số dư: ${numberText(balance)} ${shopCurrencyName(payment.coinType)}.`:'Nhập số lượt mua hợp lệ.'));
+      const balance=shopBalance(ui,payment),quantityValid=whole(value.quantity,1,maxQuantity(value.goods));
+      const total=payment.price*value.quantity,coin=shopCurrencyName(payment.coinType);
+      canPreview=canPreview&&quantityValid&&total<=balance;
+      const summary=element('dl',null,'m81345-shop-summary');
+      for(const [label,amount] of [
+        ['Tổng thanh toán',quantityValid?`${numberText(total)} ${coin}`:'Nhập số lượt hợp lệ'],
+        ['Số dư',`${numberText(balance)} ${coin}`],
+        ['Nhận được',quantityValid?numberText(payment.quantity*value.quantity):'—'],
+      ]){
+        const item=element('div');
+        item.append(element('dt',label),element('dd',amount));
+        summary.append(item);
+      }
+      body.append(summary);
+      if(quantityValid&&total>balance)body.append(note(`Cần thêm ${numberText(total-balance)} ${coin}. Hãy giảm số lượt hoặc đổi cách thanh toán.`,'error'));
     }
     const details=element('div',null,'m81345-shop-dialog-details'),quote=value.preview?.quote;
     if(quote?.kind==='buy'){
@@ -239,7 +262,7 @@ export function renderNormalShopConfirmation(ui,value){
     if(value.stage==='confirm'){
       primary=button(value.mode==='buy'?'Xác nhận mua':'Xác nhận mở 1',()=>runDialog(ui,value,'apply'),'normal-shop-confirm',!canUseNormalShop(ui));
       footer.append(button('Chọn lại',()=>{value.stage='choose';value.preview=null;value.notice='';ui.render();},'normal-shop-back'));
-    }else primary=button('Xem trước',()=>runDialog(ui,value,'preview'),'normal-shop-preview',!canUseNormalShop(ui));
+    }else primary=button('Xem trước',()=>runDialog(ui,value,'preview'),'normal-shop-preview',!canPreview);
     if(!canUseNormalShop(ui)&&!value.busy)body.append(note(blocker(ui),'error'));
   }else if(value.mode==='recover'&&value.stage!=='done')body.append(note('Không có giao dịch đang chờ.'));
   if(value.notice){const status=note(value.notice);status.setAttribute('role','status');status.setAttribute('aria-live','polite');status.classList.add('m81345-shop-dialog-status');body.append(status);}

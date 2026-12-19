@@ -6,6 +6,7 @@ import {welfareSessionCurrent} from './m830_welfare.js';
 const at=(node,x,y,w,h)=>{Object.assign(node.style,{position:'absolute',left:x+'px',top:y+'px',width:w+'px',height:h+'px'});return node;};
 const el=(tag,text,cls)=>Object.assign(document.createElement(tag),{className:cls||'',...(text==null?{}:{textContent:String(text)})});
 const fmt=n=>Number(n).toLocaleString('vi-VN');
+const EVENT_REQUEST_TIMEOUT=12000;
 export function eventPage(page,total=23){return Math.max(0,Math.min(Math.ceil(total/4)-1,Math.trunc(Number(page)||0)));}
 export function eventQuantity(text,max){return /^\d+$/.test(String(text))&&Number.isSafeInteger(Number(text))&&Number(text)>=1&&Number(text)<=max?Number(text):null;}
 export function receiptText(receipt){return (receipt?.rewards||[]).map(r=>`${r.name} ×${fmt(r.quantity)}`).join(' · ');}
@@ -49,10 +50,15 @@ export class M831Events{
  button(text,action,testId){const b=el('button',text,'m831-button');b.type='button';b.onclick=action;if(testId)b.dataset.testid=testId;return b;}
  notice(text,error=false){this.statusLine.textContent=text||'';this.statusLine.classList.toggle('is-error',error);this.statusLine.title=text||'';}
  async request(path,options={}){
-  const signal=path==='status'?AbortSignal.any([this.abort.signal,AbortSignal.timeout(12000)]):this.abort.signal;
-  const response=await fetch(this.apiBase+path,{credentials:'same-origin',cache:'no-store',signal,headers:options.body?{'Content-Type':'application/json'}:undefined,...options});
+  const signal=AbortSignal.any([this.abort.signal,AbortSignal.timeout(EVENT_REQUEST_TIMEOUT)]);
+  const response=await fetch(this.apiBase+path,{credentials:'same-origin',cache:'no-store',headers:options.body?{'Content-Type':'application/json'}:undefined,...options,signal});
   let data;try{data=await response.json();}catch(error){if(signal.aborted)throw signal.reason;throw new Error(path==='status'?'Máy chủ trả về dữ liệu không hợp lệ.':'Chưa đọc được phản hồi. Hãy kiểm tra lại giao dịch.');}
-  if(!response.ok||data.success===false){const error=new Error(data.message||'Không thực hiện được giao dịch.');error.confirmed=response.status>=400&&response.status<500;throw error;}
+  if(!response.ok||data.success===false){
+   const error=new Error(data.message||'Không thực hiện được giao dịch.');
+   // A login or gateway failure does not settle an earlier request with this ID.
+   error.confirmed=response.status===400&&data.success===false;
+   throw error;
+  }
   const profile=data.status?.profileId??data.profileId;if(profile!==this.accountId)throw new Error('Phiên tài khoản đã đổi. Hãy mở lại sự kiện.');return data;
  }
  async load(quiet=false){
@@ -102,7 +108,13 @@ export class M831Events{
    if(result.receipt?.operationId!==payload.operationId)throw new Error('Biên nhận chưa khớp. Hãy kiểm tra lại giao dịch.');
    if(payload.action==='spin'){this.notice('Đang mở quà…');await this.settleSpin(result.receipt.awards);if(!this.current())return;}
    this.savePending(null);this.data=result.status;this.onStatusChange(this.data);this.stopSpin(result.receipt.awards);this.notice('Đã nhận: '+receiptText(result.receipt));this.render();this.showReceipt(result.receipt);
-  }catch(e){if(!this.current())return;if(e.confirmed){this.savePending(null);this.needsRefresh=true;}this.stopSpin();this.notice(e.message+(this.pending?' Kiểm tra lại để tránh trừ thêm vé/tiền.':''),true);}
+  }catch(error){
+   if(!this.current())return;
+   if(error.confirmed){this.savePending(null);this.needsRefresh=true;}
+   this.stopSpin();
+   const message=error.name==='TimeoutError'?'Máy chủ phản hồi chậm.':error.message;
+   this.notice(message+(this.pending?' Bấm “Kiểm tra giao dịch” để lấy lại kết quả.':''),true);
+  }
   finally{this.busy=false;if(this.current()){this.refresh();if(this.needsRefresh){this.needsRefresh=false;await this.load(true);}}}
  }
  initWheelStatus(){

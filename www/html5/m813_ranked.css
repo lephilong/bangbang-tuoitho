@@ -13,3 +13,19 @@
 .m813-character-rank .m81-rank-row>span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .m813-season-picker{background:white!important;color:#111!important;border:1px solid #3985ab;border-radius:4px;font-size:14px}
 .m813-season-picker option{background:white;color:#111}.m813-season-picker option:checked{background:#0679ce;color:#fff}
+.m8-shell .m813-rank-notice{margin:0;flex-basis:100%;min-width:0;color:var(--bb-soft);font-size:13px;line-height:1.35;overflow-wrap:anywhere}
+.m8-shell .m813-rank-notice[hidden]{display:none}
+.m8-shell .m813-rank-actions button:focus-visible,.m8-shell #rank-play:focus-visible,.m8-shell [data-testid=rank-play]:focus-visible{outline:2px solid var(--bb-gold);outline-offset:3px}
+@media(max-width:720px){
+ .m8-shell .m856-rank-header{align-items:flex-start}
+ .m8-shell .m856-rank-header h2{font-size:19px}
+ .m8-shell .m856-rank-header .m813-season{font-size:11px;text-align:right;max-width:57%}
+ .m8-shell .m856-rank-details .m813-rank-card{gap:7px;padding:6px;height:auto;min-height:75px}
+ .m8-shell .m856-rank-details .m813-rank-badge{width:62px;height:54px}
+ .m8-shell .m856-rank-details .m813-rank-card h3{font-size:16px}
+ .m8-shell .m856-rank-details .m813-rank-card p{font-size:12px;line-height:1.3}
+ .m8-shell .m856-rank-details .m813-rank-card progress{max-width:100%}
+ .m8-shell .m813-rank-actions{gap:5px}
+ .m8-shell .m813-rank-actions button{flex:1 1 110px;min-width:0;padding-inline:6px;font-size:12px;white-space:normal}
+}
+.m8-shell .m813-rank-join-hint.is-error{color:#ffd08f;text-shadow:0 1px 2px #39230c}

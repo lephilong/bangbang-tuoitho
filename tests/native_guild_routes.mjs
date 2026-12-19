@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import {M824Lobby} from '../www/html5/m824_lobby.js';
 import {M836NativeChat} from '../www/html5/m836_native_chat.js';
 import {guildFrameRights} from '../www/html5/m836_guild.js';
+import {M8AccountUI} from '../www/html5/m8_account_ui.js';
 import {GUILD_NATIVE_CATALOG as catalog} from '../www/html5/m836_guild_catalog.js';
 import {readFileSync} from 'node:fs';
 import {createHash} from 'node:crypto';
@@ -18,6 +19,38 @@ test('Guild frame distinguishes officers, captains, members and absent membershi
  const captain=guildFrameRights(account,'c');assert.equal(captain.officer,false);assert.equal(captain.permissions.inviteTeam(1),true);
  assert.equal(guildFrameRights(account,'d').permissions.inviteTeam(1),false);
  assert.equal(guildFrameRights(account,'outsider').member,undefined);assert.equal(guildFrameRights({},'a').officer,false);
+});
+test('Guild search applies results only to the exact current trimmed query',()=>{
+ class Node {
+  constructor(tag){this.tagName=tag.toUpperCase();this.children=[];this.dataset={};this.listeners={};this.attributes={};this._text='';this.disabled=false;}
+  set textContent(value){this._text=String(value);this.children=[];}
+  get textContent(){return this._text+this.children.map(child=>child.textContent).join('');}
+  append(...nodes){this.children.push(...nodes);}
+  addEventListener(type,fn){this.listeners[type]=fn;}
+  setAttribute(name,value){this.attributes[name]=String(value);}
+  querySelector(selector){const match=selector.match(/^\[data-testid="([^"]+)"\]$/);if(!match)return null;return this.children.find(node=>node.dataset?.testid===match[1])||this.children.map(node=>node.querySelector?.(selector)).find(Boolean)||null;}
+ }
+ const previousDocument=globalThis.document;
+ globalThis.document={createElement:tag=>new Node(tag)};
+ try {
+ const ui=Object.assign(Object.create(M8AccountUI.prototype),{
+  cache:{guildSearchResult:{nGuildId:7,szGuildName:'Old Guild'}},
+  fields:{guildSearch:'New Guild'},queryTickets:{guildSearchResult:{query:JSON.stringify(['cGuildInfo.php',{gn:'Old Guild'}])}},
+  loading:new Set(),snapshot:{phase:'ready',play:{phase:'lobby'},meta:{character:{currency:{golden:0},level:36}}},catalog:{},
+  guildPage:0,guildJoinable:false,canMutate:()=>true,
+  input:(name,value)=>{const input=document.createElement('input');input.value=value;return input;},
+  button:(label,_callback,options={})=>{const button=document.createElement('button');button.textContent=label;button.disabled=!!options.disabled;if(options.testId)button.dataset.testid=options.testId;return button;},
+ });
+ const body=document.createElement('div');ui.renderGuildJoin(body);
+ assert.equal(body.querySelector('[data-testid="guild-search-apply"]'),null);
+ assert.equal(body.textContent.includes('Old Guild'),false);
+ assert.equal(body.querySelector('[data-testid="guild-search"]').disabled,false);
+
+ ui.queryTickets.guildSearchResult.query=JSON.stringify(['cGuildInfo.php',{gn:'New Guild'}]);
+ ui.cache.guildSearchResult={nGuildId:8,szGuildName:'New Guild',nGuildLv:3,nGuildNumMember:4,szGuildLeader:'Leader'};
+ ui.renderGuildJoin(body);
+ assert.equal(body.querySelector('[data-testid="guild-search-apply"]').disabled,false);
+ } finally {if(previousDocument===undefined)delete globalThis.document;else globalThis.document=previousDocument;}
 });
 test('disposal of a Guild chat rejects an outstanding read from its old frame',async t=>{
  let resolve;const pending=new Promise(done=>resolve=done),received=[];

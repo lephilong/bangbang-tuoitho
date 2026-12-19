@@ -4,6 +4,10 @@ export function roomLaunchReadiness(room){
  const humans=room.seats.filter(s=>s.kind==='human'),peers=humans.filter(s=>s.account_id!==room.owner_id);
  const pending=humans.some(s=>s.result_pending),connected=humans.length>0&&humans.every(s=>s.connected),ready=peers.every(s=>s.ready);
  const teams=room.kind==='team_pve'?humans.length===2:room.kind==='random'||[1,2].every(c=>room.seats.some(s=>s.camp===c&&s.kind!=='empty'));
+ if(room.kind==='team_pve'){
+  const reason=pending?'Chờ đồng đội đóng kết quả trận':room.matching?'Đang ghép đồng đội':!connected?'Đồng đội mất kết nối · Chờ kết nối lại':!teams?`Mời thêm 1 người chơi PvE (${humans.length}/2)`:!ready?'Đã đủ đội hình · Chờ đồng đội sẵn sàng':'Đội PvE 2/2 đã sẵn sàng · Vào game để chọn tank';
+  return {canStart:!room.matching&&!pending&&connected&&ready&&teams,ready:humans.filter(s=>!s.result_pending&&(s.account_id===room.owner_id||s.ready)).length,total:humans.length,reason};
+ }
  return {canStart:!room.matching&&!pending&&connected&&ready&&teams,ready:humans.filter(s=>!s.result_pending&&(s.account_id===room.owner_id||s.ready)).length,total:humans.length,
   reason:pending?'Chờ thành viên đóng kết quả trận':room.matching?'Đang ghép đối thủ':!connected?'Đang chờ thành viên kết nối lại':!ready?'Chờ các thành viên sẵn sàng':!teams?(room.kind==='team_pve'?'Mời thêm một người để chơi PvE tổ đội':'Mỗi phe cần có người hoặc bot'):room.kind==='random'?'Ghép đội đối thủ cùng số người':'Bắt đầu chọn tank'};
 }

@@ -44,3 +44,21 @@ test('a newly acknowledged permanent tank cannot open a duplicate purchase dialo
  const ui={snapshot:{phase:'ready',play:{phase:'lobby'},meta:{tanks:[{tankId:1,containerType:0}]}},render:()=>assert.fail('Owned purchase should not open a dialog')};
  openNormalShopPurchase(ui,{available:true,grantKind:'tank',itemId:1});assert.equal(ui.confirmation,undefined);
 });
+
+test('normal shop opens on an affordable alternate currency and does not cross the gift filter',t=>{
+ const previous=globalThis.document;
+ globalThis.document={activeElement:null};
+ t.after(()=>{if(previous===undefined)delete globalThis.document;else globalThis.document=previous;});
+ const render=()=>{};
+ const ui={snapshot:{phase:'ready',play:{phase:'lobby'},meta:{character:{currency:{cash:0,silver:20}}}},
+  client:{generation:1},shopSub:'all',render};
+ const offer={available:true,grantKind:'item',itemId:1,payments:[
+  {key:'primary',coinType:1,price:100,quantity:1},
+  {key:'alternate',coinType:3,price:20,quantity:1},
+ ]};
+ openNormalShopPurchase(ui,offer);
+ assert.equal(ui.confirmation.payment,'alternate');
+ const coinOnly={...ui,snapshot:{...ui.snapshot,meta:{character:{currency:{cash:120,silver:0}}}},shopSub:'gift',confirmation:null};
+ openNormalShopPurchase(coinOnly,offer);
+ assert.equal(coinOnly.confirmation,null);
+});

@@ -383,7 +383,7 @@ export function buildNativeRoom(ui){
   ui.ownerCancel.append(label('Hủy sẵn sàng',0,2,86,22,'m84-cancel-label'));
   ui.changeCamp=button(ui,'button_2_blue','Đổi phe',()=>ui.run(()=>ui.client.changeRoomCamp()),595,404,{icon:'b2_changeteam_t',testId:'m82-change-camp'});
   ui.roomSidebar=createSidebar(ui);ui.content.append(ui.readyButton,ui.startButton,ui.ownerCancel,ui.changeCamp,createChat(ui,true),ui.roomSidebar.root);
-  ui.roomLaunchHint=label('',495,538,296,18,'m826-launch-hint');ui.roomLaunchHint.setAttribute('role','status');ui.content.append(ui.roomLaunchHint);
+  ui.roomLaunchHint=label('',495,533,296,28,'m826-launch-hint');ui.roomLaunchHint.id='m826-room-launch-status';ui.roomLaunchHint.setAttribute('role','status');ui.roomLaunchHint.setAttribute('aria-live','polite');ui.roomLaunchHint.setAttribute('aria-atomic','true');ui.content.append(ui.roomLaunchHint);
 }
 export function updateNativeRoom(ui){
   const s=ui.state,managed=sharedWaitingRoom(s),roster=managed?managed.seats.map(row=>roomPerson(s,row)).filter(Boolean):s.flow.roster;
@@ -427,6 +427,8 @@ export function updateNativeRoom(ui){
   ui.readyButton.hidden=matching||owner;ui.startButton.hidden=matching||!owner;
   ui.ownerCancel.hidden=true;
   ui.roomClose.disabled=busy;ui.readyButton.disabled=busy;ui.startButton.disabled=busy||!owner||!readiness.canStart;
-  ui.startButton.setAttribute('aria-label',random?'Ghép đối thủ ngẫu nhiên':'Vào game');
+  const startAction=random?'Ghép đối thủ ngẫu nhiên':'Vào game';
+  ui.startButton.setAttribute('aria-label',startAction);
+  ui.startButton.setAttribute('aria-describedby',ui.roomLaunchHint.id);
   ui.startButton.title=readiness.reason;
 }

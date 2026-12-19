@@ -17,6 +17,22 @@ test('start remains blocked for unready, disconnected, matching and one-sided fr
  for(const edit of [r=>r.seats[1].ready=false,r=>r.seats[1].connected=false,r=>r.matching=true,r=>r.seats[1].camp=1]){const{ui,room,calls}=fixture();edit(room);assert.equal(roomLaunchReadiness(room).canStart,false);await launchWaitingRoom(ui);assert.deepEqual(calls,[]);}
  const{ui,calls}=fixture();ui.state.accountId=2;await launchWaitingRoom(ui);assert.deepEqual(calls,[]);
 });
+test('team PvE status names the exact next step for each teammate state',()=>{
+ const{room}=fixture('team_pve');room.seats.pop();
+ let state=roomLaunchReadiness(room);assert.equal(state.canStart,false);assert.match(state.reason,/Mời thêm 1 người.*\(1\/2\)/);
+ room.seats.push({kind:'human',account_id:2,camp:1,connected:true,ready:false});
+ state=roomLaunchReadiness(room);assert.equal(state.canStart,false);assert.match(state.reason,/Chờ đồng đội sẵn sàng/);
+ room.seats[1].ready=true;state=roomLaunchReadiness(room);assert.equal(state.canStart,true);assert.match(state.reason,/2\/2 đã sẵn sàng.*chọn tank/);
+ room.seats[1].connected=false;state=roomLaunchReadiness(room);assert.equal(state.canStart,false);assert.match(state.reason,/mất kết nối.*kết nối lại/);
+ room.seats[1].connected=true;room.seats[1].result_pending=true;state=roomLaunchReadiness(room);assert.equal(state.canStart,false);assert.match(state.reason,/đóng kết quả/);
+});
+test('room launch status stays wrapped and is associated with the host action',()=>{
+ const css=fs.readFileSync(new URL('../www/html5/m84_flow.css',import.meta.url),'utf8');
+ const flow=fs.readFileSync(new URL('../www/html5/m84_flow.js',import.meta.url),'utf8');
+ assert.match(css,/\.m826-launch-hint\{[^}]*white-space:normal/);assert.doesNotMatch(css,/\.m826-launch-hint\{[^}]*text-overflow:ellipsis/);
+ assert.match(flow,/ui\.startButton\.setAttribute\('aria-describedby',ui\.roomLaunchHint\.id\)/);
+ assert.match(flow,/aria-label',startAction/);
+});
 test('late ready acknowledgement cannot start after account, room, phase or peer changes',async()=>{
  for(const edit of [ui=>ui.client.generation++,ui=>ui.state.accountId=3,ui=>ui.state.play.phase='selecting',ui=>ui.state.multiplayer.room={...ui.state.multiplayer.room,room_id:456789},ui=>ui.state.multiplayer.room.seats[1].ready=false]){
   const{ui,room,calls}=fixture();ui.client.setReady=async()=>{calls.push(['ready',true]);room.seats[0].ready=true;edit(ui);};await launchWaitingRoom(ui);assert.deepEqual(calls,[['ready',true]]);
