@@ -19,17 +19,19 @@ export const OBJECTIVE_MAPS=Object.freeze([
 // Keep it out of OBJECTIVE_MAPS and the server's ranked map pool.
 export const PRACTICE_MAP=Object.freeze({mapId:7,mode:'test_desert',name:'Việt Dã luyện tập',group:'Luyện tập'});
 export const BATTLE_MAPS=Object.freeze([...PK_MAPS.map(row=>({...row,group:'PK'})),...OBJECTIVE_MAPS,...DEATH_MAPS,PRACTICE_MAP]);
-export const isBattleMap=id=>BATTLE_MAPS.some(row=>row.mapId===Number(id))||isPveMap(id)||Number(id)===WORLD_BOSS_MAP;
+export const isBattleMap=id=>BATTLE_MAPS.some(row=>row.mapId===Number(id))||isPveMap(id)||Number(id)===WORLD_BOSS_MAP||Number(id)===80;
 export const isBattleMode=mode=>BATTLE_MAPS.some(row=>row.mode===mode);
 // Read the acknowledged native room, never a next-match preference. Ordinary
 // map7 and ranked map7 must retain their capture-point labels and clock.
 export const isPracticeRoom=room=>Number(room?.mapId)===7&&Number(room?.roomType)===2
   &&room?.name==='Phòng test tank - Việt Dã';
 export const isFirepowerRoom=room=>Number(room?.roomType)===2&&room?.name==='Hỏa lực · 5v5';
-export const battleMapName=(id,room=null)=>isFirepowerRoom(room)?'Hỏa lực · Robo – Star Wars':Number(id)===7&&isPracticeRoom(room)?PRACTICE_MAP.name
+export const battleMapName=(id,room=null)=>Number(id)===80?'Nông trường vui vẻ':room?.name==='Bóng lửa · Arena thử nghiệm'?'Bóng lửa · Bản đồ thử nghiệm':isFirepowerRoom(room)?'Hỏa lực · Robo – Star Wars':Number(id)===7&&isPracticeRoom(room)?PRACTICE_MAP.name
   :Number(id)===WORLD_BOSS_MAP?'Cứ địa Lunar · Boss Thế Giới'
   :isPveMap(id)?room?.name||`PvE · Màn ${Number(id)}`:BATTLE_MAPS.find(row=>row.mapId===Number(id))?.name||pkMapName(id);
 export const battleObjectiveText=(id,room=null)=>{
+  if(Number(id)===80)return 'Cá nhân · Nhặt thẻ điểm · Hạ người có hạng cao hơn · 4 phút';
+  if(room?.name==='Bóng lửa · Arena thử nghiệm')return 'Bóng lửa · Tránh dung nham · Nhặt Q / Space · 25 hạ gục';
   if(isFirepowerRoom(room))return 'Hỏa lực · 25 hạ gục · HP ×1,5 · Hồi chiêu còn 20%';
   if(Number(id)===WORLD_BOSS_MAP)return 'Boss Thế Giới · HP chung toàn server · Hồi sinh 5 giây · Thu 8 năng lượng để thay kỹ năng E';
   if(Number(id)===7&&isPracticeRoom(room))return 'Luyện chiêu · 5 tank Lv6 · Hồi sinh sau 5 giây · Không giới hạn giờ';

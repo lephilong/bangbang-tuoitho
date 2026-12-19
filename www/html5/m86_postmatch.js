@@ -145,7 +145,9 @@ export function postmatchModel(combat, state = {}, assets = null) {
     players.find(row => id(result.kdaId) && row.accountId === id(result.kdaId))||null;
   const soloPve=pveResultModel(result,state);
   const outcome = soloPve?(soloPve.won?'win':'lose'):!id(result.winCamp) ? 'draw' : id(result.winCamp)===selfCamp ? 'win' : 'lose';
-  return {result,players,self,selfAccountId,selfCamp,honors:soloPve?[]:honors,featured,outcome,soloPve,
+  const happy=combat.arenaEvent?.mode==='happy',pointOrder=happy?players.slice().sort((a,b)=>(combat.happyScores[b.accountId]||0)-(combat.happyScores[a.accountId]||0)||a.accountId-b.accountId):[];
+  if(happy)for(const row of pointOrder){row.eventPoints=(combat.happyScores[row.accountId]||0)/1000;row.eventRank=row.eventPoints>0?pointOrder.indexOf(row)+1:null;}
+  return {result,players,self,selfAccountId,selfCamp,happy,honors:soloPve||happy?[]:honors,featured,outcome,soloPve,
     outcomeText:outcome==='draw'?'Hòa':outcome==='win'?'Chiến thắng':'Thất bại',
     teams:nativeSettlementOrder(players,selfAccountId,selfCamp),
     rewards:{coins:stat(self,11),exp:stat(self,10),teamMerit:finite(self?.teamMerit),

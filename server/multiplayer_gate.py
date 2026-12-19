@@ -488,7 +488,7 @@ class MultiplayerGate:
         if status['scene_id']!=scene_id or status.get('match_uuid')!=match_uuid or not status['finished']:
             raise ValueError('Trận chưa kết thúc hoặc mã kết quả đã thay đổi.')
         room=self._room()
-        keep=bool(room and room.get('kind','free')=='free' and not room['ranked'] and not room['config'].get('guild_war_id') and not room['config'].get('competition_id') and not room['config'].get('firepower'))
+        keep=bool(room and room.get('kind','free')=='free' and not room['ranked'] and not room['config'].get('guild_war_id') and not room['config'].get('competition_id') and not room['config'].get('firepower') and not room['config'].get('arena_event'))
         if not keep:
             self._leave(forfeit=False)
             self.state['last_result_close']=dict(scene_id=scene_id,match_uuid=match_uuid,room_id=None)

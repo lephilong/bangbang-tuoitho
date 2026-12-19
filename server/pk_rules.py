@@ -46,6 +46,9 @@ def record_hp(arena,target,before,now):
     if arena.geometry.id in PVE_MAPS:
         from pve_rules import record_hp as pve_hp
         return pve_hp(arena,target,before)
+    if arena.state['room'].get('arena_event',{}).get('mode')=='happy':
+        from arena_mode_rules import neutral_hit
+        neutral_hit(arena,target,before,now)
     pk=arena.pk
     if not pk or pk['finished'] or target.id not in pk['stats']:return
     loss=max(0,before-target.hp)
@@ -66,6 +69,9 @@ def score_packets(arena):
     for ident,stats in pk['stats'].items():
         a=arena.actors[ident]
         rows.append(struct.pack('<IH21iB',a.info['acct_id'],21,*stats,a.info['tank_level']))
+    if arena.state['room'].get('arena_event',{}).get('mode')=='happy':
+        from arena_mode_rules import scores_packet
+        return [(1561,struct.pack('<H',len(rows))+b''.join(rows)),scores_packet(arena)]
     packets=[(1731 if arena.geometry.id in (7,9,10,37,170) else 1710,struct.pack('<II',pk['scores'][1],pk['scores'][2])),
             (1561,struct.pack('<H',len(rows))+b''.join(rows))]
     if arena.geometry.id in (30,40):
@@ -75,6 +81,13 @@ def score_packets(arena):
 
 
 def death(arena,victim,now):
+    mode=arena.state['room'].get('arena_event',{}).get('mode')
+    if mode=='happy':
+        from arena_mode_rules import happy_death
+        return happy_death(arena,victim,now)
+    if mode=='fireball' and victim.id in arena.pk['stats']:
+        import fireball_rules
+        fireball_rules.died(arena,victim,now)
     if arena.geometry.id == 40002:
         from world_boss_mode import death as boss_death
         return boss_death(arena,victim,now)
@@ -136,6 +149,9 @@ def death(arena,victim,now):
 
 
 def finish(arena,now):
+    if arena.state['room'].get('arena_event',{}).get('mode')=='happy':
+        from arena_mode_rules import finish_happy
+        return finish_happy(arena,now)
     if arena.geometry.id == 40002:
         from world_boss_mode import finish as boss_finish
         return boss_finish(arena,now)

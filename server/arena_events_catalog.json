@@ -1,0 +1,105 @@
+{
+  "version": "arena-events-trial-v1",
+  "happy": {
+    "queueSeconds": 180,
+    "matchWaitSeconds": 8,
+    "minimumPlayers": 2,
+    "minimumSeconds": 60,
+    "dailyLimit": 3,
+    "respawnMs": 5000,
+    "dropLifetimeMs": 20000,
+    "maxDrops": 24,
+    "pickupRadius": 48,
+    "mapId": 80,
+    "maximumPlayers": 8,
+    "minimumLevel": 3,
+    "durationSeconds": 240,
+    "windows": [
+      {
+        "id": 3,
+        "dayMask": 127,
+        "startMinute": 780
+      },
+      {
+        "id": 5,
+        "dayMask": 127,
+        "startMinute": 1140
+      }
+    ],
+    "obstacleDropChance": 0.35,
+    "neutralHitDropChance": 0.15,
+    "neutralHitGapMs": 750,
+    "bountyBase": 10,
+    "bountyScoreRate": 0.1,
+    "bountyMaximum": 50,
+    "rankQuantities": [
+      40,
+      30,
+      20,
+      10
+    ],
+    "dailySilver": [
+      1000,
+      900,
+      800
+    ],
+    "dailyExp": [
+      186,
+      177,
+      168
+    ],
+    "rules": "Vui vẻ mở hằng ngày 13–14h và 19–20h (VN), cấp 3. Đấu cá nhân: mọi người chơi khác là đối thủ. Phá vật cản, đánh NPC trung lập để tìm thẻ điểm; đi qua thẻ để nhặt. Chỉ hạ người đang có điểm và đứng trên mình mới có điểm thưởng hạ gục. Xếp điểm giảm dần, hòa điểm theo mã nhân vật tăng dần.",
+    "source": "Nguồn: Activity 3/5, RuleDescription 1, map80/81, UpdateSceneScoreInfo 1573 và OneObjScore. Wire dùng đơn vị 1/1000; thứ tự hòa điểm theo BattleTool.sortOnHappyScore. Bạc/EXP ba trận đầu: 1000/186, 900/177, 800/168. Thẻ 400–404 có ảnh 5/10/20/30/40. Chưa có bảng xác suất và điểm thưởng hạ gục của máy chủ gốc.",
+    "local": "Luật thử nghiệm: hiện chọn map80 Nông Trại, tối đa 8 người, đủ 2 người chờ ít nhất 8 giây; không bot. Trận 240 giây theo bảng map, khác header file CF4VN 300 giây. Hồi sinh 5 giây. Vật cản rơi thẻ 5 điểm với xác suất 35%; mỗi NPC có thể rơi theo lần bị đánh cách nhau ít nhất 750ms, xác suất 15%. Điểm thẻ NPC theo ảnh tương ứng 10/20/30/40. Thưởng hạ người hạng cao hơn: 10 + 10% điểm nạn nhân, tối đa 50, không trừ điểm nạn nhân. Thẻ tồn tại 20 giây, bán kính nhặt 48px, tối đa 24 thẻ. Lịch xuất hiện NPC dùng mốc thời gian và hồi sinh trong dữ liệu, giới hạn một NPC mỗi điểm sinh; chưa tái tạo đầy đủ cách chuyển wave gốc. Map81 và bướm trang trí 1233 chưa bật. Ba trận đủ điều kiện đầu ngày: hạng 1/2/3/còn lại nhận 40/30/20/10 Ruby và cùng số Sắt, cộng Bạc/EXP ngày theo bảng nguồn. Điều kiện: ít nhất 60 giây, toàn bộ người chơi đã vào và không bỏ cuộc. Không tăng rank. NPC 2406 trỏ ngoại hình 51 không có thân/pháo trong source hiện có, nên chưa cho xuất hiện để tránh NPC vô hình; vật cản thường dùng luật chung 4 đòn của máy chủ hiện tại."
+  },
+  "fireball": {
+    "queueSeconds": 180,
+    "matchWaitSeconds": 8,
+    "minimumPlayers": 2,
+    "minimumSeconds": 60,
+    "dailyLimit": 3,
+    "respawnMs": 5000,
+    "dropLifetimeMs": 20000,
+    "maxDrops": 24,
+    "pickupRadius": 48,
+    "mapId": 34,
+    "maximumPlayers": 10,
+    "minimumLevel": 8,
+    "durationSeconds": 300,
+    "targetKills": 25,
+    "windows": [
+      {
+        "id": 403,
+        "dayMask": 42,
+        "startMinute": 720
+      },
+      {
+        "id": 404,
+        "dayMask": 42,
+        "startMinute": 1020
+      }
+    ],
+    "hpMultiplier": "3",
+    "weeklyKindCounts": {
+      "1": 1,
+      "2": 1,
+      "3": 3,
+      "4": 1,
+      "5": 1,
+      "6": 1
+    },
+    "dropIntervalMs": 7000,
+    "dropBatch": 2,
+    "lavaDamageRate": "0.15",
+    "lavaTickMs": 1000,
+    "knockBase": 240,
+    "knockMissingHpBonus": 240,
+    "knockSpeed": 960,
+    "blackholeDurationMs": 2000,
+    "blackholeRadius": 288,
+    "blackholeTickMs": 200,
+    "rules": "Bóng lửa mở Thứ Hai/Tư/Sáu, 12–13h và 17–18h (VN), cấp 8. Mỗi tuần có 8 tank được chọn; cần sở hữu vĩnh viễn ít nhất một tank trong danh sách. Chia hai phe; đồng đội được chọn trùng tank. HP tăng 200%; Q dùng bóng lửa chung, gây 5% HP tối đa và đẩy lùi; người bắn càng ít HP thì đẩy càng xa. Nhặt đạo cụ để đổi Q hoặc kỹ năng Space. Dung nham gây sát thương, chậm 50% và khóa kỹ năng khác Q.",
+    "source": "Nguồn: Activity 403/404, RuleDescription 5, TankActParam và Skill/Buff/Effect 1040061–1040181. Q thường CD 8 giây, tầm 528; ba bóng nhanh CD 100ms; bóng mạnh đẩy gấp đôi; bóng tỏa có ba viên. Buff HP +200%, tăng tốc +200% trong 6 giây, phản xạ 2,5 giây. Kỹ năng Space trong bảng: Tốc biến, Tăng tốc, Hố đen, Phản xạ, Móc kéo, Sóng biển. Chưa xác minh công thức ghép tuần/đạo cụ và map130 chưa có dữ liệu runtime.",
+    "local": "ARENA THỬ NGHIỆM: dùng map34 Tiền Đồn Cực Địa và bốn vùng dung nham do bản này đặt; KHÔNG phải map130 gốc. Đủ 2 người chờ ít nhất 8 giây, tối đa 10 người, không bot; 300 giây hoặc 25 hạ gục. Hồi sinh 5 giây. Danh sách tuần được lưu trên máy chủ theo hạn mức loại 1/1/3/1/1/1, lấy trọng số TankActParam; đây là cách chọn riêng. Đẩy cơ sở 240px + tối đa 240px theo tỷ lệ HP thiếu của người bắn, bóng mạnh nhân đôi; tốc độ đẩy 960px/s, bị cản bởi tường. Q gây đúng 5% HP tối đa trước khiên/miễn nhiễm, không chí mạng/hút máu. Dung nham lấy 15% HP tối đa mỗi giây; hiệu ứng khóa/chậm còn 1 giây sau khi ra ngoài. Mỗi 7 giây xuất hiện 2 đạo cụ, 10 loại đồng xác suất, tồn tại 20 giây; không có bảng rơi gốc. Hố đen tồn tại 2 giây kéo trong 288px; Móc kéo trúng mục tiêu đầu; Sóng biển gây 5% HP và đẩy gấp đôi. Phản xạ chỉ tạo tối đa một lượt bắn trả để tránh vòng lặp. Mất đạo cụ khi chết; Q tăng cường dùng một lần, bóng nhanh dùng ba lần; Space dùng một lần và giữ hồi chiêu còn lại/tối thiểu 10 giây. Một số ảnh bóng tăng cường dùng lại ảnh bóng thường khi chưa có file gốc. Ba trận đầu đủ 60 giây, cả đội hình vào trận và không ai bỏ cuộc: 20 Ruby + 20 Sắt mỗi người qua thư; không tăng rank. Vòng dung nham, hố đen và nhãn đạo cụ hiển thị bằng lớp vẽ riêng; chưa tái tạo đầy đủ animation gốc cho những phần này. Góc tỏa ba bóng đang dùng -22,5/0/+22,5 độ (chưa xác minh cách diễn giải tham số nguồn 45); bề rộng va chạm Móc kéo hiện dùng 96px. Animation bóng thường dùng 80ms/khung, chưa đối chiếu tốc độ timeline gốc."
+  }
+}

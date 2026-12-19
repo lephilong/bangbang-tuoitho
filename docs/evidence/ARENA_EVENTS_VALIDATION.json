@@ -1,0 +1,113 @@
+{
+  "build": "bb-arena-20261219n",
+  "checkedAt": "2026-12-19T05:36:02.729555+00:00",
+  "sourceParityComplete": false,
+  "events": [
+    3,
+    5,
+    403,
+    404
+  ],
+  "python": {
+    "run": 217,
+    "skipped": 1,
+    "failures": 0
+  },
+  "javascript": {
+    "passed": 277,
+    "failures": 0
+  },
+  "service": {
+    "happy": {
+      "humans": 8,
+      "individualCamps": true,
+      "uniqueSourceSpawns": true,
+      "nativeNPCs": 7,
+      "patrol": true,
+      "cardsAndBounty": true,
+      "nativeScore1573": true,
+      "respawn5s": true,
+      "checkpoint": true
+    },
+    "fireball": {
+      "humans": 10,
+      "weeklyOwnedRoster": true,
+      "hp3": true,
+      "fireball5Percent": true,
+      "knockback": true,
+      "lava15Percent": true,
+      "qAllowedInLava": true,
+      "all10Props": true,
+      "sixSpace": true,
+      "respawnAndFormBinding": true,
+      "checkpoint": true
+    },
+    "isolatedDatabase": true,
+    "originalDatabaseModified": false,
+    "eighteenMailsClaimed": true,
+    "idempotent": true
+  },
+  "browser": {
+    "staging": true,
+    "availableEvents": 23,
+    "lockedEvents": 0,
+    "panels": [
+      {
+        "event": 3,
+        "mode": "happy",
+        "active": false,
+        "sourceAndPolicyVisible": true
+      },
+      {
+        "event": 5,
+        "mode": "happy",
+        "active": false,
+        "sourceAndPolicyVisible": true
+      },
+      {
+        "event": 403,
+        "mode": "fireball",
+        "active": false,
+        "sourceAndPolicyVisible": true
+      },
+      {
+        "event": 404,
+        "mode": "fireball",
+        "active": false,
+        "sourceAndPolicyVisible": true
+      }
+    ],
+    "pageErrors": []
+  },
+  "renderer": [
+    {
+      "mode": "happy",
+      "supported": true,
+      "mapId": 80,
+      "renderedFrames": 138,
+      "error": null,
+      "objects": 175,
+      "loadMs": 13716,
+      "integrityFailures": 0,
+      "missing": []
+    },
+    {
+      "mode": "fireball",
+      "supported": true,
+      "mapId": 34,
+      "renderedFrames": 150,
+      "error": null,
+      "objects": 91,
+      "loadMs": 8486,
+      "integrityFailures": 0,
+      "missing": []
+    }
+  ],
+  "unverified": [
+    "Original server score/drop/reward formulas and weekly algorithm",
+    "Original Fireball map130",
+    "Full Happy waves, Santa map81, NPC2406 appearance51, butterfly1233 timeline",
+    "Enhanced fireball sprites and exact animation timing",
+    "Some knockback/Space/scatter coefficients and hazard/item presentation"
+  ]
+}

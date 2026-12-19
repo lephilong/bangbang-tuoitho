@@ -309,6 +309,9 @@ def air_drop_tick(arena,now):
 
 
 def drop_item(arena,pos):
+    if arena.state['room'].get('arena_event'):
+        from arena_mode_rules import obstacle_drop
+        return obstacle_drop(arena,pos)
     draw=arena.rng.random()
     if draw>=.3:return []
     template=PICKUPS[min(len(PICKUPS)-1,int(draw/.3*len(PICKUPS)))]

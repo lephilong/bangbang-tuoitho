@@ -230,6 +230,10 @@ class BattleArena:
         self.objects = {}  # Live ObjInfo payloads for reconnect snapshots.
         self.pk = None
         self.bot_brains = {}
+        if state['room'].get('arena_event'):
+            from arena_mode_rules import construct
+            construct(self,classes)
+            return
         camp = state['room'].get('camp', 1)
         spawns = {1: (444,612), 2: (780,804)}
         info = dict(acct_id=state['char_id'], name=state['name'],
@@ -563,7 +567,11 @@ class BattleArena:
         """Authenticated shared-room input; object ownership is resolved upstream."""
         actor=self.actors.get(object_id)
         if actor is None or not human(actor) or not self.input_open(self.clock(),actor):return []
-        packets=actor.handle(message,payload)
+        packets=None
+        if self.state['room'].get('arena_event',{}).get('mode')=='fireball':
+            import fireball_rules
+            packets=fireball_rules.handle(self,actor,message,payload)
+        if packets is None:packets=actor.handle(message,payload)
         if self.geometry.id in (30,40):
             from death_mode import check_round
             packets+=check_round(self,self.clock())
@@ -578,6 +586,11 @@ class BattleArena:
         return packets
 
     def _map_tick(self,now):
+        if self.state['room'].get('arena_event'):
+            from arena_mode_rules import tick as event_tick
+            packets=event_tick(self,now)
+            if not self.pk['finished']:self.queue(now+50,self._map_tick)
+            return packets
         from map_objects import tick
         packets=[(1559,struct.pack('<II',actor,ident))
                  for actor,*ids in self.pk.pop('intro_buffs',[]) for ident in ids]
@@ -663,6 +676,9 @@ class TankActions:
             modifiers = arena.state['room']['firepower']['terms']['modifiers']
             self.stats['iHp'] = str(D(self.stats['iHp']) * D(modifiers['hpMultiplier']))
             self.stats['iFireInterv'] = str(max(1, round(D(self.stats['iFireInterv']) / D(modifiers['fireSpeedMultiplier']))))
+        event=arena.state['room'].get('arena_event')
+        if event and event['mode']=='fireball' and not info.get('npc_template'):
+            self.stats['iHp']=str(D(self.stats['iHp'])*D(event['terms']['hpMultiplier']))
         self.hp = self.max_hp = D(self.stats['iHp'])
         self.info['hp'] = self.info['max_hp'] = int(self.hp)
         self.generation = 0
@@ -837,6 +853,9 @@ class TankActions:
         return max(1,round(int(self.stats['iFireInterv'])/max(D('.01'),(1+self.attr_bonus((10,),now))*weaken_factor(self,(10,),now))))
 
     def projectile_blocked(self, target, now):
+        if self.arena.state['room'].get('arena_event',{}).get('mode')=='fireball':
+            from fireball_rules import blocked_normal_projectile
+            if blocked_normal_projectile(self,target,getattr(self.arena,'current_flight',None),now):return True
         if target.info['tank_id']==10000115 and target.dodge_projectile(now):return True
         if target.has_buff(332206,now):
             flight=getattr(self.arena,'current_flight',None)
@@ -996,6 +1015,7 @@ class TankActions:
         if not mask:return False
         for template,(_,end) in self.active_buffs.owner_items(self.id):
             if end<=now:continue
+            if template==10400313 and slot==0 and self.arena.state['room'].get('arena_event',{}).get('mode')=='fireball':continue
             row = buff_row_readonly(template)
             effect = int(row['nEffectType'])
             if effect==66 or effect==35 and slot!=0:
@@ -1271,6 +1291,10 @@ class TankActions:
                 delay=respawn_delay(self.arena,now)
             if self.arena.state['room'].get('firepower') and not self.info.get('npc_template'):
                 delay = self.arena.state['room']['firepower']['terms']['modifiers']['respawnMs']
+            if self.info.get('happy_npc'):
+                delay=self.info['happy_respawn_ms']
+            elif self.arena.state['room'].get('arena_event') and not self.info.get('npc_template'):
+                delay=self.arena.state['room']['arena_event']['terms']['respawnMs']
             if (not self.arena.pk or not self.arena.pk['finished']) and not self.info.get('base_robot'):
                 self.respawn_at=now+delay
                 self._queue(now+delay,'respawn',self.generation)
@@ -1605,7 +1629,9 @@ class TankActions:
             if self.arena.tank_test and self.info.get('test_spawn'):
                 self.spawn=tuple(self.info['test_spawn'])
             else:
-                if self.id==2 and self.arena.state['room'].get('team_pve'):
+                if self.arena.state['room'].get('arena_event',{}).get('mode')=='happy':
+                    self.spawn=self.arena.geometry.spawn(1,self.info.get('spawn_index',0),respawn=True)
+                elif self.id==2 and self.arena.state['room'].get('team_pve'):
                     from team_pve import guest_spawn
                     self.spawn=guest_spawn(self.arena.geometry,self.camp,self.info.get('spawn_index',0),respawn=True)
                 else:

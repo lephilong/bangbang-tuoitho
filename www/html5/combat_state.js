@@ -23,7 +23,7 @@ const PACKET_TYPES = new Set(['tick', 'sceneEntered', 'sceneSelf', 'sceneOthers'
   'tankAttr', 'sceneStats', 'killInfo', 'skillCooldown', 'skillChanged', 'buffTime',
   'skillStopped', 'campScore', 'battleEnd', 'bulletOrbit', 'objectThrow', 'skillDest',
   'battleExp', 'battleLevel', 'autoBulletRequest', 'hpChange', 'portalStates', 'systemError','occupyState','occupyAddScore',
-  'roundScore','roundStart','roundResult','roundAlive']);
+  'roundScore','roundStart','roundResult','roundAlive','arenaEvent','happyScores']);
 
 function requireTime(now) {
   if (!Number.isFinite(now)) throw new TypeError('A finite monotonic time is required');
@@ -50,7 +50,7 @@ export function createCombatState(scene, accountId, now) {
     characters: (scene.characters ?? []).map(normalizeCharacter),
     actors: {}, objects: {}, actorOrder: [], objectOrder: [],
     objectsReady: false, accountObjects: {}, projectiles: {}, effects: [],
-    portals: {}, flags:{}, mapNotice: null, deathRound:null,
+    arenaEvent:null,happyScores:{},portals: {}, flags:{}, mapNotice: null, deathRound:null,
     effectSequence: 0, skills: {}, respawns: {}, stats: {}, scores: {camp1: null, camp2: null},
     result: null, finishedAt: null, startedAt: scene.startedAt ?? null,
     selfSpeed: null, selfFireRate: null, fireReadyAt: null, selfSnapshotReceived: false,
@@ -719,10 +719,12 @@ export function applyCombatPacket(state, packet, now) {
   state.eventCounts[packet.type] = (state.eventCounts[packet.type] ?? 0) + 1;
   if (state.result && ['sceneUpdate', 'sceneStop', 'sceneSelf', 'sceneOthers', 'sceneAdd',
     'sceneObjectAdd', 'bulletOrbit', 'objectThrow', 'portalStates', 'occupyState', 'occupyAddScore',
-    'campScore', 'systemError','roundScore','roundStart','roundResult','roundAlive'].includes(packet.type)) {
+    'campScore', 'systemError','roundScore','roundStart','roundResult','roundAlive','arenaEvent','happyScores'].includes(packet.type)) {
     state.diagnostics.discardedAfterFinish += 1; return true;
   }
   switch (packet.type) {
+    case 'arenaEvent':state.arenaEvent=packetData(packet);break;
+    case 'happyScores':state.happyScores=Object.fromEntries(packet.scores.filter(r=>state.characters.some(c=>c.accountId===r.accountId)).map(r=>[r.accountId,r.score]));break;
     case 'tick': {
       const value = String(packet.serverTimeMs);
       if (/^\d+$/.test(value)) state.clock = {serverTimeMs: value, receivedAt: now};

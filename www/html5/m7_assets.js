@@ -324,7 +324,7 @@ export class M7Assets extends M6Assets {
     const [catalog, extensions] = await Promise.all([this.loadRoboCatalog(), this.loadRoboExtensions(),this.loadHudPack()]);
     if(generation!==this.sceneGeneration)throw new DOMException('Scene closed','AbortError');
     const maps = {...catalog.maps,...prepared.catalog.pkPresentation?.maps,...prepared.catalog.modePresentation?.maps,
-      ...prepared.catalog.pvePresentation?.maps,...prepared.catalog.worldBossPresentation?.maps};
+      ...prepared.catalog.pvePresentation?.maps,...prepared.catalog.worldBossPresentation?.maps,...prepared.catalog.arenaPresentation?.maps};
     const map = maps[String(scene.mapId)];
     if (!map?.minimap) throw new Error('Thiếu minimap gốc của bản đồ PK.');
     const roster = new Set((scene.characters || []).map(character => character.tankId));

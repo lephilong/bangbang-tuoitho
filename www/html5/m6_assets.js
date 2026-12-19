@@ -1,3 +1,4 @@
+import {loadArenaAssets} from './m840_arena_assets.js';
 import {loadM821Skins,mergeM821Battle} from './m821_skin_completion.js';
 import {BattleAssets} from './battle_assets.js';
 import {loadNativeGuildCatalog, mergeNativeGuildCatalog, guildSceneManifests} from './m88_guild_assets.js';
@@ -570,6 +571,10 @@ export class M6Assets extends BattleAssets {
     const generation=this.sceneGeneration;
     const catalog = await this.loadCatalog();
     if(generation!==this.sceneGeneration)throw new DOMException('Scene closed','AbortError');
+    if(Number(scene.mapId)===80||scene.arenaMode==='fireball'){
+      await loadArenaAssets(catalog,hydrateM6Catalog);
+      if(scene.arenaMode==='fireball')await this.loadLogicalResources(Object.values(catalog.arenaPresentation.fireballSprites).map(r=>r.asset.logical));
+    }
     const selected = sceneDependencies(catalog, scene, accountId);
     if (!selected.supported) return {...selected, catalog};
     const maps=[selected.map.background,selected.map.sky].filter(Boolean);

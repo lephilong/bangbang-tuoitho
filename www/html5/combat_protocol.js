@@ -2,6 +2,7 @@
  * Codec only: no local damage, movement, bot, cooldown, or match simulation.
  * Encoders return complete Sixcube frames. Source layouts: protocol_m4_combat.json.
  */
+import {readArenaPresentation} from './m840_arena_protocol.js';
 import { Reader, Writer } from './protocol.js';
 import { encodeFrame } from './sixcube.js';
 
@@ -80,7 +81,7 @@ function readKillInfo(r) {
 }
 
 const HANDLED = new Set([1553, 1556, 1558, 1559, 1560, 1561, 1562, 1565, 1566,
-  1572, 1578, 1579, 1581, 1583, 1585, 1589, 1590, 1595, 1603, 1605, 1708, 1710,1731,1732,1733,1734,1735,1736]);
+  1572, 1578, 1579, 1581, 1583, 1585, 1589, 1590, 1595, 1603, 1605, 1708, 1710,1731,1732,1733,1734,1735,1736,1573,60010]);
 
 /** Return null for schemas owned by M2/M3 or not yet verified from source.
  * Message order and trailing bytes are preserved for the session reducer/guard.
@@ -93,6 +94,8 @@ export function decodeCombatPacket(msgId, payload) {
   const byteLength = r.bytes.length;
   let result;
   switch (msgId) {
+    case 60010: result={type:'arenaEvent',...readArenaPresentation(r.rest())};break;
+    case 1573: result={type:'happyScores',scores:r.vector(8,p=>({accountId:p.u32(),score:p.i32()}))};if(result.scores.length>8||result.scores.some(r=>r.score<0)||new Set(result.scores.map(r=>r.accountId)).size!==result.scores.length)throw new RangeError('Invalid Happy scores');break;
     case 1553:
       result = { type: 'tankRelive', accountId: r.u32(), remainingMs: r.i32() };
       break;

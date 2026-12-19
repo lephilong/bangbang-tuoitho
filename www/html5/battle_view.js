@@ -3,6 +3,7 @@ import {BattleChat} from './m820_battle_chat.js';
 import {SpriteSurface, rendererPreference, saveRendererPreference} from './sprite_surface.js';
 import {createBattleGeometry} from './battle_geometry.js';
 import {BattleInput} from './battle_input.js';
+import {drawArenaWorld,drawArenaHud,drawArenaProjectile,arenaRemaining} from './m840_arena_battle.js';
 import {visualPosition, visualProjectilePosition, projectileDestination,
   takeCombatEffects, nativeControlFlags, cooldownView, serverTimeAt} from './combat_state.js';
 import {BattleEffects, bulletExhibit, resourceSequence, timelineSample, angle,
@@ -416,7 +417,7 @@ export class BattleView {
       }
       for (const key of this.buffFirstSeen.keys()) if (!liveBuffKeys.has(key)) this.buffFirstSeen.delete(key);
       this.surface.clear(); this.context.clearRect(0, 0, this.width, this.height);
-      this.drawMap();
+      this.drawMap();drawArenaWorld(this,state,now);
       this.effects.draw('map-base', now, this.drawSequence);
       drawNativeFlags(this,state,now);
       this.effects.draw('below-actors', now, this.drawSequence);
@@ -491,7 +492,7 @@ export class BattleView {
       this.syncEngineSounds(actors, state, now);
       this.drawOverlays(actors, state, now);
       this.pveBossHud.draw(this, state);
-      drawWorldBossHud(this,state,now);
+      drawWorldBossHud(this,state,now);drawArenaHud(this,state);
       if (this.roboActive) this.store.beginRoboHudFrame();
       try {
         if (this.roboActive) this.roboHud.updateAnnouncement(this.effects.announcer.active,
@@ -1059,6 +1060,7 @@ export class BattleView {
 
   drawProjectiles(state, now, layer) {
     for (const bullet of Object.values(state.projectiles)) {
+      if(drawArenaProjectile(this,state,bullet,now,layer))continue;
       const exhibit = bulletExhibit(this.prepared.catalog, bullet, state);
       if (!exhibit || exhibitLifecycle(exhibit).layer !== layer) continue;
       const sequence = resourceSequence(this.store, exhibit.resources?.szBulletImage, {kind: 'bullet', exhibit});
@@ -1234,13 +1236,13 @@ export class BattleView {
     if (this.roboActive) {
       const input = this.input.snapshot(), clock = serverTimeAt(state, now);
       const room=this.client.state.play.room,practice=Number(state.mapId)===7&&isPracticeRoom(room);
-      const remaining = clock && state.startedAt != null ? Math.max(0,
+      const remaining = state.arenaEvent?arenaRemaining(state,now):clock && state.startedAt != null ? Math.max(0,
         ([30,40].includes(Number(state.mapId))?150:Number(this.prepared.map.raw.iTime)) - (Number(clock) / 1000 - state.startedAt)) : null;
       this.battleChat.sync(this.client.state,state,this.client.generation);
       this.roboHud.update({renderFps:this.fpsMeter.value,chatMessages:this.battleChat.messages,chatConnected:!!this.battleChat.key,state, catalog: this.prepared.catalog, hudCatalog: this.prepared.roboHudCatalog,
         now, roomId:this.client.state.play.room?.roomId??this.client.state.flow?.roomId, selectedSlot:input.selectedSlot, keyBindings:this.input.inputOptions?.mapping, connected: this.client.state.phase === 'ready', spectator: this.spectator.snapshot(),
         killFeed: this.effects.feed, pingMs: this.client.state.latencyMs,
-        practiceMode: practice, remainingSeconds: practice?null:['result','draw'].includes(state.deathRound?.phase)?0:remaining, serverTimeMs:clock, targetScore: practice?null:Number(this.prepared.map.raw.iWinParam),
+        practiceMode: practice, remainingSeconds: practice?null:['result','draw'].includes(state.deathRound?.phase)?0:remaining, serverTimeMs:clock, targetScore: practice||state.arenaEvent?.mode==='happy'?null:Number(this.prepared.map.raw.iWinParam),
         mapTitle: pkMapName(state.mapId,room), objectiveText: pkObjectiveText(state.mapId,room),
         message: this.messageAt != null && now - this.messageAt < 2500 ? $('battle-input-message').textContent
           : state.mapNotice && now - state.mapNotice.receivedAt < 8000 ? state.mapNotice.text : '',

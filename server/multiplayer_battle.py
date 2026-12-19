@@ -431,6 +431,11 @@ class BattleService:
         scene_id=self._fresh_scene_id()
         battle=dict(scene_id=scene_id,room_id=room_id,map_id=room['map_id'],loaded=0,
                     entered=False,shared=True,match_uuid=match_uuid,match_started_at=now_ms//1000)
+        import arena_events
+        event=arena_events.validate_start(self._db,room,states,now_ms//1000)
+        if event:
+            if bots:raise ValueError('Sự kiện không nhận bot trong vị trí người chơi.')
+            battle['arena_event']=event
         import firepower_events
         fire = firepower_events.validate_start(self._db,room,states,now_ms//1000)
         if fire:
@@ -742,6 +747,9 @@ class BattleService:
                             state['battle'].update(completed_recorded=True,team_award=awards.get(ident,{}))
                     else:
                         settled,merged=ranked_matches.settle_shared(db,match.states,match.arena)
+                    if match.state['room'].get('arena_event'):
+                        import arena_events
+                        arena_events.record(db,match.states,match.arena)
                     competition_id=match.state['room'].get('competition_id')
                     if competition_id:
                         import team_competitions

@@ -647,6 +647,7 @@ export class RoboHud {
     text(this.pveClock,timeText(remainingSeconds));
     this.pveClock.setAttribute('aria-label',`Thời gian còn lại: ${timeText(remainingSeconds)}`);
     text(this.title, options.mapTitle || catalog?.maps?.[String(state.mapId)]?.name || '');
+    this.scoreA.style.visibility=state.arenaEvent?.mode==='happy'?'hidden':'';this.scoreB.style.visibility=this.scoreA.style.visibility;
     this.scoreA.classList.toggle('m7-score-allied', self.camp === 1);
     this.scoreB.classList.toggle('m7-score-allied', self.camp === 2);
     const scoreValue = value => finite(value) ? finite(targetScore) ? Math.min(value, targetScore) : value : '—';

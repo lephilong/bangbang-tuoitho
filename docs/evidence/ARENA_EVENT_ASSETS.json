@@ -1,0 +1,56 @@
+[
+  {
+    "logical": "zh_CN/map/stage80.jpg",
+    "sha256": "3335de726a58073dae579ff98b87deb8ce144bf422b20a778d8537a3ad8765c2",
+    "bytes": 252255,
+    "sourceUrl": "https://cf4vn.bar/rez/zh_CN/map/f01a858c69f6e70c551365f0a278ec56.jpg"
+  },
+  {
+    "logical": "zh_CN/map/stage80_small.jpg",
+    "sha256": "6e66410d0c6afa381a41aeae3807e32e397aadb74b6b3a6ccdc3bc6edef364cb",
+    "bytes": 8671,
+    "sourceUrl": "https://cf4vn.bar/rez/zh_CN/map/5e86965d937f4cb7ed746adbf1ac8f56.jpg"
+  },
+  {
+    "logical": "zh_CN/map/data80.map",
+    "sha256": "7eecff52c2e15a313e0fdb7f359bb0e5261b6c6cd9fa13c6eaea0fc9586ab60a",
+    "bytes": 39034,
+    "sourceUrl": "https://cf4vn.bar/rez/zh_CN/map/4f8ca8541147b8e5bf649dee6f5e7f27.map"
+  },
+  {
+    "logical": "zh_CN/icon/scene/5.png",
+    "sha256": "c67c628d9c781f393537a187df5199d8220a851865c634bee081aedb4f2a9e44",
+    "bytes": 2674,
+    "sourceUrl": "https://raw.githubusercontent.com/VuongGiaKayn98/BangBang_Offline/main/www/rez/zh_CN/icon/scene/2808f3ffd1d4b58fcadb86901923c1a0.png"
+  },
+  {
+    "logical": "zh_CN/icon/scene/10.png",
+    "sha256": "3158723a2efd49e9fcd0319024cf80e1cbd9e17835415c5ae773f90b69a38e01",
+    "bytes": 3006,
+    "sourceUrl": "https://raw.githubusercontent.com/VuongGiaKayn98/BangBang_Offline/main/www/rez/zh_CN/icon/scene/ff480bf4107b5df201a830b253d82321.png"
+  },
+  {
+    "logical": "zh_CN/icon/scene/20.png",
+    "sha256": "37875d52e27a485fdd13ec9dbdd04ad11eb03f67111aa6341d292d3009b79785",
+    "bytes": 3136,
+    "sourceUrl": "https://raw.githubusercontent.com/VuongGiaKayn98/BangBang_Offline/main/www/rez/zh_CN/icon/scene/e4fce6c25b3742532e9d86bf7d4ca467.png"
+  },
+  {
+    "logical": "zh_CN/icon/scene/30.png",
+    "sha256": "3f0ce5b951ea29554e5cb300f043681f872f99d64979716633c7c84c6a5b7f98",
+    "bytes": 3371,
+    "sourceUrl": "https://raw.githubusercontent.com/VuongGiaKayn98/BangBang_Offline/main/www/rez/zh_CN/icon/scene/cca47f7d894dc5a12e1b86f5c8ac4d0d.png"
+  },
+  {
+    "logical": "zh_CN/icon/scene/40.png",
+    "sha256": "75695ce54f5081ca031a570e73a13ec157e01aee904fdb977ff87e8fb3e92f05",
+    "bytes": 3488,
+    "sourceUrl": "https://raw.githubusercontent.com/VuongGiaKayn98/BangBang_Offline/main/www/rez/zh_CN/icon/scene/1a4253ed46a4e348c66a743ab0196d72.png"
+  },
+  {
+    "logical": "zh_CN/tank/bullet/putonghuoqiu.png",
+    "sha256": "1804bd5f22b1149c8227c89501a54431cb99572f3be0794623d127371156bb41",
+    "bytes": 94988,
+    "sourceUrl": "https://raw.githubusercontent.com/VuongGiaKayn98/BangBang_Offline/main/www/rez/zh_CN/tank/bullet/bf9a9d779cc1060cd702d0d302f99ff8.png"
+  }
+]

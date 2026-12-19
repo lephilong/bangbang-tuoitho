@@ -186,6 +186,9 @@ def restore_arena(state, text, clock=None):
     arena.bot_brains=rebase(data.get('bot_brains',{}))
     arena.bot_attacks=data.get('bot_attacks',bool(arena.bot_brains))
     for ident,fields in data['actors'].items():
+        if ident not in arena.actors and fields['info'].get('happy_npc'):
+            from arena_mode_rules import HappyNpc
+            arena.actors[ident]=HappyNpc(arena,ident,dict(fields['info']),fields['camp'],fields['spawn'])
         if ident not in arena.actors and fields['info'].get('world_boss_npc'):
             from world_boss_mode import WorldBossNpc
             arena.actors[ident]=WorldBossNpc(arena,ident,dict(fields['info']),fields['camp'],fields['spawn'])
@@ -296,6 +299,12 @@ def resume_packets(arena, viewer=None):
     now = arena.clock()
     player=viewer or arena.player
     packets = []
+    if arena.state['room'].get('arena_event'):
+        from arena_mode_rules import state_packet
+        packets.append(state_packet(arena))
+        if arena.state['room']['arena_event']['mode']=='fireball':
+            import fireball_rules
+            packets+=fireball_rules.entry(arena,player)
     if arena.pk and arena.pk['finished']:
         if arena.geometry.id==40002:
             return [(1707,struct.pack('<IIIII',0,arena.scene_id,arena.player.info['acct_id'],1,0))]
@@ -306,7 +315,7 @@ def resume_packets(arena, viewer=None):
         if arena.geometry.id in PVE_MAPS:
             from pve_progress import reward_packet
             return [reward_packet(arena.pk['winner']==1,arena.state),settlement(arena)]
-        return [settlement(arena)]
+        return packets+[settlement(arena)]
     if arena.pk:
         from map_objects import item_packet
         packets.extend(item_packet(arena,item) for item in arena.pk.get('drops',{}).values())

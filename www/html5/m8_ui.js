@@ -246,6 +246,9 @@ export class M8UI {
             if(route==='worldboss')return this.navigate('worldboss');
             this.eventsTab=route;return this.navigate('events',true);
           }});
+        }else if(['happy','fireball'].includes(this.eventsTab)){
+            const {M840ArenaEvents}=await import('./m840_arena_events.js');if(this.screenToken!==token)return;
+            this.controller=new M840ArenaEvents({host:this.content,client:this.client,assets:this.assets,mode:this.eventsTab,onClose:()=>this.navigate('lobby'),onStageSize:size=>{this.dialogStage=size;this.resize();},onMailbox:()=>this.navigate('mailbox')});
         }else if(this.eventsTab==='firepower'){
             const {M839Firepower}=await import('./m839_firepower.js');if(this.screenToken!==token)return;
             this.controller=new M839Firepower({host:this.content,client:this.client,assets:this.assets,mode:'firepower',onClose:()=>this.navigate('lobby'),onStageSize:size=>{this.dialogStage=size;this.resize();},onMailbox:()=>this.navigate('mailbox')});

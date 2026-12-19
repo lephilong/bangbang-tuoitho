@@ -51,7 +51,7 @@ export function renderNetzonePvpResult(view){
    if(player.accountId===model.selfAccountId)row.classList.add('is-self');
    row.setAttribute('aria-label',`${player.name} · ${enemy?'Đội địch':'Đội bạn'} · ${player.kills}/${player.deaths}/${player.assists}${player.escaped?' · Đã rời trận':''}`);
    const name=q('lblPlayerName',row);name.textContent=player.name;name.title=`${player.name} · ${player.tankName}${player.escaped?' · Đã rời trận':''}`;props(name,{width:96,height:21});
-   q('lblBattleData',row).textContent=`${player.kills}/${player.deaths}/${player.assists}`;
+   q('lblBattleData',row).textContent=model.happy?`${player.eventPoints} điểm · #${player.eventRank??'—'}`:`${player.kills}/${player.deaths}/${player.assists}`;
    q('lblBattleData',row).classList.add('m828-result-kda');
    hide('cvsLevel',row);hide('btnAddFriend',row);hide('btnReport',row);
    const avatar=q('avatar',row);props(avatar,{width:200,height:200});avatar.replaceChildren(view.portrait(player.tank,0,0,200));
@@ -80,7 +80,7 @@ export function renderNetzonePvpResult(view){
  for(const [id,testId,label] of [['btnBack','postmatch-return-room','Về phòng'],['btnExit','postmatch-exit','Thoát về sảnh']]){
   const button=q(id);button.dataset.testid=testId;button.title=label;button.setAttribute('aria-label',label);button.onclick=()=>view.returnToLobby(id==='btnBack');
  }
- const time=number(model.result.battleTime),summary=element('div',`${model.outcomeText} · ${Math.floor(time/60)}:${String(Math.floor(time%60)).padStart(2,'0')}`,'m828-result-summary');
+ const time=number(model.result.battleTime),summary=element('div',`${model.outcomeText} · ${Math.floor(time/60)}:${String(Math.floor(time%60)).padStart(2,'0')}${model.happy?` · ${model.self?.eventPoints??0} điểm · Hạng ${model.self?.eventRank??'—'} · Quà đủ điều kiện gửi qua Hòm thư`:''}`,'m828-result-summary');
  summary.setAttribute('role','status');view.stage.append(at(summary,510,548,450,14));
  const background=view.ui?.nativeLobby?.root.querySelector('img')?.getAttribute('src')||Object.entries(view.ui?.m824Catalog?.bitmaps||{}).find(([key])=>key.includes('main_sea'))?.[1]?.url||view.ui?.assets?.get?.('lobby.background')?.url;
  if(background)view.root.style.setProperty('--pvp-result-background',`url("${background}")`);

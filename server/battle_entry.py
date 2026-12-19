@@ -130,6 +130,9 @@ def entry_packets(state: dict, arena=None, viewer=None) -> list[tuple[int, bytes
     """Build the complete snapshot before sending the transition notification."""
     room = state["room"]
     player=viewer or (arena.player if arena is not None else None)
+    if room.get('arena_event'):
+        from arena_mode_rules import entry_packets as event_entry
+        return event_entry(state,arena,player)
     if room['map_id'] in PVE_MAPS or room['map_id']==40002:
         if arena is None:raise ValueError('PvE entry requires its authoritative arena')
         from pk_rules import static_packets,score_packets

@@ -376,7 +376,7 @@ export class BattleInput {
     // control/seal locks; unknown buffs, suppression and vanished states cannot.
     const controlSelf = {...self, readyCast: policy.ignoreReady ? null : self.readyCast,
       buffs: Object.fromEntries(Object.entries(self.buffs ?? {}).filter(([, buff]) =>
-        !(policy.ignoreCC && [30, 62].includes(Number(geometry.buffCatalog?.[String(buff.templateId)]?.nEffectType))))) };
+        !(slot===0&&state.arenaEvent?.mode==='fireball'&&buff.templateId===10400313)&&!(policy.ignoreCC && [30, 62].includes(Number(geometry.buffCatalog?.[String(buff.templateId)]?.nEffectType))))) };
     const flags = nativeControlFlags(controlSelf, geometry.buffCatalog ?? {}, now, geometry.skillCatalog ?? {});
     if (flags.unknownTemplates.length || flags.disappeared
         || !policy.ignoreGuildControl && (flags.attackBlocked || flags.blockedSlots.includes(slot))) {

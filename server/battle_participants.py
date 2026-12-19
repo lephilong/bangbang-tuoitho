@@ -38,6 +38,8 @@ def friendly(actor, packet):
 
 def for_viewer(packets, actor):
     result = []
+    arena=getattr(actor,'arena',None)
+    fireball=bool(arena and arena.state['room'].get('arena_event',{}).get('mode')=='fireball')
     for packet in packets:
         viewers = getattr(packet, 'viewers', None)
         if (viewers is not None and actor.id not in viewers) or actor.id in getattr(packet, 'exclude', ()):
@@ -53,5 +55,17 @@ def for_viewer(packets, actor):
             continue
         if mid == 1550 and struct.unpack_from('<I', body)[0] != actor.id:
             continue
+        if fireball and mid==1572 and len(body)>=26:
+            owner=struct.unpack_from('<I',body,22)[0]
+            if owner==actor.id:
+                import fireball_rules
+                if body[4]==0:mid,body=fireball_rules._q_props(actor)
+                elif body[4]==2 and fireball_rules._loadout(arena,actor)['space']:
+                    mid,body=fireball_rules._space_props(actor)
         result.append((mid, body))
+        if fireball and mid==1550:
+            # Every kit can send another native snapshot on respawn/form
+            # changes. Reapply server event bindings after that snapshot.
+            import fireball_rules
+            result.extend((fireball_rules._q_props(actor),fireball_rules._space_props(actor)))
     return result

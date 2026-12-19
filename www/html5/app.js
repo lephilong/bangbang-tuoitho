@@ -225,7 +225,8 @@ const client = new M8Connection(state => {
   renderTimer = setTimeout(() => { renderTimer = null; render(queuedState); }, 80);
 }, async(scene, accountId, progress) => {
   const view=ensureBattleView();
-  const prepared=await battleAssets.prepareScene(scene, accountId, progress);
+  const arenaMode=client.state.play.room?.name==='Bóng lửa · Arena thử nghiệm'?'fireball':null;
+  const prepared=await battleAssets.prepareScene({...scene,arenaMode}, accountId, progress);
   return view.prepareSceneGraphics(prepared,scene,progress);
 });
 render(client.snapshot());

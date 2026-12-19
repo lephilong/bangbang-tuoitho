@@ -253,7 +253,7 @@ class RoomHub:
         if casual:
             _need(not room.get('matching'), 'random_matching', 'Hãy hủy ghép ngẫu nhiên trước khi đổi đội hình.')
             _need(not room['ranked'], 'ranked_locked', 'Đội hình đấu rank do server ghép.')
-            _need(not (room['config'].get('guild_war_id') or room['config'].get('competition_id') or room['config'].get('firepower')), 'guild_war_locked', 'Đội hình Chiến Guild đã khóa.')
+            _need(not (room['config'].get('guild_war_id') or room['config'].get('competition_id') or room['config'].get('firepower') or room['config'].get('arena_event')), 'guild_war_locked', 'Đội hình Chiến Guild đã khóa.')
 
     def _owner(self, profile, room):
         _need(profile == room['owner_id'], 'owner_required', 'Chỉ chủ phòng được thực hiện thao tác này.')
@@ -514,6 +514,40 @@ class RoomHub:
             owner = self._peer(room['owner_id'])
             return self.begin_selection(owner['profile_id'], owner['generation'])
 
+    def create_arena_event(self, participants, config):
+        """Acquire a bounded native roster, alternating transport camps.
+
+        Happy's combat camps are individual object identities inside its arena.
+        Public room JSON cannot author this configuration or append a player.
+        """
+        with self._guard:
+            mode = config.get('arena_event', {}).get('mode')
+            maximum = 8 if mode == 'happy' else 10
+            _need(mode in ('happy', 'fireball') and 2 <= len(participants) <= maximum
+                  and len({p for p,g in participants}) == len(participants),
+                  'invalid_roster', 'Đội hình sự kiện không hợp lệ.')
+            peers = [self._peer(profile,generation) for profile,generation in participants]
+            _need(all(self._available(peer) for peer in peers), 'player_busy', 'Một người chơi không còn ở sảnh.')
+            room = self._new_room(config)
+            room['owner_id'] = participants[0][0]
+            for index,peer in enumerate(peers):
+                slot = index//2 + (index%2)*5
+                room['seats'][slot] = self._human(peer,slot,True)
+                room['seats'][slot]['public']['tank_id'] = config['arena_event']['initialTanks'][str(peer['profile_id'])]
+            self._rooms[room['room_id']] = room
+            for peer in peers:
+                self._membership[peer['profile_id']] = room['room_id']
+            self._changed(room,'arena_event_registered',room['owner_id'])
+            self._presence()
+            return self._public_room(room)
+
+    def activate_arena_event(self, room_id):
+        with self._guard:
+            room = self._rooms.get(room_id)
+            _need(room is not None and room['config'].get('arena_event'), 'room_missing', 'Phiên sự kiện đã hủy.')
+            owner = self._peer(room['owner_id'])
+            return self.begin_selection(owner['profile_id'],owner['generation'])
+
     def chat_context(self, profile_id):
         """Read membership without copying ten players' private combat builds."""
         with self._guard:
@@ -630,7 +664,7 @@ class RoomHub:
             self._leave_waiting(profile_id, room)
 
     def _leave_waiting(self, profile_id, room, reason='left'):
-        if room['ranked'] or (room['config'].get('guild_war_id') or room['config'].get('competition_id') or room['config'].get('firepower')) or room['config'].get('random_match'):
+        if room['ranked'] or (room['config'].get('guild_war_id') or room['config'].get('competition_id') or room['config'].get('firepower') or room['config'].get('arena_event')) or room['config'].get('random_match'):
             self.close_room(room['room_id'], reason='rank_waiting_cancelled')
         else:
             self._leave(profile_id, room, reason)
@@ -649,7 +683,7 @@ class RoomHub:
             if room is None:
                 return None
             room_id = room['room_id']
-            if (room['ranked'] or (room['config'].get('guild_war_id') or room['config'].get('competition_id') or room['config'].get('firepower')) or room['config'].get('random_match')) and room['phase'] in ('waiting', 'selecting'):
+            if (room['ranked'] or (room['config'].get('guild_war_id') or room['config'].get('competition_id') or room['config'].get('firepower') or room['config'].get('arena_event')) or room['config'].get('random_match')) and room['phase'] in ('waiting', 'selecting'):
                 self.close_room(room_id, reason='rank_' + room['phase'] + '_cancelled')
                 return None
             if room['phase'] == 'selecting':
@@ -987,6 +1021,10 @@ class RoomHub:
                 _need(all(s['account_id'] == profile_id or s['camp'] != seat['camp']
                           or s['public'].get('tank_id') != tank for s in self._human_seats(room)),
                       'duplicate_tank', 'Đồng đội Hỏa lực không được chọn trùng tank.')
+            event = room['config'].get('arena_event')
+            if event and event['mode']=='fireball' and public is not None:
+                _need(public.get('tank_id') in event['weeklyTanks'], 'event_tank_required',
+                      'Bóng lửa chỉ dùng một trong 8 tank tuần đã công bố.')
             if public is not None:
                 peer['public'] = _merge_public(profile_id, peer['public'], public)
             if private is not None:
@@ -1083,7 +1121,7 @@ class RoomHub:
         with self._guard:
             self._peer(profile_id,generation)
             room=self._room_for(profile_id)
-            _need(not room['ranked'] and not (room['config'].get('guild_war_id') or room['config'].get('competition_id') or room['config'].get('firepower')),'result_room_closed','Phòng này kết thúc sau trận.')
+            _need(not room['ranked'] and not (room['config'].get('guild_war_id') or room['config'].get('competition_id') or room['config'].get('firepower') or room['config'].get('arena_event')),'result_room_closed','Phòng này kết thúc sau trận.')
             if room['phase']=='battle':self.end_battle(room['room_id'])
             self._waiting(room)
             seat=next(s for s in self._human_seats(room) if s['account_id']==profile_id)
@@ -1160,7 +1198,7 @@ class RoomHub:
     def list_rooms(self):
         with self._guard:
             return [self._public_room(room) for _, room in sorted(self._rooms.items())
-                    if room['phase'] == 'waiting' and not room['ranked'] and not (room['config'].get('guild_war_id') or room['config'].get('competition_id') or room['config'].get('firepower')) and not room['config'].get('random_match')]
+                    if room['phase'] == 'waiting' and not room['ranked'] and not (room['config'].get('guild_war_id') or room['config'].get('competition_id') or room['config'].get('firepower') or room['config'].get('arena_event')) and not room['config'].get('random_match')]
 
     def _sweep(self):
         now = self._clock()
