@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "dayMask": 84,
+  "windows": [
+    {
+      "id": 401,
+      "startMinute": 1020
+    },
+    {
+      "id": 402,
+      "startMinute": 720
+    }
+  ],
+  "mapId": 19,
+  "minimumSeconds": 60,
+  "dailyLimit": 3,
+  "queueSeconds": 180,
+  "modifiers": {
+    "hpMultiplier": "1.5",
+    "fireSpeedMultiplier": "1.5",
+    "cooldownMultiplier": "0.2",
+    "controlMultiplier": "0.5",
+    "respawnMs": 1000
+  },
+  "rewards": [
+    {
+      "kind": "item",
+      "id": 3000052,
+      "quantity": 20
+    },
+    {
+      "kind": "item",
+      "id": 3000001,
+      "quantity": 20
+    }
+  ],
+  "rules": "Hỏa lực: Thứ Ba/Năm/Bảy, 12–13h và 17–18h (giờ Việt Nam). Cần cấp 8 và ít nhất 5 tank vĩnh viễn. Ghép đủ 10 người thật, hai phe 5 người; đồng đội không trùng tank. Máu ×1,5; tốc bắn ×1,5; hồi chiêu kỹ năng còn 20% (kể cả Guild); thời gian khống chế còn 50%. Không tăng điểm rank.",
+  "source": "Activity 401/402, RuleDescription 2; buff 10400234/35/36/37: giảm hồi chiêu 80%, tăng HP 50%, tốc bắn 50%, giảm khống chế 50%. Mô tả Skill 1040024 cũ ghi giảm 50%/tăng HP 100% khác với buff; bản này theo trường hiệu lực của buff. Không coi đây là xác minh cấu hình Netzone hiện tại.",
+  "local": "Cấu hình riêng: Robo–Star Wars (map 19), 240 giây hoặc 25 hạ gục; hồi sinh 1 giây; tìm trận hết hạn sau 180 giây và hủy khi mất kết nối/đổi phòng; không ghép bot. Mỗi người tối đa 3 trận/ngày (gộp hai phiên), mỗi trận 20 Ruby + 20 Sắt qua thư. Cần đủ 60 giây và cả 10 người đã vào trận, không ai bỏ cuộc. Khi hết giờ sự kiện trước lúc bắt đầu, hủy ghép và không cấp quà. Hệ số hồi chiêu nhân sau các điều chỉnh trang bị hiện có; giảm khống chế áp dụng thời gian buff, không tự đổi quãng đường hất/đẩy. Giao thức phòng PvP tương thích hiện tại vẫn dùng loại 2, có cờ luật Hỏa lực riêng do máy chủ cấp."
+}

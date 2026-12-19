@@ -37,3 +37,15 @@ test('team ladder and weekend cup open only their server-backed competition pane
   assert.equal(activityRoute(row,{phase:'scene',level:36,hour:20}),null);
  }
 });
+
+import {battleMapName,battleObjectiveText,isFirepowerRoom} from '../www/html5/m810_modes.js';
+
+test('acknowledged firepower room has a distinct battle label and ordinary rooms retain theirs',()=>{
+ const room={roomType:2,name:'Hỏa lực · 5v5'};
+ assert.equal(isFirepowerRoom(room),true);
+ assert.match(battleMapName(19,room),/Hỏa lực/);
+ assert.match(battleObjectiveText(19,room),/20%/);
+ assert.equal(isFirepowerRoom({...room,roomType:9}),false);
+ assert.doesNotMatch(battleMapName(19),/Hỏa lực/);
+ assert.doesNotMatch(battleObjectiveText(19),/20%/);
+});

@@ -22,7 +22,7 @@ const NAMES={1:'Đấu đội',2:'Siêu giải đấu',3:'Giải đấu vui vẻ
 const DESCRIPTIONS={1:'Cùng đồng đội tham gia giải đấu theo lịch sự kiện.',2:'Giải đấu theo lịch mở của máy chủ.',3:'Tham gia các trận đấu sự kiện để nhận vật phẩm.',4:'Trận đấu sự kiện với phần thưởng vật liệu và ngọc.',5:'Đối đầu Kẻ Hủy Diệt theo lịch sự kiện.',14:'Tham gia xếp hạng từ 09:00 đến 22:00 hằng ngày.',28:'Chế độ Hỏa lực theo lịch sự kiện.',32:'Chế độ Bóng lửa theo lịch sự kiện.',107:'Hàng hóa chung toàn máy chủ. Số lượng và kỳ làm mới được cập nhật trực tiếp.',137:'Dùng Vé Vòng Quay để quay thưởng; đổi Vé VP lấy trứng Tank.',135:'Vòng quay sự kiện riêng, mở theo lịch máy chủ.',7:'Quà tri ân dành cho người chơi quay trở lại.',16:'Phần thưởng online trong khung giờ cao điểm.',35:'Mua chung vật phẩm trong thời gian sự kiện.',36:'Gói đầu tư và quà theo mốc sự kiện.',42:'Phần thưởng trao theo giờ máy chủ.',124:'Quà theo cấp nhân vật, Tank và trợ thủ.',40:'Cùng tiếp lửa để mở các mốc thưởng toàn máy chủ.'};
 const el=(tag,text,cls)=>Object.assign(document.createElement(tag),{className:cls||'',...(text==null?{}:{textContent:String(text)})});
 
-const alwaysOpen={309:'mystery',990040:'bonfire',350:'wheel',99124:'growth',99036:'finance',351:'roulette14',99035:'cloud',99007:'returning',99016:'online_peak',99042:'online_rewards',4:'pvp_drop',6:'pvp_drop',7:'pvp_drop',1:'team_ladder',2:'team_cup'};
+const alwaysOpen={309:'mystery',990040:'bonfire',350:'wheel',99124:'growth',99036:'finance',351:'roulette14',99035:'cloud',99007:'returning',99016:'online_peak',99042:'online_rewards',4:'pvp_drop',6:'pvp_drop',7:'pvp_drop',1:'team_ladder',2:'team_cup',401:'firepower',402:'firepower'};
 export function activityImplemented(row){return row.nId===39||row.nId===8||Object.hasOwn(alwaysOpen,row.nId);}
 export function filterActivities(rows,filter){
  return rows.filter(row=>filter==='available'?activityImplemented(row):filter==='locked'?!activityImplemented(row):true);
@@ -210,8 +210,8 @@ export class M834Activities extends M831Events{
   let detail=message;
   if(competition&&state?.play?.phase==='lobby'){
    if((state.meta?.character?.level||1)<competition.level)detail=`Cần cấp ${competition.level} · Chưa mở thi đấu.`;
-   else if(competition.inWindow)detail=['team_ladder','team_cup'].includes(route)?'Đang mở đăng ký thi đấu · Xem luật và đội hình.':route==='pvp_drop'?'Đang mở thưởng thử nghiệm · Xem luật và tạo đội ghép ngẫu nhiên.':'Đúng khung giờ nguồn · Máy chủ chưa mở thi đấu.';
-   else if(competition.next)detail=`Lịch tiếp theo: ${competition.next.weekday} ${competition.next.time} · ${['pvp_drop','team_ladder','team_cup'].includes(route)?'Có thể xem luật và quà thử nghiệm':'Chưa mở thi đấu'}.`;
+   else if(competition.inWindow)detail=['team_ladder','team_cup'].includes(route)?'Đang mở đăng ký thi đấu · Xem luật và đội hình.':route==='firepower'?'Đang mở ghép Hỏa lực · Xem luật và tìm trận 5v5.':route==='pvp_drop'?'Đang mở thưởng thử nghiệm · Xem luật và tạo đội ghép ngẫu nhiên.':'Đúng khung giờ nguồn · Máy chủ chưa mở thi đấu.';
+   else if(competition.next)detail=`Lịch tiếp theo: ${competition.next.weekday} ${competition.next.time} · ${['pvp_drop','team_ladder','team_cup','firepower'].includes(route)?'Có thể xem luật và quà thử nghiệm':'Chưa mở thi đấu'}.`;
   }
   if(this.data&&this.statusLine.textContent!==detail)this.notice(detail);
  }

@@ -52,6 +52,8 @@ def initialize(*,start_worker=True):
     pvp_drop_events.initialize()
     import team_competitions
     team_competitions.initialize(recover=start_worker)
+    import firepower_events
+    firepower_events.initialize()
     cloud_purchase.initialize(start_worker=start_worker)
 
 

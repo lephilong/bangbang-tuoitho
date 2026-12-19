@@ -17,6 +17,11 @@ def begin(state, records):
     if primary is None:
         primary = next(r for r in records if r['tank_id'] == state['tank_id'])
         state['selected_tank_uuid'] = primary['uuid']
+    if state['room'].get('firepower'):
+        tank = state['room']['firepower']['initialTanks'].get(str(state['char_id']))
+        primary = next((r for r in records if r['tank_id'] == tank and r.get('cont_type', 0) == 0), None)
+        if primary is None:
+            raise ValueError('Tank ban đầu Hỏa lực không còn thuộc nhân vật.')
     use_tank(state, primary)
     state['match_tank_uuid'] = primary['uuid']
     state['tank_selection'] = {'remaining': SELECT_SECONDS}

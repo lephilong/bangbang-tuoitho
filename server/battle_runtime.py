@@ -659,6 +659,10 @@ class TankActions:
         self.position = self.spawn = spawn
         self.motion = None
         self.motion_kind = 0
+        if arena.state['room'].get('firepower') and not info.get('npc_template'):
+            modifiers = arena.state['room']['firepower']['terms']['modifiers']
+            self.stats['iHp'] = str(D(self.stats['iHp']) * D(modifiers['hpMultiplier']))
+            self.stats['iFireInterv'] = str(max(1, round(D(self.stats['iFireInterv']) / D(modifiers['fireSpeedMultiplier']))))
         self.hp = self.max_hp = D(self.stats['iHp'])
         self.info['hp'] = self.info['max_hp'] = int(self.hp)
         self.generation = 0
@@ -1037,6 +1041,9 @@ class TankActions:
             duration=round(duration*.75)
         if harmful and is_cc and duration>0 and target.has_buff(367407,now):
             duration = round(duration*.5)
+        event = self.arena.state['room'].get('firepower')
+        if event and harmful and is_cc and duration > 0 and not target.info.get('npc_template'):
+            duration = max(1, round(D(duration) * D(event['terms']['modifiers']['controlMultiplier'])))
         end = now+duration if duration>=0 else 2**63-1
         ident = self._new_id(6)
         key = target.id, template
@@ -1203,7 +1210,11 @@ class TankActions:
 
     def skill_cooldown(self, duration, slot=None):
         from crystal_combat import cooldown as build_cooldown
-        return build_cooldown(self,duration,slot)
+        value = build_cooldown(self,duration,slot)
+        event = self.arena.state['room'].get('firepower')
+        if event and slot != 0 and not self.info.get('npc_template'):
+            value = max(1, round(D(value) * D(event['terms']['modifiers']['cooldownMultiplier'])))
+        return value
 
     def commit_hp(self, hp, now, *, critical=False):
         if self.arena.pk and self.arena.pk['finished']:return []
@@ -1258,6 +1269,8 @@ class TankActions:
             if self.arena.geometry.id in (12,14,50,70,169) and not self.info.get('npc_template'):
                 from base_mode import respawn_delay
                 delay=respawn_delay(self.arena,now)
+            if self.arena.state['room'].get('firepower') and not self.info.get('npc_template'):
+                delay = self.arena.state['room']['firepower']['terms']['modifiers']['respawnMs']
             if (not self.arena.pk or not self.arena.pk['finished']) and not self.info.get('base_robot'):
                 self.respawn_at=now+delay
                 self._queue(now+delay,'respawn',self.generation)

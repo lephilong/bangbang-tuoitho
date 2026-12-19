@@ -1,3 +1,5 @@
+Bản m: [Hỏa lực và rà sáu phiên còn lại](FIREPOWER_EVENTS.md) — 19/23 có handler, 4 phiên còn khóa.
+
 # Sự kiện còn khóa: kết quả đối chiếu và dữ liệu còn thiếu
 
 Bản `bb-source-events-20261219h` mở **Vòng quay may mắn riêng và Mua chung
@@ -63,7 +65,7 @@ Bộ dữ liệu đang có là snapshot mẫu của dự án đang sử dụng, 
 mại Bang Bang hoặc máy chủ Netzone hiện tại. Mã client mô tả giao thức và cách
 trình bày, không cung cấp toàn bộ cách tính thưởng của máy chủ.
 
-## Danh sách đầy đủ 6 mục thi đấu chưa mở
+## Danh sách 6 mục ở thời điểm bản l (lịch sử)
 
 | ID hoạt động | Sự kiện | Đã tìm được | Còn thiếu để chơi và nhận thưởng đúng luật |
 | --- | --- | --- | --- |
@@ -119,3 +121,8 @@ Bản l phục hồi đủ mười gói tuần Đấu đội từ source; Bạc/
 nguồn, vật liệu xem trước được dùng làm quà cố định riêng. Hai handler 1/2 đã
 có trận và thưởng thật; sáu mục còn lại vẫn khóa. Trạng thái website ghi riêng
 trong [báo cáo thi đấu đội](TEAM_COMPETITIONS.md).
+
+Bản m đã mở 401/402 Hỏa lực với hệ số lấy từ buff/Effect nguồn và luật quà riêng.
+Bốn phiên 3/5/403/404 còn khóa; có thêm bằng chứng về Bóng lửa, nhưng chưa có
+map 80/81/130 chạy trong runtime (đã tìm lại file 80/81), arena FFA và các chuỗi hiệu ứng/đạo cụ cần thiết.
+Xem hướng dẫn bản m ở đầu tài liệu để biết trạng thái hiện tại và giới hạn kiểm tra.

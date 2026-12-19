@@ -141,7 +141,11 @@ def cast(actor, dest, ident, now):
         if group==3200 and target.info.get('npc_template') and not mobile_npc(target):return []
     if group==3000 and actor.blocked('move',now):return []
     from military_rank import cooldown_rate
-    actor.guild_ready_at=now+max(0,round(D(row['iCoolTime'])*max(D(0),1+cooldown_rate(actor))))
+    duration = max(0,round(D(row['iCoolTime'])*max(D(0),1+cooldown_rate(actor))))
+    event = actor.arena.state['room'].get('firepower')
+    if event:
+        duration = max(1,round(D(duration)*D(event['terms']['modifiers']['cooldownMultiplier'])))
+    actor.guild_ready_at=now+duration
     start=actor.position_at(now)
     packets=[scene(skills=(actor._skill_event(skill,start,target.position_at(now) if target else dest if group==3000 else start,
                                              target.id if target else actor.id,ready=int(row.get('iReadyTime',0))>0),))]

@@ -25,10 +25,12 @@ export const isBattleMode=mode=>BATTLE_MAPS.some(row=>row.mode===mode);
 // map7 and ranked map7 must retain their capture-point labels and clock.
 export const isPracticeRoom=room=>Number(room?.mapId)===7&&Number(room?.roomType)===2
   &&room?.name==='Phòng test tank - Việt Dã';
-export const battleMapName=(id,room=null)=>Number(id)===7&&isPracticeRoom(room)?PRACTICE_MAP.name
+export const isFirepowerRoom=room=>Number(room?.roomType)===2&&room?.name==='Hỏa lực · 5v5';
+export const battleMapName=(id,room=null)=>isFirepowerRoom(room)?'Hỏa lực · Robo – Star Wars':Number(id)===7&&isPracticeRoom(room)?PRACTICE_MAP.name
   :Number(id)===WORLD_BOSS_MAP?'Cứ địa Lunar · Boss Thế Giới'
   :isPveMap(id)?room?.name||`PvE · Màn ${Number(id)}`:BATTLE_MAPS.find(row=>row.mapId===Number(id))?.name||pkMapName(id);
 export const battleObjectiveText=(id,room=null)=>{
+  if(isFirepowerRoom(room))return 'Hỏa lực · 25 hạ gục · HP ×1,5 · Hồi chiêu còn 20%';
   if(Number(id)===WORLD_BOSS_MAP)return 'Boss Thế Giới · HP chung toàn server · Hồi sinh 5 giây · Thu 8 năng lượng để thay kỹ năng E';
   if(Number(id)===7&&isPracticeRoom(room))return 'Luyện chiêu · 5 tank Lv6 · Hồi sinh sau 5 giây · Không giới hạn giờ';
   if(isPveMap(id))return Number(room?.roomType)===3

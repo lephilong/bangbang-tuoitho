@@ -37,7 +37,7 @@ def maps(stamp,fallback):
 
 
 def freeze(db,room,states,stamp):
-    if not room.get('random_match') or any(room.get(k) for k in ('ranked','team_pve','guild_war_id')):return None
+    if not room.get('random_match') or any(room.get(k) for k in ('ranked','team_pve','guild_war_id','firepower')):return None
     current=window(stamp)
     if not current or room['map_id'] not in current['sourceMaps']:return None
     participants={}
