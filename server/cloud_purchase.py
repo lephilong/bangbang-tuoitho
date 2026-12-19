@@ -82,6 +82,8 @@ def maintain(db,stamp,*,create):
     changed=_deliver(db,stamp)
     import roulette_rank
     changed.update(roulette_rank.maintain(db,stamp))
+    import source_welfare
+    source_welfare.maintain(db,stamp)
     if create and shared.active(stamp) and not db.execute("SELECT 1 FROM bb_cloud_rounds WHERE campaign=? AND status='open'",(campaign,)).fetchone():
         config=shared.catalog()['cloud']
         terms={k:config[k] for k in ('price','capacity','durationSeconds','dailyLimit','mainRewards','boxes','rules')}

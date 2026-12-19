@@ -1,0 +1,80 @@
+{
+  "version": "welfare-trial-v1",
+  "gapSeconds": 30,
+  "returnAfterDays": 14,
+  "returnWindowDays": 7,
+  "peakMinutes": [
+    1170,
+    1200,
+    1230,
+    1260,
+    1290
+  ],
+  "events": {
+    "99016": {
+      "name": "Online Cao Điểm",
+      "rules": "Cấu hình riêng: mỗi ngày có đợt 19:30, 20:00, 20:30, 21:00, 21:30 giờ Việt Nam. Phải đang kết nối game tại mốc và được máy chủ ghi nhận; không truy lĩnh khi offline. Mỗi đợt nhận 5 Tinh thể Ánh Trăng, một lần. Phần thưởng đủ điều kiện được giữ để nhận sau tại sảnh."
+    },
+    "99042": {
+      "name": "Thưởng Online Toàn Server",
+      "rules": "Cấu hình riêng: cộng thời gian kết nối game do máy chủ quan sát, mốc 5/15/30 phút mỗi ngày Việt Nam. Ngắt kết nối không cộng thời gian; không dùng thời lượng client gửi. Mỗi mốc nhận một lần. Qua ngày đặt lại tiến độ, quà đã đủ điều kiện chưa nhận vẫn được giữ."
+    },
+    "99007": {
+      "name": "Tri Ân Người Chơi Quay Lại",
+      "rules": "Cấu hình riêng: vắng ít nhất 14 ngày kể từ lần máy chủ ghi nhận kết nối cuối, mở đợt quay lại 7 ngày. Có quà chào mừng một lần/đợt, quà đăng nhập và thắng 1 trận xếp hạng hoàn tất mỗi ngày. Trận bỏ cuộc không tính. Chỉ bắt đầu ghi nhận từ bản cập nhật này; lần đầu thấy nhân vật là mốc theo dõi, không tự coi tài khoản cũ là đã vắng mặt."
+    }
+  },
+  "peakRewards": [
+    {
+      "kind": "item",
+      "id": 3000147,
+      "quantity": 5
+    }
+  ],
+  "onlineRewards": {
+    "300": [
+      {
+        "kind": "item",
+        "id": 3000001,
+        "quantity": 20
+      }
+    ],
+    "900": [
+      {
+        "kind": "item",
+        "id": 3000051,
+        "quantity": 30
+      }
+    ],
+    "1800": [
+      {
+        "kind": "item",
+        "id": 3000151,
+        "quantity": 5
+      }
+    ]
+  },
+  "returnRewards": {
+    "welcome": [
+      {
+        "kind": "item",
+        "id": 3000151,
+        "quantity": 20
+      }
+    ],
+    "login": [
+      {
+        "kind": "item",
+        "id": 3000147,
+        "quantity": 5
+      }
+    ],
+    "win": [
+      {
+        "kind": "item",
+        "id": 3000148,
+        "quantity": 5
+      }
+    ]
+  }
+}

@@ -8,7 +8,7 @@ import {GIFTS_NATIVE_CATALOG} from '../www/html5/m834_gifts_catalog.js';
 
 test('activity center opens only implemented destinations and preserves closed events',()=>{
  for(const [id,route]of [[309,'mystery'],[350,'wheel'],[99124,'growth'],[990040,'bonfire'],[8,'worldboss']])assert.equal(activityRoute({nId:id,nLevel:1},{level:36,hour:15}),route);
- for(const id of [99007,99016,99042])assert.equal(activityRoute({nId:id},{level:36,hour:15}),null);
+ for(const [id,route]of [[99007,'returning'],[99016,'online_peak'],[99042,'online_rewards']])assert.equal(activityRoute({nId:id},{level:36,hour:15}),route);
  assert.equal(activityRoute({nId:309},{phase:'scene',level:36,hour:15}),null);
 });
 test('ranked center checks the exact opening boundary and source minimum level',()=>{
@@ -58,7 +58,7 @@ test('source guides distinguish missing source rules from the implemented local 
   const row={nId,nType:Number(type),nLevel:1};
   assert.ok(sourceEventGuide(row).facts.length);
   assert.ok(sourceEventGuide(row).missing);
-  assert.equal(activityRoute(row,{level:36,hour:20}),({99036:'finance',99035:'cloud',351:'roulette14'})[nId]||null);
+  assert.equal(activityRoute(row,{level:36,hour:20}),({99036:'finance',99035:'cloud',351:'roulette14',99007:'returning',99016:'online_peak',99042:'online_rewards'})[nId]||null);
  }
  assert.equal(sourceEventGuide({nType:28}).permanentTanks,5);
  assert.match(sourceEventGuide({nType:35}).facts.join(' '),/20 phần\/ngày/);
@@ -80,7 +80,7 @@ test('roulette preview retains the conditional prize and full base weight table'
 test('event filters partition the real catalog without advertising locked events as playable',()=>{
  const all=GIFTS_NATIVE_CATALOG.activities;
  const available=filterActivities(all,'available'),locked=filterActivities(all,'locked');
- assert.equal(all.length,23);assert.equal(available.length,9);assert.equal(locked.length,14);
+ assert.equal(all.length,23);assert.equal(available.length,12);assert.equal(locked.length,11);
  assert.deepEqual(filterActivities(all,'all'),all);
  assert.equal(new Set([...available,...locked].map(row=>row.nId)).size,all.length);
  for(const row of locked){

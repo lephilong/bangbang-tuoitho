@@ -7,9 +7,9 @@ export const campaignQuantity=(text,remaining)=>eventQuantity(text,Math.min(20,r
 const rewardText=rows=>rows.map(r=>r.name+' ×'+fmt(r.quantity)).join(' · ');
 
 export class M836Campaigns extends M831Events{
- constructor(options){super({...options,mode:options.mode||'roulette14',nativeComponent:'GrowthGiftFrame',stageSize:{width:902,height:592},apiBase:'/api/source-campaigns/',storagePrefix:'bb-source-campaign-pending:'});this.onMode=options.onMode||(()=>{});this.onMailbox=options.onMailbox||(()=>{});this.toolId=Number(options.initialToolId)||8000245;}
+ constructor(options){super({...options,mode:options.mode||'roulette14',nativeComponent:'GrowthGiftFrame',stageSize:{width:902,height:592},apiBase:'/api/source-campaigns/',storagePrefix:'bb-source-campaign-pending:'});this.onMode=options.onMode||(()=>{});this.onMailbox=options.onMailbox||(()=>{});this.toolId=Number(options.initialToolId)||8000245;this.toolVip=false;}
  initExtra(){
-  this.root.setAttribute('aria-label',this.mode==='event_tools'?'Dùng đạo cụ vòng quay':this.mode==='cloud'?'Mua chung · Kỳ thử nghiệm':'Vòng quay may mắn · Kỳ thử nghiệm');
+  this.root.setAttribute('aria-label',['returning','online_peak','online_rewards'].includes(this.mode)?'Quà online và người chơi quay lại':this.mode==='event_tools'?'Dùng đạo cụ vòng quay':this.mode==='cloud'?'Mua chung · Kỳ thử nghiệm':'Vòng quay may mắn · Kỳ thử nghiệm');
   const close=this.q('btnClose');this.root.append(close);close.dataset.testid='campaign-close';
   Object.assign(close._native.description.properties,{x:850,y:14,width:24,height:24});
   for(const child of [...this.root.children])if(![close,this.statusLine,this.retry].includes(child))child.hidden=true;
@@ -27,16 +27,16 @@ export class M836Campaigns extends M831Events{
  render(){
   if(!this.data)return;
   this.body.replaceChildren();this.controls=[];const data=this.data;
-  const title=el('h2',this.mode==='event_tools'?'DÙNG VÉ SIÊU QUAY / QUẢ CẦU THẦN BÍ':this.mode==='cloud'?'MUA CHUNG · KỲ THỬ NGHIỆM':'VÒNG QUAY MAY MẮN · KỲ THỬ NGHIỆM');title.style.margin='0 0 5px';this.body.append(title);
+  const title=el('h2',['returning','online_peak','online_rewards'].includes(this.mode)?'QUÀ ONLINE / NGƯỜI CHƠI QUAY LẠI':this.mode==='event_tools'?'DÙNG VÉ SIÊU QUAY / QUẢ CẦU THẦN BÍ':this.mode==='cloud'?'MUA CHUNG · KỲ THỬ NGHIỆM':'VÒNG QUAY MAY MẮN · KỲ THỬ NGHIỆM');title.style.margin='0 0 5px';this.body.append(title);
   const tabs=el('div');tabs.append(this.control('Vòng quay','campaign-tab-roulette',()=>this.onMode('roulette14')),this.control('Mua chung','campaign-tab-cloud',()=>this.onMode('cloud')),
-   this.control('Dùng đạo cụ','campaign-tab-tools',()=>this.onMode('event_tools')),this.control('Hòm thư','campaign-mailbox',()=>this.onMailbox()));this.body.append(tabs);
-  const period=this.mode==='event_tools'?'Đạo cụ sử dụng từ túi của nhân vật':`Hết kỳ: ${when(data.endsAt)} (VN)`;
+   this.control('Dùng đạo cụ','campaign-tab-tools',()=>this.onMode('event_tools')),this.control('Quà online / Quay lại','campaign-tab-welfare',()=>this.onMode('online_rewards')),this.control('Hòm thư','campaign-mailbox',()=>this.onMailbox()));this.body.append(tabs);
+  const period=['returning','online_peak','online_rewards'].includes(this.mode)?'Theo lịch riêng của từng sự kiện':this.mode==='event_tools'?'Đạo cụ sử dụng từ túi của nhân vật':`Hết kỳ: ${when(data.endsAt)} (VN)`;
   const money=this.paragraph(`Xu Vàng: ${fmt(data.currency[0])} · Bạc: ${fmt(data.currency[1])} · Xu Khóa: ${fmt(data.currency[2])} · ${period}`);
   money.dataset.testid='campaign-wallet';this.body.append(money);
   const rules=el('details');rules.append(el('summary','Luật nguồn & cấu hình riêng của kỳ thử nghiệm'));
-  rules.append(this.paragraph(this.mode==='event_tools'?'Xem bảng thưởng, cấp yêu cầu và cấu hình riêng của từng đạo cụ bên dưới. Đạo cụ còn trong túi vẫn dùng được khi kỳ thử nghiệm đã kết thúc.':this.mode==='cloud'?data.cloud.rules:data.roulette.rules));rules.dataset.testid='campaign-rules';this.body.append(rules);
-  if(!(this.mode==='event_tools'?data.toolsOpen:data.open))this.body.append(this.paragraph('Ngoài thời gian mở kỳ hoặc cần về sảnh để sử dụng.'));
-  if(this.mode==='event_tools')this.renderTools();else if(this.mode==='cloud')this.renderCloud();else this.renderRoulette();
+  rules.append(this.paragraph(['returning','online_peak','online_rewards'].includes(this.mode)?'Các mục này dùng lịch, điều kiện và phần thưởng cấu hình riêng vì source hiện có thiếu bảng máy chủ. Xem thể lệ cụ thể bên dưới.':this.mode==='event_tools'?'Xem bảng thưởng, cấp yêu cầu và cấu hình riêng của từng đạo cụ bên dưới. Đạo cụ còn trong túi vẫn dùng được khi kỳ thử nghiệm đã kết thúc.':this.mode==='cloud'?data.cloud.rules:data.roulette.rules));rules.dataset.testid='campaign-rules';this.body.append(rules);
+  if(!((this.mode==='event_tools'||['returning','online_peak','online_rewards'].includes(this.mode))?data.toolsOpen:data.open))this.body.append(this.paragraph('Ngoài thời gian mở kỳ hoặc cần về sảnh để sử dụng.'));
+  if(['returning','online_peak','online_rewards'].includes(this.mode))this.renderWelfare();else if(this.mode==='event_tools')this.renderTools();else if(this.mode==='cloud')this.renderCloud();else this.renderRoulette();
   this.refresh();
  }
  renderRoulette(){
@@ -72,18 +72,42 @@ export class M836Campaigns extends M831Events{
   panel.append(el('h3','Kết quả đã chốt của bạn'));
   if(!r.awards.length)panel.append(this.paragraph('Chưa có giải đã chốt. Kết quả hôm nay được xét sau 00:00 giờ Việt Nam.'));
   for(const a of r.awards)panel.append(this.paragraph(`${a.day} · Hạng ${a.rank} · ${a.score} lượt · ${rewardText(a.rewards)} · ${a.delivered?'Đã gửi Hòm thư':'Đang giữ giải, sẽ gửi lại khi hòm thư có chỗ'}`));
+  const c=r.campaign;panel.append(el('h3','BXH tổng kỳ'),this.paragraph(c.rules),this.paragraph(`Từ ${when(c.startsAt)} đến ${when(c.closesAt)} (VN) · ${c.closed?'Đã chốt':'Đang tính điểm'} · Bạn có ${c.score} lượt, hạng ${c.rank??'—'}.`));
+  for(const tier of c.tiers)panel.append(this.paragraph(`Hạng ${tier.min===tier.max?tier.min:tier.min+'–'+tier.max}: ${rewardText(tier.rewards)}`));
+  for(const p of c.leaders)panel.append(this.paragraph(`${p.rank}. ${p.name} · ${p.uses} lượt`));
+  if(c.award)panel.append(this.paragraph(`Giải tổng kỳ: ${rewardText(c.award.rewards)} · ${c.award.delivered?'Đã gửi Hòm thư':'Đang giữ giải để gửi lại'}`));
   panel.append(this.button('Mở Hòm thư',()=>this.onMailbox(),'rank-mailbox'));
+ }
+ renderWelfare(){
+  const w=this.data.welfare,selected={returning:99007,online_peak:99016,online_rewards:99042}[this.mode];
+  this.body.append(el('h3',`QUÀ ONLINE / QUAY LẠI · Ngày ${w.day}`),this.paragraph(`Đã online hôm nay: ${Math.floor(w.onlineSeconds/60)} phút ${w.onlineSeconds%60} giây. Máy chủ kiểm tra kết nối khoảng 15 giây/lần.`));
+  const modes={99007:'returning',99016:'online_peak',99042:'online_rewards'};
+  for(const e of w.events)this.body.append(this.control(e.name,'welfare-tab-'+e.id,()=>this.onMode(modes[e.id])));
+  const event=w.events.find(e=>e.id===selected);this.body.append(el('h3',event.name),this.paragraph(event.rules));
+  if(selected===99007)this.body.append(this.paragraph(w.returnEndsAt&&w.returnEndsAt>this.data.serverNow?`Đợt quay lại kết thúc ${when(w.returnEndsAt)} (VN).`:'Chưa có đợt quay lại đang mở. Không nhận miễn phí chỉ vì tài khoản được tạo trước bản cập nhật.'));
+  if(selected===99007)for(const [key,label] of [['welcome','Chào mừng'],['login','Đăng nhập mỗi ngày'],['win','Thắng xếp hạng mỗi ngày']])this.body.append(this.paragraph(label+': '+rewardText(w.returnPrizes[key])));
+  if(selected===99042)for(const m of w.onlineMilestones)this.body.append(this.paragraph(`${m.seconds/60} phút: ${rewardText(m.rewards)}`));
+  if(!event.rewards.length)this.body.append(this.paragraph('Chưa có quà đủ điều kiện. Tiến độ được máy chủ ghi nhận khi đang kết nối game.'));
+  for(const r of event.rewards){this.body.append(this.paragraph(r.label+' · '+rewardText(r.rewards)),this.control(r.claimed?'Đã nhận':'Nhận quà','welfare-claim-'+r.id,()=>this.perform({action:'welfare_claim',campaignId:this.data.campaignId,eventId:event.id,rewardId:r.id}),!r.claimed&&this.data.toolsOpen));}
+  this.body.append(this.control('Cập nhật tiến độ','welfare-refresh',()=>this.load()));
  }
  renderTools(){
   const data=this.data,select=el('select');select.dataset.testid='native-tool-select';select.setAttribute('aria-label','Chọn đạo cụ vòng quay');
   for(const tool of data.tools){const option=el('option',tool.name);option.value=tool.id;select.append(option);}
   if(!data.tools.some(t=>t.id===this.toolId))this.toolId=data.tools[0].id;
   select.value=this.toolId;select.onchange=()=>{this.toolId=Number(select.value);this.render();};this.body.append(select);
-  const tool=data.tools.find(t=>t.id===this.toolId);
+  let tool=data.tools.find(t=>t.id===this.toolId);
+  if(tool.vip){
+   const modes=el('select');modes.dataset.testid='native-tool-mode';modes.setAttribute('aria-label','Chế độ Quả cầu');
+   for(const [id,label] of [['normal','Thường · 1 quả/lượt'],['vip','VIP · 10 quả/lượt']]){const option=el('option',label);option.value=id;modes.append(option);}
+   modes.value=this.toolVip?'vip':'normal';modes.onchange=()=>{this.toolVip=modes.value==='vip';this.render();};this.body.append(modes);
+   if(this.toolVip)tool=tool.vip;
+  }
+  if(tool.entitlement)this.body.append(this.paragraph(`VIP thực tế: ${tool.entitlement.level} · Cần VIP 3 còn hạn · Hạn: ${when(tool.entitlement.expiresAt)} (VN)`));
   const count=this.paragraph(`${tool.name}: ${tool.count} dùng được · Cần cấp ${tool.minimumLevel} · Cấp hiện tại: ${data.level}`);count.dataset.testid='native-tool-count';this.body.append(count);
   this.body.append(this.paragraph(tool.rules));
   const actions=el('div');
-  for(const n of [1,10])actions.append(this.control(`Dùng ${n} ${tool.name} · ${n} lượt`,'native-tool-use-'+n,()=>this.confirmTool(tool,n),data.toolsOpen&&tool.levelReady&&tool.count>=n));
+  for(const n of [1,10])actions.append(this.control(tool.mode==='vip'?`Quay ${n} lượt VIP · ${n*tool.costPerSpin} Quả cầu`:`Dùng ${n} ${tool.name} · ${n} lượt`,'native-tool-use-'+n,()=>this.confirmTool(tool,n),data.toolsOpen&&tool.levelReady&&tool.count>=n*tool.costPerSpin&&(!tool.entitlement||tool.entitlement.ready)));
   this.body.append(actions);this.toolCards=[];
   for(const [ring,pool] of Object.entries(tool.rings)){
    if(!pool.length)continue;
@@ -101,10 +125,10 @@ export class M836Campaigns extends M831Events{
   this.body.append(history);
  }
  confirmTool(tool,count){
-  if(this.busy||this.pending||!this.data.toolsOpen||!tool.levelReady||tool.count<count)return;
+  if(this.busy||this.pending||!this.data.toolsOpen||!tool.levelReady||tool.count<count*tool.costPerSpin||(tool.entitlement&&!tool.entitlement.ready))return;
   const campaignId=this.data.campaignId,panel=this.dialog('Xác nhận dùng '+tool.name);
-  panel.append(this.paragraph(tool.rules),this.paragraph(`Sẽ trừ ${count} ${tool.name} trong túi để thực hiện ${count} lượt.`));
-  panel.append(this.button('Xác nhận dùng đạo cụ',()=>this.perform({action:'tool_spin',campaignId,itemId:tool.id,count}),'native-tool-confirm'));
+  panel.append(this.paragraph(tool.rules),this.paragraph(`Sẽ trừ ${count*tool.costPerSpin} ${tool.name} trong túi để thực hiện ${count} lượt.`));
+  panel.append(this.button('Xác nhận dùng đạo cụ',()=>this.perform({action:tool.mode==='vip'?'tool_vip_spin':'tool_spin',campaignId,itemId:tool.id,count}),'native-tool-confirm'));
  }
  buyTickets(){
   if(!this.data||this.busy||this.pending)return;
@@ -162,14 +186,14 @@ export class M836Campaigns extends M831Events{
  }
  async perform(payload){
   const task=super.perform(payload);
-  const rolling=payload?.action==='roulette_spin'?this.cards:payload?.action==='tool_spin'?this.toolCards:null;
+  const rolling=payload?.action==='roulette_spin'?this.cards:['tool_spin','tool_vip_spin'].includes(payload?.action)?this.toolCards:null;
   if(rolling?.length&&this.busy&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
    const tick=time=>{if(!this.current()||!this.busy)return;rolling.forEach((c,i)=>c.style.borderColor=i===Math.floor(time/75)%rolling.length?'#ffe34c':'#4291ba');this.rollFrame=requestAnimationFrame(tick);};
    this.rollFrame=requestAnimationFrame(tick);
   }
   await task;cancelAnimationFrame(this.rollFrame);
-  if(payload?.action==='tool_spin'){
-   const rings=this.data?.tools.find(t=>t.id===payload.itemId)?.history[0]?.awards.at(-1)?.rings||[];
+  if(['tool_spin','tool_vip_spin'].includes(payload.action)){
+   const rings=(payload.action==='tool_vip_spin'?this.data?.tools.find(t=>t.id===payload.itemId)?.vip:this.data?.tools.find(t=>t.id===payload.itemId))?.history[0]?.awards.at(-1)?.rings||[];
    this.toolCards?.forEach(c=>c.style.borderColor=rings.some(r=>r.sourceRow===Number(c.dataset.sourceRow))?'#ffe34c':'#4291ba');
   }else{
    const slot=this.data?.roulette.history[0]?.awards.at(-1)?.slot;

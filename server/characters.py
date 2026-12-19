@@ -182,6 +182,10 @@ def invalidate_profile_sessions(ident):
             del _sessions[key]
 
 
+def online_profiles():
+    with _guard:return [ident for ident,lock in _locks.items() if lock.locked()]
+
+
 def profile_is_online(ident):
     with _guard:
         lock = _locks.get(ident)

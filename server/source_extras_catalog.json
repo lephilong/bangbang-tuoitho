@@ -290,6 +290,145 @@
       "szDesc": "可以在【超级幸运转盘】中抽取奖励。20级以后可开启幸运转盘抽取月石等好礼！",
       "szIconPath1": "letouquan.png",
       "szName": "超级抽奖券"
+    },
+    "2002053": {
+      "iQuality": 3,
+      "iSalePrice": -1,
+      "iStackMax": 9999,
+      "nAutoUse": 1,
+      "nBulletFlag": 131070,
+      "nContType": 2,
+      "nItemId": 2002053,
+      "nSaleCoinType": 2,
+      "nType": 20,
+      "szDesc": "使用后获得5888礼券。",
+      "szIconPath1": "icon_liquan.png",
+      "szName": "5888礼券"
+    },
+    "2003004": {
+      "iQuality": 4,
+      "iReuseA": 16010004,
+      "iSalePrice": -1,
+      "iStackMax": 9999,
+      "nContType": 2,
+      "nItemId": 2003004,
+      "nSaleCoinType": 2,
+      "nType": 27,
+      "szDesc": "打开可以随机获得不定数量的专属材料！英雄升华的灵魂就在于此。",
+      "szIconPath1": "gift_tankpart_10.png",
+      "szName": "漫画彩蛋"
+    },
+    "2004154": {
+      "iQuality": 4,
+      "iSalePrice": -1,
+      "iStackMax": 9999,
+      "nBulletFlag": 512,
+      "nContType": 2,
+      "nItemId": 2004154,
+      "nSaleCoinType": 2,
+      "nType": 20,
+      "szDesc": "打开后获得500个坦克皮肤消费券！",
+      "szIconPath1": "meirongquan01.png",
+      "szName": "皮肤消费券X500"
+    },
+    "2004155": {
+      "iQuality": 4,
+      "iReuseA": 16010125,
+      "iSalePrice": -1,
+      "iStackMax": 9999,
+      "nContType": 2,
+      "nItemId": 2004155,
+      "nSaleCoinType": 2,
+      "nType": 27,
+      "szDesc": "据说是财神爷的金元宝，打开可以获得88888银币的奖励有机会获得888888银币哦，而且据说经常扶老奶奶过马路的人可以获得礼券的奖励哟！",
+      "szIconPath1": "caishenyuanbao_t.png",
+      "szName": "财神元宝"
+    },
+    "2005022": {
+      "iQuality": 4,
+      "iReuseA": 16010124,
+      "iReuseC": 4441003,
+      "iSalePrice": -1,
+      "iStackMax": 9999,
+      "nContType": 2,
+      "nItemId": 2005022,
+      "nSaleCoinType": 2,
+      "nType": 27,
+      "szDesc": "打开可以随机获得超导芯片，H4~H6残片，并有机会获得如下稀有助手：黄金巨爪！",
+      "szIconPath1": "egg_random_helper03.png",
+      "szName": "神秘金蛋"
+    },
+    "2700003": {
+      "iQuality": 4,
+      "iReuseA": 1000,
+      "iReuseB": 1000,
+      "iSalePrice": -1,
+      "iStackMax": 9999,
+      "nContType": 2,
+      "nItemId": 2700003,
+      "nSaleCoinType": 2,
+      "nType": 44,
+      "szDesc": "镀金的战队令牌，使用后可以获得1000点战队资金和1000点个人贡献。",
+      "szIconPath1": "gongxian03.png",
+      "szName": "镀金战队令牌"
+    },
+    "3000006": {
+      "iPackage": 2004075,
+      "iQuality": 4,
+      "iSalePrice": -1,
+      "iStackMax": 9999,
+      "nBulletFlag": 26330,
+      "nContType": 3,
+      "nItemId": 3000006,
+      "nSaleCoinType": 2,
+      "nType": 26,
+      "szDesc": "坦克五级通用材料。钨钢装甲片，电灯泡的首选。",
+      "szIconPath1": "icon_upitem_a_06.png",
+      "szName": "钨钢装甲片"
+    },
+    "3000055": {
+      "iPackage": 2004074,
+      "iQuality": 4,
+      "iSalePrice": -1,
+      "iStackMax": 9999,
+      "nBulletFlag": 26330,
+      "nContType": 3,
+      "nItemId": 3000055,
+      "nSaleCoinType": 2,
+      "nType": 26,
+      "szDesc": "坦克五级升级材料。蓝光绚烂的宝石，你值得拥有！",
+      "szIconPath1": "icon_upitem_f_05.png",
+      "szName": "蓝宝石"
+    },
+    "3800005": {
+      "iCanBuy": 1,
+      "iQuality": 3,
+      "iSalePrice": 2500,
+      "iStackMax": 9999,
+      "nBulletFlag": 514,
+      "nContType": 3,
+      "nItemId": 3800005,
+      "nOutChannel": 1,
+      "nSaleCoinType": 2,
+      "nType": 38,
+      "szDesc": "用于强化次数为41到50的小助手强化，由多种珍贵矿物融合冶炼的晶体，蕴含着可怕的能量，能量强度5。",
+      "szIconPath1": "icon_zhushou_qianghua05.png",
+      "szName": "5级超能晶体"
+    },
+    "4400005": {
+      "iCanBuy": 1,
+      "iQuality": 3,
+      "iSalePrice": 5000,
+      "iStackMax": 9999,
+      "nBulletFlag": 2634,
+      "nContType": 3,
+      "nItemId": 4400005,
+      "nOutChannel": 1,
+      "nSaleCoinType": 2,
+      "nType": 41,
+      "szDesc": "可以作为助手9星和10星的升星材料，兼容性极强的能量核心，助手的动力来源。",
+      "szIconPath1": "icon_jiaxingcailiao05.png",
+      "szName": "万能核心No.5"
     }
   },
   "names": {
@@ -314,7 +453,17 @@
     "2004004": "Gói 1.000 Bạc",
     "3700005": "Chip EXP trợ thủ No.5",
     "3000052": "Hồng Ngọc",
-    "8000245": "Vé Siêu Quay"
+    "8000245": "Vé Siêu Quay",
+    "2002053": "Gói 5.888 Xu Khóa",
+    "2005022": "Trứng vàng thần bí",
+    "3800005": "Tinh thể Siêu Năng V",
+    "3000055": "Lam Ngọc",
+    "2700003": "Lệnh bài chiến đội mạ vàng",
+    "2004154": "Gói 500 Phiếu skin Tank",
+    "2004155": "Nguyên bảo Thần Tài",
+    "4400005": "Lõi Vạn Năng V",
+    "3000006": "Giáp Vonfram",
+    "2003004": "Trứng truyện tranh"
   },
   "fixedPacks": {
     "2004504": [
@@ -333,6 +482,24 @@
         "nGiveType": 2,
         "nPresentId": 2004004,
         "nReuseA": 2
+      }
+    ],
+    "2002053": [
+      {
+        "iBind": 1,
+        "iCount": 5888,
+        "nGiveType": 2,
+        "nPresentId": 2002053,
+        "nReuseA": 3
+      }
+    ],
+    "2004154": [
+      {
+        "iBind": 1,
+        "iCount": 500,
+        "nGiveType": 1,
+        "nPresentId": 2004154,
+        "nReuseA": 3000151
       }
     ]
   },
@@ -608,5 +775,385 @@
       }
     ],
     "rules": "BXH chốt lúc 00:00 giờ Việt Nam mỗi ngày, tính lượt Vòng Quay May Mắn đã hoàn tất trong ngày; cần ít nhất 1 lượt. Đồng lượt ưu tiên người đạt số lượt đó trước. Bốn nhóm hạng 1, 2, 3–5, 6–10 theo giao diện gốc; thiếu nội dung gói thưởng gốc nên dùng quà riêng: 100/70/40/20 Phiếu skin Tank. Lịch ngày, cách phá hòa và lượng quà là cấu hình riêng. Quà tự gửi Hòm thư; hòm thư đầy vẫn giữ giải để gửi lại. Các ngày có lượt từ 18/12/2026 được xét một lần."
+  },
+  "vip": {
+    "minimumVip": 3,
+    "costPerSpin": 10,
+    "outer": [
+      {
+        "iCount": 1,
+        "nBuyItemID": 2600004,
+        "nDropRate": 12726,
+        "nID": 16,
+        "nItemID": 2002053,
+        "nNeedItemId": 2600004,
+        "nShowLucky": 2,
+        "nSpecialType": 2,
+        "nType": 3
+      },
+      {
+        "iCount": 1,
+        "nBuyItemID": 2600004,
+        "nDropRate": 2247886,
+        "nID": 17,
+        "nItemID": 2005022,
+        "nNeedItemId": 2600004,
+        "nSpecialType": 1,
+        "nType": 3
+      },
+      {
+        "iCount": 1,
+        "nBuyItemID": 2600004,
+        "nDropRate": 302135,
+        "nID": 18,
+        "nItemID": 3800005,
+        "nNeedItemId": 2600004,
+        "nShowLucky": 1,
+        "nSpecialType": 1,
+        "nType": 3
+      },
+      {
+        "iCount": 1,
+        "nBuyItemID": 2600004,
+        "nDropRate": 299718,
+        "nID": 19,
+        "nItemID": 3000055,
+        "nNeedItemId": 2600004,
+        "nSpecialType": 1,
+        "nType": 3
+      },
+      {
+        "iCount": 1,
+        "nBuyItemID": 2600004,
+        "nDropRate": 2247886,
+        "nID": 20,
+        "nItemID": 2700003,
+        "nNeedItemId": 2600004,
+        "nSpecialType": 1,
+        "nType": 3
+      },
+      {
+        "iCount": 1,
+        "nBuyItemID": 2600004,
+        "nDropRate": 22479,
+        "nID": 21,
+        "nItemID": 2004154,
+        "nNeedItemId": 2600004,
+        "nShowLucky": 2,
+        "nSpecialType": 2,
+        "nType": 3
+      },
+      {
+        "iCount": 1,
+        "nBuyItemID": 2600004,
+        "nDropRate": 2247886,
+        "nID": 22,
+        "nItemID": 2004155,
+        "nNeedItemId": 2600004,
+        "nSpecialType": 1,
+        "nType": 3
+      },
+      {
+        "iCount": 1,
+        "nBuyItemID": 2600004,
+        "nDropRate": 71680,
+        "nID": 23,
+        "nItemID": 4400005,
+        "nNeedItemId": 2600004,
+        "nShowLucky": 1,
+        "nSpecialType": 1,
+        "nType": 3
+      },
+      {
+        "iCount": 1,
+        "nBuyItemID": 2600004,
+        "nDropRate": 299718,
+        "nID": 24,
+        "nItemID": 3000006,
+        "nNeedItemId": 2600004,
+        "nSpecialType": 1,
+        "nType": 3
+      },
+      {
+        "iCount": 1,
+        "nBuyItemID": 2600004,
+        "nDropRate": 2247886,
+        "nID": 25,
+        "nItemID": 2003004,
+        "nNeedItemId": 2600004,
+        "nSpecialType": 1,
+        "nType": 3
+      }
+    ],
+    "inner": [],
+    "levels": [
+      {
+        "bEpKick": 1,
+        "nAddCoin": 50,
+        "nAddExp": 50,
+        "nAddPveDrop": 20,
+        "nAddToken": 50,
+        "nAutoOnline": 1,
+        "nBoosterCompeteCoolDec": 5,
+        "nColorName": 1,
+        "nExtraLife": 1,
+        "nExtraThew": 20,
+        "nId": 1,
+        "nPoint": 10,
+        "nRdReliveTime": 1,
+        "nVipGift": 2001104
+      },
+      {
+        "bEpKick": 1,
+        "nAddCoin": 51,
+        "nAddExp": 51,
+        "nAddPveDrop": 21,
+        "nAddToken": 51,
+        "nAutoOnline": 1,
+        "nBoosterCompeteCoolDec": 5,
+        "nColorName": 1,
+        "nExtraLife": 1,
+        "nExtraThew": 25,
+        "nId": 2,
+        "nPoint": 250,
+        "nRdReliveTime": 1,
+        "nTenSweep": 1,
+        "nVipGift": 2001105
+      },
+      {
+        "bEpKick": 1,
+        "nAddCoin": 52,
+        "nAddExp": 52,
+        "nAddPveDrop": 22,
+        "nAddToken": 52,
+        "nAutoOnline": 1,
+        "nBoosterCompeteCoolDec": 5,
+        "nColorName": 1,
+        "nExtraLife": 2,
+        "nExtraLottery": 1,
+        "nExtraThew": 30,
+        "nId": 3,
+        "nPoint": 500,
+        "nRdReliveTime": 2,
+        "nTenSweep": 1,
+        "nVipGift": 2001106
+      },
+      {
+        "bEpKick": 1,
+        "nAddCoin": 53,
+        "nAddExp": 53,
+        "nAddPveDrop": 23,
+        "nAddToken": 53,
+        "nAutoOnline": 1,
+        "nBoosterCompeteCoolDec": 5,
+        "nColorName": 1,
+        "nExtraLife": 2,
+        "nExtraLottery": 1,
+        "nExtraThew": 35,
+        "nId": 4,
+        "nPoint": 2000,
+        "nRdReliveTime": 2,
+        "nTenSweep": 1,
+        "nVipGift": 2001107
+      },
+      {
+        "bEpKick": 1,
+        "nAddCoin": 54,
+        "nAddExp": 54,
+        "nAddPveDrop": 24,
+        "nAddToken": 54,
+        "nAutoOnline": 1,
+        "nBoosterCompeteCoolDec": 5,
+        "nColorName": 1,
+        "nExtraLife": 2,
+        "nExtraLottery": 1,
+        "nExtraThew": 40,
+        "nId": 5,
+        "nPoint": 7000,
+        "nRdReliveTime": 2,
+        "nTenSweep": 1,
+        "nVipGift": 2001108
+      },
+      {
+        "bEpKick": 1,
+        "nAddCoin": 55,
+        "nAddExp": 55,
+        "nAddPveDrop": 25,
+        "nAddToken": 55,
+        "nAutoOnline": 1,
+        "nBoosterCompeteCoolDec": 5,
+        "nColorName": 2,
+        "nExtraLife": 2,
+        "nExtraLottery": 1,
+        "nExtraThew": 45,
+        "nId": 6,
+        "nPoint": 15000,
+        "nRdReliveTime": 2,
+        "nTenSweep": 1,
+        "nVipGift": 2001109
+      },
+      {
+        "bEpKick": 1,
+        "nAddCoin": 56,
+        "nAddExp": 56,
+        "nAddPveDrop": 26,
+        "nAddToken": 56,
+        "nAutoOnline": 1,
+        "nBoosterCompeteCoolDec": 5,
+        "nColorName": 2,
+        "nExtraLife": 3,
+        "nExtraLottery": 1,
+        "nExtraThew": 50,
+        "nId": 7,
+        "nPoint": 40000,
+        "nRdReliveTime": 3,
+        "nTenSweep": 1,
+        "nVipGift": 2001111
+      },
+      {
+        "bEpKick": 1,
+        "nAddCoin": 57,
+        "nAddExp": 57,
+        "nAddPveDrop": 27,
+        "nAddToken": 57,
+        "nAutoOnline": 1,
+        "nBoosterCompeteCoolDec": 5,
+        "nColorName": 2,
+        "nExtraLife": 3,
+        "nExtraLottery": 1,
+        "nExtraThew": 60,
+        "nId": 8,
+        "nPoint": 70000,
+        "nRdReliveTime": 3,
+        "nTenSweep": 1,
+        "nVipGift": 2001112
+      },
+      {
+        "bEpKick": 1,
+        "nAddCoin": 58,
+        "nAddExp": 58,
+        "nAddPveDrop": 28,
+        "nAddToken": 58,
+        "nAutoOnline": 1,
+        "nBoosterCompeteCoolDec": 5,
+        "nColorName": 2,
+        "nExtraLife": 3,
+        "nExtraLottery": 1,
+        "nExtraThew": 70,
+        "nId": 9,
+        "nPoint": 100000,
+        "nRdReliveTime": 3,
+        "nTenSweep": 1,
+        "nVipGift": 2001113
+      },
+      {
+        "bEpKick": 1,
+        "nAddCoin": 60,
+        "nAddExp": 60,
+        "nAddPveDrop": 29,
+        "nAddToken": 60,
+        "nAutoOnline": 1,
+        "nBoosterCompeteCoolDec": 5,
+        "nColorName": 2,
+        "nExtraLife": 3,
+        "nExtraLottery": 1,
+        "nExtraThew": 80,
+        "nId": 10,
+        "nPoint": 150000,
+        "nRdReliveTime": 3,
+        "nTenSweep": 1,
+        "nVipGift": 2001114
+      },
+      {
+        "bEpKick": 1,
+        "nAddCoin": 62,
+        "nAddExp": 62,
+        "nAddPveDrop": 30,
+        "nAddToken": 62,
+        "nAutoOnline": 1,
+        "nBoosterCompeteCoolDec": 5,
+        "nColorName": 2,
+        "nExtraLife": 3,
+        "nExtraLottery": 1,
+        "nExtraThew": 90,
+        "nId": 11,
+        "nPoint": 99999999,
+        "nRdReliveTime": 3,
+        "nTenSweep": 1,
+        "nVipGift": 2001114
+      },
+      {
+        "bEpKick": 1,
+        "nAddCoin": 64,
+        "nAddExp": 64,
+        "nAddPveDrop": 31,
+        "nAddToken": 64,
+        "nAutoOnline": 1,
+        "nBoosterCompeteCoolDec": 5,
+        "nColorName": 2,
+        "nExtraLife": 3,
+        "nExtraLottery": 1,
+        "nExtraThew": 100,
+        "nId": 12,
+        "nPoint": 999999999,
+        "nRdReliveTime": 3,
+        "nTenSweep": 1,
+        "nVipGift": 2001114
+      }
+    ],
+    "rules": "Vòng VIP cần VIP từ cấp 3 còn hạn, mỗi lượt dùng 10 Quả cầu. Giữ nguyên 10 ô và trọng số nguồn loại 3, chỉ nhận một ô ngoài; không nhân 10 quà và không nhận vòng trong. Trứng vàng, trứng truyện tranh, Nguyên bảo và lệnh bài nhận dưới dạng vật phẩm trong túi; các bộ mở chưa được xác minh không tự đổi sang quà khác. Không cộng điểm BXH loại 14. Dùng thông tin điểm và hạn VIP của nhân vật, không dựa vào biểu tượng VIP trong phòng."
+  },
+  "campaignRank": {
+    "tiers": [
+      {
+        "min": 1,
+        "max": 1,
+        "sourcePresentId": 2004461,
+        "rewards": [
+          {
+            "kind": "item",
+            "id": 3000151,
+            "quantity": 500
+          }
+        ]
+      },
+      {
+        "min": 2,
+        "max": 2,
+        "sourcePresentId": 2004462,
+        "rewards": [
+          {
+            "kind": "item",
+            "id": 3000151,
+            "quantity": 350
+          }
+        ]
+      },
+      {
+        "min": 3,
+        "max": 5,
+        "sourcePresentId": 2004463,
+        "rewards": [
+          {
+            "kind": "item",
+            "id": 3000151,
+            "quantity": 200
+          }
+        ]
+      },
+      {
+        "min": 6,
+        "max": 10,
+        "sourcePresentId": 2004464,
+        "rewards": [
+          {
+            "kind": "item",
+            "id": 3000151,
+            "quantity": 100
+          }
+        ]
+      }
+    ],
+    "rules": "BXH tổng kỳ tính mọi lượt Vòng Quay May Mắn loại 14 đã hoàn tất từ đầu đến cuối kỳ; cần ít nhất 1 lượt, đồng lượt ưu tiên người đạt trước. Chốt một lần đúng hạn kết thúc kỳ, quà qua Hòm thư và độc lập với giải ngày. Nhóm hạng theo source; gói quà gốc thiếu nên lượng quà 500/350/200/100 Phiếu skin Tank và cách phá hòa là cấu hình riêng. Kết quả và quà đã chốt được giữ nguyên kể cả khi hòm thư đầy."
   }
 }

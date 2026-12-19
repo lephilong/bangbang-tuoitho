@@ -46,6 +46,8 @@ def initialize(*,start_worker=True):
     import cloud_purchase
     import native_event_tools,roulette_rank
     native_event_tools.initialize();roulette_rank.initialize()
+    import source_welfare
+    source_welfare.initialize()
     cloud_purchase.initialize(start_worker=start_worker)
 
 
@@ -164,7 +166,7 @@ def _status(db,ident,state,stamp,allowed):
         currency=cosmetic_shop.snapshot(db)['currency'][:3],open=opened,toolsOpen=lobby,eggRules=source['eggRules'],
         roulette=dict(**current,ticketPrice=source['roulette']['ticketPrice'],dailyBuyRemaining=source['roulette']['dailyBuyLimit']-today['bought'],
             canLogin=opened and 1<=level<=99 and not today['login'],loginClaimed=bool(today['login']),rules=source['roulette']['rules'],prizes=prizes,history=history,leaders=leaders,eggs=eggs),
-        cloud=cloud_purchase.snapshot(db,ident,stamp,allowed),tools=native_event_tools.snapshot(db,ident,state,stamp,allowed),rank=roulette_rank.snapshot(db,ident,stamp,allowed))
+        cloud=cloud_purchase.snapshot(db,ident,stamp,allowed),tools=native_event_tools.snapshot(db,ident,state,stamp,allowed),rank=roulette_rank.snapshot(db,ident,stamp,allowed),welfare=__import__('source_welfare').snapshot(db,ident,stamp,allowed))
 
 
 def status(username):
@@ -180,14 +182,14 @@ def status(username):
 
 def intent(payload):
     if not isinstance(payload,dict):raise RewardError('intent_invalid','Thao tác sự kiện không hợp lệ.')
-    action=payload.get('action');extra={'roulette_login':set(),'roulette_buy':{'count'},'roulette_spin':{'count'},'event_egg':{'itemId'},'tool_spin':{'itemId','count'},'cloud_buy':{'count','boxId','roundId'}}
+    action=payload.get('action');extra={'roulette_login':set(),'roulette_buy':{'count'},'roulette_spin':{'count'},'event_egg':{'itemId'},'tool_spin':{'itemId','count'},'tool_vip_spin':{'itemId','count'},'welfare_claim':{'eventId','rewardId'},'cloud_buy':{'count','boxId','roundId'}}
     if (not isinstance(action,str) or action not in extra or set(payload)!={'action','operationId','campaignId'}|extra[action]
         or not isinstance(payload.get('operationId'),str) or not events.ID.fullmatch(payload['operationId'])
         or not isinstance(payload.get('campaignId'),str) or not events.ID.fullmatch(payload['campaignId'])):
         raise RewardError('intent_invalid','Thao tác sự kiện không hợp lệ.')
     for key in extra[action]:
         if type(payload[key]) is not int or not 1<=payload[key]<=0x7fffffff:raise RewardError('intent_invalid','Số lượng hoặc mã sự kiện không hợp lệ.')
-    if 'count' in payload and not (payload['count'] in (1,10) if action in ('roulette_spin','tool_spin') else payload['count']<=20):raise RewardError('intent_invalid','Số lượt không hợp lệ.')
+    if 'count' in payload and not (payload['count'] in (1,10) if action in ('roulette_spin','tool_spin','tool_vip_spin') else payload['count']<=20):raise RewardError('intent_invalid','Số lượt không hợp lệ.')
     return {k:v for k,v in payload.items() if k!='operationId'}
 
 
@@ -204,7 +206,7 @@ def perform(username,payload):
                 receipt=json.loads(old['result']);packets=normal_shop._snapshot_packets(db,state)
             else:
                 if value_intent['campaignId']!=source['campaignId']:raise RewardError('campaign_changed','Kỳ đã đổi; mở lại bảng sự kiện.')
-                if not active(stamp) and value_intent['action']!='tool_spin':raise RewardError('campaign_closed','Ngoài thời gian của kỳ thử nghiệm.')
+                if not active(stamp) and value_intent['action'] not in ('tool_spin','tool_vip_spin','welfare_claim'):raise RewardError('campaign_closed','Ngoài thời gian của kỳ thử nghiệm.')
                 if not finance_fund._lobby(state):raise RewardError('event_phase','Về sảnh để dùng sự kiện.')
                 action=value_intent['action'];daily_row=daily(db,ident,stamp);count=value_intent.get('count',1);rows=[];paid=None
                 if action=='cloud_buy':
@@ -229,9 +231,12 @@ def perform(username,payload):
                         paid=dict(currency='cash',quantity=cost);extra=dict(ticketsAdded=count,message='Đã mua vé của kỳ thử nghiệm.');packets=normal_shop._snapshot_packets(db,state)
                     else:
                         if action=='roulette_spin':value,awards=spin(db,ident,count,allowed,stamp=stamp)
-                        elif action=='tool_spin':
+                        elif action=='welfare_claim':
+                            import source_welfare
+                            value=source_welfare.claim(db,ident,value_intent['eventId'],value_intent['rewardId'],stamp,allowed)
+                        elif action in ('tool_spin','tool_vip_spin'):
                             import native_event_tools
-                            value,awards=native_event_tools.use(db,ident,state,value_intent['itemId'],count,stamp,allowed)
+                            value,awards=native_event_tools.use(db,ident,state,value_intent['itemId'],count,stamp,allowed,vip=action=='tool_vip_spin')
                         else:value=open_egg(db,value_intent['itemId'],allowed)
                         rows=events._rewards(value['rewards']);packets=mail_rewards.commit_plan(db,state,value)
                 receipt=dict(operationId=op,profileId=ident,intent=value_intent,rewards=public_rewards(rows,allowed),awards=awards,paid=paid,createdAt=stamp,**extra)

@@ -1,0 +1,48 @@
+{
+  "build": "bb-vip-welfare-20261219j",
+  "python": {
+    "run": 180,
+    "failed": 0,
+    "skipped": 1,
+    "skipReason": "Native combat fixture unavailable locally"
+  },
+  "javascript": {
+    "run": 265,
+    "failed": 0
+  },
+  "newPythonGroups": 9,
+  "stagingBrowser": {
+    "availableEvents": 12,
+    "lockedEvents": 11,
+    "vipRealUse": true,
+    "vipTenBallCost": true,
+    "idempotent": true,
+    "totalRankRules": true,
+    "welfareRealClaim": true,
+    "returnAndPeakRules": true,
+    "narrowViewportWidth": 390,
+    "reloadPreserved": true,
+    "pageErrors": []
+  },
+  "isolatedSourceDatabase": {
+    "originalDatabaseModified": false,
+    "tenVipSlots": true,
+    "oneHundredBallsConsumed": true,
+    "idempotent": true,
+    "realOnlineRewardClaimed": true,
+    "totalRankClosed": true,
+    "totalRankMailClaimed": true
+  },
+  "publication": {
+    "github": "Pending commit/push at evidence generation",
+    "website": "Pending idle release: two native connections observed; do not restart with active players"
+  },
+  "limitations": [
+    "VIP random eggs, ingot and guild token are granted as inventory items; their new consumers are not part of this release.",
+    "Overall rank tiers are source evidence, but prize quantities and tie breaking are local policy.",
+    "Three welfare events use disclosed local schedules, rewards and eligibility rules.",
+    "Returning-player absence starts being observed at release; no earlier absence history is fabricated.",
+    "Online time is sampled approximately every 15 seconds, with a maximum accepted gap of 30 seconds.",
+    "Eleven battle event entries remain locked with missing rules listed in EVENTS_REMAINING_AUDIT.md."
+  ]
+}

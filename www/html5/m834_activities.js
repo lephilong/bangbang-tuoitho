@@ -6,18 +6,18 @@ import {sourceCompetition,sourceCompetitionPrizes,sourceEventGuide,sourceEventCh
 
 const unpublishedRules={
  351:'Đã mở vòng quay kỳ thử nghiệm: nhận vé, quay 1/10 lượt, mở trứng. Xem cấu hình riêng trước khi dùng vé.',
- 99007:'Chưa có ngưỡng vắng mặt và gói quà được xác nhận.',
- 99016:'Chưa có cấu hình từng đợt phát quà và phần thưởng.',
+ 99007:'Đã mở đợt quay lại: theo dõi vắng mặt, quà chào mừng và nhiệm vụ đăng nhập/thắng xếp hạng. Lịch và quà là cấu hình riêng.',
+ 99016:'Đã mở các đợt 19:30–21:30, cần kết nối game tại mốc. Lịch và quà là cấu hình riêng.',
  99035:'Đã mở Mua chung kỳ thử nghiệm: quà bảo đảm vào túi, giải chính qua Hòm thư. Xem rõ luật trước khi mua.',
  99036:'Đã mở kỳ thử nghiệm: mua quỹ, nhận quà 7 ngày. Lịch và Xu Vàng thanh toán là cấu hình riêng; xem rõ thể lệ trước khi mua.',
- 99042:'Chưa có mốc thời gian online và bảng quà tương ứng.',
+ 99042:'Đã mở quà online 5/15/30 phút, thời gian do máy chủ ghi nhận. Mốc và quà là cấu hình riêng.',
 };
 
 const NAMES={1:'Đấu đội',2:'Siêu giải đấu',3:'Giải đấu vui vẻ',4:'Đấu Trường',5:'Kẻ Hủy Diệt',14:'Xếp hạng',28:'Hỏa lực',32:'Bóng lửa'};
 const DESCRIPTIONS={1:'Cùng đồng đội tham gia giải đấu theo lịch sự kiện.',2:'Giải đấu theo lịch mở của máy chủ.',3:'Tham gia các trận đấu sự kiện để nhận vật phẩm.',4:'Trận đấu sự kiện với phần thưởng vật liệu và ngọc.',5:'Đối đầu Kẻ Hủy Diệt theo lịch sự kiện.',14:'Tham gia xếp hạng từ 09:00 đến 22:00 hằng ngày.',28:'Chế độ Hỏa lực theo lịch sự kiện.',32:'Chế độ Bóng lửa theo lịch sự kiện.',107:'Hàng hóa chung toàn máy chủ. Số lượng và kỳ làm mới được cập nhật trực tiếp.',137:'Dùng Vé Vòng Quay để quay thưởng; đổi Vé VP lấy trứng Tank.',135:'Vòng quay sự kiện riêng, mở theo lịch máy chủ.',7:'Quà tri ân dành cho người chơi quay trở lại.',16:'Phần thưởng online trong khung giờ cao điểm.',35:'Mua chung vật phẩm trong thời gian sự kiện.',36:'Gói đầu tư và quà theo mốc sự kiện.',42:'Phần thưởng trao theo giờ máy chủ.',124:'Quà theo cấp nhân vật, Tank và trợ thủ.',40:'Cùng tiếp lửa để mở các mốc thưởng toàn máy chủ.'};
 const el=(tag,text,cls)=>Object.assign(document.createElement(tag),{className:cls||'',...(text==null?{}:{textContent:String(text)})});
 
-const alwaysOpen={309:'mystery',990040:'bonfire',350:'wheel',99124:'growth',99036:'finance',351:'roulette14',99035:'cloud'};
+const alwaysOpen={309:'mystery',990040:'bonfire',350:'wheel',99124:'growth',99036:'finance',351:'roulette14',99035:'cloud',99007:'returning',99016:'online_peak',99042:'online_rewards'};
 export function activityImplemented(row){return row.nId===39||row.nId===8||Object.hasOwn(alwaysOpen,row.nId);}
 export function filterActivities(rows,filter){
  return rows.filter(row=>filter==='available'?activityImplemented(row):filter==='locked'?!activityImplemented(row):true);
@@ -39,7 +39,7 @@ export function activityRoute(row,context){
  return activityAvailability(row,context).route;
 }
 function activityTime(row){
- if([99036,351,99035].includes(row.nId))return 'Kỳ thử nghiệm · xem lịch và luật trước khi tham gia';
+ if([99036,351,99035,99007,99016,99042].includes(row.nId))return 'Kỳ thử nghiệm · xem lịch và luật trước khi tham gia';
  const source=sourceCompetition(row.nId);
  if(source)return source.text+' (giờ Việt Nam)';
  if(unpublishedRules[row.nId])return 'Chưa có lịch mở được xác nhận';
@@ -78,7 +78,7 @@ export class M834Activities extends M831Events{
   if(!guide||!this.data)return;
   const panel=this.dialog(NAMES[row.nType]||row.szName);
   panel.dataset.testid='activity-guide-dialog';
-  const trial=[99036,351,99035].includes(row.nId);
+  const trial=[99036,351,99035,99007,99016,99042].includes(row.nId);
   panel.append(el('p',trial?'Đã mở kỳ thử nghiệm chơi thật. Các luật chưa xác minh có cấu hình riêng được công bố trong bảng sự kiện trước khi dùng vé hoặc tiền.':'Chưa mở để chơi hoặc nhận thưởng. Các điều kiện và bảng quà bên dưới đang được đối chiếu.','m831-total'));
   panel.append(el('h3','Luật sự kiện'));
   const list=el('ul');

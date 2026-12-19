@@ -1,0 +1,163 @@
+{
+  "sourceTablesSha256": "301148a200b341d1949f81d4a8e418ff58d7c53e8e932f7bc9041e4c8f0f1da1",
+  "vipRows": [
+    {
+      "iCount": 1,
+      "nBuyItemID": 2600004,
+      "nDropRate": 12726,
+      "nID": 16,
+      "nItemID": 2002053,
+      "nNeedItemId": 2600004,
+      "nShowLucky": 2,
+      "nSpecialType": 2,
+      "nType": 3
+    },
+    {
+      "iCount": 1,
+      "nBuyItemID": 2600004,
+      "nDropRate": 2247886,
+      "nID": 17,
+      "nItemID": 2005022,
+      "nNeedItemId": 2600004,
+      "nSpecialType": 1,
+      "nType": 3
+    },
+    {
+      "iCount": 1,
+      "nBuyItemID": 2600004,
+      "nDropRate": 302135,
+      "nID": 18,
+      "nItemID": 3800005,
+      "nNeedItemId": 2600004,
+      "nShowLucky": 1,
+      "nSpecialType": 1,
+      "nType": 3
+    },
+    {
+      "iCount": 1,
+      "nBuyItemID": 2600004,
+      "nDropRate": 299718,
+      "nID": 19,
+      "nItemID": 3000055,
+      "nNeedItemId": 2600004,
+      "nSpecialType": 1,
+      "nType": 3
+    },
+    {
+      "iCount": 1,
+      "nBuyItemID": 2600004,
+      "nDropRate": 2247886,
+      "nID": 20,
+      "nItemID": 2700003,
+      "nNeedItemId": 2600004,
+      "nSpecialType": 1,
+      "nType": 3
+    },
+    {
+      "iCount": 1,
+      "nBuyItemID": 2600004,
+      "nDropRate": 22479,
+      "nID": 21,
+      "nItemID": 2004154,
+      "nNeedItemId": 2600004,
+      "nShowLucky": 2,
+      "nSpecialType": 2,
+      "nType": 3
+    },
+    {
+      "iCount": 1,
+      "nBuyItemID": 2600004,
+      "nDropRate": 2247886,
+      "nID": 22,
+      "nItemID": 2004155,
+      "nNeedItemId": 2600004,
+      "nSpecialType": 1,
+      "nType": 3
+    },
+    {
+      "iCount": 1,
+      "nBuyItemID": 2600004,
+      "nDropRate": 71680,
+      "nID": 23,
+      "nItemID": 4400005,
+      "nNeedItemId": 2600004,
+      "nShowLucky": 1,
+      "nSpecialType": 1,
+      "nType": 3
+    },
+    {
+      "iCount": 1,
+      "nBuyItemID": 2600004,
+      "nDropRate": 299718,
+      "nID": 24,
+      "nItemID": 3000006,
+      "nNeedItemId": 2600004,
+      "nSpecialType": 1,
+      "nType": 3
+    },
+    {
+      "iCount": 1,
+      "nBuyItemID": 2600004,
+      "nDropRate": 2247886,
+      "nID": 25,
+      "nItemID": 2003004,
+      "nNeedItemId": 2600004,
+      "nSpecialType": 1,
+      "nType": 3
+    }
+  ],
+  "vipSourceRequirement": {
+    "minimumVip": 3,
+    "ballsPerSpin": 10,
+    "oneOuterNoInner": true
+  },
+  "fixedPacks": [
+    {
+      "iBind": 1,
+      "iCount": 5888,
+      "nGiveType": 2,
+      "nPresentId": 2002053,
+      "nReuseA": 3
+    },
+    {
+      "iBind": 1,
+      "iCount": 500,
+      "nGiveType": 1,
+      "nPresentId": 2004154,
+      "nReuseA": 3000151
+    }
+  ],
+  "missingVipRandomStepIds": [
+    16010124,
+    16010125,
+    16010004
+  ],
+  "missingReturningStageType8": true,
+  "missingQuestGroups": [
+    70,
+    71
+  ],
+  "missingOnlinePeakPeriodAndRewards": true,
+  "missingGlobalTimeThresholdAndRewards": true,
+  "build": "bb-vip-welfare-20261219j",
+  "runtimeCatalogSha256": "9ea3c39632e08a52a687206da464504a19989fa42b2fdc28c50544eaeecb5380",
+  "welfareCatalogSha256": "532173ba0a8d2ff9dacc33c0bf0eff66e9cb3f19ec22644efcbab7eeffe2ec8a",
+  "controllers": [
+    {
+      "path": "view/roulette/GamblingWindow.as",
+      "sha256": "7737d1ef523a6dfb9417780f05ae5b2f0aa0ac74faf90a02c1716d24c34a8865"
+    },
+    {
+      "path": "view/roulette/LuckRouletteView.as",
+      "sha256": "01397660068f5bce161b0cd88f0cd8ff5fe0db3f8f941a88a25c7b997c7c0fd8"
+    },
+    {
+      "path": "control/act/ActTool.as",
+      "sha256": "3e8127a0cf8274736a36473b993d27592744d3e4113263a1c91b05047d1e15e3"
+    },
+    {
+      "path": "control/act/OnlinePeakManager.as",
+      "sha256": "b553e9464d8d3965f286d30492adbebf61f28c2d0521e35f9458760cbc3ec50b"
+    }
+  ]
+}

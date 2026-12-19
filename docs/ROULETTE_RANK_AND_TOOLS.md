@@ -30,8 +30,7 @@ Kỳ hiện tại dùng cấu hình riêng được công bố trong giao diện
   Thay đổi quà sau này cũng không thay phần thưởng đã chốt đang chờ gửi.
 
 Lịch ngày, điều kiện tối thiểu, phá hòa và lượng quà là **cấu hình riêng**, không
-được mô tả là luật thưởng máy chủ thương mại gốc. Chưa có thưởng tổng kết cả kỳ
-riêng ngoài các giải ngày này.
+được mô tả là luật thưởng máy chủ thương mại gốc. Bản j đã bổ sung [BXH tổng kỳ](VIP_AND_WELFARE.md) độc lập với giải ngày.
 
 ## Vé Siêu Quay 8000245
 
@@ -66,7 +65,7 @@ GamblingWindow khi dùng loại đạo cụ này; GamblingWindow có chế độ
 - Ô Đá Thô 3000153 được mở ngay thành 1 Tinh thể Ánh Trăng hoặc 1 Tinh thể
   Mặt Trời với tỷ lệ 50/50 riêng. Nguồn mô tả có hai loại này nhưng không đủ
   bảng rơi để xác minh tỷ lệ và lượng gốc.
-- “Dùng 10 quả” là 10 lượt thường. Chưa bổ sung vòng VIP loại 3.
+- “Dùng 10 quả” là 10 lượt thường. Bản j đã bổ sung [vòng VIP loại 3](VIP_AND_WELFARE.md), dùng 10 quả/lượt và cần VIP 3 còn hạn.
 
 Hai đạo cụ lấy từ túi thật, không thay bằng vé lưu riêng của kỳ loại 14. Đạo cụ
 còn trong túi vẫn sử dụng được sau khi kỳ thử nghiệm kết thúc. Chỉ dùng ở sảnh;

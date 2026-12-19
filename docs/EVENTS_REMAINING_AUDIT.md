@@ -5,13 +5,15 @@ chơi thật**; xem [luật nguồn, cấu hình riêng và hướng dẫn](SOUR
 Bản mới `bb-source-extras-20261219i` có **thưởng BXH ngày, Vé Siêu Quay và
 Quả cầu thần bí dùng được**; [hướng dẫn và giới hạn nguồn](ROULETTE_RANK_AND_TOOLS.md).
 Quỹ đầu tư đã mở trước đó: [hướng dẫn](FINANCE_FUND.md).
-Danh mục hiện có 23 mục: 9 mục đã có chức năng và 14 mục chưa có đủ luật máy chủ.
+Bản `bb-vip-welfare-20261219j` thêm vòng VIP, BXH tổng kỳ và ba mục quà bằng
+cấu hình riêng: [luật và giới hạn](VIP_AND_WELFARE.md).
+Danh mục hiện có 23 mục: 12 mục có chức năng và 11 mục thi đấu còn khóa.
 Không được dùng trạng thái “đạt điều kiện” của client để tự mở phòng, thu tiền,
 trừ vé hoặc phát thưởng.
 
 ## Thay đổi có thể kiểm tra trên web
 
-- Bộ lọc Tất cả / Sự kiện có sẵn / Sự kiện chưa mở, số lượng 23 / 9 / 14.
+- Bộ lọc Tất cả / Sự kiện có sẵn / Sự kiện chưa mở, số lượng 23 / 12 / 11.
 - Luật & điều kiện hiển thị cấp nhân vật, trạng thái sảnh, lịch giờ Việt Nam và
   số tank vĩnh viễn đang sở hữu. Tank thuê và bản trùng không đủ điều kiện 5 tank.
 - Điều kiện cập nhật khi thông tin tài khoản hoặc giờ máy chủ thay đổi; thiếu
@@ -57,7 +59,7 @@ Bộ dữ liệu đang có là snapshot mẫu của dự án đang sử dụng, 
 mại Bang Bang hoặc máy chủ Netzone hiện tại. Mã client mô tả giao thức và cách
 trình bày, không cung cấp toàn bộ cách tính thưởng của máy chủ.
 
-## Danh sách đầy đủ 14 mục chưa mở
+## Danh sách đầy đủ 11 mục thi đấu chưa mở
 
 | ID hoạt động | Sự kiện | Đã tìm được | Còn thiếu để chơi và nhận thưởng đúng luật |
 | --- | --- | --- | --- |
@@ -67,12 +69,9 @@ trình bày, không cung cấp toàn bộ cách tính thưởng của máy chủ
 | 4, 6, 7 | Tăng rơi PvP | Enum AT_PVP_MATCH_MULTI_DROP, danh sách map và tham số | Bảng rơi cơ sở, ý nghĩa và cách áp dụng tham số, quyết toán chống nhận trùng |
 | 401, 402 | Hỏa lực | RuleDescription 2, cấp 8, 5 tank vĩnh viễn, đồng đội không trùng tank | Hệ số máu/tốc bắn/hồi chiêu/khống chế/hồi sinh và thưởng trận |
 | 403, 404 | Bóng lửa | RuleDescription 5, cấp 8, Q/đạo cụ/dung nham, 8 tank theo tuần | Danh sách tank do máy chủ chọn, lực đẩy theo HP, bảng rơi, sát thương và thưởng |
-| 99007 | Người chơi quay lại | Stage loại 8, nhiệm vụ đăng nhập nhóm 70 và thắng nhóm 71 | Ngưỡng vắng mặt, các dòng Stage loại 8 và Quest nhóm 70/71 trong cấu hình phát thưởng |
-| 99016 | Online cao điểm | Thông báo bắt đầu và từng đợt từ máy chủ | Chu kỳ szParam1, lịch và phần thưởng từng đợt |
-| 99042 | Thưởng giờ toàn máy chủ | NotifyGlobalTimeAwardInfo.m_awardTime | Giờ phát, điều kiện được nhận và bảng thưởng |
 
 Các dòng có nhiều ID là nhiều phiên lịch của cùng loại hoạt động, tổng cộng
-đúng 14 mục. Không dùng phần thưởng hiển thị trên nút/szDropItems làm định lượng
+đúng 11 mục. Không dùng phần thưởng hiển thị trên nút/szDropItems làm định lượng
 phần thưởng để cấp cho nhân vật.
 
 ### Mâu thuẫn vé vòng quay cần giữ rõ
@@ -103,3 +102,7 @@ Bản h bổ sung các bảng vé, lượt quay, đợt và suất Mua chung ri�
 Kết quả kiểm tra bản f được giữ trong liên kết bằng chứng lịch sử ở trên;
 kết quả chơi thật của bản g/h có trong hướng dẫn từng sự kiện và bằng chứng
 phát hành tương ứng.
+
+Ba mục quà 99007/99016/99042 trước đây khóa do thiếu bảng máy chủ đã mở
+bằng luật riêng công bố trong bản j. Không có thêm bằng chứng rằng các lịch,
+ngưỡng và lượng quà riêng đó là cấu hình Netzone.

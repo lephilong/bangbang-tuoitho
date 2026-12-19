@@ -406,6 +406,8 @@ def _settle(db, state, arena, now, *, player=None):
     netzone_events.record_match(db, ident, summary)
     import netzone_quests
     netzone_quests.record_match(db, ident, summary)
+    import source_welfare
+    source_welfare.record_match(db, ident, summary)
     db.execute('DELETE FROM match_history WHERE profile_id=? AND match_uuid NOT IN '
                '(SELECT match_uuid FROM match_history WHERE profile_id=? ORDER BY ended_ms DESC,match_uuid DESC LIMIT ?)',
                (ident, ident, HISTORY_LIMIT))
