@@ -1,0 +1,30 @@
+{
+  "checkedAt": "2026-12-19T05:38:38.610982+00:00",
+  "runtimeCommit": "79fbdd60f760a4d8e25a01a225d7c503ac4d768b",
+  "build": "bb-arena-20261219n",
+  "githubBranches": [
+    "master",
+    "codex/lobby-hud-reference"
+  ],
+  "githubVerified": true,
+  "stageVerifiedRuntimeFiles": 72,
+  "stageStopped": true,
+  "productionState": "waiting_for_idle",
+  "productionNativeConnections": 2,
+  "productionHealthy": true,
+  "baselineCommit": "4cc4ba4844f9a6155367fb4787aba2e69d612eb4",
+  "baselineBuild": "bb-source-extras-20261219i",
+  "queueFolder": "/srv/bb-html5/backups/queued-arena-79fbdd60f760",
+  "watcherPid": 15436,
+  "idleRequirement": {
+    "zeroConnectionObservations": 3,
+    "intervalSeconds": 15,
+    "expiresAfterHours": 24
+  },
+  "publicVerification": {
+    "process": 16716,
+    "pinnedFiles": 35,
+    "state": "waiting"
+  },
+  "note": "Prepared, committed and queued; not yet verified live. The process waits for idle and backs up code/DB before restarting. No staging database is deployed."
+}
