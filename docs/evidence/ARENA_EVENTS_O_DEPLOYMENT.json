@@ -28,5 +28,8 @@
     "state": "waiting"
   },
   "supersededRelease": "79fbdd60f760a4d8e25a01a225d7c503ac4d768b",
-  "note": "Website is not yet verified on o. Do not report this queued release as live. Stage DB is never deployed."
+  "note": "Website is not yet verified on o. Do not report this queued release as live. Stage DB is never deployed.",
+  "supersededBy": "bb-arena-20261219p",
+  "supersededRuntimeCommit": "e12f4cabce331e2daf39b72bb6c1b5fef0feb157",
+  "subsequentState": "superseded_before_deployment"
 }

@@ -1,0 +1,35 @@
+{
+  "checkedAt": "2026-12-19T09:01:16.565742+00:00",
+  "build": "bb-arena-20261219p",
+  "runtimeCommit": "e12f4cabce331e2daf39b72bb6c1b5fef0feb157",
+  "githubBranches": [
+    "master",
+    "codex/lobby-hud-reference"
+  ],
+  "githubPushed": true,
+  "productionState": "waiting_for_idle",
+  "productionNativeConnections": 2,
+  "productionHealthy": true,
+  "publicObservedBuild": "bb-source-extras-20261219i",
+  "publicLoginVerified": true,
+  "baselineCommit": "4cc4ba4844f9a6155367fb4787aba2e69d612eb4",
+  "verifiedLiveBaselineFiles": 85,
+  "verifiedStageFiles": 85,
+  "stageStopped": true,
+  "queueFolder": "/srv/bb-html5/backups/queued-arena-e12f4cabce33",
+  "watcherPid": 6369,
+  "watcherRunning": true,
+  "deployCodeHashValid": true,
+  "condition": {
+    "zeroConnectionObservations": 3,
+    "intervalSeconds": 15,
+    "expiresAfterHours": 24
+  },
+  "publicVerification": {
+    "pid": 4240,
+    "pinnedFiles": 46,
+    "state": "waiting"
+  },
+  "supersededRelease": "1eddd3c5762d304c0a7fa95dad4f2a0f66a05bf7",
+  "note": "Queued release is NOT live yet. Deployment backs up production code/database, validates pinned stage hashes and live baseline, restarts only after zero native connections, verifies health/HTTP/gzip hashes, rolls back code on failure. Never deploy QA database."
+}
