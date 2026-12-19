@@ -107,3 +107,30 @@ Các truy vấn bổ sung có tính tới hậu tố phiên bản trên URL và 
 ### Tài liệu về cơ chế trận
 
 Danh mục lưu trữ 4399 và bài giới thiệu cùng thời ghi nhận tên các chế độ và cách chơi Bóng lửa. Bài Santa tháng 12/2017 mô tả chiếc tank do người chơi điều khiển. Chưa có tài liệu đọc được về điều kiện chuyển đợt hoặc cách NPC Santa chọn điểm ném quà trên map 81. Chưa có bản lưu xác minh được hình học map 130. Bản game đang dùng các mốc Santa và map 34 được ghi trên trang kiểm thử. [Giới thiệu Bóng lửa năm 2016](https://kknews.cc/zh-tw/game/e99zlby.html) · [Bài kỹ năng tank Santa năm 2017](https://m.juxia.com/news/2017-12-23/260946.html)
+
+## Lần theo TankLoader đến manifest tài nguyên
+
+- Bản lưu Tanktang ngày 11/11/2016 gọi TankLoader.swf trên cùng host. Tham số v được ghép từ giá trị phiên bản trong trang, không phải một số phiên bản cố định trong đường dẫn nhúng. [Bản lưu trang khởi chạy đã đọc](https://web.archive.org/web/20161111185734id_/http://rez.vn.tanktang.com/tankLoader.html)
+- Sáu tệp TankLoader local thuộc bốn nhóm khác nhau theo SHA-256. Cả bốn đọc được dưới dạng SWF nén chuẩn và đều có các tên loaderConfig.cub, fileList.xml, resConfig.cub và TankLib.dat. Đối chiếu với ConfigInitializer.as dòng 70–84 và 293–297 xác nhận loader đọc loaderConfig.cub khi chưa có libVersion, rồi dùng phiên bản đó để tải manifest ở thư mục rez. TankLoader.as dòng 924–938 cho thấy tên manifest và cấu hình tài nguyên có thể được truyền vào từ trang chạy.
+- Bản loaderConfig local thu từ WinINet có giá trị libVersion là 180302. Bản trong kho Netzone đặt một giá trị khác. Hai tệp này xác nhận cách client chọn phiên bản tài nguyên, chưa xác định giá trị của tham số v trong lần chạy web lưu năm 2016.
+
+### Đường dẫn từ manifest
+
+Trong năm bản XML/JSON đọc được, các mục map 130 khớp nhau về tên ánh xạ. Các bản bao gồm cả bản sao nguyên byte và một bản xuất JSON. Mỗi bảng có 13 mục thuộc map 130, gồm hai tệp bản đồ, bốn mục thiết lập stage và bầu trời, cùng bảy mục ảnh. Sáu tệp manifest đóng gói còn lại chưa đọc được như XML/JSON thông thường trong lượt này.
+
+| Tên trong manifest | Tên tài nguyên được ánh xạ |
+| --- | --- |
+| data130.map | 9f52f89c383ac78421a247ed546787bc.map |
+| data130.xml | ca18b6f5f2d88b3b4767da5a90be31d3.xml |
+| stage130.aset | 25eddd1265ce13181a3763300ccc8a11.aset |
+| stage130.set | aeeb84df9b531de1ef9da6785737ab26.set |
+| stage130_sky.aset | a7f78d832f0f00108b4ed7f19ec349e6.aset |
+| stage130_sky.set | 8a7dff1480f4aec0ca534094aee58059.set |
+
+Đã kiểm 26 tên tệp trong cây tài nguyên trên ổ E, gồm tên thường và tên lưu của 13 mục map 130. Không có tệp trùng tên trong cây đã rà. Phép kiểm tra đối chứng tìm được data81.map dung lượng 32.562 byte và một tệp 0 byte mang tên ánh xạ của nó ở mirror. Đường dẫn xuất hiện trong manifest xác nhận định danh tài nguyên. Tệp map 81 dưới tên thường là bằng chứng riêng về nội dung có thể đọc được.
+
+### Kết quả theo bản lưu
+
+Wayback CDX và Arquivo.pt đều trả danh sách rỗng khi tra bốn đường dẫn TankLoader.swf, loaderConfig.cub, rez/fileList.xml và rez/resConfig.cub trên host Tanktang Việt Nam. Wayback Availability cũng trả danh sách rỗng cho 12 lượt tra bốn đường dẫn đó trên các host 4399, KUL apk105 và CGame VNMB. Các lượt tra cấu hình với hậu tố 180302 và tám lượt tra tên thường, tên ánh xạ của stage130.aset và stage130.set không có bản lưu. Kết quả này chưa khôi phục được nội dung map hoặc thiết lập địa hình.
+
+Bốn nhóm SWF local có định danh thông báo đợt, nhưng chưa tìm thấy tên script suicide01_ai trong các chuỗi đã đối chiếu. Năm manifest đọc được cũng chưa có mục tên script này. Với Santa, dữ liệu map 81 vẫn xác nhận các bản ghi sinh NPC và lệnh theo đợt. Điều kiện máy chủ đổi đợt và thuật toán ném quà chưa xác minh được.
