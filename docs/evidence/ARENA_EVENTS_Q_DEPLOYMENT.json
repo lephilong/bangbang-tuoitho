@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-19T09:15:16.132345+00:00",
+  "checkedAt": "2026-12-19T10:00:16.783632+00:00",
   "build": "bb-arena-20261219q",
   "runtimeCommit": "c6c82a083bc994241d15742504cdaa4bcb998fe8",
   "githubBranches": [
@@ -31,5 +31,8 @@
     "state": "waiting"
   },
   "supersededRelease": "e12f4cabce331e2daf39b72bb6c1b5fef0feb157",
-  "note": "The queued q release is NOT yet live. The p release was superseded before deployment. Code/database backup, hash/health/HTTP checks and rollback are retained. Never deploy QA database."
+  "note": "The queued q release is NOT yet live. The p release was superseded before deployment. Code/database backup, hash/health/HTTP checks and rollback are retained. Never deploy QA database.",
+  "queuedAtApprox": 1797671735,
+  "expiresAtApprox": 1797758135,
+  "latestSourceReview": "ARENA_SOURCE_AUDIT_R.json"
 }

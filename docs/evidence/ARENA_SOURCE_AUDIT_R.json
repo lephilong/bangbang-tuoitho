@@ -1,0 +1,480 @@
+{
+  "checkedAt": "2026-12-19T10:00:16.783632+00:00",
+  "runtimeBuildRetained": "bb-arena-20261219q",
+  "runtimeChange": false,
+  "map130Recovered": false,
+  "originalSantaAIRecovered": false,
+  "newMapXmlMapping": {
+    "logical": "zh_CN/map/data130.xml",
+    "mapped": "zh_CN/map/ca18b6f5f2d88b3b4767da5a90be31d3.xml"
+  },
+  "plainXmlProbes": [
+    {
+      "logical": "zh_CN/map/data130.xml",
+      "url": "https://cf4vn.bar/rez/zh_CN/map/data130.xml",
+      "error": "HTTPError",
+      "httpStatus": 404,
+      "usableMapData": false,
+      "classification": "no usable map XML recovered"
+    },
+    {
+      "logical": "zh_CN/map/data130.xml",
+      "url": "https://cf4vn.bar/rez/zh_CN/map/ca18b6f5f2d88b3b4767da5a90be31d3.xml",
+      "error": "HTTPError",
+      "httpStatus": 404,
+      "usableMapData": false,
+      "classification": "no usable map XML recovered"
+    },
+    {
+      "logical": "zh_CN/map/data130.xml",
+      "url": "https://netzone.id.vn/rez/zh_CN/map/data130.xml",
+      "error": "HTTPError",
+      "httpStatus": 404,
+      "usableMapData": false,
+      "classification": "no usable map XML recovered"
+    },
+    {
+      "logical": "zh_CN/map/data130.xml",
+      "url": "https://netzone.id.vn/rez/zh_CN/map/ca18b6f5f2d88b3b4767da5a90be31d3.xml",
+      "error": "HTTPError",
+      "httpStatus": 404,
+      "usableMapData": false,
+      "classification": "no usable map XML recovered"
+    },
+    {
+      "logical": "zh_CN/map/data130.xml",
+      "url": "https://bangbang.goltong.io.vn/rez/zh_CN/map/data130.xml",
+      "httpStatus": 200,
+      "bytes": 80,
+      "sha256": "f2f0ee853da2f9b15293db8dc110b464a30451539920820c4a0b12b5c791d48c",
+      "plainXml": true,
+      "root": "config",
+      "attributes": {},
+      "usableMapData": false,
+      "classification": "generic config/localDatas response, no map geometry; rejected despite HTTP200"
+    },
+    {
+      "logical": "zh_CN/map/data130.xml",
+      "url": "https://bangbang.goltong.io.vn/rez/zh_CN/map/ca18b6f5f2d88b3b4767da5a90be31d3.xml",
+      "httpStatus": 200,
+      "bytes": 80,
+      "sha256": "f2f0ee853da2f9b15293db8dc110b464a30451539920820c4a0b12b5c791d48c",
+      "plainXml": true,
+      "root": "config",
+      "attributes": {},
+      "usableMapData": false,
+      "classification": "generic config/localDatas response, no map geometry; rejected despite HTTP200"
+    },
+    {
+      "logical": "zh_CN/map/data130.xml",
+      "url": "https://raw.githubusercontent.com/VuongGiaKayn98/BangBang_Offline/c1cf0f2bec9a35ee16066c47800703027d9b80e2/www/rez/zh_CN/map/data130.xml",
+      "error": "HTTPError",
+      "httpStatus": 404,
+      "usableMapData": false,
+      "classification": "no usable map XML recovered"
+    },
+    {
+      "logical": "zh_CN/map/data130.xml",
+      "url": "https://raw.githubusercontent.com/VuongGiaKayn98/BangBang_Offline/c1cf0f2bec9a35ee16066c47800703027d9b80e2/www/rez/zh_CN/map/ca18b6f5f2d88b3b4767da5a90be31d3.xml",
+      "error": "HTTPError",
+      "httpStatus": 404,
+      "usableMapData": false,
+      "classification": "no usable map XML recovered"
+    },
+    {
+      "logical": "zh_CN/map/data81.xml",
+      "url": "https://cf4vn.bar/rez/zh_CN/map/data81.xml",
+      "error": "HTTPError",
+      "httpStatus": 404,
+      "usableMapData": false,
+      "classification": "no usable map XML recovered"
+    },
+    {
+      "logical": "zh_CN/map/data81.xml",
+      "url": "https://cf4vn.bar/rez/zh_CN/map/8d88df46ca49364042ade8888817aa82.xml",
+      "error": "HTTPError",
+      "httpStatus": 404,
+      "usableMapData": false,
+      "classification": "no usable map XML recovered"
+    },
+    {
+      "logical": "zh_CN/map/data81.xml",
+      "url": "https://netzone.id.vn/rez/zh_CN/map/data81.xml",
+      "error": "HTTPError",
+      "httpStatus": 404,
+      "usableMapData": false,
+      "classification": "no usable map XML recovered"
+    },
+    {
+      "logical": "zh_CN/map/data81.xml",
+      "url": "https://netzone.id.vn/rez/zh_CN/map/8d88df46ca49364042ade8888817aa82.xml",
+      "error": "HTTPError",
+      "httpStatus": 404,
+      "usableMapData": false,
+      "classification": "no usable map XML recovered"
+    },
+    {
+      "logical": "zh_CN/map/data81.xml",
+      "url": "https://bangbang.goltong.io.vn/rez/zh_CN/map/data81.xml",
+      "httpStatus": 200,
+      "bytes": 80,
+      "sha256": "f2f0ee853da2f9b15293db8dc110b464a30451539920820c4a0b12b5c791d48c",
+      "plainXml": true,
+      "root": "config",
+      "attributes": {},
+      "usableMapData": false,
+      "classification": "generic config/localDatas response, no map geometry; rejected despite HTTP200"
+    },
+    {
+      "logical": "zh_CN/map/data81.xml",
+      "url": "https://bangbang.goltong.io.vn/rez/zh_CN/map/8d88df46ca49364042ade8888817aa82.xml",
+      "httpStatus": 200,
+      "bytes": 80,
+      "sha256": "f2f0ee853da2f9b15293db8dc110b464a30451539920820c4a0b12b5c791d48c",
+      "plainXml": true,
+      "root": "config",
+      "attributes": {},
+      "usableMapData": false,
+      "classification": "generic config/localDatas response, no map geometry; rejected despite HTTP200"
+    },
+    {
+      "logical": "zh_CN/map/data81.xml",
+      "url": "https://raw.githubusercontent.com/VuongGiaKayn98/BangBang_Offline/c1cf0f2bec9a35ee16066c47800703027d9b80e2/www/rez/zh_CN/map/data81.xml",
+      "error": "HTTPError",
+      "httpStatus": 404,
+      "usableMapData": false,
+      "classification": "no usable map XML recovered"
+    },
+    {
+      "logical": "zh_CN/map/data81.xml",
+      "url": "https://raw.githubusercontent.com/VuongGiaKayn98/BangBang_Offline/c1cf0f2bec9a35ee16066c47800703027d9b80e2/www/rez/zh_CN/map/8d88df46ca49364042ade8888817aa82.xml",
+      "error": "HTTPError",
+      "httpStatus": 404,
+      "usableMapData": false,
+      "classification": "no usable map XML recovered"
+    },
+    {
+      "logical": "zh_CN/map/data80.xml",
+      "url": "https://cf4vn.bar/rez/zh_CN/map/data80.xml",
+      "error": "HTTPError",
+      "httpStatus": 404,
+      "usableMapData": false,
+      "classification": "no usable map XML recovered"
+    },
+    {
+      "logical": "zh_CN/map/data80.xml",
+      "url": "https://cf4vn.bar/rez/zh_CN/map/4c3161b285a9db154df648ae92cbe81b.xml",
+      "error": "HTTPError",
+      "httpStatus": 404,
+      "usableMapData": false,
+      "classification": "no usable map XML recovered"
+    },
+    {
+      "logical": "zh_CN/map/data80.xml",
+      "url": "https://netzone.id.vn/rez/zh_CN/map/data80.xml",
+      "error": "HTTPError",
+      "httpStatus": 404,
+      "usableMapData": false,
+      "classification": "no usable map XML recovered"
+    },
+    {
+      "logical": "zh_CN/map/data80.xml",
+      "url": "https://netzone.id.vn/rez/zh_CN/map/4c3161b285a9db154df648ae92cbe81b.xml",
+      "error": "HTTPError",
+      "httpStatus": 404,
+      "usableMapData": false,
+      "classification": "no usable map XML recovered"
+    },
+    {
+      "logical": "zh_CN/map/data80.xml",
+      "url": "https://bangbang.goltong.io.vn/rez/zh_CN/map/data80.xml",
+      "httpStatus": 200,
+      "bytes": 80,
+      "sha256": "f2f0ee853da2f9b15293db8dc110b464a30451539920820c4a0b12b5c791d48c",
+      "plainXml": true,
+      "root": "config",
+      "attributes": {},
+      "usableMapData": false,
+      "classification": "generic config/localDatas response, no map geometry; rejected despite HTTP200"
+    },
+    {
+      "logical": "zh_CN/map/data80.xml",
+      "url": "https://bangbang.goltong.io.vn/rez/zh_CN/map/4c3161b285a9db154df648ae92cbe81b.xml",
+      "httpStatus": 200,
+      "bytes": 80,
+      "sha256": "f2f0ee853da2f9b15293db8dc110b464a30451539920820c4a0b12b5c791d48c",
+      "plainXml": true,
+      "root": "config",
+      "attributes": {},
+      "usableMapData": false,
+      "classification": "generic config/localDatas response, no map geometry; rejected despite HTTP200"
+    },
+    {
+      "logical": "zh_CN/map/data80.xml",
+      "url": "https://raw.githubusercontent.com/VuongGiaKayn98/BangBang_Offline/c1cf0f2bec9a35ee16066c47800703027d9b80e2/www/rez/zh_CN/map/data80.xml",
+      "error": "HTTPError",
+      "httpStatus": 404,
+      "usableMapData": false,
+      "classification": "no usable map XML recovered"
+    },
+    {
+      "logical": "zh_CN/map/data80.xml",
+      "url": "https://raw.githubusercontent.com/VuongGiaKayn98/BangBang_Offline/c1cf0f2bec9a35ee16066c47800703027d9b80e2/www/rez/zh_CN/map/4c3161b285a9db154df648ae92cbe81b.xml",
+      "error": "HTTPError",
+      "httpStatus": 404,
+      "usableMapData": false,
+      "classification": "no usable map XML recovered"
+    }
+  ],
+  "originalHostProbes": [
+    {
+      "logical": "zh_CN/map/data130.map",
+      "url": "https://rez.tankt.iwan4399.com/rez/zh_CN/map/data130.map",
+      "error": "URLError",
+      "httpStatus": null
+    },
+    {
+      "logical": "zh_CN/map/data130.map",
+      "url": "https://rez.tankt.iwan4399.com/rez/zh_CN/map/9f52f89c383ac78421a247ed546787bc.map",
+      "error": "URLError",
+      "httpStatus": null
+    },
+    {
+      "logical": "zh_CN/map/data130.xml",
+      "url": "https://rez.tankt.iwan4399.com/rez/zh_CN/map/data130.xml",
+      "error": "URLError",
+      "httpStatus": null
+    },
+    {
+      "logical": "zh_CN/map/data130.xml",
+      "url": "https://rez.tankt.iwan4399.com/rez/zh_CN/map/ca18b6f5f2d88b3b4767da5a90be31d3.xml",
+      "error": "URLError",
+      "httpStatus": null
+    },
+    {
+      "logical": "zh_CN/map/data81.xml",
+      "url": "https://rez.tankt.iwan4399.com/rez/zh_CN/map/data81.xml",
+      "error": "URLError",
+      "httpStatus": null
+    },
+    {
+      "logical": "zh_CN/map/data81.xml",
+      "url": "https://rez.tankt.iwan4399.com/rez/zh_CN/map/8d88df46ca49364042ade8888817aa82.xml",
+      "error": "URLError",
+      "httpStatus": null
+    },
+    {
+      "logical": "zh_CN/map/data130.map",
+      "url": "http://rez.tankt.iwan4399.com/rez/zh_CN/map/data130.map",
+      "error": "URLError",
+      "httpStatus": null
+    },
+    {
+      "logical": "zh_CN/map/data130.map",
+      "url": "http://rez.tankt.iwan4399.com/rez/zh_CN/map/9f52f89c383ac78421a247ed546787bc.map",
+      "error": "URLError",
+      "httpStatus": null
+    },
+    {
+      "logical": "zh_CN/map/data130.xml",
+      "url": "http://rez.tankt.iwan4399.com/rez/zh_CN/map/data130.xml",
+      "error": "URLError",
+      "httpStatus": null
+    },
+    {
+      "logical": "zh_CN/map/data130.xml",
+      "url": "http://rez.tankt.iwan4399.com/rez/zh_CN/map/ca18b6f5f2d88b3b4767da5a90be31d3.xml",
+      "error": "URLError",
+      "httpStatus": null
+    },
+    {
+      "logical": "zh_CN/map/data81.xml",
+      "url": "http://rez.tankt.iwan4399.com/rez/zh_CN/map/data81.xml",
+      "error": "URLError",
+      "httpStatus": null
+    },
+    {
+      "logical": "zh_CN/map/data81.xml",
+      "url": "http://rez.tankt.iwan4399.com/rez/zh_CN/map/8d88df46ca49364042ade8888817aa82.xml",
+      "error": "URLError",
+      "httpStatus": null
+    },
+    {
+      "logical": "zh_CN/map/data130.map",
+      "url": "https://rez.vn.tanktang.com/rez/zh_CN/map/data130.map",
+      "error": "URLError",
+      "httpStatus": null
+    },
+    {
+      "logical": "zh_CN/map/data130.map",
+      "url": "https://rez.vn.tanktang.com/rez/zh_CN/map/9f52f89c383ac78421a247ed546787bc.map",
+      "error": "URLError",
+      "httpStatus": null
+    },
+    {
+      "logical": "zh_CN/map/data130.xml",
+      "url": "https://rez.vn.tanktang.com/rez/zh_CN/map/data130.xml",
+      "error": "URLError",
+      "httpStatus": null
+    },
+    {
+      "logical": "zh_CN/map/data130.xml",
+      "url": "https://rez.vn.tanktang.com/rez/zh_CN/map/ca18b6f5f2d88b3b4767da5a90be31d3.xml",
+      "error": "URLError",
+      "httpStatus": null
+    },
+    {
+      "logical": "zh_CN/map/data81.xml",
+      "url": "https://rez.vn.tanktang.com/rez/zh_CN/map/data81.xml",
+      "error": "URLError",
+      "httpStatus": null
+    },
+    {
+      "logical": "zh_CN/map/data81.xml",
+      "url": "https://rez.vn.tanktang.com/rez/zh_CN/map/8d88df46ca49364042ade8888817aa82.xml",
+      "error": "URLError",
+      "httpStatus": null
+    },
+    {
+      "logical": "zh_CN/map/data130.map",
+      "url": "http://rez.vn.tanktang.com/rez/zh_CN/map/data130.map",
+      "error": "URLError",
+      "httpStatus": null
+    },
+    {
+      "logical": "zh_CN/map/data130.map",
+      "url": "http://rez.vn.tanktang.com/rez/zh_CN/map/9f52f89c383ac78421a247ed546787bc.map",
+      "error": "URLError",
+      "httpStatus": null
+    },
+    {
+      "logical": "zh_CN/map/data130.xml",
+      "url": "http://rez.vn.tanktang.com/rez/zh_CN/map/data130.xml",
+      "error": "URLError",
+      "httpStatus": null
+    },
+    {
+      "logical": "zh_CN/map/data130.xml",
+      "url": "http://rez.vn.tanktang.com/rez/zh_CN/map/ca18b6f5f2d88b3b4767da5a90be31d3.xml",
+      "error": "URLError",
+      "httpStatus": null
+    },
+    {
+      "logical": "zh_CN/map/data81.xml",
+      "url": "http://rez.vn.tanktang.com/rez/zh_CN/map/data81.xml",
+      "error": "URLError",
+      "httpStatus": null
+    },
+    {
+      "logical": "zh_CN/map/data81.xml",
+      "url": "http://rez.vn.tanktang.com/rez/zh_CN/map/8d88df46ca49364042ade8888817aa82.xml",
+      "error": "URLError",
+      "httpStatus": null
+    }
+  ],
+  "archiveChecks": [
+    {
+      "domain": "tanktang.com",
+      "url": "https://web.archive.org/cdx/search/cdx?url=tanktang.com&matchType=domain&output=json&filter=statuscode%3A200&filter=original%3A.%2A%28data130%7C9f52f89c383ac78421a247ed546787bc%7Cca18b6f5f2d88b3b4767da5a90be31d3%29.%2A&collapse=urlkey&limit=100",
+      "error": "TimeoutError",
+      "httpStatus": null
+    },
+    {
+      "domain": "kul.vn",
+      "url": "https://web.archive.org/cdx/search/cdx?url=kul.vn&matchType=domain&output=json&filter=statuscode%3A200&filter=original%3A.%2A%28data130%7C9f52f89c383ac78421a247ed546787bc%7Cca18b6f5f2d88b3b4767da5a90be31d3%29.%2A&collapse=urlkey&limit=100",
+      "error": "TimeoutError",
+      "httpStatus": null
+    }
+  ],
+  "archiveLimitations": "Broad first wildcard queries returned unrelated archived URLs and are not evidence for map130. Filtered domain queries timed out; absence is not established.",
+  "originalResourceHostEvidence": [
+    {
+      "host": "rez.tankt.iwan4399.com",
+      "source": "https://news.07073.com/zixun/1564812.html",
+      "context": "iframe startpage.html; not map130 data"
+    },
+    {
+      "host": "rez.vn.tanktang.com",
+      "source": "Internet Archive CDX broad domain results",
+      "context": "archived tankLoader.html; no map130 capture verified"
+    }
+  ],
+  "sourceHistory": [
+    {
+      "url": "https://api.github.com/repos/VuongGiaKayn98/BangBang_Offline/commits?path=www/rez/zh_CN/map/ca18b6f5f2d88b3b4767da5a90be31d3.xml&per_page=100",
+      "commits": 0
+    }
+  ],
+  "additionalRepository": [
+    {
+      "url": "https://api.github.com/repos/Flurando/tkt-ce/git/trees/HEAD?recursive=1",
+      "revision": "d19818b67dc5f843ae415878081d5e2da242d3a3",
+      "treeTruncated": false,
+      "paths": [
+        ".env",
+        ".env/linux",
+        ".env/linux/channels.scm",
+        ".env/linux/manifest.scm",
+        ".gitignore",
+        "CONTRIBUTING.zh_CN.org",
+        "HACKING.zh_CN.org",
+        "LICENSE",
+        "Makefile",
+        "README.org",
+        "README.zh_CN.org",
+        "assets",
+        "assets/cursor.png",
+        "doc",
+        "doc/api.texi",
+        "doc/fdl-1.3.texi",
+        "src",
+        "src/main",
+        "src/main/main.lua",
+        "src/main/objects",
+        "src/main/objects/skills",
+        "src/main/objects/skills/bullet.lua",
+        "src/main/objects/units",
+        "src/main/objects/units/base.lua"
+      ],
+      "originalSantaImplementationVerified": false
+    }
+  ],
+  "additionalCachedForkReview": {
+    "forks": 13,
+    "scope": "New/modified files in /map/, /maps/, .lua, .map, .MAP and exact map130 XML/binary names",
+    "newCandidates": []
+  },
+  "localSearch": {
+    "scope": "Codex workspaces and relevant ordinary game project files",
+    "originalMap130Found": false
+  },
+  "sourceManifest": {
+    "mapLocalePrefixes": [
+      "zh_CN"
+    ],
+    "serverScriptLikeExtensionsFound": [],
+    "limitation": "A client asset manifest cannot establish availability of the original server scripts"
+  },
+  "unchangedUnverified": [
+    "map130 geometry",
+    "suicide01_ai implementation",
+    "original wave transition trigger",
+    "original beginSecond clock origin",
+    "original gift targeting and speed",
+    "REMOVE_CREATE_AI_POINT live-actor semantics"
+  ],
+  "websiteObservation": {
+    "state": "waiting",
+    "nativeConnections": 2,
+    "quietObservations": 0,
+    "release": "c6c82a083bc994241d15742504cdaa4bcb998fe8",
+    "updatedAt": 1797674452,
+    "watcherRunning": true,
+    "deployCodeHashValid": true,
+    "queuedAtApprox": 1797671735,
+    "expiresAtApprox": 1797758135,
+    "publicOriginBuild": "bb-source-extras-20261219i",
+    "productionHealthy": true
+  },
+  "decision": "No new game build or changed wave policy is justified by these results. Keep the tested q release pinned and queued; publish this evidence and status update to GitHub."
+}

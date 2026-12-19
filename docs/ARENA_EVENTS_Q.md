@@ -1,3 +1,5 @@
+> Rà nguồn bổ sung và trạng thái website mới hơn: [báo cáo r](ARENA_SOURCE_REVIEW_R.md). Build game vẫn là q đang chờ, không có build r.
+
 # Santa: bảo toàn quà và kiểm tra nguồn — bb-arena-20261219q
 
 Bản q sửa hai lỗi của bản p và mở rộng tìm kiếm nguồn. Chưa khôi phục được
