@@ -10,7 +10,7 @@ export function createNetzoneRoomForm(onClose,assets){
  close.replaceChildren(assetImage(assets.get('public.close'),'Đóng'));close._native.fixedArt=true;
  return {root,content:native.root,native,query};
 }
-export function createNetzoneRandomCard(ui,person,slot,host,seat){
+export function createTallRoomCard(ui,person,slot,host,seat){
  const root=at(element('article',null,'m84-room-card m817-random-card m826-native-card'),20+slot*157,81,158,318),native=new M824NativeUI(root,ROOM_NATIVE_CATALOG,()=>{},{component:'RoomPlayerFrame',fixed:true});native.root.classList.add('m824-native');
  const q=id=>native.root.querySelector(`[data-native-id="${id}"]`),hide=id=>{const e=q(id);if(e)e.hidden=true;};
  root.dataset.slot=String(slot);root.dataset.camp='1';root.dataset.accountId=person?String(person.accountId):'';

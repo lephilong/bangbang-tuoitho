@@ -15,13 +15,14 @@ const camp=value=>value===1||value===2;
 const ai=value=>value==='legacy'||value==='elite_v1';
 const boolean=value=>typeof value==='boolean'||value===0||value===1;
 const code=value=>typeof value==='string'&&/^[0-9]{6}$/.test(value);
+export const validRoomPassword=value=>typeof value==='string'&&value.length<=16&&!/[\s\x00-\x20\x7f\x85]/u.test(value);
 function need(ok,message='Dữ liệu phòng chơi từ máy chủ không hợp lệ.'){if(!ok)throw new RangeError(message);}
 
 export function encodeRoomsRequest(action,request_id,values={}){
   need(ROOM_ACTIONS.includes(action)&&requestId(request_id)&&object(values),'Yêu cầu phòng chơi không hợp lệ.');
   const data={v:1,request_id,action};
   if(['create','join','password','accept'].includes(action)&&values.password!==undefined){
-    need(typeof values.password==='string'&&values.password.length<=16&&!/[\s\x00-\x20\x7f]/u.test(values.password),'Mật khẩu phòng cần 1–16 ký tự, không có khoảng trắng.');data.password=values.password;
+    need(validRoomPassword(values.password),'Mật khẩu phòng cần 1–16 ký tự, không có khoảng trắng.');data.password=values.password;
   }
   if(action==='create'){need(['free','random','team_pve'].includes(values.kind));data.kind=values.kind;}
   else if(action==='password'){need(integer(values.revision)&&typeof values.password==='string');data.revision=values.revision;}

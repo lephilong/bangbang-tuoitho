@@ -1,5 +1,5 @@
 import {element,actionButton,assetImage,selectInput,textInput,setText} from './m8_ui_helpers.js';
-import {isManagedWaitingRoom} from './m81337_rooms_protocol.js';
+import {isManagedWaitingRoom,validRoomPassword} from './m81337_rooms_protocol.js';
 import {ROOM_SIDEBAR_PLAYER_LAYOUT as SIDEBAR,roomOrnamentRect} from './m81330_room_layout.js';
 
 export const BOT_AI_OPTIONS=Object.freeze([{value:'legacy',label:'Bot gốc'},{value:'elite_v1',label:'ProV3'}]);
@@ -100,7 +100,7 @@ export function createRoomsOnlineList(ui,list){
             const invite=ui.imageButton('flow.button_2_s_blue',title,
               roomAction(ui,room.room_id,()=>ui.client.inviteRoomPlayer(person.account_id,camp)),(camp-1)*54,0,
               {width:50,height:18,className:'m81337-online-invite',testId:`room-invite-${person.account_id}-${camp}`});
-            invite.title=title;invite.append(element('span',`Mời phe ${camp}`,'m81337-online-invite-caption'));
+            invite.title=title;invite.append(element('span',room.kind==='team_pve'?'Mời PvE':`Mời phe ${camp}`,'m81337-online-invite-caption'));
             actions.append(invite);controls.push({button:invite,camp});
           }
           row.append(actions);
@@ -139,20 +139,32 @@ export function createRoomPolicies(ui){
 export function createRoomInvitationBanner(ui){
   const root=element('aside',null,'m81337-invitation');root.hidden=true;root.setAttribute('aria-label','Lời mời vào phòng');
   const title=element('strong','Lời mời chơi cùng'),message=element('p'),status=element('span',null,'m81337-invite-clock');
+  const feedback=element('p');feedback.hidden=true;feedback.setAttribute('role','status');
   const actions=element('div',null,'m81337-invite-actions');
   let active=null,scope=null,previousInvite=null;
   const password=textInput('',{type:'password',maxLength:16,placeholder:'Mật khẩu phòng'});password.setAttribute('aria-label','Mật khẩu phòng được mời');password.autocomplete='off';password.className='m817-invite-password';
   const valid=(invite,renderScope)=>invite&&renderScope?.generation===ui.client.generation&&renderScope.accountId===ui.state?.accountId
     &&ui.state?.multiplayer.invites.some(row=>row.invite_id===invite.invite_id)
     &&invite.expires_at_ms>Date.now()+(ui.state.multiplayer.clockOffset||0);
-  const act=method=>()=>{const invite=active,renderScope=scope;return ui.run(()=>{if(valid(invite,renderScope))return ui.client[method](invite.invite_id,method==='acceptRoomInvitation'?password.value:undefined);});};
+  const showFeedback=text=>{setText(feedback,text);feedback.hidden=!text;};
+  const act=method=>()=>{const invite=active,renderScope=scope,joining=method==='acceptRoomInvitation';return ui.run(async()=>{
+    if(!valid(invite,renderScope))return;
+    if(joining&&invite.locked&&(!password.value||!validRoomPassword(password.value))){
+      showFeedback('Nhập mật khẩu phòng từ 1–16 ký tự, không có khoảng trắng.');password.focus();return;
+    }
+    showFeedback('');
+    try{await ui.client[method](invite.invite_id,joining&&invite.locked?password.value:undefined);}
+    catch(error){if(active?.invite_id===invite.invite_id&&valid(invite,renderScope))showFeedback(error.message);}
+  });};
   const accept=actionButton('Vào phòng',act('acceptRoomInvitation'),{testId:'room-invite-accept'});
   const decline=actionButton('Từ chối',act('declineRoomInvitation'),{testId:'room-invite-decline'});
-  actions.append(accept,decline,status);root.append(title,message,password,actions);
+  password.addEventListener('input',()=>showFeedback(''));
+  password.addEventListener('keydown',event=>{if(event.key==='Enter'&&!event.isComposing){event.preventDefault();event.stopPropagation();accept.click();}});
+  actions.append(accept,decline,status);root.append(title,message,password,feedback,actions);
   return {root,update(){
     const state=ui.state,mp=state?.multiplayer,now=Date.now()+(mp?.clockOffset||0);
     const invites=(mp?.invites||[]).filter(row=>row.expires_at_ms>now);
-    active=invites[0]||null;if(active?.invite_id!==previousInvite){password.value='';previousInvite=active?.invite_id;}password.hidden=!active?.locked;scope={generation:ui.client.generation,accountId:state?.accountId};
+    active=invites[0]||null;if(active?.invite_id!==previousInvite){password.value='';showFeedback('');previousInvite=active?.invite_id;}password.hidden=!active?.locked;scope={generation:ui.client.generation,accountId:state?.accountId};
     root.hidden=!active||state?.phase!=='ready'||!['lobby','room'].includes(state?.play.phase);
     if(root.hidden)return;
     setText(message,`${active.from_name} mời bạn vào phòng ${active.code} · Phe ${active.camp}.`);

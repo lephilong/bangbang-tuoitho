@@ -1,6 +1,6 @@
 import {showRoomAccess} from './m817_room_access_ui.js';
 import {chatRoomId,SELECTION_LAYOUT} from './m818_pvp_presentation.js';
-import {createNetzoneRandomCard} from './m826_room_ui.js';
+import {createTallRoomCard} from './m826_room_ui.js';
 import {ROOM_ART} from './m826_room_art.js';
 import {roomLaunchReadiness,launchWaitingRoom} from './m826_room_state.js';
 import {buildRankedPanel} from './m813_ranked.js';
@@ -305,7 +305,7 @@ export function updateNativeHall(ui){
 export function showFindRoom(ui){return showRoomAccess(ui);}
 function createRoomCard(ui,person,slot,camp,selfCamp,seat=null){
   const managed=sharedWaitingRoom(ui.state),random=managed?.kind==='random',host=managed?.owner_id===ui.state.accountId,mutations=[];
-  if(random)return createNetzoneRandomCard(ui,person,slot,host,seat);
+  if(random||managed?.kind==='team_pve')return createTallRoomCard(ui,person,slot,host,seat);
   const root=at(element('article',null,'m84-room-card'),NATIVE_ROOM_LAYOUT.columns[slot],NATIVE_ROOM_LAYOUT.rows[camp-1],158,random?318:159);
   root.dataset.camp=String(camp);root.dataset.slot=String(slot);root.dataset.accountId=person?String(person.accountId):'';
   if(seat){root.dataset.serverSlot=String(seat.slot);root.dataset.kind=seat.kind;}
@@ -373,6 +373,11 @@ export function buildNativeRoom(ui){
   ui.roomPolicies=createRoomPolicies(ui);ui.roomCount=label('',197,55,220,22,'m81337-room-count');
   ui.content.append(ui.roomPolicies.root,ui.roomCount);
   ui.roomCards=at(element('section',null,'m84-room-roster'),0,0,808,399);ui.roomCards.setAttribute('aria-label','Đội hình hai phe');ui.content.append(ui.roomCards);
+  ui.coopBrief=at(element('section',null,'m826-coop-brief'),374,122,408,180);
+  ui.coopBrief.hidden=true;
+  ui.coopBrief.append(element('h2','Lính đánh thuê gian ác'),element('p','2 người · 6 mạng chung · 15 phút'),
+    element('p','Mời bạn ở danh sách bên phải hoặc gửi mã phòng. Hai người cùng xác nhận tank để vào trận.'));
+  ui.content.append(ui.coopBrief);
   ui.roomMap=at(assetImage(ui.assets.m3.maps[String(ui.state?.flow?.mapId)]?.preview,mapName(ui.state?.flow?.mapId)),509,433,168,100);ui.roomMapFrame=art(ui,'startgame_background_t',498,424);ui.content.append(ui.roomMapFrame,ui.roomMap);
   ui.randomMap=at(assetImage(ROOM_ART.map,'Bản đồ ngẫu nhiên','m826-random-map'),509,433,168,100);ui.content.append(ui.randomMap);
   ui.randomCancel=button(ui,'stoppair_button_t','Hủy ghép ngẫu nhiên',()=>ui.run(()=>ui.client.cancelRandomRoom()),688,440,{testId:'room-random-cancel'});ui.content.append(ui.randomCancel);
@@ -391,6 +396,8 @@ export function updateNativeRoom(ui){
   const busy=!!s.play.busy||s.phase!=='ready',owner=(managed?.owner_id||s.flow.creatorAccountId)===s.accountId;
   const random=managed?.kind==='random',coop=managed?.kind==='team_pve',matching=!!managed?.matching;
   const readiness=roomLaunchReadiness(managed);
+  ui.coopBrief.hidden=!coop;
+  ui.roomCards.setAttribute('aria-label',coop?'Đội hình PvE tổ đội':'Đội hình hai phe');
   setText(ui.roomLaunchHint,readiness.reason);
   setText(ui.roomTitle,coop?'PvE tổ đội':random?'Bản đồ ngẫu nhiên':mapName(s.flow.mapId));setText(ui.roomId,String(s.play.room?.roomId||s.flow.roomId||''));
   ui.roomPolicies?.update();ui.roomPolicies.root.hidden=coop;ui.randomMap.hidden=!random;ui.roomMap.hidden=random||coop;ui.roomMapFrame.hidden=coop;ui.randomStatus.hidden=!random;ui.randomCancel.hidden=!random||!matching||!owner;ui.randomCancel.disabled=busy;
@@ -427,7 +434,7 @@ export function updateNativeRoom(ui){
   ui.readyButton.hidden=matching||owner;ui.startButton.hidden=matching||!owner;
   ui.ownerCancel.hidden=true;
   ui.roomClose.disabled=busy;ui.readyButton.disabled=busy;ui.startButton.disabled=busy||!owner||!readiness.canStart;
-  const startAction=random?'Ghép đối thủ ngẫu nhiên':'Vào game';
+  const startAction=random?'Ghép đối thủ ngẫu nhiên':coop?'Bắt đầu PvE tổ đội':'Vào game';
   ui.startButton.setAttribute('aria-label',startAction);
   ui.startButton.setAttribute('aria-describedby',ui.roomLaunchHint.id);
   ui.startButton.title=readiness.reason;

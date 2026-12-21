@@ -22,7 +22,12 @@ export class M832Meta extends M831Events{
   else if(this.mode==='mystery'){this.hide('btnUnlockBuy');this.hide('effectUnlockBuy');this.q('btnRefeshGoodsList').setAttribute('aria-label','Làm mới cửa hàng');this.countdownTimer=setInterval(()=>this.countdown(),1000);}
   else if(this.mode==='signin'){for(const id of ['btnDoubleSignin','btnBecomeVip','swfSignin'])this.hide(id);this.q('btnSignin').dataset.testid='meta-signin';this.signinPacks=at(this.button('Mở quà điểm danh',()=>this.showPacks(),'meta-signin-packs'),50,64,165,24);this.root.append(this.signinPacks);}
   else if(this.mode==='conversions'){this.convertTab='btnMeterial';this.convertPage=0;}
-  else if(this.mode==='vip'){this.native.applyState(this.root,'first',false);for(const id of ['lblLeftVipDay','lblVipTodayPoint','csvVipAdd','csvNextVip','btnMoreVip','swfGetVipLvReward'])this.hide(id);const b=this.q('btnBuyVip');b.disabled=true;b.title='Chưa mở nạp VIP — cùng trạng thái Netzone';this.q('btnVipPrivilege').dataset.testid='meta-vip-privileges';}
+  else if(this.mode==='vip'){
+   this.native.applyState(this.root,'first',false);
+   for(const id of ['lblLeftVipDay','lblVipTodayPoint','csvVipAdd','csvNextVip','btnMoreVip','swfGetVipLvReward','btnBuyVip'])this.hide(id);
+   this.q('btnVipPrivilege').dataset.testid='meta-vip-privileges';
+   this.root.append(at(this.button('Gói quà VIP hằng ngày',()=>this.onMode('vip_welfare'),'meta-vip-welfare'),356,104,218,30));
+  }
   else if(this.mode==='vip_privileges'){this.vipIndex=1;for(const id of ['btnMoreVip','vipLvAward1'])this.hide(id);}
  }
  image(parent,id,count=1,size=50){const box=el('div',null,'m832-item'),img=el('img'),art=this.itemArt(id);box.style.width=size+'px';box.style.height=size+'px';img.src=art.url;img.alt='';box.title=(EVENT_ITEMS.items[id]?.name||'Vật phẩm '+id)+' ×'+fmt(count);box.append(img,el('span',fmt(count)));parent.append(box);return box;}

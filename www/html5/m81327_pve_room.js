@@ -219,8 +219,8 @@ export class PveRoomView {
     const backing = this.asset('room.buyVipBackground');
     if (backing) frame.content.append(this.art('room.buyVipBackground', Math.round((284 - backing.width) / 2), 109));
     const vip = this.button('public.orange100', 'Mở phúc lợi VIP', () => this.owner.onVip?.(), 92, 115,
-      {icon: 'room.buyVipLabel', testId: 'pve-room-vip'});
-    if (!this.asset('room.buyVipLabel')) vip.append(label('MUA VIP', 0, 4, 100, 24, 'pve-room-vip-label'));
+      {testId: 'pve-room-vip', unavailable: !this.owner.onVip});
+    vip.append(label('QUÀ VIP', 0, 4, 100, 24, 'pve-room-vip-label'));
     frame.content.append(vip); this.root.append(this.tips);
   }
   buildSidebar() {

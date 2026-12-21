@@ -283,9 +283,6 @@ export class M8UI {
         }else if(['roulette14','cloud','event_tools','returning','online_peak','online_rewards','pvp_drop'].includes(this.eventsTab)){
           const {M836Campaigns}=await import('./m836_campaigns.js');if(this.screenToken!==token)return;
           this.controller=new M836Campaigns({host:this.content,client:this.client,assets:this.assets,mode:this.eventsTab,initialToolId:this.selectedEventTool,onPvp:()=>this.run(()=>this.client.createRoom({kind:'random',password:''})),onClose:()=>this.navigate('lobby'),onStageSize:size=>{this.dialogStage=size;this.resize();},onMode:mode=>{this.eventsTab=mode;this.navigate('events',true);},onMailbox:()=>this.navigate('mailbox')});
-        }else if(this.eventsTab==='vip_welfare'){
-          const {M8EventsUI}=await import('./m8_events_ui.js');if(this.screenToken!==token)return;
-          this.controller=new M8EventsUI({host:this.content,client:this.client,assets:this.assets,initialTab:'vip',onClose:()=>this.navigate('lobby'),onStatusChange:data=>this.syncLobbyEventsBadge(data),onNativeEvent:tab=>{this.eventsTab=tab;this.navigate('events',true);}});
         }else if(this.eventsTab==='finance'){
           const {M835Finance}=await import('./m835_finance.js');if(this.screenToken!==token)return;
           this.controller=new M835Finance({host:this.content,client:this.client,assets:this.assets,onClose:()=>this.navigate('lobby'),onStageSize:size=>{this.dialogStage=size;this.resize();}});
@@ -300,7 +297,7 @@ export class M8UI {
           this.controller=new M831Events({host:this.content,client:this.client,assets:this.assets,mode:this.eventsTab,onClose:()=>this.navigate('lobby'),onStageSize:size=>{this.dialogStage=size;this.resize();},onStatusChange:data=>this.nativeLobby?.syncNativeEvents(data)});
         }else{
           const {M8EventsUI}=await import('./m8_events_ui.js');if(this.screenToken!==token)return;
-          this.controller=new M8EventsUI({host:this.content,client:this.client,assets:this.assets,initialTab:this.eventsTab||'giftcode',onClose:()=>this.navigate('lobby'),onStatusChange:data=>this.syncLobbyEventsBadge(data),onNativeEvent:tab=>{this.eventsTab=tab;this.navigate('events',true);}});
+          this.controller=new M8EventsUI({host:this.content,client:this.client,assets:this.assets,initialTab:this.eventsTab==='vip_welfare'?'vip':this.eventsTab||'giftcode',onClose:()=>this.navigate('lobby'),onStatusChange:data=>this.syncLobbyEventsBadge(data),onNativeEvent:tab=>{this.eventsTab=tab;this.navigate('events',true);}});
         }
       } else if(screen==='quests'&&!this.legacyQuests){
         const {M833Quests}=await import('./m833_quests.js');if(this.screenToken!==token)return;

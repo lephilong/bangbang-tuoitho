@@ -75,4 +75,7 @@
 .m8-shell .m826-room-code{padding:0;margin:0;min-height:0;min-width:0;border:0;border-radius:4px;background:transparent;box-shadow:none;color:#fff;font:700 13px/22px Arial,sans-serif;text-align:left}
 .m8-shell .m826-room-code:hover{background:#ffffff20}
 .m826-launch-hint{display:flex;align-items:center;justify-content:center;box-sizing:border-box;padding:1px 5px;color:#e2faff;text-align:center;font:11px/13px Arial,sans-serif;overflow-wrap:anywhere;white-space:normal;overflow:hidden;text-shadow:0 1px 2px #00405c}
+.m826-coop-brief{box-sizing:border-box;padding:20px 22px;border:1px solid #9fd7f3;border-radius:10px;background:#123e61;color:#edfaff;font:15px/1.45 Arial,sans-serif}
+.m826-coop-brief h2{margin:0 0 10px;color:#ffe383;font-size:21px}
+.m826-coop-brief p{margin:0 0 9px}
 .m826-native-card .m81331-room-vip-name{background-clip:text;-webkit-background-clip:text;color:transparent!important;text-shadow:none;filter:drop-shadow(0 1px 1px #483000)}

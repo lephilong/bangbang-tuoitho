@@ -7,6 +7,7 @@ import {companionTables, companionConfig, companionAttributes} from './m81314_co
 import {PVE_TIP_DROPS} from './m81317_pve_tip_data.js';
 import {PVE_START_GAME, PVE_TIP_REVEAL_MS, pveStartGamePosition, pveTipRevealProgress} from './m81318_pve_art.js';
 import {PveRoomView, pveRoomThewOffer, pveRoomGuildOptions} from './m81327_pve_room.js';
+import {validRoomPassword} from './m81337_rooms_protocol.js';
 
 const CHAPTER_SOURCE_TITLES = ['', '第一章 - 激战之始', '第二章 - 死里逃生', '第三章 - 强袭要塞',
   '第四章 - 剿灭叛军', '第五章 - 外星入侵', '第六章 - 星球大战', '第七章 - 生化危机', '第八章 - 末日之源', '第九章 - 复兴之战'];
@@ -150,7 +151,7 @@ export class M81314Pve {
     this.snapshot = null; this.identity = null; this.connectionGeneration = client.generation;
     this.epoch = 0; this.pending = ''; this.notice = ''; this.disposed = false;
     this.chapter = 1; this.chapterChosen = false; this.selectedMapId = null; this.dialogOpen = false; this.difficulty = 0;
-    this.teamInfoOpen = false;
+    this.teamInfoOpen = false; this.teamRoomPassword = '';
     this.roomView = null; this.roomMapPickerOpen = false; this.pickerDifficulty = 0; this.roomDialog = null;
     this.style = element('link'); this.style.rel = 'stylesheet';
     const styleUrl = new URL('./m81314_pve.css', import.meta.url);
@@ -167,7 +168,8 @@ export class M81314Pve {
       }
       if (event.key === 'Escape') { event.preventDefault(); event.stopPropagation(); this.requestClose(); }
       if (event.key !== 'Tab' || !dialog) return;
-      const buttons = [...dialog.querySelectorAll('button:not(:disabled)')], first = buttons[0], last = buttons.at(-1);
+      const controls = [...dialog.querySelectorAll('button:not(:disabled),input:not(:disabled)')];
+      const first = controls[0], last = controls.at(-1);
       if (!first) { event.preventDefault(); return; }
       if (!dialog.contains(document.activeElement) || (event.shiftKey && document.activeElement === first)
           || (!event.shiftKey && document.activeElement === last)) {
@@ -258,6 +260,7 @@ export class M81314Pve {
       this.startGameMarker = null; this.markerMapId = null; this.markerElapsed = 0; this.markerStamp = null;
       this.epoch++; this.identity = identity; this.connectionGeneration = this.client.generation;
       this.chapter = 1; this.chapterChosen = false; this.selectedMapId = null; this.dialogOpen = false; this.difficulty = 0;
+      this.teamInfoOpen = false; this.teamRoomPassword = '';
       this.roomView?.dispose(); this.roomView = null; this.roomMapPickerOpen = false; this.pickerDifficulty = 0; this.roomDialog = null;
       this.pending = ''; this.notice = '';
     }
@@ -265,6 +268,7 @@ export class M81314Pve {
     const oldRoom = this.snapshot?.play?.room;
     const oldRoomKey = JSON.stringify([oldRoom?.roomId, oldRoom?.mapId || oldRoom?.config?.mapId, pveRoomDifficulty(oldRoom)]);
     this.snapshot = snapshot;
+    if (!this.inLobby) { this.teamInfoOpen = false; this.teamRoomPassword = ''; }
     if (this.roomDialog && (!this.roomDialogLive(this.roomDialog)
         || (this.roomDialog.kind === 'guild' && !pveRoomGuildOptions(snapshot, this.assets.account, this.roomDialog.slotId).length)))
       this.roomDialog = null;
@@ -424,7 +428,7 @@ export class M81314Pve {
       this.render(); this.roomView?.mapButton.focus?.({preventScroll: true}); return;
     }
     if (this.teamInfoOpen) {
-      this.teamInfoOpen = false; this.render();
+      this.teamInfoOpen = false; this.teamRoomPassword = ''; this.notice = ''; this.render();
       this.content.querySelector('[data-testid="pve-team-info-open"]')?.focus({preventScroll:true});
       return;
     }
@@ -517,8 +521,9 @@ export class M81314Pve {
           className: selected ? 'is-selected' : '', testId: difficulty ? 'pve-mode-hard' : 'pve-mode-normal'});
       button.setAttribute('aria-pressed', String(selected)); modes.append(button);
     }
-    if(!this.roomMapPickerOpen)modes.append(this.button('Tổ đội · Xem luật',()=>{
+    if(this.inLobby)modes.append(this.button('PvE tổ đội',()=>{
       this.hideTip();
+      this.notice='';
       this.teamInfoOpen=true;
       this.render();
     },{disabled:!!this.pending,testId:'pve-team-info-open'}));
@@ -561,7 +566,7 @@ export class M81314Pve {
     if (focusId) [...this.content.querySelectorAll('[data-testid]')].find(node => node.dataset.testid === focusId)?.focus?.({preventScroll: true});
     this.restoringRender = false;
     const dialog = this.content.querySelector('[role="dialog"]');
-    if (dialog && !dialog.contains(document.activeElement)) dialog.querySelector('[data-testid="pve-detail-close"]')?.focus({preventScroll: true});
+    if (dialog && !dialog.contains(document.activeElement)) dialog.querySelector('input:not(:disabled), button:not(:disabled)')?.focus({preventScroll: true});
     if (retainedTip && !dialog) {
       const anchor = this.content.querySelector(`[data-testid="pve-map-${retainedTip.mapId}"]`), card = this.cards.find(row => row.mapId === retainedTip.mapId);
       if (anchor && card) {
@@ -579,7 +584,7 @@ export class M81314Pve {
     const panel=element('section',null,'pve-team-info');
     panel.setAttribute('role','dialog');
     panel.setAttribute('aria-modal','true');
-    panel.setAttribute('aria-label','Luật PvE tổ đội');
+    panel.setAttribute('aria-label','Tạo phòng PvE tổ đội');
     panel.dataset.testid='pve-team-info';
     panel.append(element('h2','PvE tổ đội'));
     panel.append(element('p',`Bảng gốc giới hạn ${teamPveLimit} lượt vào mỗi ngày, đặt lại lúc 00:00.`));
@@ -592,16 +597,30 @@ export class M81314Pve {
     panel.append(list,element('p','Chơi hai người ở màn Lính đánh thuê gian ác. Cả đội dùng chung 6 mạng. Thưởng theo lượt vượt ải của từng người.'));
     const passwordLabel=element('label',null,'pve-team-password-label');
     passwordLabel.append(element('span','Mật khẩu phòng (tùy chọn)'));
-    const password=textInput('',{type:'password',maxLength:16,placeholder:'1–16 ký tự, không có khoảng trắng'});
-    password.dataset.testid='pve-team-password';password.autocomplete='new-password';password.setAttribute('aria-label','Mật khẩu phòng PvE tổ đội');passwordLabel.append(password);panel.append(passwordLabel);
-    const status=element('p','Phòng để trống mật khẩu sẽ cho phép người chơi được mời vào trực tiếp.','pve-team-info-status');status.setAttribute('role','status');status.setAttribute('aria-live','polite');panel.append(status);
-    panel.append(this.button('Tạo phòng PvE tổ đội',()=>{
+    const form=element('form'), actions=element('div',null,'pve-team-actions');
+    const password=textInput(this.teamRoomPassword,{type:'password',maxLength:16,placeholder:'1–16 ký tự, không có khoảng trắng'});
+    password.dataset.testid='pve-team-password';
+    password.autocomplete='new-password'; password.disabled=!!this.pending;
+    password.setAttribute('aria-describedby','pve-team-create-status');
+    passwordLabel.append(password);
+    const status=element('p',this.pending?'Đang tạo phòng…':this.notice||'Chia sẻ mã phòng hoặc mời bạn từ danh sách online.','pve-team-info-status');
+    status.id='pve-team-create-status';status.setAttribute('role','status');
+    password.addEventListener('input',()=>{this.teamRoomPassword=password.value;password.setCustomValidity('');});
+    const create=actionButton('Tạo phòng',null,{testId:'pve-team-create',disabled:!this.mutable,className:'primary'});
+    create.type='submit';
+    form.addEventListener('submit',event=>{
+      event.preventDefault();
+      if(!this.inLobby||!this.live()||!this.mutable)return;
       const value=password.value;
-      if(value&&!/^\S{1,16}$/.test(value)){status.textContent='Mật khẩu cần 1–16 ký tự, không có khoảng trắng.';password.focus();return;}
-      this.teamInfoOpen=false;
+      if(!validRoomPassword(value)){
+        password.setCustomValidity('Mật khẩu cần 1–16 ký tự, không có khoảng trắng.');
+        password.reportValidity();
+        return;
+      }
       return this.run(()=>this.perform('Tạo phòng PvE tổ đội',()=>this.client.createRoom({kind:'team_pve',password:value})));
-    },{testId:'pve-team-create'}));
-    panel.append(this.button('Đóng',()=>this.requestClose(),{testId:'pve-detail-close'}));
+    });
+    actions.append(this.button('Đóng',()=>this.requestClose(),{testId:'pve-detail-close',disabled:!!this.pending}),create);
+    form.append(passwordLabel,status,actions);panel.append(form);
     shade.append(panel);
     return shade;
   }

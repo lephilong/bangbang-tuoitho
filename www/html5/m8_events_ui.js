@@ -187,6 +187,7 @@ export class M8EventsUI {
         if (!this.current()||this.busy || this.spinning) return;
         if(this.onNativeEvent&&['wheel','growth','checkin'].includes(key))return this.onNativeEvent(key==='checkin'?'signin':key);
         this.tab = key;
+        this.confirmVipLevel = null;
         this.notice = '';
         if (key === 'quests') this.loadQuests();
         else this.render();
@@ -424,14 +425,19 @@ export class M8EventsUI {
 
   renderVip(host) {
     const vip = this.data?.vip || {level: 0, tiers: []};
+    const balance = this.data.currency?.cash;
     const banner = element('div', null, 'm8-vip-banner');
+    const heading = element('div');
+    heading.append(element('strong', vip.level ? `Gói quà đang dùng · VIP ${vip.level}` : 'Gói quà VIP 1 miễn phí', 'm8-vip-rank'),
+      element('div', `Số dư ${numberText(balance)} Xu Vàng`, 'm8-social-card-desc'));
     banner.append(
-      element('strong', vip.level ? `Hạng hiện tại: VIP ${vip.level}` : 'Chưa kích hoạt VIP (VIP 1 hoàn toàn Miễn Phí!)', 'm8-vip-rank'),
+      heading,
       actionButton(vip.claimedToday ? 'Đã nhận quà VIP hôm nay' : 'Nhận Quà VIP Hàng Ngày', () => {
         this.perform('/api/vip/claim', {});
       }, {disabled: this.busy || !vip.canClaimToday, className: vip.canClaimToday ? 'primary' : '', testId: 'vip-claim-daily'}),
     );
     host.append(banner);
+    host.append(note('Gói quà hằng ngày dùng Xu Vàng trong game. Xem điểm VIP và quyền lợi chiến đấu ở mục Đặc quyền VIP.'));
 
     const list = element('div', null, 'm8-social-list');
     for (const t of vip.tiers || []) {
@@ -448,13 +454,27 @@ export class M8EventsUI {
         element('span', `+${numberText(d.thew)} Thể lực`, 'm8-reward-pill is-thew'),
       );
       info.append(pills);
-      const btnText = unlocked ? 'Đã kích hoạt' : t.costCash === 0 ? 'Kích hoạt Miễn Phí' : `Kích hoạt (${numberText(t.costCash)} Xu Vàng)`;
-      const btn = actionButton(btnText, () => this.perform('/api/vip/activate', {level: t.level}), {
-        disabled: this.busy || unlocked,
-        className: unlocked ? '' : 'primary',
-        testId: `vip-activate-${t.level}`,
-      });
-      card.append(info, btn);
+      const affordable = t.costCash === 0 || (Number.isFinite(balance) && balance >= t.costCash);
+      const activate = () => {
+        this.confirmVipLevel = null;
+        return this.perform('/api/vip/activate', {level: t.level});
+      };
+      const actions = element('div', null, 'm8-event-actions');
+      const focusAction = id => this.root.querySelector(`[data-testid="${id}"]`)?.focus();
+      const chooseId = `vip-activate-${t.level}`, confirmId = `vip-confirm-${t.level}`;
+      if (!unlocked && this.confirmVipLevel === t.level) {
+        actions.append(element('strong', `Dùng ${numberText(t.costCash)} Xu Vàng?`, 'm8-social-card-desc'),
+          actionButton('Xác nhận', activate, {disabled:this.busy||!affordable,className:'primary',testId:confirmId}),
+          actionButton('Hủy', () => { this.confirmVipLevel=null;this.render();focusAction(chooseId); }, {testId:`vip-cancel-${t.level}`}));
+      } else {
+        const btnText = unlocked ? (vip.level === t.level ? 'Đang dùng' : 'Đã vượt cấp') : !affordable ? 'Thiếu Xu Vàng'
+          : t.costCash === 0 ? 'Kích hoạt miễn phí' : `Kích hoạt · ${numberText(t.costCash)} Xu Vàng`;
+        actions.append(actionButton(btnText, () => {
+          if (t.costCash === 0) return activate();
+          this.confirmVipLevel = t.level; this.render(); focusAction(confirmId);
+        }, {disabled:this.busy||unlocked||!affordable,className:!unlocked&&affordable?'primary':'',testId:chooseId}));
+      }
+      card.append(info, actions);
       list.append(card);
     }
     host.append(list);

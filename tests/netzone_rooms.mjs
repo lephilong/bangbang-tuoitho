@@ -3,14 +3,15 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import {createHash} from 'node:crypto';
 import {roomLaunchReadiness,launchWaitingRoom} from '../www/html5/m826_room_state.js';
+import {M81314Pve} from '../www/html5/m81314_pve.js';
 import {ROOM_NATIVE_CATALOG} from '../www/html5/m826_room_catalog.js';
 import {ROOM_ART} from '../www/html5/m826_room_art.js';
 function fixture(kind='free'){
- const room={room_id:123456,phase:'waiting',owner_id:1,kind,seats:[{kind:'human',account_id:1,camp:1,connected:true,ready:false},{kind:'human',account_id:2,camp:kind==='random'?1:2,connected:true,ready:true}]};
+ const room={room_id:123456,phase:'waiting',owner_id:1,human_count:2,kind,seats:[{kind:'human',account_id:1,camp:1,connected:true,ready:false},{kind:'human',account_id:2,camp:kind==='free'?2:1,connected:true,ready:true}]};
  const calls=[],ui={state:{accountId:1,play:{phase:'room',room:{roomId:123456}},multiplayer:{room},flow:{roster:[]}},client:{generation:1}};
  ui.client.setReady=async value=>{calls.push(['ready',value]);room.seats[0].ready=value;};ui.client.startMatch=async()=>calls.push(['start']);ui.client.queueRandomRoom=async()=>calls.push(['queue']);return{ui,room,calls};
 }
-for(const kind of ['free','random'])test(`${kind}: host click acknowledges ready before the existing start action`,async()=>{
+for(const kind of ['free','random','team_pve'])test(`${kind}: host click acknowledges ready before the existing start action`,async()=>{
  const{ui,room,calls}=fixture(kind);assert.equal(roomLaunchReadiness(room).canStart,true);await launchWaitingRoom(ui);assert.deepEqual(calls,[['ready',true],[kind==='random'?'queue':'start']]);
 });
 test('start remains blocked for unready, disconnected, matching and one-sided free rooms',async()=>{
@@ -33,16 +34,33 @@ test('room launch status stays wrapped and is associated with the host action',(
  assert.match(flow,/ui\.startButton\.setAttribute\('aria-describedby',ui\.roomLaunchHint\.id\)/);
  assert.match(flow,/aria-label',startAction/);
 });
-test('team PvE creation carries an optional room password and the solo room opens the working VIP welfare panel',()=>{
- const pve=fs.readFileSync(new URL('../www/html5/m81314_pve.js',import.meta.url),'utf8');
- const room=fs.readFileSync(new URL('../www/html5/m8_ui.js',import.meta.url),'utf8');
- const solo=fs.readFileSync(new URL('../www/html5/m81327_pve_room.js',import.meta.url),'utf8');
- assert.match(pve,/password\.dataset\.testid='pve-team-password'/);
- assert.match(pve,/createRoom\(\{kind:'team_pve',password:value\}\)/);
- assert.match(room,/this\.eventsTab='vip_welfare'/);
- assert.match(room,/initialTab:'vip'/);
- assert.match(solo,/testId:\s*'pve-room-vip'/);
- assert.doesNotMatch(solo,/pve-room-vip-unavailable/);
+test('team PvE retry retains the optional password after a rejected create',async()=>{
+ class Node{
+  constructor(tag){this.tag=tag;this.dataset={};this.children=[];this.events={};}
+  append(...nodes){this.children.push(...nodes);}
+  setAttribute(){}
+  addEventListener(type,run){this.events[type]=run;}
+  setCustomValidity(message){this.invalid=message;}
+  reportValidity(){}
+  find(tag){return this.tag===tag?this:this.children.map(n=>n.find(tag)).find(Boolean);}
+ }
+ const original=globalThis.document;globalThis.document={createElement:tag=>new Node(tag)};
+ try{
+  const calls=[],ui=Object.assign(Object.create(M81314Pve.prototype),{
+   assets:{},teamInfoOpen:true,teamRoomPassword:'',epoch:1,connectionGeneration:2,snapshot:{phase:'ready',play:{phase:'lobby'}},
+   client:{generation:2,createRoom:async request=>{calls.push(request);throw new Error('Máy chủ bận');}},
+   run:work=>work(),render(){},update(){}
+  });
+  const dialog=ui.renderTeamInfo(),form=dialog.find('form'),field=form.find('input'),submit=()=>form.events.submit({preventDefault(){}});
+  field.value='contains space';field.events.input();submit();assert.equal(calls.length,0);assert.ok(field.invalid);
+  for(const value of ['', 'PvE123']){
+   field.value=value;field.events.input();
+   await assert.rejects(submit(),/Máy chủ bận/);
+   assert.deepEqual(calls.at(-1),{kind:'team_pve',password:value});
+   assert.equal(ui.teamInfoOpen,true);
+   assert.equal(ui.renderTeamInfo().find('input').value,value);
+  }
+ }finally{if(original===undefined)delete globalThis.document;else globalThis.document=original;}
 });
 test('late ready acknowledgement cannot start after account, room, phase or peer changes',async()=>{
  for(const edit of [ui=>ui.client.generation++,ui=>ui.state.accountId=3,ui=>ui.state.play.phase='selecting',ui=>ui.state.multiplayer.room={...ui.state.multiplayer.room,room_id:456789},ui=>ui.state.multiplayer.room.seats[1].ready=false]){
