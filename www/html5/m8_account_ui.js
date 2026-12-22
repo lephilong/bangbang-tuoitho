@@ -412,11 +412,25 @@ export class M8AccountUI {
       if(found?.nGuildId)list.append(note(`${found.szGuildName} · Cấp ${found.nGuildLv} · ${found.nGuildNumMember} thành viên · Chủ Guild ${found.szGuildLeader}`),this.button('Xin tham gia',()=>this.confirm('Xin tham gia Guild',found.szGuildName,()=>this.client.guildAction('apply',{guildId:found.nGuildId,inviter:'',fast:0}),{success:'Đã gửi yêu cầu tham gia.'}),{disabled:!this.canMutate(),testId:'guild-search-apply'}));
       else list.append(note(found?.queryError||'Không tìm thấy Guild có tên này.'));
     }
-    if(rows.length)list.append(makeTable(['Guild','Cấp / Thành viên',''],rows.map(row=>[`${row.guild_name}\n${row.guild_notice||''}`,`${row.guild_level} · ${row.guild_number}/${row.guild_maxnum}`,
-      this.button(row.auto_join?'Tham gia':'Xin vào',()=>this.confirm(row.auto_join?'Tham gia Guild':'Xin vào Guild',`${row.guild_name} · yêu cầu cấp ${row.guild_level_limit}.`,
-        ()=>this.client.guildAction('apply',{guildId:row.guild_id,inviter:'',fast:0}),{success:row.auto_join?'Đã tham gia Guild.':'Đã gửi đơn xin vào Guild.'}),
-        {disabled:!this.canMutate()||Number(this.snapshot.meta?.character?.level||0)<Number(row.guild_level_limit),testId:`guild-join-${row.guild_id}`})])));
-    else if(!this.loading.has('guildList'))list.append(note('Chưa có Guild phù hợp.'));
+    if(rows.length){
+      const playerLevel=Number(this.snapshot.meta?.character?.level||0);
+      const directory=makeTable(['Guild','Cấp Guild','Thành viên','Điều kiện vào','Tuyển thành viên',''],rows.map(row=>{
+        const full=row.guild_maxnum>0&&row.guild_number>=row.guild_maxnum;
+        const requirement=`Cấp ${row.guild_level_limit}${row.guild_ladder_limit>0?` · ${numberText(row.guild_ladder_limit)} điểm rank`:''}`;
+        const policy=row.auto_join?'Vào trực tiếp':'Duyệt đơn';
+        const name=element('div',null,'m8-guild-name');
+        name.append(element('strong',row.guild_name));
+        if(row.guild_notice)name.append(element('span',row.guild_notice));
+        const join=this.button(full&&row.auto_join?'Đã đầy':row.auto_join?'Tham gia':'Xin vào',()=>{
+          this.confirm(row.auto_join?'Tham gia Guild':'Xin vào Guild',`${row.guild_name} · ${requirement}.`,
+            ()=>this.client.guildAction('apply',{guildId:row.guild_id,inviter:'',fast:0}),{success:row.auto_join?'Đã tham gia Guild.':'Đã gửi đơn xin vào Guild.'});
+        },{disabled:!this.canMutate()||(full&&row.auto_join)||playerLevel<Number(row.guild_level_limit),testId:`guild-join-${row.guild_id}`});
+        return [name,row.guild_level,`${row.guild_number}/${row.guild_maxnum}${full?' · Đã đủ':''}`,requirement,policy,join];
+      }));
+      directory.dataset.testid='guild-directory-table';
+      directory.setAttribute('aria-label','Danh sách Guild và điều kiện gia nhập');
+      list.append(directory);
+    }else if(!this.loading.has('guildList'))list.append(note('Chưa có Guild phù hợp.'));
     const pages=Math.max(1,Math.ceil(Number(data?.amount||0)/10)),pager=element('div',null,'m8-account-pager');
     const page=this.guildPage||0;const go=delta=>{this.guildPage=Math.max(0,Math.min(pages-1,page+delta));this.loadSection();};
     pager.append(this.button('‹',()=>go(-1),{disabled:page<=0,testId:'guild-page-prev'}),element('span',`${page+1} / ${pages}`),this.button('›',()=>go(1),{disabled:page+1>=pages,testId:'guild-page-next'}));list.append(pager);cols.append(list);

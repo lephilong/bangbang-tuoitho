@@ -2018,12 +2018,14 @@ body .m8-shell .m856-activity-sidebar select {
 .m856-rank-header .m813-season { position: static; margin: 0; color: var(--bb-gold); font-size: 13px; }
 .m856-rank-details { min-width: 0; min-height: 0; overflow: auto; scrollbar-width: thin; }
 .m856-rank-details .m813-rank-card {
-  height: 91px; margin: 0 0 8px; gap: 12px; padding: 8px 10px;
+  height: auto; min-height: 91px; margin: 0 0 8px; gap: 12px; padding: 8px 10px;
   background: #133348; border-color: var(--bb-edge);
 }
 .m856-rank-details .m813-rank-card > div:last-child { flex: 1; min-width: 0; }
 .m856-rank-details .m813-rank-card h3 { color: var(--bb-gold); font-size: 20px; }
 .m856-rank-details .m813-rank-card progress { width: min(400px,100%); }
+.m856-rank-details .m813-rank-card .m813-rank-goal { color: var(--bb-gold); font-size: 12px; }
+.m856-rank-details .m813-rank-goal:empty { display: none; }
 .m856-rank-details .m813-rank-rule { color: var(--bb-soft); }
 .m856-rank-details .m813-rank-history { position: static; min-height: 100%; padding: 7px; background: #132f42; }
 .m8-shell .m813-rank-actions { position: static; padding-top: 5px; flex-wrap: wrap; }
@@ -2061,7 +2063,15 @@ body .m8-shell .m856-activity-sidebar select {
 .m856-guild-results .m8-account-table th { position: sticky; top: 0; background: #22506a; }
 .m856-guild-results .m8-account-table tbody tr:nth-child(even) { background: #1b4056; }
 .m856-guild-results .m8-account-table td { border-color: #39647d; padding: 7px 6px; }
-.m856-guild-results .m8-account-table td:first-child { white-space: pre-line; }
+.m856-guild-results .m8-guild-name { display: grid; gap: 3px; min-width: 110px; }
+.m856-guild-results .m8-guild-name span { color: var(--bb-soft); white-space: pre-line; }
+.m856-guild-results [data-testid="guild-directory-table"] td:nth-child(2),
+.m856-guild-results [data-testid="guild-directory-table"] td:nth-child(3) { font-variant-numeric: tabular-nums; }
+.m856-guild-results [data-testid="guild-directory-table"] td:last-child button { white-space: nowrap; }
+.m856-guild-quick-label {
+  position: absolute; inset: 0; display: grid; place-items: center; pointer-events: none;
+  color: #fff; font: 700 17px Tahoma,Arial,sans-serif; text-shadow: 0 1px 2px #6d2107;
+}
 .m836-guild .m856-guild-players { background: #123548; border-radius: 7px; }
 
 /* Quests, attendance and the reward wheel. */

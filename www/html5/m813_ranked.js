@@ -1,5 +1,5 @@
 /* Local ranked matches: server-owned rating, season, history and map selection. */
-import {element,actionButton} from './m8_ui_helpers.js';
+import {element,actionButton,numberText} from './m8_ui_helpers.js';
 import {battleMapName} from './m810_modes.js';
 import {rankQueueSeconds} from './m81337_rooms_ui.js';
 
@@ -10,10 +10,11 @@ export function buildRankedPanel(ui,{button,art}){
   const title=element('h2','Đấu xếp hạng'),season=element('p','Đang đọc mùa giải…','m813-season');
   const card=element('div',null,'m813-rank-card'),badge=element('div',null,'m813-rank-badge'),summary=element('div');
   const rankName=element('h3',''),rating=element('p',''),record=element('p',''),progress=element('progress');
-  progress.max=50;progress.setAttribute('aria-label','Tiến độ hạng');summary.append(rankName,rating,progress,record);card.append(badge,summary);
+  const goal=element('p',null,'m813-rank-goal');goal.dataset.testid='rank-next-goal';
+  progress.hidden=true;progress.setAttribute('aria-label','Tiến độ hạng');summary.append(rankName,rating,progress,goal,record);card.append(badge,summary);
   const description=element('p','Ghép 2 người ở hai phe · Bot bổ sung đủ 5v5 · Bản đồ ngẫu nhiên','m813-rank-description');
-  const rule=element('p','Thắng +150 · Thua −15 · Hòa 0 · Khởi đầu 1.000 điểm. Rời trận rank được tính là thua.','m813-rank-rule');
-  const rules2=element('p','Chờ tối đa 5 giây. Khi thiếu người, máy chủ chọn bot theo hạng. Mỗi mùa kéo dài 14 ngày.','m813-rank-rule');
+  const rule=element('p',null,'m813-rank-rule');rule.dataset.testid='rank-scoring-rules';
+  const rules2=element('p',null,'m813-rank-rule');
   const actions=element('div',null,'m813-rank-actions'),history=element('div',null,'m813-rank-history');history.hidden=true;
   const ranking=actionButton('Bảng xếp hạng',async()=>{
     await ui.navigate('leaderboard');
@@ -50,7 +51,22 @@ export function buildRankedPanel(ui,{button,art}){
     rankName.textContent=data.challenger?'Thách Đấu':data.section.name;
     rating.textContent=`${data.rating.toLocaleString('vi-VN')} điểm · Hạng ${data.rank||'chưa xếp'}`;
     record.textContent=`${data.played} trận: ${data.wins} thắng · ${data.losses} thua · ${data.draws} hòa`;
-    progress.hidden=data.section.type===6;progress.value=data.rating-data.section.threshold;
+    const sections=ui.assets.flowPresentation?.sections;
+    const next=sections?.[data.section.id+1];
+    const hasGoal=!data.challenger&&data.section.type<6&&sections?.[data.section.id]?.score===data.section.threshold
+      &&typeof next?.name==='string'&&Number.isFinite(next.score)&&next.score>data.rating;
+    progress.hidden=!hasGoal;
+    if(hasGoal){
+      progress.max=next.score-data.section.threshold;
+      progress.value=Math.max(0,data.rating-data.section.threshold);
+      goal.textContent=`Còn ${numberText(next.score-data.rating)} điểm lên ${next.name} (${numberText(next.score)} điểm)`;
+    }else goal.textContent='';
+    const {win,loss,draw,initial,days}=data.rules||{};
+    const delta=value=>value>0?`+${numberText(value)}`:numberText(value);
+    rule.textContent=[win,loss,draw,initial].every(Number.isFinite)
+      ? `Thắng ${delta(win)} · Thua ${delta(loss)} · Hòa ${delta(draw)} · Khởi đầu ${numberText(initial)} điểm. Rời trận rank được tính là thua.`
+      : '';
+    rules2.textContent=`Khi thiếu người, máy chủ chọn bot theo hạng.${Number.isFinite(days)&&days>0?` Mỗi mùa kéo dài ${numberText(days)} ngày.`:''}`;
     badge.replaceChildren();const icon=ui.assets.get(ui.assets.flowPresentation?.sectionIcons?.[String(data.section.type)]);
     if(icon){const art=ui.assets.menuArt(icon,rankName.textContent,'m813-rank-emblem',{animate:false});badge.append(art);}
     history.replaceChildren();

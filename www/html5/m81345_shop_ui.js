@@ -79,7 +79,7 @@ export function shopReceiptText(receipt){
   const prefix=receipt.outcome==='purchase'?'Đã mua':receipt.outcome==='main'?'Đã mở, nhận phần thưởng chính':receipt.outcome==='material'?'Đã mở, nhận nguyên liệu':'Đã nhận quà';
   return `${prefix}: ${(receipt.rewards||[]).map(rewardText).join(', ')}.`;
 }
-function rulesText(box){return box?.mode==='random'?'Mỗi lần mở: 10% phần thưởng chính · 90% nguyên liệu.':box?.mode==='fixed'?'Gói quà cố định.':'';}
+function rulesText(box){return box?.mode==='random'?`Mỗi lần mở: ${numberText(box.main_percent)}% quà chính · ${numberText(box.material_percent)}% nguyên liệu.`:box?.mode==='fixed'?'Gói quà cố định.':'';}
 function maxQuantity(offer){return whole(offer?.maxCount,1,99)?offer.maxCount:1;}
 export function shopQuantityState(quantity,payment,balance,canUse=true,maximum=99){
   const valid=whole(quantity,1,maximum),total=valid?payment.price*quantity:0,affordable=valid&&total<=balance;
@@ -133,7 +133,7 @@ export function renderNormalShopGoods(ui,body){
     else {const icon=normalShopIcon(offer.icon,name,'',compact?100:200,compact?100:200);if(icon)card.append(at(icon,compact?15:25,compact?61:42,compact?100:200,compact?100:200));}
     const description=at(element('p',nativeText(offer.description||''),'m81345-shop-description'),124,48,116,48);description.title=description.textContent;if(compact)card.append(description);
     const detail=box?rulesText(box):`Nhận ${numberText(payment.quantity)} ${offer.grantKind==='tank'?'tank':'vật phẩm'} / lượt mua`;
-    if(compact&&box){
+    if(compact){
       const rule=at(element('p',detail,'m81345-shop-card-rule'),8,166,232,15);
       rule.title=detail;card.append(rule);
     }
@@ -201,7 +201,8 @@ function boxDetails(parent,box){
   if(!box)return;
   parent.append(note(rulesText(box)));
   if(box.mode==='random'){
-    parent.append(rewardList(box.main_rewards,'Phần thưởng chính · 10%'),rewardList(box.material_rewards,'Nguyên liệu ngẫu nhiên · 90%'),
+    parent.append(rewardList(box.main_rewards,`Phần thưởng chính · ${numberText(box.main_percent)}%`),
+      rewardList(box.material_rewards,`Nguyên liệu ngẫu nhiên · ${numberText(box.material_percent)}%`),
       note('Nếu đã sở hữu phần thưởng chính duy nhất, máy chủ sẽ giữ nguyên hộp và báo trước khi mở.'));
   }else parent.append(rewardList(box.fixed_rewards,'Nội dung gói'));
 }

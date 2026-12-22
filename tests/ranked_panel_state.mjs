@@ -59,6 +59,20 @@ test("rank status returns an accessible useful error when the request fails",asy
   }finally{app.restore();}
 });
 
+test("rank card shows actual server scoring and the next verified threshold",async()=>{
+  const app=setup({query:async()=>({season:{id:3,ends_at:2_000_000_000},server_time:1_900_000_000,
+    rating:1035,section:{id:1,name:"Đồng I",type:1,threshold:1000},rank:4,played:1,wins:1,losses:0,draws:0,
+    history:[],rules:{win:100,loss:-20,draw:0,initial:1000,days:7}})});
+  try{
+    app.ui.assets.flowPresentation={sections:{1:{score:1000},2:{score:1050,name:"Đồng II"}}};
+    await nextTurn();await nextTurn();
+    assert.equal(app.find("[data-testid='rank-next-goal']").textContent,"Còn 15 điểm lên Đồng II (1.050 điểm)");
+    assert.match(app.find("[data-testid='rank-scoring-rules']").textContent,/Thắng \+100 · Thua -20/);
+    const progress=app.find(".m813-rank-card").children[1].children.find(node=>node.tagName==="PROGRESS");
+    assert.equal(progress.max,50);assert.equal(progress.value,35);
+  }finally{app.restore();}
+});
+
 test("rank queue suppresses duplicate action while pending then permits retry after an error",async()=>{
   let rejectJoin;
   const app=setup({join:()=>new Promise((_resolve,reject)=>{rejectJoin=reject;})});try{
