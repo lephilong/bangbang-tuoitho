@@ -147,7 +147,7 @@ export class M831Events{
   this.pageButtons=Array.from({length:16},(_,i)=>{const node=this.q('btnPage'+i,this.pages);node.hidden=i>=5;this.q('btnBack',node).onclick=()=>{this.page=this.group+i;this.renderPage();};return node;});
   for(const [id,count] of [['rbtOne',1],['rbtTen',10]]){const button=this.q(id);button.append(el('span',count+'L'));button.setAttribute('aria-label','Quay '+count+' lần');button.dataset.testid='event-spin-'+count;}
   this.q('btnStart').dataset.testid='event-spin';this.q('btnStart').setAttribute('aria-label','Rút thưởng');this.q('btnClose').dataset.testid='event-close';
-  this.tasksButton=at(this.button('Nhiệm vụ',()=>{this.tasks=!this.tasks;this.renderPage();},'event-tasks'),714,205,120,24);this.tasksButton.classList.add('m831-tasks');this.root.append(this.tasksButton);
+  this.tasksButton=at(this.button('Nhiệm vụ',()=>this.showWheelTasks(!this.tasks),'event-tasks'),714,205,120,24);this.tasksButton.classList.add('m831-tasks');this.root.append(this.tasksButton);
   this.rules=at(el('div','Mỗi lượt dùng 1 Vé Vòng Quay, cộng 50 Xu Khóa vào quỹ toàn máy chủ. Trúng ô Thưởng Xu Khóa nhận toàn bộ quỹ.','m831-rules'),222,536,207,72);this.root.append(this.rules);
   const tools=at(el('div',null,'m831-tools'),478,613,360,24);tools.append(this.button('Mua vé',()=>this.buyTickets(),'event-buy'),this.button('Túi sự kiện',()=>this.showBag(),'event-bag'),this.button('Thể lệ',()=>this.showRules(),'event-rules'));this.root.append(tools);
  }
@@ -160,11 +160,19 @@ export class M831Events{
  }
  itemArt(id){return this.assets.get(EVENT_ITEMS.items[id]?.icon)||CATALOG.art['item:'+id]||CATALOG.art.ticket;}
  prizeArt(p){return CATALOG.art[['xu','coin','crystal','jackpot'].includes(p.kind)?p.kind:'item:'+p.itemId]||CATALOG.art.ticket;}
+ showWheelTasks(visible){
+  if(!this.data)return;
+  this.tasks=visible;
+  this.renderPage();
+ }
  renderPage(){
   if(!this.data)return;this.page=eventPage(this.page,this.data.eggs.length);this.group=Math.max(0,Math.min(this.page-2,Math.ceil(this.data.eggs.length/4)-5));this.pages.hidden=this.tasks;
   this.pageButtons.slice(0,5).forEach((node,i)=>{node.hidden=this.group+i>=Math.ceil(this.data.eggs.length/4);this.t('lblNum',this.group+i+1,node);this.native.setSelected(this.q('btnBack',node),this.page===this.group+i);this.q('btnBack',node).setAttribute('aria-label','Trang trứng '+(this.group+i+1));});
   this.q('btnPrePage').hidden=this.tasks||this.page===0;this.q('btnNextPage').hidden=this.tasks||this.page>=Math.ceil(this.data.eggs.length/4)-1;
-  this.tasksButton.textContent=this.tasks?'Đổi Quà':'Nhiệm vụ';this.t('_VNLuckSoltFrame_Label2',this.tasks?'Nhiệm vụ':'Đổi Quà');
+  const claimable=this.data.missions.reduce((total,mission)=>total+(!mission.claimed&&mission.progress>=mission.need?mission.reward:0),0);
+  this.tasksButton.textContent=this.tasks?'Đổi Quà':claimable?`Nhiệm vụ · ${fmt(claimable)} vé`:'Nhiệm vụ';
+  this.tasksButton.setAttribute('aria-label',this.tasks?'Xem trứng đổi thưởng':claimable?`Nhiệm vụ vé, có ${fmt(claimable)} vé chờ nhận`:'Nhiệm vụ vé');
+  this.t('_VNLuckSoltFrame_Label2',this.tasks?'Nhiệm vụ':'Đổi Quà');
   this.rows.forEach(({row,btn},i)=>{const egg=this.data.eggs[this.page*4+i],mission=this.data.missions[i];row.hidden=this.tasks?!mission:!egg;if(row.hidden)return;const item=this.q('frmNewItem',row),ident=this.tasks?3205528:egg.itemId;
    row.dataset.egg=String(ident);row.classList.toggle('m831-mission',this.tasks);this.native.setImage(this.q('imgItem',item),{...this.itemArt(ident),width:60,height:60});this.hide('cimagechecklocal1',item);this.q('imgItem',row).hidden=this.tasks;
    this.native.setImage(this.q('imgQuality',item),{...CATALOG.art['quality:'+Math.min(5,Math.max(2,EVENT_ITEMS.items[ident]?.quality||5))],width:56,height:56});
@@ -212,8 +220,25 @@ export class M831Events{
  }
  growthRewardArt(reward){if(reward.kind==='experience')return this.assets.get('chrome.expLabel');if(reward.kind==='stamina')return this.assets.get('chrome.staminaLabel');return reward.kind==='item'?this.itemArt(reward.id):CATALOG.art[reward.id==='cash'?'xu':reward.id==='golden'?'coin':'crystal'];}
  showReceipt(receipt){const panel=this.dialog('Nhận quà thành công');panel.append(el('p',receiptText(receipt),'m831-receipt-text'));const items=el('div',null,'m831-receipt-items');for(const reward of receipt.rewards){const item=el('div'),image=el('img');const art=this.growthRewardArt(reward);if(art){image.src=art.url;image.alt='';item.append(image);}item.append(el('span',reward.name+' ×'+fmt(reward.quantity)));items.append(item);}panel.append(items);if(this.mode!=='growth')panel.append(this.button('Mở Túi sự kiện',()=>this.showBag(),'event-receipt-bag'));}
- showRules(){const panel=this.dialog('Thể lệ vòng quay');panel.append(el('p','Mỗi lượt dùng 1 vé, cộng 50 Xu Khóa vào quỹ. Ô Thưởng Xu Khóa nhận toàn bộ quỹ.'),el('p',this.data.rules.wheel),el('p',this.data.rules.egg),el('p',this.data.rules.craft),el('p','Quỹ và lịch sử là lượt quay thật của máy chủ này. Nhiệm vụ và giới hạn mua vé đặt lại lúc 00:00 giờ Việt Nam. Chỉ chat kênh Tổng được tính nhiệm vụ. Hoàn tất trận xếp hạng; rời trận không tính. Dọn đủ chỗ cho mọi loại quà có thể nhận trước khi quay.'));
-  const list=el('ul');for(const p of this.data.prizes)list.append(el('li',`${p.name}${p.quantity?' ×'+fmt(p.quantity):''}: ${Number((p.probability*100).toFixed(6)).toLocaleString('vi-VN')}%`));panel.append(list);
+ showRules(){
+  if(!this.data)return;
+  const {ticketPrice,ticketLimit,bought,exchangePrice,eggs,missions,rules,prizes}=this.data;
+  const panel=this.dialog('Thể lệ vòng quay');
+  panel.append(el('p',`Đổi ${fmt(eggs.length)} loại trứng, mỗi trứng cần ${fmt(exchangePrice)} Vé VP.`),
+   el('p',`Giá vé ${fmt(ticketPrice)} Xu Vàng hoặc Xu Khóa. Hôm nay đã mua ${fmt(bought)}/${fmt(ticketLimit)} vé, tính chung hai loại xu. Vé từ nhiệm vụ nằm ngoài hạn mức mua.`),
+   el('h3','Vé miễn phí mỗi ngày'));
+  const missionList=el('ul');missionList.dataset.testid='event-ticket-mission-guide';
+  for(const mission of missions){
+   const state=mission.claimed?'Đã nhận':mission.progress>=mission.need?'Có thể nhận':`${fmt(mission.progress)}/${fmt(mission.need)}`;
+   missionList.append(el('li',`${mission.name} · ${fmt(mission.reward)} vé · ${state}`));
+  }
+  panel.append(missionList,el('p','Nhiệm vụ và hạn mức mua vé đặt lại lúc 00:00 giờ Việt Nam. Chỉ chat kênh Tổng được tính. Rời trận xếp hạng giữa chừng sẽ không được tính.'),
+   this.button('Mở Nhiệm vụ vé',()=>{this.closeModal();this.showWheelTasks(true);this.tasksButton.focus({preventScroll:true});},'event-guide-open-tasks'),
+   el('h3','Thưởng và tỷ lệ theo máy chủ'),el('p','Mỗi lượt dùng 1 vé và cộng 50 Xu Khóa vào quỹ. Trúng ô Thưởng Xu Khóa nhận toàn bộ quỹ.'),
+   el('p',rules.wheel),el('p',rules.egg),el('p',rules.craft),el('p','Hãy chừa đủ chỗ trong Túi sự kiện trước khi quay.'));
+  const list=el('ul');
+  for(const prize of prizes)list.append(el('li',`${prize.name}${prize.quantity?' ×'+fmt(prize.quantity):''}: ${Number((prize.probability*100).toFixed(6)).toLocaleString('vi-VN')}%`));
+  panel.append(list);
  }
  showBag(){
   if(!this.data)return;const panel=this.dialog('Túi sự kiện'),tabs=el('div',null,'m831-bag-tabs');for(const [key,text]of [['eggs','Trứng'],['fragments','Mảnh Tank']]){const b=this.button(text,()=>{this.bagFilter=key;this.showBag();});b.setAttribute('aria-pressed',String(this.bagFilter===key));tabs.append(b);}panel.append(tabs,el('p',this.data.rules.egg));
