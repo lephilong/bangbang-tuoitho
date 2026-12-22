@@ -200,6 +200,7 @@ export class M8UI {
       else return;
     }
     if(this.screen===screen&&!refresh)return;
+    this.closeTankLibrary?.();this.closeTankLibrary=null;
     const previousScreen=this.screen,modal=outsideModalScreen(screen);
     if(screen!==this.screen)this.legacyQuests=false;
     if(!modal&&screen!=='room'&&(previousScreen==='room'||this.underlayScreen==='room'))disposeRoomCards(this);
@@ -460,21 +461,12 @@ export class M8UI {
           const row=element('div',null,'bb4-info-row');row.append(element('strong',c),element('p',rw));box.append(row);
         }
       })],
-      ['Kho Tank · Skin SSS','Xem trước hào quang','is-purple',()=>openPortalModal('TRƯNG BÀY TANK & SKIN SSS',box=>{
-        const candidates=[];
-        const sc=this.assets?.presentation?.skinCandidates||{};
-        for(const [tid,rows] of Object.entries(sc)){
-          const sss=rows.find(r=>(r.quality||0)>=5&&this.assets?.hud?.portraits?.[String(r.externalId)]);
-          if(sss)candidates.push({tankId:Number(tid),level:6,externalId:sss.externalId,haloId:5500004,name:this.assets.tankName(Number(tid))});
-          if(candidates.length>=4)break;
-        }
-        const grid=element('div',null,'bb4-preview-grid');
-        for(const t of candidates){
-          const item=element('div',null,'bb4-preview-item');
-          item.append(this.assets.portraitForTank(t,{size:140,animate:true,preferNative:false}),element('span',`${t.name} (SSS)`));
-          grid.append(item);
-        }
-        box.append(grid);
+      ['Thư viện tank','Xem tank và trang phục','is-purple',event=>this.run(async()=>{
+        const token=this.screenToken,trigger=event.currentTarget;
+        const {openTankLibrary}=await import('./m8_tank_library.js');
+        if(this.screenToken!==token||this.screen!=='login')return;
+        this.closeTankLibrary?.();
+        this.closeTankLibrary=openTankLibrary(this.host,this.assets,trigger);
       })],
     ];
     for(const [title,sub,cls,handler] of pillData){
@@ -986,5 +978,5 @@ export class M8UI {
     }catch(error){close(false);throw error;}
   }
   snapshot(){return {screen:this.screen,loaded:!!this.loaded,portraitAnimations:this.assets.animations.size,audio:this.menuAudio.snapshot()};}
-  dispose(){disposeRoomCards(this);this.createNativeFrame?.dispose();this.nativeLobby?.dispose();this.closeSettings?.(false);this.lobbyChat?.disposeChat?.();this.lobbyChat?.remove();this.menuAudio.dispose();this.selectionExtras?.dispose();this.selectionInfo?.dispose();clearInterval(this.clock);this.resizeObserver.disconnect();this.controller?.dispose();this.pvePageController?.dispose();this.pveRoomController?.dispose();this.loadingView?.dispose();this.assets.dispose();}
+  dispose(){this.closeTankLibrary?.();disposeRoomCards(this);this.createNativeFrame?.dispose();this.nativeLobby?.dispose();this.closeSettings?.(false);this.lobbyChat?.disposeChat?.();this.lobbyChat?.remove();this.menuAudio.dispose();this.selectionExtras?.dispose();this.selectionInfo?.dispose();clearInterval(this.clock);this.resizeObserver.disconnect();this.controller?.dispose();this.pvePageController?.dispose();this.pveRoomController?.dispose();this.loadingView?.dispose();this.assets.dispose();}
 }
