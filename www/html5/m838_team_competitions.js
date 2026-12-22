@@ -6,13 +6,11 @@ const prizes=rows=>rows.map(r=>r.name+' ×'+Number(r.quantity).toLocaleString('v
 export class M838TeamCompetitions extends M836Campaigns{
  constructor(options){super({...options,apiBase:'/api/team-competitions/',storagePrefix:'bb-team-competition-pending:'});}
  initExtra(){super.initExtra();this.root.setAttribute('aria-label','Đấu đội và Siêu giải đấu');}
- render(){
-  if(!this.data)return;
-  this.body.replaceChildren();this.controls=[];
+ renderContent(){
   const d=this.data,mode=this.mode==='team_cup'?'cup':'ladder',p=d.parties[mode],team=d.team;
   this.body.append(el('h2',mode==='cup'?'SIÊU GIẢI ĐẤU · KỲ THỬ NGHIỆM':'ĐẤU ĐỘI · BXH THÁCH ĐẤU'));
   const tabs=el('div');tabs.append(this.control('Đấu đội','competition-ladder',()=>this.onMode('team_ladder')),this.control('Siêu giải đấu','competition-cup',()=>this.onMode('team_cup')),this.control('Hòm thư','competition-mailbox',()=>this.onMailbox()));this.body.append(tabs);
-  const rules=el('details');rules.append(el('summary','Luật nguồn & cấu hình riêng'),this.paragraph(d.rules));rules.dataset.testid='competition-rules';this.body.append(rules);
+  const rules=this.disclosure('competition-rules','Luật nguồn & cấu hình riêng');rules.append(this.paragraph(d.rules));this.body.append(rules);
   this.body.append(this.paragraph(p.open?'Đang trong giờ mở sự kiện.':'Ngoài giờ thi đấu: có thể đăng ký đội hình và xem luật; cần chờ giờ mở để chốt đội.'));
   if(!team)this.body.append(this.paragraph('Bạn cần vào Guild và một đội Guild để đăng ký. Mỗi người tự đăng ký đội hình của mình.'));
   else{
@@ -32,7 +30,7 @@ export class M838TeamCompetitions extends M836Campaigns{
    }
    this.body.append(el('h3','Thưởng thêm ba trận Đấu đội đầu ngày'));
    d.daily.forEach((a,i)=>this.body.append(this.paragraph(`Trận ${i+1}: ${prizes(a.rewards)} · ${a.exp} EXP nhân vật`)));
-   const weekly=el('details');weekly.append(el('summary','Quà BXH tuần · chốt Thứ Hai 00:00 (VN)'));for(const r of d.weekly)weekly.append(this.paragraph(`Hạng ${r.rank}: ${prizes(r.rewards)}`));this.body.append(weekly);
+   const weekly=this.disclosure('competition-weekly','Quà BXH tuần · chốt Thứ Hai 00:00 (VN)');for(const r of d.weekly)weekly.append(this.paragraph(`Hạng ${r.rank}: ${prizes(r.rewards)}`));this.body.append(weekly);
   }else{
    if(d.cupToday)this.body.append(this.paragraph('Giải hôm nay: '+phases[d.cupToday.phase]+' · chỉ mở một nhánh/ngày.'));
    this.body.append(this.paragraph('Cần 4 đội đã chốt từ 4 Guild. Gồm hai bán kết và một chung kết. Máy chủ xếp seed theo BXH đội, ghép 1–4 và 2–3. Hai đội thắng đóng kết quả/về sảnh để vào chung kết. Một giải/ngày cuối tuần.'));
@@ -47,7 +45,6 @@ export class M838TeamCompetitions extends M836Campaigns{
   this.body.append(el('h3','Quà đã chốt của bạn'));
   if(!d.rewards.length)this.body.append(this.paragraph('Chưa có quà đã chốt.'));
   for(const r of d.rewards)this.body.append(this.paragraph(`${r.label} · ${prizes(r.rewards)}${r.exp?' · '+r.exp+' EXP':''} · ${r.delivered?'Đã gửi Hòm thư':'Đang giữ quà, sẽ thử gửi lại'}`));
-  this.refresh();
  }
  confirmChallenge(target,mode){
   const panel=this.dialog('Xác nhận thách đấu');panel.append(this.paragraph(`Gửi thách đấu tới ${target.name}. Hai đội hình sẽ khóa trong lúc chờ xác nhận tối đa 60 giây. Không thu phí.`));

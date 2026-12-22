@@ -151,7 +151,7 @@ export class M81314Pve {
     this.snapshot = null; this.identity = null; this.connectionGeneration = client.generation;
     this.epoch = 0; this.pending = ''; this.notice = ''; this.disposed = false;
     this.chapter = 1; this.chapterChosen = false; this.selectedMapId = null; this.dialogOpen = false; this.difficulty = 0;
-    this.teamInfoOpen = false; this.teamRoomPassword = '';
+    this.teamInfoOpen = false; this.teamRoomPassword = ''; this.teamJoinCode = ''; this.teamJoinPassword = '';
     this.roomView = null; this.roomMapPickerOpen = false; this.pickerDifficulty = 0; this.roomDialog = null;
     this.style = element('link'); this.style.rel = 'stylesheet';
     const styleUrl = new URL('./m81314_pve.css', import.meta.url);
@@ -260,7 +260,7 @@ export class M81314Pve {
       this.startGameMarker = null; this.markerMapId = null; this.markerElapsed = 0; this.markerStamp = null;
       this.epoch++; this.identity = identity; this.connectionGeneration = this.client.generation;
       this.chapter = 1; this.chapterChosen = false; this.selectedMapId = null; this.dialogOpen = false; this.difficulty = 0;
-      this.teamInfoOpen = false; this.teamRoomPassword = '';
+      this.teamInfoOpen = false; this.teamRoomPassword = ''; this.teamJoinCode = ''; this.teamJoinPassword = '';
       this.roomView?.dispose(); this.roomView = null; this.roomMapPickerOpen = false; this.pickerDifficulty = 0; this.roomDialog = null;
       this.pending = ''; this.notice = '';
     }
@@ -268,7 +268,7 @@ export class M81314Pve {
     const oldRoom = this.snapshot?.play?.room;
     const oldRoomKey = JSON.stringify([oldRoom?.roomId, oldRoom?.mapId || oldRoom?.config?.mapId, pveRoomDifficulty(oldRoom)]);
     this.snapshot = snapshot;
-    if (!this.inLobby) { this.teamInfoOpen = false; this.teamRoomPassword = ''; }
+    if (!this.inLobby) { this.teamInfoOpen = false; this.teamRoomPassword = ''; this.teamJoinCode = ''; this.teamJoinPassword = ''; }
     if (this.roomDialog && (!this.roomDialogLive(this.roomDialog)
         || (this.roomDialog.kind === 'guild' && !pveRoomGuildOptions(snapshot, this.assets.account, this.roomDialog.slotId).length)))
       this.roomDialog = null;
@@ -428,7 +428,7 @@ export class M81314Pve {
       this.render(); this.roomView?.mapButton.focus?.({preventScroll: true}); return;
     }
     if (this.teamInfoOpen) {
-      this.teamInfoOpen = false; this.teamRoomPassword = ''; this.notice = ''; this.render();
+      this.teamInfoOpen = false; this.teamRoomPassword = ''; this.teamJoinCode = ''; this.teamJoinPassword = ''; this.notice = ''; this.render();
       this.content.querySelector('[data-testid="pve-team-info-open"]')?.focus({preventScroll:true});
       return;
     }
@@ -584,7 +584,7 @@ export class M81314Pve {
     const panel=element('section',null,'pve-team-info');
     panel.setAttribute('role','dialog');
     panel.setAttribute('aria-modal','true');
-    panel.setAttribute('aria-label','Tạo phòng PvE tổ đội');
+    panel.setAttribute('aria-label','PvE tổ đội');
     panel.dataset.testid='pve-team-info';
     panel.append(element('h2','PvE tổ đội'));
     panel.append(element('p',`Bảng gốc giới hạn ${teamPveLimit} lượt vào mỗi ngày, đặt lại lúc 00:00.`));
@@ -595,6 +595,35 @@ export class M81314Pve {
       list.append(element('li',`${row.silver.toLocaleString('vi-VN')} Bạc, ${row.exp} EXP và ${itemName} ×${row.quantity}`));
     }
     panel.append(list,element('p','Chơi hai người ở màn Lính đánh thuê gian ác. Cả đội dùng chung 6 mạng. Thưởng theo lượt vượt ải của từng người.'));
+    panel.append(element('h3','Vào phòng của bạn bè'));
+    panel.append(element('p','Nhập mã phòng 6 chữ số do chủ phòng chia sẻ. Nếu phòng có khóa, nhập mật khẩu phòng.'));
+    const joinForm=element('form'), joinFields=element('div',null,'pve-team-join-fields');
+    const code=textInput(this.teamJoinCode,{maxLength:6,placeholder:'Mã phòng 6 chữ số'});
+    code.inputMode='numeric'; code.dataset.testid='pve-team-room-code'; code.setAttribute('aria-label','Mã phòng');
+    const joinPassword=textInput(this.teamJoinPassword,{type:'password',maxLength:16,placeholder:'Mật khẩu nếu phòng có khóa'});
+    joinPassword.autocomplete='off'; joinPassword.dataset.testid='pve-team-join-password'; joinPassword.setAttribute('aria-label','Mật khẩu phòng');
+    code.disabled=joinPassword.disabled=!!this.pending;
+    code.addEventListener('input',()=>{this.teamJoinCode=code.value;code.setCustomValidity('');});
+    joinPassword.addEventListener('input',()=>{this.teamJoinPassword=joinPassword.value;joinPassword.setCustomValidity('');});
+    joinFields.append(code,joinPassword);
+    const joinStatus=element('p',this.pending?`${this.pending}…`:this.notice,'pve-team-join-status');
+    joinStatus.dataset.testid='pve-team-join-status'; joinStatus.setAttribute('role','status'); joinStatus.setAttribute('aria-live','polite');
+    const join=actionButton('Gia nhập phòng',null,{testId:'pve-team-join',disabled:!this.mutable,className:'primary'}); join.type='submit';
+    joinForm.addEventListener('submit',event=>{
+      event.preventDefault();
+      if(!this.inLobby||!this.live()||!this.mutable)return;
+      if(!/^[0-9]{6}$/.test(code.value)){
+        code.setCustomValidity('Mã phòng phải gồm đúng 6 chữ số.'); code.reportValidity(); return;
+      }
+      const value=joinPassword.value;
+      if(!validRoomPassword(value)){
+        joinPassword.setCustomValidity('Mật khẩu cần 1–16 ký tự, không có khoảng trắng.');
+        joinPassword.reportValidity(); return;
+      }
+      joinStatus.textContent='Đang gửi yêu cầu gia nhập đến máy chủ…';
+      return this.run(()=>this.perform('Gia nhập phòng',()=>this.client.joinRoomCode(code.value,undefined,value)));
+    });
+    joinForm.append(joinFields,joinStatus,join); panel.append(joinForm);
     const passwordLabel=element('label',null,'pve-team-password-label');
     passwordLabel.append(element('span','Mật khẩu phòng (tùy chọn)'));
     const form=element('form'), actions=element('div',null,'pve-team-actions');

@@ -78,6 +78,14 @@
 .m81314-pve .pve-team-info h3{font-size:16px}
 .m81314-pve .pve-team-info ol{padding-left:24px}
 .m81314-pve .pve-team-info li{margin:6px 0}
+.m81314-pve .pve-team-info>p{margin:6px 0;color:#c7e7f8;font-size:13px}
+.m81314-pve .pve-team-join-fields{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:8px;margin:9px 0 3px}
+.m81314-pve .pve-team-join-fields input{box-sizing:border-box;width:100%;min-width:0;height:34px;padding:5px 8px;border:1px solid #8bc9e8;border-radius:5px;background:#0b263b;color:#fff;font:13px Arial,sans-serif}
+.m81314-pve .pve-team-join-fields input:focus{outline:2px solid #fff29b;outline-offset:2px}
+.m81314-pve .pve-team-join-fields input[aria-label^="Mã phòng"]{letter-spacing:1px}
+.m81314-pve .pve-team-join-status{min-height:16px;margin:2px 0 5px;color:#c7e7f8;font-size:11px}
+.m81314-pve [data-testid="pve-team-join"]{display:block;min-height:30px;margin-left:auto;padding:5px 14px;border:1px solid #c2ecff;border-radius:6px;background:linear-gradient(#4bb6e8,#17639b);color:#fff;font-weight:bold}
+.m81314-pve [data-testid="pve-team-join"]:hover:not(:disabled){filter:brightness(1.12)}
 .m81314-pve .pve-team-password-label{display:flex;align-items:center;flex-wrap:wrap;gap:6px 12px;margin:12px 0 4px;font-size:13px;color:#ffe6a5}
 .m81314-pve .pve-team-password-label input{box-sizing:border-box;width:205px;height:30px;padding:4px 8px;border:1px solid #8bc9e8;border-radius:4px;background:#0b263b;color:#fff;font:14px Arial,sans-serif}
 .m81314-pve .pve-team-password-label input:focus{outline:2px solid #fff29b;outline-offset:2px}

@@ -5,7 +5,7 @@ import {createHash} from 'node:crypto';
 import {garageTankList,shopOfferPayment,shopOfferTank,shopOfferOwned} from '../www/html5/m825_menu_model.js';
 import {NETZONE_SHOP_ART} from '../www/html5/m825_shop_art.js';
 import {flashOutsideLayout} from '../www/html5/m83_flash_layout.js';
-import {openNormalShopPurchase} from '../www/html5/m81345_shop_ui.js';
+import {openNormalShopPurchase,shopQuantityState} from '../www/html5/m81345_shop_ui.js';
 test('tank search accepts Vietnamese names without accents and never mutates owned ordering',()=>{
  const tanks=[{uuid:'b',tankId:2,level:2},{uuid:'a',tankId:1,level:5}],before=structuredClone(tanks),catalog={tanks:{1:{name:'Xạ Thủ Bóng Đêm',classification:1,sortValue:20},2:{name:'Xe Bí Ngô II',classification:2,sortValue:10}}};
  assert.deepEqual(garageTankList(tanks,catalog,{query:'xa thu bong dem'}).map(t=>t.tankId),[1]);
@@ -61,4 +61,13 @@ test('normal shop opens on an affordable alternate currency and does not cross t
  const coinOnly={...ui,snapshot:{...ui.snapshot,meta:{character:{currency:{cash:120,silver:0}}}},shopSub:'gift',confirmation:null};
  openNormalShopPurchase(coinOnly,offer);
  assert.equal(coinOnly.confirmation,null);
+});
+
+test('shop quantity preview updates totals and affordability without requiring a rerender',()=>{
+ const payment={price:80,quantity:3};
+ assert.deepEqual(shopQuantityState(1,payment,500),{valid:true,total:80,received:3,affordable:true,enabled:true,shortfall:0});
+ assert.deepEqual(shopQuantityState(4,payment,500),{valid:true,total:320,received:12,affordable:true,enabled:true,shortfall:0});
+ assert.deepEqual(shopQuantityState(7,payment,500),{valid:true,total:560,received:21,affordable:false,enabled:false,shortfall:60});
+ assert.equal(shopQuantityState(4,payment,500,false).enabled,false);
+ assert.equal(shopQuantityState(5,payment,500,true,4).valid,false);
 });

@@ -24,20 +24,40 @@ export class M836Campaigns extends M831Events{
   const b=this.button(text,action,id);b.style.margin='2px 5px 2px 0';this.controls.push({b,enabled});return b;
  }
  paragraph(text){const p=el('p',text);p.style.margin='5px 0';return p;}
+ disclosure(id,title){
+  const section=el('details');section.dataset.testid=id;section.append(el('summary',title));return section;
+ }
  render(){
   if(!this.data)return;
-  this.body.replaceChildren();this.controls=[];const data=this.data;
+  const scroll=this.body.scrollTop,active=document.activeElement;
+  const focused=this.body.contains(active)?active.dataset.testid:null;
+  const focusedSummary=active?.tagName==='SUMMARY'&&this.body.contains(active)?active.parentElement.dataset.testid:null;
+  const expanded=new Map([...this.body.querySelectorAll('details[data-testid]')].map(node=>[node.dataset.testid,node.open]));
+  this.body.replaceChildren();this.controls=[];
+  this.renderContent();
+  for(const node of this.body.querySelectorAll('details[data-testid]')){
+   if(expanded.has(node.dataset.testid))node.open=expanded.get(node.dataset.testid);
+  }
+  this.refresh();
+  const focusKey=focused||focusedSummary;
+  if(focusKey){
+   const node=this.body.querySelector(`[data-testid="${CSS.escape(focusKey)}"]`);
+   (focusedSummary?node?.querySelector('summary'):node)?.focus({preventScroll:true});
+  }
+  this.body.scrollTop=scroll;
+ }
+ renderContent(){
+  const data=this.data;
   const title=el('h2',this.mode==='pvp_drop'?'TĂNG RƠI PVP · KỲ THỬ NGHIỆM':['returning','online_peak','online_rewards','pvp_drop'].includes(this.mode)?'QUÀ ONLINE / NGƯỜI CHƠI QUAY LẠI':this.mode==='event_tools'?'DÙNG VÉ SIÊU QUAY / QUẢ CẦU THẦN BÍ':this.mode==='cloud'?'MUA CHUNG · KỲ THỬ NGHIỆM':'VÒNG QUAY MAY MẮN · KỲ THỬ NGHIỆM');title.style.margin='0 0 5px';this.body.append(title);
   const tabs=el('div');tabs.append(this.control('Vòng quay','campaign-tab-roulette',()=>this.onMode('roulette14')),this.control('Mua chung','campaign-tab-cloud',()=>this.onMode('cloud')),
    this.control('Dùng đạo cụ','campaign-tab-tools',()=>this.onMode('event_tools')),this.control('Quà online / Quay lại','campaign-tab-welfare',()=>this.onMode('online_rewards')),this.control('PvP tăng rơi','campaign-tab-pvp',()=>this.onMode('pvp_drop')),this.control('Hòm thư','campaign-mailbox',()=>this.onMailbox()));this.body.append(tabs);
   const period=['returning','online_peak','online_rewards','pvp_drop'].includes(this.mode)?'Theo lịch riêng của từng sự kiện':this.mode==='event_tools'?'Đạo cụ sử dụng từ túi của nhân vật':`Hết kỳ: ${when(data.endsAt)} (VN)`;
   const money=this.paragraph(`Xu Vàng: ${fmt(data.currency[0])} · Bạc: ${fmt(data.currency[1])} · Xu Khóa: ${fmt(data.currency[2])} · ${period}`);
   money.dataset.testid='campaign-wallet';this.body.append(money);
-  const rules=el('details');rules.append(el('summary','Luật nguồn & cấu hình riêng của kỳ thử nghiệm'));
-  rules.append(this.paragraph(this.mode==='pvp_drop'?'Lịch và đường vào ghép PvP có trong source. Gói vật liệu, hạn mức và điều kiện thời lượng là cấu hình riêng vì thiếu bảng rơi PK.':['returning','online_peak','online_rewards','pvp_drop'].includes(this.mode)?'Các mục này dùng lịch, điều kiện và phần thưởng cấu hình riêng vì source hiện có thiếu bảng máy chủ. Xem thể lệ cụ thể bên dưới.':this.mode==='event_tools'?'Xem bảng thưởng, cấp yêu cầu và cấu hình riêng của từng đạo cụ bên dưới. Đạo cụ còn trong túi vẫn dùng được khi kỳ thử nghiệm đã kết thúc.':this.mode==='cloud'?data.cloud.rules:data.roulette.rules));rules.dataset.testid='campaign-rules';this.body.append(rules);
+  const rules=this.disclosure('campaign-rules','Luật nguồn & cấu hình riêng của kỳ thử nghiệm');
+  rules.append(this.paragraph(this.mode==='pvp_drop'?'Lịch và đường vào ghép PvP có trong source. Gói vật liệu, hạn mức và điều kiện thời lượng là cấu hình riêng vì thiếu bảng rơi PK.':['returning','online_peak','online_rewards','pvp_drop'].includes(this.mode)?'Các mục này dùng lịch, điều kiện và phần thưởng cấu hình riêng vì source hiện có thiếu bảng máy chủ. Xem thể lệ cụ thể bên dưới.':this.mode==='event_tools'?'Xem bảng thưởng, cấp yêu cầu và cấu hình riêng của từng đạo cụ bên dưới. Đạo cụ còn trong túi vẫn dùng được khi kỳ thử nghiệm đã kết thúc.':this.mode==='cloud'?data.cloud.rules:data.roulette.rules));this.body.append(rules);
   if(!((this.mode==='event_tools'||['returning','online_peak','online_rewards','pvp_drop'].includes(this.mode))?data.toolsOpen:data.open))this.body.append(this.paragraph('Ngoài thời gian mở kỳ hoặc cần về sảnh để sử dụng.'));
   if(this.mode==='pvp_drop')this.renderPvpDrop();else if(['returning','online_peak','online_rewards'].includes(this.mode))this.renderWelfare();else if(this.mode==='event_tools')this.renderTools();else if(this.mode==='cloud')this.renderCloud();else this.renderRoulette();
-  this.refresh();
  }
  renderRoulette(){
   const data=this.data,r=data.roulette;
@@ -59,10 +79,10 @@ export class M836Campaigns extends M831Events{
    cell.append(el('strong',prize.name+' ×'+prize.quantity),el('div',chance+'% ở lượt kế tiếp'));
    grid.append(cell);return cell;
   });this.body.append(grid);
-  const history=el('details');history.append(el('summary','Lịch sử nhận thưởng của bạn'));
+  const history=this.disclosure('roulette-history','Lịch sử nhận thưởng của bạn');
   for(const h of r.history)history.append(this.paragraph(when(h.createdAt)+' · '+h.awards.map(a=>rewardText(a.rewards)).join(' / ')));
   if(!r.history.length)history.append(this.paragraph('Chưa có lượt quay trong kỳ.'));this.body.append(history);
-  const ranks=el('details');ranks.append(el('summary',`BXH ngày ${data.rank.day} · chốt 00:00 giờ Việt Nam`));
+  const ranks=this.disclosure('roulette-ranks',`BXH ngày ${data.rank.day} · chốt 00:00 giờ Việt Nam`);
   data.rank.leaders.forEach(p=>ranks.append(this.paragraph(`${p.rank}. ${p.name} · ${p.uses} lượt`)));this.body.append(ranks);
  }
  showRank(){
@@ -129,7 +149,7 @@ export class M836Campaigns extends M831Events{
     grid.append(cell);this.toolCards.push(cell);
    }this.body.append(grid);
   }
-  const history=el('details');history.append(el('summary','Lịch sử dùng đạo cụ của bạn'));
+  const history=this.disclosure('native-tool-history','Lịch sử dùng đạo cụ của bạn');
   for(const h of tool.history)history.append(this.paragraph(when(h.createdAt)+' · '+h.awards.map(a=>rewardText(a.rewards)).join(' / ')));
   this.body.append(history);
  }
@@ -167,13 +187,19 @@ export class M836Campaigns extends M831Events{
   const form=el('div'),select=el('select');select.dataset.testid='cloud-box';select.setAttribute('aria-label','Bộ quà bảo đảm');
   for(const box of c.boxes){const option=el('option',box.name+' · '+box.rewards[0]?.name);option.value=box.id;select.append(option);}
   if(c.boxes.some(b=>b.id===this.cloudBox))select.value=this.cloudBox;
-  const remaining=Math.min(c.capacity-c.sold,c.dailyRemaining),input=el('input');input.type='number';input.min='1';input.max=remaining;input.value=String(Math.max(1,Math.min(this.cloudCount||1,remaining)));input.style.width='70px';input.dataset.testid='cloud-quantity';input.setAttribute('aria-label','Số suất mua chung');
+  const remaining=Math.min(c.capacity-c.sold,c.dailyRemaining),input=el('input');input.type='number';input.min='1';input.max=remaining;input.value=this.cloudQuantityDraft??'1';input.style.width='70px';input.dataset.testid='cloud-quantity';input.setAttribute('aria-label','Số suất mua chung');
   const preview=this.paragraph('');preview.dataset.testid='cloud-guaranteed-preview';
   const buy=this.control('Mua suất', 'cloud-buy',()=>{
    const count=campaignQuantity(input.value,remaining);if(!count)return;
    this.confirmCloud(c,Number(select.value),count);
   },()=>{const count=campaignQuantity(input.value,remaining);return data.open&&!!c.roundId&&!!count&&data.currency[0]>=count*c.price;});
-  const update=()=>{this.cloudBox=Number(select.value);this.cloudCount=Number(input.value);const count=campaignQuantity(input.value,remaining),box=c.boxes.find(b=>b.id===this.cloudBox);preview.textContent=`Quà bảo đảm mỗi suất: ${rewardText(box.rewards)}. Tổng trả: ${fmt((count||0)*c.price)} Xu Vàng.`;buy.disabled=this.busy||!!this.pending||!data.open||!count||data.currency[0]<count*c.price;};
+  const update=()=>{
+   this.cloudBox=Number(select.value);this.cloudQuantityDraft=input.value;
+   const count=campaignQuantity(input.value,remaining),box=c.boxes.find(b=>b.id===this.cloudBox);
+   const total=count?`Tổng trả ${fmt(count*c.price)} Xu Vàng.`:remaining>0?`Nhập từ 1 đến ${remaining} suất.`:'Đã hết suất có thể mua.';
+   preview.textContent=`Quà bảo đảm mỗi suất: ${rewardText(box.rewards)}. ${total}`;
+   this.refresh();
+  };
   input.oninput=update;select.onchange=update;form.append(select,input,buy);this.body.append(form,preview);update();
   const results=el('div');results.dataset.testid='cloud-results';results.append(el('h3','Các đợt vừa kết thúc'));
   for(const h of c.history)results.append(this.paragraph(`Đợt #${h.id} (${h.sold}/${h.capacity}) · ${h.winner?'Trúng: '+h.winner:'Không có người trúng'} · Vị trí ${h.position}${h.mine?(h.delivered?' · Quà đã gửi Hòm thư':' · Quà đang giữ, sẽ gửi lại khi hòm thư còn chỗ'):''}`));

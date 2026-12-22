@@ -1,14 +1,45 @@
-test('scheduled team events disable entry outside their server window while keeping the guide available',()=>{
- const row=C.activities.find(r=>r.nId===1);
- assert.equal(activityRoute(row,{level:5,hour:20,serverSeconds:1770000000}),null);
- assert.match(activityAvailability(row,{level:5,hour:20,serverSeconds:1770000000}).message,/Ngoài giờ thi đấu|Lịch tiếp theo/);
-});
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {campaignQuantity} from '../www/html5/m836_campaigns.js';
+import {campaignQuantity,M836Campaigns} from '../www/html5/m836_campaigns.js';
 import {activityAvailability} from '../www/html5/m834_activities.js';
 import {activityRoute} from '../www/html5/m834_activities.js';
 import {GIFTS_NATIVE_CATALOG as C} from '../www/html5/m834_gifts_catalog.js';
+
+test('outside match hours the competition panel remains reachable for registration and rewards',()=>{
+ const context={level:36,hour:1,serverSeconds:Date.parse('2026-12-16T01:00:00+07:00')/1000};
+ for(const [id,panel] of [[1,'team_ladder'],[2,'team_cup'],[3,'happy'],[401,'firepower'],[403,'fireball'],[4,'pvp_drop']]){
+  const row=C.activities.find(r=>r.nId===id);
+  const status=activityAvailability(row,context);
+  assert.equal(status.route,null);
+  assert.equal(status.detailsRoute,panel);
+  assert.match(status.message,/Ngoài giờ thi đấu.*Lịch tiếp theo/);
+  assert.equal(activityAvailability(row,{...context,phase:'scene'}).detailsRoute,undefined);
+ }
+});
+
+test('a live campaign refresh preserves an open guide, scroll position and keyboard focus',()=>{
+ const previousDocument=globalThis.document,previousCSS=globalThis.CSS;
+ const previous={dataset:{testid:'rules'},open:true},closed={dataset:{testid:'history'},open:false};
+ const active={tagName:'SUMMARY',dataset:{},parentElement:previous};
+ globalThis.document={activeElement:active};globalThis.CSS={escape:value=>value};
+ try{
+  let focused=0,refreshes=0;
+  const currentSummary={focus(options){assert.equal(options.preventScroll,true);focused++;}};
+  const current={dataset:{testid:'rules'},open:false,querySelector:()=>currentSummary},currentHistory={dataset:{testid:'history'},open:true};
+  const body={scrollTop:86,nodes:[previous,closed],contains:node=>node===active,
+   querySelectorAll(){return this.nodes;},
+   replaceChildren(){this.nodes=[];this.scrollTop=0;},
+   querySelector(){return current;}};
+  const view=Object.assign(Object.create(M836Campaigns.prototype),{body,data:{open:true},controls:[{}],
+   renderContent(){body.nodes=[current,currentHistory];},refresh(){refreshes++;}});
+  view.render();
+  assert.equal(current.open,true);assert.equal(currentHistory.open,false);
+  assert.equal(focused,1);assert.equal(body.scrollTop,86);assert.equal(refreshes,1);assert.deepEqual(view.controls,[]);
+ }finally{
+  if(previousDocument===undefined)delete globalThis.document;else globalThis.document=previousDocument;
+  if(previousCSS===undefined)delete globalThis.CSS;else globalThis.CSS=previousCSS;
+ }
+});
 
 test('campaign quantity respects the smaller of daily quota, remaining stock and the maximum batch',()=>{
  for(const text of ['0','-1','1.5','1e1','Infinity','NaN','',true,'21'])assert.equal(campaignQuantity(text,20),null);

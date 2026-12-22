@@ -102,6 +102,12 @@ export function renderGuildInvitations(ui,body,account) {
     if(!invite||(kind==='invitation'?!!account.guild:!account.guild||invite.charUuid!==uuid||invite.teamId===account.selfTeamId||!(account.teams||[]).some(t=>t.teamId===invite.teamId)))continue;
     const key='gm-dismiss-'+kind,signature=JSON.stringify(invite);if(ui.fields[key]===signature)continue;
     const box=section(body,kind==='invitation'?'Lời mời vào Guild':'Lời mời chuyển đội');box.append(note(`${invite.guildName||account.guild?.name} · ${invite.teamName}`));
-    box.append(send(ui,'Chấp nhận lời mời',kind==='invitation'?'Tham gia Guild theo lời mời.':'Chuyển đội mất một nửa cống hiến; máy chủ kiểm tra hạn 1 ngày.',kind==='invitation'?'join':'acceptTeam',kind==='invitation'?{guildId:invite.guildId,teamId:invite.teamId}:{teamId:invite.teamId,charUuid:uuid},{testId:`guild-accept-${kind}`}),ui.button('Ẩn lời mời',()=>{ui.fields[key]=signature;ui.render();},{testId:`guild-dismiss-${kind}`}));
+    box.append(send(ui,'Chấp nhận lời mời',kind==='invitation'?'Tham gia Guild theo lời mời.':'Chuyển đội mất một nửa cống hiến; máy chủ kiểm tra hạn 1 ngày.',kind==='invitation'?'join':'acceptTeam',kind==='invitation'?{guildId:invite.guildId,teamId:invite.teamId}:{teamId:invite.teamId,charUuid:uuid},{testId:`guild-accept-${kind}`}));
+    // The native protocol has accept but no reject/withdraw command. Do not
+    // imply this local presentation action declines or removes the server invite.
+    const dismiss=ui.button('Ẩn tạm thời',()=>{ui.fields[key]=signature;ui.render();},{testId:`guild-dismiss-${kind}`});
+    dismiss.title='Chỉ ẩn lời mời trong giao diện hiện tại; không gửi lệnh từ chối hoặc xóa lên máy chủ.';
+    dismiss.setAttribute('aria-label','Ẩn lời mời tạm thời trong giao diện; không từ chối lời mời trên máy chủ');
+    box.append(dismiss);
   }
 }

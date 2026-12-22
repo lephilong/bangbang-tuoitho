@@ -439,13 +439,18 @@ export class M8AccountUI {
   openGuildInvite(teamId,operation='invite') {
     if(!this.canMutate()||!['invite','inviteTeam'].includes(operation))return;
     const team=this.snapshot.account?.teams?.find(t=>t.teamId===teamId);if(!team)return;
+    const invitePermission=()=>{
+      const account=this.snapshot.account||{},uuid=this.snapshot.meta?.character?.charUuid||'';
+      return account.guild&&account.teams?.some(t=>t.teamId===teamId)&&guildPermissions(account,uuid).inviteTeam(teamId)
+        ? '' : 'Bạn không còn quyền mời vào Team này.';
+    };
     const inviteState=value=>{
-      const account=this.snapshot.account||{},uuid=this.snapshot.meta?.character?.charUuid||'',name=String(value).trim();
-      if(!account.guild||!account.teams?.some(t=>t.teamId===teamId)||!guildPermissions(account,uuid).inviteTeam(teamId))return {error:'Bạn không còn quyền mời vào Team này.'};
+      const error=invitePermission(),name=String(value).trim();
+      if(error)return {error};
       if(!name||name.length>100||/[\x00-\x1f]/.test(name))return {error:'Nhập tên nhân vật hợp lệ.'};
       return {error:'',name};
     };
-    this.confirm(operation==='invite'?'Mời vào Guild':'Mời chuyển Team','',null,{kind:'guild-invite',teamName:team.name,inviteState,
+    this.confirm(operation==='invite'?'Mời vào Guild':'Mời chuyển Team','',null,{kind:'guild-invite',teamName:team.name,inviteState,invitePermission,
       task:value=>{const state=inviteState(value);if(state.error)throw new Error(state.error);return this.client.guildAction(operation,{name:state.name,teamId});},
       success:'Máy chủ đã xử lý yêu cầu mời; chỉ nhận được lời mời khi người nhận hợp lệ và đang kết nối.'});
   }

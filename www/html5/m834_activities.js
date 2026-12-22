@@ -23,6 +23,7 @@ const DESCRIPTIONS={1:'Cùng đồng đội tham gia giải đấu theo lịch s
 const el=(tag,text,cls)=>Object.assign(document.createElement(tag),{className:cls||'',...(text==null?{}:{textContent:String(text)})});
 
 const alwaysOpen={309:'mystery',990040:'bonfire',350:'wheel',99124:'growth',99036:'finance',351:'roulette14',99035:'cloud',99007:'returning',99016:'online_peak',99042:'online_rewards',4:'pvp_drop',6:'pvp_drop',7:'pvp_drop',1:'team_ladder',2:'team_cup',401:'firepower',402:'firepower',3:'happy',5:'happy',403:'fireball',404:'fireball'};
+const scheduledPanels=new Set(['pvp_drop','team_ladder','team_cup','firepower','happy','fireball']);
 export function activityImplemented(row){return row.nId===39||row.nId===8||Object.hasOwn(alwaysOpen,row.nId);}
 export function filterActivities(rows,filter){
  return rows.filter(row=>filter==='available'?activityImplemented(row):filter==='locked'?!activityImplemented(row):true);
@@ -41,7 +42,7 @@ export function activityAvailability(row,{phase='lobby',level=1,hour=null,server
  const schedule=sourceCompetition(row.nId,serverSeconds);
  if(schedule&&Number.isFinite(serverSeconds)&&schedule.inWindow===false){
   const next=schedule.next?(' Lịch tiếp theo: '+schedule.next.weekday+' '+schedule.next.time+'.'):'';
-  return {route:null,message:'Ngoài giờ thi đấu của sự kiện.'+next};
+  return {route:null,detailsRoute:scheduledPanels.has(route)?route:null,message:'Ngoài giờ thi đấu của sự kiện.'+next};
  }
  return {route,message:''};
 }
@@ -165,6 +166,9 @@ export class M834Activities extends M831Events{
  }
  render(){
   if(!this.data)return;
+  const viewKey=JSON.stringify([this.eventFilter.value,this.selectedActivity?.nId]);
+  if(viewKey===this.viewKey){this.refresh();return;}
+  this.viewKey=viewKey;
   const scroll=this.list.scrollTop;
   const activities=filterActivities(C.activities,this.eventFilter.value);
   const repeated=new Set(activities.filter((activity,index)=>activities.slice(0,index).some(other=>other.nType===activity.nType)).map(row=>row.nType));
@@ -243,18 +247,20 @@ export class M834Activities extends M831Events{
   const row=this.selectedActivity;
   if(!row)return;
   const state=this.client.state,seconds=nativeServerSeconds(this);
-  const {route,message}=activityAvailability(row,{
+  const {route,detailsRoute,message}=activityAvailability(row,{
    phase:state?.play?.phase,level:state?.meta?.character?.level||1,hour:seconds===null?null:vnHour(seconds),serverSeconds:seconds,
   });
-  this.route=this.data&&route;
+  this.route=this.data&&(route||detailsRoute);
   this.goButton.disabled=!this.route;
+  this.goButton.textContent=detailsRoute?'Xem sự kiện':'Đến sự kiện';
   const competition=sourceCompetition(row.nId,seconds);
   let detail=message;
   if(competition&&state?.play?.phase==='lobby'){
    if((state.meta?.character?.level||1)<competition.level)detail=`Cần cấp ${competition.level} · Chưa mở thi đấu.`;
    else if(competition.inWindow)detail=['team_ladder','team_cup'].includes(route)?'Đang mở đăng ký thi đấu · Xem luật và đội hình.':route==='firepower'?'Đang mở ghép Hỏa lực · Xem luật và tìm trận 5v5.':route==='pvp_drop'?'Đang mở thưởng thử nghiệm · Xem luật và tạo đội ghép ngẫu nhiên.':
     route==='happy'||route==='fireball'?'Đang mở thi đấu · Xem luật và tìm trận.':'Đúng khung giờ nguồn · Máy chủ chưa mở thi đấu.';
-   else if(competition.next)detail=`Lịch tiếp theo: ${competition.next.weekday} ${competition.next.time} · ${['pvp_drop','team_ladder','team_cup','firepower','happy','fireball'].includes(route)?'Có thể xem luật và quà thử nghiệm':'Chưa mở thi đấu'}.`;
+   else if(detailsRoute==='team_ladder'||detailsRoute==='team_cup')detail=message+' Có thể đăng ký đội hình và xem bảng xếp hạng.';
+   else if(detailsRoute)detail=message+' Có thể xem luật và phần thưởng.';
   }
   if(this.data&&this.statusLine.textContent!==detail)this.notice(detail);
  }

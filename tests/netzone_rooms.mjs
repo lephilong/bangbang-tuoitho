@@ -43,6 +43,7 @@ test('team PvE retry retains the optional password after a rejected create',asyn
   setCustomValidity(message){this.invalid=message;}
   reportValidity(){}
   find(tag){return this.tag===tag?this:this.children.map(n=>n.find(tag)).find(Boolean);}
+  findAll(tag){return [...(this.tag===tag?[this]:[]),...this.children.flatMap(n=>n.findAll(tag))];}
  }
  const original=globalThis.document;globalThis.document={createElement:tag=>new Node(tag)};
  try{
@@ -51,15 +52,42 @@ test('team PvE retry retains the optional password after a rejected create',asyn
    client:{generation:2,createRoom:async request=>{calls.push(request);throw new Error('Máy chủ bận');}},
    run:work=>work(),render(){},update(){}
   });
-  const dialog=ui.renderTeamInfo(),form=dialog.find('form'),field=form.find('input'),submit=()=>form.events.submit({preventDefault(){}});
+   const dialog=ui.renderTeamInfo(),form=dialog.findAll('form')[1],field=form.find('input'),submit=()=>form.events.submit({preventDefault(){}});
   field.value='contains space';field.events.input();submit();assert.equal(calls.length,0);assert.ok(field.invalid);
   for(const value of ['', 'PvE123']){
    field.value=value;field.events.input();
    await assert.rejects(submit(),/Máy chủ bận/);
    assert.deepEqual(calls.at(-1),{kind:'team_pve',password:value});
    assert.equal(ui.teamInfoOpen,true);
-   assert.equal(ui.renderTeamInfo().find('input').value,value);
+    assert.equal(ui.renderTeamInfo().findAll('form')[1].find('input').value,value);
   }
+ }finally{if(original===undefined)delete globalThis.document;else globalThis.document=original;}
+});
+test('team PvE menu joins a shared six-digit room code with its optional password',async()=>{
+ class Node{
+  constructor(tag){this.tag=tag;this.dataset={};this.children=[];this.events={};this.value='';}
+  append(...nodes){this.children.push(...nodes);}
+  setAttribute(){}
+  addEventListener(type,run){this.events[type]=run;}
+  setCustomValidity(message){this.invalid=message;}
+  reportValidity(){}
+  findAll(tag){return [...(this.tag===tag?[this]:[]),...this.children.flatMap(n=>n.findAll(tag))];}
+ }
+ const original=globalThis.document;globalThis.document={createElement:tag=>new Node(tag)};
+ try{
+  const calls=[],ui=Object.assign(Object.create(M81314Pve.prototype),{
+   assets:{},teamInfoOpen:true,teamRoomPassword:'',teamJoinCode:'',teamJoinPassword:'',epoch:1,connectionGeneration:2,
+   snapshot:{phase:'ready',play:{phase:'lobby'}},client:{generation:2,joinRoomCode:async(...args)=>{calls.push(args);throw new Error('Sai mật khẩu');}},
+   run:work=>work(),render(){},update(){}
+  });
+  const dialog=ui.renderTeamInfo(),forms=dialog.findAll('form'),form=forms[0],fields=form.findAll('input');
+  assert.equal(forms.length,2);
+  const [code,password]=fields;code.value='12x456';forms[0].events.submit({preventDefault(){}});assert.equal(calls.length,0);assert.match(code.invalid,/6 chữ số/);
+  code.value='123456';code.events.input();assert.equal(code.invalid,'');password.value='wrong';password.events.input();
+  await assert.rejects(forms[0].events.submit({preventDefault(){}}),/Sai mật khẩu/);
+  assert.deepEqual(calls,[['123456',undefined,'wrong']]);
+  assert.equal(ui.teamJoinPassword,'wrong');
+  const next=ui.renderTeamInfo().findAll('form')[0].findAll('input');assert.equal(next[0].value,'123456');assert.equal(next[1].value,'wrong');
  }finally{if(original===undefined)delete globalThis.document;else globalThis.document=original;}
 });
 test('late ready acknowledgement cannot start after account, room, phase or peer changes',async()=>{

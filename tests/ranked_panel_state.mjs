@@ -96,6 +96,22 @@ test("rank cancellation disables repeat action and reports acknowledged idle sta
   }finally{app.restore();}
 });
 
+test("a reserved ranked match cannot be canceled as if it were still searching",async()=>{
+  let cancelCalls=0;
+  const app=setup({cancel:async()=>{cancelCalls++;}});
+  try{
+    app.ui.state.multiplayer.queue.active=true;
+    app.ui.state.multiplayer.queue.status="reserved";
+    app.view.tick();
+    const join=app.find("[data-testid='rank-play']");
+    assert.equal(join.disabled,true);
+    assert.equal(app.find(".m81337-rank-caption").textContent,"Đã ghép trận");
+    assert.match(app.find(".m813-rank-join-hint").textContent,/Đã ghép trận/);
+    await join.click();
+    assert.equal(cancelCalls,0);
+  }finally{app.restore();}
+});
+
 test("rank season summary and previous-20 match list remain available on refresh",async()=>{
   const app=setup({query:async()=>({season:{id:8,ends_at:2_000_000_000},server_time:1_900_000_000,
     rating:1510,section:{name:"Vàng I",type:3,threshold:1500},rank:2,played:4,wins:2,losses:2,draws:0,

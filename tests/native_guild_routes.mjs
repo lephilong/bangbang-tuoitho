@@ -7,6 +7,7 @@ import {M8AccountUI} from '../www/html5/m8_account_ui.js';
 import {GUILD_NATIVE_CATALOG as catalog} from '../www/html5/m836_guild_catalog.js';
 import {readFileSync} from 'node:fs';
 import {createHash} from 'node:crypto';
+import {guildInviteFriendRows,guildInviteTabStops} from '../www/html5/m81_guild_invite.js';
 
 test('the social mail icon reaches the mailbox from the lobby',()=>{
  const routes=[],lobby=Object.assign(Object.create(M824Lobby.prototype),{ui:{navigate:route=>routes.push(route)}});
@@ -69,8 +70,29 @@ test('all published Guild bitmap and logical bindings resolve to their local ver
 });
 test('Guild invite dialog can choose a recipient from the authenticated friend list',()=>{
  const source=readFileSync(new URL('../www/html5/m81_guild_invite.js',import.meta.url),'utf8');
- assert.match(source,/fetch\('\/api\/friends'/);
+ assert.match(source,/fetch\('\/api\/netzone-social\/status'/);
  assert.match(source,/data\.friends/);
  assert.match(source,/guild-invite-friend-\$\{peer\.id\}/);
  assert.doesNotMatch(source,/Danh sách bạn bè chưa được hỗ trợ/);
+});
+test('Guild invitation hide action is clearly local and does not claim to decline the server invite',()=>{
+ const source=readFileSync(new URL('../www/html5/m81_guild_management.js',import.meta.url),'utf8');
+ assert.match(source,/Ẩn tạm thời/);
+ assert.match(source,/Chỉ ẩn lời mời trong giao diện hiện tại/);
+ assert.doesNotMatch(source,/Từ chối lời mời/);
+});
+test('Guild invite focus trap skips choices while their picker is hidden and includes them when open',()=>{
+ const close={name:'close'},name={name:'name'},friend={name:'friend'},submit={name:'submit'},visible={name:'visible'},hidden={name:'hidden',hidden:true};
+ const friendsList={hidden:true,querySelectorAll:()=>[visible,hidden]};
+ assert.deepEqual(guildInviteTabStops({close,name,friend,submit,friendsList}),[close,name,friend,submit]);
+ friendsList.hidden=false;
+ assert.deepEqual(guildInviteTabStops({close,name,friend,submit,friendsList}),[close,name,friend,visible,submit]);
+});
+test('Guild friend list rejects stale invite rights and reports failed API responses',()=>{
+ const response={ok:true,status:200};
+ const data={success:true,profileId:7,friends:[{id:3,name:'Bình'},null,{id:'bad',name:'Sai'},{id:4,name:''},{id:-5,name:'An'}]};
+ assert.throws(()=>guildInviteFriendRows(response,data,'7','Bạn không còn quyền mời vào Team này.'),/không còn quyền mời/);
+ assert.throws(()=>guildInviteFriendRows({ok:false,status:503},{success:false},'7',''),/HTTP 503/);
+ assert.throws(()=>guildInviteFriendRows(response,data,'8',''),/Phiên đã thay đổi/);
+ assert.deepEqual(guildInviteFriendRows(response,data,'7',''),[{id:3,name:'Bình'}]);
 });

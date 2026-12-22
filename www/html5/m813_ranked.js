@@ -33,8 +33,9 @@ export function buildRankedPanel(ui,{button,art}){
   ui.content.append(root,art(ui,'quickplay_bk_4',534,429),join,hint);
   let data=null,receivedAt=0,loading=false,actionPending=false,stale=false,actionError='';
   async function startOrCancelRanked(){
-    if(actionPending||join.disabled)return;
-    const cancel=!!ui.state.multiplayer?.queue.active;
+    const queue=ui.state.multiplayer?.queue;
+    if(!current()||actionPending||join.disabled||queue?.status==='reserved')return;
+    const cancel=!!queue?.active;
     actionError='';actionPending=true;tick();
     try{
       if(cancel)await ui.client.cancelRanked();
@@ -85,9 +86,13 @@ export function buildRankedPanel(ui,{button,art}){
   }
   function tick(){
     const blocked=ui.state.phase!=='ready'||ui.state.play.phase!=='lobby'||!!ui.state.play.busy;
-    join.disabled=blocked||actionPending;
     const queue=ui.state.multiplayer?.queue;
-    joinCaption.textContent=queue?.active?'Hủy tìm trận':'Tìm trận rank';
+    // Once the server reserves a match, this action can no longer cancel the
+    // queue. Keep the control from issuing a stale rank_cancel while the
+    // client is moving into tank selection.
+    const reserved=!!queue?.active&&queue.status==='reserved';
+    join.disabled=blocked||actionPending||reserved;
+    joinCaption.textContent=reserved?'Đã ghép trận':queue?.active?'Hủy tìm trận':'Tìm trận rank';
     join.setAttribute('aria-label',joinCaption.textContent);join.title=joinCaption.textContent;
     hint.setAttribute('aria-busy',String(actionPending||queue?.status==='reserved'));
     hint.textContent=actionPending?(queue?.active?'Đang hủy tìm trận…':'Đang gửi yêu cầu tìm trận…'):actionError||(queue?.active?(queue.status==='reserved'?'Đã ghép trận. Đang vào chọn tank…':

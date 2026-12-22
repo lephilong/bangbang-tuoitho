@@ -4,12 +4,12 @@ const rewards=rows=>rows.map(r=>`${r.name} ×${r.quantity}`).join(' · ');
 export class M840ArenaEvents extends M836Campaigns{
  constructor(options){super({...options,apiBase:'/api/arena-events/',storagePrefix:'bb-arena-'+options.mode+'-pending:'});}
  request(path,options){return super.request(path==='status'?path+'?mode='+encodeURIComponent(this.mode):path,options);}
- render(){
-  if(!this.data)return;const d=this.data;this.body.replaceChildren();this.controls=[];
+ renderContent(){
+  const d=this.data;
   this.root.setAttribute('aria-label',d.mode==='happy'?'Giải đấu vui vẻ':'Bóng lửa');
   this.body.append(el('h2',d.mode==='happy'?'GIẢI ĐẤU VUI VẺ · CÁ NHÂN':'BÓNG LỬA · ĐẤU TRƯỜNG THỬ NGHIỆM'),this.paragraph(d.rules));
   for(const [key,title] of [['source','Dữ liệu đã đối chiếu trong source'],['local','Cấu hình riêng và phần chưa xác minh']]){
-   const details=el('details');details.dataset.testid='arena-'+key;details.open=key==='local';details.append(el('summary',title),this.paragraph(d[key]));this.body.append(details);
+   const details=this.disclosure('arena-'+key,title);details.open=key==='local';details.append(this.paragraph(d[key]));this.body.append(details);
   }
   this.body.append(this.paragraph(d.active?'Đang trong giờ thi đấu (giờ Việt Nam).':'Ngoài giờ thi đấu: có thể xem luật, chưa thể ghép trận.'),this.paragraph(d.eligible?'Đủ điều kiện tham gia.':d.reason));
   const q=this.paragraph(`${d.queued?'Đang tìm trận':'Hàng chờ'}: ${d.queueCount} người · ${d.minimumPlayers}–${d.maximumPlayers} người/trận · Chờ gom người 8 giây, không ghép bot.`);q.dataset.testid='arena-queue';this.body.append(q);
@@ -22,7 +22,6 @@ export class M840ArenaEvents extends M836Campaigns{
   this.body.append(el('h3','Lịch sử quà đã chốt'));
   if(!d.history.length)this.body.append(this.paragraph('Chưa có trận đủ điều kiện nhận quà.'));
   for(const r of d.history)this.body.append(this.paragraph(`${r.day} · ${d.mode==='happy'?`${r.rank?'Hạng '+r.rank:'Không hạng'} · ${r.points} điểm · `:''}${rewards(r.rewards)}${r.exp?' + '+r.exp+' EXP':''} · ${r.delivered?'Đã gửi Hòm thư':'Đang giữ quà, sẽ thử gửi lại'}`));
-  this.refresh();
  }
  showReceipt(receipt){this.notice(receipt.message);}
  async animate(){}
