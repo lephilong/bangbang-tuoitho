@@ -148,7 +148,7 @@ export class M831Events{
   for(const [id,count] of [['rbtOne',1],['rbtTen',10]]){const button=this.q(id);button.append(el('span',count+'L'));button.setAttribute('aria-label','Quay '+count+' lần');button.dataset.testid='event-spin-'+count;}
   this.q('btnStart').dataset.testid='event-spin';this.q('btnStart').setAttribute('aria-label','Rút thưởng');this.q('btnClose').dataset.testid='event-close';
   this.tasksButton=at(this.button('Nhiệm vụ',()=>this.showWheelTasks(!this.tasks),'event-tasks'),714,205,120,24);this.tasksButton.classList.add('m831-tasks');this.root.append(this.tasksButton);
-  this.rules=at(el('div','Mỗi lượt dùng 1 Vé Vòng Quay, cộng 50 Xu Khóa vào quỹ toàn máy chủ. Trúng ô Thưởng Xu Khóa nhận toàn bộ quỹ.','m831-rules'),222,536,207,72);this.root.append(this.rules);
+  this.rules=at(el('div','Mỗi lượt quay dùng 1 Vé Vòng Quay và cộng 50 Xu Khóa vào quỹ toàn máy chủ. Trúng ô Thưởng Xu Khóa sẽ nhận toàn bộ quỹ.','m831-rules'),222,536,207,72);this.root.append(this.rules);
   const tools=at(el('div',null,'m831-tools'),478,613,360,24);tools.append(this.button('Mua vé',()=>this.buyTickets(),'event-buy'),this.button('Túi sự kiện',()=>this.showBag(),'event-bag'),this.button('Thể lệ',()=>this.showRules(),'event-rules'));this.root.append(tools);
  }
  render(){if(!this.data)return;this.retry.hidden=!this.pending;if(this.mode==='growth')this.renderGrowth();else this.renderWheel();}
@@ -234,7 +234,7 @@ export class M831Events{
   }
   panel.append(missionList,el('p','Nhiệm vụ và hạn mức mua vé đặt lại lúc 00:00 giờ Việt Nam. Chỉ chat kênh Tổng được tính. Rời trận xếp hạng giữa chừng sẽ không được tính.'),
    this.button('Mở Nhiệm vụ vé',()=>{this.closeModal();this.showWheelTasks(true);this.tasksButton.focus({preventScroll:true});},'event-guide-open-tasks'),
-   el('h3','Thưởng và tỷ lệ theo máy chủ'),el('p','Mỗi lượt dùng 1 vé và cộng 50 Xu Khóa vào quỹ. Trúng ô Thưởng Xu Khóa nhận toàn bộ quỹ.'),
+   el('h3','Thưởng và tỷ lệ theo máy chủ'),
    el('p',rules.wheel),el('p',rules.egg),el('p',rules.craft),el('p','Hãy chừa đủ chỗ trong Túi sự kiện trước khi quay.'));
   const list=el('ul');
   for(const prize of prizes)list.append(el('li',`${prize.name}${prize.quantity?' ×'+fmt(prize.quantity):''}: ${Number((prize.probability*100).toFixed(6)).toLocaleString('vi-VN')}%`));
@@ -247,7 +247,7 @@ export class M831Events{
    if(this.bagFilter==='fragments'&&entry.count<1)continue;found=true;const row=el('div',null,'m831-bag-row'),img=el('img');img.src=this.itemArt(entry.itemId).url;img.alt='';row.append(img,el('span',entry.name+' ×'+fmt(entry.count)));
    if(this.bagFilter==='eggs'){const b=this.button('Mở 1 trứng',()=>this.confirmOpen(entry),'event-open-'+entry.itemId);b.disabled=this.busy||!!this.pending;row.append(b);}
    else{const pair=Object.entries(EVENT_ITEMS.eggInfo).find(([,i])=>i.fragmentId===entry.itemId);const owned=this.data.ownedTanks.includes(pair[1].tankId),b=this.button(owned?'Đã có Tank':'Đổi 100 mảnh',()=>this.confirmCraft(Number(pair[0]),entry),'event-craft-'+entry.itemId);b.disabled=owned||entry.count<100||this.busy||!!this.pending;row.append(b);}list.append(row);
-  }if(!found)list.append(el('p',this.bagFilter==='eggs'?'Chưa có trứng. Quay thưởng hoặc đổi 6 Vé VP lấy 1 trứng.':'Chưa có mảnh Tank. Mở trứng để thu thập mảnh.'));panel.append(list);
+  }if(!found)list.append(el('p',this.bagFilter==='eggs'?`Chưa có trứng. Quay thưởng hoặc đổi ${this.data.exchangePrice} Vé VP lấy 1 trứng.`:'Chưa có mảnh Tank. Mở trứng để thu thập mảnh.'));panel.append(list);
  }
  confirmOpen(entry){const panel=this.dialog('Mở '+entry.name);panel.append(el('p',[2005023,2005024,2010007].includes(entry.itemId)?'Mở 1 trứng: 10% phần thưởng chính · 90% nguyên liệu. Quà được lưu vào túi.':this.data.rules.egg),this.button('Xác nhận mở 1 trứng',()=>this.perform({action:'open',itemId:entry.itemId}),'event-confirm'));}
  confirmCraft(itemId,entry){const panel=this.dialog('Đổi Tank vĩnh viễn');panel.append(el('p','Dùng 100 '+entry.name+' đổi Tank LV1. '+this.data.rules.craft),this.button('Xác nhận đổi Tank',()=>this.perform({action:'craft',itemId}),'event-confirm'));}

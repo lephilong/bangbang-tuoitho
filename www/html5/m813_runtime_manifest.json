@@ -3,7 +3,7 @@
   "bundleSha256": "9e251171f0314e86641aed3f9f616ae54540f386b0beb346ca8ea8125176aee0",
   "catalogs": {
     "m3_asset_catalog.json": "88fe20b8d03bd034cf26fb5cb72beedbb5cda049d6e2614c5baecc15368e42b3",
-    "m4_asset_catalog.json": "63b29f1496e407b3998a184b9bd862ca5f41543e233ff71df1b15443b34c318f",
+    "m4_asset_catalog.json": "4ab25e93c70d4dabd9ff7eaf998c78edfe19ca7570794d3366643073867a1458",
     "m5_asset_catalog.json": "4b4a21c4480b089abae6afba87e14dc6b23eeaf3837a5e6fda7eb11f9cb4a69a",
     "m6_asset_catalog.json": "950ef6d7c527f76009480e8818844889ae01f95da4452d45032a31437a1d1aeb",
     "m71_kill_banner_catalog.json": "5bbd85b4eb90afdeee00bce4b0d4a403054f5ed3af2558b9f4032da0e8fbd563",

@@ -212,7 +212,9 @@ def _status(db,ident,state,available):
             rankedCompleted=len(events.ranked_results(db,ident,day))),
         mystery=dict(period=period,next=(period+1)*source['mystery']['periodSeconds'],now=now,slots=slots),
         conversions=recipes,fixedPacks=[dict(itemId=i,group='signin' if i in SIGNIN_PACKS else 'bonfire',count=events._count(bags,i),rewards=_display(_fixed_rewards(i),available))
-            for i in sorted(SIGNIN_PACKS | {q['nItemId1'] for q in source['bonfireQuests']})])
+            for i in sorted(SIGNIN_PACKS | {q['nItemId1'] for q in source['bonfireQuests']})
+        ],
+        vipRules='Thưởng VIP theo 15 cấp, mốc điểm VIP từ 10 đến 10.000.000. Mỗi cấp đạt được cộng thêm Xu/Bạc/EXP, vật liệu phụ bản, thể lực, lượt hồi sinh, càn quét và nhận 1 quà VIP theo bảng. VIP hết hạn hiển thị cấp 0; hiệu lực phụ thuộc thời hạn VIP của nhân vật. Vòng Quay VIP cần VIP từ cấp 3 còn hạn, mỗi lượt dùng 10 Quả cầu, giữ nguyên 10 ô và trọng số nguồn, chỉ nhận một ô ngoài; không cộng điểm BXH loại 14. Chưa xác minh từ nguồn: cách tích điểm VIP; điều kiện mở khóa Khiên Chiến và Vòng Quay VIP (bảng cấp chưa có dữ liệu); gói VIP mua bằng tiền mặt của site gốc không áp dụng tại đây.')
 
 
 def status(username):

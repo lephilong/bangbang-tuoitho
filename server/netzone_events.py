@@ -221,8 +221,8 @@ def _status(db, ident, state, available):
         eggs=[dict(itemId=i, name=source['items'][str(i)]['szName'], **source['eggInfo'][str(i)]) for i in source['eggIds']],
         prizes=prizes, history=history, growth=growth,
         bag=[dict(itemId=int(k), name='Vé Vòng Quay' if int(k)==TICKET else 'Vé VP' if int(k)==VP else row['szName'], count=_count(bags, int(k))) for k,row in source['items'].items() if int(k) in (TICKET, VP, 2005023, 2005024,2010007) or k in source['eggInfo'] or int(k) in {e['fragmentId'] for e in source['eggInfo'].values()}],
-        ownedTanks=sorted(owned), rules=dict(wheel='Xác suất theo trọng số cấu hình máy chủ; xem tỷ lệ từng ô bên dưới.',
-            egg='90%: 1–5 mảnh; 5%: Tank LV1; 5%: nguyên liệu/Bạc. Nếu đã có Tank vĩnh viễn, nhánh Tank nhận 5 mảnh. Các lựa chọn trong mỗi nhóm có xác suất bằng nhau.',
+        ownedTanks=sorted(owned), rules=dict(wheel='Mỗi lượt quay dùng 1 Vé Vòng Quay và cộng 50 Xu Khóa vào quỹ toàn máy chủ. Trúng ô Thưởng Xu Khóa sẽ nhận toàn bộ quỹ. Tỷ lệ từng ô theo trọng số máy chủ cục bộ, hiển thị bên dưới.',
+            egg='90% nhận ngẫu nhiên 1–5 Mảnh của Tank tương ứng, 5% nhận trực tiếp Tank tương ứng LV1, 5% nhận ngẫu nhiên: 10.000 Xu Bạc, 50 Topaz, 50 Mảnh Sắt, 5 Thủy Tinh Moonlight hoặc 5 Thạch Anh Mặt Trời. Nếu đã có Tank vĩnh viễn, nhánh Tank nhận 5 mảnh thay vì Tank. Các lựa chọn trong mỗi nhóm có xác suất bằng nhau.',
             craft='100 mảnh đổi Tank vĩnh viễn theo cấp của thẻ trong công thức. Không trừ mảnh nếu đã sở hữu.'))
 
 
@@ -399,7 +399,7 @@ def perform(username, payload):
                     db.execute('INSERT INTO bb_lucky_daily(profile_id,day_key,bought) VALUES(?,?,?) ON CONFLICT(profile_id,day_key) DO UPDATE SET bought=bought+excluded.bought', (ident,today,intent['count']))
                 elif action == 'exchange':
                     if intent['itemId'] not in source['eggIds']:
-                        raise RewardError('egg_unknown', 'Trứng không có trong danh mục 23 trứng.')
+                        raise RewardError('egg_unknown', f'Trứng không có trong danh mục {len(source["eggIds"])} trứng.')
                     value = _plan(db, [_reward('item',intent['itemId'],intent['count'])], available, [(VP,source['exchangePrice']*intent['count'])])
                 elif action == 'mission':
                     missions, _ = _missions(db,ident,today)
