@@ -1,9 +1,9 @@
 """M870 wheel action-menu check: the three custom actions (Mua vé / Túi sự kiện /
 Thể lệ) must live in a labelled dropdown inside the right-panel header, never
-across the game bottom nav. Captures before (git HEAD m831 files) and after
+across the game bottom nav. Captures before (the pinned pre-fix revision) and after
 (worktree m831 files) at three viewports from the same harness.
 
-Read-only: mutates nothing — netzone-events/action and convert routes are
+Game mutations are blocked — netzone-events/action and convert routes are
 aborted, and no confirm/spin/claim control is clicked. Menus/dialogs are opened
 then closed. Registers an isolated QA account; never prints credentials.
 """
@@ -19,6 +19,7 @@ from pathlib import Path
 from playwright.async_api import async_playwright
 
 BASE = os.getenv('BB_TEST_URL', 'https://bangbang.goltong.io.vn')
+BASELINE_REF = os.getenv('BB_WHEEL_BASELINE_REF', '68e7695')
 OUT = Path(os.getenv('BB_TEST_OUTPUT', r'E:\ToolLo\KiemTien\reports\bangbang-team\m870\wheel-ui'))
 SRC = Path(__file__).resolve().parents[1] / 'www' / 'html5'
 MUTATING = ('**/api/netzone-events/action', '**/api/garage/convert')
@@ -60,7 +61,7 @@ async def main():
     before_dir = Path(tempfile.mkdtemp(prefix='m831-before-'))
     state = {'src': None}
     for name in ('m831_events.js', 'm831_events.css'):
-        rev = subprocess.run(['git', 'show', 'HEAD:www/html5/' + name], capture_output=True, cwd=SRC.parent.parent)
+        rev = subprocess.run(['git', 'show', BASELINE_REF + ':www/html5/' + name], capture_output=True, cwd=SRC.parent.parent, check=True)
         (before_dir / name).write_bytes(rev.stdout)
     state['src'] = before_dir
     async with async_playwright() as p:
@@ -82,8 +83,11 @@ async def main():
                                     headers={'Cache-Control': 'no-store'}, body=body)
 
             async def local_bundle(route):
-                # index.html loads only the bundle; splice the phase's m831_events.css
-                # into the runtime bundle between its section markers (true cascade slot).
+                # The fixed phase exercises the exact rebuilt runtime artifact.
+                if state['src'] == SRC:
+                    await route.fulfill(status=200, content_type='text/css', headers={'Cache-Control': 'no-store'}, body=(SRC / 'm852_boot_styles.css').read_text(encoding='utf-8'))
+                    return
+                # Recreate the old defect at its actual cascade slot for the baseline.
                 original = await route.fetch()
                 text = await original.text()
                 css = (state['src'] / 'm831_events.css').read_text(encoding='utf-8')

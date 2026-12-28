@@ -1,6 +1,8 @@
-# Hoàn thiện theo Netzone — công việc đang thực hiện
+# Hoàn thiện Bang Bang — công việc đang thực hiện
 
 Yêu cầu: tiếp tục toàn bộ phần còn thiếu, tự triển khai/kiểm thử/cập nhật; không yêu cầu xác nhận lại các công việc đã được giao.
+
+M870: theo yêu cầu mới, Codex điều phối ba worker Claude Code, lấy Bang Bang Dark làm chuẩn đối chiếu hiện tại. Kế hoạch tại `docs/BB_DARK_PARITY_PLAN_M870.md`; kết quả nghiệm thu, giới hạn và kiểm tra tại `docs/BB_DARK_PARITY_M870_RESULTS.md`. Đóng checklist cũ không đồng nghĩa hoàn thiện mọi tính năng.
 
 Chuẩn: giao diện và hành vi quan sát trực tiếp tại Netzone; bảng dữ liệu/client công khai; giữ tài khoản/dữ liệu người chơi hiện có. Chạy trình duyệt headless riêng, không sử dụng phiên trình duyệt của người dùng. Chỉ phát hành phần đã có thao tác máy chủ và kiểm thử.
 
