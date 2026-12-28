@@ -47,6 +47,22 @@ export function renderInventoryShell(ui,body,types) {
   const exp=at(element('span',null,'m84-bag-exp'),82,358,136,16),fill=at(element('span',null,'m84-bag-exp-fill'),0,0,136*Math.max(0,Math.min(1,progress.need>0?progress.exp/progress.need:1)),16);
   exp.append(panelArt(ui,P+'tankbarn/exptrack.png',0,0,136,16));fill.append(panelArt(ui,P+'tankbarn/expbar.png',0,0,136,16));
   exp.append(fill,nativeLabel(`${progress.exp}/${progress.need>0?progress.need:progress.exp}`,0,0,136,16,{size:14,bold:false,align:'center',className:'m84-bag-exp-label'}));body.append(exp);
+  // M865 spec §11: VIP card repeats the chrome VIP badge above the info panel.
+  // Perk text (nAddExp/nAddCoin) lives only in META_NATIVE_CATALOG (lazy-loaded
+  // by the VIP screen), so the card shows the chrome row's extraThew instead.
+  if(progress.vip>0){
+    const vipRow=ui.assets.chrome?.vip?.[String(progress.vip)]||null;
+    const vipAsset=ui.assets?.get?.(`chrome.${progress.superVip?'superVip':'vip'}${progress.vip}`)||null;
+    if(vipAsset||vipRow){
+      const vip=at(element('span',null,'m84-bag-vip'),30,322,199,30);
+      vip.dataset.testId='bag-vip';
+      const imgW=vipAsset?.width||0;
+      if(vipAsset)vip.append(at(assetImage(vipAsset),0,0));
+      const extra=vipRow?.extraThew?` · Thể lực +${vipRow.extraThew}/ngày`:'';
+      vip.append(nativeLabel(`VIP ${progress.vip}${progress.superVip?' · Super':''}${extra}`,imgW+4,2,195-imgW,26,{size:13}));
+      body.append(vip);
+    }
+  }
   const native=ui.assets.accountPresentation?.nativeText||{};
   // CorpsModel resets clanPlace to zero when no ranked Guild is present.
   const rank=profile?.clan_place??ui.snapshot.account?.guild?.rank??0;
