@@ -50,14 +50,26 @@ The bottom back-circle (1258,771) does NOT close overlays.
 
 ## 4. Lucky wheel (93_wheel) — VIEWED ONLY, never spun
 
-- Prizes: Vé VP ×3, Trứng Siêu Bích Kì Lân, Xu Vàng ×100, Bạc ×50000, Vé VP ×5, Hồng Bảo ×100,
-  Mảnh Sắt ×100, Trứng Hulk, Thạch Anh Mặt Trời ×20, Xu Khóa ×100, Trứng Siêu Tử Kì Lân,
-  Phiếu đổi Skin Tank ×20, Trứng Quan Công, Trứng Minion, Trứng Optimus Prime, Trứng Thạch Sanh;
-  segment labels "1L"/"10L".
-- Jackpot segment "Thưởng Xu Khóa" shows the live server pool: 11750.
-- Ticket line: "Vé quay 0/1"; pages 1·2·3.
+Kiểm toán M869 (2026-12-28) đối chiếu ảnh chụp `bbdark-shots/93_wheel.png` + dump `capture8_text/93_wheel.txt`:
+
+- Vòng quay = ĐÚNG 12 ô (frmReward0..11), thứ tự trùng khớp bản local: Bích Kì Lân, Xu Vàng ×100,
+  Bạc ×50000, **Vé VP ×5 (ô hồng, viền tím, hàng 1 phải)**, Hồng Bảo ×100, Mảnh Sắt ×100, Trứng Hulk,
+  Thạch Anh ×20, Xu Khóa ×100, Tử Kì Lân, Phiếu đổi Skin ×20, và ô jackpot **"Thưởng Xu Khóa"
+  (viền tím, hàng 2 trái = slot 11)**. Không có trứng nào trong vòng quay.
+- "Vé VP × 3" trong dump KHÔNG phải giải thưởng — là số dư Vé VP của tài khoản capture hiển thị
+  trong panel Đổi Quà (bản local đã hiển thị tương ứng qua `lblItemCnt`).
+- 4 trứng Quan Công / Minion / Optimus Prime / Thạch Sanh là các dòng của panel **"Đổi Quà"** bên
+  phải: icon + số lượng "1", giá "6" Vé VP, nút "ĐỔI"; phân trang dấu 1·2·3 + mũi tên.
+  → Danh sách "16 giải" ở bản ghi cũ là đọc nhầm; vòng quay chỉ có 12 ô như trên.
+- Trung tâm: nút "RÚT THƯỞNG", dòng "Vé quay 0/1", lựa chọn "✔ 1L" / "☐ 10L". Quỹ tích lũy 11750.
 - Rule verbatim: "Mỗi lượt quay dùng 1 Vé Vòng Quay và cộng 50 Xu Khóa vào quỹ toàn máy chủ.
   Trúng ô Thưởng Xu Khóa sẽ nhận toàn bộ quỹ."
+- CHƯA XÁC MINH: (1) Trứng Minion và Optimus Prime không có trong dữ liệu nguồn đã capture
+  (netzone_events_catalog có 23 trứng, chỉ khớp Quan Công 2710030 + Thạch Sanh 2710037) — không thể
+  thêm mà không bịa tankId/fragmentId/art; (2) số trứng/trang của panel Đổi Quà phía bản kia
+  (3 trang × 4 dòng ≈ 12 trứng) khác với 23 trứng × 4/trang = 6 trang của bản local — giữ 23 trứng
+  vì M831 đã kiểm chứng theo thể lệ công khai; (3) xác suất từng ô vẫn là phỏng đoán local (đều nhau),
+  tỷ lệ thật của bản kia không bao giờ được capture.
 
 ## 5. Login-gift calendar (92_gift)
 

@@ -139,7 +139,7 @@ export class M831Events{
   const roulette=this.q('frmRoulette');this.native.applyState(roulette,'itemuse',false);for(const id of ['lstRank','imgStart','imgStop'])this.hide(id);this.hide('cimagechecklocal2',roulette);this.root.children[1].hidden=true;
   this.t('_VNLuckSoltFrame_Label2','Đổi Quà');this.t('lblActTime','');this.history=this.q('cpWinningInfo');this.history.classList.add('m831-history');this.history.setAttribute('role','log');
   this.movies=new EventMovies();this.startFx=this.movies.add(roulette,'slot-start',73,35);
-  this.cells=Array.from({length:12},(_,i)=>{const tile=this.q('frmReward'+i);this.hide('lblNum',tile);const border=el('img',null,'m831-prize-border');border.src=CATALOG.art['border:'+(i===3?'purple':'orange')].url;border.alt='';tile.prepend(border);const select=this.q('cvsSelect',tile);select.hidden=true;
+  this.cells=Array.from({length:12},(_,i)=>{const tile=this.q('frmReward'+i);this.hide('lblNum',tile);const border=el('img',null,'m831-prize-border');border.src=CATALOG.art['border:'+((i===3||i===11)?'purple':'orange')].url;border.alt='';tile.prepend(border);const select=this.q('cvsSelect',tile);select.hidden=true;
    if([0,3,9,11].includes(i)){const fx=this.movies.add(tile,'slot-glow',-6,-6);tile.prepend(fx);}return {tile,select};
   });this.win=this.movies.add(this.cells[0].tile,'slot-win',-84,-84);this.win.hidden=true;
   this.rows=Array.from({length:4},(_,i)=>{const row=this.q('frmConvert'+(i+1)),btn=this.q('btnConvert',row);btn.onclick=()=>this.tasks?this.perform({action:'mission',missionId:this.data.missions[i].id}):this.exchange(i);this.hide('lblNum',this.q('frmNewItem',row));this.native.setImage(this.q('imgItem',row),CATALOG.art.vp);return {row,btn};});
