@@ -57,6 +57,13 @@ leader từ chối; bản được nhận gọi consumer thật và được ki�
 
 ## Phát hành
 
-Gói bốn file runtime đã qua staging. Chỉ triển khai sau khi kiểm tra không còn
-kết nối người chơi; có backup, kiểm tra hash trước/sau và kiểm tra lại domain.
-Trạng thái production được ghi vào worklog sau khi phát hành thực tế.
+Đã phát hành bốn file runtime, build `bb-dark-team-m870-20261228`, sau khi xác nhận
+không còn kết nối người chơi. Backup:
+`/srv/bb-html5/backups/before-team-m870-release-20261228160657Z`.
+
+Hash cả bốn file tại origin khớp gói đã kiểm tra. Trên domain, JS và hai CSS khớp
+byte; HTML khớp bản local sau khi loại đúng script Cloudflare Insights do CDN chèn.
+`/health` trả 200, hai dịch vụ RUNNING, không có dòng lỗi mới trong log kể từ phát
+hành. Kiểm tra headless sau triển khai mở được vòng quay ở cả ba kích thước,
+không lỗi JavaScript. Phép đo ngoài phạm vi panel còn cần kiểm tra riêng phần
+biên ảnh của nút Nạp tiền; đợt này không kết luận mọi panel đã hết lỗi hình ảnh.

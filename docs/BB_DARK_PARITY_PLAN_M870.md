@@ -73,3 +73,23 @@ kết quả được ghi vào worklog sau khi leader nghiệm thu.
 Kiểm tra bản nền do leader chạy lại: Python 227 kiểm tra, bỏ qua 1; JavaScript
 307 kiểm tra đạt. Khi GLM trả 529 quá tải, hai phiên Combat và Guild/VIP được tiếp
 tục bằng Qwen4 dự phòng; phiên Shop/Events/UI tiếp tục dùng GLM.
+
+
+## Kết quả đợt đầu đã nghiệm thu
+
+Ba worker đã chạy và được leader review; chi tiết tại
+[BB_DARK_PARITY_M870_RESULTS.md](BB_DARK_PARITY_M870_RESULTS.md).
+Đã phát hành bb-dark-team-m870-20261228: menu Tiện ích vòng quay gọn trong khung,
+CSS runtime được tạo lại và kiểm tra tính nhất quán, giữ các bản vá M856.
+Python 239 (bỏ qua 1), JavaScript 312 và browser ba kích thước đạt.
+
+Backlog tiếp theo:
+- A: PvP/ranked và PvE tổ đội hai client, trận kết thúc và tải lại; bổ sung bằng
+  chứng cho các đường hiện mới đọc code hoặc dùng arena fixture.
+- B: dùng thẻ VIP tới trạng thái/header/tải lại và UI Guild; tách rõ VIP native/
+  phúc lợi đến khi có bằng chứng về hợp đồng dữ liệu.
+- C: đối chiếu Shop và Nhiệm vụ ba kích thước; loading/error, xác nhận/hủy và
+  cập nhật kho/ví bằng QA riêng.
+
+Các mục này chưa được đánh dấu xong. Đợt mới tạo nhánh từ master hiện tại; giữ
+worktree M870 để tra cứu, không sửa lại nhánh cũ đã được tích hợp.
