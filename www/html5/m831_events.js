@@ -39,7 +39,7 @@ export class M831Events{
   const close=this.q('btnClose');Object.assign(close._native.description.properties,{width:24,height:24});this.native.setImage(close,assets.get('public.close'));close._native.fixedArt=true;close.setAttribute('aria-label','Đóng sự kiện');
   this.statusLine=at(el('div',null,'m831-notice'),mode==='growth'?153:480,mode==='growth'?106:78,mode==='growth'?675:310,24);this.statusLine.setAttribute('role','status');this.statusLine.setAttribute('aria-live','polite');this.root.append(this.statusLine);
   this.retry=at(this.button('Kiểm tra giao dịch',()=>this.perform(this.pending), 'event-retry'),mode==='growth'?666:680,mode==='growth'?108:174,165,28);this.root.append(this.retry);this.retry.hidden=!this.pending;
-  this.root.addEventListener('keydown',e=>{e.stopPropagation();if(e.key==='Escape'){e.preventDefault();if(this.modal)this.closeModal();else this.onClose();}});
+  this.root.addEventListener('keydown',e=>{e.stopPropagation();if(e.key==='Escape'){e.preventDefault();if(this.tools&&!this.tools.hidden)this.closeTools();else if(this.modal)this.closeModal();else this.onClose();}});
   if(mode==='growth')this.initGrowth();else if(mode==='wheel')this.initWheel();else this.initExtra();this.native.layout();
   if(mode==='wheel')this.initWheelStatus();else this.root.focus({preventScroll:true});
   this.load();this.timer=setInterval(()=>{if(!this.busy&&!this.modal&&!document.hidden)this.load(true);},15000);
@@ -149,8 +149,32 @@ export class M831Events{
   this.q('btnStart').dataset.testid='event-spin';this.q('btnStart').setAttribute('aria-label','Rút thưởng');this.q('btnClose').dataset.testid='event-close';
   this.tasksButton=at(this.button('Nhiệm vụ',()=>this.showWheelTasks(!this.tasks),'event-tasks'),714,205,120,24);this.tasksButton.classList.add('m831-tasks');this.root.append(this.tasksButton);
   this.rules=at(el('div','Mỗi lượt quay dùng 1 Vé Vòng Quay và cộng 50 Xu Khóa vào quỹ toàn máy chủ. Trúng ô Thưởng Xu Khóa sẽ nhận toàn bộ quỹ.','m831-rules'),222,536,207,72);this.root.append(this.rules);
-  const tools=at(el('div',null,'m831-tools'),478,613,360,24);tools.append(this.button('Mua vé',()=>this.buyTickets(),'event-buy'),this.button('Túi sự kiện',()=>this.showBag(),'event-bag'),this.button('Thể lệ',()=>this.showRules(),'event-rules'));this.root.append(tools);
+  this.initWheelTools();
  }
+ initWheelTools(){
+  const toggle=this.button('Tiện ích',()=>this.toggleTools(),'event-tools-toggle');
+  toggle.classList.add('m831-tools-toggle');toggle.setAttribute('aria-haspopup','menu');toggle.setAttribute('aria-expanded','false');
+  toggle.setAttribute('aria-label','Tiện ích sự kiện: Mua vé, Túi sự kiện, Thể lệ');toggle.title=toggle.getAttribute('aria-label');
+  at(toggle,740,174,90,26);this.root.append(toggle);this.toolsToggle=toggle;
+  const menu=at(el('div',null,'m831-tools'),676,202,154,0);menu.style.height='auto';menu.hidden=true;
+  menu.setAttribute('role','menu');menu.setAttribute('aria-label','Tác vụ sự kiện');
+  for(const [text,action,testId] of [['Mua vé',()=>this.buyTickets(),'event-buy'],['Túi sự kiện',()=>this.showBag(),'event-bag'],['Thể lệ',()=>this.showRules(),'event-rules']]){
+   const item=this.button(text,()=>{this.closeTools();action();},testId);item.setAttribute('role','menuitem');menu.append(item);
+  }
+  this.root.append(menu);this.tools=menu;
+  menu.addEventListener('keydown',e=>{
+   const items=[...menu.querySelectorAll('button')],index=items.indexOf(document.activeElement);
+   if(e.key==='Escape'){e.preventDefault();e.stopPropagation();this.closeTools();return;}
+   if(e.key==='Tab'){this.closeTools();return;}
+   if(['ArrowDown','ArrowUp','Home','End'].includes(e.key)){e.preventDefault();e.stopPropagation();
+    const next=e.key==='Home'?0:e.key==='End'?items.length-1:e.key==='ArrowDown'?(index+1)%items.length:(index-1+items.length)%items.length;items[next].focus();}
+  });
+  this.onToolsOutside=event=>{if(!menu.hidden&&!menu.contains(event.target)&&!toggle.contains(event.target))this.closeTools();};
+  document.addEventListener('pointerdown',this.onToolsOutside,true);
+ }
+ toggleTools(){this.tools.hidden?this.openTools():this.closeTools();}
+ openTools(){this.tools.hidden=false;this.toolsToggle.setAttribute('aria-expanded','true');this.tools.querySelector('button').focus({preventScroll:true});}
+ closeTools(refocus=true){if(!this.tools||this.tools.hidden)return;this.tools.hidden=true;this.toolsToggle.setAttribute('aria-expanded','false');if(refocus&&this.tools.contains(document.activeElement))this.toolsToggle.focus({preventScroll:true});}
  render(){if(!this.data)return;this.retry.hidden=!this.pending;if(this.mode==='growth')this.renderGrowth();else this.renderWheel();}
  renderWheel(){
   this.data.prizes.forEach((p,i)=>{const tile=this.cells[i].tile;this.t('lblItemName',i===11?'Thưởng Xu Khóa':p.name,tile);this.t('lblItemCountOnly',p.quantity>1?'×'+p.quantity:'',tile);this.q('lblItemCountOnly',tile).hidden=p.quantity<=1;this.native.setImage(this.q('imgItem',tile),{...this.prizeArt(p),width:60,height:60});tile.title=p.name+' · '+(p.quantity?fmt(p.quantity):'Toàn bộ quỹ')+' · '+Number((p.probability*100).toFixed(6)).toLocaleString('vi-VN')+'%';});
@@ -202,7 +226,7 @@ export class M831Events{
  animateSpin(){this.spinStarted=performance.now();this.win.hidden=true;const tick=time=>{if(!this.current()||!this.busy)return;const n=Math.floor((time-this.spinStarted)/65)%12;this.spinIndex=n;this.cells.forEach((c,i)=>c.select.hidden=i!==n);this.spinFrame=requestAnimationFrame(tick);};this.spinFrame=requestAnimationFrame(tick);}
  settleSpin(awards){cancelAnimationFrame(this.spinFrame);if(!awards?.length||document.hidden||matchMedia('(prefers-reduced-motion: reduce)').matches)return Promise.resolve();const from=this.spinIndex||0,steps=24+(awards.at(-1).slot-from+12)%12,start=performance.now();return new Promise(resolve=>{this.finishSpin=resolve;const tick=time=>{const progress=Math.min(1,(time-start)/1800),slot=(from+Math.floor(steps*(1-(1-progress)**3)))%12;this.cells.forEach((c,i)=>c.select.hidden=i!==slot);if(progress>=1||!this.current()){this.finishSpin=null;resolve();}else this.spinFrame=requestAnimationFrame(tick);};this.spinFrame=requestAnimationFrame(tick);});}
  stopSpin(awards=[]){cancelAnimationFrame(this.spinFrame);if(!this.cells)return;this.cells.forEach((c,i)=>c.select.hidden=!awards.some(a=>a.slot===i));if(awards.length){this.cells[awards.at(-1).slot].tile.append(this.win);this.win.hidden=false;}}
- dialog(title){this.closeModal();const shade=el('div',null,'m831-shade'),panel=el('section',null,'m831-dialog');panel.setAttribute('role','dialog');panel.setAttribute('aria-label',title);panel.append(el('h2',title));const close=this.button('Đóng',()=>this.closeModal(),'event-dialog-close');close.classList.add('m831-dialog-close');panel.append(close);shade.append(panel);this.root.append(shade);this.modal=shade;this.modalPanel=panel;close.focus();return panel;}
+ dialog(title){this.closeModal();this.closeTools();const shade=el('div',null,'m831-shade'),panel=el('section',null,'m831-dialog');panel.setAttribute('role','dialog');panel.setAttribute('aria-label',title);panel.append(el('h2',title));const close=this.button('Đóng',()=>this.closeModal(),'event-dialog-close');close.classList.add('m831-dialog-close');panel.append(close);shade.append(panel);this.root.append(shade);this.modal=shade;this.modalPanel=panel;close.focus();return panel;}
  closeModal(){this.modal?.remove();this.modal=null;this.modalPanel=null;}
  quantityDialog({title,max,detail,onConfirm,initial=1}){
   const panel=this.dialog(title);panel.append(el('p',detail));const label=el('label','Số lượng '),input=el('input');input.type='number';input.min='1';input.max=String(max);input.value=String(Math.min(max,initial));input.inputMode='numeric';input.setAttribute('aria-label','Số lượng');label.append(input);panel.append(label);
@@ -267,5 +291,5 @@ export class M831Events{
   }this.native.layout();this.growthList.scrollTop=scroll;this.refresh();
  }
  update(){if(!this.current()&&!this.disposed)this.dispose();}
- dispose(){this.disposed=true;this.abort.abort();clearInterval(this.timer);cancelAnimationFrame(this.spinFrame);this.finishSpin?.();this.movies?.dispose();this.closeModal();this.native.dispose();this.surface.remove();}
+ dispose(){this.disposed=true;this.abort.abort();clearInterval(this.timer);cancelAnimationFrame(this.spinFrame);this.finishSpin?.();this.movies?.dispose();if(this.onToolsOutside)document.removeEventListener('pointerdown',this.onToolsOutside,true);this.closeModal();this.native.dispose();this.surface.remove();}
 }
