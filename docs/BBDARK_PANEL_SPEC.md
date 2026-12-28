@@ -69,6 +69,7 @@ The bottom back-circle (1258,771) does NOT close overlays.
 - Milestone rewards at cumulative "Điểm Củi": 1266/50, 1266/200, 1266/500, 1266/1000 (each with claim icon).
 - "Củi Lửa Trại 0/5" (reward ×10) and "Củi Lửa Trại 0/50".
 - 9-cell grid of "1" (stage pips).
+- M868 (2026-12-28) applied: milestones now use lifetime personal "Điểm Củi" 50/200/500/1000, claimable once per account; rewards mapped locally to Rương Lửa Trại packs 2001513/2001515/2001517/2001519. Still unverified: meaning of the captured "1266" row labels, per-milestone reward content on the reference panel, and exact 9-pip semantics (local rule: pips = floor(9×score/1000)).
 
 ## 7. Leaderboard BXH (95_bxh)
 

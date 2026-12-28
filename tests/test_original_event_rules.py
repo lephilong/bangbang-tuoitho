@@ -83,16 +83,23 @@ class OriginalSignInTests(MetaFixture):
             with self.assertRaises(ValueError):self.action('signin')
             self.assertEqual(self.receipts(),0)
 
-    def test_bonfire_thresholds_follow_native_quest_template(self):
-        self.assertEqual([q['nCheckCount'] for q in meta.catalog()['bonfireQuests']], [10, 25, 50, 100])
+    def test_bonfire_thresholds_follow_personal_milestones(self):
+        import characters
+        self.assertEqual([q['nCheckCount'] for q in meta.catalog()['bonfireMilestones']], [50, 200, 500, 1000])
         day = meta._today().strftime('%Y-%m-%d')
         with storage.connection(write=True) as db:
-            db.execute('INSERT INTO bb_bonfire_days VALUES(?,?)', (day, 9))
+            db.execute('INSERT INTO bb_bonfire_days VALUES(?,?)', (day, 1000))
+        # The old communal counter never opens a personal milestone.
         with self.assertRaises(ValueError):
-            self.action('bonfire_claim', questId=7101)
+            self.action('bonfire_claim', questId=7181)
+        ident = characters.for_username('user1')
         with storage.connection(write=True) as db:
-            db.execute('UPDATE bb_bonfire_days SET total=10 WHERE day_key=?', (day,))
-        self.action('bonfire_claim', questId=7101)
+            db.execute('INSERT INTO bb_bonfire_scores VALUES(?,?)', (ident, 49))
+        with self.assertRaises(ValueError):
+            self.action('bonfire_claim', questId=7181)
+        with storage.connection(write=True) as db:
+            db.execute('UPDATE bb_bonfire_scores SET score=50 WHERE profile_id=?', (ident,))
+        self.action('bonfire_claim', questId=7181)
         self.assertEqual(self.count(2001513), 1)
 
     def test_growth_grants_configured_exp_once_in_shared_transaction(self):

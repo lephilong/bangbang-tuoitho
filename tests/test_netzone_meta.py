@@ -51,23 +51,38 @@ class MetaTests(MetaFixture):
         with self.assertRaises(ValueError):self.action('signin')
         self.assertEqual(self.money(),before)
 
-    def test_bonfire_exchange_feed_shared_count_and_receipt(self):
+    def test_bonfire_exchange_feed_personal_score_and_receipt(self):
         self.grant(meta.SHARD,5)
         self.action('bonfire_convert',recipeId=990041)
         self.assertEqual(self.count(meta.WOOD),1)
         r=self.action('bonfire_feed',op='bonfire-retry')
         self.assertEqual(self.count(meta.WOOD),0)
         self.assertEqual(r['status']['bonfire']['total'],1)
+        self.assertEqual(r['status']['bonfire']['score'],1)
         self.assertEqual(meta.status('user2')['bonfire']['total'],1)
+        self.assertEqual(meta.status('user2')['bonfire']['score'],0)
         self.assertEqual(r['receipt'],self.action('bonfire_feed',op='bonfire-retry')['receipt'])
         self.assertEqual(meta.status('user1')['bonfire']['total'],1)
+        self.assertEqual(meta.status('user1')['bonfire']['score'],1)
 
-    def test_bonfire_milestone_per_player_per_day_and_pack_open(self):
+    def test_bonfire_milestone_personal_lifetime_and_pack_open(self):
+        import characters
         day=meta._today().strftime('%Y-%m-%d')
-        with storage.connection(write=True) as db:db.execute('INSERT INTO bb_bonfire_days VALUES(?,?)',(day,10))
-        for user in ('user1','user2'):self.action('bonfire_claim',user=user,questId=7101)
-        with self.assertRaises(ValueError):self.action('bonfire_claim',questId=7101)
-        with self.assertRaises(ValueError):self.action('bonfire_claim',questId=7103)
+        with storage.connection(write=True) as db:db.execute('INSERT INTO bb_bonfire_days VALUES(?,1000)',(day,))
+        # Communal daily totals no longer unlock personal milestones.
+        with self.assertRaises(ValueError):self.action('bonfire_claim',questId=7181)
+        ids={user:characters.for_username(user) for user in ('user1','user2')}
+        for user,ident in ids.items():
+            with storage.connection(write=True) as db:db.execute('INSERT INTO bb_bonfire_scores VALUES(?,?) ON CONFLICT(profile_id) DO UPDATE SET score=excluded.score',(ident,50))
+        for user in ids:self.action('bonfire_claim',user=user,questId=7181)
+        self.assertEqual(self.count(2001513),1)
+        self.assertEqual(self.count(2001513,profile=ids['user2']),1)
+        self.assertTrue(meta.status('user1')['bonfire']['stages'][0]['claimed'])
+        with self.assertRaises(ValueError):self.action('bonfire_claim',questId=7181)
+        with self.assertRaises(ValueError):self.action('bonfire_claim',questId=7183)
+        with storage.connection(write=True) as db:db.execute('UPDATE bb_bonfire_scores SET score=200 WHERE profile_id=?',(ids['user1'],))
+        self.action('bonfire_claim',questId=7183)
+        self.assertEqual(self.count(2001515),1)
         before=self.money();self.action('open_pack',itemId=2001513)
         self.assertEqual(self.count(2001513),0)
         self.assertEqual(self.money()[1],before[1]+40000)
@@ -114,6 +129,7 @@ class MetaTests(MetaFixture):
                 with self.assertRaises(RuntimeError):self.action(action)
         status=meta.status('user1')
         self.assertEqual(status['bonfire']['total'],0)
+        self.assertEqual(status['bonfire']['score'],0)
         self.assertEqual(status['signin']['count'],0)
         self.assertEqual(self.count(meta.WOOD),1)
 

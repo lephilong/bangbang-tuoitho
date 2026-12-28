@@ -1,4 +1,5 @@
-"""M832: monthly sign-in, communal bonfire, rotating stock, source conversions.
+"""M832: monthly sign-in, bonfire, rotating stock, source conversions.
+M868: bonfire milestones use a lifetime personal wood score (spec section 6).
 
 The authenticated account owns one atomic transaction and idempotent receipt.
 All price/progress/stock/reward decisions are server-owned. Presentation comes
@@ -46,6 +47,11 @@ def initialize():
         db.execute('CREATE TABLE IF NOT EXISTS bb_mystery_periods(period INTEGER PRIMARY KEY,offers TEXT NOT NULL)')
         db.execute('CREATE TABLE IF NOT EXISTS bb_mystery_purchases(profile_id INTEGER NOT NULL,period INTEGER NOT NULL,slot INTEGER NOT NULL,PRIMARY KEY(profile_id,period,slot))')
         db.execute('CREATE TABLE IF NOT EXISTS bb_meta_daily_claims(profile_id INTEGER NOT NULL,day_key TEXT NOT NULL,kind TEXT NOT NULL,PRIMARY KEY(profile_id,day_key,kind))')
+        # M868: lifetime personal score and one-time milestone claims per account.
+        db.execute('CREATE TABLE IF NOT EXISTS bb_bonfire_scores(profile_id INTEGER PRIMARY KEY,score INTEGER NOT NULL DEFAULT 0 CHECK(score>=0))')
+        db.execute('CREATE TABLE IF NOT EXISTS bb_bonfire_milestones(profile_id INTEGER NOT NULL,milestone INTEGER NOT NULL,PRIMARY KEY(profile_id,milestone))')
+        # Every recorded feed counted for its player, so the score starts there.
+        db.execute('INSERT INTO bb_bonfire_scores(profile_id,score) SELECT profile_id,SUM(feeds) FROM bb_bonfire_players WHERE true GROUP BY profile_id ON CONFLICT(profile_id) DO NOTHING')
         # Preserve already collected legacy daily claims; never grant again.
         if db.execute("SELECT 1 FROM sqlite_master WHERE name='bb_checkin_days'").fetchone():
             db.execute("INSERT OR IGNORE INTO bb_month_signin SELECT profile_id,substr(day_key,1,7),CAST(substr(day_key,9,2) AS INTEGER),claimed_at FROM bb_checkin_days WHERE day_key GLOB '????-??-??'")
@@ -124,6 +130,12 @@ def _bonfire(db,ident,day):
     return int(total[0]) if total else 0,int(player[0]) if player else 0,claimed
 
 
+def _bonfire_score(db,ident):
+    """M868: lifetime personal wood score and the milestone ids already claimed."""
+    row=db.execute('SELECT score FROM bb_bonfire_scores WHERE profile_id=?',(ident,)).fetchone()
+    return int(row[0]) if row else 0,{r[0] for r in db.execute('SELECT milestone FROM bb_bonfire_milestones WHERE profile_id=?',(ident,))}
+
+
 def _mystery(db, now):
     config=catalog()['mystery'];period=now//config['periodSeconds']
     stored=db.execute('SELECT offers FROM bb_mystery_periods WHERE period=?',(period,)).fetchone()
@@ -178,6 +190,7 @@ def _status(db,ident,state,available):
     level=character_progress.snapshot(db,state)['level']
     month,signed,stages=_month(db,ident,today)
     total,feeds,claimed=_bonfire(db,ident,day)
+    score,done=_bonfire_score(db,ident)
     period,offers=_mystery(db,now)
     bought={r[0] for r in db.execute('SELECT slot FROM bb_mystery_purchases WHERE profile_id=? AND period=?',(ident,period))}
     sales={r[0]:r[1] for r in db.execute('SELECT slot,count(*) FROM bb_mystery_purchases WHERE period=? GROUP BY slot',(period,))}
@@ -205,8 +218,8 @@ def _status(db,ident,state,available):
         signin=dict(year=today.year,month=today.month,day=today.day,daysInMonth=days,calendar=calendar_gifts,
             signed=sorted(signed),count=len(signed),stages=sorted(stages),canSignIn=daily['available'] and today.day not in signed,dailyRewards=daily['rewards'],dailyContents=daily['contents'],
             randomEggs=0,stageRewards={str(n):_signin_gift(today.month,1,n,available) for n in source['signIn']['stageTargets']}),
-        bonfire=dict(total=total,feeds=feeds,wood=events._count(bags,WOOD),shards=events._count(bags,SHARD),
-            stages=[dict(id=q['nQuestId'],need=q['nCheckCount'],itemId=q['nItemId1'],claimed=q['nQuestId'] in claimed,active=events._growth_active(q,level,now),rewards=_display(_fixed_rewards(q['nItemId1']),available)) for q in source['bonfireQuests']],
+        bonfire=dict(total=total,feeds=feeds,score=score,wood=events._count(bags,WOOD),shards=events._count(bags,SHARD),
+            stages=[dict(id=q['nQuestId'],need=q['nCheckCount'],itemId=q['nItemId1'],claimed=q['nQuestId'] in done,active=events._growth_active(q,level,now),rewards=_display(_fixed_rewards(q['nItemId1']),available)) for q in source['bonfireMilestones']],
             eggs=[dict(itemId=i,name=available['item:'+str(i)]['name']) for i in source['bonfireEggs']],
             questClaimed=bool(db.execute('SELECT 1 FROM bb_meta_daily_claims WHERE profile_id=? AND day_key=? AND kind=?',(ident,day,'wood_quest')).fetchone()),
             rankedCompleted=len(events.ranked_results(db,ident,day))),
@@ -280,13 +293,14 @@ def perform(username,payload):
                     value=events._plan(db,[_item_reward(egg,1)],available,[(WOOD,1)])
                     db.execute('INSERT INTO bb_bonfire_days VALUES(?,1) ON CONFLICT(day_key) DO UPDATE SET total=total+1',(day,))
                     db.execute('INSERT INTO bb_bonfire_players VALUES(?,?,1) ON CONFLICT(profile_id,day_key) DO UPDATE SET feeds=feeds+1',(ident,day))
+                    db.execute('INSERT INTO bb_bonfire_scores VALUES(?,1) ON CONFLICT(profile_id) DO UPDATE SET score=score+1',(ident,))
                 elif action=='bonfire_claim':
-                    total,feeds,claimed=_bonfire(db,ident,day);q=next((q for q in source['bonfireQuests'] if q['nQuestId']==intent['questId']),None)
-                    if not q or q['nQuestId'] in claimed or total<q['nCheckCount']:raise RewardError('stage_unavailable','Mốc Lửa trại chưa đủ lượt hoặc đã nhận hôm nay.')
+                    score,done=_bonfire_score(db,ident);q=next((q for q in source['bonfireMilestones'] if q['nQuestId']==intent['questId']),None)
+                    if not q or q['nQuestId'] in done or score<q['nCheckCount']:raise RewardError('stage_unavailable','Mốc Điểm Củi chưa đủ hoặc đã nhận.')
                     if not events._growth_active(q,character_progress.snapshot(db,state)['level'],time.time()):
-                        raise RewardError('stage_unavailable','Mốc Lửa trại chưa mở, đã hết hạn hoặc ngoài cấp nhận.')
+                        raise RewardError('stage_unavailable','Mốc Điểm Củi chưa mở, đã hết hạn hoặc ngoài cấp nhận.')
                     value=events._plan(db,[_item_reward(q['nItemId1'],q['nItemCount1'])],available)
-                    db.execute('INSERT INTO bb_bonfire_claims VALUES(?,?,?)',(ident,day,q['nQuestId']))
+                    db.execute('INSERT INTO bb_bonfire_milestones VALUES(?,?)',(ident,q['nQuestId']))
                 elif action=='mystery_buy':
                     period,offers=_mystery(db,int(time.time()));slot=intent['slot']
                     if intent['period']!=period or not 0<=slot<len(offers):raise RewardError('period_changed','Cửa hàng đã sang kỳ mới. Làm mới rồi chọn lại.')
