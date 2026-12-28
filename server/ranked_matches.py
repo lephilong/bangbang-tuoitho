@@ -529,7 +529,10 @@ def rank_list(db, season, *, owner=None):
     # account, including its fixed reserve after that profile has participated.
     rows = db.execute('SELECT * FROM rank_entries WHERE season_id=? AND (is_bot=0 OR owner_id=?) '
                       'ORDER BY rating DESC,is_bot,updated_ms,object_id,entry_key', (season, owner or -1)).fetchall()
-    commanders = [r['entry_key'] for r in rows if not r['is_bot'] and r['rating'] >= 1800][:10]
+    # Original rule (spec §7): plain top-10 non-bot players by rating are
+    # Thách Đấu ("TOP 10 Chỉ Huy có điểm cao nhất đạt Thách Đấu") — no rating
+    # floor; observed spec scores (1635…865) are all below the old 1800 gate.
+    commanders = [r['entry_key'] for r in rows if not r['is_bot']][:10]
     result = []
     for index, row in enumerate(rows, 1):
         data = json.loads(row['data'])
