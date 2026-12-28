@@ -158,5 +158,26 @@ class RandomAccessTests(unittest.TestCase):
         self.assertEqual(len(self.hub.claim_rank_groups()),1)
         self.assertTrue(self.hub.room_for(1)['matching'])
 
+    def test_host_departure_transfers_owner_and_resets_ready(self):
+        r = self.create()                                   # peer 1 owner, joined=100
+        self.now += 10; self.hub.join(2, self.g[2], r['code'], camp=2)  # joined=110
+        self.now += 10; self.hub.join(3, self.g[3], r['code'], camp=1)  # joined=120
+        for who in (2, 3):
+            self.assertTrue(self.command(who, 'ready', ready=True)['ok'])
+        left = self.hub.detach(1, self.g[1], reason='left')
+        self.assertIsNotNone(left)
+        self.assertEqual(left['owner_id'], 2)               # earliest-joined survivor
+        self.assertEqual(left['human_count'], 2)
+        seats = {s['account_id']: s for s in left['seats'] if s['kind'] == 'human'}
+        self.assertTrue(seats[2]['ready'])                  # new owner stays ready
+        self.assertFalse(seats[3]['ready'])                 # other survivor reset
+        room = self.hub.room_for(2)
+        self.assertTrue(self.command(2, 'password', password='newhost', revision=room['revision'])['ok'])
+
+    def test_last_member_departure_deletes_room(self):
+        r = self.create()
+        self.assertIsNone(self.hub.detach(1, self.g[1], reason='left'))
+        self.assertEqual(self.hub.list_rooms(), [])
+
 
 if __name__=='__main__':unittest.main()
