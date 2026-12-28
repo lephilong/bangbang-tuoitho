@@ -163,6 +163,29 @@ Cookie: bbdark_html5_bb_web_session (HttpOnly/Strict/Secure). Cloudflare blocks 
 (403) — headless Chrome required. el.click() is useless on the canvas UI; all navigation
 is page.mouse.click at pixel coordinates.
 
+### 13.1 Xác nhận M867 (2026-12-28) — bề mặt mạng của server nhà mình
+
+Reference chỉ cần 7 endpoint và zero WebSocket vì mọi panel render từ fleet.json + .bin ngay
+trong client.js. Server nhà mình (server/app.py) đi kiến trúc khác, đã xác nhận đủ cho toàn bộ
+tính năng đã port:
+
+- HTTP JSON API cho account + panel: `/api/login`, `/api/session`, `/api/logout`
+  (app.py:586–598) và các endpoint hành động theo panel đã đóng (§3–§11):
+  `/api/wheel/spin`, `/api/giftcode/redeem`, `/api/checkin/claim`, `/api/vip/activate|claim`,
+  `/api/garage/convert`, `/api/inventory/sort`, `/api/quests/claim`, `/api/friends/*`,
+  `/api/halos/unlock`, `/api/guild-war`, các `/api/netzone-*/status|action`.
+  Không có REST riêng cho từng panel kiểu reference — mỗi panel gọi endpoint hành động
+  của nó và đọc trạng thái qua session/state có sẵn.
+- Realtime: `/html5/ws` (app.py:254) cầu nối WebSocket trình duyệt → native game TCP
+  `127.0.0.1:49119` qua `html5_bridge.handle_websocket` + `TCP_NODELAY` (app.py:65, 682–689).
+  Khác reference (zero WebSocket) vì trận đấu của mình do server native quyết định;
+  cổng deploy luôn kiểm tra kết nối trận active trước khi restart.
+- Asset: phục vụ tĩnh từ `www/html5/` với quy tắc cache theo `v=` (app.py:86–88);
+  catalog dạng gzip JSON có sha256 pin (m81314_assets_catalog.json.gz…) thay cho
+  ~348 chunk `.bin` của reference. Health check: `/health` (app.py:351).
+
+Kết luận: không có endpoint nào của §13 còn thiếu tương ứng bên mình; §13 đóng.
+
 ## 14. Capture caveats
 
 - LEAGUE and HUẤN LUYỆN clicks produced no overlay in the headless session (screenshots show
