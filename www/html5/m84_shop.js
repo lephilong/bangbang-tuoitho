@@ -1,6 +1,6 @@
 import {element,nativeText,numberText,textInput,note} from './m8_ui_helpers.js';
 import {createNativePanel} from './m81_native_panel.js';
-import {at,panelArt,panelAsset,nativeLabel,nativeButton,createCharacterAppearance,characterAsset,decorationAsset,nativeCharacterBonus} from './m84_character.js';
+import {at,panelArt,panelAsset,nativeLabel,nativeButton,createCharacterAppearance,characterAsset,decorationAsset} from './m84_character.js';
 import {normalShopType,renderNormalShopGoods,renderNormalShopRecovery} from './m81345_shop_ui.js';
 import {searchText} from './m825_menu_model.js';
 import {M824NativeUI} from './m824_native_ui.js';
@@ -52,8 +52,9 @@ function renderCosmeticShopGoods(ui,body,{purchaseState,currencyName}){
     frame.dataset.goodsId=String(goods.goodsId);frame.dataset.itemId=String(goods.itemId);frame.style.overflow='hidden';renderer.root.append(frame);
     const set=(id,text)=>{const node=frame.querySelector('[data-native-id="'+id+'"]');if(node){node.textContent=String(text??'');node._native.description.properties.text=String(text??'');}return node;};
     set('lblName',name);
-    const bonus=nativeCharacterBonus(ui.assets.accountPresentation,{[goods.containerType===4?'avatarId':'decorateId']:goods.itemId},goods.containerType===4?'avatar':'decoration');
-    set('lblDesc',bonus||nativeText(goods.description||''));
+    // Q4 hides lblDesc in CharAvatarGoodsFrame. It has only y=281 and no width
+    // or height; binding long descriptions here made text spill across cards.
+    const descriptionPlaceholder=frame.querySelector('[data-native-id="lblDesc"]');if(descriptionPlaceholder)descriptionPlaceholder.hidden=true;
     const image=frame.querySelector('[data-native-id="imgCharAvatar"]');if(image&&asset){renderer.setImage(image,asset);
       const crop=asset.frame,decor=image.querySelector(':scope>img.native-decor');
       if(crop&&decor){const props=image._native.description.properties,width=Number(props.width)||100,height=Number(props.height)||100,scale=Math.min(width/crop.w,height/crop.h);
