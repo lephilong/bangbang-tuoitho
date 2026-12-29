@@ -6,13 +6,15 @@ from playwright.async_api import async_playwright
 from browser_dark_shop_native import AFTER,BASE,GUARD,HTML5,changed_paths
 
 OUT=Path(os.getenv('M873_NORMAL_SHOP_OUTPUT',r'E:\ToolLo\KiemTien\reports\bangbang-team\m873\normal-shop-stable'))
+PUBLIC_ONLY=os.getenv('M873_PUBLIC_ONLY')=='1'
+EXPECTED_BUILD=os.getenv('M873_EXPECT_BUILD')
 
 MEASURE=r'''()=>{const c=__bbqa.outsideUI.controller,offers=c.cache.normalShop?.offers||[],root=document.querySelector('[data-section="shop"]'),rect=e=>{if(!e)return null;const r=e.getBoundingClientRect();return {x:r.x,y:r.y,w:r.width,h:r.height}},cards=[...document.querySelectorAll('[data-native-class$="GoodsFrame"]')];return {screen:__bbqa.outsideUI.screen,section:c.section,shopType:c.shopType,shopSub:c.shopSub,canMutate:c.canMutate(),pending:c.pending,busy:!!c.snapshot?.play?.busy,loading:[...(c.loading||[])],root:rect(root),cards:cards.map(card=>{const offer=offers.find(o=>String(o.goodsId)===card.dataset.goodsId),buy=card.querySelector('[data-native-id="btnBuy"]');return {goodsId:card.dataset.goodsId,itemId:card.dataset.itemId,name:card.querySelector('[data-native-id="lblItemName"]')?.textContent?.trim()||card.querySelector('[data-native-id="lblName"]')?.textContent?.trim()||'',buy:{disabled:!!buy?.disabled,hidden:!!buy?.hidden,title:buy?.title||'',rect:rect(buy)},payments:(offer?.payments||[]).map(p=>({coinType:p.coinType,price:p.price,quantity:p.quantity})),images:[...card.querySelectorAll('img[src]')].map(i=>({src:i.currentSrc,loaded:i.complete&&i.naturalWidth>0}))}})}}'''
 
 async def main():
     sys.stdout.reconfigure(encoding='utf-8');OUT.mkdir(parents=True,exist_ok=True)
-    paths=changed_paths();report={'build':None,'override_paths':paths,'filters':[],'dialog':{},'errors':[],'blocked_http':[],'guard':None}
-    if not paths:raise RuntimeError('No M873 local UI files/assets found.')
+    paths=[] if PUBLIC_ONLY else changed_paths();report={'build':None,'expected_build':EXPECTED_BUILD,'public_only':PUBLIC_ONLY,'override_paths':paths,'filters':[],'dialog':{},'errors':[],'blocked_http':[],'guard':None}
+    if not PUBLIC_ONLY and not paths:raise RuntimeError('No M873 local UI files/assets found.')
     async with async_playwright() as p:
         browser=await p.chromium.launch(channel='chrome',headless=True,args=['--mute-audio'])
         context=await browser.new_context(viewport={'width':1280,'height':800})
@@ -31,7 +33,9 @@ async def main():
         async def instrument(route):
             response=await route.fetch();await route.fulfill(response=response,body=(await response.text())+'\nwindow.__bbqa={client,outsideUI};')
         async def block(route):report['blocked_http'].append({'method':route.request.method,'url':urlsplit(route.request.url)._replace(query='').geturl()});await route.abort()
-        await context.route('**/*',quiet);await context.route('**/html5/**',local_html);await context.route('**/app.js?*',instrument)
+        await context.route('**/*',quiet)
+        if not PUBLIC_ONLY:await context.route('**/html5/**',local_html)
+        await context.route('**/app.js?*',instrument)
         for pattern in ('**/api/shop/purchase','**/api/normalshop/apply','**/api/garage/convert'):await context.route(pattern,block)
         username='qa_m873_normal_'+str(int(time.time()))+secrets.token_hex(2);password=secrets.token_urlsafe(20)
         response=await context.request.post(BASE+'/api/register',data={'username':username,'password':password,'confirmPassword':password})
@@ -44,6 +48,7 @@ async def main():
         await page.evaluate("async()=>await __bbqa.outsideUI.navigate('shop')")
         await page.wait_for_function("()=>{const c=__bbqa.outsideUI.controller;return c?.section==='shop'&&c.loading instanceof Set&&!c.loading.has('normalShop')&&c.canMutate()&&!c.pending&&!c.snapshot?.play?.busy}",timeout=60000)
         report['build']=await page.locator('meta[name="bb-runtime-build"]').get_attribute('content')
+        if EXPECTED_BUILD:assert report['build']==EXPECTED_BUILD,report
         for sub in ('all','gift'):
             if sub=='gift':await page.locator('[data-testid="shop-filter-gift"]').click()
             else:await page.locator('[data-testid="shop-filter-all"]').click()
