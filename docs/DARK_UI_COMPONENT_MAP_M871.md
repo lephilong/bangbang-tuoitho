@@ -1,5 +1,14 @@
 # Remaining UI source map — VIP, Guild, ranking
 
+> M872 correction: the leaderboard entries below inventory the original AS3
+> descriptors; they do **not** identify the active Dark web leaderboard. The
+> captured Dark client constructs that screen with `gw` / `Vw` and the
+> `m82-rank-table` / `m8134-rank-list` DOM/CSS. None of `SummerRankFrame`,
+> `ClanRankListFrame`, `RankPlayerRender` or `RankChallengeRender` is referenced
+> by that client. Do not mount those unused frames to claim web parity. See
+> [DARK_ACTIVE_RANK_SOURCE_M872.md](DARK_ACTIVE_RANK_SOURCE_M872.md) for the
+> verified active target. VIP and Corps/Guild mappings below are unaffected.
+
 Source: `E:\ToolLo\KiemTien\reports\bangbang-team\m871\dark-ui-source\ui-json.bin` (plain original descriptor JSON, 4,018,780 bytes, SHA-256 `8f046ed646f9270093e86722e07dccae7c564807a8baee1df411e0f0776767fc`). The main VIP/Guild catalog files below declare this same source hash; listed component hashes were compared against the source descriptor records. Geometries are root `tree.properties.width/height` from the descriptor.
 
 | Original descriptor | SHA-256 prefix | Geometry | Current main UI path |
@@ -23,8 +32,8 @@ Source: `E:\ToolLo\KiemTien\reports\bangbang-team\m871\dark-ui-source\ui-json.bi
 
 ### Exact remaining dependencies
 
-1. `m82_leaderboard.js` / `m81_profile.js` need an original-source native catalog entry for `SummerRankFrame`, its three applicable row renderers, and complete linked art mapping before they can use the original frame hierarchy. The current screen is an HTML rendering with some original art; the descriptor geometry alone does not make the current UI a full native-source integration.
-2. The Guild public-rank route needs `ClanRankListFrame` and its four missing clan header art paths added to an appropriate source catalog/asset manifest before that exact frame can be mounted. Do not substitute other labels or redraw these assets.
+1. The `SummerRankFrame` and row-renderer inventory remains useful for archive research only. The active web target for `m82_leaderboard.js` / `m81_profile.js` is the original HTML/CSS renderer, not this unused AS3 hierarchy.
+2. The same restriction applies to `ClanRankListFrame`: its missing header art does not justify replacing the active Dark Guild leaderboard with a different source screen. Use verified active bindings and CSS; keep unavailable art documented.
 3. VIP and the active Corps/Guild frame already have source-matched descriptors and direct assets. This confirms their visual source mapping only; it makes no claim about VIP purchase availability or Guild business rules.
 4. Original descriptors reference several embedded resources by `_embed_*` identifiers. Their logical source names/content must be retained through the existing descriptor bitmap map; the identifier itself is not sufficient grounds to invent a new filename or visual replacement.
 
