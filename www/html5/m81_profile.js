@@ -32,7 +32,7 @@ export function renderLeaderboard(ui,body){
  const frame=createNativePanel({assets:ui.assets.panels.assets,kind:'box4',width:420,height:336});body.append(at(frame.root,423,134));
  const header=at(element('div',null,'m8134-rank-header'),427,114,411,22);
  const labels=ranked?['rank','playername','section','battlescore']:null;
- if(labels){for(const name of labels){const cell=element('span');cell.append(panelArt(ui,RANK_ART+'word_'+name+'_t.png',0,0));header.append(cell);}}
+ if(labels){for(const name of labels){const cell=element('span'),art=panelArt(ui,RANK_ART+'word_'+name+'_t.png',0,0);Object.assign(art.style,{position:'relative',left:'auto',top:'auto'});cell.append(art);header.append(cell);}}
  else for(const label of ['Hạng','Nhân vật','Quân hàm','Sao'])header.append(element('span',label));
  header.setAttribute('aria-hidden','true');body.append(header);
  const list=at(element('div',null,'m8134-rank-list'),427,138,411,320);list.setAttribute('role','list');

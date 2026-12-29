@@ -91,7 +91,7 @@ export function renderLeaderboard(ui,body) {
   else if(!rows.length)table.append(note(kind==='guild'?'Chưa có Guild.':'Chưa có đội.'));
   else for(const row of rows){
     const line=element('div',null,'m82-rank-entry');line.setAttribute('role','row');
-    const values=kind==='guild'?[row.rank,row.guild_name,row.guild_leader,row.guild_maxnum==null?numberText(row.guild_number):numberText(row.guild_number)+'/'+numberText(row.guild_maxnum),row.guild_level,row.guild_teamlevel]:[row.rank,row.team_name,row.team_level,row.team_leader,row.guild_name];
+    const values=kind==='guild'?[row.rank,row.guild_name,row.guild_leader,row.guild_number,row.guild_level,row.guild_teamlevel]:[row.rank,row.team_name,row.team_level,row.team_leader,row.guild_name];
     for(const value of values){const cell=element('span',value??'—');cell.setAttribute('role','cell');cell.title=String(value??'—');line.append(cell);}
     const ident=kind==='guild'?row.guild_id:row.team_id;
     const view=ui.button('Xem',()=>kind==='guild'?openPublicGuild(ui,ident):openPublicTeam(ui,ident),{testId:`rank-${kind}-${ident}`});view.setAttribute('aria-label',`Xem ${kind==='guild'?'Guild':'đội'} ${kind==='guild'?row.guild_name:row.team_name}`);line.append(view);table.append(line);

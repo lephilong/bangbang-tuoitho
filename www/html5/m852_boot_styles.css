@@ -1262,8 +1262,9 @@ body .m8-shell .m8-tank-library select,body .m8-shell .m8-tank-library select op
 .m8134-rank-preview>.m8134-rank-avatar{z-index:2}
 .m8134-rank-preview-level,.m8134-rank-preview>.m84-native-button{z-index:3}
 .m8134-rank-header,.m8-account .m8134-rank-row{display:grid;grid-template-columns:50px 171px 140px 55px;align-items:center;box-sizing:border-box;text-align:center;color:#fff}
-.m8134-character-rank:is([data-rank-kind=ranked],[data-rank-kind=tank]) :is(.m8134-rank-header,.m8134-rank-row){grid-template-columns:70px 195px 101px 45px;width:411px}
 .m8134-rank-header{font:bold 12px Tahoma,Arial,sans-serif;text-shadow:0 1px 2px #1274a0}
+.m8134-rank-header>span{position:relative;display:flex;align-items:center;justify-content:center}
+.m8134-character-rank:is([data-rank-kind=ranked],[data-rank-kind=tank]) :is(.m8134-rank-header,.m8134-rank-row){grid-template-columns:70px 195px 101px 45px;width:411px}
 .m8134-rank-list{overflow:hidden}
 .m8-account .m8134-rank-row{position:relative;width:416px;height:32px;min-height:32px;padding:0;border:0;border-bottom:1px solid #49b2d8;border-radius:0;background:#008bc8;box-shadow:none;font:bold 12px Tahoma,Arial,sans-serif}
 .m8-account .m8134-rank-row:nth-child(even){background:#0083be}
