@@ -2,6 +2,7 @@
 
 Uses a disposable account, actual visible Buy/Try clicks, and guards purchase/equip
 methods before interaction. It does not click confirmation or call a mutation API.
+Set BB_SHOP_PUBLIC_ONLY=1 to exercise the deployed site without local UI or asset routes.
 """
 import asyncio
 import json
@@ -14,7 +15,7 @@ from pathlib import Path
 from urllib.parse import urlsplit
 
 from playwright.async_api import async_playwright
-from browser_dark_shop_native import AFTER, BASE, GUARD, HTML5, changed_paths
+from browser_dark_shop_native import AFTER, BASE, GUARD, HTML5, PUBLIC_ONLY, changed_paths
 
 OUT=Path(os.getenv('BB_COSMETIC_OUTPUT',r'E:\ToolLo\KiemTien\reports\bangbang-team\m872\cosmetic-ui'))
 
@@ -23,9 +24,9 @@ COSMETIC_MEASURE=r'''()=>{const host=document.querySelector('[data-section="shop
 async def main():
     sys.stdout.reconfigure(encoding='utf-8')
     OUT.mkdir(parents=True,exist_ok=True)
-    paths=changed_paths()
-    if not paths:raise RuntimeError('No M872 UI files/assets found in after worktree.')
-    report={'after_worktree':str(AFTER),'overrides':paths,'categories':[],'purchase_dialog':{},'errors':[],'blocked_http':[]}
+    paths=[] if PUBLIC_ONLY else changed_paths()
+    if not PUBLIC_ONLY and not paths:raise RuntimeError('No M872 UI files/assets found in after worktree.')
+    report={'base':BASE,'after_worktree':str(AFTER),'overrides':paths,'public_only':PUBLIC_ONLY,'categories':[],'purchase_dialog':{},'errors':[],'blocked_http':[]}
     errors=[];blocked_http=[]
     async with async_playwright() as p:
         browser=await p.chromium.launch(channel='chrome',headless=True,args=['--mute-audio'])
@@ -49,7 +50,7 @@ async def main():
         async def block_http(route):
             blocked_http.append(urlsplit(route.request.url)._replace(query='').geturl());await route.abort()
         await context.route('**/*',quiet)
-        await context.route('**/html5/**',local_html)
+        if not PUBLIC_ONLY:await context.route('**/html5/**',local_html)
         await context.route('**/app.js?*',instrument)
         for pattern in ('**/api/garage/convert','**/api/netzone-events/action','**/api/shop/purchase','**/api/normalshop/apply'):
             await context.route(pattern,block_http)
@@ -98,8 +99,12 @@ async def main():
                 # identity fields A→B→A before its response and ensure it stays closed.
                 started,released=asyncio.Event(),asyncio.Event()
                 async def delayed_catalog(route):
-                    started.set();await released.wait();file=AFTER/'www/html5/m872_purchase_ui_catalog.json'
-                    await route.fulfill(status=200,content_type='application/json',headers={'Cache-Control':'no-store'},body=file.read_bytes())
+                    started.set();await released.wait()
+                    if PUBLIC_ONLY:
+                        response=await route.fetch();await route.fulfill(response=response)
+                    else:
+                        file=AFTER/'www/html5/m872_purchase_ui_catalog.json'
+                        await route.fulfill(status=200,content_type='application/json',headers={'Cache-Control':'no-store'},body=file.read_bytes())
                 await page.route('**/html5/m872_purchase_ui_catalog.json**',delayed_catalog)
                 await buy.click();await started.wait()
                 await page.evaluate(r'''()=>{const c=__bbqa.outsideUI.controller,a={section:c.section,shopType:c.shopType,page:c.page,query:c.query,shopSub:c.shopSub};c.section='profile';c.shopType=7;c.page=2;c.query='never-match';c.shopSub='gift';const b={section:c.section,shopType:c.shopType,page:c.page,query:c.query,shopSub:c.shopSub};c.render();Object.assign(c,a);c.render();__bbqa.cosmeticViewRace={before:a,during:b,after:{section:c.section,shopType:c.shopType,page:c.page,query:c.query,shopSub:c.shopSub}}}''')
@@ -195,6 +200,8 @@ async def main():
             assert 'Thiếu biểu tượng gốc' in entry['status'] and str(item['price']) in entry['status'],entry
         report['errors']=errors;report['blocked_http']=blocked_http
         report['guards']=await page.evaluate('()=>__bbqa.shopGuard')
+        if PUBLIC_ONLY:
+            report['build_meta']=await page.evaluate(r'''()=>({page:location.href,build:document.querySelector('meta[name="bb-runtime-build"]')?.content||null,catalogSource:__bbqa.outsideUI.controller.shopNativeCatalog?.source||null,catalogPin:(performance.getEntriesByType('resource').find(e=>e.name.includes('m872_purchase_ui_catalog.json'))?.name||'').split('?v=')[1]||null,uiScripts:performance.getEntriesByType('resource').filter(e=>/m84_shop\.js|m872_cosmetic_shop_ui\.js|m82_leaderboard\.js/.test(e.name)).map(e=>e.name)})''')
         (OUT/'cosmetic-native-ui.json').write_text(json.dumps(report,ensure_ascii=False,indent=2),encoding='utf-8')
         print(json.dumps({'categories':[x['containerType'] for x in report['categories']],'errors':errors,'blocked_http':blocked_http,'guards':report['guards']},ensure_ascii=False))
         await browser.close()
