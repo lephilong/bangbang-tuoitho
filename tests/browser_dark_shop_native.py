@@ -196,6 +196,7 @@ async def main():
         guard=await page.evaluate('()=>__bbqa.shopGuard')
         assert guard['prepareShop']==1 and not any(guard[k] for k in ('applyShop','transactionApply','nativePurchase','purchaseCosmetic','requestApply')),guard
         report['shop_actions']['preview_state']=await page.evaluate("()=>({stage:__bbqa.outsideUI.controller.confirmation?.stage,hasPreview:!!__bbqa.outsideUI.controller.confirmation?.preview,notice:document.querySelector('.m81345-shop-dialog-status')?.textContent||null})")
+        assert report['shop_actions']['preview_state']['stage']=='confirm' and report['shop_actions']['preview_state']['hasPreview'],report['shop_actions']['preview_state']
         await page.screenshot(path=str(OUT/'purchase-dialog-before-after-preview.png'),full_page=True)
         back=dialog.locator('[data-testid="normal-shop-back"]')
         if await back.count():
