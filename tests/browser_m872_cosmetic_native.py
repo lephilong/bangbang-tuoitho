@@ -64,7 +64,7 @@ async def main():
         await page.evaluate("()=>__bbqa.outsideUI.navigate('shop')")
         await page.wait_for_function("()=>__bbqa.outsideUI.controller?.host?.querySelector('[data-section=shop]')",timeout=45000)
         c='__bbqa.outsideUI.controller'
-        report['all_offer_icons']=await page.evaluate(r'''()=>{const c=__bbqa.outsideUI.controller,rows=c.catalog.cosmetics||[];return rows.map(g=>{const key=c.assets.garage?.items?.[g.itemId]?.icon,asset=key&&c.assets.get(key);return {containerType:g.containerType,goodsId:g.goodsId,itemId:g.itemId,iconName:key||null,resolved:!!asset,width:asset?.width||0,height:asset?.height||0}})}''')
+        report['all_offer_icons']=await page.evaluate(r'''()=>{const c=__bbqa.outsideUI.controller,rows=c.catalog.cosmetics||[];return rows.map(g=>{const key=c.assets.garage?.items?.[g.itemId]?.icon,asset=key&&c.assets.get(key);return {containerType:g.containerType,goodsId:g.goodsId,itemId:g.itemId,name:g.name,price:g.price,coinType:g.coinType,iconName:key||null,resolved:!!asset,width:asset?.width||0,height:asset?.height||0}})}''')
         for category in (4,7):
             await page.evaluate(f"()=>{{const c={c};c.shopType={category};c.shopSub='all';c.page=0;c.query='';c.render();c.loadSection()}}")
             await page.wait_for_function("()=>!__bbqa.outsideUI.controller.loading?.has('normalShop')",timeout=45000)
@@ -172,6 +172,27 @@ async def main():
                     if kind=='guild':assert details['headers']==['Hạng','Guild','Chủ Guild','Thành viên','Cấp','Tổng cấp đội',''] and not details['hasCoin'],details
                 await page.screenshot(path=str(OUT/f'rank-{kind}-{width}x{height}.png'),full_page=True)
         report['rank']=rank_report
+        missing=[x for x in report['all_offer_icons'] if x['containerType']==7 and not x['resolved']]
+        report['missing_icon_dialogs']=[]
+        for item in missing:
+            await page.evaluate(f"()=>{{const c={c},rows=c.catalog.cosmetics.filter(g=>g.containerType===7),idx=rows.findIndex(g=>String(g.itemId)==='{item['itemId']}');c.section='shop';c.shopType=7;c.shopSub='all';c.query='';c.page=Math.floor(idx/3);c.render()}}")
+            buy=page.locator(f'[data-native-class="mxml.shop.CharAvatarGoodsFrame"][data-goods-id="{item["goodsId"]}"] [data-native-id="btnBuy"]')
+            await buy.wait_for(state='visible',timeout=10000)
+            entry={'itemId':item['itemId'],'goodsId':item['goodsId'],'price':item['price'],'coinType':item['coinType'],'buttonDisabled':await buy.is_disabled()}
+            assert not entry['buttonDisabled'],entry
+            await buy.click();dialog=page.locator('[data-testid="native-cosmetic-purchase-dialog"]');await dialog.wait_for(state='visible',timeout=12000)
+            entry['nativeIcon']=await dialog.locator('[data-native-id="imgIcon"]').evaluate("e=>({missing:e.getAttribute('data-native-icon-missing'),images:e.querySelectorAll('img[src]').length})")
+            entry['status']=await dialog.locator('[data-native-id="m872PurchaseStatus"]').text_content()
+            entry['quantity']=await dialog.locator('[data-native-id="txtBuyNum"]').input_value()
+            entry['payments']=await dialog.locator('[data-native-id^="rbtnCost"]').evaluate_all("xs=>xs.filter(e=>!e.hidden&&getComputedStyle(e).display!=='none'&&e.getBoundingClientRect().width>0).length")
+            entry['costLabel']=(await dialog.locator('[data-native-id="lblCostCash"]').text_content() or '').strip()
+            entry['confirmDisabled']=await dialog.locator('[data-native-id="btnConfirm"]').is_disabled()
+            entry['cancelFocus']=await page.evaluate("()=>document.activeElement?.dataset?.nativeId||document.activeElement?.dataset?.testid||null")
+            await dialog.locator('[data-native-id="btnClose"]').click();await dialog.wait_for(state='detached',timeout=5000)
+            report['missing_icon_dialogs'].append(entry)
+            assert entry['nativeIcon']['missing']=='original-item-icon-unavailable' and entry['nativeIcon']['images']==0,entry
+            assert entry['quantity']=='1' and entry['payments']==1 and not entry['confirmDisabled'],entry
+            assert 'Thiếu biểu tượng gốc' in entry['status'] and str(item['price']) in entry['status'],entry
         report['errors']=errors;report['blocked_http']=blocked_http
         report['guards']=await page.evaluate('()=>__bbqa.shopGuard')
         (OUT/'cosmetic-native-ui.json').write_text(json.dumps(report,ensure_ascii=False,indent=2),encoding='utf-8')
