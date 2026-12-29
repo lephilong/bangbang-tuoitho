@@ -14,7 +14,7 @@ function statusLabel(root){
 
 export function openCosmeticPurchase(ui,goods,image,purchaseState,currencyName){
   const initial=purchaseState();
-  if(!image||ui.disposed||ui.section!=='shop'||ui.confirmation||ui.shopPurchaseNativeCatalogPromise||!ui.canMutate()
+  if(ui.disposed||ui.section!=='shop'||ui.confirmation||ui.shopPurchaseNativeCatalogPromise||!ui.canMutate()
     ||!initial||initial.owned||!initial.affordable||ui.cosmeticPurchaseCatalogPromise)return;
   ui.shopPurchaseOpenToken=(ui.shopPurchaseOpenToken||0)+1;
   const token=ui.shopPurchaseOpenToken,epoch=ui.epoch,generation=ui.client.generation,identity=ui.identity,
@@ -68,7 +68,7 @@ export function renderNativeCosmeticPurchaseConfirmation(ui,value){
     if(frame&&decor){const props=icon._native.description.properties,width=Number(props.width)||100,height=Number(props.height)||100,scale=Math.min(width/frame.w,height/frame.h);
       icon.style.overflow='hidden';Object.assign(decor.style,{position:'absolute',maxWidth:'none',maxHeight:'none',width:(value.image.width*scale)+'px',height:(value.image.height*scale)+'px',
         left:((width-frame.w*scale)/2-frame.x*scale)+'px',top:((height-frame.h*scale)/2-frame.y*scale)+'px'});}
-  }
+  }else if(icon)icon.dataset.nativeIconMissing='original-item-icon-unavailable';
   const quantity=get('txtBuyNum');if(quantity){quantity.value='1';quantity.min='1';quantity.max='1';quantity.disabled=true;quantity.setAttribute('aria-label','Số lượng mua: 1');}
   for(const id of ['btnAddNum','btnReduceNum']){const node=get(id);if(node)node.disabled=true;}
   const paymentRows=[['canvas2','label2','lblCostCash','rbtnCostCash'],['canvas1','label1','lblGift','rbtnCostGold'],['canvas0','label0','lblCostSecondCoin',null]];
@@ -81,7 +81,8 @@ export function renderNativeCosmeticPurchaseConfirmation(ui,value){
   if(button){button.disabled=!eligible();button.dataset.testid='account-confirm';button.setAttribute('aria-label',value.button||'Mua');}
   if(close){close.dataset.testid='account-confirm-cancel';close.setAttribute('aria-label','Hủy');}
   const latest=state(),label=COIN[coin]||value.currencyName(coin);
-  status.textContent=latest?`Sở hữu vĩnh viễn · ${numberText(price)} ${label}. Số dư hiện tại: ${numberText(latest.balance)} ${label}.`:value.detail||'';status.title=status.textContent;
+  const summary=latest?`Sở hữu vĩnh viễn · ${numberText(price)} ${label}. Số dư hiện tại: ${numberText(latest.balance)} ${label}.`:value.detail||'';
+  status.textContent=(value.image?'':'Thiếu biểu tượng gốc. ')+summary;status.title=status.textContent;
   root.addEventListener('keydown',event=>{
     event.stopPropagation();if(event.key==='Escape'){event.preventDefault();cancel();}
     if(event.key==='Tab'){const nodes=[close,button].filter(node=>node&&!node.disabled);if(!nodes.length)return;event.preventDefault();const index=nodes.indexOf(document.activeElement);nodes[(index+(event.shiftKey?-1:1)+nodes.length)%nodes.length].focus();}

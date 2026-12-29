@@ -40,7 +40,6 @@ function renderCosmeticShopGoods(ui,body,{purchaseState,currencyName}){
     }
     if(id==='btnBuy'){
       const iconName=ui.assets.garage?.items?.[goods.itemId]?.icon,icon=iconName&&ui.assets.get(iconName);
-      if(!icon){ui.message='Không tải được biểu tượng gốc của vật phẩm.';ui.messageError=true;ui.render();return;}
       openCosmeticPurchase(ui,goods,icon,()=>purchaseState(ui.snapshot.meta,goods),currencyName);
     }
   },{component:'Canvas',fixed:true});
