@@ -31,6 +31,14 @@ export function disposeNormalShopNative(ui){
 export const NORMAL_SHOP_TABS=Object.freeze([1,2,4,5,6,7]);
 export const normalShopType=value=>typeof value==='string'&&/^normal:(1|2|4|5|6|7)$/.test(value);
 export const shopCurrencyName=type=>({1:'Xu',2:'Bạc',3:'Xu Khóa'})[type]||'Tiền';
+const shopCurrencyIcon=type=>({1:'money',2:'diamond',3:'coupon'})[type]||'money';
+export function normalShopCurrencyAsset(ui,renderer,type){
+  const logical=P+'shop/'+shopCurrencyIcon(type)+'.png';
+  return ui.assets?.get?.(logical)||renderer.image('rez/'+logical);
+}
+export function normalShopCardPayment(ui,offer){
+  return purchasablePayment(ui,offer)||shopOfferPayment(offer,ui.shopSub);
+}
 const currencyField=type=>({1:'cash',2:'golden',3:'silver'})[type];
 const shopBalance=(ui,payment)=>Number(ui.snapshot.meta?.character?.currency?.[currencyField(payment.coinType)]||0);
 function purchasablePayment(ui,offer){
@@ -160,8 +168,7 @@ export function renderNormalShopGoods(ui,body){
   (ui.shopVisualCleanups||= []).push(()=>{if(ui.shopNativeRenderer===renderer){ui.shopNativeRenderer=null;renderer.dispose();}});
   const nativeNode=(frame,id)=>frame.querySelector('[data-native-id="'+id+'"]');
   const bindText=(frame,id,value)=>{const node=nativeNode(frame,id);if(node){node.textContent=String(value??'');node._native.description.properties.text=String(value??'');}return node;};
-  const currencyImage=type=>renderer.image('rez/zh_CN/gui_summer/controls/shop/'+(type===1?'money':type===3?'coupon':'diamond')+'.png');
-  const setCurrency=(frame,id,type)=>{const node=nativeNode(frame,id),source=currencyImage(type);if(node&&source)renderer.setImage(node,source);return node;};
+  const setCurrency=(frame,id,type)=>{const node=nativeNode(frame,id),source=normalShopCurrencyAsset(ui,renderer,type);if(node&&source)renderer.setImage(node,source);return node;};
   const applyOfferIcon=(frame,node,icon)=>{
     if(!node||!validShopIcon(icon))return;
     renderer.setImage(node,icon);
@@ -173,21 +180,19 @@ export function renderNormalShopGoods(ui,body){
       left:((w-f.w*scale)/2-f.x*scale)+'px',top:((h-f.h*scale)/2-f.y*scale)+'px'});
   };
   for(const [index,offer] of layout.items.entries()){
-    const cell=layout.cells[index],availablePayment=purchasablePayment(ui,offer),name=nativeText(offer.name);
+    const cell=layout.cells[index],availablePayment=purchasablePayment(ui,offer),displayPayment=normalShopCardPayment(ui,offer),name=nativeText(offer.name);
     const component=({2:'mxml.shop.TankGoodsFrame',3:'mxml.shop.CharAvatarGoodsFrame',7:'mxml.shop.TankSkinGoodsFrame',9:'mxml.shop.CharAvatarGoodsFrame'})[tab]||'mxml.shop.ItemGoodsFrame';
     const frame=renderer.component(component);frame.dataset.goodsId=String(offer.goodsId);frame.dataset.itemId=String(offer.itemId);
     Object.assign(frame._native.description.properties,{x:cell.x,y:cell.y});frame.style.overflow='hidden';renderer.root.append(frame);
     bindText(frame,'lblItemName',name);bindText(frame,'lblName',name);bindText(frame,'txtDesc',nativeText(offer.description||''));
-    const prices=offer.payments.slice(0,2);
-    for(const [position,payment] of prices.entries()){
-      const priceId=position?'lblPrice2':'lblPrice',coinId=position?'imgCoinType2':'imgCoinType';
-      bindText(frame,priceId,numberText(payment.price));setCurrency(frame,coinId,payment.coinType);
-      const priceNode=nativeNode(frame,priceId);if(priceNode){priceNode.title=numberText(payment.price)+' '+shopCurrencyName(payment.coinType);priceNode.setAttribute('aria-label',priceNode.title);}
-    }
+    // The original Dark Shop renderer hides the second payment pair for every
+    // GoodsFrame. Show only the payment the existing purchase action will use.
+    bindText(frame,'lblPrice',numberText(displayPayment.price));setCurrency(frame,'imgCoinType',displayPayment.coinType);
+    const priceNode=nativeNode(frame,'lblPrice');if(priceNode){priceNode.title=numberText(displayPayment.price)+' '+shopCurrencyName(displayPayment.coinType);priceNode.setAttribute('aria-label',priceNode.title);}
     for(const id of ['lblLeft','lblLimit','btnPresent','btnRepay','imgGoodStateDown','lblAlreadyHave','btnMoreInfo','cvsLevelLimit','cdlbl','cvsArgo','lblCount','btnRent','lblDesc','csvVipLimit','lblPrice3']){
       const node=nativeNode(frame,id);if(node)node.hidden=true;
     }
-    if(prices.length<2)for(const id of ['imgCoinType2','lblPrice2']){const node=nativeNode(frame,id);if(node)node.hidden=true;}
+    for(const id of ['imgCoinType2','lblPrice2']){const node=nativeNode(frame,id);if(node)node.hidden=true;}
     const ribbon=nativeNode(frame,'imgGoodStateUp'),isNew=Number(offer.is_new)===1||offer.isNew===true;
     if(ribbon){ribbon.hidden=!isNew;if(isNew){const source=renderer.image('rez/zh_CN/gui_summer/controls/shop/sign_new_t.png');if(source)renderer.setImage(ribbon,source);}}
     applyOfferIcon(frame,nativeNode(frame,'imgItem')||nativeNode(frame,'imgCharAvatar'),offer.icon);
