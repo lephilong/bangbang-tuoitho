@@ -77,6 +77,22 @@ def png_size(blob):
     return struct.unpack_from(">II", blob, 16)
 
 
+def scan_asset_value(value, found_images):
+    if isinstance(value, str):
+        if value.lower().endswith(IMAGE_EXT):
+            found_images.add(("path", value))
+        elif value.startswith("_embed_"):
+            found_images.add(("key", value))
+    elif isinstance(value, dict):
+        if isinstance(value.get("as3"), str):
+            found_images.add(("key", value["as3"].replace("this.", "", 1)))
+        for child in value.values():
+            scan_asset_value(child, found_images)
+    elif isinstance(value, list):
+        for child in value:
+            scan_asset_value(child, found_images)
+
+
 def references(node, aliases, components, found_components, found_images, found_text):
     kind = node.get("type", "")
     target = node.get("className") or aliases.get(kind) or (kind if kind in components else None)
@@ -85,13 +101,7 @@ def references(node, aliases, components, found_components, found_images, found_
         return
     for source in (node.get("properties") or {}, node.get("styles") or {}):
         for value in source.values():
-            if isinstance(value, str):
-                if value.lower().endswith(IMAGE_EXT):
-                    found_images.add(("path", value))
-                elif value.startswith("_embed_"):
-                    found_images.add(("key", value))
-            elif isinstance(value, dict) and isinstance(value.get("as3"), str):
-                found_images.add(("key", value["as3"].replace("this.", "", 1)))
+            scan_asset_value(value, found_images)
     for field in ("text", "label"):
         value = (node.get("properties") or {}).get(field)
         if isinstance(value, str) and value:
@@ -111,6 +121,11 @@ def main():
     parser.add_argument("--probe", action="store_true")
     parser.add_argument("--roots", nargs="+", default=DEFAULT_ROOTS)
     parser.add_argument("--asset-prefix", default="assets_m872")
+    parser.add_argument("--original-root")
+    parser.add_argument("--existing-image-map")
+    parser.add_argument("--web-root")
+    parser.add_argument("--canonical-packages")
+    parser.add_argument("--canonical-report")
     args = parser.parse_args()
 
     ui = json.loads(Path(args.ui).read_text(encoding="utf-8"))
@@ -123,26 +138,27 @@ def main():
             continue
         selected[key] = components_all[key]
     images, texts = set(), set()
-    for key, component in selected.items():
-        for node in [component.get("tree")] + [op.get("node") for state in (component.get("states") or {}).values() for op in state if op.get("node")]:
-            if isinstance(node, dict):
-                references(node, aliases, components_all, set(), images, texts)
+    def scan_component(component, nested_out):
+        tree = component.get("tree")
+        if isinstance(tree, dict):
+            references(tree, aliases, components_all, nested_out, images, texts)
+        for state_ops in (component.get("states") or {}).values():
+            for op in state_ops:
+                if isinstance(op.get("node"), dict):
+                    references(op["node"], aliases, components_all, nested_out, images, texts)
+                scan_asset_value(op.get("value"), images)
+    for component in selected.values():
+        scan_component(component, set())
     nested = set()
-    for key in selected:
-        component = selected[key]
-        for node in [component.get("tree")] + [op.get("node") for state in (component.get("states") or {}).values() for op in state if op.get("node")]:
-            if isinstance(node, dict):
-                references(node, aliases, components_all, nested, images, texts)
+    for component in selected.values():
+        scan_component(component, nested)
     pending = [name for name in nested if name not in selected]
     while pending:
         key = pending.pop()
         if key in selected or key not in components_all:
             continue
         selected[key] = components_all[key]
-        for node in [selected[key].get("tree")] + [op.get("node") for state in (selected[key].get("states") or {}).values() for op in state if op.get("node")]:
-            if isinstance(node, dict):
-                references(node, aliases, components_all, set(), images, texts)
-                references(node, aliases, components_all, nested, images, texts)
+        scan_component(selected[key], nested)
         pending += [name for name in nested if name not in selected]
 
     container = Container(args.index)
@@ -153,6 +169,21 @@ def main():
                 served.setdefault(asset["sha256"], asset.get("url"))
     out_dir = Path(args.assets)
     out_dir.mkdir(parents=True, exist_ok=True)
+    original_hashes = {}
+    if args.original_root:
+        original_root = Path(args.original_root)
+        for candidate in original_root.rglob("*"):
+            if candidate.is_file() and candidate.suffix.lower() in IMAGE_EXT:
+                try:
+                    original_hashes.setdefault(hashlib.sha256(candidate.read_bytes()).hexdigest(), candidate)
+                except OSError:
+                    pass
+    existing_map = json.loads(Path(args.existing_image_map).read_text(encoding="utf-8")) if args.existing_image_map else {}
+    web_root = Path(args.web_root) if args.web_root else None
+    canonical_root = Path(args.canonical_packages) if args.canonical_packages else None
+    canonical_records = {}
+    if args.canonical_report:
+        canonical_records = {row.get("canonicalSha256"): row for row in json.loads(Path(args.canonical_report).read_text(encoding="utf-8")) if row.get("canonicalSha256")}
     bitmaps, logical, paths, missing, fetch = {}, [], {}, [], []
     for form, value in sorted(images):
         digest = url = None
@@ -170,14 +201,42 @@ def main():
             missing.append(value)
             continue
         blob = None
+        local_source = None
         found = container.locate(url)
-        if found and found[0] == "embedded":
+        expected_digest = digest
+        if form == "path" and found and found[0] == "package" and args.original_root:
+            candidate = Path(args.original_root) / logical_name
+            if candidate.is_file():
+                candidate_blob = candidate.read_bytes()
+                candidate_hash = hashlib.sha256(candidate_blob).hexdigest()
+                if candidate_hash.startswith(found[1]):
+                    blob, local_source = candidate_blob, candidate
+        if blob is None and expected_digest:
+            canonical_file = canonical_root / f"{expected_digest[:32]}.bin" if canonical_root else None
+            if canonical_file and canonical_file.is_file():
+                candidate_blob = canonical_file.read_bytes()
+                if hashlib.sha256(candidate_blob).hexdigest() == expected_digest:
+                    blob, local_source = candidate_blob, canonical_file
+            if blob is None:
+                local_source = original_hashes.get(expected_digest)
+                if local_source:
+                    blob = local_source.read_bytes()
+        if blob is None and expected_digest and web_root:
+            for candidate in existing_map.get(expected_digest, []):
+                rel_url = candidate.get("url", "").lstrip("/")
+                local_candidate = web_root / rel_url
+                if local_candidate.is_file():
+                    candidate_blob = local_candidate.read_bytes()
+                    if hashlib.sha256(candidate_blob).hexdigest() == expected_digest:
+                        blob, local_source = candidate_blob, local_candidate
+                        break
+        if found and found[0] == "embedded" and blob is None:
             direct = Path(args.packages) / f"{digest[:32]}.bin" if args.packages and digest else None
             blob = direct.read_bytes() if direct and direct.is_file() else container.blob(found)
-        elif found and args.packages:
+        elif found and found[0] == "package" and blob is None and args.packages:
             package = Path(args.packages) / (found[1] + ".bin")
             blob = package.read_bytes() if package.is_file() else None
-        elif found:
+        if found and found[0] == "package" and blob is None:
             fetch.append("https://bangbangdark.com/p/" + found[1] + ".bin")
             if form == "key":
                 bitmaps[value].update({"url": None, "unresolved": "asset bytes unavailable; no runtime URL emitted", "sourceUrl": "https://bangbangdark.com/p/" + found[1] + ".bin"})
@@ -185,15 +244,23 @@ def main():
             continue
         if blob is None:
             if found and found[0] == "package":
-                missing.append(value + " (public package is indexed but its bytes are not locally available)")
-                placeholder = {"url": None, "unresolved": "asset bytes unavailable; no runtime URL emitted",
-                               "sourceUrl": f"https://bangbangdark.com/p/{found[1]}.bin",
-                               "assetsIndexSha256": hashlib.sha256(container.data).hexdigest(),
-                               "assetsIndexEntry": {"kind": "package", "packageId": found[1]}}
-                if form == "key": bitmaps[value].update(placeholder)
-                else: paths[logical_name] = placeholder
-            elif not found:
-                missing.append(value + " (not in the public container index)")
+                reason = "public package is indexed but its bytes are not locally available"
+                acquisition_url = f"https://bangbangdark.com/p/{found[1]}.bin"
+                entry_record = {"kind": "package", "packageId": found[1]}
+            elif form == "key" and digest:
+                reason = "no locally available original file matches descriptor SHA-256"
+                acquisition_url = f"https://bangbangdark.com/p/{digest[:32]}.bin"
+                entry_record = None
+            else:
+                reason = "not in the public container index or available original library"
+                acquisition_url = None
+                entry_record = None
+            missing.append(value + " (" + reason + ")")
+            placeholder = {"url": None, "unresolved": reason, "sourceUrl": acquisition_url,
+                           "assetsIndexSha256": hashlib.sha256(container.data).hexdigest(),
+                           "assetsIndexEntry": entry_record}
+            if form == "key": bitmaps[value].update(placeholder)
+            else: paths[logical_name] = placeholder
             continue
         actual = hashlib.sha256(blob).hexdigest()
         size = png_size(blob)
@@ -217,9 +284,13 @@ def main():
             acquisition = f"https://bangbangdark.com/assets.bin#offset={found[1]}&length={found[2]}"
         else:
             acquisition = "https://bangbangdark.com" + url
-        record = {"url": served.get(actual) or f"/html5/{args.asset_prefix}/{target.name}?v={actual[:16]}", "sha256": actual,
+        record = {"url": f"/html5/{args.asset_prefix}/{target.name}?v={actual[:16]}", "sha256": actual,
                   "bytes": len(blob), "width": size[0], "height": size[1],
                   "sourceUrl": acquisition, "sourceLogicalUrl": "https://bangbangdark.com" + url,
+                  "sourceFile": (canonical_records.get(actual, {}).get("localFile") or (str(local_source.relative_to(Path(args.original_root))) if local_source and args.original_root and local_source.is_relative_to(Path(args.original_root)) else (str(local_source.relative_to(web_root)) if local_source and web_root and local_source.is_relative_to(web_root) else str(local_source) if local_source else None))),
+                  "sourceCanonicalFile": str(local_source) if local_source and canonical_records.get(actual) else None,
+                  "sourceAcquisition": "verified local original library" if local_source else "public source package",
+                  "localOriginalRawSha256": canonical_records.get(actual, {}).get("rawSha256"),
                   "assetsIndexSha256": hashlib.sha256(container.data).hexdigest(),
                   "assetsIndexEntry": ({"kind": found[0], "packageId": found[1]} if found and found[0] == "package"
                                         else {"kind": found[0], "offset": found[1], "length": found[2]} if found else None)}
