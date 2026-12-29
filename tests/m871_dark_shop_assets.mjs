@@ -33,7 +33,7 @@ test('every original Shop bitmap resolves to a local PNG with recorded source ma
   assert.equal(records.length,26);
   const urls=new Set();
   for(const asset of records){
-    assert.match(asset.url,/^(?:\/html5\/assets_m871\/[a-f0-9]+\.png|\/rez\/[A-Za-z0-9_./-]+\.png)$/);
+    assert.match(asset.url,/^(?:\/html5\/assets_m871\/[a-f0-9]+\.png\?v=[a-f0-9]{16}|\/rez\/[A-Za-z0-9_./-]+\.png)$/);
     assert.ok(!urls.has(asset.url),asset.url);urls.add(asset.url);
     assert.match(asset.sourceUrl,/^https:\/\/bangbangdark\.com\/(?:p\/[a-f0-9]+\.bin|assets\.bin#offset=\d+&length=\d+)$/);
     assert.equal(asset.assetsIndexSha256,catalog.source.assetsIndexSha256);

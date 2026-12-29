@@ -8,7 +8,7 @@ import {searchText,shopOfferPayment,shopOfferOwned,shopOfferTank} from './m825_m
 import {appendShopTank,openShopTankPreview} from './m825_shop_preview.js';
 
 const P='zh_CN/gui_summer/controls/';
-const DARK_SHOP_CATALOG_SHA256='3939021f6178444bcecdb4500b9506ad52c7d3adbca2350bcf99e331406707ee';
+const DARK_SHOP_CATALOG_SHA256='e63ca44bb519e4b013fa8d8ed34047ebdf77ba0c97de818a84e12d060d7701f5';
 let darkShopCatalogPromise;
 export async function loadDarkShopCatalog(){
   if(darkShopCatalogPromise)return darkShopCatalogPromise;

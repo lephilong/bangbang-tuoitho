@@ -113,8 +113,12 @@ async def main():
                 await page.evaluate(GUARD)
             for width,height in ((1280,800),(1024,768),(800,600)):
                 await page.set_viewport_size({'width':width,'height':height});await page.wait_for_timeout(350)
-                if phase=='after': await page.wait_for_function("()=>document.querySelectorAll('[data-native-class$=GoodsFrame]').length>=6",timeout=15000)
-                await page.wait_for_function("()=>[...document.querySelectorAll('[data-section=shop] img,.m84-shop img')].filter(i=>{const r=i.getBoundingClientRect();return r.width>0&&r.height>0&&getComputedStyle(i).display!=='none'&&getComputedStyle(i).visibility!=='hidden'}).every(i=>i.complete&&i.naturalWidth>0)",timeout=15000)
+                if phase=='after':
+                    await page.wait_for_function("()=>document.querySelectorAll('[data-native-class$=GoodsFrame]').length>=6",timeout=15000)
+                    # Native Buy skins can be zero-sized while their lazy image requests are
+                    # still pending. Wait on the image itself, then require its control bounds.
+                    await page.wait_for_function("()=>[...document.querySelectorAll('[data-native-class$=GoodsFrame]')].length>=6&&[...document.querySelectorAll('[data-native-class$=GoodsFrame]')].every(c=>{const b=c.querySelector('[data-native-id=btnBuy]')||c.querySelector('[data-testid^=normal-shop-buy-]');if(!b)return false;const r=b.getBoundingClientRect(),imgs=[...b.querySelectorAll('img')];return r.width>0&&r.height>0&&imgs.length>0&&imgs.every(i=>i.complete&&i.naturalWidth>0)})",timeout=30000)
+                await page.wait_for_function("()=>[...document.querySelectorAll('[data-section=shop] img,.m84-shop img')].filter(i=>{const r=i.getBoundingClientRect();return r.width>0&&r.height>0&&getComputedStyle(i).display!=='none'&&getComputedStyle(i).visibility!=='hidden'}).every(i=>i.complete&&i.naturalWidth>0)",timeout=30000)
                 m=await page.evaluate(MEASURE);await page.screenshot(path=str(OUT/f'shop-{phase}-{width}x{height}.png'),full_page=True)
                 report['viewports'].append({'phase':phase,'width':width,'height':height,'measure':m})
                 (OUT/'shop-native-ui.json').write_text(json.dumps(report,ensure_ascii=False,indent=2),encoding='utf-8')
@@ -124,7 +128,7 @@ async def main():
                     assert all(r['title'] and r['icon']['present'] and r['price'] and r['goodsId'] and r['itemId'] for r in m['cards']),m
                     assert len({(r['goodsId'],r['itemId']) for r in m['cards']})==m['componentCount'],m
                     assert all(i['complete'] and i['width']>0 for i in m['visibleImages']),m
-                    assert all(r['buy'] and r['rect']['l']<=r['buy']['l'] and r['buy']['r']<=r['rect']['r']+1 and r['rect']['t']<=r['buy']['t'] and r['buy']['b']<=r['rect']['b']+1 for r in m['cards']),[(r['goodsId'],r['buy'],r['buyState']) for r in m['cards']]
+                    assert all(r['buy'] and r['rect']['l']<=r['buy']['l'] and r['buy']['r']<=r['rect']['r']+1 and r['rect']['t']<=r['buy']['t'] and r['buy']['b']<=r['rect']['b']+1 for r in m['cards']),[(r['goodsId'],r['buy'],r.get('buyState')) for r in m['cards']]
         active['phase']='after';await page.set_viewport_size({'width':1280,'height':800})
         buy=page.locator('[data-native-class$="GoodsFrame"] button[data-native-id="btnBuy"]:not(:disabled),[data-native-class$="GoodsFrame"] [data-testid^="normal-shop-buy-"]:not(:disabled)').first
         assert await buy.count(),'No affordable item in fresh QA account; will not force-enable purchase button'

@@ -213,7 +213,7 @@ def main():
             acquisition = f"https://bangbangdark.com/assets.bin#offset={found[1]}&length={found[2]}"
         else:
             acquisition = "https://bangbangdark.com" + url
-        record = {"url": served.get(actual) or f"/html5/assets_m871/{target.name}", "sha256": actual,
+        record = {"url": served.get(actual) or f"/html5/assets_m871/{target.name}?v={actual[:16]}", "sha256": actual,
                   "bytes": len(blob), "width": size[0], "height": size[1],
                   "sourceUrl": acquisition, "sourceLogicalUrl": "https://bangbangdark.com" + url,
                   "assetsIndexSha256": hashlib.sha256(container.data).hexdigest(),
@@ -239,6 +239,7 @@ def main():
             "assetsIndexSha256": hashlib.sha256(container.data).hexdigest(),
             "generatedAt": datetime.now(timezone.utc).isoformat(),
             "scope": "Original BBD Flex Shop descriptors and referenced native components/assets",
+            "runtimeAssetUrlVersion": "sha256-16",
         },
         "components": selected,
         "aliases": {name: key for name, key in aliases.items() if key in selected},
@@ -250,7 +251,7 @@ def main():
         "unresolved": missing,
         "fetchList": fetch,
     }
-    Path(args.out).write_text(json.dumps(catalog, ensure_ascii=False, separators=(",", ":") if False else (",", ":")) + "\n", encoding="utf-8")
+    Path(args.out).write_text(json.dumps(catalog, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8", newline="\n")
     print("components", len(selected), "bitmaps", len(bitmaps), "logical", len(paths), "missing", len(missing), "fetch", len(fetch))
 
 
