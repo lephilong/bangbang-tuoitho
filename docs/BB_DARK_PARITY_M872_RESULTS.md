@@ -2,7 +2,7 @@
 
 Ngày 29/12/2026. Build: `bb-dark-native-ui-m872-20261229`.
 Đây là bản frontend; không thay luật kinh tế, giao dịch hay tiến trình máy chủ.
-Trạng thái phát hành sẽ được bổ sung sau khi kiểm tra website thật.
+Đã đẩy source lên GitHub, triển khai và kiểm tra lại website thật.
 
 ## Phần đã ghép và sửa
 
@@ -72,3 +72,30 @@ Bằng chứng cục bộ nằm trong
   [hợp đồng dữ liệu](DARK_ACTIVE_RANK_API_M872.md).
 
 Đợt này không phải xác nhận toàn bộ game đã giống Dark hoặc hoàn thành 100%.
+
+## Phát hành
+
+Source phát hành: commit `5085053` trên `origin/master`; các commit ghi bằng
+chứng QA sau đó không đổi runtime. Đã triển khai 56 file frontend, gồm 43 PNG,
+catalog, chín module JS, stylesheet nguồn/bundle và index ghi cuối. Cả 56 hash
+tại origin và domain công khai đều đúng; 12 gzip sidecar giải nén đúng bytes.
+HTML công khai chỉ được chuẩn hóa đúng dòng Cloudflare Insights đã xác định.
+
+Staging riêng đạt 39 kiểm tra; không dùng bộ 39 này để thay cho 250 bài local.
+Triển khai có kiểm tra không còn kết nối game và checkpoint trận mới, backup
+SQLite/code, ghi file nguyên tử và cơ chế rollback. Backup:
+`/srv/bb-html5/backups/before-team-m872-release-20261229034710Z`.
+Không restart game. `bangbang-game` và `cloudflared` RUNNING, health 200; không có
+ERROR/Traceback mới trong log được theo dõi ở lần kiểm tra sau triển khai.
+
+Hai bộ browser chạy lại ở chế độ public-only: build meta đúng M872, số override
+UI/ảnh/catalog bằng 0, không có pageerror hay yêu cầu ghi HTTP bị chặn. Shop
+thường đạt xem giá/hủy, hai loại tiền, quantity, keyboard/gesture/race/reconcile
+mock và quét thêm Đề cử/Tank/Skin/Xu Khóa. Avatar/Phông nền, rank/Guild/Team đạt
+ở ba kích thước; cả ba món thiếu ảnh mở đúng hộp mua có thông báo, không có ảnh
+giả. Bộ đếm apply/purchase/equip thật đều bằng 0. Bằng chứng cuối nằm tại
+`purchase-ui-public/` và `cosmetic-ui-public/` trong thư mục M872.
+
+Bộ kiểm thử public đã được sửa để quay lại Shop sau tình huống cố ý chuyển sang
+gara chờ phản hồi muộn; lỗi gọi `loadSection` trên controller gara là lỗi bước
+chạy kiểm thử, không phải lỗi runtime cần vá sản phẩm.
