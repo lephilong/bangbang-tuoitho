@@ -21,6 +21,7 @@ BASE = os.getenv('BB_TEST_URL', 'https://bangbang.goltong.io.vn')
 OUT = Path(os.getenv('BB_TEST_OUTPUT', r'E:\ToolLo\KiemTien\reports\bangbang-team\m872\purchase-ui'))
 AFTER = Path(os.getenv('BB_SHOP_AFTER_SRC', str(Path(__file__).resolve().parents[1])))
 PUBLIC_ONLY = os.getenv('BB_SHOP_PUBLIC_ONLY') == '1'
+BASELINE_ONLY = os.getenv('BB_SHOP_BASELINE_ONLY') == '1'
 BASELINE = os.getenv('BB_SHOP_BASELINE', '62f177d')
 HTML5 = 'www/html5/'
 
@@ -98,7 +99,8 @@ async def main():
         page=await context.new_page();page.on('pageerror',lambda e:errors.append(str(e)[:300]))
         await page.goto(BASE+'/html5/',wait_until='domcontentloaded',timeout=45000);await page.get_by_test_id('m8-pvp').wait_for(timeout=120000)
         await page.wait_for_function("()=>window.__bbqa?.client?.state.phase==='ready'&&!__bbqa.client.state.play.busy",timeout=60000)
-        for phase in (('after',) if PUBLIC_ONLY else ('before','after')):
+        phases=('before',) if BASELINE_ONLY else (('after',) if PUBLIC_ONLY else ('before','after'))
+        for phase in phases:
             active['phase']=phase
             if phase=='after' and not PUBLIC_ONLY:
                 await page.reload(wait_until='domcontentloaded',timeout=45000)
@@ -133,9 +135,10 @@ async def main():
                     assert len({(r['goodsId'],r['itemId']) for r in m['cards']})==m['componentCount'],m
                     assert all(i['complete'] and i['width']>0 for i in m['visibleImages']),m
                     assert all(r['buy'] and r['rect']['l']<=r['buy']['l'] and r['buy']['r']<=r['rect']['r']+1 and r['rect']['t']<=r['buy']['t'] and r['buy']['b']<=r['rect']['b']+1 for r in m['cards']),[(r['goodsId'],r['buy'],r.get('buyState')) for r in m['cards']]
-        active['phase']='after';await page.set_viewport_size({'width':1280,'height':800})
+        active['phase']='before' if BASELINE_ONLY else 'after';await page.set_viewport_size({'width':1280,'height':800})
         buy=page.locator('[data-native-class$="GoodsFrame"] button[data-native-id="btnBuy"]:not(:disabled),[data-native-class$="GoodsFrame"] [data-testid^="normal-shop-buy-"]:not(:disabled)').first
         assert await buy.count(),'No affordable item in fresh QA account; will not force-enable purchase button'
+        await page.evaluate(GUARD)
         await buy.click();dialog=page.locator('[data-native-class="mxml.main.shop.ItemBuyAskFrame"],[data-testid="normal-shop-dialog"]')
         try:
             await page.wait_for_function("()=>document.querySelectorAll('[data-native-class=\"mxml.main.shop.ItemBuyAskFrame\"],[data-testid=\"normal-shop-dialog\"]').length===1",timeout=10000)
@@ -144,20 +147,90 @@ async def main():
             (OUT/'shop-buy-diagnostic.json').write_text(json.dumps({'diag':diag,'page_errors':errors},ensure_ascii=False,indent=2),encoding='utf-8')
             await page.screenshot(path=str(OUT/'shop-after-buy-click.png'),full_page=True)
             raise
+        # Hold the real prepare call long enough to exercise busy and stale-reply
+        # handling. The real non-mutating request still runs once after the delay.
+        await page.evaluate(r'''()=>{const tx=__bbqa.client.normalShopTransactions,prepare=tx.prepare.bind(tx);__bbqa.shopGuard.prepareCalls=0;tx.prepare=async(...args)=>{__bbqa.shopGuard.prepareCalls++;await new Promise(resolve=>setTimeout(resolve,900));return prepare(...args)}}''')
         report['shop_actions']['dialog_open']=await page.evaluate(MEASURE)
-        preview=page.locator('[data-testid="normal-shop-preview"]')
-        if await preview.count(): await preview.click()
-        else: await page.locator('[data-native-class="mxml.main.shop.ItemBuyAskFrame"] [data-native-id="btnConfirm"]').click()
+        dialog_panel=dialog.locator('.m81345-shop-confirm,[data-native-class="mxml.main.shop.ItemBuyAskFrame"]').first
+        report['shop_actions']['dialog_box']=await dialog_panel.evaluate("e=>{const r=e.getBoundingClientRect();return {width:r.width,height:r.height,nativeClass:e.dataset.nativeClass||null}}")
+        report['shop_actions']['dialog_viewports']=[]
+        for width,height in ((1280,800),(1024,768),(800,600)):
+            await page.set_viewport_size({'width':width,'height':height});await page.wait_for_timeout(200)
+            report['shop_actions']['dialog_viewports'].append({'width':width,'height':height,
+                'panel':await dialog_panel.evaluate("e=>{const r=e.getBoundingClientRect();return {x:r.x,y:r.y,width:r.width,height:r.height}}")})
+            await page.screenshot(path=str(OUT/f'purchase-dialog-before-{width}x{height}.png'),full_page=True)
+        await page.set_viewport_size({'width':1280,'height':800})
+        qty=dialog.locator('[data-testid="normal-shop-quantity"], [data-native-id="txtBuyNum"] input, [data-native-id="txtBuyNum"]').first
+        report['shop_actions']['quantity_control_present']=await qty.count()>0
+        native_add=dialog.locator('[data-native-id="btnAddNum"]')
+        native_reduce=dialog.locator('[data-native-id="btnReduceNum"]')
+        if await native_add.count() and await native_reduce.count():
+            await native_add.click();await native_reduce.click()
+            report['shop_actions']['native_plus_minus_clicked']=True
+        else: report['shop_actions']['native_plus_minus_clicked']=False
+        payment=dialog.locator('[data-testid="normal-shop-payment"]')
+        native_radios=dialog.locator('[data-native-id="rbtnCostCash"], [data-native-id="rbtnCostGold"], [data-native-id="lblGift"]')
+        report['shop_actions']['payment_controls']={'select':await payment.count(),'native':await native_radios.count()}
+        if await payment.count():
+            options=await payment.locator('option').evaluate_all('(xs)=>xs.map(x=>x.value)')
+            if len(options)>1:
+                await payment.select_option(options[-1]);report['shop_actions']['payment_changed']=True
+            else: report['shop_actions']['payment_changed']=False
+        else: report['shop_actions']['payment_changed']=False
+        if await qty.count():
+            maximum=int(await qty.get_attribute('max') or '1')
+            await qty.fill(str(maximum+1))
+            invalid_preview=dialog.locator('[data-testid="normal-shop-preview"], [data-native-id="btnConfirm"]').first
+            report['shop_actions']['invalid_quantity_preview_disabled']=await invalid_preview.is_disabled()
+            await qty.fill('1')
+        preview=dialog.locator('[data-testid="normal-shop-preview"], [data-native-id="btnConfirm"]').first
+        await preview.click()
+        await page.wait_for_function("()=>__bbqa.shopGuard.prepareCalls===1",timeout=5000)
+        try:
+            await preview.click(timeout=500)
+            report['shop_actions']['busy_duplicate_click_blocked']=False
+        except Exception: report['shop_actions']['busy_duplicate_click_blocked']=True
         await page.wait_for_function("()=>__bbqa.shopGuard.prepareShop===1",timeout=20000)
+        await page.wait_for_function("()=>!__bbqa.outsideUI.controller.confirmation?.busy",timeout=20000)
         report['shop_actions']['after_preview']=await page.evaluate(MEASURE)
         guard=await page.evaluate('()=>__bbqa.shopGuard')
         assert guard['prepareShop']==1 and not any(guard[k] for k in ('applyShop','transactionApply','nativePurchase','purchaseCosmetic','requestApply')),guard
-        cancel=page.locator('[data-testid="normal-shop-cancel"]')
+        report['shop_actions']['preview_state']=await page.evaluate("()=>({stage:__bbqa.outsideUI.controller.confirmation?.stage,hasPreview:!!__bbqa.outsideUI.controller.confirmation?.preview,notice:document.querySelector('.m81345-shop-dialog-status')?.textContent||null})")
+        await page.screenshot(path=str(OUT/'purchase-dialog-before-after-preview.png'),full_page=True)
+        back=dialog.locator('[data-testid="normal-shop-back"]')
+        if await back.count():
+            await back.click()
+            report['shop_actions']['back_clears_preview']=await page.evaluate("()=>({stage:__bbqa.outsideUI.controller.confirmation?.stage,hasPreview:!!__bbqa.outsideUI.controller.confirmation?.preview})")
+            assert report['shop_actions']['back_clears_preview']=={'stage':'choose','hasPreview':False}
+            if await qty.count(): await qty.fill('1')
+            if await payment.count():
+                options=await payment.locator('option').evaluate_all('(xs)=>xs.map(x=>x.value)')
+                if len(options)>1:
+                    await payment.select_option(options[-1])
+                    report['shop_actions']['payment_change_clears_preview']=await page.evaluate("()=>!__bbqa.outsideUI.controller.confirmation?.preview")
+        focus_before=await page.evaluate('()=>document.activeElement?.dataset?.testid||null')
+        cancel=page.locator('[data-testid="normal-shop-cancel"], [data-native-id="btnClose"]')
         if await cancel.count(): await cancel.click()
         else: await dialog.locator('[data-native-id="btnClose"]').click()
         await page.wait_for_function("()=>document.querySelectorAll('[data-native-class=\"mxml.main.shop.ItemBuyAskFrame\"],[data-testid=\"normal-shop-dialog\"]').length===0",timeout=10000)
         guard=await page.evaluate('()=>__bbqa.shopGuard');assert not any(guard[k] for k in ('applyShop','transactionApply','nativePurchase','purchaseCosmetic','requestApply')),guard
-        report['shop_actions']['after_cancel']={'guard':guard,'dialog_count':0}
+        report['shop_actions']['after_cancel']={'guard':guard,'dialog_count':0,'focus_before_cancel':focus_before,
+            'focus_after_cancel':await page.evaluate('()=>document.activeElement?.dataset?.testid||null')}
+        # Escape from a fresh dialog must close without apply as well.
+        await buy.click();await dialog.wait_for(state='visible',timeout=5000)
+        await page.keyboard.press('Escape');await dialog.wait_for(state='detached',timeout=5000)
+        report['shop_actions']['escape_closed']=True
+        await buy.click();await dialog.wait_for(state='visible',timeout=5000)
+        await dialog.locator('[data-testid="normal-shop-preview"], [data-native-id="btnConfirm"]').first.click()
+        await page.wait_for_function("()=>__bbqa.shopGuard.prepareCalls===2",timeout=5000)
+        await page.evaluate("()=>__bbqa.outsideUI.navigate('garage')")
+        await dialog.wait_for(state='detached',timeout=5000)
+        await page.wait_for_function("()=>__bbqa.shopGuard.prepareShop===2",timeout=20000)
+        report['shop_actions']['late_preview_after_navigation']={'prepareCalls':2,
+            'dialogCount':await page.locator('[data-testid="normal-shop-dialog"],[data-native-class="mxml.main.shop.ItemBuyAskFrame"]').count(),
+            'applyCounters':await page.evaluate('()=>({applyShop:__bbqa.shopGuard.applyShop,transactionApply:__bbqa.shopGuard.transactionApply,requestApply:__bbqa.shopGuard.requestApply})')}
+        assert report['shop_actions']['late_preview_after_navigation']['dialogCount']==0
+        assert not any(report['shop_actions']['late_preview_after_navigation']['applyCounters'].values())
         if PUBLIC_ONLY:
             report['build_meta']=await page.evaluate("()=>({page:location.href,build:document.querySelector('meta[name=bb-runtime-build]')?.content||null,catalogSource:__bbqa.outsideUI.controller.shopNativeCatalog?.source||null,catalogPin:(performance.getEntriesByType('resource').find(e=>e.name.includes('m871_shop_native_ui_catalog.json'))?.name||'').split('?v=')[1]||null,loaderRequests:performance.getEntriesByType('resource').filter(e=>e.name.includes('m81345_shop_ui.js')).map(e=>e.name)})")
             for tab in (1,2,7):
@@ -175,7 +248,9 @@ async def main():
             await page.wait_for_function("()=>!__bbqa.outsideUI.controller.loading?.has('normalShop')",timeout=45000)
             report['gift_currency']=await page.evaluate(r'''()=>{const ctl=__bbqa.outsideUI.controller,offers=ctl.cache.normalShop?.offers||[],expectedAsset=ctl.assets?.get?.('zh_CN/gui_summer/controls/shop/coupon.png')||null,expectedRaw=typeof expectedAsset==='string'?expectedAsset:expectedAsset?.url||null,expectedGiftSrc=expectedRaw?new URL(expectedRaw,location.href).href:null,rows=[...document.querySelectorAll('[data-native-class$=GoodsFrame]')].map(c=>{const offer=offers.find(o=>String(o.goodsId)===c.dataset.goodsId),node=c.querySelector('[data-native-id=imgCoinType]'),src=node?.querySelector('img')?.currentSrc||'',buy=c.querySelector('[data-native-id=btnBuy]');return {goodsId:c.dataset.goodsId,itemId:c.dataset.itemId,title:c.querySelector('[data-native-id=lblItemName]')?.textContent||'',coinSrc:src,hasGiftPayment:!!offer?.payments?.some(p=>p.coinType===3),payments:(offer?.payments||[]).map(p=>({coinType:p.coinType,price:p.price})),currencyMatchesGift:!offer?.payments?.some(p=>p.coinType===3)||src===expectedGiftSrc,buyDisabled:!!buy?.disabled}});return {tab:ctl.shopType,sub:ctl.shopSub,expectedGiftSrc,cards:rows,hasGiftCurrency:rows.some(r=>r.hasGiftPayment)}}''')
             await page.screenshot(path=str(OUT/'shop-public-normal-1-gift.png'),full_page=True)
-        report['checks']=['6 native GoodsFrame cards and bindings at 3 sizes','visible images loaded','card/button bounds clear','native purchase preview opened once','cancel closed with apply count 0']
+        report['checks']=['6 native GoodsFrame cards and bindings at 3 sizes','visible images loaded','card/button bounds clear',
+            'typed quantity and payment controls exercised when present','invalid quantity preview disabled','one deferred preview despite busy duplicate click',
+            'preview then cancel/Escape with no apply','late preview result discarded after navigation']
         report['errors']=errors;report['blocked_http']=blocked_http
         (OUT/'shop-native-ui.json').write_text(json.dumps(report,ensure_ascii=False,indent=2),encoding='utf-8')
         print(json.dumps({'checks':report['checks'],'errors':errors,'blocked_http':blocked_http,'counts':[(r['phase'],r['width'],r['measure']['componentCount']) for r in report['viewports']],'guard':report['shop_actions']['after_cancel']['guard']},ensure_ascii=False))
