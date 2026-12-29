@@ -133,7 +133,7 @@ export class M8AccountUI {
     this.guildNativeUpdate?.();
     this.economyDialog?.update(snapshot);
     const signature=[snapshot?.meta?.revision,snapshot?.account?.revision,snapshot?.companions?.revision,snapshot?.economy?.revision,snapshot?.normalShop?.revision,
-      snapshot?.phase,snapshot?.play?.phase,identity,this.client.generation].join('|');
+      snapshot?.phase,snapshot?.play?.phase,!!snapshot?.play?.busy,identity,this.client.generation].join('|');
     if(signature!==this.signature){this.signature=signature;this.render();this.loadSection();}
   }
   canMutate(){return !this.pending&&!this.snapshot?.economy?.pending&&!this.snapshot?.normalShop?.pending&&this.snapshot?.phase==='ready'&&['lobby','room'].includes(this.snapshot?.play?.phase);}
