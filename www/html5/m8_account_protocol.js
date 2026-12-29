@@ -28,12 +28,15 @@ function readBuddy(r) {
   return {...value, level: flags[0], sex: flags[1], online: !!flags[2], vipLevel: flags[5],
     relation, lastSeen: fields[1], avatarId: fields[2], decorateId: fields[3]};
 }
-const packetIds = new Set([1508,1800,1801,1802,1804,1816,1830,1831,1832]);
+const packetIds = new Set([1508,1509,1800,1801,1802,1804,1816,1830,1831,1832]);
 export function decodeAccountPacket(frame) {
   if (!packetIds.has(frame.msgId)) return null;
   const r = new Reader(frame.payload, frame.msgId); let value;
   switch (frame.msgId) {
     case 1508: value = {type:'guildBuddies', buddies:r.vector(44, readBuddy)}; break;
+    // Original S1509 carries exactly one buddy record (Ko) and the original
+    // reducer merges it through the same guildBuddies path as the S1508 list.
+    case 1509: value = {type:'guildBuddies', buddies:[readBuddy(r)]}; break;
     case 1800: value = {type:'guildInfo', guild:readGuild(r), teams:r.vector(48,readTeam), selfTeamId:r.u32()}; break;
     case 1801: case 1802: value = {type:'guildMemberLeft', charUuid:r.string(), kicked:frame.msgId===1802}; break;
     case 1804: value = {type:'guildInvitation', inviter:r.string(), guildId:r.u32(), guildName:r.string(),

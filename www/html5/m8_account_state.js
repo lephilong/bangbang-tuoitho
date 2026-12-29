@@ -16,8 +16,16 @@ export function applyAccountPacket(state,packet,{charUuid=''}={}) {
     case 'guildMembers':
       if(state.guild && packet.guildId!==state.guild.guildId) return state;
       patch={members:{...state.members,[packet.teamId]:packet.members.map(row=>({...row}))}}; break;
-    case 'guildBuddies':
-      patch={buddies:Object.fromEntries(packet.buddies.map(row=>[row.accountId,{...row}]))}; break;
+    case 'guildBuddies': {
+      const rows = Object.fromEntries(packet.buddies.map(row=>[row.accountId,{...row}]));
+      // Original reducer merges every record into the live buddies map; S1509 is
+      // a single-record update and must not drop the other buddies. S1508 keeps
+      // the existing full-list replacement contract.
+      patch = packet.msgId === 1509
+        ? {buddies:{...state.buddies,...rows}}
+        : {buddies:rows};
+      break;
+    }
     case 'guildMemberLeft':
       if(packet.charUuid===charUuid) patch={guild:null,teams:[],selfTeamId:0,members:{},research:{},applications:[],inviters:[]};
       else patch={members:Object.fromEntries(Object.entries(state.members).map(([id,rows])=>[id,rows.filter(row=>row.charUuid!==packet.charUuid)]))};
