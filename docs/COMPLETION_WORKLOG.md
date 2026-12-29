@@ -115,3 +115,31 @@ M872 — UI Shop gốc và sửa bảng xếp hạng (29/12/2026), build bb-dark
 Full local cuối: Python250OK(skip1), JS334/334; staging riêng39OK. Browser local3viewports đạt cho Shop thường, cosmetics/rank/3missing icons, mọi lệnh mua/apply/equip thật0. Đã push source5085053 và deploy56file khi không còn kết nối game, không restart, backup /srv/bb-html5/backups/before-team-m872-release-20261229034710Z.56/56hash origin/domain và12gzip đúng, health200, dịch vụRUNNING, không ERROR/Traceback mới. Public-only Shop/cosmetics/rank và 3 món thiếu icon đều đạt, override UI/ảnh/catalog bằng 0, không pageerror; mọi lệnh mua/apply/equip thật bằng 0. Kết quả chốt tại docs/BB_DARK_PARITY_M872_RESULTS.md.
 
 Chưa xong:3iconmidFestival/christmas/springFestival_2016 đúng logicalpath, UI mở rương/khôi phục, animatedrankStrips và exactJunxianart, API Tank/Pet/Lãng Mạn, nguồn panelqueue rank/menuTiệních và các luật/sự kiện chưa xác minh. Không coi toàn game đã hoàn thiện100%. Xem reportM872 và source/API maps để phân biệt UI đang chạy với descriptor lưu trữ.
+
+M873 (29/12/2026), runtime `bb-dark-ui-m873-20261229`, commit `362237d`:
+đã push GitHub và deploy bốn file frontend. Sửa binding mô tả Trang trí theo
+client Dark (ẩn lblDesc không dùng, giữ dữ liệu), render eligibility Shop khi
+play.busy đổi có/không, Tab/Shift+Tab vòng quay trả focus về nút mở. Không thay
+artwork/tọa độ gốc hoặc luật server. Local Python 250 (skip 1), JS 336, staging
+39 đạt. Rà chỉ đọc 40 trạng thái × ba kích thước không thay cho kiểm thử toàn bộ
+gameplay/kinh tế. Bonfire/conversions tải ổn định trong 5 giây; quests public tải
+156 nhiệm vụ sau 4,6 giây, nhãn mẫu được ẩn khi tải xong. Trước phát hành có
+kiểm tra no-player/checkpoint, backup
+`/srv/bb-html5/backups/before-team-m873-release-20261229155621Z`; không restart.
+Origin/public 4/4 hash và bốn gzip đúng, health 200, hai dịch vụ RUNNING, log mới
+không có ERROR/Traceback. Kết quả public browser cuối ghi ở
+`docs/BB_DARK_PARITY_M873_RESULTS.md`.
+
+Public cuối: đúng build, không override UI/ảnh/catalog; mô tả, vòng quay,
+Shop All/Gift, hai phương thức thanh toán với xem giá/hủy, cosmetics/rank/Guild/Team
+đạt. Bộ mua đã chạy cả nhấp đúp, giữ Enter và biên nhận mơ hồ bằng mock; mọi
+apply/purchase/equip thật bằng 0. Đã sửa harness để chờ đúng radio gốc tải ảnh
+và lấy snapshot ready nguyên tử, tránh báo nhầm nút 0×0 hoặc snapshot busy.
+
+Ba icon nhỏ 2900009/2900012/2900013 vẫn chưa khôi phục: XML/source chứng minh
+ảnh xem trước cùng ID qua szUrl nhưng là binding khác szIconPath1 của icon/item.
+Không alias ngầm hoặc dùng PNG 1×1 của URL Noel ở bản 43. Rà ZIP/7z/metadata
+UnityFS/PAK và repository Offline không tìm thấy đúng PNG; lần đăng nhập Dark
+bình thường trả sai tài khoản hoặc mật khẩu, dừng tại login. Các phần chưa xác
+minh, gồm UI mở hộp/kiểm tra biên nhận và luật/sự kiện, tiếp tục ghi rõ; không
+coi toàn game đã xong 100%.

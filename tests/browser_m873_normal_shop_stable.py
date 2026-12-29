@@ -57,7 +57,11 @@ async def main():
             data={'sub':sub,'viewports':[]}
             for width,height in ((1280,800),(1024,768),(800,600)):
                 await page.set_viewport_size({'width':width,'height':height});await page.wait_for_timeout(100)
-                m=await page.evaluate(MEASURE);data['viewports'].append({'width':width,'height':height,'measure':m})
+                # Capture one ready-state measurement atomically; unrelated
+                # native replies may toggle busy between separate browser calls.
+                ready=await page.wait_for_function('()=>{const m=('+MEASURE+')();return m.canMutate&&!m.pending&&!m.busy?m:false}',timeout=30000)
+                m=await ready.json_value();await ready.dispose()
+                data['viewports'].append({'width':width,'height':height,'measure':m})
                 await page.screenshot(path=str(OUT/f'normal-{sub}-{width}x{height}.png'),full_page=True)
             assert all(v['measure']['canMutate'] and not v['measure']['pending'] and not v['measure']['busy'] for v in data['viewports']),data
             report['filters'].append(data)
@@ -69,8 +73,12 @@ async def main():
         report['offers']={'visible':inventory,'eligibleDual':eligibleDual,'selected':target}
         if target:
             button=page.locator(f'[data-native-class$="GoodsFrame"][data-goods-id="{target["goodsId"]}"] [data-native-id="btnBuy"]')
-            assert await button.is_enabled() and await button.is_visible(),target
+            # Locator click waits for the real button to become actionable;
+            # do not force an enabled state during a transient busy update.
             await button.click();dialog=page.locator('[data-testid="normal-shop-dialog"]');await dialog.wait_for(state='visible',timeout=15000)
+            await page.wait_for_function('count=>{const root=document.querySelector("[data-testid=normal-shop-native-frame]"),rows=[...(root?.querySelectorAll("[data-native-id^=rbtnCost]")||[])].filter(e=>!e.hidden);return rows.length===count&&rows.every(e=>{const r=e.getBoundingClientRect();return !e.disabled&&r.width>0&&r.height>0})}',arg=len(target['payments']),timeout=15000)
+            actual=await page.evaluate('()=>String(__bbqa.outsideUI.controller.confirmation?.goods?.goodsId)')
+            assert actual==str(target['goodsId']),{'expected':target['goodsId'],'actual':actual}
             report['dialog']={'goodsId':target['goodsId'],'nativeClass':await dialog.get_attribute('data-native-class'),'visiblePayments':await dialog.locator('[data-native-id^="rbtnCost"]').evaluate_all("xs=>xs.filter(x=>!x.hidden&&getComputedStyle(x).display!=='none'&&x.getBoundingClientRect().width>0).map(x=>({id:x.dataset.nativeId,disabled:x.disabled,key:x.dataset.paymentKey,selected:x.getAttribute('aria-pressed')==='true'||x.classList.contains('is-selected')}))"),'quantity':await dialog.locator('[data-native-id="txtBuyNum"]').input_value(),'confirmDisabled':await dialog.locator('[data-native-id="btnConfirm"]').is_disabled()}
             if len(report['dialog']['visiblePayments'])>1:
                 enabled=[x for x in report['dialog']['visiblePayments'] if not x['disabled']]
@@ -83,6 +91,10 @@ async def main():
                 await preview.click();await page.wait_for_function("()=>__bbqa.outsideUI.controller.confirmation?.stage==='confirm'&&!__bbqa.outsideUI.controller.confirmation?.busy",timeout=15000)
                 report['dialog']['previewStage']=await page.evaluate("()=>__bbqa.outsideUI.controller.confirmation?.stage")
             await dialog.locator('[data-native-id="btnClose"]').click();await dialog.wait_for(state='detached',timeout=5000)
+            assert len(report['dialog']['visiblePayments'])==len(target['payments']),report['dialog']
+            if eligibleDual:
+                assert report['dialog'].get('afterAlt',{}).get('payment')=='alternate',report['dialog']
+                assert report['dialog'].get('afterRestore',{}).get('payment')=='primary',report['dialog']
         report['guard']=await page.evaluate('()=>__bbqa.shopGuard')
         assert not report['errors'] and not report['blocked_http'],report
         assert not any(report['guard'][k] for k in ('applyShop','transactionApply','nativePurchase','purchaseCosmetic','useCosmetic','requestApply')),report['guard']

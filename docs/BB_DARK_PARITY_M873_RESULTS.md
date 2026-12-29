@@ -1,7 +1,7 @@
 # M873 — Shop và thao tác giao diện
 
 Build: `bb-dark-ui-m873-20261229`. Bản frontend, không đổi luật kinh tế hoặc
-máy chủ. Trạng thái phát hành sẽ được ghi sau khi kiểm tra website thật.
+máy chủ. Runtime commit `362237d` đã lên GitHub và website.
 
 ## Đã sửa
 
@@ -39,6 +39,10 @@ Không vẽ lại artwork hoặc thay tọa độ component gốc trong đợt n
 - Lửa trại và Đổi thưởng có placeholder trong lượt chuyển nhanh. Kiểm tra tập
   trung cho thấy cả hai tải đủ trong 5 giây và giữ ổn định đến 30 giây, không
   còn trạng thái loading/pending. Không xác định đây là lỗi treo tải.
+- Nhiệm vụ trên bản public tải đủ sau 4,6 giây: 156 nhiệm vụ, nhóm 98/58/0,
+  tên và mô tả thật, không còn loading. Nhãn mẫu `Hiện chưa có nhiệm vụ XX` bị
+  ẩn; không có `name`, `questDesc` hoặc `checkDesc` đang hiển thị sau khi ổn định.
+  Nút nhận thưởng của nhiệm vụ đủ điều kiện có hiện nhưng không được nhấn.
 
 Các phép rà chỉ đọc không chứng minh mọi luật hay giao dịch của toàn game đã
 đúng. Chưa chạy mua thật, nhận thưởng, quay, đổi/craft, trang bị, tạo/vào/bắt đầu
@@ -87,3 +91,41 @@ Harness trong repository: `tests/m873_account_busy_state.mjs`,
 `tests/browser_m873_surface_audit.py` và hai harness Shop/cosmetics M872.
 Public QA phải dùng chế độ public-only, kiểm tra đúng build, không override
 UI/ảnh/catalog và tiếp tục khóa các lệnh ghi thật.
+
+## Phát hành
+
+Đã push `362237d` lên `origin/master`, deploy bốn file frontend sau khi kiểm tra
+không còn kết nối native của người chơi và không có checkpoint trận mới.
+Staging và before-hash của production khớp; index được ghi cuối. Có backup SQLite
+và code tại `/srv/bb-html5/backups/before-team-m873-release-20261229155621Z`.
+Không restart game; PID `19808` giữ nguyên.
+
+Origin và domain công khai đều khớp 4/4 SHA-256; cả bốn gzip sidecar giải nén
+đúng bytes. Health 200, `bangbang-game` và `cloudflared` RUNNING. Không có
+ERROR/Traceback mới trong đoạn log được theo dõi sau phát hành. HTML chỉ được
+chuẩn hóa đúng dòng Cloudflare Insights đã xác định, không bỏ qua khác biệt khác.
+
+Public-only đã xác nhận đúng build M873, không override UI/ảnh/catalog:
+
+- Mô tả Trang trí, vòng quay với Tab/Shift+Tab/Escape và Thể lệ đạt cả ba kích
+  thước. All/Gift của Shop thường có năm thẻ mỗi kích thước.
+- Phép thử tập trung mở đúng offer `998005122`, chờ hai radio gốc có kích thước,
+  đổi alternate → primary, lấy báo giá thật rồi hủy. Trước khi ảnh tải xong,
+  native radio có thể đo 0×0; sau tải, PNG 26×26 cho button 29,25×29,25 ở
+  viewport 1280. Không xác định đây là lỗi mất nút sau khi ổn định. Guard ghi
+  prepare=1, mọi apply/purchase/equip=0, không pageerror hoặc route ghi bị chặn.
+- Avatar/Trang trí, ba hộp thiếu icon, rank/Guild/Team đạt kiểm tra tại ba kích
+  thước; lệnh apply/purchase/equip thật bằng 0.
+- Bộ hồi quy mua hàng public đã chạy cả nhánh mô phỏng: nhấp đúp và giữ Enter
+  chỉ xem giá, bỏ phản hồi cũ khi chuyển màn hình, kết quả mơ hồ đi qua kiểm tra
+  biên nhận. Mock ở bộ nhớ page, không dùng lệnh mua thật để dựng tình huống.
+- Bộ Shop ổn định cuối được siết assertion: lấy snapshot ready trong một lần
+  đọc, để Playwright đợi nút thật có thể bấm, đợi đúng các radio cần dùng có kích
+  thước và kiểm tra goodsId. Lượt chạy lại đạt All/Gift × năm thẻ × ba kích thước,
+  hai radio, alternate → primary, preview thật rồi hủy; không lỗi hoặc lệnh ghi.
+
+Bằng chứng bổ sung: `description-public/`, `wheel-public/`, `normal-shop-public/`,
+`normal-shop-settled-public/`, `normal-shop-final-public/`, `purchase-public/`,
+`cosmetic-rank-public/`, `quest-settled-public/`.
+Mỗi phép đo phải chờ đúng control cần tương tác; không chờ mọi ảnh ẩn hoặc đọc
+kích thước ngay khi khung vừa mount rồi kết luận một nút đã mất.
