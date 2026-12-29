@@ -93,3 +93,17 @@ Backlog tiếp theo:
 
 Các mục này chưa được đánh dấu xong. Đợt mới tạo nhánh từ master hiện tại; giữ
 worktree M870 để tra cứu, không sửa lại nhánh cũ đã được tích hợp.
+
+
+## M871 đã nghiệm thu — ưu tiên UI gốc Dark
+
+Yêu cầu mới thay hướng tự chỉnh UI: docs/DARK_UI_SOURCE_POLICY.md. Kết quả tại
+[BB_DARK_PARITY_M871_RESULTS.md](BB_DARK_PARITY_M871_RESULTS.md).
+Web/GitHub đã có M871a, Shop GoodsFrame gốc + sửa cache ảnh và HTTP error cache.
+Python248(skip1), JS331; public browser ba kích thước, Tank/Skin/gift đã kiểm tra.
+
+Ưu tiên tiếp: ItemBuyAskFrame native với bridge preview/apply an toàn; các nhánh
+Shop còn lại; SummerRankFrame/row renderers và ClanRankListFrame theo bản đồ
+DARK_UI_COMPONENT_MAP_M871.md; thay Tiện ích M870 bằng đường thao tác gốc.
+Không tạo UI thay thế hoặc luật thưởng/xác suất khi thiếu nguồn. Source glyph,
+ảnh, màu, font, tọa độ phải có provenance và kiểm tra browser thật.

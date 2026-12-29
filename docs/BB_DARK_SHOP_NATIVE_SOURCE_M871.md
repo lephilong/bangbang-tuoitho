@@ -13,6 +13,8 @@ This change replaces hand-built normal Shop item cards with original Dark GoodsF
 
 The native card mapping, text/icon/currency binding, conditional `is_new` ribbon and 24-pixel price-label adjustment follow the original class/render source. Existing purchase preview, cancel and explicit confirmation handlers remain in place. Card buttons resolve within their own GoodsFrame; tank previews retain the project’s animation.
 
+Currency art resolves through the original M84 resource map (`money`, `diamond`, `coupon`); the second price/currency pair stays hidden as in the captured Dark renderer. Runtime image URLs include a source-SHA query version to bypass predeployment negative CDN entries; original PNG bytes are unchanged. The generator retains this URL rule.
+
 The original Dark `ItemBuyAskFrame` descriptor and invocation have been found, but that dialog has not been integrated; its exact payment/quota mapping remains unverified parity work. Other shop branches retain their existing UI. The `is_new` ribbon appears only when the current offer contains that explicit source field. Project product data, prices and reward rules were not changed.
 
-`node --check` and 12 focused Node tests pass. Headless browser QA passed at 1280×800, 1024×768 and 800×600 with six cards, loaded images, no overlap/clipping, and preview/cancel without applying or purchasing.
+`node --check` and 15 focused Node tests pass. Headless browser QA passed at 1280×800, 1024×768 and 800×600 with six cards, loaded images, no overlap/clipping, and preview/cancel without applying or purchasing. Final public-only M871a QA also covered recommendations, Tank, Skin and gift-filter currency bindings; full JavaScript suite331 passes.

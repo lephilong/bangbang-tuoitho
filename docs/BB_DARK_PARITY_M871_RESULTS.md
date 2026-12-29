@@ -48,8 +48,8 @@ và dùng chung một lần tải cho các bên gọi đồng thời.
 
 ## Kiểm tra tích hợp
 
-- Python: 244 kiểm tra, đạt, bỏ qua 1.
-- JavaScript: 328 kiểm tra, đạt; có kiểm tra loader thật, cache dùng chung và từ
+- Python cuối đợt: 248 kiểm tra, đạt, bỏ qua 1.
+- JavaScript cuối đợt: 331 kiểm tra, đạt; có kiểm tra loader thật, cache dùng chung và từ
   chối bytes catalog không đúng pin, bên cạnh kiểm tra nguồn/ảnh.
 - Browser headless với tài khoản QA riêng: trước/sau tại 1280×800, 1024×768,
   800×600. Sáu thẻ có tên, ảnh, giá và ID đúng; ảnh tải đủ, nút không bị cắt hoặc
@@ -61,9 +61,43 @@ và dùng chung một lần tải cho các bên gọi đồng thời.
 
 ## Phát hành
 
-Build chuẩn bị: `bb-dark-original-shop-m871-20261229`. Gói có 33 file frontend,
-gồm JS, catalog, 26 PNG và index ghi cuối. Không thay mã server và không cần
-restart game. Kết quả staging/domain được bổ sung sau khi thực thi phát hành.
+Đã phát hành frontend `bb-dark-original-shop-m871-20261229a`. Có 33 file frontend
+trong bản kiểm tra cuối, gồm JS, catalog, 26 PNG và index ghi cuối. Hai lần cập
+nhật frontend không restart game. Backup lần đầu:
+`/srv/bb-html5/backups/before-team-m871-release-20261229014942Z`; lần sửa cache/
+currency: `/srv/bb-html5/backups/before-team-m871a-release-20261229020043Z`.
+
+Lần kiểm tra đầu dùng URL có query xác minh hash nên bỏ sót phản hồi 404 đã bị
+CDN cache tại URL ảnh trần từ trước khi deploy. Đã xác minh cùng ảnh: URL trần
+trả 404/CF HIT với Age hơn 1.200 giây, còn URL query trả 200 và đúng bytes. Bản
+M871a gắn phiên bản SHA vào 20 URL ảnh runtime mới để bỏ cache lỗi. PNG giữ nguyên
+bytes; catalog và JS pin được cập nhật đồng bộ. Đồng thời sửa biểu tượng tiền
+qua nguồn M84 gốc và ẩn cặp giá/coin thứ hai theo class Dark, thay vì tự hiển thị
+thêm từ mô hình thanh toán local.
+
+Kiểm tra website thật, không override UI cục bộ: build M871a, 33/33 file đúng
+hash; HTML khớp sau khi loại đúng dòng Cloudflare Insights được CDN chèn. Browser
+mở sáu thẻ vật liệu ở ba kích thước, năm thẻ Đề cử, ba thẻ Tank, ba thẻ Skin và
+năm offer trong bộ lọc Xu Khóa. Ảnh tải đủ, biểu tượng tiền khớp payment có thể
+dùng, cặp giá phụ ẩn; preview/cancel đạt, mọi bộ đếm apply/purchase bằng 0 và không
+lỗi JavaScript. Chỉ thao tác xem trước/hủy, không xác nhận mua thật.
+
+Để tránh tái diễn, đã sửa Handler của server: lỗi HTTP từ 400 trở lên dùng
+`Cache-Control: no-store`, kể cả khi handler cố gắn cache công khai. Bốn phép thử
+HTTP loopback dùng Handler thật kiểm tra GET/HEAD lỗi, header tường minh, cùng
+200/206/304 thành công. Staging cũ đạt 35 bài cho frontend và 39 sau khi thêm bốn
+bài cache; đây không phải bộ 248 bài local. Bản server được deploy khi không còn
+kết nối game, có một lần restart có bảo vệ và backup:
+`/srv/bb-html5/backups/before-http-cache-m871-release-20261229020912Z`.
+
+Sau restart, health 200; cùng URL ảnh không tồn tại được gọi hai lần đều trả
+404 + no-store + CF BYPASS, không có Age. Vá header không xóa các cache cũ; URL
+ảnh có phiên bản M871a xử lý phần đó. Bằng chứng cuối đợt:
+`E:/ToolLo/KiemTien/reports/bangbang-team/m871/shop-ui-public-a/` và các thư mục
+release trong cùng run M871.
+
+Hai dịch vụ RUNNING; hash server/app.py tại origin khớp bản đã review, không có
+dòng ERROR/Traceback mới kể từ đợt phát hành server.
 
 ## Giới hạn còn mở
 

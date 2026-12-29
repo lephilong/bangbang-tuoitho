@@ -98,3 +98,14 @@ M869 (2026-12-28): Vòng Quay May Mắn — đối chiếu với ground truth `b
 
 
 M870 — đã phát hành bb-dark-team-m870-20261228 ngày 28/12/2026. Codex điều phối ba Claude Code worker; nhận 11 kiểm tra Combat/Guild, 5 kiểm tra renderer với cấu hình server thật và bản sửa thanh tác vụ vòng quay thành menu Tiện ích. Leader sửa bundle CSS lệch nguồn: giữ 172 dòng vá M856 trong nguồn riêng, đăng ký manifest, đưa fire-pip M868 vào bundle và kiểm tra builder thật. Python 239 OK (skip1), JS312/312, UI trước/sau ở 1280x800, 1024x768, 800x600 đạt; staging35 OK. Deploy4file khi không còn kết nối người chơi; backup /srv/bb-html5/backups/before-team-m870-release-20261228160657Z. Origin4hash đúng; domain3asset hash đúng, HTML chỉ thêm Cloudflare Insights; health200, dịch vụ RUNNING, log mới0lỗi. Chưa xác minh mọi luật/source Dark; xem giới hạn và backlog trong kết quả/kế hoạch M870.
+
+
+M871 / M871a (29/12/2026): Áp dụng yêu cầu chỉ tích hợp UI gốc Dark; không tự thiết kế lại. Thay thẻ Shop thường bằng sáu component nguồn và26 PNG gốc(61.814byte), có mapping gói/offset/hash. Giữ preview/cancel/apply cũ; sửa lifecycle lần tải đầu, dọn renderer, giới hạn mô tả trong khung116x41, ánh xạ tiền qua M84 gốc và ẩn giá phụ theo class Dark.
+
+Public QA phát hiện CDN giữ404 trước deploy ở URL ảnh trần; kiểm tra hash query trước đó chưa phát hiện. M871a gắn phiên bản SHA vào20 URL ảnh runtime. Origin ảnh giữ nguyên bytes. Vá server/app.py để HTTP>=400 dùng no-store. Thử cùng URL thiếu hai lần sau deploy:404/no-store/CF BYPASS, health200; server source hash đúng và không log ERROR/Traceback mới.
+
+Đã thêm S1049 VIP, S1509 hội viên theo decoder Dark; giữ S1508 snapshot theo hợp đồng server local, ghi rõ khác reducer gốc. PvE tổ đội thêm kiểm tra quyết toán thật và rollback/retry từ lượt đã commit; không ép vá giả thuyết nhân EXP đã bị phép đo bác bỏ. Chưa xác minh chính sách thưởng mất kết nối Dark hoặc server phát S1049.
+
+Local: Python248 OK(skip1), JS331 OK. Staging:35 cũ+4 HTTP mới=39 OK. Public M871a không override UI: Shop thường6 thẻ tại1280x800/1024x768/800x600; Đề cử5, Tank3, Skin3, gift5; ảnh/coin đúng, preview1/cancel, apply0, không pageerror.33 frontend file đúng hash (HTML chỉ khác dòng Cloudflare Insights được xác định). Hai lần cập nhật frontend không restart; vá header server có một restart khi không còn kết nối game.
+
+Build web:bb-dark-original-shop-m871-20261229a. Backend backup:before-http-cache-m871-release-20261229020912Z; frontend backup cuối:before-team-m871a-release-20261229020043Z. GitHub đã có toàn bộ source/assets/tests. Chi tiết/giới hạn:docs/BB_DARK_PARITY_M871_RESULTS.md. Chưa xong native ItemBuyAskFrame, các nhánh Shop khác, BXH/ClanRank, thay menu Tiện ích M870 và các luật riêng chưa có bằng chứng. Không coi toàn game đã hoàn thiện100%.
