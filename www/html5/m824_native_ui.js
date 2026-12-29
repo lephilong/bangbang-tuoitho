@@ -6,7 +6,7 @@ export class M824NativeUI {
             Object.assign(this, {
                 host: e,
                 catalog: t,
-                onAction: i, fixedLayout: !!options.fixed
+                onAction: i, fixedLayout: !!options.fixed, controlSkins: options.controlSkins || {}
             }), this.nodes = new Map, this.unsupported = new Map, this.images = new Map, this.logicalImages = new Set(t.logicalImages || []), this.channel = 2, this.chat = [], this.state = null;
             for (let [a, s] of Object.entries(t.bitmaps)) this.images.set(a, s);
             this.root = this.component(options.component || "Game360MainFrame"), e.replaceChildren(this.root), this.root.style.inset = "0", this.root.style.width = "100%", this.root.style.height = "100%", this.resizeObserver = new ResizeObserver(() => this.layout()), this.resizeObserver.observe(e), this.layout()

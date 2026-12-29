@@ -6,6 +6,7 @@ import {canonicalShopIntent,shopItemReference} from './m81345_shop_protocol.js';
 import {shopPageLayout} from './m815_garage_shop_layout.js';
 import {searchText,shopOfferPayment,shopOfferOwned,shopOfferTank} from './m825_menu_model.js';
 import {appendShopTank,openShopTankPreview} from './m825_shop_preview.js';
+import {loadPurchaseDialogCatalog,renderPurchaseDialog} from './m872_purchase_dialog.js';
 
 const P='zh_CN/gui_summer/controls/';
 const DARK_SHOP_CATALOG_SHA256='e63ca44bb519e4b013fa8d8ed34047ebdf77ba0c97de818a84e12d060d7701f5';
@@ -120,9 +121,23 @@ function openDialog(ui,values){
     stage:'choose',busy:false,notice:'',preview:null,returnFocus:document.activeElement?.dataset?.testid,...values};ui.render();
 }
 export function openNormalShopPurchase(ui,offer){
-  if(!canUseNormalShop(ui)||!offer?.available||shopOfferOwned(ui.snapshot.meta,offer))return;
+  if(!canUseNormalShop(ui)||!offer?.available||shopOfferOwned(ui.snapshot.meta,offer)||ui.confirmation||ui.shopPurchaseNativeCatalogPromise)return;
   const payment=purchasablePayment(ui,offer);
-  if(payment)openDialog(ui,{mode:'buy',goods:structuredClone(offer),payment:payment.key,quantity:1});
+  if(!payment)return;
+  const token=ui.shopPurchaseOpenToken=(ui.shopPurchaseOpenToken||0)+1,
+    epoch=ui.epoch,generation=ui.client.generation,identity=ui.identity,section=ui.section,
+    type=ui.shopType,page=ui.page,query=ui.query,sub=ui.shopSub;
+  const stillCurrent=()=>!ui.disposed&&ui.shopPurchaseOpenToken===token&&ui.epoch===epoch&&ui.client.generation===generation
+    &&ui.identity===identity&&ui.section===section&&section==='shop'&&ui.shopType===type&&ui.page===page&&ui.query===query&&ui.shopSub===sub
+    &&!ui.confirmation&&canUseNormalShop(ui);
+  const open=()=>{if(stillCurrent())openDialog(ui,{mode:'buy',goods:structuredClone(offer),payment:payment.key,quantity:1});};
+  if(ui.shopPurchaseNativeCatalog){open();return;}
+  if(ui.shopPurchaseNativeCatalogPromise)return;
+  ui.shopPurchaseNativeCatalogPromise=loadPurchaseDialogCatalog().then(catalog=>{
+    ui.shopPurchaseNativeCatalog=catalog;ui.shopPurchaseLoadError=null;open();
+  }).catch(error=>{
+    if(stillCurrent()){ui.shopPurchaseLoadError=error.message;ui.message=error.message;ui.messageError=true;ui.render();}
+  }).finally(()=>{ui.shopPurchaseNativeCatalogPromise=null;});
 }
 export function openNormalShopBox(ui,item,container){
   if(!canUseNormalShop(ui)||!normalShopBox(ui,item.templateId))return;
@@ -244,7 +259,13 @@ async function runDialog(ui,value,action){
     if(!currentDialog(ui,value))return;
     if(!result)throw new Error('Phiên giao dịch đã thay đổi. Hãy mở lại cửa hàng.');
     ui.snapshot=ui.client.snapshot?.()||ui.snapshot;
-    if(action==='preview'&&result.status!=='committed'){value.preview=result;value.stage='confirm';value.notice='';}
+    if(action==='preview'&&result.status!=='committed'){
+      value.preview=result;value.stage='confirm';value.notice='';
+      // The original frame has one confirm button for both steps. Require a fresh
+      // activation after the quote has been visible long enough to prevent a
+      // fast preview double-click or held Enter from crossing into apply.
+      value.confirmApplyAfter=performance.now()+500;
+    }
     else{
       value.preview=null;value.stage='done';value.notice=result.status==='committed'?shopReceiptText(result.receipt)
         :result.status==='none'?'Không có giao dịch đang chờ.':'Máy chủ xác nhận giao dịch trước chưa thực hiện. Bạn có thể đóng và chọn lại.';
@@ -269,7 +290,9 @@ function boxDetails(parent,box){
 }
 export function renderNormalShopConfirmation(ui,value){
   const overlay=element('div',null,'m8-account-modal m81345-shop-overlay');overlay.dataset.testid='normal-shop-dialog';
-  const current=()=>currentDialog(ui,value),cancel=()=>{if(!current()||value.busy)return;ui.confirmation=null;ui.render();};
+  const current=()=>currentDialog(ui,value),cancel=()=>{if(!current()||value.busy)return;ui.shopPurchaseOpenToken=(ui.shopPurchaseOpenToken||0)+1;ui.confirmation=null;ui.render();};
+  if(value.mode==='buy')return renderPurchaseDialog(ui,value,{cancel,run:action=>runDialog(ui,value,action),
+    canUse:()=>canUseNormalShop(ui),maxQuantity:()=>maxQuantity(value.goods),blocker:()=>blocker(ui)});
   const {root,content}=createNativePanel({assets:ui.assets.panels.assets,width:650,height:530,kind:'box1',state:'CONFIRM'});
   root.classList.add('m81345-shop-confirm');root.setAttribute('role','dialog');root.setAttribute('aria-modal','true');root.setAttribute('aria-label','Giao dịch cửa hàng');
   const body=at(element('div',null,'m81345-shop-dialog-body'),28,48,594,412),pending=ui.snapshot.normalShop?.pending;

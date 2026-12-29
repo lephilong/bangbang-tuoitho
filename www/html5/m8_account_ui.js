@@ -231,6 +231,10 @@ export class M8AccountUI {
   render() {
     this.guildNativeDispose?.();this.guildNativeDispose=null;
     if(this.disposed||!this.snapshot)return;
+    const purchaseView=[this.section,this.shopType??'',this.page??0,this.query??'',this.shopSub??''].join('\u001f');
+    if(this.shopPurchaseViewSignature!==undefined&&this.shopPurchaseViewSignature!==purchaseView)
+      this.shopPurchaseOpenToken=(this.shopPurchaseOpenToken||0)+1;
+    this.shopPurchaseViewSignature=purchaseView;
     clearShopVisuals(this);
     if(this.section!=='shop')this.shopTankPreview=null;
     this.profileCompanionTooltip?.reset();
