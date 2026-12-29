@@ -1,0 +1,159 @@
+"""Headless, read-only Shop comparison against a checkout or the deployed website.
+
+Creates a disposable QA account and a separate headless Chrome context. Preview is
+allowed; apply/purchase methods are blocked in page memory before any Shop click.
+Set BB_SHOP_PUBLIC_ONLY=1 to test the deployed UI without local UI overrides.
+"""
+import asyncio
+import json
+import mimetypes
+import os
+import secrets
+import sys
+import subprocess
+import time
+from pathlib import Path
+from urllib.parse import urlsplit
+
+from playwright.async_api import async_playwright
+
+BASE = os.getenv('BB_TEST_URL', 'https://bangbang.goltong.io.vn')
+OUT = Path(os.getenv('BB_TEST_OUTPUT', r'E:\ToolLo\KiemTien\reports\bangbang-team\m871\shop-ui'))
+AFTER = Path(os.getenv('BB_SHOP_AFTER_SRC', str(Path(__file__).resolve().parents[1])))
+PUBLIC_ONLY = os.getenv('BB_SHOP_PUBLIC_ONLY') == '1'
+BASELINE = os.getenv('BB_SHOP_BASELINE', '888c5bf')
+HTML5 = 'www/html5/'
+
+GUARD = r'''()=>{const c=__bbqa.client,g={applyShop:0,transactionApply:0,nativePurchase:0,purchaseCosmetic:0,requestApply:0,prepareShop:0};
+const block=(owner,key,counter)=>{if(owner&&typeof owner[key]==='function')owner[key]=()=>{g[counter]++;throw Error('QA blocked '+key)}};
+block(c,'applyShop','applyShop');block(c,'nativePurchase','nativePurchase');block(c,'purchaseCosmetic','purchaseCosmetic');
+const tx=c.normalShopTransactions;if(tx){block(tx,'apply','transactionApply');if(typeof tx.prepare==='function'){const prepare=tx.prepare.bind(tx);tx.prepare=(...a)=>{g.prepareShop++;return prepare(...a)};}
+if(typeof tx.request==='function'){const request=tx.request.bind(tx);tx.request=(...a)=>{if(a[2]==='apply'){g.requestApply++;throw Error('QA blocked apply request')}return request(...a)}}}
+__bbqa.shopGuard=g}'''
+
+MEASURE = r'''()=>{const host=document.querySelector('[data-section="shop"]')||document.querySelector('.m84-shop');
+const visible=e=>!!e&&!e.hidden&&getComputedStyle(e).display!=='none'&&e.getBoundingClientRect().width>0&&e.getBoundingClientRect().height>0;
+const rect=e=>{if(!visible(e))return null;const r=e.getBoundingClientRect();return {l:r.left,t:r.top,r:r.right,b:r.bottom,w:r.width,h:r.height}};
+const cards=[...document.querySelectorAll('[data-native-class$="GoodsFrame"]')].filter(visible);
+const overlap=(a,b)=>a&&b&&a.l<b.r-.5&&b.l<a.r-.5&&a.t<b.b-.5&&b.t<a.b-.5;
+const contains=(a,b)=>a&&b&&b.l>=a.l-.5&&b.t>=a.t-.5&&b.r<=a.r+.5&&b.b<=a.b+.5;
+const rows=cards.map(card=>{const title=card.querySelector('[data-native-id="lblItemName"]'),icon=card.querySelector('[data-native-id="imgItem"]'),price=card.querySelector('[data-native-id="lblPrice"]'),buy=card.querySelector('[data-native-id="btnBuy"]')||card.querySelector('[data-testid^="normal-shop-buy-"]');
+const imgs=[...card.querySelectorAll('img')];return {component:card.dataset.nativeClass||card.dataset.component||'',goodsId:card.dataset.goodsId||card.dataset.goodsid||'',itemId:card.dataset.itemId||card.dataset.itemid||'',rect:rect(card),title:title?.textContent?.trim()||'',icon:{present:!!icon,src:icon?.querySelector('img')?.currentSrc||icon?.querySelector('img')?.src||icon?.dataset?.source||'',rect:rect(icon)},price:price?.textContent?.trim()||'',buy:rect(buy),buyDisabled:!!buy?.disabled,images:imgs.map(i=>({src:i.currentSrc||i.src,complete:i.complete,width:i.naturalWidth}))}});
+const root=rect(host),visibleImgs=[...document.querySelectorAll('[data-section="shop"] img,.m84-shop img')].filter(visible);
+const overlaps=[];for(let i=0;i<rows.length;i++)for(let j=i+1;j<rows.length;j++)if(overlap(rows[i].rect,rows[j].rect))overlaps.push([i,j]);
+const ctl=window.__bbqa?.outsideUI?.controller;return {root, runtime:{section:ctl?.section,shopType:ctl?.shopType,nativeLoaded:!!ctl?.shopNativeCatalog,loadError:ctl?.shopNativeLoadError||null,hostHtml:host?.innerHTML?.slice(0,400)||''},cards:rows,componentCount:cards.length,containment:rows.map(x=>contains(root,x.rect)),overlaps,visibleImages:visibleImgs.map(i=>({src:i.currentSrc||i.src,complete:i.complete,width:i.naturalWidth}))}}'''
+
+
+def changed_paths():
+    a = subprocess.run(['git','diff','--name-only',BASELINE,'--',HTML5],cwd=AFTER,capture_output=True,text=True,check=True).stdout.splitlines()
+    b = subprocess.run(['git','ls-files','--others','--exclude-standard','--',HTML5],cwd=AFTER,capture_output=True,text=True,check=True).stdout.splitlines()
+    # assets_m871 PNGs are intentionally gitignored; route this scoped source folder explicitly.
+    assets=[x.relative_to(AFTER).as_posix() for x in (AFTER/HTML5/'assets_m871').rglob('*') if x.is_file()]
+    return sorted({Path(x).as_posix() for x in a+b+assets if x.startswith(HTML5)})
+
+
+async def main():
+    sys.stdout.reconfigure(encoding='utf-8')
+    OUT.mkdir(parents=True,exist_ok=True)
+    paths=changed_paths()
+    if not paths: raise RuntimeError('No changed/new www/html5 files in the after worktree yet.')
+    report={'base':BASE,'baseline':BASELINE,'after_worktree':str(AFTER),'overrides':[] if PUBLIC_ONLY else paths,'public_only':PUBLIC_ONLY,'viewports':[],'shop_actions':{}}
+    active={'phase':'before'};errors=[];blocked_http=[]
+    async with async_playwright() as p:
+        browser=await p.chromium.launch(channel='chrome',headless=True,args=['--mute-audio'])
+        context=await browser.new_context(viewport={'width':1280,'height':800})
+        async def quiet(route):
+            path=urlsplit(route.request.url).path.lower();ext=path.rsplit('.',1)[-1] if '.' in path else ''
+            if route.request.resource_type=='media' or ext in {'mp3','ogg','wav','m4a','aac','flac','opus','mp4','webm'}: await route.abort()
+            else: await route.continue_()
+        async def local_html(route):
+            urlpath=urlsplit(route.request.url).path.lstrip('/')
+            # The server maps repository www/ to URL root: /html5/x -> www/html5/x.
+            rel='www/'+urlpath
+            if urlpath.startswith('html5/') and rel in paths:
+                local=AFTER/Path(rel)
+                if active['phase']=='after' and local.is_file():
+                    if local.name in {'m81345_shop_ui.js','m871_shop_native_ui_catalog.json'}: print('LOCAL_OVERRIDE',active['phase'],rel,local.stat().st_size)
+                    await route.fulfill(status=200,content_type=mimetypes.guess_type(local.name)[0] or 'application/octet-stream',headers={'Cache-Control':'no-store'},body=local.read_bytes());return
+                if active['phase']=='before':
+                    rev=subprocess.run(['git','show',f'{BASELINE}:{rel}'],cwd=AFTER,capture_output=True,check=False)
+                    if rev.returncode==0:
+                        await route.fulfill(status=200,content_type=mimetypes.guess_type(urlpath)[0] or 'application/octet-stream',headers={'Cache-Control':'no-store'},body=rev.stdout);return
+            await route.continue_()
+        async def instrument(route):
+            original=await route.fetch();await route.fulfill(response=original,body=(await original.text())+'\nwindow.__bbqa={client,outsideUI};')
+        async def block_http(route):
+            blocked_http.append(urlsplit(route.request.url)._replace(query='').geturl());await route.abort()
+        await context.route('**/*',quiet)
+        if not PUBLIC_ONLY: await context.route('**/html5/**',local_html)
+        await context.route('**/app.js?*',instrument)
+        for pattern in ('**/api/garage/convert','**/api/netzone-events/action','**/api/shop/purchase','**/api/normalshop/apply'): await context.route(pattern,block_http)
+        username='qa_shop_'+str(int(time.time()))+secrets.token_hex(2);password=secrets.token_urlsafe(20)
+        response=await context.request.post(BASE+'/api/register',data={'username':username,'password':password,'confirmPassword':password})
+        assert response.status==200 and (await response.json()).get('success'),'QA account registration failed'
+        page=await context.new_page();page.on('pageerror',lambda e:errors.append(str(e)[:300]))
+        await page.goto(BASE+'/html5/',wait_until='domcontentloaded',timeout=45000);await page.get_by_test_id('m8-pvp').wait_for(timeout=120000)
+        await page.wait_for_function("()=>window.__bbqa?.client?.state.phase==='ready'&&!__bbqa.client.state.play.busy",timeout=60000)
+        for phase in (('after',) if PUBLIC_ONLY else ('before','after')):
+            active['phase']=phase
+            if phase=='after' and not PUBLIC_ONLY:
+                await page.reload(wait_until='domcontentloaded',timeout=45000)
+                await page.get_by_test_id('m8-pvp').wait_for(timeout=120000)
+                await page.wait_for_function("()=>window.__bbqa?.client?.state.phase==='ready'&&!__bbqa.client.state.play.busy",timeout=60000)
+            await page.evaluate("()=>__bbqa.outsideUI.navigate('shop')")
+            await page.wait_for_function("()=>Boolean(__bbqa.outsideUI.controller?.host?.querySelector('[data-section=shop]'))",timeout=45000)
+            c='__bbqa.outsideUI.controller'
+            await page.evaluate(f"()=>{{const c={c};c.shopType='normal:5';c.shopSub='all';c.page=0;c.query='';c.render();c.loadSection()}}")
+            await page.wait_for_function("()=>!__bbqa.outsideUI.controller.loading?.has('normalShop')",timeout=45000)
+            if phase=='after':
+                await page.wait_for_function("()=>__bbqa.outsideUI.controller.shopNativeCatalog||__bbqa.outsideUI.controller.shopNativeLoadError",timeout=30000)
+                load_error=await page.evaluate("()=>__bbqa.outsideUI.controller.shopNativeLoadError||null")
+                assert not load_error, 'Native Shop catalog load failed: '+str(load_error)
+                await page.wait_for_function("()=>document.querySelectorAll('[data-native-class$=GoodsFrame]').length>=6",timeout=15000)
+                await page.evaluate(GUARD)
+            for width,height in ((1280,800),(1024,768),(800,600)):
+                await page.set_viewport_size({'width':width,'height':height});await page.wait_for_timeout(350)
+                if phase=='after': await page.wait_for_function("()=>document.querySelectorAll('[data-native-class$=GoodsFrame]').length>=6",timeout=15000)
+                await page.wait_for_function("()=>[...document.querySelectorAll('[data-section=shop] img,.m84-shop img')].filter(i=>{const r=i.getBoundingClientRect();return r.width>0&&r.height>0&&getComputedStyle(i).display!=='none'&&getComputedStyle(i).visibility!=='hidden'}).every(i=>i.complete&&i.naturalWidth>0)",timeout=15000)
+                m=await page.evaluate(MEASURE);await page.screenshot(path=str(OUT/f'shop-{phase}-{width}x{height}.png'),full_page=True)
+                report['viewports'].append({'phase':phase,'width':width,'height':height,'measure':m})
+                (OUT/'shop-native-ui.json').write_text(json.dumps(report,ensure_ascii=False,indent=2),encoding='utf-8')
+                if phase=='after':
+                    assert m['componentCount']>=6,m
+                    assert all(m['containment']) and not m['overlaps'],m
+                    assert all(r['title'] and r['icon']['present'] and r['price'] and r['goodsId'] and r['itemId'] for r in m['cards']),m
+                    assert len({(r['goodsId'],r['itemId']) for r in m['cards']})==m['componentCount'],m
+                    assert all(i['complete'] and i['width']>0 for i in m['visibleImages']),m
+                    assert all(r['buy'] and r['rect']['l']<=r['buy']['l'] and r['buy']['r']<=r['rect']['r']+1 and r['rect']['t']<=r['buy']['t'] and r['buy']['b']<=r['rect']['b']+1 for r in m['cards']),[(r['goodsId'],r['buy'],r['buyState']) for r in m['cards']]
+        active['phase']='after';await page.set_viewport_size({'width':1280,'height':800})
+        buy=page.locator('[data-native-class$="GoodsFrame"] button[data-native-id="btnBuy"]:not(:disabled),[data-native-class$="GoodsFrame"] [data-testid^="normal-shop-buy-"]:not(:disabled)').first
+        assert await buy.count(),'No affordable item in fresh QA account; will not force-enable purchase button'
+        await buy.click();dialog=page.locator('[data-native-class="mxml.main.shop.ItemBuyAskFrame"],[data-testid="normal-shop-dialog"]')
+        try:
+            await page.wait_for_function("()=>document.querySelectorAll('[data-native-class=\"mxml.main.shop.ItemBuyAskFrame\"],[data-testid=\"normal-shop-dialog\"]').length===1",timeout=10000)
+        except Exception:
+            diag=await page.evaluate("()=>({buy:[...document.querySelectorAll('[data-native-class$=GoodsFrame] [data-native-id=btnBuy]')].map(b=>({html:b.outerHTML,rect:(()=>{const r=b.getBoundingClientRect();return {x:r.x,y:r.y,w:r.width,h:r.height}})(),parent:b.parentElement?.outerHTML?.slice(0,700)})),dialogs:[...document.querySelectorAll('[role=dialog],[data-testid*=dialog],[data-native-class*=AskFrame]')].map(e=>({cls:e.className,native:e.dataset.nativeClass,test:e.dataset.testid,text:e.innerText?.slice(0,300)})),errors:window.__bbqa.client.lastError||null})")
+            (OUT/'shop-buy-diagnostic.json').write_text(json.dumps({'diag':diag,'page_errors':errors},ensure_ascii=False,indent=2),encoding='utf-8')
+            await page.screenshot(path=str(OUT/'shop-after-buy-click.png'),full_page=True)
+            raise
+        report['shop_actions']['dialog_open']=await page.evaluate(MEASURE)
+        preview=page.locator('[data-testid="normal-shop-preview"]')
+        if await preview.count(): await preview.click()
+        else: await page.locator('[data-native-class="mxml.main.shop.ItemBuyAskFrame"] [data-native-id="btnConfirm"]').click()
+        await page.wait_for_function("()=>__bbqa.shopGuard.prepareShop===1",timeout=20000)
+        report['shop_actions']['after_preview']=await page.evaluate(MEASURE)
+        guard=await page.evaluate('()=>__bbqa.shopGuard')
+        assert guard['prepareShop']==1 and not any(guard[k] for k in ('applyShop','transactionApply','nativePurchase','purchaseCosmetic','requestApply')),guard
+        cancel=page.locator('[data-testid="normal-shop-cancel"]')
+        if await cancel.count(): await cancel.click()
+        else: await dialog.locator('[data-native-id="btnClose"]').click()
+        await page.wait_for_function("()=>document.querySelectorAll('[data-native-class=\"mxml.main.shop.ItemBuyAskFrame\"],[data-testid=\"normal-shop-dialog\"]').length===0",timeout=10000)
+        guard=await page.evaluate('()=>__bbqa.shopGuard');assert not any(guard[k] for k in ('applyShop','transactionApply','nativePurchase','purchaseCosmetic','requestApply')),guard
+        report['shop_actions']['after_cancel']={'guard':guard,'dialog_count':0}
+        report['checks']=['6 native GoodsFrame cards and bindings at 3 sizes','visible images loaded','card/button bounds clear','native purchase preview opened once','cancel closed with apply count 0']
+        report['errors']=errors;report['blocked_http']=blocked_http
+        (OUT/'shop-native-ui.json').write_text(json.dumps(report,ensure_ascii=False,indent=2),encoding='utf-8')
+        print(json.dumps({'checks':report['checks'],'errors':errors,'blocked_http':blocked_http,'counts':[(r['phase'],r['width'],r['measure']['componentCount']) for r in report['viewports']],'guard':report['shop_actions']['after_cancel']['guard']},ensure_ascii=False))
+        await browser.close()
+
+if __name__=='__main__': asyncio.run(main())

@@ -13,6 +13,6 @@ This change replaces hand-built normal Shop item cards with original Dark GoodsF
 
 The native card mapping, text/icon/currency binding, conditional `is_new` ribbon and 24-pixel price-label adjustment follow the original class/render source. Existing purchase preview, cancel and explicit confirmation handlers remain in place. Card buttons resolve within their own GoodsFrame; tank previews retain the project’s animation.
 
-The original Dark `ItemBuyAskFrame` dialog and exact payment/quota mapping remain unverified parity work. The `is_new` ribbon appears only when the current offer contains that explicit source field. Project product data, prices and reward rules were not changed.
+The original Dark `ItemBuyAskFrame` descriptor and invocation have been found, but that dialog has not been integrated; its exact payment/quota mapping remains unverified parity work. Other shop branches retain their existing UI. The `is_new` ribbon appears only when the current offer contains that explicit source field. Project product data, prices and reward rules were not changed.
 
 `node --check` and 12 focused Node tests pass. Headless browser QA passed at 1280×800, 1024×768 and 800×600 with six cards, loaded images, no overlap/clipping, and preview/cancel without applying or purchasing.
