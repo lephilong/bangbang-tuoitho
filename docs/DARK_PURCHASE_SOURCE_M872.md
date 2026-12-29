@@ -57,6 +57,28 @@ a fresh user action after quote review is required to apply. Catalog completion
 after navigation cannot open a stale dialog, including A → B → A navigation.
 The adapter preserves current item eligibility and quantity limits.
 
+## Cosmetic Shop adapter
+
+Local cosmetic categories 4/7 now mount the original
+`mxml.shop.CharAvatarGoodsFrame` (250×380), SHA-256
+`ae386db4cc7fec9e69619ffb73c685da8aeff4e7e06e806ca2ba93c7d8b078bb`, from
+the already verified M871 source catalog. Native `btnTry` and `btnBuy` replace
+the manually positioned controls. The existing try/equip behavior is retained.
+Ownership and affordability still come from local inventory and wallet state;
+NEW ribbons require an explicit offer flag.
+
+These categories use the same original `ItemBuyAskFrame` surface, while keeping
+the existing C250 `purchaseCosmetic` transaction. This path supports one permanent
+item, so its native quantity controls are disabled at one and it shows exactly
+the offer's payment method. It does not fabricate a normal-Shop server quote.
+The existing explicit confirmation, eligibility recheck, busy guard and stale
+identity/navigation guards remain in place. As in original `mo`, the purchase
+popup resolves `garage.items[itemId].icon`; the card keeps the larger character
+or decoration preview. Passing that full preview to the size-free native icon
+node had made it overlap the quantity and price fields; using the correct
+original small item icon fixes the binding without inventing a new icon size.
+Original sprite-frame crops are retained when applicable.
+
 Open-box and recovery confirmation paths remain on their existing UI. This
 integration does not verify original drop probabilities or make an all-Shop or
 whole-game completion claim. Integration checks and publication evidence are
