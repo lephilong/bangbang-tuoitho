@@ -47,8 +47,8 @@ class FinishedArena:
 
     scene_id = team_pve.MAP_ID
 
-    def __init__(self, winner=1):
-        self.pk = {'finished': True, 'winner': winner, 'stats': {}, 'scores': {}}
+    def __init__(self, winner=1, finished=True):
+        self.pk = {'finished': finished, 'winner': winner, 'stats': {}, 'scores': {}}
         self.actors = {ident: Actor(ident) for ident in (1, 2)}
 
 
@@ -148,7 +148,7 @@ class CoopSettlementTests(FoundationFixture):
                 for ident in (1, 2)}
 
     # ---- fixture ----
-    def finished_coop(self, room_id, uuid, *, disconnected=()):
+    def finished_coop(self, room_id, uuid, *, disconnected=(), finished=True):
         states = {ident: dict(char_id=ident, name=f'P{ident}', sex=1, char_uuid=str(ident),
                               level=36, char_exp=0, room=dict(camp=1),
                               battle=dict(match_uuid=uuid, entered=True, team_day=DAY))
@@ -162,7 +162,7 @@ class CoopSettlementTests(FoundationFixture):
             state=dict(room=dict(team_pve=True),
                        battle=dict(match_uuid=uuid, team_day=DAY, entered=True), bots=[]),
             states=states, objects={1: 1, 2: 2}, clock_ms=0,
-            arena=FinishedArena(), phase='battle')
+            arena=FinishedArena(finished=finished), phase='battle')
         match.mailboxes = {ident: multiplayer_battle.Mailbox() for ident in states}
         match.connected = set(states) - set(disconnected)
         match.entered = set(states) - set(disconnected)
@@ -224,7 +224,14 @@ class CoopSettlementTests(FoundationFixture):
 
     def test_commit_failure_after_settlement_leaves_state_and_database_untouched(self):
         before = self.snapshot()
-        service, match = self.finished_coop(923, 'coop-rollback')
+        service, match = self.finished_coop(923, 'coop-rollback', finished=False)
+        # Match creation persists the daily reservation in its own transaction,
+        # before a later battle-completion transaction can settle it.
+        self.persist(service, match, self.db)
+        reserved = {ident: dict(outcome=None, clear_index=None, delivered=0)
+                    for ident in (1, 2)}
+        self.assertEqual(self.receipts('coop-rollback'), reserved)
+        match.arena.pk['finished'] = True
         live = deepcopy(match.states)
         with self.assertRaises(RuntimeError):
             self.persist(service, match, CommitFailsOnce(self.db))
@@ -232,9 +239,9 @@ class CoopSettlementTests(FoundationFixture):
         # the rolled-back settlement, and nothing may have been credited.
         self.assertEqual(match.states, live, 'live match.states mutated before commit')
         self.assertEqual(self.snapshot(), before, 'database credited before commit')
-        # The reservation lived inside the same transaction, so the rollback
-        # also removed it; a retry re-reserves and pays exactly once.
-        self.assertEqual(self.receipts('coop-rollback'), {})
+        # The previously committed reservation survives the failed settlement
+        # untouched; retry settles that same receipt exactly once.
+        self.assertEqual(self.receipts('coop-rollback'), reserved)
         self.persist(service, match, self.db)
         silver, exp, material = team_pve.AWARDS[0]
         after = self.snapshot()
@@ -266,10 +273,10 @@ class CoopSettlementTests(FoundationFixture):
         self.assertEqual(self.progress(2), before[2][1])
         self.assertNotIn('completed_recorded', self.world(2).get('battle', {}))
 
-    def test_disconnect_within_grace_is_stamped_left_and_never_paid(self):
-        # _disconnect clears battle.entered without adding to match.left, so
-        # the finish-time eligibility filter treats a reconnectable player as a
-        # leaver and its consumed daily attempt is not refunded.
+    def test_disconnected_player_is_ineligible_under_current_finish_filter(self):
+        # The local finish filter excludes battle.entered=False. This records
+        # current behavior only; the original Dark reconnect/grace payout rule
+        # has not been verified and must not be inferred from this fixture.
         before = self.snapshot()
         service, match = self.finished_coop(925, 'coop-disconnect', disconnected=(2,))
         self.persist(service, match, self.db)
