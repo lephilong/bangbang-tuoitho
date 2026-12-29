@@ -25,10 +25,10 @@ BASELINE_ONLY = os.getenv('BB_SHOP_BASELINE_ONLY') == '1'
 BASELINE = os.getenv('BB_SHOP_BASELINE', '62f177d')
 HTML5 = 'www/html5/'
 
-GUARD = r'''()=>{const c=__bbqa.client,g={applyShop:0,transactionApply:0,nativePurchase:0,purchaseCosmetic:0,requestApply:0,prepareShop:0,mockApply:0,mockStatus:0,mockAmbiguous:false};
+GUARD = r'''()=>{const c=__bbqa.client,g={applyShop:0,transactionApply:0,nativePurchase:0,purchaseCosmetic:0,useCosmetic:0,requestApply:0,prepareShop:0,mockApply:0,mockStatus:0,mockAmbiguous:false};
 const block=(owner,key,counter)=>{if(owner&&typeof owner[key]==='function')owner[key]=()=>{g[counter]++;throw Error('QA blocked '+key)}};
 if(c&&typeof c.applyShop==='function')c.applyShop=()=>{if(g.mockAmbiguous){g.mockApply++;c.state.normalShop={...(c.state.normalShop||{}),pending:{accountId:c.state.accountId,operationId:'qa-ambiguous'}};c.update?.();return Promise.reject(new Error('Chưa rõ kết quả giao dịch. Kiểm tra kết quả trước khi tiếp tục.'))}g.applyShop++;throw Error('QA blocked applyShop')};
-block(c,'nativePurchase','nativePurchase');block(c,'purchaseCosmetic','purchaseCosmetic');
+block(c,'nativePurchase','nativePurchase');block(c,'purchaseCosmetic','purchaseCosmetic');block(c,'useCosmetic','useCosmetic');
 const tx=c.normalShopTransactions;if(tx){block(tx,'apply','transactionApply');if(typeof tx.prepare==='function'){const prepare=tx.prepare.bind(tx);tx.prepare=(...a)=>{g.prepareShop++;return prepare(...a)};}
 if(typeof tx.request==='function'){const request=tx.request.bind(tx);tx.request=(...a)=>{if(a[2]==='apply'){g.requestApply++;throw Error('QA blocked apply request')}return request(...a)}}}
 __bbqa.shopGuard=g}'''
