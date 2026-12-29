@@ -57,6 +57,7 @@ class Handler(SimpleHTTPRequestHandler):
 
     def __init__(self, *args, **kwargs):
         self._cache_header_sent = False
+        self._response_status = 0
         super().__init__(*args, directory=str(WWW), **kwargs)
 
     def setup(self) -> None:
@@ -70,7 +71,15 @@ class Handler(SimpleHTTPRequestHandler):
     def send_header(self, keyword: str, value: str) -> None:
         if keyword.lower() == "cache-control":
             self._cache_header_sent = True
+            # A handler may set an explicit long-lived policy before ending an
+            # error response. Never let an error enter a shared immutable cache.
+            if self._response_status >= 400:
+                value = 'no-store'
         super().send_header(keyword, value)
+
+    def send_response(self, code: int, message: str | None = None) -> None:
+        self._response_status = int(code)
+        super().send_response(code, message)
 
     def end_headers(self) -> None:
         path = urlparse(getattr(self, 'path', '')).path
@@ -81,7 +90,10 @@ class Handler(SimpleHTTPRequestHandler):
             self.send_header('Referrer-Policy', 'no-referrer')
             self.send_header('X-Frame-Options', 'DENY')
             self.send_header('Content-Security-Policy', "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self'; frame-ancestors 'none'; object-src 'none'; base-uri 'none'; form-action 'self'")
-        if not self._cache_header_sent and getattr(self, "command", "") in ("GET", "HEAD"):
+        status = getattr(self, '_response_status', 0)
+        if status >= 400 and not self._cache_header_sent:
+            self.send_header('Cache-Control', 'no-store')
+        elif status < 400 and not self._cache_header_sent and getattr(self, "command", "") in ("GET", "HEAD"):
             req_query = urlparse(getattr(self, "path", "")).query
             if path.startswith(("/rez/", "/html5/assets", "/html5/vendor_m82/")) or ("v=" in req_query and path.endswith((".js", ".css"))):
                 self.send_header("Cache-Control", "public, max-age=86400, immutable")
@@ -90,6 +102,7 @@ class Handler(SimpleHTTPRequestHandler):
             elif path in ("/", "/html5", "/html5/", "/index.html", "/html5/index.html") or path.endswith(".html"):
                 self.send_header("Cache-Control", "no-cache")
         self._cache_header_sent = False
+        self._response_status = 0
         super().end_headers()
 
     def _accepts_gzip(self) -> bool:
