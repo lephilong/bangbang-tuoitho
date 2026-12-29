@@ -51,7 +51,9 @@ test('normal shop opens on an affordable alternate currency and does not cross t
  t.after(()=>{if(previous===undefined)delete globalThis.document;else globalThis.document=previous;});
  const render=()=>{};
  const ui={snapshot:{phase:'ready',play:{phase:'lobby'},meta:{character:{currency:{cash:0,silver:20}}}},
-  client:{generation:1},shopSub:'all',render};
+  client:{generation:1},section:'shop',shopSub:'all',render,
+  // Payment selection is independent of the separately tested async loader.
+  shopPurchaseNativeCatalog:JSON.parse(fs.readFileSync(new URL('../www/html5/m872_purchase_ui_catalog.json',import.meta.url),'utf8'))};
  const offer={available:true,grantKind:'item',itemId:1,payments:[
   {key:'primary',coinType:1,price:100,quantity:1},
   {key:'alternate',coinType:3,price:20,quantity:1},
