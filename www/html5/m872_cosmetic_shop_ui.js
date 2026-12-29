@@ -14,8 +14,10 @@ function statusLabel(root){
 
 export function openCosmeticPurchase(ui,goods,image,purchaseState,currencyName){
   const initial=purchaseState();
-  if(ui.disposed||ui.section!=='shop'||ui.confirmation||!ui.canMutate()||!initial||initial.owned||!initial.affordable||ui.cosmeticPurchaseCatalogPromise)return;
-  const token=ui.shopPurchaseOpenToken||0,epoch=ui.epoch,generation=ui.client.generation,identity=ui.identity,
+  if(ui.disposed||ui.section!=='shop'||ui.confirmation||ui.shopPurchaseNativeCatalogPromise||!ui.canMutate()
+    ||!initial||initial.owned||!initial.affordable||ui.cosmeticPurchaseCatalogPromise)return;
+  ui.shopPurchaseOpenToken=(ui.shopPurchaseOpenToken||0)+1;
+  const token=ui.shopPurchaseOpenToken,epoch=ui.epoch,generation=ui.client.generation,identity=ui.identity,
     section=ui.section,type=ui.shopType,page=ui.page,query=ui.query,sub=ui.shopSub;
   const current=()=>!ui.disposed&&ui.shopPurchaseOpenToken===token&&ui.epoch===epoch&&ui.client.generation===generation
     &&ui.identity===identity&&ui.section===section&&ui.shopType===type&&ui.page===page&&ui.query===query&&ui.shopSub===sub
@@ -73,7 +75,7 @@ export function renderNativeCosmeticPurchaseConfirmation(ui,value){
   for(const [index,[container,label,cost,radioId]] of paymentRows.entries()){
     const visible=index===0,row=get(container),radio=radioId&&get(radioId);if(row)row.hidden=!visible;
     if(radio){radio.hidden=!visible;radio.disabled=true;if(visible)renderer.setSelected(radio,true);}
-    if(visible){setText(get(label),COIN[coin]||currencyName(coin));setText(get(cost),numberText(price));}
+    if(visible){setText(get(label),COIN[coin]||value.currencyName(coin));setText(get(cost),numberText(price));}
   }
   const button=get('btnConfirm'),close=get('btnClose');
   if(button){button.disabled=!eligible();button.dataset.testid='account-confirm';button.setAttribute('aria-label',value.button||'Mua');}

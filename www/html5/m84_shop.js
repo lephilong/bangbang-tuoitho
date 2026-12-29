@@ -18,7 +18,10 @@ function requestCosmeticShopCatalog(ui){
   ui.shopNativeCatalogPromise=loadDarkShopCatalog().then(catalog=>{
     if(ui.disposed||ui.epoch!==epoch||ui.client.generation!==generation||ui.identity!==identity)return;
     ui.shopNativeCatalog=catalog;ui.shopNativeLoadError=null;if(ui.section==='shop')ui.render();
-  }).catch(error=>{if(!ui.disposed){ui.shopNativeLoadError=error.message;if(ui.section==='shop')ui.render();}})
+  }).catch(error=>{
+    if(ui.disposed||ui.epoch!==epoch||ui.client.generation!==generation||ui.identity!==identity)return;
+    ui.shopNativeLoadError=error.message;if(ui.section==='shop')ui.render();
+  })
     .finally(()=>{ui.shopNativeCatalogPromise=null;});
 }
 
