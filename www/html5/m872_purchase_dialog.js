@@ -83,7 +83,7 @@ export function renderPurchaseDialog(ui,value,{cancel,run,canUse,maxQuantity,blo
   const root=renderer.root;root.classList.add('m824-native');root.dataset.testid='normal-shop-native-frame';
   root.setAttribute('role','dialog');root.setAttribute('aria-modal','true');root.setAttribute('aria-label','Mua '+nativeText(value.goods.name));
   const get=id=>byId(root,id),maximum=()=>maxQuantity();
-  for(const id of ['btnPresent','imgPresent','chkPresent','cvsFriend','comPresentTips','cvsLevelLimit','imgCurCash','imgCurGift','imgCurGolden','imgCurToken','lblTokenName','cimagechecklocal2']){
+  for(const id of ['btnPresent','imgPresent','chkPresent','cvsFriend','comPresentTips','cvsLevelLimit','imgCurCash','imgCurGift','imgCurGolden','imgCurToken','lblTokenName','lblCostSecondCoin','cimagechecklocal2']){
     const node=get(id);if(node)node.hidden=true;
   }
   const current=()=>!ui.disposed&&ui.confirmation===value&&ui.epoch===value.epoch&&ui.identity===value.identity&&ui.client.generation===value.generation;
@@ -155,7 +155,8 @@ export function renderPurchaseDialog(ui,value,{cancel,run,canUse,maxQuantity,blo
     if(event.key==='Escape'){event.preventDefault();cancelEvent();}
     if(event.key==='Enter'&&event.target===quantity){event.preventDefault();const button=get('btnConfirm');if(button&&!button.disabled)button.click();}
     if(event.key==='Tab'){
-      const nodes=[...root.querySelectorAll('button:not(:disabled),input:not(:disabled)')];
+      const nodes=[...root.querySelectorAll('button:not(:disabled),input:not(:disabled)')]
+        .filter(node=>!node.hidden&&node.getClientRects().length>0&&getComputedStyle(node).visibility!=='hidden'&&getComputedStyle(node).display!=='none');
       if(!nodes.length)return;event.preventDefault();const index=nodes.indexOf(document.activeElement);nodes[(index+(event.shiftKey?-1:1)+nodes.length)%nodes.length].focus();
     }
   });
