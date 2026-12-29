@@ -165,7 +165,7 @@ export class M831Events{
   menu.addEventListener('keydown',e=>{
    const items=[...menu.querySelectorAll('button')],index=items.indexOf(document.activeElement);
    if(e.key==='Escape'){e.preventDefault();e.stopPropagation();this.closeTools();return;}
-   if(e.key==='Tab'){this.closeTools();return;}
+   if(e.key==='Tab'){e.preventDefault();e.stopPropagation();this.closeTools();return;}
    if(['ArrowDown','ArrowUp','Home','End'].includes(e.key)){e.preventDefault();e.stopPropagation();
     const next=e.key==='Home'?0:e.key==='End'?items.length-1:e.key==='ArrowDown'?(index+1)%items.length:(index-1+items.length)%items.length;items[next].focus();}
   });
