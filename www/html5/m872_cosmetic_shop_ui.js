@@ -14,7 +14,7 @@ function statusLabel(root){
 
 export function openCosmeticPurchase(ui,goods,image,purchaseState,currencyName){
   const initial=purchaseState();
-  if(ui.disposed||ui.section!=='shop'||ui.confirmation||ui.shopPurchaseNativeCatalogPromise||!ui.canMutate()
+  if(!image||ui.disposed||ui.section!=='shop'||ui.confirmation||ui.shopPurchaseNativeCatalogPromise||!ui.canMutate()
     ||!initial||initial.owned||!initial.affordable||ui.cosmeticPurchaseCatalogPromise)return;
   ui.shopPurchaseOpenToken=(ui.shopPurchaseOpenToken||0)+1;
   const token=ui.shopPurchaseOpenToken,epoch=ui.epoch,generation=ui.client.generation,identity=ui.identity,
@@ -81,7 +81,7 @@ export function renderNativeCosmeticPurchaseConfirmation(ui,value){
   if(button){button.disabled=!eligible();button.dataset.testid='account-confirm';button.setAttribute('aria-label',value.button||'Mua');}
   if(close){close.dataset.testid='account-confirm-cancel';close.setAttribute('aria-label','Hủy');}
   const latest=state(),label=COIN[coin]||value.currencyName(coin);
-  status.textContent=`${value.detail||''}${latest?` Số dư: ${numberText(latest.balance)} ${label}.`:''}`;status.title=status.textContent;
+  status.textContent=latest?`Sở hữu vĩnh viễn · ${numberText(price)} ${label}. Số dư hiện tại: ${numberText(latest.balance)} ${label}.`:value.detail||'';status.title=status.textContent;
   root.addEventListener('keydown',event=>{
     event.stopPropagation();if(event.key==='Escape'){event.preventDefault();cancel();}
     if(event.key==='Tab'){const nodes=[close,button].filter(node=>node&&!node.disabled);if(!nodes.length)return;event.preventDefault();const index=nodes.indexOf(document.activeElement);nodes[(index+(event.shiftKey?-1:1)+nodes.length)%nodes.length].focus();}

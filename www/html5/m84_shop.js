@@ -39,8 +39,9 @@ function renderCosmeticShopGoods(ui,body,{purchaseState,currencyName}){
       ui.shopPreview={...ui.shopPreview,[goods.containerType===4?'avatarId':'decorateId']:goods.itemId};ui.render();return;
     }
     if(id==='btnBuy'){
-      const asset=goods.containerType===4?characterAsset(ui,goods.itemId):decorationAsset(ui,goods.itemId,'icon');
-      openCosmeticPurchase(ui,goods,asset,()=>purchaseState(ui.snapshot.meta,goods),currencyName);
+      const iconName=ui.assets.garage?.items?.[goods.itemId]?.icon,icon=iconName&&ui.assets.get(iconName);
+      if(!icon){ui.message='Không tải được biểu tượng gốc của vật phẩm.';ui.messageError=true;ui.render();return;}
+      openCosmeticPurchase(ui,goods,icon,()=>purchaseState(ui.snapshot.meta,goods),currencyName);
     }
   },{component:'Canvas',fixed:true});
   ui.shopNativeRenderer=renderer;renderer.root.classList.add('m824-native');
