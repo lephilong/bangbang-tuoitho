@@ -25,15 +25,17 @@ function rankLevel(ui,level,className='') {
  return host;
 }
 export function renderLeaderboard(ui,body){
- body.classList.add('m81-leaderboard','m813-character-rank','m8134-character-rank');
+ body.classList.add('m81-leaderboard','m813-character-rank','m8134-character-rank');body.dataset.rankKind=ui.rankKind||'stars';
  const data=ui.cache.leaderboard,rows=publicRankRows(data),ranked=ui.rankKind==='ranked',loading=ui.loading.has('leaderboard');
  body.append(panelArt(ui,RANK_ART+'title_rank_t.png',371,1,null,null,{alt:'Bảng anh hùng'}));
  const selected=rows.find(row=>String(row.char_uuid)===ui.rankSelected)||rows[0];
  const frame=createNativePanel({assets:ui.assets.panels.assets,kind:'box4',width:420,height:336});body.append(at(frame.root,423,134));
- const header=at(element('div',null,'m8134-rank-header'),425,115,416,22);
- for(const label of ['Hạng','Nhân vật',ranked?'Huy chương':'Quân hàm',ranked?'Điểm':'Sao'])header.append(element('span',label));
+ const header=at(element('div',null,'m8134-rank-header'),427,114,411,22);
+ const labels=ranked?['rank','playername','section','battlescore']:null;
+ if(labels){for(const name of labels){const cell=element('span');cell.append(panelArt(ui,RANK_ART+'word_'+name+'_t.png',0,0));header.append(cell);}}
+ else for(const label of ['Hạng','Nhân vật','Quân hàm','Sao'])header.append(element('span',label));
  header.setAttribute('aria-hidden','true');body.append(header);
- const list=at(element('div',null,'m8134-rank-list'),425,139,416,320);list.setAttribute('role','list');
+ const list=at(element('div',null,'m8134-rank-list'),427,138,411,320);list.setAttribute('role','list');
  list.setAttribute('aria-label',ranked?'Xếp hạng đấu rank':'Xếp hạng quân hàm');
  if(loading)list.append(note('Đang tải bảng xếp hạng…'));
  else if(data?.queryError)list.append(note(data.queryError,'error'));

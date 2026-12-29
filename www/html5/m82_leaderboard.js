@@ -83,7 +83,7 @@ export function renderLeaderboard(ui,body) {
   const data=ui.cache.leaderboard,rows=publicListRows(data),loading=ui.loading.has('leaderboard');
   const frame=createNativePanel({assets:listAssets(ui),kind:'box4',width:788,height:318});body.append(at(frame.root,47,141));
   const table=at(element('div',null,`m82-rank-table m82-rank-table-${kind}`),47,119,788,340);table.setAttribute('role','table');table.setAttribute('aria-label',kind==='guild'?'Guild theo cấp':'Đội theo cấp');
-  const labels=kind==='guild'?['Hạng','Guild','Cấp','Chủ Guild','Thành viên','Quỹ','']:['Hạng','Đội','Cấp','Đội trưởng','Guild',''];
+  const labels=kind==='guild'?['Hạng','Guild','Chủ Guild','Thành viên','Cấp','Tổng cấp đội','']:['Hạng','Đội','Cấp','Đội trưởng','Guild',''];
   const header=element('div',null,'m82-rank-header');header.setAttribute('role','row');
   for(const label of labels){const cell=element('span',label);cell.setAttribute('role','columnheader');header.append(cell);}table.append(header);
   if(loading)table.append(note('Đang tải bảng xếp hạng…'));
@@ -91,7 +91,7 @@ export function renderLeaderboard(ui,body) {
   else if(!rows.length)table.append(note(kind==='guild'?'Chưa có Guild.':'Chưa có đội.'));
   else for(const row of rows){
     const line=element('div',null,'m82-rank-entry');line.setAttribute('role','row');
-    const values=kind==='guild'?[row.rank,row.guild_name,row.guild_level,row.guild_leader,`${numberText(row.guild_number)}/${numberText(row.guild_maxnum)}`,numberText(row.guild_coin)]:[row.rank,row.team_name,row.team_level,row.team_leader,row.guild_name];
+    const values=kind==='guild'?[row.rank,row.guild_name,row.guild_leader,row.guild_maxnum==null?numberText(row.guild_number):numberText(row.guild_number)+'/'+numberText(row.guild_maxnum),row.guild_level,row.guild_teamlevel]:[row.rank,row.team_name,row.team_level,row.team_leader,row.guild_name];
     for(const value of values){const cell=element('span',value??'—');cell.setAttribute('role','cell');cell.title=String(value??'—');line.append(cell);}
     const ident=kind==='guild'?row.guild_id:row.team_id;
     const view=ui.button('Xem',()=>kind==='guild'?openPublicGuild(ui,ident):openPublicTeam(ui,ident),{testId:`rank-${kind}-${ident}`});view.setAttribute('aria-label',`Xem ${kind==='guild'?'Guild':'đội'} ${kind==='guild'?row.guild_name:row.team_name}`);line.append(view);table.append(line);
