@@ -18,10 +18,10 @@ from urllib.parse import urlsplit
 from playwright.async_api import async_playwright
 
 BASE = os.getenv('BB_TEST_URL', 'https://bangbang.goltong.io.vn')
-OUT = Path(os.getenv('BB_TEST_OUTPUT', r'E:\ToolLo\KiemTien\reports\bangbang-team\m871\shop-ui'))
+OUT = Path(os.getenv('BB_TEST_OUTPUT', r'E:\ToolLo\KiemTien\reports\bangbang-team\m872\purchase-ui'))
 AFTER = Path(os.getenv('BB_SHOP_AFTER_SRC', str(Path(__file__).resolve().parents[1])))
 PUBLIC_ONLY = os.getenv('BB_SHOP_PUBLIC_ONLY') == '1'
-BASELINE = os.getenv('BB_SHOP_BASELINE', '888c5bf')
+BASELINE = os.getenv('BB_SHOP_BASELINE', '62f177d')
 HTML5 = 'www/html5/'
 
 GUARD = r'''()=>{const c=__bbqa.client,g={applyShop:0,transactionApply:0,nativePurchase:0,purchaseCosmetic:0,requestApply:0,prepareShop:0};
@@ -47,8 +47,10 @@ const ctl=window.__bbqa?.outsideUI?.controller;return {root, runtime:{section:ct
 def changed_paths():
     a = subprocess.run(['git','diff','--name-only',BASELINE,'--',HTML5],cwd=AFTER,capture_output=True,text=True,check=True).stdout.splitlines()
     b = subprocess.run(['git','ls-files','--others','--exclude-standard','--',HTML5],cwd=AFTER,capture_output=True,text=True,check=True).stdout.splitlines()
-    # assets_m871 PNGs are intentionally gitignored; route this scoped source folder explicitly.
-    assets=[x.relative_to(AFTER).as_posix() for x in (AFTER/HTML5/'assets_m871').rglob('*') if x.is_file()]
+    # Original PNGs are intentionally gitignored; explicitly route the scoped M871/M872
+    # source folders so a local UI check never falls back to cached live 404s.
+    assets=[x.relative_to(AFTER).as_posix() for folder in ('assets_m871','assets_m872')
+        for x in (AFTER/HTML5/folder).rglob('*') if x.is_file()]
     return sorted({Path(x).as_posix() for x in a+b+assets if x.startswith(HTML5)})
 
 
