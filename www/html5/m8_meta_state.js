@@ -17,6 +17,8 @@ const CHARACTER_FIELDS = ['accountId', 'sex', 'level', 'vipTime', 'exp', 'tankEx
   'hasTankSoulRankAward', 'militaryStar', 'name', 'charUuid', 'elo', 'eloSection', 'threeVThreeElo',
   'credit', 'buyTalentPageNum'];
 const CURRENCY_FIELDS = ['cash', 'golden', 'silver', 'honor', 'crystal', 'presentPoint'];
+// Original vipUpdated reducer merges exactly these four into character.
+const VIP_CHARACTER_FIELDS = Object.freeze(['vipPoints', 'vipTime', 'vipPointsAddToday', 'superVipTime']);
 const REPLACE_TANK_OPS = new Set([1, 2, 4, 10, 11, 12, 13, 14, 15, 16, 17, 18]);
 const FIELD_UPDATES = Object.freeze({ 1: 'decorateId', 6: 'elo', 8: 'eloSection', 9: 'goldenPool',
   10: 'threeVThreeElo', 20: 'credit', 25: 'vipTankTryTime', 26: 'buyTalentPageNum', 27: 'militaryStar' });
@@ -162,6 +164,11 @@ export function applyMetaPacket(state, packet) {
     case 'pveThew':
       return { ...state, revision, character: { ...state.character,
         thew: packet.thew, thewBuy: packet.thewBuy, thewVip: packet.thewVip } };
+    case 'vipUpdated':
+      // Mirrors the original Ya() pick: vipAddedTime and superVipAddedTime are
+      // decoded but never stored. No activation, accrual or expiry rules here.
+      return { ...state, revision, character: { ...state.character,
+        ...pick(packet, VIP_CHARACTER_FIELDS) } };
     case 'avatarUpdated':
       return { ...state, revision, character: { ...state.character, avatarId: packet.avatarId } };
     case 'characterFieldUpdated': {

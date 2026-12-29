@@ -21,7 +21,7 @@ const ITEM_INSTANCE = [
 ];
 const CURRENCY = ['cash', 'golden', 'silver', 'honor', 'crystal', 'presentPoint']
   .map((name) => [name, 'i32']);
-const HANDLED = new Set([85, 1023, 1036, 1039, 1047, 1102, 1151, 1153, 1160, 1161, 1501]);
+const HANDLED = new Set([85, 1023, 1036, 1039, 1049, 1047, 1102, 1151, 1153, 1160, 1161, 1501]);
 
 function frame(id, writer) { return encodeFrame(id, writer.finish()); }
 // C75 RequestChangeName. Native SEX_NONE=0; account/login identity is unchanged.
@@ -100,6 +100,13 @@ export function decodeMetaPacket({ msgId, payload }) {
       break;
     case 1039:
       result = { type: 'currencyUpdated', flow: r.u16(), reason: r.u16(), currency: r.fields(CURRENCY) };
+      break;
+    case 1049:
+      // Native S1049 (NotifyVip) carries six u32 fields in this exact order.
+      // CHAR_BASIC reads vipPointsAddToday as u16; this notify widens it to u32.
+      result = { type: 'vipUpdated', ...r.fields([['vipPoints', 'u32'], ['vipTime', 'u32'],
+        ['vipAddedTime', 'u32'], ['vipPointsAddToday', 'u32'], ['superVipTime', 'u32'],
+        ['superVipAddedTime', 'u32']]) };
       break;
     case 1047: {
       const optionsText = r.string();
