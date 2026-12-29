@@ -13,14 +13,14 @@ export const SHOP_NATIVE_GEOMETRY=Object.freeze({size:[1020,620],avatar:[16,49,2
 const comma=value=>Math.max(0,Number(value)||0).toLocaleString('en-US');
 
 function requestCosmeticShopCatalog(ui){
-  if(ui.shopNativeCatalog||ui.shopNativeCatalogPromise)return;
+  if(ui.shopNativeCatalog||ui.shopNativeCatalogPromise||ui.shopNativeLoadError)return;
   const epoch=ui.epoch,generation=ui.client.generation,identity=ui.identity;
   ui.shopNativeCatalogPromise=loadDarkShopCatalog().then(catalog=>{
     if(ui.disposed||ui.epoch!==epoch||ui.client.generation!==generation||ui.identity!==identity)return;
     ui.shopNativeCatalog=catalog;ui.shopNativeLoadError=null;if(ui.section==='shop')ui.render();
   }).catch(error=>{
     if(ui.disposed||ui.epoch!==epoch||ui.client.generation!==generation||ui.identity!==identity)return;
-    ui.shopNativeLoadError=error.message;if(ui.section==='shop')ui.render();
+    ui.shopNativeLoadError=error.message;ui.message=error.message||'Chưa tải được danh mục cửa hàng.';ui.messageError=true;if(ui.section==='shop')ui.render();
   })
     .finally(()=>{ui.shopNativeCatalogPromise=null;});
 }
