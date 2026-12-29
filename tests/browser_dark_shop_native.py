@@ -138,6 +138,7 @@ async def main():
                     assert all(i['complete'] and i['width']>0 for i in m['visibleImages']),m
                     assert all(r['buy'] and r['rect']['l']<=r['buy']['l'] and r['buy']['r']<=r['rect']['r']+1 and r['rect']['t']<=r['buy']['t'] and r['buy']['b']<=r['rect']['b']+1 for r in m['cards']),[(r['goodsId'],r['buy'],r.get('buyState')) for r in m['cards']]
         active['phase']='before' if BASELINE_ONLY else 'after';await page.set_viewport_size({'width':1280,'height':800})
+        await page.wait_for_function(r'''()=>{const c=__bbqa.outsideUI.controller,ready=c?.section==='shop'&&c.canMutate()&&!c.pending&&!c.snapshot?.play?.busy;return ready&&[...document.querySelectorAll('[data-native-class$="GoodsFrame"]')].some(card=>{const b=card.querySelector('[data-native-id="btnBuy"]'),r=b?.getBoundingClientRect();return !!b&&!b.disabled&&!b.hidden&&!!r&&r.width>0&&r.height>0})}''',timeout=30000)
         if active['phase']=='after' and not PUBLIC_ONLY:
             multi=await page.evaluate("()=>{const c=__bbqa.outsideUI.controller;return (c.cache.normalShop?.offers||[]).filter(o=>o.available&&o.payments?.length>1).sort((a,b)=>Number(b.maxCount>1)-Number(a.maxCount>1))[0]||null}")
             report['shop_actions']['multi_payment_offer_available']=bool(multi)
@@ -317,7 +318,7 @@ async def main():
         await buy.click();await dialog.wait_for(state='visible',timeout=5000)
         await page.keyboard.press('Escape');await dialog.wait_for(state='detached',timeout=5000)
         report['shop_actions']['escape_closed']=True
-        if active['phase']=='after' and not PUBLIC_ONLY:
+        if active['phase']=='after':
             await page.evaluate(r'''()=>{const c=__bbqa.client;__bbqa.actualPrepareShop=c.prepareShop.bind(c);__bbqa.fastPreviewCalls=0;c.prepareShop=async()=>{__bbqa.fastPreviewCalls++;return structuredClone(__bbqa.lastRealPreview)}}''')
             fast_buy=page.locator(f'[data-native-class$="GoodsFrame"][data-goods-id="{buy_choice["goodsId"]}"] [data-native-id="btnBuy"]')
             await fast_buy.click();await dialog.wait_for(state='visible',timeout=5000)
@@ -384,6 +385,7 @@ async def main():
             await page.wait_for_function("()=>__bbqa.outsideUI.controller?.section==='shop'&&document.querySelector('[data-testid^=\"shop-type-normal:\"]')",timeout=30000)
             await page.wait_for_function("()=>typeof __bbqa.outsideUI.controller.loadSection==='function'&&!!__bbqa.outsideUI.controller.shopNativeCatalog&&document.querySelector('[data-section=shop]')",timeout=45000)
             report['build_meta']=await page.evaluate(r'''()=>({page:location.href,build:document.querySelector('meta[name="bb-runtime-build"]')?.content||null,catalogSource:__bbqa.outsideUI.controller.shopNativeCatalog?.source||null,catalogPin:(performance.getEntriesByType('resource').find(e=>e.name.includes('m871_shop_native_ui_catalog.json'))?.name||'').split('?v=')[1]||null,loaderRequests:performance.getEntriesByType('resource').filter(e=>e.name.includes('m81345_shop_ui.js')).map(e=>e.name),scriptUrls:[...document.querySelectorAll('script[src]')].map(e=>e.src),importMaps:[...document.querySelectorAll('script[type="importmap"]')].map(e=>{try{return JSON.parse(e.textContent)}catch{return null}})})''')
+            if os.getenv('M873_EXPECT_BUILD'):assert report['build_meta']['build']==os.getenv('M873_EXPECT_BUILD'),report['build_meta']
             for tab in (1,2,7):
                 await page.locator(f'[data-testid="shop-type-normal:{tab}"]').click()
                 await page.wait_for_function("()=>!__bbqa.outsideUI.controller.loading?.has('normalShop')",timeout=45000)

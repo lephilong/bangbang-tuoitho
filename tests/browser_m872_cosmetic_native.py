@@ -202,6 +202,7 @@ async def main():
         report['guards']=await page.evaluate('()=>__bbqa.shopGuard')
         if PUBLIC_ONLY:
             report['build_meta']=await page.evaluate(r'''()=>({page:location.href,build:document.querySelector('meta[name="bb-runtime-build"]')?.content||null,catalogSource:__bbqa.outsideUI.controller.shopNativeCatalog?.source||null,catalogPin:(performance.getEntriesByType('resource').find(e=>e.name.includes('m872_purchase_ui_catalog.json'))?.name||'').split('?v=')[1]||null,uiScripts:performance.getEntriesByType('resource').filter(e=>/m84_shop\.js|m872_cosmetic_shop_ui\.js|m82_leaderboard\.js/.test(e.name)).map(e=>e.name),scriptUrls:[...document.querySelectorAll('script[src]')].map(e=>e.src),importMaps:[...document.querySelectorAll('script[type="importmap"]')].map(e=>{try{return JSON.parse(e.textContent)}catch{return null}})})''')
+            if os.getenv('M873_EXPECT_BUILD'):assert report['build_meta']['build']==os.getenv('M873_EXPECT_BUILD'),report['build_meta']
         (OUT/'cosmetic-native-ui.json').write_text(json.dumps(report,ensure_ascii=False,indent=2),encoding='utf-8')
         print(json.dumps({'categories':[x['containerType'] for x in report['categories']],'errors':errors,'blocked_http':blocked_http,'guards':report['guards']},ensure_ascii=False))
         await browser.close()
