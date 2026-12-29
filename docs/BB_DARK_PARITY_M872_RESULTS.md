@@ -90,11 +90,19 @@ ERROR/Traceback mới trong log được theo dõi ở lần kiểm tra sau tri�
 
 Hai bộ browser chạy lại ở chế độ public-only: build meta đúng M872, số override
 UI/ảnh/catalog bằng 0, không có pageerror hay yêu cầu ghi HTTP bị chặn. Shop
-thường đạt xem giá/hủy, hai loại tiền, quantity, keyboard/gesture/race/reconcile
+thường đạt xem giá/hủy, quantity, keyboard/gesture/race/reconcile
 mock và quét thêm Đề cử/Tank/Skin/Xu Khóa. Avatar/Phông nền, rank/Guild/Team đạt
 ở ba kích thước; cả ba món thiếu ảnh mở đúng hộp mua có thông báo, không có ảnh
 giả. Bộ đếm apply/purchase/equip thật đều bằng 0. Bằng chứng cuối nằm tại
 `purchase-ui-public/` và `cosmetic-ui-public/` trong thư mục M872.
+
+Giới hạn public: offer hai phương thức thanh toán `998005122` bị vô hiệu trong
+phiên tài khoản QA live, nên chưa mở được chính dialog đó để đổi cả hai lựa
+chọn trên website. Không bật cưỡng bức nút hoặc sửa số dư. Luồng đổi lựa chọn đã
+được kiểm tra trong lượt local trước triển khai; offer khác trên website đã xem
+giá/hủy thật. Trường `catalogPin` trong metadata browser để null khi không quan
+sát được URL resource tương ứng; hash catalog được xác minh trong bộ 56 file,
+không điền giả dữ liệu quan sát.
 
 Bộ kiểm thử public đã được sửa để quay lại Shop sau tình huống cố ý chuyển sang
 gara chờ phản hồi muộn; lỗi gọi `loadSection` trên controller gara là lỗi bước
