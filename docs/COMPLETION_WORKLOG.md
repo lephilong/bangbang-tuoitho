@@ -164,3 +164,29 @@ Ba icon nhỏ còn thiếu: xác minh XML Noel là `d90e5523...`, tên `d90e5525
 báo cáo cũ là lỗi ghi chép. Không nguồn nào được kiểm tra trả đúng PNG dùng được;
 ảnh 1×1 lỗi không được tính đã khôi phục. Đã ghi từng nguồn và các luật/UI chưa
 xác minh tại `docs/BB_DARK_PARITY_M874_RESULTS.md`; không tuyên bố toàn game xong.
+
+M875 (30/12/2026), build `bb-dark-rank-fx-m875-20261230`, runtime `a9bc6bc`:
+BXH cá nhân ghép đúng source Dark cho huy hiệu VIP nhỏ/lớn, màu tên, sáu dải
+hiệu ứng cấp và bảy strip huy chương. Khôi phục 13 PNG nguyên bytes qua resolver
+N/BBP1 thay vì coi logical URL 404 là thiếu; tổng 29.588.451byte, nạp ảnh khi dùng,
+không preload toàn bộ hoặc thêm nativeMovie/Ruffle mỗi hàng. Loader kiểm tra
+source SWF SHA trước khi nối metadata; bộ quản lý dừng/tiếp tục/hủy WAAPI theo
+visibility, reduced-motion và lifecycle. API rank dùng VIP hiện tại đúng chủ,
+không dùng VIP cache cũ cho bot/chủ mất, không đổi điểm/thứ tự/ví/vật phẩm.
+
+Bốn test API mới đỏ→xanh; full Python260(skip1), JS343, staging50. Browser local
+và public đạt ba kích thước cho normal/expired/super VIP, cấp và rank0–7; đúng
+asset/geometry/timeline và detach cleanup. Public đúng build, không override
+UI/catalog/ảnh; hàng fixture chỉ trong bộ nhớ. Ba hàng API thật có đủ trường VIP0.
+Không pageerror hoặc thao tác game/kinh tế thật. Có sáu PNG review giữ nguyên bytes.
+
+Đã push GitHub/master và deploy21tệp sau guard0người chơi/checkpoint mới, một
+restart backend PID32198. Backup
+`/srv/bb-html5/backups/before-team-m875-release-20261230071920Z`.
+Origin21/21 hash, domain20/20, bảy gzip, health200, hai dịch vụRUNNING, log mới0lỗi.
+
+Ba icon nhỏ 2900009/2900012/2900013 vẫn thiếu PNG đúng nguồn; mới xác minh được
+ánh xạ ID/path trong garage catalog gốc public byte-identical với bản lưu.
+Rank5 thiếu package nên giữ ảnh tĩnh; SVIP6 lớn không có entry nên bỏ qua theo
+helper nguồn. Chi tiết và các luật/UI chưa đối chiếu ở
+`docs/BB_DARK_PARITY_M875_RESULTS.md`; không coi toàn bộ game hoàn thiện100%.

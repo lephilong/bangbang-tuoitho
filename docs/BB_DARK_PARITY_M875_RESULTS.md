@@ -1,7 +1,7 @@
 # M875 — Hiệu ứng và thông tin VIP trên BXH cá nhân
 
-Build chuẩn bị: `bb-dark-rank-fx-m875-20261230`; nền trước là `fece777` / M874.
-Phần phát hành và kiểm tra public được ghi sau khi triển khai.
+Build đã triển khai: `bb-dark-rank-fx-m875-20261230`; nền trước là `fece777` /
+M874. Runtime được chốt tại `a9bc6bc`; bộ QA mở rộng tại `9f86d0f`.
 
 ## Dữ liệu và hành vi đã sửa
 
@@ -51,6 +51,31 @@ Không chuyển đổi SWF hoặc dùng nativeMovie thay cho ảnh Dark đã l�
   1280×800, 1024×768, 800×600; không cấp VIP hoặc gửi lệnh game thật.
 - Phạm vi browser và bằng chứng trước/sau tại
   [QA_M875_PLAYER_RANK_PARITY.md](QA_M875_PLAYER_RANK_PARITY.md).
+
+## Phát hành
+
+Đã đẩy source, 13 PNG gốc, test và tài liệu lên GitHub/master; triển khai 21 tệp
+runtime lúc 07:19 UTC ngày 30/12/2026 sau guard không còn kết nối game và không
+có checkpoint trận mới. Hai tệp test chỉ ở staging, không đưa vào production.
+Backup code và SQLite trước cập nhật:
+`/srv/bb-html5/backups/before-team-m875-release-20261230071920Z`.
+Backend cần một lần restart vì sửa API; PID mới 32198, cloudflared giữ PID 4392.
+
+Đã kiểm tra 21/21 hash ở origin, 20/20 tệp frontend qua domain và bảy gzip đúng
+nội dung. HTML chỉ chuẩn hóa một dòng Cloudflare Insights đã xác định. Health
+200, hai dịch vụ RUNNING và log sau cập nhật không có ERROR/Traceback.
+
+Browser public đã xác nhận đúng build, `local_ui:false`, ở 1280×800, 1024×768,
+800×600. UI/catalog/ảnh đều từ domain đang chạy; chỉ hàng VIP/rank được thay
+bằng fixture tạm trong bộ nhớ sau khi đọc API thật. Các trạng thái VIP, strip cấp
+và tám loại rank đều đạt (bảy strip động, loại 5 dùng ảnh tĩnh); không page error
+hay lệnh game/kinh tế bị chặn. Ba hàng API thật trước fixture đều có đủ ba trường
+VIP với giá trị 0. Không coi dữ liệu fixture là quyền VIP đã cấp trên server.
+
+Ảnh và JSON public:
+`E:/ToolLo/KiemTien/reports/bangbang-team/m875/player-rank-public/`.
+Bộ review sáu PNG trước/sau giữ nguyên bytes:
+`reports/m875-deploy-review/REVIEW.html` trong workspace điều phối.
 
 ## Còn thiếu hoặc chưa xác minh
 
