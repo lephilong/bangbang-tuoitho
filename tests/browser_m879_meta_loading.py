@@ -44,6 +44,8 @@ async def main():
 
         async def local(route):
             path = urlsplit(route.request.url).path.lstrip('/')
+            if path.endswith('/'):
+                path += 'index.html'
             file = ROOT / 'www' / path
             if file.is_file():
                 body = file.read_bytes()
