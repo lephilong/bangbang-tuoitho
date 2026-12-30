@@ -1231,6 +1231,7 @@ body .m8-shell .m8-tank-library select,body .m8-shell .m8-tank-library select op
 .m82-rank-entry:nth-child(even){background:#08548077}
 .m82-rank-entry>span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
 .m82-rank-entry>span:nth-child(2){text-align:left}
+.m82-rank-table-guild .guild-rank-level{width:43px;flex:none}
 .m8-account .m82-rank-entry .m8-button{min-height:23px;height:25px;padding:2px 8px;font-size:11px}
 .m82-rank-detail-title{margin:0;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .m82-rank-detail-content{overflow:auto;box-sizing:border-box;font-size:12px}
