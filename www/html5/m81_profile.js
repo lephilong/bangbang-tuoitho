@@ -21,7 +21,7 @@ const RANK_ART='zh_CN/gui_summer/controls/rank/';
 const DIAMOND_SECTION_SWF_SOURCE='2c9b4a49584e79937a515607500c046a63a6ecb1b48479211d26017d2a7ea2ae';
 const DIAMOND_SECTION_SWF_MOVIE='c5a9d84a8fa29b958a466c753caa2af33904e2ffbf62c6cefe0a6dbb92082bb6';
 const DIAMOND_SECTION_SWF_STREAM='b06947d0e505d44edda34974142a0b94819557318b7182456a90799247d94f21';
-function levelStrip(ui,effect) {
+export function nativeLevelStrip(ui,effect) {
  const strip=effect?.levelStrip,frames=Number(strip?.frames),fps=Number(strip?.fps),width=Number(strip?.width),height=Number(strip?.height);
  const manager=ui.assets.menuAnimations;
  if(!strip?.url||!Number.isInteger(frames)||frames<1||!Number.isFinite(fps)||fps<=0||width<=0||height<=0||!manager?.registerExternal)return null;
@@ -71,7 +71,7 @@ function rankLevel(ui,level,className='') {
  if(asset)host.append(panelArt(ui,asset,0,0,80,40));
  else host.textContent=`Lv.${Number(level)||1}`;
  const value=Number(level)||1,effectIndex=value>=11?Math.min(6,1+Math.floor((value-11)/5)):0;
- const effect=effectIndex&&ui.assets.get(`chrome.charLevelEffect${effectIndex}`),overlay=effect?.levelStrip&&levelStrip(ui,effect);
+ const effect=effectIndex&&ui.assets.get(`chrome.charLevelEffect${effectIndex}`),overlay=effect?.levelStrip&&nativeLevelStrip(ui,effect);
  if(overlay)host.append(overlay);
  return host;
 }
