@@ -5,8 +5,10 @@
 Captured active client `E:/ToolLo/KiemTien/bbdark-shots/client.js`, SHA-256
 `920ad94eab170b8cb0070c765c1d13b2855867b9071ab53563d48485df365957`.
 `FriendsFrame` begins at decoded-character offset `1,232,635` (UTF-8 byte
-`1,232,695`); its constructor/tree renderer starts at `1,232,676` (byte
-`1,232,736`). It nests `.dark-friend-tree` in `treeRelation`, opens only the
+`1,232,695`). A bounded constructor excerpt is anchored at decoded-character
+offset `1,232,676` (UTF-8 byte `1,232,736`), inside the
+`super(...,"FriendsFrame")` argument. It nests `.dark-friend-tree` in
+`treeRelation`, opens only the
 friends group initially, orders `mentors` / `Sư Đồ`, `friends` / `Bạn bè`,
 `blocked` / `Sổ đen`, and retains each group's expanded state and list scroll.
 Its source `ut()` scroll track sits at `(244,1)`, height `316`, arrow step `34`.
