@@ -19,6 +19,9 @@ const unpublishedRules={
 };
 
 const NAMES={1:'Đấu đội',2:'Siêu giải đấu',3:'Giải đấu vui vẻ',4:'Tăng rơi PvP',5:'Kẻ Hủy Diệt',14:'Xếp hạng',28:'Hỏa lực',32:'Bóng lửa'};
+// The saved event table provides no Vietnamese item-name translation for this
+// exact gift. Keep its icon and ID binding, and localize only the known label.
+const ITEM_NAMES={2009038:'Hòm quà tiêu dùng tháng 9'};
 const DESCRIPTIONS={1:'Cùng đồng đội tham gia giải đấu theo lịch sự kiện.',2:'Giải đấu theo lịch mở của máy chủ.',3:'Tham gia các trận đấu sự kiện để nhận vật phẩm.',4:'Trận đấu sự kiện với phần thưởng vật liệu và ngọc.',5:'Đối đầu Kẻ Hủy Diệt theo lịch sự kiện.',14:'Tham gia xếp hạng từ 09:00 đến 22:00 hằng ngày.',28:'Chế độ Hỏa lực theo lịch sự kiện.',32:'Chế độ Bóng lửa theo lịch sự kiện.',107:'Hàng hóa chung toàn máy chủ. Số lượng và kỳ làm mới được cập nhật trực tiếp.',137:'Dùng Vé Vòng Quay để quay thưởng; đổi Vé VP lấy trứng Tank.',135:'Vòng quay sự kiện riêng, mở theo lịch máy chủ.',7:'Quà tri ân dành cho người chơi quay trở lại.',16:'Phần thưởng online trong khung giờ cao điểm.',35:'Mua chung vật phẩm trong thời gian sự kiện.',36:'Gói đầu tư và quà theo mốc sự kiện.',42:'Phần thưởng trao theo giờ máy chủ.',124:'Quà theo cấp nhân vật, Tank và trợ thủ.',40:'Cùng tiếp lửa để mở các mốc thưởng toàn máy chủ.'};
 const el=(tag,text,cls)=>Object.assign(document.createElement(tag),{className:cls||'',...(text==null?{}:{textContent:String(text)})});
 
@@ -94,6 +97,8 @@ export class M834Activities extends M831Events{
  initExtra(){
   Object.assign(this.surface.style,{inset:'auto',left:'94px',top:'44px',width:'812px',height:'512px'});
   this.root.classList.add('m834-activities');
+  // The source root is not a control; focus remains on its native children.
+  this.root.style.outline='none';
   this.root.setAttribute('aria-label','Trung tâm sự kiện');
   for(const id of ['cbSelected','_ActivityCenterFrame_Text3','lblTimeCount'])this.hide(id);
   this.q('btnClose').dataset.testid='activity-close';
@@ -149,7 +154,7 @@ export class M834Activities extends M831Events{
   Object.assign(rewards.style,{display:'flex',flexDirection:'row',gap:'2px',overflowX:'auto',overflowY:'hidden'});
   const garage=this.assets.garage.items;
   const eventRewards=row.nId===8?WORLD_BOSS_REWARDS.map(reward=>({name:reward.name,count:reward.count,art:this.assets.get('zh_CN/icon/item/'+reward.icon)})):
-   String(row.szDropItems||'').split('$').map(id=>{const item=garage[id];return {name:item?.name,count:1,art:item?.icon&&this.assets.get(item.icon)};});
+  String(row.szDropItems||'').split('$').map(id=>{const item=garage[id];return {name:ITEM_NAMES[id]||item?.name,count:1,art:item?.icon&&this.assets.get(item.icon)};});
   for(const [index,{name:rewardName,count,art}] of eventRewards.entries()){
    if(!art)continue;
    const tile=this.native.component('mxml.questmission.AwardItemFrame');
