@@ -1,0 +1,211 @@
+// Original active Dark UI animation metadata. Assets are exact SHA-verified PNG bytes.
+export const M875_FX_PROVENANCE = Object.freeze({
+  "clientSha256": "920ad94eab170b8cb0070c765c1d13b2855867b9071ab53563d48485df365957",
+  "level": {
+    "packageId": "bfb10baf71d7644df7b993ed0d4eb73f",
+    "manifestPackageSha256": "bfb10baf71d7644df7b993ed0d4eb73ff64d45a737bdd1e8d8f0e6fe9d126117",
+    "manifestBytes": 2997,
+    "manifestRequest": "https://bangbangdark.com/p/bfb10baf71d7644df7b993ed0d4eb73f.bin"
+  },
+  "rank": {
+    "packageId": "c43e2a0488f3cb5f57663bf4ff54a703",
+    "manifestPackageSha256": "c43e2a0488f3cb5f57663bf4ff54a703c803b819808289f56ae99a156119feb8",
+    "manifestBytes": 3963,
+    "manifestRequest": "https://bangbangdark.com/p/c43e2a0488f3cb5f57663bf4ff54a703.bin"
+  },
+  "unavailableRank": {
+    "status": "missing-package",
+    "packageId": "8b252894aaff2fce3f4e03b7dfa34a4b",
+    "sha256": "8b252894aaff2fce3f4e03b7dfa34a4ba5d795b442402d388be2c98f29eec174",
+    "logical": "zh_cn/gui_summer/controls/ladder/section_icon_diamon.swf",
+    "sourceSha256": "2c9b4a49584e79937a515607500c046a63a6ecb1b48479211d26017d2a7ea2ae",
+    "manifestUrl": "/content/rank-fx/8b252894aaff2fce3f4e03b7dfa34a4ba5d795b442402d388be2c98f29eec174.png",
+    "httpStatus": 404
+  }
+} );
+export const M875_LEVEL_STRIPS = Object.freeze({
+  "1": {
+    "logical": "zh_cn/gui_summer/level/level_effect1.swf",
+    "url": "/html5/assets_m875/level-fx/78a807fb6b5f7369fe0cfaa6ac325d0428b4293ddab35b222f2fac21c9062df0.png?v=78a807fb6b5f7369",
+    "left": 4,
+    "top": -1,
+    "width": 73,
+    "height": 41,
+    "frames": 14,
+    "fps": 24.0,
+    "sha256": "78a807fb6b5f7369fe0cfaa6ac325d0428b4293ddab35b222f2fac21c9062df0",
+    "sourceSha256": "4f05d2900bfafab30bc88f5d76fa2aa87b5934dc4e1673f1465d0f6e5761c488",
+    "packageId": "78a807fb6b5f7369fe0cfaa6ac325d04",
+    "manifestKey": "1"
+  },
+  "2": {
+    "logical": "zh_cn/gui_summer/level/level_effect2.swf",
+    "url": "/html5/assets_m875/level-fx/158a479cf959fa7651c809a421cee637a2065a47315fc834c966416dfb1fe1f2.png?v=158a479cf959fa76",
+    "left": 6,
+    "top": 2,
+    "width": 69,
+    "height": 36,
+    "frames": 14,
+    "fps": 24.0,
+    "sha256": "158a479cf959fa7651c809a421cee637a2065a47315fc834c966416dfb1fe1f2",
+    "sourceSha256": "f4051d504512af2998569f57a91b025b2b31b240a11248fd98f2c4cc08f6f953",
+    "packageId": "158a479cf959fa7651c809a421cee637",
+    "manifestKey": "2"
+  },
+  "3": {
+    "logical": "zh_cn/gui_summer/level/level_effect3.swf",
+    "url": "/html5/assets_m875/level-fx/1bd71a77338ca4b5a5d9db130ddfbc855ab323532a74e326a1a6502426f3d246.png?v=1bd71a77338ca4b5",
+    "left": 4,
+    "top": 2,
+    "width": 73,
+    "height": 36,
+    "frames": 14,
+    "fps": 24.0,
+    "sha256": "1bd71a77338ca4b5a5d9db130ddfbc855ab323532a74e326a1a6502426f3d246",
+    "sourceSha256": "448ba4bcd6ce022730e62f0427770f9d2485427eea05b51c58088db403621e35",
+    "packageId": "1bd71a77338ca4b5a5d9db130ddfbc85",
+    "manifestKey": "3"
+  },
+  "4": {
+    "logical": "zh_cn/gui_summer/level/level_effect4.swf",
+    "url": "/html5/assets_m875/level-fx/977356fca9b6cd9557f827ee58f24126f8db60f9e0d2273c7107798e1437f0ad.png?v=977356fca9b6cd95",
+    "left": 4,
+    "top": 2,
+    "width": 73,
+    "height": 36,
+    "frames": 14,
+    "fps": 24.0,
+    "sha256": "977356fca9b6cd9557f827ee58f24126f8db60f9e0d2273c7107798e1437f0ad",
+    "sourceSha256": "2defe9d7817610454adbe8f19a08d4709edf661c3c53cdf04656794197c4b2f4",
+    "packageId": "977356fca9b6cd9557f827ee58f24126",
+    "manifestKey": "4"
+  },
+  "5": {
+    "logical": "zh_cn/gui_summer/level/level_effect5.swf",
+    "url": "/html5/assets_m875/level-fx/1e0a2bdbefc07300b17185af235b1e26a238ffc217728f42dabb19984745a37c.png?v=1e0a2bdbefc07300",
+    "left": 1,
+    "top": 2,
+    "width": 78,
+    "height": 37,
+    "frames": 14,
+    "fps": 24.0,
+    "sha256": "1e0a2bdbefc07300b17185af235b1e26a238ffc217728f42dabb19984745a37c",
+    "sourceSha256": "4399deb966b64109adce9d62eb1f7d4d67c77d98bca85a30b277f3544e79cba0",
+    "packageId": "1e0a2bdbefc07300b17185af235b1e26",
+    "manifestKey": "5"
+  },
+  "6": {
+    "logical": "zh_cn/gui_summer/level/level_effect6.swf",
+    "url": "/html5/assets_m875/level-fx/ac2d72823bc7f95f4e16b0fabef8767978ff54c156f42c8d6495da2e4b1a5717.png?v=ac2d72823bc7f95f",
+    "left": -1,
+    "top": 0,
+    "width": 81,
+    "height": 41,
+    "frames": 14,
+    "fps": 24.0,
+    "sha256": "ac2d72823bc7f95f4e16b0fabef8767978ff54c156f42c8d6495da2e4b1a5717",
+    "sourceSha256": "fed80a41e7df90d1dc71913389be7ae6586b082fa00ebd65d7610241e99eff32",
+    "packageId": "ac2d72823bc7f95f4e16b0fabef87679",
+    "manifestKey": "6"
+  }
+} );
+export const M875_RANK_STRIPS = Object.freeze({
+  "0": {
+    "logical": "zh_cn/gui_summer/controls/ladder/battle_point_progress.swf",
+    "url": "/html5/assets_m875/rank-fx/f505ef4a6021b16c4ee8b18f1c0ba50aca89ffbf30f810d1f1e2609a7c59e987.png?v=f505ef4a6021b16c",
+    "left": 0,
+    "top": 0,
+    "width": 566,
+    "height": 27,
+    "frames": 100,
+    "fps": 24.0,
+    "sha256": "f505ef4a6021b16c4ee8b18f1c0ba50aca89ffbf30f810d1f1e2609a7c59e987",
+    "sourceSha256": "96e12f421a35b46d8aa2050cd231ff361a68b32f980e1e6d97e5392a65694171",
+    "packageId": "f505ef4a6021b16c4ee8b18f1c0ba50a",
+    "manifestKey": "0"
+  },
+  "1": {
+    "logical": "zh_cn/gui_summer/controls/ladder/section_icon_bronze.swf",
+    "url": "/html5/assets_m875/rank-fx/6e3cf5d0eb92e8bd694693e31c156d1b9a5ca9a923579ebec7e69156c964731d.png?v=6e3cf5d0eb92e8bd",
+    "left": 15,
+    "top": 10,
+    "width": 170,
+    "height": 181,
+    "frames": 60,
+    "fps": 24.0,
+    "sha256": "6e3cf5d0eb92e8bd694693e31c156d1b9a5ca9a923579ebec7e69156c964731d",
+    "sourceSha256": "edae62aaefd0c2021513c2f1ba723476b14fddc4b8da0868438260436db06e0d",
+    "packageId": "6e3cf5d0eb92e8bd694693e31c156d1b",
+    "manifestKey": "1"
+  },
+  "2": {
+    "logical": "zh_cn/gui_summer/controls/ladder/section_icon_silver.swf",
+    "url": "/html5/assets_m875/rank-fx/04815055a394ebf6d29b3844104833292d9c27eaa0e6c44d0954e48bb7c9147d.png?v=04815055a394ebf6",
+    "left": 11,
+    "top": 13,
+    "width": 178,
+    "height": 176,
+    "frames": 60,
+    "fps": 24.0,
+    "sha256": "04815055a394ebf6d29b3844104833292d9c27eaa0e6c44d0954e48bb7c9147d",
+    "sourceSha256": "386387c8eaa1a3eb267a07c45823fa8a0fbbded58617d05c72ecb69ece53ba64",
+    "packageId": "04815055a394ebf6d29b384410483329",
+    "manifestKey": "2"
+  },
+  "3": {
+    "logical": "zh_cn/gui_summer/controls/ladder/section_icon_golden.swf",
+    "url": "/html5/assets_m875/rank-fx/3dacb29002ebc270b61fc5e2ad1ffd6c3d58f16ecaf00d8e24f65fe1c21931c4.png?v=3dacb29002ebc270",
+    "left": 2,
+    "top": 9,
+    "width": 195,
+    "height": 182,
+    "frames": 60,
+    "fps": 24.0,
+    "sha256": "3dacb29002ebc270b61fc5e2ad1ffd6c3d58f16ecaf00d8e24f65fe1c21931c4",
+    "sourceSha256": "8f06c0d4959f0051fb0e5fb71e6d49d3ff3a591d33867e9103881e1bab369a77",
+    "packageId": "3dacb29002ebc270b61fc5e2ad1ffd6c",
+    "manifestKey": "3"
+  },
+  "4": {
+    "logical": "zh_cn/gui_summer/controls/ladder/section_icon_platnum.swf",
+    "url": "/html5/assets_m875/rank-fx/676353e19e3005eab209331b21844922ffea637dde963ca89184d500c7e9998e.png?v=676353e19e3005ea",
+    "left": 0,
+    "top": 9,
+    "width": 206,
+    "height": 185,
+    "frames": 60,
+    "fps": 24.0,
+    "sha256": "676353e19e3005eab209331b21844922ffea637dde963ca89184d500c7e9998e",
+    "sourceSha256": "82264fa39d8724a2d5019784f8731cff0447cbc043254d6566442704e2f7de64",
+    "packageId": "676353e19e3005eab209331b21844922",
+    "manifestKey": "4"
+  },
+  "6": {
+    "logical": "zh_cn/gui_summer/controls/ladder/section_icon_epic.swf",
+    "url": "/html5/assets_m875/rank-fx/2383feaca850072bbbd4f8f7d2b9e482881e4d74bbd18b5969958012cdba4b80.png?v=2383feaca850072b",
+    "left": -19,
+    "top": 6,
+    "width": 236,
+    "height": 182,
+    "frames": 40,
+    "fps": 24.0,
+    "sha256": "2383feaca850072bbbd4f8f7d2b9e482881e4d74bbd18b5969958012cdba4b80",
+    "sourceSha256": "c1eb0ab8920830a2bb44268869179653c7c8d4707b8778a7d2a32e831df7b742",
+    "packageId": "2383feaca850072bbbd4f8f7d2b9e482",
+    "manifestKey": "6"
+  },
+  "7": {
+    "logical": "zh_cn/gui_summer/controls/ladder/section_icon_challenger_r382.swf",
+    "url": "/html5/assets_m875/rank-fx/a9d665c3088de276fd2947dfb576bcdb91055c753239a78abddfd195eaf2ad29.png?v=a9d665c3088de276",
+    "left": -25,
+    "top": 11,
+    "width": 271,
+    "height": 187,
+    "frames": 180,
+    "fps": 24.0,
+    "sha256": "a9d665c3088de276fd2947dfb576bcdb91055c753239a78abddfd195eaf2ad29",
+    "sourceSha256": "987482b739467c1f736daccb03d4bd6260c984c062fc5a7d9eb0cee5650bfe9d",
+    "packageId": "a9d665c3088de276fd2947dfb576bcdb",
+    "manifestKey": "7"
+  }
+} );
