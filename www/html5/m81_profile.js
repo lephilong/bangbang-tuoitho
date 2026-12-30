@@ -1,7 +1,8 @@
 import {renderNativePublicProfile} from './m84_profile.js';
 import {renderAccountPaging,ACCOUNT_PAGER_GEOMETRY} from './m81_account_paging.js';
 import {createNativePanel} from './m81_native_panel.js';
-import {panelArt,characterAsset,nativeButton} from './m84_character.js';
+import {panelArt,characterAsset,nativeButton,nativeServerSeconds} from './m84_character.js';
+import {characterProgress} from './m83_chrome.js';
 import {nativeMilitaryView} from './m8_account_state.js';
 import {militaryRankIcon} from './m81_military.js';
 /* Public profile/rank presentation. Source: character_info.py and
@@ -17,6 +18,22 @@ function appearance(data){return {name:data.char_name,level:data.char_level,avat
 function metric(label,value){const node=element('div',null,'m81-profile-metric');node.append(element('span',label),element('strong',numberText(value)));return node;}
 export function renderPublicProfile(ui,body){return renderNativePublicProfile(ui,body,publicProfileTanks);}
 const RANK_ART='zh_CN/gui_summer/controls/rank/';
+function rankVip(ui,row,{large=false}={}) {
+ const data=characterProgress({vipTime:row.char_vip_time,vipPoints:row.char_vippoint,superVipTime:row.char_super_vip_time},
+   ui.assets.chrome||{levels:{},vip:{}},nativeServerSeconds(ui));
+ if(!data.vip)return null;
+ const path=`zh_CN/gui_summer/controls/vip/${data.superVip?large?'super/SVIP':'super/SV':large?'VIP':'V'}${data.vip}.png`,asset=ui.assets.get(path);
+ if(!asset)return null;
+ const badge=assetImage(asset,`VIP ${data.vip}`,'dark-rank-vip');badge.title=`VIP ${data.vip}`;
+ badge.dataset.vipLevel=String(data.vip);badge.dataset.vipLarge=String(large);
+ Object.assign(badge.style,{flex:'none',width:(asset.width||23)+'px',height:(asset.height||15)+'px',objectFit:'contain',verticalAlign:'middle'});
+ return badge;
+}
+function rankVipName(name,badge) {
+ const level=Number(badge?.dataset.vipLevel);if(!level)return;
+ const tier=level%100,color=tier>=13?'#ff3333':tier>=6?'#ffc000':tier>=3?'#ff48ec':tier>0?'#48ff5e':'#ffffff';
+ Object.assign(name.style,{color,fontFamily:'Tahoma, Arial, sans-serif',textShadow:[[-1,0],[1,0],[0,1],[0,-1]].map(([x,y])=>`${x}px ${y}px #000`).join(',')});
+}
 function rankLevel(ui,level,className='') {
  const host=element('span',null,`m8134-rank-level ${className}`),asset=ui.assets.get(`chrome.charLevel${Number(level)||1}`);
  host.setAttribute('aria-label',`Cấp ${Number(level)||1}`);
@@ -47,7 +64,8 @@ export function renderLeaderboard(ui,body){
   if(Number(row.char_rank)>=1&&Number(row.char_rank)<=5){order.textContent='';order.setAttribute('aria-label',`Hạng ${row.char_rank}`);
    order.append(panelArt(ui,`zh_CN/gui_summer/level/rank${String(row.char_rank).padStart(3,'0')}.png`,5,6,40,20));}
   const person=element('span',null,'m8134-rank-person'),name=element('span',row.char_name,'m8134-rank-name');
-  name.title=row.char_name;person.append(rankLevel(ui,row.char_level),name);
+  name.title=row.char_name;person.append(rankLevel(ui,row.char_level));
+  const vip=rankVip(ui,row);person.append(name);rankVipName(name,vip);if(vip)person.append(vip);
   if(row.is_bot){const bot=element('small','Bot','m8134-rank-bot');person.append(bot);}
   const military=ranked?null:nativeMilitaryView(Number(row.char_point||0),ui.catalog).current;
   const medalName=ranked?row.rank_name:nativeText(military?.name||row.military_name),medal=element('span',null,'m8134-rank-medal');
@@ -79,6 +97,7 @@ export function renderLeaderboard(ui,body){
   const avatar=characterAsset(ui,selected.char_avatar);
   if(avatar)preview.append(panelArt(ui,avatar,175,59,180,240,{className:'m8134-rank-avatar',alt:selected.char_name}));
   preview.append(at(rankLevel(ui,selected.char_level,'m8134-rank-preview-level'),3,5,80,40));
+  const previewVip=rankVip(ui,selected,{large:true});if(previewVip)preview.append(at(previewVip,319,15));
   preview.title=`${selected.char_name} · ${ui.assets.tankName(tank.tankId)}`;
   preview.append(nativeButton(ui,{skin:RANK_ART+'button_viewplayerinfo_t.png',label:selected.is_bot?'Bot trong trận':'Xem hồ sơ',
     x:297,y:303,disabled:!!selected.is_bot,testId:'rank-profile-'+selected.char_oid,
