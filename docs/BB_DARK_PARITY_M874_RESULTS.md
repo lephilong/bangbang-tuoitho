@@ -1,7 +1,7 @@
 # M874 — Dữ liệu VIP theo chủ sở hữu và BXH Guild/Team gốc Dark
 
-Build chuẩn bị: `bb-dark-guild-vip-m874-20261230`. Nền phát hành trước: `5f2569a`
-/ M873. Trạng thái triển khai sẽ ghi sau kiểm tra website thật.
+Build: `bb-dark-guild-vip-m874-20261230`. Runtime commit `dc0edf4` đã lên GitHub
+và website. Nền phát hành trước: `5f2569a` / M873.
 
 ## Các lỗi đã tái hiện và sửa
 
@@ -65,3 +65,35 @@ trạng thái. VIP/loading template được kiểm tra lại sau tải và khô
 treo ổn định. Chưa xác minh giao dịch mua VIP tiền thật, quy tắc cấp/gia hạn VIP,
 toàn bộ luật sự kiện, API rank Tank/Pet/Lãng Mạn hoặc mọi luồng Guild/PvE/PvP.
 Các giới hạn M872/M873 vẫn được giữ. Đây không phải xác nhận toàn game xong 100%.
+
+M874 đồng bộ ba trường điểm/thời hạn VIP chính; chưa xác minh quy trình tích
+điểm trong ngày và các thông báo S1049 do server phát trong tương lai. Kiểm tra
+metadata capture trên production hiện có một S1016 và không có S1049 để replay.
+
+## Phát hành
+
+Đã push runtime `dc0edf4` lên `origin/master` và triển khai chín file (năm server,
+bốn frontend). Hai tệp test chỉ được đưa vào staging, không deploy production.
+Đã kiểm tra không còn kết nối native của người chơi hoặc checkpoint trận mới,
+backup SQLite/code tại
+`/srv/bb-html5/backups/before-team-m874-release-20261230042216Z`, rồi khởi động lại
+game một lần để nạp mã Python. PID mới 26819; `bangbang-game` và `cloudflared`
+RUNNING, health 200.
+
+Origin khớp 9/9 SHA-256; domain công khai khớp 4/4 file frontend và cả bốn gzip
+giải nén đúng bytes. Chỉ chuẩn hóa dòng Cloudflare Insights đã xác định trong
+HTML; không bỏ qua khác biệt khác. Đoạn log sau restart không có ERROR/Traceback.
+Browser public sau phát hành đạt đúng build M874, không override UI/ảnh/catalog:
+
+- Guild/Team × ba kích thước: trạng thái VIP thường/hết hạn/SVIP, thứ tự huy
+  hiệu, ảnh cấp 43px, ảnh hạng 1–5 và nút Xem đúng tài nguyên nguồn. Các hàng
+  này là fixture tạm ở cache page; không cấp VIP hoặc sửa tài khoản production.
+- Hồ sơ nhân vật QA mới đọc qua `observechar.php` có ba trường VIP 0/0/0, khớp
+  ba trường tương ứng của S1016 thực sự nhận khi đăng nhập. Không lấy dữ liệu
+  của nhân vật mẫu làm quyền cho tài khoản này.
+- Không có pageerror hoặc yêu cầu ghi bị chặn. Không mua/apply/trang bị/quay/
+  nhận thưởng/join hoặc bắt đầu trận trong lượt này. Browser được đóng sau kiểm tra.
+
+Bằng chứng public: `E:/ToolLo/KiemTien/reports/bangbang-team/m874/guild-vip-public/`.
+Ảnh trước/sau và ảnh thật theo chế độ tài khoản có trong báo cáo local
+`reports/m874-deploy-review/REVIEW.html` của workspace điều phối, sáu PNG nguyên vẹn.

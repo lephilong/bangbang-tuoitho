@@ -143,3 +143,24 @@ UnityFS/PAK và repository Offline không tìm thấy đúng PNG; lần đăng n
 bình thường trả sai tài khoản hoặc mật khẩu, dừng tại login. Các phần chưa xác
 minh, gồm UI mở hộp/kiểm tra biên nhận và luật/sự kiện, tiếp tục ghi rõ; không
 coi toàn game đã xong 100%.
+
+M874 (30/12/2026), runtime `dc0edf4`, build `bb-dark-guild-vip-m874-20261230`:
+Guild/Team, hồ sơ, gói S1016 đăng nhập/cập nhật và điều kiện quay VIP dùng cùng
+ba trường VIP của đúng chủ sở hữu. Frame mẫu chỉ fallback cho nhân vật legacy;
+giữ giá trị 0/hết hạn đã lưu, không cấp hoặc ghi lại quyền/ví/vật phẩm. Sáu test
+tập trung đỏ→xanh; full Python 256 (skip 1), JS 336, builder thật đạt, staging 46.
+Ghép lại huy hiệu nhỏ V/SV, cấp trưởng Guild theo CSS 43px, ảnh hạng 1–5 và nút
+Xem đúng source đang chạy. Không lấy descriptor AS3 không được mount làm chuẩn.
+
+Đã push GitHub và deploy chín file sau guard không còn người chơi/checkpoint mới,
+backup `/srv/bb-html5/backups/before-team-m874-release-20261230042216Z`, một lần
+restart backend (PID 26819). Origin 9/9 hash, public 4/4 hash, bốn gzip đúng,
+health 200, hai dịch vụ RUNNING, log mới không ERROR/Traceback. Public không
+override UI/ảnh/catalog đạt ba kích thước; các trạng thái rank dùng fixture cache
+tạm, không cấp quyền thật. Nhân vật QA mới có VIP 0/0/0 ở S1016 và own observechar
+khớp nhau. Không có thao tác mua/apply/quay/claim/join/trận thật.
+
+Ba icon nhỏ còn thiếu: xác minh XML Noel là `d90e5523...`, tên `d90e5525...` trong
+báo cáo cũ là lỗi ghi chép. Không nguồn nào được kiểm tra trả đúng PNG dùng được;
+ảnh 1×1 lỗi không được tính đã khôi phục. Đã ghi từng nguồn và các luật/UI chưa
+xác minh tại `docs/BB_DARK_PARITY_M874_RESULTS.md`; không tuyên bố toàn game xong.

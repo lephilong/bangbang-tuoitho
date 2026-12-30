@@ -5,10 +5,10 @@
 Original client: `E:/ToolLo/KiemTien/bbdark-shots/client.js`, SHA-256
 `920ad94eab170b8cb0070c765c1d13b2855867b9071ab53563d48485df365957`.
 
-- The active `gw` group-rank renderer at byte offset 1,032,637 binds each
+- The active `gw` group-rank renderer at decoded UTF-8 character offset 1,032,637 binds each
   leader's `*_leader_vip`, `*_leader_super_vip`, and `*_leader_vippoint` into
   `Tr`. The Guild case also binds `guild_leader_level` to
-  `chrome.charLevel${level}`. The active helper around byte 602,367 evaluates
+  `chrome.charLevel${level}`. The active helper around character 602,367 evaluates
   timestamps against the native server clock, derives the level from VIP points,
   and picks the original small badge (`vip/Vn.png` or `vip/super/SVn.png`).
   Expired normal VIP therefore produces no badge. The active Guild DOM order is
