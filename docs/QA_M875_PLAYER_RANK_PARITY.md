@@ -12,11 +12,19 @@ The isolated local UI run passed at 1280×800, 1024×768, and 800×600. Each vie
 
 The preview's large super VIP6 badge remains unavailable because `m84_panels_catalog.json` marks `zh_CN/gui_summer/controls/vip/super/SVIP6.png` as “original mapped file missing.” The renderer correctly emits no broken image. This audit does not claim large super VIP preview parity until the exact original asset is recovered.
 
+## Ranked medal strips
+
+The ranked fixture separately rendered types 0 through 7 at all three viewports. Types 0, 1, 2, 3, 4, 6, and 7 resolved the seven verified source strips. The test checked source URL, full PNG sheet dimensions, source frame count and fps via the exact catalog timing, host widths (28px except 34px for type 7), source aspect ratio host height, full-sheet image height, WAAPI stepped timing and advancing current time, then confirmed rerender cleanup. Type 5 has no source strip; its existing static medal art and accessible rank text rendered as fallback.
+
+Type 0 uses its exact source dimensions and the UI's source-backed aspect-ratio formula, which yields a 28×1 native host from the 566×27 frame. The fixture records that geometry as rendered; it does not replace the source ratio with an invented size.
+
+Before fixture injection, the actual read-only M874 API leaderboard response exposed `char_vip_time`, `char_vippoint`, and `char_super_vip_time` on each of the first three returned rows; all were present with value 0. The runner records the same three fields for the public M875 run after deployment.
+
 The runner registered a disposable QA account, used actual read-only profile and leaderboard requests, and blocked purchase/apply/claim/inventory/guild/garage/event action routes. The browser reported no page errors or attempted blocked writes. Local mode served the current worktree UI and the exact original M875 strip PNGs. It was not a public deployed-build check; no `M875_EXPECT_BUILD` was asserted.
 
 ## Evidence
 
-JSON and viewport screenshots are in `E:/ToolLo/KiemTien/reports/bangbang-team/m875/player-rank-local9/`. The public M874 baseline is in `E:/ToolLo/KiemTien/reports/bangbang-team/m875/player-rank-baseline/` and records the pre-M875 missing VIP behavior; it is a red baseline, not a final public verification.
+JSON and viewport screenshots are in `E:/ToolLo/KiemTien/reports/bangbang-team/m875/player-rank-ranked-local6/`. The public M874 baseline is in `E:/ToolLo/KiemTien/reports/bangbang-team/m875/player-rank-baseline/` and records the pre-M875 missing VIP behavior; it is a red baseline, not a final public verification.
 
 Run the local check after building the stylesheet bundle from current source:
 
