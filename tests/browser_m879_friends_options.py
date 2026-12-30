@@ -21,6 +21,7 @@ LOCAL_ROOT = Path(os.getenv('M879_LOCAL_ROOT', str(Path(__file__).resolve().pare
 M8_UI_ROOT = Path(os.getenv('M879_M8_UI_ROOT', '')) if os.getenv('M879_M8_UI_ROOT') else None
 LOCAL_UI = os.getenv('M879_LOCAL_UI') == '1'
 EXPECT_NATIVE = os.getenv('M879_EXPECT_NATIVE', '1') == '1'
+EXPECTED_BUILD = os.getenv('M879_EXPECT_BUILD')
 SIZES = ((1280, 800), (1024, 768), (800, 600))
 if os.getenv('M879_QA_SINGLE') == '1':
     SIZES = SIZES[:1]
@@ -61,6 +62,8 @@ async def main():
 
         async def local_html(route):
             rel = urlsplit(route.request.url).path.lstrip('/')
+            if rel.endswith('/'):
+                rel += 'index.html'
             local = (M8_UI_ROOT / 'www' / Path(rel)
                      if rel == 'html5/m8_ui.js' and M8_UI_ROOT else LOCAL_ROOT / 'www' / Path(rel))
             if rel.startswith('html5/') and local.is_file():
@@ -136,9 +139,11 @@ async def main():
             timeout=45_000)
         report['build'] = await page.evaluate(
             "()=>document.querySelector('meta[name=bb-runtime-build]')?.content||null")
+        if EXPECTED_BUILD:
+            assert report['build'] == EXPECTED_BUILD, (EXPECTED_BUILD, report['build'])
         status['profileId'] = await page.evaluate('()=>__bbqa.outsideUI.controller.accountId')
         await context.route('**/api/netzone-social/status', status_fixture)
-        await page.evaluate(r'''s=>{
+        install_fixture = r'''s=>{
           const c=__bbqa.outsideUI.controller;
           window.__m879Actions=[];window.__m879Whispers=[];window.__m879Invites=[];window.__m879GuildActions=[];
           c.data=structuredClone(s);c.group='friends';c.openGroups=new Set(['mentors','friends','blocked']);
@@ -149,7 +154,7 @@ async def main():
           c.client.state.account.teams=[{teamId:7788}];
           c.client.guildAction=async(a,p)=>{window.__m879GuildActions.push([a,structuredClone(p)]);return {success:true}};
           window.__m879PublicCalls=[];c.client.publicQuery=async(_path,params)=>{const id=Number(params?.charoid);window.__m879PublicCalls.push(id);if(id===9810102)return {account_oid:id+1,guild_id:0,guild_name:'',team_name:''};if(id===9810104)return {account_oid:id,guild_id:45,guild_name:'Guild Đã Có',team_name:''};if(id===9810105){await new Promise(resolve=>setTimeout(resolve,180));return {account_oid:id,guild_id:0,guild_name:'',team_name:''};}return {account_oid:id,guild_id:0,guild_name:'',team_name:''};};
-        }''', status)
+        }'''
 
         inspect = r'''()=>{
           const c=__bbqa.outsideUI.controller;
@@ -175,7 +180,12 @@ async def main():
         for width, height in SIZES:
             await page.set_viewport_size({'width': width, 'height': height})
             await page.wait_for_timeout(120)
-            await page.evaluate("()=>{const c=__bbqa.outsideUI.controller;c.searchInput.value='';c.lastSearch='';c.group='friends';c.openGroups=new Set(['mentors','friends','blocked']);c.renderList();c.native.layout();window.__m879Actions=[];window.__m879Whispers=[];window.__m879Invites=[];window.__m879GuildActions=[]}")
+            # The preceding viewport deliberately changes account identity.
+            # The real lifecycle may dispose that controller; create a fresh
+            # one instead of reviving a screen that correctly rejected it.
+            await page.evaluate("async()=>await __bbqa.outsideUI.navigate('friends',true)")
+            await page.wait_for_function("()=>__bbqa.outsideUI.controller?.mode==='friends'&&!!__bbqa.outsideUI.controller.data&&!__bbqa.outsideUI.controller.loading")
+            await page.evaluate(install_fixture, status)
             row = page.locator('[data-native-id="treeRelation"] .friend-entry').filter(
                 has_text='M879 QA Friend').first
             await row.click()

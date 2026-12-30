@@ -28,7 +28,9 @@ async def main():
   async def instrument(route):
    response=await route.fetch();await route.fulfill(response=response,body=(await response.text())+'\nwindow.__bbqa={client,outsideUI};')
   async def local_html(route):
-   path=urlsplit(route.request.url).path.lstrip('/');local=REPO/'www'/Path(path or 'index.html')
+   path=urlsplit(route.request.url).path.lstrip('/')
+   if path.endswith('/'):path+='index.html'
+   local=REPO/'www'/Path(path or 'index.html')
    if path.startswith('html5/') and local.is_file():
     body=local.read_bytes()
     if path.endswith('/app.js'):body+=b'\nwindow.__bbqa={client,outsideUI};'
