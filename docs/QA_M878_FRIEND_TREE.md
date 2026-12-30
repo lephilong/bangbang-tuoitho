@@ -1,8 +1,8 @@
 # M878 FriendsFrame parity QA
 
-The selected source is the active Dark `FriendsFrame` relation-tree handler in the captured client (`client.js` SHA `920ad94e…65957`, decoded character 1,232,676 / UTF-8 byte 1,232,736). The original tree has three independently collapsible groups in this order: Sư Đồ, Bạn bè, Sổ đen. Only Bạn bè is expanded initially. The original CSS (`aa6ea5c9…12140abd`, lines 534–552) sets a 34 px row, bold 15 px Tahoma, `#0b3541`, a gold triangle and blue person glyph. The tree scroll viewport preserves its position when the query string does not change.
+The selected source is the active Dark `FriendsFrame` relation-tree handler in the captured client (`client.js` SHA `920ad94e…65957`, decoded class start 1,232,635 / UTF-8 byte 1,232,695). The original tree has three independently collapsible groups in this order: Sư Đồ, Bạn bè, Sổ đen. Only Bạn bè is expanded initially. The original CSS (`aa6ea5c9…12140abd`, lines 534–552) sets a 34 px row, bold 15 px Tahoma, `#0b3541`, a gold triangle and blue person glyph. The tree scroll viewport preserves its position when the query string does not change. Track wheel uses the source 34 px step; viewport wheel is native browser scrolling.
 
-The same source update sets the player name without an appended level and displays the native tank-level badge. It leaves the 64×64 avatar at native `(30,55)`; the name is at `(175,80)` with width 120, and the level canvas is at `(103,80)`.
+The same source update sets the character name without an appended level and displays the character-level badge. It leaves the 64×64 avatar at native `(30,55)`; the name is at `(175,80)` with width 120, and the level canvas is at `(103,80)`. Original level strips for levels 11 and 36 have 14 frames at 24 fps and are advanced through WAAPI; level 10 has no strip. Reduced motion pauses and resumes the strip, and replacing the level or leaving FriendsFrame disposes its animation.
 
 ## Red baseline
 
@@ -10,4 +10,8 @@ The same source update sets the player name without an appended level and displa
 
 On live build `bb-dark-profile-m877-20261230`, the three-size red baseline is in `E:/ToolLo/KiemTien/reports/bangbang-team/m878/friends-red`. It showed only two groups with counts and typed chevrons, a mutually exclusive open state, no `.dark-friend-tree` wrapper, 29 px Arial rows in `#d5e7ef`, a player label with appended `LV36`, and a hidden native level canvas. The report recorded 27 source mismatches with zero page errors or writes.
 
-The local patched run should use the same page-only rows and read-only fixture refresh at 1280×800, 1024×768, and 800×600. Public post-release verification must unset `M878_LOCAL_UI`, set `M878_EXPECT_BUILD` to the released ID, and repeat without overriding UI modules, catalog, or assets.
+## Local green run
+
+The patched run used the same page-only rows and read-only fixture refresh at 1280×800, 1024×768, and 800×600. Evidence is in `E:/ToolLo/KiemTien/reports/bangbang-team/m878/friends-local-final`. All three sizes passed with zero mismatches, page errors, or blocked writes. It verified source group order and independent state, empty and restored scroll-thumb visibility, exact scrollbar PNG response hashes, 34 px source track-wheel movement, trusted native viewport-wheel movement, thumb drag, and 90 px scroll preservation across refresh. It also verified the name/avatar/level bindings, level 10/11/36 state, 14-frame/24-fps animation progression, cleanup, and reduced-motion pause/resume.
+
+The local run used the QA worktree's UI code and test-built boot stylesheet. It did not override catalog data or original assets. The public post-release run must unset `M878_LOCAL_UI`, set `M878_EXPECT_BUILD` to the released ID, and repeat without overriding UI modules, catalog, or assets.
