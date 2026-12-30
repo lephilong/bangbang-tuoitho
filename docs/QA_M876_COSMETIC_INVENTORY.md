@@ -18,4 +18,10 @@ $env:M876_AUDIT_OUTPUT = 'E:\ToolLo\KiemTien\reports\bangbang-team\m876\inventor
 python tests/browser_m876_cosmetic_inventory.py
 ```
 
-The M876 public-only run remains pending deployment. This QA test does not click a portrait or send any equip request.
+The public-only run passed on `bb-dark-inventory-diamond-m876-20261230`, with
+`local_ui:false`, at all three viewport sizes and both bag categories. Reports
+and 18 unchanged screenshots are in
+`E:/ToolLo/KiemTien/reports/bangbang-team/m876/inventory-public/`.
+There were zero extra buttons, page errors or attempted blocked writes. The
+mouse/Enter checks reached only the page-local UI callback mock; the client
+`useCosmetic` count remained0. No actual equip, grant or purchase was submitted.

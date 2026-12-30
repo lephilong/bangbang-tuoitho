@@ -190,3 +190,25 @@ Ba icon nhỏ 2900009/2900012/2900013 vẫn thiếu PNG đúng nguồn; mới x�
 Rank5 thiếu package nên giữ ảnh tĩnh; SVIP6 lớn không có entry nên bỏ qua theo
 helper nguồn. Chi tiết và các luật/UI chưa đối chiếu ở
 `docs/BB_DARK_PARITY_M875_RESULTS.md`; không coi toàn bộ game hoàn thiện100%.
+
+M876 (30/12/2026), runtimea3fbf70, buildbb-dark-inventory-diamond-m876-20261230:
+kho thời trang/phông nền bỏ nút xanh thừa theo active v5, giữ action ảnh gốc,
+tooltip tên đầy đủ và bonus11px/#ffb795. Kim Cương đang chọn phát timelineFlash
+gốc40frame24fps, chỉ một player. Nguồn/movietagstream khớpM84/manifestDark,
+không script/âm thanh; đưa tệpSWFc5a9… vào GitHub từ thư viện deployed nguyên
+bytes. Đây là phương án Flash nguồn, PNGstripDark vẫn thiếu; baicon nhỏ và
+SVIP6lớn cũng chưa khôi phục. Không bịa hộp mở/đối soát chưa có handler nguồn.
+
+JS343, staging50 đạt. Browser kho3sizes×2bags đỏ12nút thừa→xanh, click/Enter vào
+callbackUIgiả lập đúngslot,0clienttrangbịthật. NativeKimCươnglocal/public3sizes
+đạt source/SHA/bytes/oneplayer/motion/reduced-motion/cleanup. Publiccrop đổi209
+pixelRGBA,0pageerror/blockedwrite, không overrideUI/catalog/ảnh trên bản public.
+Fixture chỉ trong bộ nhớ, không cấpđồ/VIP/điểm hoặc mua/claim/trận thật.
+
+ĐãpushGitHub/master và cập nhật3frontendfile sauguard0người chơi/checkpoint mới,
+khôngrestartgamePID32198/cloudflared4392. TệpSWFđãcó chỉ đọc/hashcheck, khôngghi
+qua thư mục tài nguyên dùng chung staging. Backup
+`/srv/bb-html5/backups/before-team-m876-release-20261230080123Z`.
+Domain4/origin4hash,3gzip,health200,logmới0ERROR. Sáu PNGreview giữbytes gốc;
+chi tiếtgiới hạn và nguồn ởdocs/BB_DARK_PARITY_M876_RESULTS.md. Không tuyên bố
+đã hoàn thiện mọiUI/luật/tínhnăng game.

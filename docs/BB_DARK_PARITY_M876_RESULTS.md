@@ -1,7 +1,7 @@
 # M876 — kho diện mạo và timeline Kim Cương gốc
 
-Build chuẩn bị: `bb-dark-inventory-diamond-m876-20261230`, nền Git/live M875 `276ea4d`.
-Kết quả phát hành public được bổ sung sau kiểm tra.
+Build đã triển khai: `bb-dark-inventory-diamond-m876-20261230`, nền Git/live
+M875 `276ea4d`, runtime chốt tại `a3fbf70`.
 
 ## Kho thời trang và phông nền
 
@@ -77,4 +77,26 @@ mới. Không thử lại đăng nhập đã bị từ chối hoặc tải bundl
   game/kinh tế bị chặn. Chi tiết tại [QA](QA_M876_DIAMOND.md) và
   [QA kho](QA_M876_COSMETIC_INVENTORY.md).
 
-Kết quả phát hành và browser public được bổ sung sau triển khai.
+Đã push GitHub/master và cập nhật ba tệp frontend trên website lúc 08:01 UTC
+ngày 30/12/2026 sau guard không còn kết nối game/checkpoint mới. SWF gốc đã có
+trong thư viện đang triển khai nay được đưa thêm vào GitHub; gói cập nhật chỉ
+đọc và xác minh hash của phụ thuộc này, không ghi qua thư mục tài nguyên dùng
+chung của staging. Hai test Python chỉ dùng ở staging, không đưa vào production.
+Không restart backend: PID32198 và cloudflared4392 giữ nguyên.
+
+Backup code/SQLite:
+`/srv/bb-html5/backups/before-team-m876-release-20261230080123Z`.
+Origin/domain khớp 4/4 hash (gồm SWF phụ thuộc đã có), ba gzip đúng nội dung,
+health200, hai dịch vụ RUNNING và log mới không có ERROR/Traceback.
+
+Browser public xác nhận đúng build với `local_ui:false` cho cả kho và Kim Cương
+ở ba kích thước 1280×800, 1024×768, 800×600. UI/catalog/ảnh/SWF đều từ website;
+fixture kho/rank chỉ nằm trong bộ nhớ trang. Chuột/Enter gọi callback UI giả lập,
+`client.useCosmetic` thật0. Kim Cương có đúng một player, ảnh crop đổi209 pixel
+RGBA, giảm chuyển động và dọn player đạt. Không page error hoặc lệnh game/kinh
+tế bị chặn. Tài khoản QA đăng ký mới, không thay tài khoản hay phiên trình duyệt
+của người dùng.
+
+Ảnh/JSON public nằm ở `E:/ToolLo/KiemTien/reports/bangbang-team/m876/` trong
+`inventory-public` và `diamond-public`. Bộ sáu PNG trước/sau giữ nguyên bytes
+ở workspace điều phối: `reports/m876-deploy-review/REVIEW.html`.

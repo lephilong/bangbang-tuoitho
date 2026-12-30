@@ -35,4 +35,16 @@ comparison with the unavailable Dark rank-5 PNG strip. The setting disabled,
 renderer failure or mismatched asset metadata must keep the existing fallback.
 The exact Dark strip remains an explicitly open resource gap.
 
-Public M876 verification is recorded after deployment.
+The same fixture on the previous public M875 build was red: it timed out
+waiting for the selected row's native playback, while the old renderer remained
+static. That log is `checks/diamond-before.log`; this is an intentional red
+baseline, not a deployed regression or a claim that all baseline sizes passed.
+
+The public-only M876 run passed the exact
+`bb-dark-inventory-diamond-m876-20261230` build at all three sizes with
+`local_ui:false`. Public code/catalog/images and original movie came from the
+live domain. The two public frame crops changed209 decoded RGBA pixels; the
+movie was HTTP200 with the pinned size/hash. Reduced-motion and cleanup passed,
+one Diamond player was active, and no page errors or attempted blocked writes
+occurred. JSON and raw screenshots are in `diamond-public/` under the report
+root above. No fixture rank or inventory was written to the game server.
