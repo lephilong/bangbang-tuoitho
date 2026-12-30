@@ -1,0 +1,21 @@
+# M876 cosmetic inventory QA
+
+## Source oracle
+
+The active client captured for Dark UI has SHA256 `920ad94eab170b8cb0070c765c1d13b2855867b9071ab53563d48485df365957`. `renderCosmeticInventory` at source offset 917147 keeps a focusable portrait image hit target at native `(14,45,180,240)` scaled `.8`; it does not add a separate green Use button. The card exposes the full cosmetic name. A character bonus label uses native y=237, 11px text, color `#ffb795`.
+
+## Red baseline and local result
+
+The baseline report at `E:/ToolLo/KiemTien/reports/bangbang-team/m876/inventory-red-baseline/` used only a page-local copy of `controller.snapshot`. At 1280×800, 1024×768, and 800×600 it covered bag types 4 and 7, each with permanent unequipped and equipped items, active timed item, expired item on page 2, and an empty state. The two permanent items per bag produced 12 extra green equip buttons across the viewport/bag cases. The supported avatar bonus rendered at 12px `rgb(255,188,134)` instead of the source style. No equip click or game action was sent.
+
+The local fixed run at `E:/ToolLo/KiemTien/reports/bangbang-team/m876/inventory-fixed-local/` passed all six bag/viewport cases: no extra button, source portrait hit target and accessibility state, full title, 11px `rgb(255,183,149)` avatar bonus at y=237, timed and expired fee buttons disabled, and empty text/Shop CTA. No page errors, blocked writes, or `useCosmetic` calls occurred. Local mode served worktree HTML5 code; inventory entries remained in memory only.
+
+The script defaults to expecting zero extra buttons, so the old renderer produces a red failure after writing the complete report. It can run against the live site with no UI override and an exact build assertion after M876 deployment:
+
+```powershell
+$env:M876_EXPECT_BUILD = '<deployed M876 build id>'
+$env:M876_AUDIT_OUTPUT = 'E:\ToolLo\KiemTien\reports\bangbang-team\m876\inventory-public'
+python tests/browser_m876_cosmetic_inventory.py
+```
+
+The M876 public-only run remains pending deployment. This QA test does not click a portrait or send any equip request.
