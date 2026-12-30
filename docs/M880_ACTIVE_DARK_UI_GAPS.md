@@ -90,7 +90,7 @@ không có lần tải lại nào trong kiểm tra này.
   `73e98c3b1411d4e1d9aaebf8eb0af2e1c14ee1a8c0c086b6e42784170728e3b4`, nên là
   revision khác và không được xem là ảnh gốc byte-identical.
 - Quét hash chính xác trên 28.167 file PNG trong `bangbanglight_cache`,
-  `bb_light_server`, `official_rez` và `reports\\bangbang-team` không tìm thấy
+  `bb_light_server`, `official_rez` và `reports\bangbang-team` không tìm thấy
   file khớp SHA nguồn nêu trên. Glyph này hiện chưa xác minh được cục bộ; giữ
   cách fallback/giao diện hiện tại, không thay bằng bản `73e98c3b...` nếu cần
   khớp nguyên ảnh Dark.
