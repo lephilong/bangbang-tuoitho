@@ -22,18 +22,20 @@ test('recovered strips retain original PNG bytes and exact source sheet dimensio
   }
 });
 
-test('asset integration adds verified chrome strips without mutating source aliases',()=>{
+test('asset integration adds verified chrome strips without mutating source aliases',async()=>{
+  const catalog=JSON.parse(await readFile(new URL('../www/html5/m83_presentation_catalog.json',import.meta.url),'utf8'));
   const resources=new Map();
   for(const [id,row] of Object.entries(M875_LEVEL_STRIPS)) {
-    const original={logical:row.logical,source:{sha256:row.sourceSha256},nativeMovie:{url:'existing.swf'}};
-    resources.set(`chrome.charLevelEffect${id}`,original);resources.set(row.logical,original);
+    const original=catalog.assets[`chrome.charLevelEffect${id}`];
+    assert.ok(original?.nativeMovie,'Missing original movie for level effect '+id);
+    resources.set(`chrome.charLevelEffect${id}`,original);resources.set(original.logical,original);
   }
   const assets={resources,get:key=>resources.get(key),flowPresentation:{sections:{}}};
   const result=mergeM875RankEffects(assets);
   assert.equal(result.levelIds.length,6);assert.equal(result.rankIds.length,7);
   for(const [id,row] of Object.entries(M875_LEVEL_STRIPS)) {
     assert.equal(assets.get(`chrome.charLevelEffect${id}`).levelStrip,row);
-    assert.equal(assets.get(row.logical).levelStrip,undefined);
+    assert.equal(assets.get(catalog.assets[`chrome.charLevelEffect${id}`].logical).levelStrip,undefined);
   }
   assert.deepEqual(assets.flowPresentation.sections,{});
   assert.deepEqual(assets.flowPresentation.rankStrips,M875_RANK_STRIPS);

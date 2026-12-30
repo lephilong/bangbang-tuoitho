@@ -1273,11 +1273,14 @@ body .m8-shell .m8-tank-library select,body .m8-shell .m8-tank-library select op
 .m8-account .m8134-rank-row.is-selected{outline:3px solid #ffff00;outline-offset:-3px;border-radius:5px;background:#0082bb}
 .m8134-rank-row>span{position:relative;min-width:0;height:32px;display:flex;align-items:center;justify-content:center}
 .m8134-rank-person{gap:2px;padding-right:3px;box-sizing:border-box}
+.m8134-rank-person .dark-bxh-lightning{transform-origin:0 0;transform:scale(.5)}
 .m8134-rank-level{position:relative;display:block;width:40px;height:20px;flex:none}
 .m8134-rank-person .m8134-rank-level>img,.m8134-rank-person .m8134-rank-level>.m84-native-art{transform:scale(.5);transform-origin:0 0}
 .m8134-rank-name{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:left;text-shadow:0 1px 1px #004577}
 .m8134-rank-bot{flex:none;font:10px Tahoma,Arial,sans-serif;color:#b9f1ff}
 .m8134-rank-medal{gap:2px;padding-right:2px;box-sizing:border-box}
+.dark-bxh-medal{display:block;flex:none;overflow:hidden;width:25px;height:25px}
+.dark-bxh-medal img{display:block;width:100%;max-height:none}
 .m8134-rank-medal>span:last-child{flex:1;min-width:0;text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:11px}
 .m8134-rank-medal-art{position:relative;display:block;width:32px!important;height:27px!important;flex:none;object-fit:contain!important}
 .m8134-rank-points{font:bold 13px Arial,sans-serif;font-variant-numeric:tabular-nums}
