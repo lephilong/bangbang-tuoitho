@@ -45,7 +45,7 @@ export class M833Friends extends M831Events{
   if(query&&query!==previousQuery)for(const group of ['friends','blocked'])if((this.data[group]||[]).some(peer=>peer.name?.toLocaleLowerCase('vi').includes(query)))this.openGroups.add(group);
   this.lastSearch=query;list.replaceChildren();
   for(const [group,title]of [['mentors','Sư Đồ'],['friends','Bạn bè'],['blocked','Sổ đen']]){const expanded=this.openGroups.has(group),head=el('button',title,'friend-group');head.type='button';head.setAttribute('aria-expanded',String(expanded));list.append(head);head.onclick=()=>{this.openGroups.has(group)?this.openGroups.delete(group):this.openGroups.add(group);this.renderList();};if(!expanded)continue;
-   for(const peer of this.data[group]||[]){const name=String(peer.name||'');if(!name||!name.toLocaleLowerCase('vi').includes(query))continue;const b=el('button',name,'friend-entry');b.type='button';b.title=name;b.dataset.peerId=peer.id;b.dataset.online=String(!!peer.online);b.setAttribute('aria-haspopup','dialog');b.onclick=()=>this.options(peer);list.append(b);}
+   for(const peer of this.data[group]||[]){const name=String(peer.name||'');if(!name||!name.toLocaleLowerCase('vi').includes(query))continue;const b=el('button',name,'friend-entry');b.type='button';b.title=name;b.dataset.peerId=peer.id;b.dataset.online=String(!!peer.online);b.setAttribute('aria-haspopup','dialog');b.setAttribute('aria-expanded',String(this.selectedPeerId===String(peer.id)));b.onclick=()=>this.options(peer);list.append(b);}
   }
   list.scrollTop=scroll;this.scrollTrack?.sync();
  }
