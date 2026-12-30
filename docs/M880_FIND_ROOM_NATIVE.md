@@ -24,11 +24,12 @@
   `label_goroomid_t.png` (`e979d288c901e97f99a9850064ad5af7431b040168ebce1aff9c0edd4d2f3d19`),
   and `word_inputroompassword_t.png`
   (`788e61f5e3e31d67810d179ff0f4e78f0ae59bc7a5aad4220270201b4b621be9`).
-- The client callsite’s original room/password protocol is not available on this
-  project’s server. The adapter therefore keeps the existing `joinRoomCode`
+- This UI keeps the project's existing authenticated JSON `joinRoomCode`
   route, requires a six-digit room code, and supports the project’s 1–16
   character string password, which can include letters. The source input is
-  numeric and six characters; password is masked locally. These adapter rules
+  numeric and six characters; password is masked locally. Partial native numeric
+  room handlers also exist on the server; this change does not replace the JSON
+  string-password contract with them. These adapter rules
   are documented differences, not claims of protocol parity.
 
 ## EditRoomPasswordFrame deferred

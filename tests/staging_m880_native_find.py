@@ -35,17 +35,25 @@ async def main():
     await page.wait_for_function("()=>window.__bbqa?.client?.state.phase==='ready'&&!__bbqa.client.state.play.busy",timeout=120000)
     await page.evaluate('()=>__bbqa.client.ensureRoomSupport()')
     await page.wait_for_function('()=>__bbqa.client.state.multiplayer.received&&!__bbqa.client.state.play.busy')
+    await page.evaluate('()=>__bbqa.outsideUI.ready')
+    await page.wait_for_function("()=>__bbqa.outsideUI.loaded&&__bbqa.outsideUI.screen==='lobby'")
    owner,guest=pages
    report['build']=await guest.locator('meta[name=bb-runtime-build]').get_attribute('content')
    assert report['build']=='bb-dark-activities-rooms-m880-20261230'
    await owner.evaluate('()=>__bbqa.client.createRoom({kind:"free",password:"M880JoinA"})')
    await owner.wait_for_function("()=>__bbqa.client.state.play.phase==='room'")
    room=await owner.evaluate('()=>__bbqa.client.state.multiplayer.room')
+   await guest.bring_to_front()
    await guest.evaluate("()=>__bbqa.outsideUI.navigate('hall',true)")
-   await guest.locator('[data-testid="m84-find-room"]').click()
+   await guest.locator('[data-testid="m81337-hall-refresh"]').click()
+   await guest.locator(f'[data-testid="m8-join-{room["room_id"]}"]').click()
    frame=guest.locator('[data-testid="room-access-native-frame"]')
    await frame.wait_for()
-   await guest.locator('[data-testid="m84-find-room-id"]').fill(room['code'])
+   await guest.wait_for_function('''()=>{const r=document.querySelector('[data-testid="room-access-native-frame"]');return r&&[...r.querySelectorAll('img')].every(i=>i.complete&&i.naturalWidth>0)}''',polling=100,timeout=30000)
+   await guest.wait_for_function('''()=>{const r=document.querySelector('[data-testid="m84-find-room-confirm"]')?.getBoundingClientRect();return r&&r.width>0&&r.height>0}''',polling=100,timeout=30000)
+   assert await guest.locator('[data-testid="m84-find-room-id"]').input_value()==room['code']
+   assert await guest.locator('[data-testid="m84-find-room-id"]').get_attribute('readonly') is not None
+   report['steps'].append('locked hall row opens native password form from authenticated requirement')
    await guest.locator('[data-testid="m84-find-room-password"]').fill('WrongM880')
    await guest.screenshot(path=str(OUT/'find-room-before-confirm.png'))
    report['frame']=await frame.evaluate('''root=>[...root.querySelectorAll('[data-native-id="btnConfirm"],input')].map(n=>{const r=n.getBoundingClientRect(),s=getComputedStyle(n);return {id:n.dataset.nativeId,rect:{x:r.x,y:r.y,w:r.width,h:r.height},hidden:n.hidden,display:s.display,visibility:s.visibility,background:s.backgroundImage,native:n._native?.description,imageSize:n._native?.imageSize,images:[...n.querySelectorAll('img')].map(i=>({src:i.currentSrc||i.src,w:i.naturalWidth,h:i.naturalHeight}))}})''')
@@ -61,6 +69,7 @@ async def main():
    assert await frame.count()==0 and await guest.evaluate('()=>!__bbqa.outsideUI.findShade')
    report['steps'].append('native form joins real locked room and disposes on navigation')
    for password in ('M880Changed',''):
+    await owner.bring_to_front()
     await owner.locator('[data-testid="room-password"]').click()
     await owner.locator('[data-testid="room-access-password"]').fill(password)
     await owner.locator('[data-testid="room-password-save"]').click()
@@ -82,7 +91,7 @@ async def main():
      report['cleanup'].append({'accountIndex':i,'phase':await page.evaluate('()=>__bbqa.client.state.play.phase')})
     except Exception as e:report['errors'].append('cleanup: '+str(e)[:180])
    await browser.close()
- report['pass']=not report.get('failure') and not report['errors'] and len(report['steps'])==4
+ report['pass']=not report.get('failure') and not report['errors'] and len(report['steps'])==5
  (OUT/'native-find-staging.json').write_text(json.dumps(report,ensure_ascii=False,indent=2),encoding='utf-8')
  print(json.dumps(report,ensure_ascii=False))
  if not report['pass']:raise SystemExit(1)
