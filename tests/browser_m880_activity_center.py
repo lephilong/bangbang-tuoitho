@@ -1,5 +1,6 @@
 """M880 ActivityCenter source-shape and side-effect-free route smoke."""
 import asyncio, json, mimetypes, os, secrets, time
+import re
 from pathlib import Path
 from urllib.parse import urlsplit
 from playwright.async_api import async_playwright
@@ -65,12 +66,14 @@ async def main():
     button=rows.nth(i);await button.click();await page.wait_for_timeout(20)
     routeChecks.append(await page.evaluate(r'''()=>{const c=__bbqa.outsideUI.controller;return {id:Number(c.selectedActivity?.nId)||null,type:Number(c.selectedActivity?.nType)||null,name:c.q?.('lblActName')?.textContent||c.activityDetails?.querySelector('h2')?.textContent||'',requiredLevel:c.q?.('lblStartLevel')?.textContent||'',time:c.q?.('lblActTime')?.textContent||'',route:c.route||null,goDisabled:!!c.goButton?.disabled,hasRules:c.rulesButton?!c.rulesButton.hidden:false,details:c.detail?.innerText?.slice(0,250)||c.activityDetails?.innerText?.slice(0,250)||''}}'''))
    measurement['routeChecks']=routeChecks;measurement['allRowsSelectable']=len(routeChecks)==measurement['activityCount'] and all(x['name'] for x in routeChecks)
+   measurement['untranslatedDetails']=[{'id':x['id'],'name':x['name'],'text':re.findall(r'[\u3400-\u9fff]+',x['details'])} for x in routeChecks if re.search(r'[\u3400-\u9fff]',x['details'])]
+   measurement['localizationPass']=not measurement['untranslatedDetails']
    selected=await page.locator('[data-activity] button[aria-pressed="true"]').count()
    measurement['selectionStatePass']=selected==1 and measurement['allRowsSelectable']
-   measurement['pass']=measurement['nativeShapePass'] and measurement['selectionStatePass'] and measurement['brokenImages']==0
+   measurement['pass']=measurement['nativeShapePass'] and measurement['selectionStatePass'] and measurement['localizationPass'] and measurement['brokenImages']==0
    report['screens'].append(measurement)
   (OUT/'activity-center.json').write_text(json.dumps(report,ensure_ascii=False,indent=2),encoding='utf-8')
   await browser.close()
- print(json.dumps({'local':report['local'],'build':report['build'],'viewports':len(report['screens']),'counts':[s['activityCount'] for s in report['screens']],'custom':[s['customPanel'] for s in report['screens']],'geometryMaxDelta':[[g['maxDelta'] for g in s['sourceGeometry']] for s in report['screens']],'selection':[s['selectionStatePass'] for s in report['screens']],'pass':[s['pass'] for s in report['screens']],'errors':report['errors'],'blockedWrites':report['blockedWrites'],'output':str(OUT)},ensure_ascii=False))
+ print(json.dumps({'local':report['local'],'build':report['build'],'viewports':len(report['screens']),'counts':[s['activityCount'] for s in report['screens']],'custom':[s['customPanel'] for s in report['screens']],'geometryMaxDelta':[[g['maxDelta'] for g in s['sourceGeometry']] for s in report['screens']],'selection':[s['selectionStatePass'] for s in report['screens']],'localization':[s['localizationPass'] for s in report['screens']],'untranslated':[s['untranslatedDetails'] for s in report['screens']],'pass':[s['pass'] for s in report['screens']],'errors':report['errors'],'blockedWrites':report['blockedWrites'],'output':str(OUT)},ensure_ascii=False))
 
 if __name__=='__main__':asyncio.run(main())
