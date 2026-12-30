@@ -4,7 +4,8 @@
 
 Source: `E:\ToolLo\KiemTien\bbdark-shots\client.js`, SHA-256
 `920ad94eab170b8cb0070c765c1d13b2855867b9071ab53563d48485df365957`.
-The active `renderCosmeticInventory` begins at byte 917147. Its per-item portrait
+The active function `v5` (corresponding to local `renderCosmeticInventory`)
+begins at decoded character 916842, byte 916902. Its per-item portrait
 button is at `(14,45,180,240)`, scaled `.8`, with the `inventory-equip` action,
 source name alt/label and pressed state. The handler has no second permanent-item
 green button. It sets the card tooltip to the full item name and displays bonus
@@ -15,7 +16,7 @@ lifetime label and timed-item fee remain source-matched.
 
 ## Open-box and recovery dialogs
 
-The same active client has `mo` at byte 1500623, which mounts
+The same active client has `mo` at decoded character 1500623, byte 1500683, which mounts
 `mxml.main.shop.ItemBuyAskFrame` for an immediate normal purchase. No active
 open-box or recovery handler/component was found. Local prepare/apply/reconcile
 flows remain transaction adapters and are not claimed as original Dark dialogs.

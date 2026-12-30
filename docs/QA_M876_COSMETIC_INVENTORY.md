@@ -2,7 +2,7 @@
 
 ## Source oracle
 
-The active client captured for Dark UI has SHA256 `920ad94eab170b8cb0070c765c1d13b2855867b9071ab53563d48485df365957`. `renderCosmeticInventory` at source offset 917147 keeps a focusable portrait image hit target at native `(14,45,180,240)` scaled `.8`; it does not add a separate green Use button. The card exposes the full cosmetic name. A character bonus label uses native y=237, 11px text, color `#ffb795`.
+The active client captured for Dark UI has SHA256 `920ad94eab170b8cb0070c765c1d13b2855867b9071ab53563d48485df365957`. Function `v5`, corresponding to local `renderCosmeticInventory`, begins at decoded character 916842 (byte 916902). It keeps a focusable portrait image hit target at native `(14,45,180,240)` scaled `.8`; it does not add a separate green Use button. The card exposes the full cosmetic name. A character bonus label uses native y=237, 11px text, color `#ffb795`.
 
 ## Red baseline and local result
 
