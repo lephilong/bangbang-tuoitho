@@ -1,5 +1,14 @@
 # M879 — ma trận mức sẵn sàng tính năng
 
+Mốc phát hành cuối M879: build `bb-dark-friends-actions-m879-20261230`, runtime
+`9abbe96` đã lên GitHub và website. Menu Bạn bè/input theo source, Xem hồ sơ,
+gates Mời Guild và sửa trạng thái tải Meta đã được kiểm tra; xem
+`BB_DARK_PARITY_M879_RESULTS.md`. Python265 tổng (1 bỏ qua), JS348, staging60;
+public menu3 cỡ, Meta16 ca, hồ sơ3 cỡ đạt ở lượt cuối. Giữ riêng sự cố public
+đầu/timeout chưa xác định nguyên nhân; không suy từ lượt cuối sang mọi lần tải.
+Bảng dưới là snapshot khảo sát đầu đợt M879 để giữ phạm vi nguồn và các giới hạn
+toàn game; những dòng nói popup/lookup chờ deploy được cập nhật bởi mốc này.
+
 ## Mốc và cách đọc
 
 Ma trận này đối chiếu code hiện có, báo cáo kiểm thử M872–M879 và nguồn client

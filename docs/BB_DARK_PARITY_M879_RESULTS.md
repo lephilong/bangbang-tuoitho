@@ -1,7 +1,7 @@
 # M879 — menu Bạn bè gốc, thao tác theo tên và trạng thái tải sự kiện
 
-Build chuẩn bị `bb-dark-friends-actions-m879-20261230`, nền M878 `1a5cbb4`.
-Mốc tài liệu này chưa xác nhận deploy; mục phát hành sẽ ghi kết quả thực tế.
+Build đã triển khai `bb-dark-friends-actions-m879-20261230`, runtime `9abbe96`,
+nền M878 `1a5cbb4`. Source/test/tài liệu đã push GitHub; kết quả public bên dưới.
 
 ## Giao diện và chức năng
 
@@ -58,7 +58,8 @@ luật chưa xác minh; không dùng marker tên frame làm bằng chứng nghi�
 - Root kiểm tra hồ sơ thật: ba kích thước mở từ nút Xem tới account_oid của một
   tài khoản QA khác bằng API public thật, không chỉ callback mock. Cây/header/
   scroll/level M878 hồi quy ba kích thước đạt. Meta tải chậm15 ca và503→retry
-  thêm1 ca đạt,0 page error/yêu cầu ghi. Bộ UI tích hợp cuối/public ghi riêng.
+  thêm1 ca đạt,0 page error/yêu cầu ghi. Bộ UI tích hợp cuối trên main đúng build
+  M879 cũng đạt ba kích thước (`friends-options-main-final`).
 - Rà public40 màn×3 cỡ không có page error/ảnh hỏng nhưng có snapshot còn tải;
   không coi toàn bộ lượt đó là nghiệp vụ đã pass. Kiểm tra riêng bảy panel
   đợi dữ liệu thật xác nhận placeholder không tồn tại dai dẳng. Cảnh báo máy
@@ -85,8 +86,42 @@ có chủ đích, không hồi sinh controller đã được lifecycle hủy đ�
 
 ## Phát hành
 
-Chưa phát hành ở mốc tạo tài liệu. Manifest/staging chỉ chứa9 tệp runtime
-(2 server,7 frontend);3 tệp Python test chỉ dùng staging. Trước phát hành cần
-push GitHub, guard không có người/trận mới, backup và kiểm tra lại guard ngay
-trước một lần restart. Sau đó kiểm tra domain/origin/gzip/ảnh, endpoint thật,
-log mới và UI public không override mã/ảnh/catalog.
+Đã push runtime `9abbe96` lên GitHub/master rồi triển khai9 tệp runtime
+(2 server,7 frontend);3 tệp Python test chỉ dùng staging. Guard không có người/
+checkpoint mới được kiểm tra trước backup và ngay trước dừng game. Backup:
+`/srv/bb-html5/backups/before-team-m879-release-20261230150450Z`.
+Một lần restart nạp endpoint mới: game PID23035, cloudflared PID4392 giữ nguyên.
+
+Origin9/9 SHA, domain7/7 SHA và7 gzip đúng bytes. Bảy ảnh phụ thuộc thanh cuộn/
+menu đều GET200/SHA khớp. Health200, hai dịch vụ RUNNING, lượt kiểm tra log sau
+restart không có ERROR/Traceback mới. Xác minh thêm6 URL thực được HTML chọn
+(4 module đổi, app và boot CSS), cả identity/gzip12/12 khớp; không chỉ thêm query
+verify khác URL người chơi đang dùng.
+
+HTTP public: exact lookup từ chối tên chỉ là prefix trong khi generic search
+vẫn có kết quả, cùng đúng profileId, trả own-block flag; chưa đăng nhập trả401.
+Không gọi hành động quan hệ thật ở production.
+
+Public cuối không override code/catalog/ảnh: menu3 kích thước đạt,0 lỗi kiểm
+tra/page error/yêu cầu ghi (`friends-options-public-final`). Meta tải chậm/
+503→retry16/16 đạt (`meta-loading-public`). Hồ sơ thật qua nút Xem3/3 kích thước
+đạt (`friend-profile-public-probe`), đúng account_oid, popup được tháo. Browser
+ghi actual app/m8_ui/m833 URL và SHA khớp local, không dựa riêng GET ngoài browser.
+Đây xác nhận điều hướng/đúng hồ sơ, không phải đối chiếu mọi nhãn/khối hồ sơ.
+Rà thêm active `qw` và renderer local chưa thấy binding nhãn hồ sơ khác source;
+11 PNG nhãn hiện có qua URL public trả200, đúng SHA/kích thước theo catalog
+(`release/profile-label-assets.json`). Không coi catalog/hash bằng nhau là phép
+so pixel của toàn bộ hồ sơ hoặc tự thay nhãn bằng chữ/ảnh mới. Đây không phải
+năm tài nguyên còn thiếu được khôi phục.
+
+Giữ riêng kết quả public đầu có nút Xem bị khóa và một lượt probe bị timeout
+trước m8-pvp sẵn sàng. Không có đủ snapshot/module bytes của các lượt đó để
+kết luận nguyên nhân, không gọi đó là lỗi cache đã sửa. Đã thêm chụp state/hash
+vào harness; lượt đầy đủ cuối và probe độc lập sau đó đạt mà không đổi runtime.
+Các sự cố khởi động không liên tục vẫn cần theo dõi; không tuyên bố đã hết mọi
+lỗi tải hoặc mọi giao diện. Xem `M879_FRIENDS_OPTIONS_PUBLIC_QA.md`.
+
+Sáu PNG review giữ nguyên bytes/SHA trong workspace điều phối:
+`reports/m879-deploy-review/REVIEW.html`. Ảnh menu dùng fixture quan hệ/Guild;
+ảnh hồ sơ đọc dữ liệu công khai thật của QA. Không gửi chat, kết bạn, chặn, mời,
+mua, nhận thưởng hoặc cấp dữ liệu thật trong browser public.

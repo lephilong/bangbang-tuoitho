@@ -256,3 +256,33 @@ Mở rộng tìm16.935 PNG ngoài roots đã rà,200 chữ ký cache và danh m�
 (1ZIP không đọc được); chưa có hash đúng của năm ảnh yêu cầu. Không vẽ/alias
 ảnh thay thế. Xem báo cáo M878 để biết phạm vi và các UI/luật còn chưa xác minh;
 không coi cây/menu/kinh tế hay toàn game đã hoàn thiện100%.
+
+M879 (30/12/2026), runtime `9abbe96`, build
+`bb-dark-friends-actions-m879-20261230`: ghép FriendsOptionFrame nguyên descriptor
+Dark, menu180×312, thứ tự/chữ/ảnh/hover gốc; Escape/outside/focus/refresh/session
+được kiểm tra. Thêm/chặn theo tên nối exact lookup local, không chọn substring,
+ID/tài khoản hoặc tên trùng; generic search giữ nguyên. Giữ input nếu sửa trong
+lúc chờ hoặc chưa nhận đúng biên nhận. Xem hồ sơ dùng API public sẵn có; Mời
+Guild kiểm tra account_oid, metadata xác minh và trạng thái nút sau lookup muộn.
+Không bịa Sư Đồ/Quan sát hoặc tuyên bố HTTP adapter là protocol701/702 gốc.
+
+Tái hiện5 lỗi null-data khi Meta tải chậm, sửa khóa control trước ready và khôi
+phục trước render luật sở hữu. Python265tổng(skip1), JS348, staging60 đạt. HTTP
+thật2QA trên staging qua add/retry/conflict/block/unblock/remove, chủ khác và
+worlds không đổi. Sửa helper staging nhận nhầm health tiến trình cũ: xác minh
+chủ cổng, app path, BB_DATABASE riêng và launch instance của PID mới.
+
+Đã push GitHub rồi deploy9runtime(2server+7frontend),3test chỉ staging; guard
+0người/trận mới trước backup và ngay trước một restart. Backup
+`/srv/bb-html5/backups/before-team-m879-release-20261230150450Z`.
+Game23035/tunnel4392, origin9/domain7/gzip7/dependencies7hash đúng; thêm6URL
+thực×identity/gzip12/12. Health200, log mới0ERROR. Public cuối menu3sizes,
+Meta16ca và hồ sơ thật3sizes đạt; không override UI/catalog/ảnh hoặc gửi quan
+hệ/chat/mời/kinh tế thật. Giữ riêng public đầu nút Xem khóa và probe pre-ready
+timeout chưa đủ chứng cứ nguyên nhân; không tự gọi đó là lỗi cache đã sửa.
+
+Có chỉ mục source Dark theo các miền và ma trận phần chưa xác minh. Năm ảnh
+gốc vẫn thiếu; Kim Cương chọn giữ Flash40frame/24fps. Sáu PNG review nguyên
+bytes/SHA ở reports/m879-deploy-review/REVIEW.html của workspace điều phối.
+Các nhãn/luật/UI/trận đông người và nguồn server chưa đối chiếu vẫn ghi rõ;
+không coi toàn bộ game đã hoàn thiện100%.
