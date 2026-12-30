@@ -1,7 +1,7 @@
 # M877 — tên hạng trong hồ sơ và dò bytes ảnh gốc
 
-Build chuẩn bị `bb-dark-profile-m877-20261230`, nền live/Git M876 `4dabb96`.
-Kết quả phát hành public được ghi sau triển khai.
+Build đã triển khai `bb-dark-profile-m877-20261230`, nền live/Git M876 `4dabb96`.
+Runtime chốt tại `5b83262`.
 
 ## Sửa màn hồ sơ theo handler Dark đang chạy trong bản lưu
 
@@ -56,4 +56,17 @@ Các phần vẫn thiếu/chưa xác minh:
 - Staging riêng50 test đạt. Đợt này không sửa backend; không coi kết quả full
   Python của M875 là lượt chạy mới M877.
 
-Phát hành/public QA được bổ sung sau cập nhật.
+Đã push GitHub/master và cập nhật hai tệp frontend sau guard không còn kết nối
+game/checkpoint mới lúc 09:40 UTC ngày 30/12/2026. Không restart backend;
+PID32198 và cloudflared4392 giữ nguyên. Hai test Python chỉ ở staging, không
+triển khai vào production. Backup code/SQLite:
+`/srv/bb-html5/backups/before-team-m877-release-20261230094059Z`.
+
+Origin/domain khớp2/2 hash; hai gzip khớp nội dung, health200, hai dịch vụ RUNNING
+và log mới không có ERROR/Traceback. Browser public đã xác nhận đúng build,
+không override code/catalog/ảnh; cả12 trường hợp đạt, không page error hoặc
+lệnh ghi bị chặn. Không ghi điểm, hạng, vật phẩm hay đổi quyền sở hữu thật.
+
+Ảnh/JSON public: `E:/ToolLo/KiemTien/reports/bangbang-team/m877/profile-section-public/`.
+Bộ sáu PNG trước/sau giữ nguyên bytes và SHA ở workspace điều phối:
+`reports/m877-deploy-review/REVIEW.html`.

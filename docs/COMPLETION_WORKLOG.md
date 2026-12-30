@@ -212,3 +212,22 @@ qua thư mục tài nguyên dùng chung staging. Backup
 Domain4/origin4hash,3gzip,health200,logmới0ERROR. Sáu PNGreview giữbytes gốc;
 chi tiếtgiới hạn và nguồn ởdocs/BB_DARK_PARITY_M876_RESULTS.md. Không tuyên bố
 đã hoàn thiện mọiUI/luật/tínhnăng game.
+
+M877 (30/12/2026), runtime `5b83262`, build `bb-dark-profile-m877-20261230`:
+sửa hồ sơ nhân vật hiện mã hạng và thiếu dòng tên hạng. Theo active `qw` trong
+client Dark đã lưu, ID18 là Thách Đấu; ID khác tra flow catalog → bảng mode1 →
+Chưa xếp hạng. Giữ ô dưới(51,21), khôi phục heading nguồn(86,0,160×22),14px trái.
+Không đổi điểm, mùa, quyền hay API. Helper2 test và fullNode345, staging50 đạt;
+browser M876 đỏ12 trường hợp → local/public M877 xanh12 (4ID×3sizes),0error/write.
+
+Đã push GitHub và cập nhật hai frontend file sau guard0kết nối/checkpoint mới,
+không restart PID32198/cloudflared4392. Backup
+`/srv/bb-html5/backups/before-team-m877-release-20261230094059Z`.
+Origin2/domain2hash,2gzip,health200,logmới0ERROR. Public code/catalog/ảnh không
+override; Elo chỉ đổi cache fixture, không ghi hạng. Sáu ảnh review giữ nguyên bytes.
+
+Rà content hash28632 PNG, có VIP1 đối chứng xác nhận MD5 tên vật lý. Xác minh mới
+SVIP6 lớn →54623d45eb4d2481115fb10b230facfe.png nhưng chưa có bytes; ba icon và
+PNGstrip Kim Cương cũng chưa tìm thấy. Không alias/sửa ảnh giả; M876 nativeFlash
+giữ nguyên. Phạm vi và các UI/luật chưa xác minh tại kết quả/source M877; không
+tuyên bố toàn game hoặc mọi giao diện đã hoàn thiện.

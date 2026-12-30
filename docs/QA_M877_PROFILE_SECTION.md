@@ -2,7 +2,7 @@
 
 The focused browser check is `tests/browser_m877_profile_section.py`. It opens a disposable QA account in headless Chrome, waits for its valid profile, then changes only the page controller's cached `elo_section_id` to source-backed cases 18, 2, 0, and 999999. No profile mutation, rank write, equipment action, purchase, or other gameplay request is sent. The harness blocks relevant write routes and fails if one is attempted.
 
-The source oracle is the captured active Dark client `qw` handler documented in `docs/DARK_PROFILE_SECTION_M877.md`: section 18 maps to “Thách Đấu”; positive IDs use the original flow section catalog, then the matching section table row, then “Chưa xếp hạng”; nonpositive IDs use “Chưa xếp hạng”. The resolved label appears both in the original history heading at native `(86,0,160,22)` with 14 px left-aligned text and in the section value at `(51,21)`.
+The source oracle is the captured active Dark client `qw` handler documented in `docs/DARK_PROFILE_SECTION_M877.md`: section18 maps to “Thách Đấu”; all other IDs use the flow section catalog, then the matching mode1 section-table row, then “Chưa xếp hạng”. There is no separate native-string fallback for ID0; the tested0/unknown IDs have no matching source record. The resolved label appears both in the original history heading at native `(86,0,160,22)` with 14 px left-aligned text and in the section value at `(51,21)`.
 
 ## Evidence
 
