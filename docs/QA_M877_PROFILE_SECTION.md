@@ -17,3 +17,8 @@ Local patched UI run:
 - All 12 render cases matched the source names and heading. At all viewports the heading measured native x=86, y=0, width=160, height=22, font 14 px, left aligned. The existing lower value stayed at native x=51, y=21. No page errors or blocked write attempts occurred.
 
 The local run serves the repository's HTML5 modules while all data remains read-only except for page-local cache fixtures. The public run after release must unset `M877_LOCAL_UI`, set `M877_EXPECT_BUILD` to the deployed build ID, and rerun the same four cases.
+
+Public post-release run on `bb-dark-profile-m877-20261230`, with no local UI override:
+
+- `E:/ToolLo/KiemTien/reports/bangbang-team/m877/profile-section-public`
+- All 12 cases passed with zero mismatches, page errors, or blocked write attempts.
