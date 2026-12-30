@@ -14,4 +14,8 @@ On live build `bb-dark-profile-m877-20261230`, the three-size red baseline is in
 
 The patched run used the same page-only rows and read-only fixture refresh at 1280×800, 1024×768, and 800×600. Evidence is in `E:/ToolLo/KiemTien/reports/bangbang-team/m878/friends-local-final`. All three sizes passed with zero mismatches, page errors, or blocked writes. It verified source group order and independent state, empty and restored scroll-thumb visibility, exact scrollbar PNG response hashes, 34 px source track-wheel movement, trusted native viewport-wheel movement, thumb drag, and 90 px scroll preservation across refresh. It also verified the name/avatar/level bindings, level 10/11/36 state, 14-frame/24-fps animation progression, cleanup, and reduced-motion pause/resume.
 
-The local run used the QA worktree's UI code and test-built boot stylesheet. It did not override catalog data or original assets. The public post-release run must unset `M878_LOCAL_UI`, set `M878_EXPECT_BUILD` to the released ID, and repeat without overriding UI modules, catalog, or assets.
+The local run used the QA worktree's UI code and test-built boot stylesheet. It did not override catalog data or original assets. The public run below used the deployed build without overriding UI modules, catalog, or assets.
+
+## Public verification
+
+The no-override run against `bb-dark-friends-m878-20261230` is in `E:/ToolLo/KiemTien/reports/bangbang-team/m878/friends-public`. The report recorded `local_ui: false`, zero source mismatches, zero page errors, and zero blocked writes. All three viewport sizes passed the group, scrollbar, trusted wheel, refresh-preservation, character-header, level-animation, reduced-motion, and cleanup checks. All four scrollbar responses were HTTP 200 and matched their captured source SHA-256 values. Friend rows and mentor rows remained page-only fixture data; the pre-fixture API had no `mentors` key and no friends or blocks.
