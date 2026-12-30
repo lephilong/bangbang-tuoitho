@@ -18,6 +18,34 @@ function appearance(data){return {name:data.char_name,level:data.char_level,avat
 function metric(label,value){const node=element('div',null,'m81-profile-metric');node.append(element('span',label),element('strong',numberText(value)));return node;}
 export function renderPublicProfile(ui,body){return renderNativePublicProfile(ui,body,publicProfileTanks);}
 const RANK_ART='zh_CN/gui_summer/controls/rank/';
+function levelStrip(ui,effect) {
+ const strip=effect?.levelStrip,frames=Number(strip?.frames),fps=Number(strip?.fps),width=Number(strip?.width),height=Number(strip?.height);
+ const manager=ui.assets.menuAnimations;
+ if(!strip?.url||!Number.isInteger(frames)||frames<1||!Number.isFinite(fps)||fps<=0||width<=0||height<=0||!manager?.registerExternal)return null;
+ const host=element('span',null,'dark-bxh-lightning');host.dataset.nativeLevelEffect=String(strip.logical||effect.logical||'');
+ Object.assign(host.style,{position:'absolute',left:'0',top:'0',width:'80px',height:'40px',display:'block',overflow:'visible',pointerEvents:'none',mixBlendMode:strip.blend||'normal'});
+ const clip=element('span');Object.assign(clip.style,{position:'absolute',left:`${Number(strip.left)||0}px`,top:`${Number(strip.top)||0}px`,width:`${width}px`,height:`${height}px`,overflow:'hidden'});
+ const image=new Image();image.alt='';Object.assign(image.style,{display:'block',width:`${width*frames}px`,height:`${height}px`,maxWidth:'none',maxHeight:'none'});image.src=strip.url;clip.append(image);host.append(clip);
+ const animation=image.animate([{transform:'translateX(0)'},{transform:`translateX(${-width*frames}px)`}],{duration:frames*1000/fps,easing:`steps(${frames},end)`,iterations:Infinity});
+ animation.pause();animation.currentTime=0;
+ const unregister=manager.registerExternal(host,{play:()=>animation.play(),pause:()=>animation.pause(),dispose:()=>animation.cancel()});
+ host.dispose=()=>unregister();return host;
+}
+function rankStrip(ui,strip,type) {
+ const frames=Number(strip?.frames),fps=Number(strip?.fps),frameWidth=Number(strip?.width),frameHeight=Number(strip?.height);
+ if(!strip?.url||!Number.isInteger(frames)||frames<1||!Number.isFinite(fps)||fps<=0||frameWidth<=0||frameHeight<=0)return null;
+ const width=(Number(type)===7?34:28),height=Math.round(width*frameHeight/frameWidth),host=element('span',null,'dark-bxh-medal');
+ host.dataset.nativeRankStrip=String(strip.logical||'');
+ Object.assign(host.style,{display:'block',flex:'none',overflow:'hidden',width:`${width}px`,height:`${height}px`,alignSelf:'center'});
+ const image=new Image();image.alt='';Object.assign(image.style,{display:'block',width:`${width}px`,maxWidth:'none',height:`${100*frames}%`});image.src=strip.url;host.append(image);
+ if(frames>1){
+  const animation=image.animate([{transform:'translateY(0)'},{transform:'translateY(-100%)'}],{duration:1000*frames/fps,easing:`steps(${frames},end)`,iterations:Infinity});
+  animation.pause();animation.currentTime=0;
+  const unregister=ui.assets.menuAnimations?.registerExternal(host,{play:()=>animation.play(),pause:()=>animation.pause(),dispose:()=>animation.cancel()});
+  if(unregister)host.dispose=()=>unregister();else animation.cancel();
+ }
+ return host;
+}
 function rankVip(ui,row,{large=false}={}) {
  const data=characterProgress({vipTime:row.char_vip_time,vipPoints:row.char_vippoint,superVipTime:row.char_super_vip_time},
    ui.assets.chrome||{levels:{},vip:{}},nativeServerSeconds(ui));
@@ -39,6 +67,9 @@ function rankLevel(ui,level,className='') {
  host.setAttribute('aria-label',`Cấp ${Number(level)||1}`);
  if(asset)host.append(panelArt(ui,asset,0,0,80,40));
  else host.textContent=`Lv.${Number(level)||1}`;
+ const value=Number(level)||1,effectIndex=value>=11?Math.min(6,1+Math.floor((value-11)/5)):0;
+ const effect=effectIndex&&ui.assets.get(`chrome.charLevelEffect${effectIndex}`),overlay=effect?.levelStrip&&levelStrip(ui,effect);
+ if(overlay)host.append(overlay);
  return host;
 }
 export function renderLeaderboard(ui,body){
@@ -72,7 +103,9 @@ export function renderLeaderboard(ui,body){
   medal.title=medalName||'';
   const icon=ranked?ui.assets.get(ui.assets.flowPresentation?.sectionIcons?.[String(row.rank_type)]):
     ui.assets.get(militaryRankIcon(military?.rankId));
-  if(icon){
+  const strip=ranked?ui.assets.flowPresentation?.rankStrips?.[String(row.rank_type)]:null,stripArt=strip&&rankStrip(ui,strip,row.rank_type);
+  if(stripArt)medal.append(stripArt);
+  else if(icon){
    // The SWF bitmap includes transparent overhang outside its logical 200px
    // stage. Scale the native stage (RankPlayerRender uses .14), not the sheet.
    if(icon.renderOffset){
