@@ -95,12 +95,34 @@ handler mở/find/edit nằm khoảng offset `1,142,924–1,150,000`.
   hiện đặt list width350 và thêm chín pips ở y530; đây là khác biệt nhìn thấy
   được, nhưng parent yêu cầu để sau khi Activity/room được kiểm tra.
 - Active PvE room finder class `r6` ở offset `1,842,762–1,860,043`, slice SHA-256
-  `65ff17ac8cd121d60c151ed435d3b421ecf52cfb3a92cb16b787dbac8d90e787`. Callsite
-  tạo `PveRoomListSmallItem`, bind mã phòng/tên/map/số người, lock state và join
-  hoặc watch. Component gốc 471×28; active renderer đặt row36. `m81314_pve.js`
-  hiện có tổ đội qua mã phòng nhưng không có binding renderer này. Đây là
-  ứng viên tiếp tục rà flow; cần xác minh state/API local trước khi giao worker
-  chỉ làm UI.
+  `65ff17ac8cd121d60c151ed435d3b421ecf52cfb3a92cb16b787dbac8d90e787`. Method
+  `findTeam` bắt đầu1,845,564; `mountFinder`1,846,762; `paintFinder`1,848,668
+  đến1,852,475. Parent UI là `mxml.instance.StationFrame`, descriptor 1018×618,
+  SHA-256 `ff583f7b7c35f247f6a2984d621006ebcb3009db777d24f4495605d8eefd3b7e`.
+  `lstRoom` x26/y77/483×288, rowHeight36, page buttons x223/x266 y367;
+  quick-join x546/y433/198×48; create x515/y493/124×46; find x650/y493.
+  Renderer `mxml.gameroom.PveRoomListSmallItem` descriptor 471×28, SHA-256
+  `09426ccb55f5d2d6bc84cca4a376debe087aecfee19e99ddde09ba2a5ad4ef63`; fields
+  `lblRoomId` x2/w36, `lblRoomName` x56/w131, `lblMapName` x186/w100,
+  `lblPlayerNum` x285/w50, `imgLock` x37. Active class sets row height36 and
+  displays room id/name/map label/playerCount/maxPlayers; rows for selected map
+  come first.
+- Native list data is `snapshot.play.rooms` and `liveScenes`, both filtered to
+  `roomType===4`. Quick-join selects the first unvalidated room under capacity
+  on the selected map or creates a team. A normal open row calls
+  `joinRoom(roomId)`; running rooms use `observeScene(sceneId)`; validated rooms
+  open native `FindRoomFrame` with the room id. UI action gates include the
+  mutable/live guard, full observer slots, and `waitingCanNotIn` state. These are
+  client-observed presentation/route conditions, not a claim about hidden
+  server authorization.
+- This is a verified native UI gap, but current local data/protocol is not
+  compatible: current public JSON has no room-list array, while local `RoomHub`
+  exposes coop rooms as type3 and the native finder consumes type4. Do not make
+  fake rows from the selected map, cast type3 to type4, or wire the native join
+  calls to a different local room contract. A separate authenticated room-list
+  API and explicit join/watch mapping must be designed and verified before a
+  PvE finder can be called playable. Existing local create-by-code flow remains
+  distinct; the UI-only port is blocked pending that contract.
 
 Không kiểm tra authenticated endpoint, không gọi thao tác ghi, không đọc audio
 hoặc thử giải mã protected bundle. Mọi protocol/API dự án cần giữ phân biệt với
