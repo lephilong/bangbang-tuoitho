@@ -8,7 +8,19 @@ The user-provided offline repository `VuongGiaKayn98/BangBang_Offline` exposes o
 
 The prior public `bangbangunit.unitglobalvn.com/game_ruffle` HTML path redirects to `/login?next=/game_ruffle`, so no unauthenticated content/asset enumeration was continued. The public CF4VN landing page has no game `rez`/fileList manifest. Its four narrowly requested target/positive-control paths returned the same invalid 66-byte 1×1 PNG, so those responses do not establish original assets. See M874 source evidence for exact URLs, hashes, and controls.
 
-No exact icon files were fetched or committed. The captured client’s explicit `/content/` fetch literals contain no garage item catalog endpoint; its public `dark.json` has eight tables (`TankBase`, `Skill`, `Buff`, `SceneItem`, `Exhibit`, `Props`, `Map`, `Activity`) and no `ItemTemplate` table or records for IDs 2900009/2900012/2900013. Thus there is no new source-backed item-ID→icon mapping in this bounded public metadata pass. The three prior logical fileList mappings and local-byte absence remain as recorded in `DARK_ITEM_ICON_MAPPING_M874.md`.
+No exact icon PNG files were found in this pass. Although the captured client has no garage catalog under `/content/` and `dark.json` has no `ItemTemplate` table, its separate relative `./m8_garage_catalog.json` binding is verified below. The three prior logical fileList mappings and local-byte absence remain as recorded in `DARK_ITEM_ICON_MAPPING_M874.md`.
+
+### Exact garage catalog path and icon binding
+
+The captured application client’s `M8UIAssets.load()` fetches `N('./m8_garage_catalog.json')`; on its `/html5/` base this resolves to `/html5/m8_garage_catalog.json`. The captured BBP1 index maps that exact path (FNV-1a `0xfa12510e`) to package `f4c9a5acd172f440aad47df05765db64`. The single package response was 8,476,637 bytes, SHA-256 `f4c9a5acd172f440aad47df05765db64a825cb3f0149065766897b8840f37049`, and was byte-identical to the local catalog. Its records bind IDs 2900009, 2900012, and 2900013 to `zh_CN/icon/item/midFestival.png`, `zh_CN/icon/item/christmas.png`, and `zh_CN/icon/item/springFestival_2016.png`, respectively.
+
+The user-provided original `official_rez/zh_CN/xml/ItemTemplate_table.xml` (SHA-256 `e994871b6ef5735da79c4f7cf4c0a8815e2a75b33ba6be8eef7362953d846c0c`) independently binds those IDs through `szIconPath1` to `midFestival.png`, `christmas.png`, and `springFestival_2016.png`. This proves exact item-to-logical-icon identity. It does not recover any of the three PNG byte files, so the icon gap remains.
+
+### VIP large badge bounded lookup
+
+`ui-json.bin` records `zh_cn/gui_summer/controls/vip/super/sv6.png` as a 28×16 logical image. Its exact normalized BBP1 path `/dark-assets/zh_cn/gui_summer/controls/vip/super/sv6.png` maps to package `6893bac910d7d3731d8db4a4f95df0cd`; the exact PNG response is 867 bytes with SHA-256 `6893bac910d7d3731d8db4a4f95df0cd6c6b5290422eca29084240f00c93aa5e`. This is the valid small-badge positive control. The requested large logical path `/dark-assets/zh_cn/gui_summer/controls/vip/super/svip6.png` has no entry in the captured BBP1 index. `m84_panels_catalog.json` also marks `.../super/SVIP6.png` as `original mapped file missing`. This is a captured-index gap only, not a global-absence claim; the small badge was not substituted.
+
+On `https://bangbang43.space`, the exact rank-5 package and one known level-strip package control both returned 404 text/plain (9-byte `Not Found`), as did their exact manifest PNG paths. Because the positive control failed, no conclusions were drawn from that host and no further requests were made there.
 
 ## Captured rank-strip contract
 
