@@ -525,6 +525,7 @@ def register_selection(state, db, now=None):
 
 
 def rank_list(db, season, *, owner=None):
+    from character_info import public_vip_fields
     # Humans are global. Virtual ranked profiles are private to the viewing
     # account, including its fixed reserve after that profile has participated.
     rows = db.execute('SELECT * FROM rank_entries WHERE season_id=? AND (is_bot=0 OR owner_id=?) '
@@ -536,10 +537,15 @@ def rank_list(db, season, *, owner=None):
     result = []
     for index, row in enumerate(rows, 1):
         data = json.loads(row['data'])
+        # VIP is a current public fact, not an earned or cached rank statistic.
+        # Synthetic bots and missing owners cannot inherit a human's badge.
+        data.update(public_vip_fields(db, None, None))
         if not row['is_bot']:
             live = db.execute('SELECT state FROM worlds WHERE profile_id=?', (row['profile_id'],)).fetchone()
             if live:
-                data.update(_portrait(json.loads(live[0])))
+                state = json.loads(live[0])
+                data.update(_portrait(state))
+                data.update(public_vip_fields(db, state, row['profile_id']))
         else:
             data['char_avatar']=bot_cosmetics.valid_avatar(data.get('char_avatar'))
         sec = section(row['rating'])
