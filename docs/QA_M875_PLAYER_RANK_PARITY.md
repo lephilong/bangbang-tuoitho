@@ -1,0 +1,30 @@
+# M875 player rank parity QA
+
+## Scope
+
+This focused audit covers source-backed VIP binding and original level lightning in the player leaderboard and selected character preview. It used five page-local rows at levels 10, 11, 35, 36, and 40 with active normal VIP, expired VIP, and active super VIP data. The fixture changed only the in-memory leaderboard cache. It did not grant account entitlements or submit game writes.
+
+The source oracle is Dark client SHA256 `920ad94eab170b8cb0070c765c1d13b2855867b9071ab53563d48485df365957`, `pm`/`Vw`/`Tr`/`em` level and VIP rendering, and verified M875 strip metadata in `www/html5/m875_rank_effects_catalog.js`. The six original level PNG sheets retain their manifest SHA256 and dimensions; `node --test tests/m875_rank_effect_assets.mjs` passed 3/3.
+
+## Result
+
+The isolated local UI run passed at 1280×800, 1024×768, and 800×600. Each viewport checked source asset URL and sheet dimensions, level-band mapping, 14-frame stepped playback at 24 fps, live `currentTime` progression, row `.5` source scale composed with stage scale, and preview native 80×40 scale. It also checked row small VIP1/SV6/max-VIP asset binding and name styling; normal VIP1 appears in the selected preview, expired VIP does not. `prefers-reduced-motion` and a synthetic `document.hidden` plus `visibilitychange` event paused and resumed the strips. A removed strip's animation reached `idle` with null current time after rerender.
+
+The preview's large super VIP6 badge remains unavailable because `m84_panels_catalog.json` marks `zh_CN/gui_summer/controls/vip/super/SVIP6.png` as “original mapped file missing.” The renderer correctly emits no broken image. This audit does not claim large super VIP preview parity until the exact original asset is recovered.
+
+The runner registered a disposable QA account, used actual read-only profile and leaderboard requests, and blocked purchase/apply/claim/inventory/guild/garage/event action routes. The browser reported no page errors or attempted blocked writes. Local mode served the current worktree UI and the exact original M875 strip PNGs. It was not a public deployed-build check; no `M875_EXPECT_BUILD` was asserted.
+
+## Evidence
+
+JSON and viewport screenshots are in `E:/ToolLo/KiemTien/reports/bangbang-team/m875/player-rank-local9/`. The public M874 baseline is in `E:/ToolLo/KiemTien/reports/bangbang-team/m875/player-rank-baseline/` and records the pre-M875 missing VIP behavior; it is a red baseline, not a final public verification.
+
+Run the local check after building the stylesheet bundle from current source:
+
+```powershell
+python tools/build_m852_boot_styles.py
+$env:M875_LOCAL_UI = '1'
+$env:M875_AUDIT_OUTPUT = 'E:\ToolLo\KiemTien\reports\bangbang-team\m875\player-rank-local'
+python tests/browser_m875_player_rank_parity.py
+```
+
+The generated `www/html5/m852_boot_styles.css` bundle is intentionally excluded from this QA commit; root owns the final build and release.
