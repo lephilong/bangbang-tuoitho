@@ -95,6 +95,10 @@ export function renderLeaderboard(ui,body) {
     const values=kind==='guild'?[row.rank,row.guild_name,row.guild_leader,row.guild_number,row.guild_level,row.guild_teamlevel]:[row.rank,row.team_name,row.team_level,row.team_leader,row.guild_name];
     for(const [index,value] of values.entries()){
       const cell=element('span',value??'—');cell.setAttribute('role','cell');cell.title=String(value??'—');
+      if(kind==='guild'&&index===0){
+        const rankAsset=ui.assets.get(`zh_CN/gui_summer/controls/clan/rank_${row.rank}.png`);
+        if(rankAsset)cell.replaceChildren(assetImage(rankAsset,String(row.rank)));
+      }
       const leaderIndex=kind==='guild'?2:3;
       if(index===leaderIndex){
         const prefix=kind==='guild'?'guild':'team',member={
@@ -127,7 +131,12 @@ export function renderLeaderboard(ui,body) {
       line.append(cell);
     }
     const ident=kind==='guild'?row.guild_id:row.team_id;
-    const view=ui.button('Xem',()=>kind==='guild'?openPublicGuild(ui,ident):openPublicTeam(ui,ident),{testId:`rank-${kind}-${ident}`});view.setAttribute('aria-label',`Xem ${kind==='guild'?'Guild':'đội'} ${kind==='guild'?row.guild_name:row.team_name}`);line.append(view);table.append(line);
+    const view=ui.button('Xem',()=>kind==='guild'?openPublicGuild(ui,ident):openPublicTeam(ui,ident),{testId:`rank-${kind}-${ident}`});view.setAttribute('aria-label',`Xem ${kind==='guild'?'Guild':'đội'} ${kind==='guild'?row.guild_name:row.team_name}`);
+    if(kind==='guild'){
+      const viewAsset=ui.assets.get('zh_CN/gui_summer/controls/clan/button_view.png');
+      if(viewAsset)view.replaceChildren(assetImage(viewAsset,''));
+    }
+    line.append(view);table.append(line);
   }
   body.append(table);
   if(data?.amount!=null)ui.rankPages=Math.max(1,Math.ceil(Number(data.amount)/10));
