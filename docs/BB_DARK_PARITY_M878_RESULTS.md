@@ -1,7 +1,7 @@
 # M878 — cây Bạn bè và phần đầu FriendsFrame theo source Dark
 
-Build chuẩn bị `bb-dark-friends-m878-20261230`, nền live/Git M877 `fdd5ecd`.
-Kết quả phát hành/public được ghi sau triển khai.
+Build đã triển khai `bb-dark-friends-m878-20261230`, nền live/Git M877 `fdd5ecd`.
+Runtime chốt tại `fc264e3`.
 
 ## Giao diện và hành vi đã ghép
 
@@ -71,4 +71,31 @@ Các luật/UI/gameplay/sự kiện còn chưa xác minh ở M872–M877 vẫn g
   dữ liệu thật. Không page error hay lệnh ghi bị chặn.
 
 Chi tiết/giới hạn fixture tại [QA](QA_M878_FRIEND_TREE.md).
-Phát hành và kiểm tra public được bổ sung sau cập nhật.
+
+## Phát hành và kiểm tra website
+
+Đã push source/test/tài liệu lên GitHub/master và cập nhật năm tệp frontend
+lúc11:06 UTC ngày30/12/2026, sau guard không còn kết nối game/checkpoint mới.
+Không restart: game PID32198, cloudflared4392 giữ nguyên. Hai test Python chỉ ở
+staging, không đưa vào production. Backup code/SQLite:
+`/srv/bb-html5/backups/before-team-m878-release-20261230110651Z`.
+
+Origin/domain khớp5/5 hash và năm gzip đúng nội dung. Bốn ảnh thanh cuộn phụ
+thuộc qua domain cũng200 và đúng SHA. Health200, hai dịch vụ RUNNING, log mới
+không có ERROR/Traceback.
+
+Browser public đã xác nhận đúng build với `local_ui:false`, không thay code,
+catalog hoặc ảnh bằng bản local. Cả ba viewport đạt, không mismatch/page error
+hoặc lệnh ghi bị chặn. Track wheel đi34px; wheel thật trên viewport đi tiếp
+đến134px, kéo thumb đến189/190; refresh giữ90px. Cấp10/11/36, tiến triển frame,
+giảm chuyển động và tháo khung đều đạt; sau teardown không còn external effect.
+
+Tài khoản QA riêng; danh sách và thay đổi cấp chỉ trong bộ nhớ trang. Lượt
+refresh dùng phản hồi fixture cục bộ, không tạo quan hệ/mentor thật. Callback
+peer chỉ là mock nhận tham số; không gửi chat, yêu cầu bạn, chặn, lời mời hay
+thông báo đến người chơi khác.
+
+Ảnh/JSON public: `E:/ToolLo/KiemTien/reports/bangbang-team/m878/friends-public/`.
+Bộ sáu PNG trước/sau giữ nguyên bytes/SHA ở workspace điều phối:
+`reports/m878-deploy-review/REVIEW.html`. Một số ảnh giữ vị trí scroll90px theo
+ca thử; ảnh đầu1280×800 ở đầu danh sách.

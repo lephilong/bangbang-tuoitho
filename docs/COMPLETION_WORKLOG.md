@@ -231,3 +231,28 @@ SVIP6 lớn →54623d45eb4d2481115fb10b230facfe.png nhưng chưa có bytes; ba i
 PNGstrip Kim Cương cũng chưa tìm thấy. Không alias/sửa ảnh giả; M876 nativeFlash
 giữ nguyên. Phạm vi và các UI/luật chưa xác minh tại kết quả/source M877; không
 tuyên bố toàn game hoặc mọi giao diện đã hoàn thiện.
+
+M878 (30/12/2026), runtime `fc264e3`, build `bb-dark-friends-m878-20261230`:
+ghép cây Bạn bè theo active Dark, ba nhóm độc lập, kiểu chữ/glyph/hàng34px,
+thanh cuộn nguyên bản, khôi phục tên và huy hiệu cấp nhân vật. Strip cấp M875
+được dùng lại qua helper không đổi nội dung; theo dõi đổi metadata và hủy khi
+đóng/đổi cấp. Wheel viewport là native, track wheel34px, thumb sync đúng sau
+lọc/đổi nhóm; selection/focus và scroll giữ qua refresh. Không đổi API quan hệ;
+Sư Đồ chưa có data/luật local, popup và Enter API vẫn là adapter đã có.
+
+FullNode345, staging50; baseline27chỗ lệch→local/public ba kích thước đạt.
+Cuộn tin cậy bằng mouse.wheel, kéo/arrows, tên/avatar/cấp10/11/36, WAAPI và
+giảm chuyển động/cleanup đạt; không page error hay thao tác ghi thật. Dữ liệu
+quan hệ/cấp và status refresh là fixture trang, callback mock không gửi chat,
+kết bạn, chặn, mời hoặc thông báo. Bốn PNG scrollbar nguồn có sẵn đúngSHA.
+
+Đã push GitHub/master và triển khai năm frontend file sau guard0người chơi,
+không restart PID32198/cloudflared4392. Backup
+`/srv/bb-html5/backups/before-team-m878-release-20261230110651Z`.
+Origin5/domain5hash,5gzip,4ảnh phụ thuộc,health200,log mới0ERROR. Có sáu PNG
+review nguyên bytes; một số ở vị trí scroll90px đúng ca kiểm tra.
+
+Mở rộng tìm16.935 PNG ngoài roots đã rà,200 chữ ký cache và danh mục4archive
+(1ZIP không đọc được); chưa có hash đúng của năm ảnh yêu cầu. Không vẽ/alias
+ảnh thay thế. Xem báo cáo M878 để biết phạm vi và các UI/luật còn chưa xác minh;
+không coi cây/menu/kinh tế hay toàn game đã hoàn thiện100%.
