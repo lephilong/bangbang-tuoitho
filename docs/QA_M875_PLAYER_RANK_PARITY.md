@@ -22,9 +22,13 @@ Before fixture injection, the actual read-only M874 API leaderboard response exp
 
 The runner registered a disposable QA account, used actual read-only profile and leaderboard requests, and blocked purchase/apply/claim/inventory/guild/garage/event action routes. The browser reported no page errors or attempted blocked writes. Local mode served the current worktree UI and the exact original M875 strip PNGs. It was not a public deployed-build check; no `M875_EXPECT_BUILD` was asserted.
 
+## Public M875 deployment check
+
+The post-deployment public-only pass verified build `bb-dark-rank-fx-m875-20261230` with `M875_LOCAL_UI` unset. UI code, catalogs, and all image requests came from the live site; only in-memory fixture rows were substituted after actual leaderboard and own-rank reads settled. The same three viewports passed the player VIP/level checks and all eight ranked types, including type 5's static fallback. All three actual pre-fixture API rows exposed the three VIP fields with value 0. There were no page errors or blocked writes.
+
 ## Evidence
 
-JSON and viewport screenshots are in `E:/ToolLo/KiemTien/reports/bangbang-team/m875/player-rank-ranked-local6/`. The public M874 baseline is in `E:/ToolLo/KiemTien/reports/bangbang-team/m875/player-rank-baseline/` and records the pre-M875 missing VIP behavior; it is a red baseline, not a final public verification.
+Local JSON and screenshots are in `E:/ToolLo/KiemTien/reports/bangbang-team/m875/player-rank-ranked-local6/`. Public M875 JSON and screenshots are in `E:/ToolLo/KiemTien/reports/bangbang-team/m875/player-rank-public/`. The public M874 baseline is in `E:/ToolLo/KiemTien/reports/bangbang-team/m875/player-rank-baseline/` and records the pre-M875 missing VIP behavior; it is a red baseline, not a final public verification.
 
 Run the local check after building the stylesheet bundle from current source:
 
