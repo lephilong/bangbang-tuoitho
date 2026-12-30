@@ -11,7 +11,8 @@ Compared the local pre-change baseline with the M880 UI candidate using a headle
 - The native `lstAct`, `vboxQuest`, and `btnGoTo` nodes are visible. Source-hidden `cbSelected`, `_ActivityCenterFrame_Text3`, and `lblTimeCount` remain hidden.
 - Compared with the Dark 812×512 descriptor, the three native node geometries differ by at most 1 CSS pixel after scale normalization at all three sizes.
 - The event-description fallback displays the existing Vietnamese project summary instead of raw Chinese source description text.
-- Current unresolved presentation detail: reward item 2009038 appears as `9月消费宝箱` for events 309, 350, and 99124. The asset catalog identifies its art as `zh_CN/icon/item/gift_shenmiqiu04.png`; Vietnamese localization is still pending.
+- Reward item 2009038 was localized to “Hòm quà tiêu dùng tháng 9” for events 309, 350, and 99124; the candidate rerun has no remaining CJK text in any activity detail.
+- The candidate also removes the dialog-root outline that was visible in screenshots but was not part of source art.
 
 ## Source parity boundary
 
@@ -21,6 +22,7 @@ Source-verified direct routes are limited to activity IDs 39 (rank window), 309 
 
 - Baseline screenshots and JSON: `E:\ToolLo\KiemTien\reports\bangbang-team\m880\activity-baseline`
 - Candidate screenshots and JSON: `E:\ToolLo\KiemTien\reports\bangbang-team\m880\activity-candidate-asserted`
+- Latest localized candidate screenshots and JSON: `E:\ToolLo\KiemTien\reports\bangbang-team\m880\activity-candidate-localization-red` (the folder name was chosen before the localization fix; the JSON records `localizationPass: true` at all sizes).
 - Candidate viewport PNGs: `activity-1280x800.png`, `activity-1024x768.png`, `activity-800x600.png`
 
 ## Staging room smoke note
