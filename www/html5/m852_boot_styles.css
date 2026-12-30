@@ -1787,10 +1787,21 @@ body .m8-shell .m8-tank-library select,body .m8-shell .m8-tank-library select op
 .m833-legacy{position:absolute;left:29px;top:483px;width:180px;height:23px;border:1px solid #279cd1;border-radius:4px;background:linear-gradient(#1b86ae,#0c4b74);color:white;font-size:12px;cursor:pointer}
 .m833-quests .m831-notice{color:#ffea94}.m833-quests .m831-dialog{background:linear-gradient(#155a87,#103554);border-color:#56a6d3}.m833-quests .m831-button{background:linear-gradient(#3195c7,#155b8b);border-color:#67b7dc;color:white}
 
-.m833-friends [data-native-id=treeRelation]{display:flex!important;flex-direction:column;overflow:hidden!important;color:white}
-.m833-relation-header{flex:none;width:100%;height:30px;text-align:left;color:#e8f8ff;border:0;border-bottom:1px solid #1973a1;background:linear-gradient(#1c6b99,#104472);font:bold 13px Arial;cursor:pointer}
-.m833-relation-rows{flex:1;min-height:0;overflow:auto;scrollbar-width:thin;color:#b3d7ea;font:12px Arial}
-.m833-relation-entry{display:flex;align-items:center;gap:7px;width:100%;min-height:29px;background:transparent;border:0;color:#d5e7ef;font:13px Arial;text-align:left;cursor:pointer;padding:4px 8px}.m833-relation-entry:hover{background:#165c89}.m833-relation-entry .is-online{color:#72ff8b}
+.m833-friends [data-native-id=treeRelation]{display:block!important;overflow:hidden!important}
+.m833-friends .dark-friend-tree{position:absolute;inset:0 20px 0 0;overflow:hidden auto;pointer-events:auto;scrollbar-width:none}
+.m833-friends .dark-friend-tree::-webkit-scrollbar{display:none}
+.m833-friends .dark-friend-tree :is(.friend-group,.friend-entry){position:relative;box-sizing:border-box;display:block;width:100%;height:34px;border:0;text-align:left;background:transparent;color:#0b3541;text-shadow:none;white-space:nowrap;text-overflow:ellipsis;overflow:hidden;font:bold 15px Tahoma,Arial,sans-serif;padding:0 4px 0 23px;cursor:pointer}
+.m833-friends .dark-friend-tree .friend-entry{padding-left:36px}
+.m833-friends .dark-friend-tree button:hover{background:#c9efff}
+.m833-friends .dark-friend-tree .friend-entry[aria-expanded=true]{background:#006795;color:#072f42}
+.m833-friends .dark-friend-tree .friend-group::before{content:"";position:absolute;left:4px;top:10px;border:7px solid transparent;border-left:10px solid #ffb90b;filter:drop-shadow(0 1px #ad5200);transform-origin:5px 7px}
+.m833-friends .dark-friend-tree .friend-group[aria-expanded=true]::before{rotate:90deg}
+.m833-friends .dark-friend-tree .friend-entry::before,.m833-friends .dark-friend-tree .friend-entry::after{content:"";position:absolute;background:radial-gradient(circle at 35% 25%,#b8f5ff,#36abf4 55%,#1370b8);left:11px;top:6px;border-radius:50%;width:14px;height:14px}
+.m833-friends .dark-friend-tree .friend-entry::after{top:20px;left:12px;width:12px;height:7px;border-radius:8px 8px 2px 2px}
+.m833-friends .dark-scroll-track{position:absolute;z-index:3;width:18px;transform-origin:0 0;background-color:#04537f;pointer-events:auto}
+.m833-friends .dark-scroll-track button{position:absolute;left:0;width:18px;height:18px;padding:0;border:0;background-color:#08abd9;background-position:center;background-size:100% 100%;background-repeat:no-repeat;touch-action:none}
+.m833-friends .dark-scroll-track button:hover{filter:brightness(1.18)}
+.m833-friends .dark-scroll-track button:last-child{background-color:#00aaf6}
 .m833-friends .m831-dialog{width:380px;max-width:none;max-height:460px;background:linear-gradient(#155a87,#103554);border-color:#56a6d3}.m833-friends .m831-button{background:linear-gradient(#3195c7,#155b8b);border-color:#67b7dc;color:white}.m833-friends .m831-dialog>.m831-button{display:block;min-width:190px;margin:7px auto}.m833-friends .m831-notice{font-size:11px;white-space:normal;color:#ffea94}.m833-search-result{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:44px;border-bottom:1px solid #387096}.m833-search-result>span{flex:1;overflow-wrap:anywhere}.m833-search-result .m831-button{flex:none;padding:5px 9px}
 
 .m833-friends .m831-notice{background:rgba(7,46,75,.94);border-color:#3298c5}
