@@ -58,6 +58,16 @@ Remove-Item Env:\M874_LOCAL_UI
 
 Set `M874_EXPECT_BUILD` to make the browser runner reject any other page build.
 
+After deployment, the public-only form is:
+
+```powershell
+$env:M874_EXPECT_BUILD='bb-dark-guild-vip-m874-20261230'
+$env:M874_AUDIT_OUTPUT='E:\ToolLo\KiemTien\reports\bangbang-team\m874\guild-vip-public'
+python tests\browser_m874_guild_vip_readiness.py
+Remove-Item Env:\M874_EXPECT_BUILD
+Remove-Item Env:\M874_AUDIT_OUTPUT
+```
+
 The first public run is expected to fail its VIP assertion on M873 and save the
 red measurement before exiting nonzero. Current results and screenshots live
 under `E:/ToolLo/KiemTien/reports/bangbang-team/m874/`.
@@ -73,6 +83,14 @@ the stage scale, including 0.8× at 800×600. Guild rank 1–5 images and
 controls retained readable `Xem Guild ...` labels. Guild level art measured
 43×21.5 native pixels before stage scaling. Both runs had zero page errors and
 zero blocked write attempts.
+
+Post-deployment public-only run passed on `bb-dark-guild-vip-m874-20261230`
+with no local UI override. For the disposable account, native S1016 state and
+the same character's read-only `observechar.php` row agreed: VIP time, points
+and super VIP time were all zero in both views. The live account had no VIP
+entitlement. Active normal, expired and active super VIP rank values remained
+page-local fixture rows and caused no server mutations. Public JSON and
+screenshots are in `E:/ToolLo/KiemTien/reports/bangbang-team/m874/guild-vip-public/`.
 
 ## State and scope notes
 

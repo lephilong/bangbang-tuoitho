@@ -79,8 +79,10 @@ async def main():
             await page.wait_for_function(f"()=>__bbqa.outsideUI.screen==='{screen}'", timeout=30000)
             if tab:
                 await page.wait_for_function(f"()=>__bbqa.outsideUI.eventsTab==='{tab}'", timeout=15000)
+            if screen=='profile' and EXPECTED_BUILD:
+                await page.wait_for_function("()=>{const ui=__bbqa.outsideUI,c=__bbqa.client.state.meta?.character,p=ui.controller?.cache?.profile;return !!p&&!!c&&String(p.char_uuid)===String(c.charUuid)}", timeout=45000)
             await page.wait_for_timeout(5000 if tab else 900)
-            data = await page.evaluate(r'''()=>{const ui=__bbqa.outsideUI,root=document.querySelector('.m8-content:not([hidden])')||document.querySelector('[data-screen]')||document.body,vis=e=>{if(!e||e.hidden)return false;for(let n=e;n&&n!==document.body;n=n.parentElement){const s=getComputedStyle(n);if(n.hidden||s.display==='none'||s.visibility==='hidden')return false}const r=e.getBoundingClientRect();return r.width>0&&r.height>0},r=e=>{const b=e.getBoundingClientRect();return {x:b.x,y:b.y,w:b.width,h:b.height}},texts=[...root.querySelectorAll('h1,h2,h3,strong,p,span,label,button,[role=tab]')].filter(vis).map(e=>e.innerText?.trim()).filter(Boolean);return {screen:ui.screen,tab:ui.eventsTab||null,controller:ui.controller?.constructor?.name||null,loading:[...(ui.controller?.loading||[])],host:r(root),visibleText:texts.slice(0,120),visibleControls:[...root.querySelectorAll('button,input,select,textarea,[role=button]')].filter(vis).map(e=>({testid:e.dataset.testid||null,nativeId:e.dataset.nativeId||null,label:e.getAttribute('aria-label')||e.innerText?.trim().slice(0,80)||'',disabled:e.disabled,rect:r(e)})),vipData:ui.controller?.data?.vip||ui.cache?.vip||null,accountGuild:!!ui.snapshot?.account?.guild}}''')
+            data = await page.evaluate(r'''()=>{const ui=__bbqa.outsideUI,root=document.querySelector('.m8-content:not([hidden])')||document.querySelector('[data-screen]')||document.body,vis=e=>{if(!e||e.hidden)return false;for(let n=e;n&&n!==document.body;n=n.parentElement){const s=getComputedStyle(n);if(n.hidden||s.display==='none'||s.visibility==='hidden')return false}const r=e.getBoundingClientRect();return r.width>0&&r.height>0},r=e=>{const b=e.getBoundingClientRect();return {x:b.x,y:b.y,w:b.width,h:b.height}},texts=[...root.querySelectorAll('h1,h2,h3,strong,p,span,label,button,[role=tab]')].filter(vis).map(e=>e.innerText?.trim()).filter(Boolean),c=__bbqa.client.state.meta?.character||{},p=ui.controller?.cache?.profile||null,own=!!p&&String(p.char_uuid)===String(c.charUuid),n=v=>Number.isFinite(Number(v))?Number(v):null,s1016={vipTime:n(c.vipTime),vipPoints:n(c.vipPoints),superVipTime:n(c.superVipTime)},observechar=own?{vipTime:n(p.char_vip_time),vipPoints:n(p.char_vippoint),superVipTime:n(p.char_super_vip_time)}:null;return {screen:ui.screen,tab:ui.eventsTab||null,controller:ui.controller?.constructor?.name||null,loading:[...(ui.controller?.loading||[])],host:r(root),visibleText:texts.slice(0,120),visibleControls:[...root.querySelectorAll('button,input,select,textarea,[role=button]')].filter(vis).map(e=>({testid:e.dataset.testid||null,nativeId:e.dataset.nativeId||null,label:e.getAttribute('aria-label')||e.innerText?.trim().slice(0,80)||'',disabled:e.disabled,rect:r(e)})),vipData:ui.controller?.data?.vip||ui.controller?.cache?.vip||null,ownVipCrossCheck:{sameCharacter:own,s1016,observechar,match:!!observechar&&Object.keys(s1016).every(k=>s1016[k]!==null&&observechar[k]===s1016[k])},accountGuild:!!ui.snapshot?.account?.guild}}''')
             item = {'screen':screen,'tab':tab,'readyMeasurement':data,'viewports':[]}
             for width, height in SIZES:
                 await page.set_viewport_size({'width':width,'height':height})
@@ -117,9 +119,12 @@ async def main():
                 rank_result['kinds'].append({'kind':kind,'width':width,'height':height,'rows':measure})
                 await page.screenshot(path=str(OUT / f'rank-fixture-{kind}-{width}x{height}.png'),full_page=True)
         report['rankVipFixture']=rank_result
+        report['s1016OwnProfileCrossCheck']=next((s['readyMeasurement']['ownVipCrossCheck'] for s in report['screens'] if s['screen']=='profile'),None)
         (OUT / 'guild-vip-readiness.json').write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding='utf-8')
         assert not report['errors'], report['errors']
         assert not report['blocked_posts'], f'Unexpected attempted POST writes: {report["blocked_posts"]}'
+        if EXPECTED_BUILD:
+            assert report['s1016OwnProfileCrossCheck'] and report['s1016OwnProfileCrossCheck']['match'], report['s1016OwnProfileCrossCheck']
         for view in rank_result['kinds']:
             rows=view['rows']
             assert len(rows)==(5 if view['kind']=='guild' else 3), view
