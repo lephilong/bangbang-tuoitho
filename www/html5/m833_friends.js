@@ -30,10 +30,12 @@ export class M833Friends extends M831Events{
   this.searchInput.oninput=()=>this.renderList();this.q('btnAddFriend').dataset.testid='friends-native-add';this.q('btnAddBlack').dataset.testid='friends-native-block';
   Object.assign(this.statusLine.style,{left:'28px',top:'552px',width:'268px',height:'28px'});Object.assign(this.retry.style,{left:'29px',top:'580px',width:'266px',height:'22px'});
  }
- render(){if(!this.data)return;const c=this.client.state?.meta?.character||{};this.t('lblPlayerName',c.name||'');
-  const avatar=this.assets.get(this.assets.chrome?.avatars?.[String(c.avatarId)]);if(avatar)this.native.setImage(this.q('imgHead'),avatar);
-  this.renderLevel(c.level);this.renderList();this.native.layout();this.refresh();
+ render(){if(!this.data)return;this.renderCharacterHeader();this.renderList();this.native.layout();this.refresh();
  }
+ renderCharacterHeader(){const c=this.client.state?.meta?.character||{},key=JSON.stringify([c.name,c.avatarId,c.level]);if(key===this.headerKey)return;this.headerKey=key;this.t('lblPlayerName',c.name||'');
+  const avatar=this.assets.get(this.assets.chrome?.avatars?.[String(c.avatarId)]);if(avatar)this.native.setImage(this.q('imgHead'),avatar);this.renderLevel(c.level);
+ }
+ update(){super.update();if(this.disposed)return;const before=this.headerKey;this.renderCharacterHeader();if(before!==this.headerKey)this.native.layout();}
  renderLevel(value){const host=this.q('cvsCharLevel'),level=Number(value),key=String(value);if(!Number.isFinite(level)||level<1){const old=host.querySelector('[data-native-level-effect]');old?.dispose?.();old?.remove();host.hidden=true;delete host.dataset.charLevel;return;}if(host.dataset.charLevel===key)return;
   const old=host.querySelector('[data-native-level-effect]');old?.dispose?.();old?.remove();const badge=this.assets.get(`chrome.charLevel${level}`);host.hidden=!badge;
   if(!badge){delete host.dataset.charLevel;return;}host.dataset.charLevel=key;this.native.setImage(host.querySelector('[data-native-id="imgRank"]')||host,badge);
