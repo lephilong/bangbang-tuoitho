@@ -379,23 +379,34 @@ def list_friends(username: str) -> dict:
     return {"success": True, "friends": friends}
 
 
-def search_players(username: str, query: str = "") -> dict:
+def search_players(username: str, query: str = "", *, exact: bool = False) -> dict:
     ident = characters.for_username(username)
     q = query.strip().casefold()
+    # The native Friends input adds a display name, rather than choosing a
+    # substring result. This opt-in adapter must never fall back to an ID or
+    # login name. Keep multiple same-name results so the caller can refuse an
+    # ambiguous target instead of silently selecting the newest character.
+    if exact and not 1 <= len(query.strip()) <= 32:
+        return {"success": True, "players": [], "profileId": ident}
     with storage.connection() as db:
         friend_ids = {
             int(r[0]) for r in db.execute("SELECT friend_id FROM bb_friends WHERE profile_id=?", (ident,)).fetchall()
         }
+        blocked_ids = {
+            int(r[0]) for r in db.execute("SELECT blocked_id FROM bb_relation_blocks WHERE profile_id=?", (ident,))
+        }
         rows = db.execute(
             "SELECT c.profile_id, c.username, w.state FROM characters c "
             "JOIN worlds w ON w.profile_id=c.profile_id ORDER BY c.profile_id DESC"
-        ).fetchall()
+        )
         results = []
         for pid, uname, wstate in rows:
             if int(pid) == ident or account_lifecycle.blocked(db, uname):
                 continue
             name = json.loads(wstate).get("name") or uname
-            if q and q not in str(pid).casefold() and q not in uname.casefold() and q not in name.casefold():
+            if exact and q != name.casefold():
+                continue
+            if not exact and q and q not in str(pid).casefold() and q not in uname.casefold() and q not in name.casefold():
                 continue
             online = characters.profile_is_online(int(pid))
             results.append({
@@ -404,6 +415,7 @@ def search_players(username: str, query: str = "") -> dict:
                 "name": name,
                 "online": online,
                 "isFriend": int(pid) in friend_ids,
+                "blocked": int(pid) in blocked_ids,
             })
             if len(results) >= 25:
                 break

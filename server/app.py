@@ -360,7 +360,8 @@ class Handler(SimpleHTTPRequestHandler):
             import social_quests
             qs = parse_qs(urlparse(self.path).query)
             q = (qs.get("q") or [""])[0]
-            return self._json(200, social_quests.search_players(session["username"], q))
+            exact = (qs.get("exact") or [""])[0] == "1"
+            return self._json(200, social_quests.search_players(session["username"], q, exact=exact))
         if path == "/health":
             from cpp_backend import status as acceleration_status
             with connection() as db:
