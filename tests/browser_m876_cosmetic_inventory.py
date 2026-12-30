@@ -89,6 +89,14 @@ async def main():
                 category['viewports'][-1]['empty']=empty
             report['categories'].append(category)
             await page.evaluate("k=>{const c=__bbqa.outsideUI.controller;c.page=0;c.snapshot={...c.snapshot,meta:window.__m876[`meta${k}`]};c.render()}",kind)
+        await page.evaluate(r'''()=>{const c=__bbqa.outsideUI.controller;window.__m876.calls=[];window.__m876.originalUseCosmeticItem=c.useCosmeticItem.bind(c);c.useCosmeticItem=(container,item,context)=>window.__m876.calls.push({container,slotNo:item?.slotNo,uuid:item?.uuid,epoch:context?.epoch,generation:context?.generation});c.bag=4;c.page=0;c.snapshot={...c.snapshot,meta:window.__m876.meta4};c.render()}''')
+        await page.get_by_test_id('bag-item-2801001').wait_for(state='visible',timeout=10000)
+        await page.get_by_test_id('bag-item-2801001').click()
+        mouse_calls=await page.evaluate('()=>window.__m876.calls.slice()')
+        await page.evaluate("()=>{const c=__bbqa.outsideUI.controller;c.bag=7;c.page=0;c.snapshot={...c.snapshot,meta:window.__m876.meta7};c.render()}")
+        keyboard=page.get_by_test_id('bag-item-2900001');await keyboard.wait_for(state='visible',timeout=10000);await keyboard.focus();await page.keyboard.press('Enter')
+        report['callbackChecks']={'mouse':mouse_calls,'afterKeyboard':await page.evaluate('()=>window.__m876.calls.slice()')}
+        await page.evaluate("()=>{const c=__bbqa.outsideUI.controller;c.useCosmeticItem=window.__m876.originalUseCosmeticItem;c.snapshot={...c.snapshot,meta:window.__m876.meta7};c.render()}")
         report['totalExtraButtons']=total_extra
         report['guard']=await page.evaluate("()=>__bbqa.shopGuard")
         report['build']=await page.evaluate("()=>document.querySelector('meta[name=bb-runtime-build]')?.content||null")
@@ -98,6 +106,10 @@ async def main():
         assert not report['blockedWrites'],report['blockedWrites']
         assert report['guard']['useCosmetic']==0,report['guard']
         assert total_extra==EXPECTED_EXTRA,f'Expected {EXPECTED_EXTRA} extra green equip buttons, observed {total_extra}; see {OUT / "cosmetic-inventory.json"}'
+        calls=report['callbackChecks']['afterKeyboard']
+        assert len(report['callbackChecks']['mouse'])==1 and len(calls)==2,calls
+        assert calls[0]['container']==4 and calls[0]['slotNo']==0 and calls[0]['uuid']=='m876-4-0',calls
+        assert calls[1]['container']==7 and calls[1]['slotNo']==0 and calls[1]['uuid']=='m876-7-0',calls
         for category in report['categories']:
             for viewport in category['viewports']:
                 rows=viewport['permanentAndTimed']['cards']
@@ -108,6 +120,7 @@ async def main():
                     assert row['cardTitle']==row['name'] or row['nameTitle']==row['name'],viewport
                     assert not row['extra'],viewport
                 assert rows[1]['portrait']['pressed']=='true' and rows[0]['portrait']['pressed']=='false',viewport
+                assert not rows[0]['portrait']['disabled'] and rows[1]['portrait']['disabled'] and rows[2]['portrait']['disabled'],viewport
                 assert rows[2]['fee'] and rows[2]['fee']['disabled'],viewport
                 expired=viewport['expired']['cards'][0]
                 assert expired['portrait']['disabled'] and expired['fee'] and expired['fee']['disabled'],viewport
