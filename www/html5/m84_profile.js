@@ -73,17 +73,14 @@ function profileCompanionBadge(ui){
   return badge;
 }
 function number(value){return String(Math.max(0,Math.trunc(Number(value)||0)));}
-export function profileSectionName(assets,sectionId,native={}){
+export function profileSectionName(assets,sectionId){
   const id=Number(sectionId);
-  if(id>0){
-    if(id===18)return 'Thách Đấu';
-    const name=assets?.flowPresentation?.sections?.[id]?.name;
-    if(typeof name==='string'&&name)return name;
-    const rows=assets?.definitions?.tables?.['PvpSectionTemplate_table.xml'];
-    const row=Array.isArray(rows)?rows.find(item=>+item.nSectionMode===1&&+item.nSectonId===id):null;
-    return row?.szSectionName||'Chưa xếp hạng';
-  }
-  return native.LAADER_SECTION_TEXT4||'';
+  if(id===18)return 'Thách Đấu';
+  const name=assets?.flowPresentation?.sections?.[id]?.name;
+  if(typeof name==='string'&&name)return name;
+  const rows=assets?.definitions?.tables?.['PvpSectionTemplate_table.xml'];
+  const row=Array.isArray(rows)?rows.find(item=>+item.nSectionMode===1&&+item.nSectonId===id):null;
+  return row?.szSectionName||'Chưa xếp hạng';
 }
 function valueBox(ui,value,x,y,{width=82,size=13,align='right',padding=8}={}){
   const host=at(element('span',null,'m84-native-value'),x,y,width,27);

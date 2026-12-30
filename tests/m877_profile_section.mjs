@@ -13,7 +13,7 @@ test('profile section names follow active Dark mapping and local source catalog'
   assert.equal(profileSectionName(assets,2),'Đồng II');
   assert.equal(profileSectionName(assets,18),'Thách Đấu');
   assert.equal(profileSectionName(assets,999),'Chưa xếp hạng');
-  assert.equal(profileSectionName(assets,0,{LAADER_SECTION_TEXT4:'Không Huy Chương'}),'Không Huy Chương');
+  assert.equal(profileSectionName(assets,0),'Chưa xếp hạng');
 });
 
 test('profile section lookup follows the source table fallback',()=>{
