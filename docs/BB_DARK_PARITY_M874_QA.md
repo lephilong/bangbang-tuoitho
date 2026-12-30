@@ -29,16 +29,17 @@ server account state, source assets, UI catalog or eligibility.
 
 ## M874 fix and QA
 
-The UI worker's source-matched `m82_leaderboard.js` change is cherry-picked as
-`c48f481` on this QA branch. The reproducible browser fixture is
+The UI worker's source-matched changes are cherry-picked as `c48f481`,
+`92da4b9` and `fb459e6` on this QA branch. The reproducible browser fixture is
 [`browser_m874_guild_vip_readiness.py`](../tests/browser_m874_guild_vip_readiness.py).
 It registers a disposable account, blocks the relevant write routes, and records
 actual Guild/inventory/profile/VIP surfaces at 1280×800, 1024×768 and 800×600.
-It then injects six short-lived rows into the page's in-memory leaderboard cache
-and renders the actual group-rank UI with the original loaded assets. The rows
-cover active normal VIP, expired VIP and active super VIP for both Guild and
-Team. Assertions require the small source badge path, no expired badge, and
-Guild level art.
+It then injects short-lived rows into the page's in-memory leaderboard cache and
+renders the actual group-rank UI with the original loaded assets. The fixture
+covers active normal VIP, expired VIP and active super VIP for both Guild and
+Team. Guild rows exercise all five native rank images and the native view
+button. Assertions check resolved source asset URLs and sizes, no expired badge,
+the 43-pixel native Guild level badge, and the accessible Xem label.
 
 Run public baseline:
 
@@ -55,6 +56,8 @@ python tests\browser_m874_guild_vip_readiness.py
 Remove-Item Env:\M874_LOCAL_UI
 ```
 
+Set `M874_EXPECT_BUILD` to make the browser runner reject any other page build.
+
 The first public run is expected to fail its VIP assertion on M873 and save the
 red measurement before exiting nonzero. Current results and screenshots live
 under `E:/ToolLo/KiemTien/reports/bangbang-team/m874/`.
@@ -65,7 +68,10 @@ was green at all six cases: normal VIP 12 matched the original `V12` asset,
 expired normal VIP emitted no badge, active super VIP 12 matched original
 `super/SV12`, and all Guild leader rows included level art. Original asset URLs
 were compared through the live asset manifest; rendered dimensions followed
-the stage scale, including 0.8× at 800×600. Both runs had zero page errors and
+the stage scale, including 0.8× at 800×600. Guild rank 1–5 images and
+`clan/button_view.png` matched source asset URLs and scaled dimensions; the view
+controls retained readable `Xem Guild ...` labels. Guild level art measured
+43×21.5 native pixels before stage scaling. Both runs had zero page errors and
 zero blocked write attempts.
 
 ## State and scope notes
