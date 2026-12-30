@@ -645,7 +645,7 @@ class MultiplayerGate:
         try:
             if mid == 607:
                 rooms = [self.wire.serialize_room_info(room_id=r['room_id'], num=r['human_count'],
-                    max_num=r['capacity'], map_id=0 if r['kind']=='random' else r['map_id'], mode=r['mode'], state=2 if r['matching'] else 0, is_validate=1, password=int(r['locked']),
+                    max_num=r['capacity'], map_id=0 if r['kind']=='random' else r['map_id'], mode=r['mode'], state=2 if r['matching'] else 0, is_validate=1,
                     room_type=r['room_type'], name=r['name']) for r in self.hub.list_rooms() if r['kind']!='team_pve']
                 self.conn.sendall(self.wire.make_hall_display_list(rooms=rooms))
                 return True

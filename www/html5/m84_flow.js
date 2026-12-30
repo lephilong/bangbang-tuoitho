@@ -298,11 +298,24 @@ export function updateNativeHall(ui){
     }
     if(room.locked)row.append(label('🔒',115,3,24,22,'m817-room-lock'));
     const status=get(ui,view.status);row.append(art(ui,view.status,385.5+259-status.width/2,2));
-    const join=button(ui,'roomlist_btn_join_t','Gia nhập đội '+room.roomId,()=>room.locked?showRoomAccess(ui,{code:String(room.roomId)}):ui.run(()=>ui.client.joinRoom(room.roomId)),719,2,{testId:'m8-join-'+room.roomId});
+    const join=button(ui,'roomlist_btn_join_t','Gia nhập đội '+room.roomId,()=>ui.run(()=>joinHallRoom(ui,room)),719,2,{testId:'m8-join-'+room.roomId});
     join.disabled=busy||queued||!view.joinable;row.append(join);return row;
   }));
 }
 export function showFindRoom(ui){return showRoomAccess(ui);}
+async function joinHallRoom(ui,room){
+  const code=String(room.roomId),generation=ui.client.generation,account=ui.state.accountId,token=ui.screenToken;
+  if(room.locked)return showRoomAccess(ui,{code});
+  try{return await ui.client.joinRoom(room.roomId);}
+  catch(error){
+    // Native RoomInfo has no separate lock field. Let the authenticated room
+    // command require a password rather than inventing an extra wire byte.
+    if(error.code==='password_required'&&ui.client.generation===generation&&ui.state.accountId===account
+        &&ui.screenToken===token&&ui.screen==='hall'&&ui.state.phase==='ready'&&ui.state.play.phase==='lobby')
+      return showRoomAccess(ui,{code});
+    throw error;
+  }
+}
 function createRoomCard(ui,person,slot,camp,selfCamp,seat=null){
   const managed=sharedWaitingRoom(ui.state),random=managed?.kind==='random',host=managed?.owner_id===ui.state.accountId,mutations=[];
   if(random||managed?.kind==='team_pve')return createTallRoomCard(ui,person,slot,host,seat);
