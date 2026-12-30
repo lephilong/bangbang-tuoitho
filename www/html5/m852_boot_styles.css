@@ -1806,6 +1806,10 @@ body .m8-shell .m8-tank-library select,body .m8-shell .m8-tank-library select op
 
 .m833-friends .m831-notice{background:rgba(7,46,75,.94);border-color:#3298c5}
 
+/* Original Dark FriendsOptionFrame interaction styles (stylesheet SHA aa6ea5c9… ). */
+.dark-player-options .native-button:enabled:hover{filter:brightness(1.2);background-color:#b6e4f7!important;cursor:pointer}
+.dark-player-options .native-button:disabled{cursor:default}
+
 /* m834_gifts.css */
 .m834-gifts .m831-notice{color:#ffea94;white-space:normal;background:rgba(7,46,75,.94);border-color:#3298c5}.m834-gifts .m831-dialog{background:linear-gradient(#155a87,#103554);border-color:#56a6d3}.m834-gifts .m831-button,.m834-button{background:linear-gradient(#3195c7,#155b8b);border:1px solid #67b7dc;border-radius:5px;color:white;cursor:pointer}.m834-code-row{padding:9px;border-bottom:1px solid #387096}.m834-code-row strong{color:#ffe48d}.m834-code-row small{display:block;margin-bottom:5px}.m834-gift-input{z-index:100!important}.m834-gift-input input{color:white}
 .m834-mail [data-native-id=lstMail]{overflow:hidden!important}.m834-mail [data-native-id=txtMailContent]{white-space:pre-wrap!important;overflow:auto!important;line-height:19px!important;color:#07557b!important}.m834-mail [data-native-id=lblMailTitle]{max-width:285px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
