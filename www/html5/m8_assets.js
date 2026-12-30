@@ -21,6 +21,20 @@ import {loadM81334Skins,mergeM81334Menus} from './m81334_skins.js';
 import {loadM81335Skins,mergeM81335Menus} from './m81335_skins.js';
 import {loadM81335Icons,mergeM81335IconsMenus} from './m81335_icons.js';
 import {loadM81338LevelLooks,mergeM81338LevelLooksMenus,m81338VisualExternal} from './m81338_level_looks.js';
+import {M875_LEVEL_STRIPS,M875_RANK_STRIPS} from './m875_rank_effects_catalog.js';
+
+export function mergeM875RankEffects(assets) {
+  const installed=[];
+  for(const [id,strip] of Object.entries(M875_LEVEL_STRIPS)) {
+    const key=`chrome.charLevelEffect${id}`,original=assets.get(key);
+    // Preserve the original SWF alias and other menu callers. The active Dark
+    // renderer overlays strip metadata only on this chrome lookup key.
+    if(original?.source?.sha256!==strip.sourceSha256)continue;
+    assets.resources.set(key,{...original,levelStrip:strip});installed.push(id);
+  }
+  assets.flowPresentation.rankStrips={...M875_RANK_STRIPS};
+  return {levelIds:installed,rankIds:Object.keys(M875_RANK_STRIPS)};
+}
 
 /** Counts completed native hash-verified reads during the inherited asset gate.
  * The discovered total can grow. No timer or native progress packet is invented.
@@ -182,6 +196,7 @@ export class M8UIAssets {
       'm81335_skins_catalog.json':skins35.sha256});
     await mergeM821Menus(this,await loadM821Skins());
     mergeEventItems(this);
+    this.rankEffectsPresentation=mergeM875RankEffects(this);
     // Flash's preload module already has its embedded artwork when the screen
     // opens. Decode its small fixed image set at UI startup as well, avoiding a
     // first loading frame containing tanks floating over an empty background.
