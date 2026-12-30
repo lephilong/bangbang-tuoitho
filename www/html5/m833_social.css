@@ -27,6 +27,7 @@
 .m833-friends .dark-scroll-track{position:absolute;z-index:3;width:18px;transform-origin:0 0;background-color:#04537f;pointer-events:auto}
 .m833-friends .dark-scroll-track button{position:absolute;left:0;width:18px;height:18px;padding:0;border:0;background-color:#08abd9;background-position:center;background-size:100% 100%;background-repeat:no-repeat;touch-action:none}
 .m833-friends .dark-scroll-track button:hover{filter:brightness(1.18)}
+.m833-friends .dark-scroll-track button:last-child{background-color:#00aaf6}
 .m833-friends .m831-dialog{width:380px;max-width:none;max-height:460px;background:linear-gradient(#155a87,#103554);border-color:#56a6d3}.m833-friends .m831-button{background:linear-gradient(#3195c7,#155b8b);border-color:#67b7dc;color:white}.m833-friends .m831-dialog>.m831-button{display:block;min-width:190px;margin:7px auto}.m833-friends .m831-notice{font-size:11px;white-space:normal;color:#ffea94}.m833-search-result{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:44px;border-bottom:1px solid #387096}.m833-search-result>span{flex:1;overflow-wrap:anywhere}.m833-search-result .m831-button{flex:none;padding:5px 9px}
 
 .m833-friends .m831-notice{background:rgba(7,46,75,.94);border-color:#3298c5}

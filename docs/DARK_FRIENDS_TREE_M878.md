@@ -17,6 +17,9 @@ helper `ut()` begins at decoded-character offset `852,564` (UTF-8 byte
 it resolves `chrome.charLevelN`, hides the level host only when that asset is
 absent, and attaches the matching original `levelStrip` where available. The
 M878 adapter reuses the verified M875 WAAPI strip helper and manager lifecycle.
+The track refreshes its thumb after each list rebuild/scroll, scrolls by 34px
+for arrow buttons and track wheel input, and keeps pointer-drag distance scaled
+to the logical 316px track.
 
 Active CSS is
 `E:/ToolLo/KiemTien/reports/bangbang-team/m871/dark-ui-source/stylesheet-aa6ea5c9.css`,
