@@ -22,6 +22,27 @@ const NAMES={1:'Đấu đội',2:'Siêu giải đấu',3:'Giải đấu vui vẻ
 const DESCRIPTIONS={1:'Cùng đồng đội tham gia giải đấu theo lịch sự kiện.',2:'Giải đấu theo lịch mở của máy chủ.',3:'Tham gia các trận đấu sự kiện để nhận vật phẩm.',4:'Trận đấu sự kiện với phần thưởng vật liệu và ngọc.',5:'Đối đầu Kẻ Hủy Diệt theo lịch sự kiện.',14:'Tham gia xếp hạng từ 09:00 đến 22:00 hằng ngày.',28:'Chế độ Hỏa lực theo lịch sự kiện.',32:'Chế độ Bóng lửa theo lịch sự kiện.',107:'Hàng hóa chung toàn máy chủ. Số lượng và kỳ làm mới được cập nhật trực tiếp.',137:'Dùng Vé Vòng Quay để quay thưởng; đổi Vé VP lấy trứng Tank.',135:'Vòng quay sự kiện riêng, mở theo lịch máy chủ.',7:'Quà tri ân dành cho người chơi quay trở lại.',16:'Phần thưởng online trong khung giờ cao điểm.',35:'Mua chung vật phẩm trong thời gian sự kiện.',36:'Gói đầu tư và quà theo mốc sự kiện.',42:'Phần thưởng trao theo giờ máy chủ.',124:'Quà theo cấp nhân vật, Tank và trợ thủ.',40:'Cùng tiếp lửa để mở các mốc thưởng toàn máy chủ.'};
 const el=(tag,text,cls)=>Object.assign(document.createElement(tag),{className:cls||'',...(text==null?{}:{textContent:String(text)})});
 
+function attachActivityScroll(container,viewport,assets){
+ const urls=Object.fromEntries(['up','down','block','bk'].map(kind=>[kind,assets.get(`flow.scrollbar_${kind}`)?.url]));
+ if(Object.values(urls).some(url=>!url))return {sync(){},dispose(){}};
+ const track=el('div',null,'dark-scroll-track');
+ Object.assign(track.style,{position:'absolute',left:'230px',top:'83px',width:'18px',height:'392px',zIndex:'3',transformOrigin:'0 0',background:`#04537f url("${urls.bk}") center/100% 100%`,pointerEvents:'auto'});
+ viewport.classList.add('dark-scroll-content','dark-bbd-scroll');
+ Object.assign(viewport.style,{display:'flex',flexDirection:'column',overflowY:'auto',overflowX:'hidden',scrollbarWidth:'none'});
+ const button=(kind,label)=>{const node=el('button');node.type='button';node.title=label;node.setAttribute('aria-label',label);node.dataset.testid=`activity-native-scroll-${kind}`;Object.assign(node.style,{position:'absolute',left:'0',width:'18px',height:'18px',padding:'0',border:'0',background:`#08abd9 url("${urls[kind]}") center/100% 100% no-repeat`,touchAction:'none'});track.append(node);return node;};
+ const up=button('up','Lên'),down=button('down','Xuống'),thumb=button('block','Kéo để cuộn');down.style.bottom='0';thumb.style.backgroundColor='#00aaf6';
+ const abort=new AbortController(),height=392,step=77;
+ const metrics=()=>{const client=viewport.clientHeight,max=Math.max(0,viewport.scrollHeight-client),travel=height-36,thumbHeight=Math.max(18,Math.round(travel*client/Math.max(1,client+max)));return{client,max,travel,thumbHeight,range:Math.max(1,travel-thumbHeight)};};
+ const sync=()=>{const m=metrics();thumb.style.height=`${m.thumbHeight}px`;thumb.hidden=!m.max;thumb.style.top=`${18+(m.max?m.range*viewport.scrollTop/m.max:0)}px`;};
+ up.addEventListener('click',()=>{viewport.scrollTop-=step;},{signal:abort.signal});down.addEventListener('click',()=>{viewport.scrollTop+=step;},{signal:abort.signal});
+ viewport.addEventListener('scroll',sync,{passive:true,signal:abort.signal});
+ track.addEventListener('wheel',event=>{if(!event.ctrlKey){event.preventDefault();viewport.scrollTop+=step*Math.sign(event.deltaY);}},{passive:false,signal:abort.signal});
+ track.addEventListener('click',event=>{event.stopPropagation();if(event.target!==track)return;const rect=track.getBoundingClientRect(),scale=height/Math.max(1,rect.height),local=(event.clientY-rect.top)*scale;viewport.scrollTop+=viewport.clientHeight*(local>thumb.offsetTop?1:-1);},{signal:abort.signal});
+ thumb.addEventListener('pointerdown',event=>{event.preventDefault();thumb.setPointerCapture(event.pointerId);const rect=track.getBoundingClientRect(),scale=height/Math.max(1,rect.height),startY=event.clientY,startScroll=viewport.scrollTop,m=metrics(),scrollPerPixel=scale*m.max/m.range;const move=next=>{viewport.scrollTop=startScroll+(next.clientY-startY)*scrollPerPixel;};const end=()=>{thumb.removeEventListener('pointermove',move);thumb.removeEventListener('lostpointercapture',end);};thumb.addEventListener('pointermove',move,{signal:abort.signal});thumb.addEventListener('lostpointercapture',end,{once:true,signal:abort.signal});},{signal:abort.signal});
+ container.append(track);const observer=new ResizeObserver(sync);observer.observe(viewport);sync();
+ return {sync,dispose:()=>{abort.abort();observer.disconnect();track.remove();}};
+}
+
 const alwaysOpen={309:'mystery',990040:'bonfire',350:'wheel',99124:'growth',99036:'finance',351:'roulette14',99035:'cloud',99007:'returning',99016:'online_peak',99042:'online_rewards',4:'pvp_drop',6:'pvp_drop',7:'pvp_drop',1:'team_ladder',2:'team_cup',401:'firepower',402:'firepower',3:'happy',5:'happy',403:'fireball',404:'fireball'};
 const scheduledPanels=new Set(['pvp_drop','team_ladder','team_cup','firepower','happy','fireball']);
 export function activityImplemented(row){return row.nId===39||row.nId===8||Object.hasOwn(alwaysOpen,row.nId);}
@@ -66,184 +87,113 @@ function activityTime(row){
 
 export class M834Activities extends M831Events{
  constructor(options){super({...options,mode:'activities',nativeComponent:'ActivityCenterFrame',nativeCatalog:C,stageSize:{width:1000,height:600},apiBase:'/api/netzone-gifts/',storagePrefix:'bb-m834-activities:'});this.onNavigate=options.onNavigate||(()=>{});}
+ notice(text,error=false){
+  super.notice(text,error);
+  if(this.mode==='activities'&&!this.data&&text){const desc=this.q?.('txtQuestDesc');if(desc)desc.textContent=text;}
+ }
  initExtra(){
   Object.assign(this.surface.style,{inset:'auto',left:'94px',top:'44px',width:'812px',height:'512px'});
   this.root.classList.add('m834-activities');
   this.root.setAttribute('aria-label','Trung tâm sự kiện');
-  for(const id of ['lstAct','vboxQuest','btnGoTo','cbSelected','_ActivityCenterFrame_Text3','lblTimeCount'])this.hide(id);
+  for(const id of ['cbSelected','_ActivityCenterFrame_Text3','lblTimeCount'])this.hide(id);
   this.q('btnClose').dataset.testid='activity-close';
-  this.selectedActivity=C.activities[0];
-  const panel=el('div',null,'m856-activity-panel');
-  const sidebar=el('aside',null,'m856-activity-sidebar');
-  this.eventFilter=el('select');
-  this.eventFilter.dataset.testid='activity-filter';
-  this.eventFilter.setAttribute('aria-label','Lọc sự kiện');
-  for(const [value,label] of [['all','Tất cả sự kiện'],['available','Sự kiện có sẵn'],['locked','Sự kiện chưa mở']]){
-   const option=el('option',label+' ('+filterActivities(C.activities,value).length+')');
-   option.value=value;
-   this.eventFilter.append(option);
-  }
-  this.eventFilter.onchange=()=>{
-   const rows=filterActivities(C.activities,this.eventFilter.value);
-   if(!rows.includes(this.selectedActivity))this.selectedActivity=rows[0];
-   this.list.scrollTop=0;
-   this.render();
-  };
-  this.list=el('div',null,'m834-activity-list');
-  sidebar.append(this.eventFilter,this.list);
-  const main=el('section',null,'m856-activity-main');
-  this.activityDetails=el('div',null,'m856-activity-details');
-  const footer=el('footer',null,'m856-activity-footer');
-  this.statusLine.removeAttribute('style');
-  const actions=el('div',null,'m856-activity-actions');
-  this.rulesButton=this.button('Luật & điều kiện',()=>this.showSourceGuide(),'activity-source-guide');
-  this.rulesButton.hidden=true;
-  this.goButton=this.button('Đến sự kiện',()=>this.action('btnGoTo'),'activity-go');
-  this.goButton.disabled=true;
-  actions.append(this.rulesButton,this.goButton);
-  footer.append(this.statusLine,actions);
-  main.append(this.activityDetails,footer);
-  panel.append(sidebar,main);
-  this.root.append(panel);
+  this.activities=C.activities.filter(row=>row.szTimeDesc);
+  this.selectedActivity=this.activities[0]||null;
+  this.list=this.q('lstAct');
+  this.detail=this.q('vboxQuest');
+  this.goButton=this.q('btnGoTo');
+  this.goButton.dataset.testid='activity-go';
+  this.goButton.setAttribute('aria-label','Đến sự kiện');
+  this.list._native.flowLayout='rows';
+  Object.assign(this.list.style,{display:'flex',flexDirection:'column',overflowY:'auto',overflowX:'hidden',scrollbarWidth:'none'});
+  Object.assign(this.detail.style,{display:'flex',flexDirection:'column',overflowY:'auto',overflowX:'hidden'});
+  // The Dark client has no visible status strip on this frame. Keep transport
+  // feedback available to assistive technology without adding a new UI element.
+  Object.assign(this.statusLine.style,{position:'absolute',width:'1px',height:'1px',padding:'0',margin:'-1px',overflow:'hidden',clip:'rect(0,0,0,0)',whiteSpace:'nowrap',border:'0'});
+  this.activityScroll=attachActivityScroll(this.root,this.list,this.assets);
   this.activityTimer=setInterval(()=>this.refresh(),1000);
- }
- showSourceGuide(){
-  const row=this.selectedActivity,guide=sourceEventGuide(row);
-  if(!guide||!this.data)return;
-  const panel=this.dialog(NAMES[row.nType]||row.szName);
-  panel.dataset.testid='activity-guide-dialog';
-  const trial=activityImplemented(row);
-  panel.append(el('p',trial?'Đã mở kỳ thử nghiệm chơi thật. Các luật chưa xác minh có cấu hình riêng được công bố trong bảng sự kiện trước khi dùng vé hoặc tiền.':'Chưa mở để chơi hoặc nhận thưởng. Các điều kiện và bảng quà bên dưới đang được đối chiếu.','m831-total'));
-  panel.append(el('h3','Luật sự kiện'));
-  const list=el('ul');
-  for(const fact of guide.facts)list.append(el('li',fact));
-  panel.append(list);
-  panel.append(el('h3','Điều kiện tham gia'));
-  const checks=el('ul');checks.dataset.testid='activity-conditions';panel.append(checks);
-  this.updateGuideConditions();
-  if(row.nId===351){
-   panel.append(el('h3','Bảng 12 ô tham khảo'));
-   const total=luckyRoulettePreview.reduce((sum,item)=>sum+item.weight,0);
-   const table=el('table'),head=el('tr');
-   for(const title of ['Vật phẩm','Số lượng','Trọng số bảng'])head.append(el('th',title));
-   table.append(head);
-   for(const item of luckyRoulettePreview){
-    const tr=el('tr');
-    tr.append(el('td',item.name+(item.requiredUses?' *':'')),el('td',item.quantity),
-     el('td',item.weight.toLocaleString('vi-VN')+' / '+total.toLocaleString('vi-VN')));
-    table.append(tr);
-   }
-   panel.append(table,el('p','* Ô Thủy Tinh có trường yêu cầu 10 lượt. Chưa thể suy ra tỷ lệ trúng thực tế khi chưa xác minh cách áp dụng điều kiện này.'),
-    el('p','Nhiệm vụ đăng nhập trong bảng nguồn: 1 vé/ngày, cấp 1–99. Kỳ thử nghiệm đã mở vé lưu riêng và quay thưởng thật; xem cấu hình riêng trong bảng Vòng quay trước khi dùng vé.'));
-  }
-  if(row.nType===36){
-   panel.append(el('h3','Quà theo ngày đã đối chiếu'));
-   const table=el('table'),head=el('tr');head.append(el('th','Ngày'),el('th','Xu Khóa'));table.append(head);
-   for(const reward of financeFundPreview){const tr=el('tr');tr.append(el('td',reward.day),el('td',reward.gift));table.append(tr);}
-   panel.append(table,el('p','Tổng 7 ngày: 80 Xu Khóa. Bấm Đi đến sự kiện để xem kỳ thử nghiệm, mua quỹ và nhận quà thật.'));
-  }
-  panel.append(el('h3','Phần chưa xác minh'),el('p',guide.missing));
-  if(!trial)panel.append(el('p','Sự kiện chưa mở để chơi hoặc nhận thưởng. Đủ cấp hay đúng khung giờ vẫn cần máy chủ hỗ trợ đầy đủ luật.'));
- }
- updateGuideConditions(){
-  const list=this.modalPanel?.querySelector('[data-testid="activity-conditions"]');
-  if(!list)return;
-  const state=this.client.state;
-  const checks=sourceEventChecklist(this.selectedActivity,{phase:state?.play?.phase,level:state?.meta?.character?.level,
-   tanks:state?.meta?.tanks,serverSeconds:nativeServerSeconds(this)});
-  const signature=JSON.stringify(checks);
-  if(list.dataset.conditions===signature)return;
-  list.dataset.conditions=signature;
-  list.replaceChildren(...checks.map(check=>{
-   const label={pass:'Đạt',fail:'Chưa đạt',unknown:'Chưa xác minh'}[check.state];
-   const item=el('li',label+' · '+check.label);item.dataset.condition=check.id;item.dataset.state=check.state;return item;
-  }));
- }
- closeModal(){
-  const sourceGuide=this.modalPanel?.dataset.testid==='activity-guide-dialog';
-  super.closeModal();
-  if(sourceGuide&&this.rulesButton?.isConnected)this.rulesButton.focus({preventScroll:true});
  }
  render(){
   if(!this.data)return;
-  const viewKey=JSON.stringify([this.eventFilter.value,this.selectedActivity?.nId]);
-  if(viewKey===this.viewKey){this.refresh();return;}
-  this.viewKey=viewKey;
   const scroll=this.list.scrollTop;
-  const activities=filterActivities(C.activities,this.eventFilter.value);
-  const repeated=new Set(activities.filter((activity,index)=>activities.slice(0,index).some(other=>other.nType===activity.nType)).map(row=>row.nType));
-  this.list.replaceChildren(...activities.map(activity=>{
-   const row=el('div');
-   row.dataset.activity=activity.nId;
-   const name=NAMES[activity.nType]||activity.szName;
-   const button=el('button',null,'m856-activity-entry');
-   button.type='button';
+  this.list.replaceChildren(...this.activities.map(activity=>{
+   const row=this.native.component('ActivityCenterItemFrame'),name=NAMES[activity.nType]||this.native.translate(activity.szName);
+   row.dataset.activity=String(activity.nId);row.dataset.testid=`activity-native-row-${activity.nId}`;row.setAttribute('role','button');row.tabIndex=0;
+   this.t('lblActName',name,row);const label=this.q('lblActName',row);
+   Object.assign(label._native.description.properties,{width:162,height:30});
+   Object.assign(label.style,{fontSize:name.length>14?'14px':'19px',textAlign:'center',textOverflow:'ellipsis',whiteSpace:'nowrap',overflow:'hidden'});label.title=name;
+   this.hide('lblTime',row);this.hide('imgState',row);
+   const button=this.q('chighlightbutton1',row);button.setAttribute('aria-label',name);
+   const select=()=>{this.selectedActivity=activity;this.render();this.list.querySelector(`[data-activity="${activity.nId}"]`)?.focus({preventScroll:true});};
    button.setAttribute('aria-pressed',String(activity===this.selectedActivity));
-   button.append(el('strong',name));
-   if(repeated.has(activity.nType)){
-    const schedule=sourceCompetition(activity.nId)?.text;
-    if(schedule)button.append(el('span',schedule));
-   }
-   button.onclick=()=>{
-    this.selectedActivity=activity;
-    this.render();
-    this.list.querySelector('[data-activity="'+activity.nId+'"] button')?.focus({preventScroll:true});
-   };
-   row.append(button);
+   row.onclick=select;row.onkeydown=event=>{if(event.key==='Enter'||event.key===' '){event.preventDefault();select();}};
+   if(activity===this.selectedActivity)this.native.applyState(row,'SELECTED',false);
    return row;
   }));
   this.list.scrollTop=scroll;
+  this.activityScroll?.sync();
   const row=this.selectedActivity;
-  this.activityDetails.replaceChildren();
-  this.rulesButton.hidden=!row||!sourceEventGuide(row);
   if(!row){
    this.route=null;
    this.goButton.disabled=true;
-   this.activityDetails.append(el('h2','Không có sự kiện phù hợp'),el('p','Chọn bộ lọc khác để xem các sự kiện.'));
-   this.notice('');
    return;
   }
-  const name=NAMES[row.nType]||row.szName;
-  const prizes=sourceCompetitionPrizes(row.nType);
-  const description=row.nId===8?'Cùng đánh vào HP chung của Kẻ Hủy Diệt. Gây sát thương để nhận quà khi lượt đấu kết thúc.'
-   :unpublishedRules[row.nId]||(prizes?'Ba trận đầu ngày có thưởng thêm theo bảng gốc.':DESCRIPTIONS[row.nType])
-   ||'Sự kiện được mở theo lịch máy chủ.';
-  this.activityDetails.scrollTop=0;
-  const meta=el('dl',null,'m856-activity-meta');
-  meta.append(el('dt','Cấp yêu cầu'),el('dd',sourceEventMinimumLevel(row)),el('dt','Thời gian'),el('dd',activityTime(row)));
-  const rewards=el('div',null,'m856-activity-rewards');
-  this.activityDetails.append(el('h2',name),meta,el('h3','Quy tắc'),el('p',description),el('h3','Phần thưởng'),rewards);
+  const name=NAMES[row.nType]||this.native.translate(row.szName);
+  this.t('lblActName',name);this.t('lblStartLevel','Lv '+(row.nLevel||1));this.t('lblActTime',activityTime(row));
+  const desc=this.q('txtQuestDesc');
+  Object.assign(desc._native.description.properties,{height:51});
+  Object.assign(desc.style,{whiteSpace:'normal',overflowY:'auto',lineHeight:'16px'});
+  desc.textContent=this.activityDescription(row);
+  const rewards=this.q('vboxReward');rewards.replaceChildren();rewards._native.flowLayout='rows';
+  Object.assign(rewards._native.description.properties,{width:390,height:120});
+  Object.assign(rewards.style,{display:'flex',flexDirection:'row',gap:'2px',overflowX:'auto',overflowY:'hidden'});
   const garage=this.assets.garage.items;
-  if(prizes){
-   for(const [index,[silver,exp,items]] of prizes.entries()){
-    const materials=items.map(([id,count])=>{
-     const name=garage[id]?.name||(id===3000001?'Mảnh giáp sắt':'Hoàng ngọc');
-     return name+' ×'+count;
-    }).join(' · ');
-    const line=el('p',`Trận ${index+1} · ${silver.toLocaleString('vi-VN')} Bạc · ${exp} EXP · ${materials}`);
-    rewards.append(line);
-   }
-  }else if(row.nId===99036){
-   const line=el('p','Ngày 1: 20 Xu Khóa · Ngày 2–7: 10 Xu Khóa/ngày.');
-   rewards.append(line);
-  }else if(!unpublishedRules[row.nId]){
-   const eventRewards=row.nId===8?WORLD_BOSS_REWARDS.map(reward=>({
-    name:reward.name+(reward.count>1?' ×'+reward.count:''),art:this.assets.get('zh_CN/icon/item/'+reward.icon),
-   })):String(row.szDropItems||'').split('$').map(id=>garage[id]).filter(Boolean).map(item=>({
-    name:item.name,art:this.assets.get(item.icon),
-   }));
-   for(const {name,art} of eventRewards){
-    if(!art)continue;
-    const tile=el('div',null,'m834-activity-reward'),image=el('img');
-    image.src=art.url;image.alt='';
-    tile.append(image,el('span',name));tile.title=name;rewards.append(tile);
-   }
+  const eventRewards=row.nId===8?WORLD_BOSS_REWARDS.map(reward=>({name:reward.name,count:reward.count,art:this.assets.get('zh_CN/icon/item/'+reward.icon)})):
+   String(row.szDropItems||'').split('$').map(id=>{const item=garage[id];return {name:item?.name,count:1,art:item?.icon&&this.assets.get(item.icon)};});
+  for(const [index,{name:rewardName,count,art}] of eventRewards.entries()){
+   if(!art)continue;
+   const tile=this.native.component('mxml.questmission.AwardItemFrame');
+   tile.dataset.testid=`activity-native-reward-${row.nId}-${index}`;
+   this.t('lblRewardName',this.native.translate(rewardName)+(count>1?' ×'+count:''),tile);this.hide('lblNum',tile);
+   const label=this.q('lblRewardName',tile);Object.assign(label._native.description.properties,{width:78,height:28});label._native.description.styles.bottom=28;Object.assign(label.style,{whiteSpace:'normal',lineHeight:'13px',overflow:'hidden'});
+   const image=this.q('imgReward',tile);Object.assign(image._native.description.properties,{width:44,height:44});image._native.description.styles.verticalCenter=-26;this.native.setImage(image,art);rewards.append(tile);
   }
-  if(!rewards.childElementCount)rewards.append(el('p',sourceEventGuide(row)?'Xem bảng luật và điều kiện để biết quà của sự kiện.':'Xem quà hiện có trong bảng sự kiện.'));
-  this.refresh();
+  this.native.layout();this.refresh();
+ }
+ activityDescription(row){
+  const translated=this.native.translate(row.szDesc||'');
+  // The saved descriptor catalog contains no locale map for the original
+  // Chinese activity descriptions. Keep the existing Vietnamese project
+  // summary when translation is unavailable; never surface raw glyphs as if
+  // they were translated Dark copy.
+  const source=/[\u3400-\u9fff]/.test(translated)?'':translated;
+  const guide=sourceEventGuide(row),parts=[source||DESCRIPTIONS[row.nType]||'Sự kiện được mở theo lịch máy chủ.'];
+  if(unpublishedRules[row.nId])parts.push(unpublishedRules[row.nId]);
+  if(guide){
+   if(guide.facts?.length)parts.push(...guide.facts);
+   if(guide.missing)parts.push(guide.missing);
+   const checks=sourceEventChecklist(row,{phase:this.client.state?.play?.phase,level:this.client.state?.meta?.character?.level,
+    tanks:this.client.state?.meta?.tanks,serverSeconds:nativeServerSeconds(this)});
+   if(checks.length)parts.push(checks.map(check=>({pass:'Đạt',fail:'Chưa đạt',unknown:'Chưa xác minh'}[check.state]+' · '+check.label)).join('\n'));
+  }
+  if(row.nId===8)parts.push('Cùng đánh vào HP chung của Kẻ Hủy Diệt. Gây sát thương để nhận quà khi lượt đấu kết thúc.');
+  const prizes=sourceCompetitionPrizes(row.nType);
+  if(prizes){
+   const garage=this.assets.garage.items;
+   parts.push('Thưởng tham khảo ba trận đầu: '+prizes.map(([silver,exp,items],index)=>{
+    const material=items.map(([id,count])=>`${garage[id]?.name||(id===3000001?'Mảnh giáp sắt':'Hoàng ngọc')} ×${count}`).join(' · ');
+    return `trận ${index+1}: ${silver.toLocaleString('vi-VN')} Bạc · ${exp} EXP · ${material}`;
+   }).join(' | '));
+  }
+  if(row.nId===351){
+   const total=luckyRoulettePreview.reduce((sum,item)=>sum+item.weight,0);
+   parts.push('Bảng 12 ô tham khảo (trọng số nguồn): '+luckyRoulettePreview.map(item=>`${item.name} ×${item.quantity} · ${item.weight.toLocaleString('vi-VN')}/${total.toLocaleString('vi-VN')}${item.requiredUses?' · yêu cầu 10 lượt':''}`).join(' | '));
+   parts.push('Chưa thể suy ra tỷ lệ trúng thực tế khi chưa xác minh cách áp dụng điều kiện lượt quay.');
+  }
+  if(row.nType===36)parts.push('Quà quỹ theo ngày: '+financeFundPreview.map(reward=>`ngày ${reward.day} · ${reward.gift} Xu Khóa`).join(' | '),'Tổng 7 ngày: 80 Xu Khóa. Kỳ, thanh toán và ngày bắt đầu nhận thưởng đang dùng cấu hình riêng.');
+  return parts.filter(Boolean).join('\n\n');
  }
  refresh(){
-  this.updateGuideConditions();
   const row=this.selectedActivity;
   if(!row)return;
   const state=this.client.state,seconds=nativeServerSeconds(this);
@@ -252,7 +202,8 @@ export class M834Activities extends M831Events{
   });
   this.route=this.data&&(route||detailsRoute);
   this.goButton.disabled=!this.route;
-  this.goButton.textContent=detailsRoute?'Xem sự kiện':'Đến sự kiện';
+  this.goButton.setAttribute('aria-label',detailsRoute?'Xem sự kiện':route?'Đến sự kiện':message||'Sự kiện chưa mở');
+  this.goButton.title=detailsRoute?'Xem sự kiện':route?'Đến sự kiện':message||'Sự kiện chưa mở';
   const competition=sourceCompetition(row.nId,seconds);
   let detail=message;
   if(competition&&state?.play?.phase==='lobby'){
@@ -262,8 +213,8 @@ export class M834Activities extends M831Events{
    else if(detailsRoute==='team_ladder'||detailsRoute==='team_cup')detail=message+' Có thể đăng ký đội hình và xem bảng xếp hạng.';
    else if(detailsRoute)detail=message+' Có thể xem luật và phần thưởng.';
   }
-  if(this.data&&this.statusLine.textContent!==detail)this.notice(detail);
+  if(this.data&&detail&&row){const node=this.q('txtQuestDesc'),described=this.activityDescription(row),text=described.includes(detail)?described:described+'\n\n'+detail;if(node.textContent!==text)node.textContent=text;}
  }
  action(id){if(id==='btnClose')return this.onClose();if(id==='btnGoTo'){this.refresh();if(this.route)this.onNavigate(this.route);}}
- dispose(){clearInterval(this.activityTimer);super.dispose();}
+ dispose(){clearInterval(this.activityTimer);this.activityScroll?.dispose();super.dispose();}
 }
