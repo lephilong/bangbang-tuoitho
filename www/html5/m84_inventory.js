@@ -39,6 +39,7 @@ export function renderCosmeticInventory(ui,body,items){
     if(item){
       const row=(decor?catalog?.decorations:catalog?.characters)?.[String(item.templateId)],fallback=ui.cosmetic?.(item.templateId);
       const title=nativeText(row?.name||fallback?.name||ui.itemDefinition(item)?.name||'');
+      card.title=title;
       card.append(nativeLabel(title,27,11,113,23,{size:14,align:'center',className:'m84-cosmetic-name'}));
       const asset=decor?decorationAsset(ui,item.templateId,'icon'):characterAsset(ui,item.templateId);
       const equipped=equippedId===Number(item.templateId),expired=nativeCosmeticExpired(item,now);
@@ -53,19 +54,9 @@ export function renderCosmeticInventory(ui,body,items){
       if(asset)button.append(panelArt(ui,asset,0,0,180,240,{alt:title}));card.append(button);
       if(equipped)card.append(panelArt(ui,P+'public/tip_fighting.png',122,6));
       const bonus=nativeCharacterBonus(catalog,decor?{decorateId:item.templateId}:{avatarId:item.templateId},decor?'decoration':'avatar');
-      if(bonus)card.append(nativeLabel(bonus,0,237,166,24,{size:12,align:'center',color:'#ffbc86',className:'m84-character-bonus'}));
+      if(bonus)card.append(nativeLabel(bonus,0,237,166,24,{size:11,align:'center',color:'#ffb795',className:'m84-character-bonus'}));
       card.append(nativeLabel(cosmeticLifetimeText(item,native,now),0,260,166,40,{size:13,align:'center',className:'m84-cosmetic-time'}));
       if(item.lifeTime!==0||timeStarted(item))card.append(nativeButton(ui,{skin:P+'public/button_4_red.png',icon:P+'tankbarn/title_overtimefee_t.png',label:'Phí duy trì',x:40,y:287,width:81,height:28,disabled:true,title:'Phí duy trì: thao tác này chưa mở trong HTML5'}));
-      else {
-        // Permanent items have no renewal row in the source. Expose the same
-        // native C153 image-click action here too, using the existing green
-        // button art, so the usable action is visible and keyboard reachable.
-        const action=nativeButton(ui,{skin:P+'public/button_2_green.png',text:equipped?'Đang dùng':'Sử dụng',
-          label:equipped?`Đang dùng ${title}`:`Sử dụng ${title}`,x:35,y:287,width:96,height:28,
-          disabled,testId:`inventory-equip-${item.templateId}`,title:reason,onClick:use});
-        action.dataset.nativeAction='inventory-equip';action.dataset.slotNo=String(item.slotNo);
-        action.setAttribute('aria-pressed',String(equipped));card.append(action);
-      }
     }
     body.append(card);
   }
