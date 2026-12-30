@@ -77,6 +77,37 @@ handler mở/find/edit nằm khoảng offset `1,142,924–1,150,000`.
 
 ## Các sai khác đã thấy, chưa được đổi thành yêu cầu nghiệp vụ
 
+### Kiểm tra provenance glyph của hộp thoại mật khẩu
+
+Đã đối chiếu các ảnh embed với descriptor nguồn `ui-json.bin` và các bản
+resource cục bộ trong `E:\WEMAKE\BangBang`. Không dùng URL `/p/<hash>.bin`;
+không có lần tải lại nào trong kiểm tra này.
+
+- Ảnh `word_delroompassword_t` được embed trong `EditRoomPasswordFrame` có
+  SHA-256 nguồn `4d1601d588ee1b4399524bf23b89fb442159cd87a5eb1b381d59a40ad8048548`.
+  Ba bản cùng tên ở `official_rez`, `bangbanglight_cache/named_full` và
+  `bb_light_server/netzone_harvest/named` có SHA-256
+  `73e98c3b1411d4e1d9aaebf8eb0af2e1c14ee1a8c0c086b6e42784170728e3b4`, nên là
+  revision khác và không được xem là ảnh gốc byte-identical.
+- Quét hash chính xác trên 28.167 file PNG trong `bangbanglight_cache`,
+  `bb_light_server`, `official_rez` và `reports\\bangbang-team` không tìm thấy
+  file khớp SHA nguồn nêu trên. Glyph này hiện chưa xác minh được cục bộ; giữ
+  cách fallback/giao diện hiện tại, không thay bằng bản `73e98c3b...` nếu cần
+  khớp nguyên ảnh Dark.
+- Hai đường dẫn source không có file standalone nhưng có alias đã được ghi
+  trong `m824_native_ui.js`: `title_setroompassword_t.png` →
+  `button_title_roompassword_t.png` (SHA-256
+  `7b80e595163e436a0049bac1cc2d58de1aebd943a6281f9ca75cfeb3bab88683`) và
+  `word_pleaseinputroompassword_t.png` → `word_inputroompassword_t.png` (SHA-256
+  `788e61f5e3e31d67810d179ff0f4e78f0ae59bc7a5aad4220270201b4b621be9`). Đây là
+  alias hiển thị, không phải tuyên bố rằng byte dưới tên source ban đầu đã tìm
+  thấy.
+- Các file `title_findroom_t.png`, `label_goroomid_t.png`,
+  `word_inputroompassword_t.png`, `button_title_roompassword_t.png`,
+  `button_window_red.png`, `title_confirm_green_t.png`, `window_button_bk.png`
+  và `tip_msg.png` có trong `official_rez`; riêng ảnh cần xét strict-byte vẫn
+  phải so SHA với embed nguồn trước khi gọi là trùng bản Dark.
+
 - Mysterious Store active class `kk=class extends Ye` ở offset
   `1,525,345–1,528,537`, slice SHA-256
   `331426a1d1b74f5b28dec7622737ef53efe62c721c1cb6223201594ea2af665f`. Nó gắn
