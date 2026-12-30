@@ -188,6 +188,18 @@ export class M8UI {
     this.nativeLobby=new M824Lobby(this,this.m824Catalog);this.resize();
   }
 
+  async openFriendProfile(peer) {
+    const id=Number(peer?.accountId??peer?.id);
+    if(!Number.isInteger(id)||id<1||id>0xffffffff)throw new Error('Mã người chơi không hợp lệ.');
+    const generation=this.client.generation,accountId=this.client.state.accountId;
+    const navigation=this.navigate('profile'),token=this.screenToken;
+    await navigation;
+    const panel=this.controller;
+    if(this.screen!=='profile'||this.screenToken!==token||!panel||panel.disposed||this.client.generation!==generation||this.client.state.accountId!==accountId)return;
+    panel.profileIdentity=String(id);panel.fields.profileIdentity=String(id);delete panel.cache.profile;
+    panel.loadSection();
+  }
+
   async navigate(screen, refresh=false) {
     if(!this.loaded)return;
     if(this.state?.play.phase==='room'&&this.pveRoomController?.interactionLocked
@@ -309,7 +321,7 @@ export class M8UI {
           }});
       } else if(screen==='friends'){
         const {M833Friends}=await import('./m833_friends.js');if(this.screenToken!==token)return;
-        this.controller=new M833Friends({host:this.content,client:this.client,assets:this.assets,onClose:()=>this.navigate('lobby'),onStageSize:size=>{this.dialogStage=size;this.resize();},onWhisper:async peer=>{await this.navigate('lobby');this.nativeLobby?.choosePeer(peer);},onInvite:async id=>{await this.run(()=>this.client.inviteRoomPlayer(id,1));}});
+        this.controller=new M833Friends({host:this.content,client:this.client,assets:this.assets,onClose:()=>this.navigate('lobby'),onStageSize:size=>{this.dialogStage=size;this.resize();},onWhisper:async peer=>{await this.navigate('lobby');this.nativeLobby?.choosePeer(peer);},onProfile:peer=>this.openFriendProfile(peer),onInvite:async id=>{await this.run(()=>this.client.inviteRoomPlayer(id,1));}});
       } else if(screen==='quests'){
         const {M8SocialUI}=await import('./m8_social_ui.js');if(this.screenToken!==token)return;
         this.controller=new M8SocialUI({host:this.content,client:this.client,assets:this.assets,mode:screen,onClose:()=>this.navigate('lobby'),onInvite:async id=>{await this.run(()=>this.client.inviteRoomPlayer(id,1));this.navigate('lobby');}});
