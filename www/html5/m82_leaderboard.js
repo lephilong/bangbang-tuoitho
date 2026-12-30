@@ -2,11 +2,12 @@
  * guild_protocol.py ranked_list/detail/team_members. Rank page is zero-based
  * in the UI and one-based on these two HTTP routes; military rt11 stays zero.
  * Public rows are never sorted, scored or supplemented with private state. */
-import {element,note,numberText} from './m8_ui_helpers.js';
+import {element,note,numberText,assetImage} from './m8_ui_helpers.js';
 import {createNativePanel} from './m81_native_panel.js';
-import {nativeButton,panelArt} from './m84_character.js';
+import {nativeButton,panelArt,nativeServerSeconds} from './m84_character.js';
 import {renderAccountPaging,ACCOUNT_PAGER_GEOMETRY} from './m81_account_paging.js';
 import {renderLeaderboard as renderMilitaryLeaderboard} from './m81_profile.js';
+import {characterProgress} from './m83_chrome.js';
 
 export const LEADERBOARD_KINDS=Object.freeze([['ranked','Đấu rank'],['stars','Quân hàm'],['guild','Guild'],['team','Đội']]);
 export function leaderboardRequest(kind='stars',page=0,season='current',identity='') {
@@ -92,7 +93,39 @@ export function renderLeaderboard(ui,body) {
   else for(const row of rows){
     const line=element('div',null,'m82-rank-entry');line.setAttribute('role','row');
     const values=kind==='guild'?[row.rank,row.guild_name,row.guild_leader,row.guild_number,row.guild_level,row.guild_teamlevel]:[row.rank,row.team_name,row.team_level,row.team_leader,row.guild_name];
-    for(const value of values){const cell=element('span',value??'—');cell.setAttribute('role','cell');cell.title=String(value??'—');line.append(cell);}
+    for(const [index,value] of values.entries()){
+      const cell=element('span',value??'—');cell.setAttribute('role','cell');cell.title=String(value??'—');
+      const leaderIndex=kind==='guild'?2:3;
+      if(index===leaderIndex){
+        const prefix=kind==='guild'?'guild':'team',member={
+          vipTime:row[`${prefix}_leader_vip`],vipPoints:row[`${prefix}_leader_vippoint`],
+          superVipTime:row[`${prefix}_leader_super_vip`]
+        };
+        const vip=characterProgress(member,ui.assets.chrome||{levels:{},vip:{}},nativeServerSeconds(ui));
+        const name=element('span',value??'—');name.style.whiteSpace='pre';
+        cell.replaceChildren();
+        let badge=null;
+        if(vip.vip){
+          const vipKey=`zh_CN/gui_summer/controls/vip/${vip.superVip?'super/SV':'V'}${vip.vip}.png`,vipAsset=ui.assets.get(vipKey);
+          if(vipAsset){
+            badge=assetImage(vipAsset,`VIP ${vip.vip}`,'dark-rank-vip');
+            badge.title=`VIP ${vip.vip}`;badge.dataset.vipLevel=String(vip.vip);badge.dataset.vipLarge='false';
+            Object.assign(badge.style,{flex:'none',width:(vipAsset.width||23)+'px',height:(vipAsset.height||15)+'px',objectFit:'contain',verticalAlign:'middle'});
+          }
+        }
+        if(badge)Object.assign(cell.style,{display:'flex',alignItems:'center',gap:'3px'});
+        if(kind==='guild'){
+          const level=Number(row.guild_leader_level),levelAsset=ui.assets.get(`chrome.charLevel${level}`);
+          if(levelAsset)cell.append(assetImage(levelAsset,`Lv.${level}`,'guild-rank-level'));
+          cell.append(name);
+          if(badge)cell.append(badge);
+        }else{
+          if(badge)cell.append(badge);
+          cell.append(name);
+        }
+      }
+      line.append(cell);
+    }
     const ident=kind==='guild'?row.guild_id:row.team_id;
     const view=ui.button('Xem',()=>kind==='guild'?openPublicGuild(ui,ident):openPublicTeam(ui,ident),{testId:`rank-${kind}-${ident}`});view.setAttribute('aria-label',`Xem ${kind==='guild'?'Guild':'đội'} ${kind==='guild'?row.guild_name:row.team_name}`);line.append(view);table.append(line);
   }
