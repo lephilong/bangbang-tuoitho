@@ -212,6 +212,7 @@ export class M8UI {
       else return;
     }
     if(this.screen===screen&&!refresh)return;
+    this.disposeRoomAccess?.(false);
     this.closeTankLibrary?.();this.closeTankLibrary=null;
     const previousScreen=this.screen,modal=outsideModalScreen(screen);
     if(screen!==this.screen)this.legacyQuests=false;
@@ -361,6 +362,7 @@ export class M8UI {
   }
   update(state) {
     if(!state)return;const previous=this.state;this.state=state;
+    this.validateRoomAccess?.();
     if(this.settingsScope&&(this.settingsScope.generation!==this.client.generation
         ||this.settingsScope.accountId!==state.accountId||state.phase!=='ready'
         ||this.settingsScope.phase!==state.play.phase))this.closeSettings?.(false);
@@ -990,5 +992,5 @@ export class M8UI {
     }catch(error){close(false);throw error;}
   }
   snapshot(){return {screen:this.screen,loaded:!!this.loaded,portraitAnimations:this.assets.animations.size,audio:this.menuAudio.snapshot()};}
-  dispose(){this.closeTankLibrary?.();disposeRoomCards(this);this.createNativeFrame?.dispose();this.nativeLobby?.dispose();this.closeSettings?.(false);this.lobbyChat?.disposeChat?.();this.lobbyChat?.remove();this.menuAudio.dispose();this.selectionExtras?.dispose();this.selectionInfo?.dispose();clearInterval(this.clock);this.resizeObserver.disconnect();this.controller?.dispose();this.pvePageController?.dispose();this.pveRoomController?.dispose();this.loadingView?.dispose();this.assets.dispose();}
+  dispose(){this.disposeRoomAccess?.(false);this.closeTankLibrary?.();disposeRoomCards(this);this.createNativeFrame?.dispose();this.nativeLobby?.dispose();this.closeSettings?.(false);this.lobbyChat?.disposeChat?.();this.lobbyChat?.remove();this.menuAudio.dispose();this.selectionExtras?.dispose();this.selectionInfo?.dispose();clearInterval(this.clock);this.resizeObserver.disconnect();this.controller?.dispose();this.pvePageController?.dispose();this.pveRoomController?.dispose();this.loadingView?.dispose();this.assets.dispose();}
 }
