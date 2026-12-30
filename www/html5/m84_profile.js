@@ -73,6 +73,18 @@ function profileCompanionBadge(ui){
   return badge;
 }
 function number(value){return String(Math.max(0,Math.trunc(Number(value)||0)));}
+export function profileSectionName(assets,sectionId,native={}){
+  const id=Number(sectionId);
+  if(id>0){
+    if(id===18)return 'Thách Đấu';
+    const name=assets?.flowPresentation?.sections?.[id]?.name;
+    if(typeof name==='string'&&name)return name;
+    const rows=assets?.definitions?.tables?.['PvpSectionTemplate_table.xml'];
+    const row=Array.isArray(rows)?rows.find(item=>+item.nSectionMode===1&&+item.nSectonId===id):null;
+    return row?.szSectionName||'Chưa xếp hạng';
+  }
+  return native.LAADER_SECTION_TEXT4||'';
+}
 function valueBox(ui,value,x,y,{width=82,size=13,align='right',padding=8}={}){
   const host=at(element('span',null,'m84-native-value'),x,y,width,27);
   host.append(panelArt(ui,P+`public/label${width}x27.png`,0,0,width,27));
@@ -125,7 +137,8 @@ export function renderNativePublicProfile(ui,body,tankRows){
   history.append(panelArt(ui,P+'player/word_HistoryReport_t.png'));
   for(const [x,y] of [[2,25],[142,25],[285,25]])history.append(panelArt(ui,P+'item/icon_text.png',x,y));
   history.append(panelArt(ui,P+'player/word_section_t.png',18,22),panelArt(ui,P+'player/word_WinStage_t.png',161,24),panelArt(ui,P+'player/word_Escape_t.png',307,25));
-  const section=Number(data.elo_section_id)>0?String(data.elo_section_id):(native.LAADER_SECTION_TEXT4||'');
+  const section=profileSectionName(ui.assets,data.elo_section_id,native);
+  history.append(nativeLabel(section,86,0,160,22,{size:14,align:'left'}));
   history.append(valueBox(ui,section,51,21),valueBox(ui,number(stats.winmatchs),194,21),valueBox(ui,`${number(stats.escapeprecent)}%`,340,21));
   for(const [key,icon,x,iconX] of [['killerkingmatchs','kill',51,19],['assistkingmatchs','assist',194,163],['kda_count','allRound',340,307],['destroyer_count','demolish',479,448]])history.append(panelArt(ui,P+`technique/${icon}.png`,iconX,48,28,28),valueBox(ui,number(stats[key]),x,49));
   body.append(history,panelArt(ui,P+'player/word_honour_t.png',242,154));
