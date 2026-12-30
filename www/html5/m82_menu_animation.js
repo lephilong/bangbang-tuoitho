@@ -13,17 +13,17 @@ export function menuMovieSource(asset,{animate=true,enabled=true,reducedMotion=f
 
 export class M82MenuAnimations {
   constructor({maxNativeMovies=12}={}) {
-    this.enabled=true;this.items=new Map();this.cleanupFrame=0;this.maxNativeMovies=maxNativeMovies;
+    this.enabled=true;this.items=new Map();this.externals=new Map();this.cleanupFrame=0;this.maxNativeMovies=maxNativeMovies;
     this.motion=globalThis.matchMedia?.('(prefers-reduced-motion: reduce)')||null;
     this.onVisibility=()=>this.refresh();this.onMotion=()=>this.refresh();
     globalThis.document?.addEventListener?.('visibilitychange',this.onVisibility);
     this.motion?.addEventListener?.('change',this.onMotion);
     if(globalThis.IntersectionObserver)this.observer=new IntersectionObserver(entries=>{
-      for(const entry of entries){const item=this.items.get(entry.target);if(item)item.visible=entry.isIntersecting;}
+      for(const entry of entries){const item=this.items.get(entry.target)||this.externals.get(entry.target);if(item)item.visible=entry.isIntersecting;}
       this.refresh();
     });
     if(globalThis.MutationObserver&&globalThis.document?.documentElement) {
-      this.removals=new MutationObserver(()=>{if(this.items.size)this.scheduleCleanup();});
+      this.removals=new MutationObserver(()=>{if(this.items.size||this.externals.size)this.scheduleCleanup();});
       this.removals.observe(document.documentElement,{childList:true,subtree:true});
     }
   }
@@ -64,6 +64,21 @@ export class M82MenuAnimations {
     item.onFallbackState?.(fallbackAnimating,reason);
   }
   nativeCount() {let n=0;for(const item of this.items.values())if(item.movie?.active)n++;return n;}
+  registerExternal(host,{play,pause,dispose=()=>{}}={}) {
+    if(!host||typeof play!=='function'||typeof pause!=='function')return ()=>{};
+    this.externals ||= new Map();
+    const item={host,play,pause,dispose,active:false,visible:!this.observer};
+    this.externals.set(host,item);this.observer?.observe(host);this.scheduleCleanup();
+    return ()=>this.release(host);
+  }
+  externalAllowed(item) {
+    return this.enabled&&item.visible&&!globalThis.document?.hidden&&!this.motion?.matches&&item.host.isConnected;
+  }
+  updateExternal(item) {
+    const allowed=this.externalAllowed(item);
+    if(allowed&&!item.active){item.play();item.active=true;}
+    else if(!allowed&&item.active){item.pause();item.active=false;}
+  }
   update(item) {
     if(!this.allowed(item)) {
       item.movie?.stop();this.showImage(item,false);item.host.dataset.animationMode='still';return;
@@ -84,6 +99,11 @@ export class M82MenuAnimations {
     else {this.showImage(item,true);item.host.dataset.animationMode='webp-capacity-fallback';}
   }
   refresh() {
+    this.externals ||= new Map();
+    for(const [host,item] of this.externals) {
+      if(!host.isConnected)this.release(host);
+      else this.updateExternal(item);
+    }
     // Release invisible/removed players before allocating slots to new movies.
     for(const [host,item] of this.items) {
       if(!host.isConnected){item.movie?.dispose();this.showImage(item,false);this.observer?.unobserve(host);this.items.delete(host);}
@@ -107,8 +127,13 @@ export class M82MenuAnimations {
     // player synchronously. Callers without state-preserving moveBefore must
     // explicitly rebuild it after attaching, rather than keep a blank instance.
     for(const item of this.items.values())if(root===item.host||root.contains?.(item.host))item.movie?.stop();
+    for(const item of (this.externals||new Map()).values())if(root===item.host||root.contains?.(item.host)){
+      if(item.active){item.pause();item.active=false;}
+    }
   }
   release(host) {
+    this.externals ||= new Map();const external=this.externals.get(host);
+    if(external){if(external.active)external.pause();external.active=false;external.dispose();this.observer?.unobserve(host);this.externals.delete(host);return;}
     const item=this.items.get(host);if(!item)return;
     // release() often runs before the selector removes the DOM. A synchronous
     // stop callback must not wake a large fallback that will never be drawn.
@@ -116,10 +141,12 @@ export class M82MenuAnimations {
     item.movie?.dispose();this.showImage(item,false);this.observer?.unobserve(host);this.items.delete(host);
   }
   dispose() {
+    this.externals ||= new Map();
     if(this.cleanupFrame)cancelAnimationFrame(this.cleanupFrame);this.cleanupFrame=0;
     globalThis.document?.removeEventListener?.('visibilitychange',this.onVisibility);
     this.motion?.removeEventListener?.('change',this.onMotion);
     this.observer?.disconnect();this.removals?.disconnect();
     for(const item of this.items.values()){item.visible=false;item.movie?.dispose();this.showImage(item,false);}this.items.clear();
+    for(const host of [...this.externals.keys()])this.release(host);
   }
 }
