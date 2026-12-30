@@ -30,6 +30,33 @@ def _native_vip(db):
     return dict(char_vip_time=0, char_vippoint=0, char_super_vip_time=0)
 
 
+def public_vip_fields(db, state, profile_id):
+    """Public entitlement facts shared by inspect and Guild HTTP views.
+
+    A room's vip_level is presentation data, not a subscription. Preserve the
+    stored timestamps/points, including zero and expired values; the native
+    client uses its server clock to decide whether to display a badge.
+    """
+    keys = ('char_vip_time', 'char_vippoint', 'char_super_vip_time')
+    if not state:
+        return dict.fromkeys(keys, 0)  # A vacant team has no character owner.
+    # The captured frame belongs to the imported legacy character only. A
+    # different owner with absent fields has no recorded VIP entitlement.
+    fallback = (_native_vip(db) if int(profile_id or 0) == storage.PROFILE_ID
+                and any(key not in state for key in keys) else {})
+    return {key: int(state.get(key, fallback.get(key, 0))) for key in keys}
+
+
+def public_vip_payload(db, body, state, profile_id):
+    """Overlay only the three S1016 VIP fields for the serialized owner."""
+    vip = public_vip_fields(db, state, profile_id)
+    data = bytearray(body)
+    for offset, key in ((6, 'char_vip_time'), (46, 'char_vippoint'),
+                        (68, 'char_super_vip_time')):
+        struct.pack_into('<I', data, offset, vip[key])
+    return bytes(data)
+
+
 def _characters(db):
     return [(int(r[0]), json.loads(r[1])) for r in db.execute(
         'SELECT w.profile_id,w.state FROM characters c JOIN worlds w '
@@ -63,8 +90,7 @@ def _public(db, ident, state):
                   char_bl=0, char_iyb=0, char_ihb=0,
                   guild_id=0, guild_level=0, guild_name='',
                   team_id=0, team_level=0, team_name='')
-    vip = _native_vip(db)
-    result.update({key: int(state.get(key, value)) for key, value in vip.items()})
+    result.update(public_vip_fields(db, state, ident))
     # The shop owns these values; its atomic commit can precede a world checkpoint.
     saved = db.execute('SELECT value FROM settings WHERE name=?',
                        (storage.setting_key('cosmetic_shop_profile', ident),)).fetchone()

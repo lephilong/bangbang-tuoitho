@@ -168,11 +168,20 @@ def quickshop(qs):
     return ET.tostring(root, encoding='utf8', xml_declaration=True), 'application/xml; charset=utf-8'
 
 
+def _public_vip(db, state, profile_id):
+    # Import lazily: inspect and Guild routing share these public facts without
+    # creating a module-initialization dependency through character handlers.
+    from character_info import public_vip_fields
+    return public_vip_fields(db, state, profile_id)
+
+
 def list_row(db, guild):
     leader = g.state_for(db, guild['leader'])
+    vip = _public_vip(db, leader, guild['leader'])
     return dict(guild_id=guild['id'], guild_name=guild['name'], guild_leader=leader['name'],
                 guild_leader_level=leader['level'], guild_leader_mil_level=0,
-                guild_leader_vippoint=0, guild_leader_vip=0, guild_leader_super_vip=0,
+                guild_leader_vippoint=vip['char_vippoint'], guild_leader_vip=vip['char_vip_time'],
+                guild_leader_super_vip=vip['char_super_vip_time'],
                 guild_number=len(g.members(db, guild['id'])), guild_maxnum=10*int(g.config()[1][guild['level']]['nTeamCount']),
                 guild_level=guild['level'], guild_coin=guild['coin'], guild_active=0,
                 guild_level_limit=guild['min_level'], guild_ladder_limit=guild['min_ladder'],
@@ -183,21 +192,26 @@ def detail(db, guild):
     all_teams = []
     for t in g.teams(db, guild['id']):
         leader = g.state_for(db, t['leader']) if t['leader'] else {}
+        vip = _public_vip(db, leader, t['leader'])
         all_teams.append(dict(nTeamId=t['id'], szTeamName=t['name'], szTeamLeader=leader.get('name',''),
                               nTeamLeaderLevel=leader.get('level',0), nTeamPlace=0,
                               nTeamNumMember=db.execute('SELECT COUNT(*) FROM guild_members WHERE team=?',(t['id'],)).fetchone()[0],
-                              nTeamLeaderViptime=0, nTeamLeaderSuperViptime=0, nTeamLeaderVippoint=0))
+                              nTeamLeaderViptime=vip['char_vip_time'],
+                              nTeamLeaderSuperViptime=vip['char_super_vip_time'],
+                              nTeamLeaderVippoint=vip['char_vippoint']))
     return dict(nGuildId=guild['id'], szGuildName=guild['name'], szGuildLeader=g.state_for(db,guild['leader'])['name'],
                 nGuildNumMember=len(g.members(db,guild['id'])), nGuildLv=guild['level'], allTeams=all_teams)
 
 
 def team_row(db, t):
     guild = g.guild(db,t['guild']); leader = g.state_for(db,t['leader']) if t['leader'] else {}
+    vip = _public_vip(db, leader, t['leader'])
     import guild_war
     results = guild_war.team_results(db, t['id'])
     return dict(rank=0,team_id=t['id'],team_name=t['name'],team_level=t['level'],
                 team_leader=leader.get('name',''),team_leader_level=leader.get('level',0),
-                team_leader_mil_level=0,team_leader_vip=0,team_leader_super_vip=0,team_leader_vippoint=0,
+                team_leader_mil_level=0,team_leader_vip=vip['char_vip_time'],
+                team_leader_super_vip=vip['char_super_vip_time'],team_leader_vippoint=vip['char_vippoint'],
                 team_glory=t['glory'],team_coin=t['coin'],team_merit=t['merit'],guild_name=guild['name'],
                 team_score=results['score'],team_wins=results['wins'],team_loses=results['loses'],team_leader_yl=0,team_leader_iyy=0,
                 team_leader_ihy=0,team_leader_bl=0,team_leader_iyb=0,team_leader_ihb=0)
@@ -209,12 +223,14 @@ def team_members(db, ident):
     rows = []
     for raw in db.execute('SELECT * FROM guild_members WHERE team=? ORDER BY profile', (ident,)):
         m = g.unpack_row(raw); s = g.state_for(db,m['profile'])
+        vip = _public_vip(db, s, m['profile'])
         from ranked_matches import current_rating, section
         rating = current_rating(db, m['profile'])
         rows.append(dict(char_uuid=s['char_uuid'],char_name=s['name'],char_level=s['level'],
                          char_oid=m['profile'],team_post=5 if t['leader']==m['profile'] else 0,
                          team_name=t['name'],char_elo=rating,team_merit=m['merit'],
-                         char_viptime=0,char_superviptime=0,char_vippoints=0,elo_section_id=section(rating)['id']))
+                         char_viptime=vip['char_vip_time'],char_superviptime=vip['char_super_vip_time'],
+                         char_vippoints=vip['char_vippoint'],elo_section_id=section(rating)['id']))
     return rows
 
 

@@ -218,6 +218,8 @@ def login_payload(mid, body, state):
         import inventory
         with storage.connection() as db:
             struct.pack_into('<H', head, 118, inventory.grocery_capacity(db)-45)
+            from character_info import public_vip_payload
+            head = public_vip_payload(db, head, state, state['char_id'])
         import character_progress
         return character_progress.login_payload(bytes(head) + pstr(state['name']) + pstr(state['char_uuid']) + body[end:],state)
     return body

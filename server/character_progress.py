@@ -75,7 +75,8 @@ def packet(db,state,value):
             data=bytearray(body[:126]);struct.pack_into('<I',data,0,state['char_id'])
             data[4:6]=bytes((state['sex'],value['level']));struct.pack_into('<i',data,10,value['exp'])
             struct.pack_into('<H',data,118,inventory.grocery_capacity(db)-45)
-            body=bytes(data)+pstr(state['name'])+pstr(state['char_uuid'])+body[end:]
+            from character_info import public_vip_payload
+            body=public_vip_payload(db,data,state,state['char_id'])+pstr(state['name'])+pstr(state['char_uuid'])+body[end:]
             body=cosmetic_shop.login_payload(1016,body,cosmetic_shop.snapshot(db))
             body=military_rank.login_payload(body,military_rank.stars(db))
             body=pve_stamina.login_payload(body,pve_stamina.snapshot(db))

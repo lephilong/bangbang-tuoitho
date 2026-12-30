@@ -57,10 +57,10 @@ def resolve(item_id,quantity,*,proof=False):
     return game.slot_rewards(item_id,quantity,False)
 
 
-def vip_entitlement(db,state,stamp):
+def vip_entitlement(db,state,stamp,profile_id=None):
     import character_info
-    fallback=character_info._native_vip(db)
-    points=int(state.get('char_vippoint',fallback['char_vippoint']));expires=int(state.get('char_vip_time',fallback['char_vip_time']))
+    vip=character_info.public_vip_fields(db,state,profile_id if profile_id is not None else state.get('char_id'))
+    points=vip['char_vippoint'];expires=vip['char_vip_time']
     level=max([0]+[r['nId'] for r in catalog()['vip']['levels'] if points>=r['nPoint']]) if expires>stamp else 0
     return dict(level=level,expiresAt=expires,ready=level>=catalog()['vip']['minimumVip'])
 
@@ -70,7 +70,7 @@ def use(db,ident,state,tool_id,count,stamp,allowed,*,vip=False):
     if not tool or vip and tool_id!=2600004:raise RewardError('tool_unknown','Đạo cụ không thuộc bảng sử dụng này.')
     cost=count
     if vip:
-        if not vip_entitlement(db,state,stamp)['ready']:raise RewardError('vip_required','Cần VIP từ cấp 3 còn hạn; chưa dùng Quả cầu.')
+        if not vip_entitlement(db,state,stamp,ident)['ready']:raise RewardError('vip_required','Cần VIP từ cấp 3 còn hạn; chưa dùng Quả cầu.')
         tool=dict(tool,**catalog()['vip']);cost=count*tool['costPerSpin']
     if character_progress.snapshot(db,state)['level']<tool['minimumLevel']:
         raise RewardError('tool_level','Cần đạt cấp '+str(tool['minimumLevel'])+' để dùng đạo cụ này.')
@@ -105,6 +105,6 @@ def snapshot(db,ident,state,stamp,allowed):
     for key,tool in data['tools'].items():
         entry=describe(int(key),tool,'normal')
         if key=='2600004':
-            entry['vip']=dict(describe(2600004,dict(tool,**data['vip']),'vip'),entitlement=vip_entitlement(db,state,stamp))
+            entry['vip']=dict(describe(2600004,dict(tool,**data['vip']),'vip'),entitlement=vip_entitlement(db,state,stamp,ident))
         out.append(entry)
     return out
