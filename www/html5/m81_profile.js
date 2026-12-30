@@ -18,6 +18,9 @@ function appearance(data){return {name:data.char_name,level:data.char_level,avat
 function metric(label,value){const node=element('div',null,'m81-profile-metric');node.append(element('span',label),element('strong',numberText(value)));return node;}
 export function renderPublicProfile(ui,body){return renderNativePublicProfile(ui,body,publicProfileTanks);}
 const RANK_ART='zh_CN/gui_summer/controls/rank/';
+const DIAMOND_SECTION_SWF_SOURCE='2c9b4a49584e79937a515607500c046a63a6ecb1b48479211d26017d2a7ea2ae';
+const DIAMOND_SECTION_SWF_MOVIE='c5a9d84a8fa29b958a466c753caa2af33904e2ffbf62c6cefe0a6dbb92082bb6';
+const DIAMOND_SECTION_SWF_STREAM='b06947d0e505d44edda34974142a0b94819557318b7182456a90799247d94f21';
 function levelStrip(ui,effect) {
  const strip=effect?.levelStrip,frames=Number(strip?.frames),fps=Number(strip?.fps),width=Number(strip?.width),height=Number(strip?.height);
  const manager=ui.assets.menuAnimations;
@@ -109,7 +112,14 @@ export function renderLeaderboard(ui,body){
    // The SWF bitmap includes transparent overhang outside its logical 200px
    // stage. Scale the native stage (RankPlayerRender uses .14), not the sheet.
    if(icon.renderOffset){
-    const holder=element('span',null,'m8134-rank-medal-art'),art=ui.assets.menuArt(icon,medalName||'','',{animate:false});
+    // The exact rank-5 PNG strip is still missing; only the selected row may
+    // play this hash-verified original Flash timeline as a distinct fallback.
+    const movie=icon.nativeMovie,nativeDiamondFallback=ranked&&active&&Number(row.rank_type)===5&&
+      movie?.sourceSha256===DIAMOND_SECTION_SWF_SOURCE&&movie.sha256===DIAMOND_SECTION_SWF_MOVIE&&
+      movie.sourceTagStreamSha256===DIAMOND_SECTION_SWF_STREAM&&movie.renderTagStreamSha256===DIAMOND_SECTION_SWF_STREAM&&
+      Array.isArray(movie.scriptTagTypes)&&movie.scriptTagTypes.length===0;
+    const holder=element('span',null,'m8134-rank-medal-art'),art=ui.assets.menuArt(icon,medalName||'','',{animate:!!nativeDiamondFallback,nativePriority:nativeDiamondFallback?20:0});
+    if(nativeDiamondFallback){art.dataset.rankEffectFallback='original-flash-timeline';art.dataset.nativeSourceSha256=DIAMOND_SECTION_SWF_SOURCE;art.dataset.nativeMovieSha256=DIAMOND_SECTION_SWF_MOVIE;}
     const scale=Math.min(26/icon.width,26/icon.height);
     Object.assign(art.style,{position:'absolute',left:`${(32-icon.width*scale)/2}px`,top:`${(27-icon.height*scale)/2}px`,transform:`scale(${scale})`,transformOrigin:'0 0'});
     holder.append(art);medal.append(holder);
