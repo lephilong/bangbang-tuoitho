@@ -21,6 +21,12 @@ async def main():
    req=route.request;path=urlsplit(req.url).path.lower()
    if req.resource_type=='media' or path.endswith(('.mp3','.ogg','.wav','.mp4','.webm')):
     await route.abort();return
+   # Preserve the real document connection/address space for loopback WS.
+   if req.resource_type=='document':
+    await route.continue_();return
+   if not LOCAL and path.endswith('/app.js'):
+    response=await route.fetch()
+    await route.fulfill(response=response,body=await response.text()+'\nwindow.__bbqa={client,outsideUI};');return
    if LOCAL and path.startswith('/html5/'):
     rel=path.lstrip('/')
     if rel=='html5/':rel='html5/index.html'
@@ -35,10 +41,18 @@ async def main():
   response=await context.request.post(BASE+'/api/register',data={'username':username,'password':password,'confirmPassword':password})
   assert response.status==200 and (await response.json()).get('success'),'Disposable QA account registration failed'
   page=await context.new_page();page.on('pageerror',lambda err:report['errors'].append(str(err)[:300]))
+  page.on('console',lambda msg:report.setdefault('consoleErrors',[]).append(msg.text[:300]) if msg.type=='error' and len(report.get('consoleErrors',[]))<12 else None)
+  page.on('response',lambda res:report.setdefault('failedResponses',[]).append({'status':res.status,'path':urlsplit(res.url).path[:120]}) if res.status>=400 and len(report.get('failedResponses',[]))<20 else None)
   await page.goto(BASE+'/html5/',wait_until='domcontentloaded',timeout=45000)
   await page.wait_for_function("()=>window.__bbqa?.client",timeout=45000)
-  await page.wait_for_function("()=>window.__bbqa?.client?.state.phase==='ready'&&!__bbqa.client.state.play.busy",timeout=60000)
-  await page.evaluate(GUARD)
+  try: await page.wait_for_function("()=>window.__bbqa?.client?.state.phase==='ready'&&!__bbqa.client.state.play.busy",timeout=60000)
+  except Exception:
+   report['bootState']=await page.evaluate("()=>{const c=window.__bbqa?.client;return c?{phase:c.state.phase,playPhase:c.state.play?.phase,busy:c.state.play?.busy,error:c.state.play?.error,accountId:c.state.accountId,loggedIn:!!c.session,loaded:window.__bbqa?.outsideUI?.loaded,screen:window.__bbqa?.outsideUI?.screen}:null}")
+   report['bootDetail']=await page.evaluate("()=>({message:__bbqa.client.state.message,stages:__bbqa.client.state.stages,generation:__bbqa.client.generation})")
+   (OUT/'boot-state.json').write_text(json.dumps(report,ensure_ascii=False,indent=2),encoding='utf-8')
+   await browser.close()
+   raise
+  await page.evaluate('()=>window.__bbqa.outsideUI.ready')
   await page.evaluate(GUARD)
   report['build']=await page.locator('meta[name=bb-runtime-build]').get_attribute('content')
   await page.evaluate("async()=>{const ui=__bbqa.outsideUI;ui.eventsTab='activities';await ui.navigate('events',true)}")
@@ -71,9 +85,38 @@ async def main():
    selected=await page.locator('[data-activity] button[aria-pressed="true"]').count()
    measurement['selectionStatePass']=selected==1 and measurement['allRowsSelectable']
    measurement['pass']=measurement['nativeShapePass'] and measurement['selectionStatePass'] and measurement['localizationPass'] and measurement['brokenImages']==0
+   measurement['goButtonChecks']=await page.evaluate(r'''async()=>{
+    const c=__bbqa.outsideUI.controller,client=c.client,{activityAvailability}=await import('./m834_activities.js'),{sourceCompetition}=await import('./m834_original_rules.js');
+    const old={phase:client.state.play.phase,level:client.state.meta.character.level,clock:client.lastClock,onNavigate:c.onNavigate};
+    const calls=[];c.onNavigate=route=>calls.push(String(route));
+    const base=Date.UTC(2026,11,14)/1000;
+    const findWindow=id=>{for(let sec=base;sec<base+9*86400;sec+=60)if(sourceCompetition(id,sec)?.inWindow)return sec;return null};
+    const check=(row,phase='lobby',level=99,seconds=base,clockAvailable=true)=>{
+      client.state.play.phase=phase;client.state.meta.character.level=level;
+      client.lastClock=clockAvailable?{packet:{serverTimeSeconds:seconds},receivedAt:performance.now()}:null;
+      c.selectedActivity=row;c.render();c.refresh();calls.length=0;
+      const sec=clockAvailable?seconds:null,hour=sec===null?null:Math.floor(sec/3600+7)%24;
+      const available=activityAvailability(row,{phase,level,hour,serverSeconds:sec});
+      const expected=available.route||available.detailsRoute||null,disabled=!!c.goButton.disabled;
+      c.goButton.click();return{id:Number(row.nId),expected,actual:c.route||null,disabled,calls:[...calls],message:available.message||'',detailsRoute:available.detailsRoute||null,
+        pass:(expected===null?disabled&&calls.length===0:!disabled&&calls.length===1&&calls[0]===expected&&c.route===expected)};
+    };
+    const all=[];
+    for(const row of c.activities){const sec=sourceCompetition(row.nId)?findWindow(row.nId):row.nId===39?5*3600:base;
+      all.push(check(row,'lobby',99,sec??base,true));}
+    const special=[];special.push({case:'scene_disabled',...check(c.activities.find(x=>x.nId===4),'scene',99,findWindow(4),true)});
+    special.push({case:'low_level_disabled',...check(c.activities.find(x=>x.nId===3),'lobby',2,findWindow(3),true)});
+    special.push({case:'rank_clock_unsynced_disabled',...check(c.activities.find(x=>x.nId===39),'lobby',99,base,false)});
+    special.push({case:'scheduled_event_details_route',...check(c.activities.find(x=>x.nId===4),'lobby',99,base,true)});
+    client.state.play.phase=old.phase;client.state.meta.character.level=old.level;client.lastClock=old.clock;c.onNavigate=old.onNavigate;c.refresh();
+    return{all,special,pass:all.length===23&&all.every(x=>x.pass)&&special.every(x=>x.pass)};
+   }''')
+   measurement['pass']=measurement['pass'] and measurement['goButtonChecks']['pass']
    report['screens'].append(measurement)
+  report['blockedWrites']=await page.evaluate("()=>Object.entries(__bbqa.shopGuard||{}).filter(([key,value])=>['applyShop','transactionApply','nativePurchase','purchaseCosmetic','useCosmetic','requestApply'].includes(key)&&value>0).map(([action,count])=>({action,count}))")
   (OUT/'activity-center.json').write_text(json.dumps(report,ensure_ascii=False,indent=2),encoding='utf-8')
   await browser.close()
- print(json.dumps({'local':report['local'],'build':report['build'],'viewports':len(report['screens']),'counts':[s['activityCount'] for s in report['screens']],'custom':[s['customPanel'] for s in report['screens']],'geometryMaxDelta':[[g['maxDelta'] for g in s['sourceGeometry']] for s in report['screens']],'selection':[s['selectionStatePass'] for s in report['screens']],'localization':[s['localizationPass'] for s in report['screens']],'untranslated':[s['untranslatedDetails'] for s in report['screens']],'pass':[s['pass'] for s in report['screens']],'errors':report['errors'],'blockedWrites':report['blockedWrites'],'output':str(OUT)},ensure_ascii=False))
+ print(json.dumps({'local':report['local'],'build':report['build'],'viewports':len(report['screens']),'counts':[s['activityCount'] for s in report['screens']],'custom':[s['customPanel'] for s in report['screens']],'geometryMaxDelta':[[g['maxDelta'] for g in s['sourceGeometry']] for s in report['screens']],'selection':[s['selectionStatePass'] for s in report['screens']],'localization':[s['localizationPass'] for s in report['screens']],'goCallbacks':[s['goButtonChecks']['pass'] for s in report['screens']],'untranslated':[s['untranslatedDetails'] for s in report['screens']],'pass':[s['pass'] for s in report['screens']],'errors':report['errors'],'blockedWrites':report['blockedWrites'],'output':str(OUT)},ensure_ascii=False))
+ if len(report['screens'])!=3 or not all(s['pass'] for s in report['screens']) or report['errors'] or report['blockedWrites']:raise SystemExit(1)
 
 if __name__=='__main__':asyncio.run(main())
