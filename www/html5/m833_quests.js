@@ -21,7 +21,7 @@ export class M833Quests extends M831Events{
   const list=this.q('accQuestTitle'),scroll=list.querySelector('.m833-quest-rows')?.scrollTop||0;list.replaceChildren();list.classList.add('m833-quest-groups');
   const rows=groups[this.section];if(!rows.some(q=>q.id===this.selected))this.selected=rows[0]?.id;
   groups.forEach((quests,index)=>{const active=index===this.section,b=el('button',titles[index]+(quests.some(q=>q.ready)?' (Được nhận)':''),'m833-quest-header');b.type='button';b.setAttribute('aria-expanded',String(active));b.onclick=()=>{this.section=index;this.selected=null;this.render();};list.append(b);if(!active)return;
-   const area=el('div',null,'m833-quest-rows');list.append(area);for(const q of quests){const button=el('button',q.name,'m833-quest-entry'+(q.ready?' is-ready':'')+(q.claimed?' is-claimed':''));button.type='button';button.title=q.name;button.setAttribute('aria-pressed',String(q.id===this.selected));button.dataset.questId=q.id;button.onclick=()=>{this.selected=q.id;this.render();};area.append(button);}if(!quests.length)area.append(el('p','Hiện chưa có nhiệm vụ.'));
+   const area=el('div',null,'m833-quest-rows');list.append(area);for(const q of quests){const button=el('button',q.name,'m833-quest-entry'+(q.ready?' is-ready':'')+(q.claimed?' is-claimed':''));button.type='button';button.title=q.name;button.setAttribute('aria-pressed',String(q.id===this.selected));button.dataset.questId=q.id;if(q.provenance)button.dataset.questProvenance=q.provenance;button.onclick=()=>{this.selected=q.id;this.render();};area.append(button);}if(!quests.length)area.append(el('p','Hiện chưa có nhiệm vụ.'));
   });
   list.append(this.supplyButton);
   this.details();this.native.layout();this.refresh();
@@ -29,6 +29,7 @@ export class M833Quests extends M831Events{
  }
  details(){const q=this.data.quests.find(q=>q.id===this.selected),content=this.q('vboxQuest');content.hidden=!q;this.q('lblNoQuest').hidden=!!q;
   if(!q){for(const id of ['btnGetReward','btnAlreadyGetReward','btnGoTo'])this.hide(id);this.t('lblNoQuest','Hiện chưa có nhiệm vụ trong nhóm này.');return;}
+  content.dataset.questProvenance=q.provenance||'';
   this.t('lblName',q.name);this.q('lblName')._native.description.properties.width=440;
   this.t('txtQuestDesc',q.description+(q.daily?'\nLàm mới lúc 00:00 giờ Việt Nam.':''));this.q('txtQuestDesc')._native.description.properties.height=q.daily?44:36;
   this.t('lblCheckDesc',q.checkDescription);Object.assign(this.q('lblCheckDesc')._native.description.properties,{width:255,height:35});this.t('lblPlan',fmt(Math.min(q.progress,q.need))+'/'+fmt(q.need));

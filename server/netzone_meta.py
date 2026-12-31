@@ -116,6 +116,32 @@ def _signin_gift(month, kind, condition, available):
                 contents=_display(_fixed_rewards(ident), available), randomEggs=0, available=True)
 
 
+def _signin_vip_gift(db, ident, state, available, now):
+    """Read-only native VIP-gift preview, separate from the monthly reward.
+
+    Dark SigninAwardFrame previews the active tier's nVipGift and falls back
+    to VIP1 artwork for non-VIP characters. This never makes a VIP present
+    consumable: _fixed_rewards retains its explicit sign-in/bonfire allowlist.
+    """
+    from character_info import public_vip_fields
+    vip = public_vip_fields(db, state, ident)
+    tiers = catalog()['vipPrivileges']
+    active = [row for row in tiers if vip['char_vip_time'] > now
+              and vip['char_vippoint'] >= row['nPoint']]
+    current = active[-1] if active else None
+    tier = current or tiers[0]
+    item_id = int(tier['nVipGift'])
+    contents = []
+    for row in catalog()['presents'].get(str(item_id), []):
+        if row['nGiveType'] == 1:
+            contents.append(_item_reward(row['nReuseA'], row['iCount']))
+        elif row['nGiveType'] == 2 and row['nReuseA'] in NATIVE_COINS:
+            contents.append(_reward('currency', NATIVE_COINS[row['nReuseA']], row['iCount']))
+    return dict(level=current['nId'] if current else 0,
+                previewLevel=tier['nId'], previewOnly=current is None,
+                itemId=item_id, contents=_display(contents, available))
+
+
 def _month(db,ident,today):
     key=today.strftime('%Y-%m')
     signed={r[0] for r in db.execute('SELECT day FROM bb_month_signin WHERE profile_id=? AND month_key=?',(ident,key))}
@@ -217,7 +243,8 @@ def _status(db,ident,state,available):
     return dict(success=True,profileId=ident,serverNow=now,dayKey=day,currency=cosmetic_shop.snapshot(db)['currency'][:3],
         signin=dict(year=today.year,month=today.month,day=today.day,daysInMonth=days,calendar=calendar_gifts,
             signed=sorted(signed),count=len(signed),stages=sorted(stages),canSignIn=daily['available'] and today.day not in signed,dailyRewards=daily['rewards'],dailyContents=daily['contents'],
-            randomEggs=0,stageRewards={str(n):_signin_gift(today.month,1,n,available) for n in source['signIn']['stageTargets']}),
+            randomEggs=0,vipGift=_signin_vip_gift(db,ident,state,available,now),
+            stageRewards={str(n):_signin_gift(today.month,1,n,available) for n in source['signIn']['stageTargets']}),
         bonfire=dict(total=total,feeds=feeds,score=score,wood=events._count(bags,WOOD),shards=events._count(bags,SHARD),
             stages=[dict(id=q['nQuestId'],need=q['nCheckCount'],itemId=q['nItemId1'],claimed=q['nQuestId'] in done,active=events._growth_active(q,level,now),rewards=_display(_fixed_rewards(q['nItemId1']),available)) for q in source['bonfireMilestones']],
             eggs=[dict(itemId=i,name=available['item:'+str(i)]['name']) for i in source['bonfireEggs']],

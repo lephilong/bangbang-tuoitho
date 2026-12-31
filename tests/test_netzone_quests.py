@@ -6,6 +6,7 @@ import test_netzone_events as event_fixtures
 import character_progress
 import cosmetic_shop
 import mail_rewards
+import netzone_meta
 import netzone_quests as quests
 import pve_stamina
 import storage
@@ -35,6 +36,9 @@ class QuestFixture(event_fixtures.NativeEventTests):
 
 
 class QuestTests(QuestFixture):
+    def setUp(self):
+        super().setUp();netzone_meta.initialize()
+
     def test_claim_crossing_midnight_records_the_day_that_was_checked(self):
         # The next status response may already belong to a new day.
         dates=iter(['2099-01-01','2099-01-02','2099-01-02'])
@@ -91,9 +95,64 @@ class QuestTests(QuestFixture):
         with storage.for_profile(1),storage.connection() as db:self.assertEqual(pve_stamina.snapshot(db)['thew'],100)
         self.assertFalse(next(q for q in quests.status('user1')['quests'] if q['id']==9907104)['claimed'])
 
+
+    def ranked(self, profile, count, day=None):
+        day=day or quests.events._day()
+        self.sequence+=1;batch=self.sequence
+        with storage.connection(write=True) as db:
+            db.executemany('INSERT INTO bb_lucky_matches VALUES(?,?,?,?)',
+                ((profile,f'local-wood-{profile}-{batch}-{n}',day,1) for n in range(count)))
+
+    def local_row(self, user='user1'):
+        return next(q for q in quests.status(user)['quests']
+                    if q['id']==quests.LOCAL_WOOD_QUEST_ID)
+
+    def test_local_wood_quest_is_explicitly_configured_in_native_activity_group(self):
+        ids=[q['nQuestId'] for q in quests.catalog()['quests']]
+        ids += [q['nQuestId'] for q in quests.events.catalog()['growthQuests']]
+        ids += [q['nQuestId'] for q in netzone_meta.catalog()['bonfireQuests']]
+        ids += [q['nQuestId'] for q in netzone_meta.catalog()['bonfireMilestones']]
+        self.assertNotIn(quests.LOCAL_WOOD_QUEST_ID,ids)
+        row=self.local_row()
+        self.assertEqual((row['group'],row['daily'],row['progress'],row['need'],row['ready']),
+                         (2,True,0,10,False))
+        self.assertEqual(row['provenance'],quests.LOCAL_WOOD_QUEST_SOURCE)
+        self.assertEqual([(r['kind'],r['id'],r['quantity']) for r in row['rewards']],
+                         [('item',netzone_meta.SHARD,10)])
+
+    def test_local_wood_reward_requires_ten_matches_and_receipt_retry_is_once(self):
+        operation='local-wood-claim-once'
+        self.ranked(1,9)
+        self.assertEqual(self.local_row()['progress'],9)
+        before=self.count(netzone_meta.SHARD)
+        with self.assertRaises(ValueError):self.claim(quests.LOCAL_WOOD_QUEST_ID,op=operation)
+        self.assertEqual(self.count(netzone_meta.SHARD),before)
+        self.ranked(1,1)
+        self.assertTrue(self.local_row()['ready'])
+        first=self.claim(quests.LOCAL_WOOD_QUEST_ID,op=operation)
+        retry=self.claim(quests.LOCAL_WOOD_QUEST_ID,op=operation)
+        self.assertEqual(first['receipt'],retry['receipt'])
+        self.assertEqual(first['receipt']['intent'],{'action':'wood_quest'})
+        self.assertEqual(first['receipt']['rewards'][0]['quantity'],10)
+        self.assertEqual(self.count(netzone_meta.SHARD),before+10)
+        row=next(q for q in first['status']['quests'] if q['id']==quests.LOCAL_WOOD_QUEST_ID)
+        self.assertTrue(row['claimed']);self.assertFalse(row['ready'])
+        with self.assertRaises(ValueError):self.claim(quests.LOCAL_WOOD_QUEST_ID,op='local-wood-second-op')
+        self.assertEqual(self.count(netzone_meta.SHARD),before+10)
+
+    def test_local_wood_claims_and_rewards_are_profile_scoped(self):
+        operation='local-wood-profile-scope'
+        self.ranked(1,10);self.ranked(2,10)
+        self.claim(quests.LOCAL_WOOD_QUEST_ID,user='user1',op=operation)
+        self.assertTrue(self.local_row('user1')['claimed'])
+        self.assertFalse(self.local_row('user2')['claimed'])
+        self.claim(quests.LOCAL_WOOD_QUEST_ID,user='user2',op=operation)
+        self.assertEqual(self.count(netzone_meta.SHARD,1),10)
+        self.assertEqual(self.count(netzone_meta.SHARD,2),10)
+
     def test_growth_in_quest_list_shares_existing_claim_and_receipt(self):
         import netzone_events
-        status=quests.status('user1');self.assertEqual(len(status['quests']),156)
+        status=quests.status('user1');self.assertEqual(len(status['quests']),157)
         first=self.claim(9907215,op='shared-growth')
         self.assertEqual(first['receipt'],self.claim(9907215,op='shared-growth')['receipt'])
         with self.assertRaises(ValueError):self.act('growth',questId=9907215)

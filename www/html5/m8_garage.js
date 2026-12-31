@@ -94,6 +94,17 @@ export function ownedTankSkins(catalog, meta, tank) {
       icon: catalog.items?.[item.templateId]?.icon || '' }));
 }
 
+/** The native skin panel counts distinct owned skin templates, not quality
+ * tiers, inventory stack rows, or the level-based base appearance choices. */
+export function ownedDistinctSkinCount(rows) {
+  const ids = new Set();
+  for (const row of rows || []) {
+    const itemId = Number(row?.itemId);
+    if (row?.owned && !row.levelLook && Number.isSafeInteger(itemId) && itemId > 0) ids.add(itemId);
+  }
+  return ids.size;
+}
+
 function positioned(node, x, y, width, height) {
   Object.assign(node.style, { position: 'absolute', left: `${x}px`, top: `${y}px` });
   if (width != null) node.style.width = `${width}px`;
@@ -695,10 +706,13 @@ export class M8Garage {
         whiteSpace:'pre-line',lineHeight:'9.5px',height:'19px',overflow:'hidden',color:owned?'#ffa866':'#a5c5da'}));
     });
     art('tank_skin_attr_other_t',76,311);
-    const ownedQualities=new Set(all.filter(row=>row.itemId&&row.owned).map(row=>row.quality));
+    const ownedSkinCount=ownedDistinctSkinCount(all);
     const activeFrame=effectiveSkinFrame(this.assets.presentation,this.catalog,tank,this.snapshot.meta,seconds);
     const frame=activeFrame===2?'Khung Cam':activeFrame===1?'Khung Tím':'Chưa có khung';
-    dialog.append(textBlock(`Sở hữu ${ownedQualities.size} cấp skin`,32,351,207,{fontSize:'14px',fontWeight:'700',color:'#ffa866'}),
+    const ownedCount=textBlock(`Sở hữu ${ownedSkinCount} skin khác nhau`,32,351,207,{fontSize:'14px',fontWeight:'700',color:'#ffa866'});
+    ownedCount.dataset.testid='garage-skin-owned-count';
+    ownedCount.dataset.skinCount=String(ownedSkinCount);
+    dialog.append(ownedCount,
       textBlock(frame,32,378,207,{fontSize:'14px',fontWeight:'700',color:'#ffa866'}),
       textBlock('Skin thay đổi ngoại hình và hiệu ứng. Chỉ số chiến đấu giữ theo tank.',32,421,207,
         {fontSize:'13px',fontWeight:'700',lineHeight:'22px',color:'#b5d5e7'}));

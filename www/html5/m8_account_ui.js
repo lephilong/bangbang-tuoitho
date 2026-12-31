@@ -4,7 +4,9 @@ import {NETZONE_SHOP_ART} from './m825_shop_art.js';
 import {clearShopVisuals,renderShopTankPreview} from './m825_shop_preview.js';
 import {openNormalShopPurchase} from './m81345_shop_ui.js';
 import {EVENT_ITEMS} from './m831_event_items.js';
-import {renderCosmeticInventory} from './m84_inventory.js';
+import {renderCosmeticInventory,inventoryFixedPackGroup,inventoryFixedPackCurrentItem,inventoryFixedPackReceiptMatches,
+  readInventoryFixedPackPending,performInventoryFixedPack,inventoryFixedPackUseButton,inventoryFixedPackActionGeometry,INVENTORY_FIXED_PACK_CONFIRM,INVENTORY_FIXED_PACK_ART} from './m84_inventory.js';
+import {nativeButton,nativeLabel,panelArt,at} from './m84_character.js';
 import {renderAccountPaging,ACCOUNT_PAGER_GEOMETRY} from './m81_account_paging.js';
 import {renderGuildMove} from './m81_guild_move.js';
 import {renderGuildMemberOptions} from './m81_guild_member_options.js';
@@ -127,7 +129,7 @@ export class M8AccountUI {
     if(this.disposed)return;
     const identity=String(snapshot?.meta?.character?.accountId||snapshot?.accountId||'');
     if(this.identity!==identity||this.connectionGeneration!==this.client.generation){this.economyDialog?.dispose();this.identity=identity;this.connectionGeneration=this.client.generation;
-      this.epoch++;this.guildMemberView=null;this.guildApplicationView=null;this.accountPagerStates={};this.rankKind='stars';this.rankPages=1;this.recruitEdits={};this.queryTickets={};this.shopPreview={};this.shopTankPreview=null;this.inventoryDetails=false;this.inventoryMore=false;this.guildPage=0;this.guildJoinable=false;this.profileIdentity=null;this.rankPage=0;this.cache={};this.loading.clear();this.confirmation=null;this.fields={};this.pending=false;this.message='';}
+      this.epoch++;this.guildMemberView=null;this.guildApplicationView=null;this.accountPagerStates={};this.rankKind='stars';this.rankPages=1;this.recruitEdits={};this.queryTickets={};this.shopPreview={};this.shopTankPreview=null;this.inventoryDetails=false;this.inventoryPackActions=false;this.inventoryMore=false;this.guildPage=0;this.guildJoinable=false;this.profileIdentity=null;this.rankPage=0;this.cache={};this.loading.clear();this.confirmation=null;this.packRecoveryDismissed=null;this.fields={};this.pending=false;this.message='';}
     if(this.snapshot?.meta?.character?.avatarId!==snapshot?.meta?.character?.avatarId||this.snapshot?.meta?.character?.decorateId!==snapshot?.meta?.character?.decorateId)this.shopPreview={};
     this.snapshot=snapshot;
     this.guildNativeUpdate?.();
@@ -153,6 +155,17 @@ export class M8AccountUI {
       this.message=d.message||'Đã sắp xếp túi đồ.';this.messageError=false;
     }catch(e){this.message=e.message;this.messageError=true;}
     finally{this.pending=false;if(!this.disposed)this.render();}
+  }
+  fixedPackPending(){try{return readInventoryFixedPackPending(globalThis.sessionStorage,this.identity);}catch{return null;}}
+  async openFixedPack(item,context={epoch:this.epoch,generation:this.client.generation}) {
+    const currentContext=()=>!this.disposed&&this.epoch===context.epoch&&this.client.generation===context.generation&&String(this.identity)===String(this.snapshot?.meta?.character?.accountId||this.identity);
+    if(!currentContext())throw new Error('Phiên nhân vật đã thay đổi. Hãy chọn lại vật phẩm.');
+    const pending=this.fixedPackPending();
+    const fresh=pending?null:inventoryFixedPackCurrentItem((this.client.snapshot?.()||this.snapshot).meta?.containers?.['2']?.items,item);
+    if(!pending&&!fresh)throw new Error('Gói quà trong ô này đã thay đổi. Hãy chọn lại.');
+    const {data}=await performInventoryFixedPack({item:fresh,profileId:this.identity});
+    if(!inventoryFixedPackReceiptMatches(data,{action:'open_pack',itemId:data.receipt?.intent?.itemId,operationId:data.receipt?.operationId},this.identity))throw new Error('Biên nhận mở gói chưa khớp.');
+    if(currentContext()){this.message=`Đã xác minh giao dịch mở 1 gói ${inventoryFixedPackGroup(data.receipt.intent.itemId)==='signin'?'điểm danh':'Lửa trại'}.`;this.messageError=false;}
   }
   sellSelected(){
     if(this.disposed||this.economyDialog)return;
@@ -221,6 +234,7 @@ export class M8AccountUI {
     if(this.section==='guild'&&!this.snapshot?.account?.guild)this.queryServer('guildList','cGuildJoinList.php',this.guildListParams());
   }
   refresh() {
+    if(this.section==='inventory')this.packRecoveryDismissed=null;
     if(this.section==='shop'&&normalShopType(this.shopType))this.queryServer('normalShop','capi/normalshopquery.php',{},true);
     else if(this.section==='profile')this.queryServer('profile','observechar.php',{charoid:this.profileIdentity||this.identity},true);
     else if(this.section==='leaderboard')loadLeaderboard(this,true);
@@ -231,6 +245,15 @@ export class M8AccountUI {
   render() {
     this.guildNativeDispose?.();this.guildNativeDispose=null;
     if(this.disposed||!this.snapshot)return;
+    if(this.section==='inventory'&&this.bag===2&&!this.confirmation){
+      const pendingPack=this.fixedPackPending();
+      if(pendingPack&&this.packRecoveryDismissed!==pendingPack.operationId){
+        const context={epoch:this.epoch,generation:this.client.generation};
+        this.confirmation={kind:'inventory-fixed-pack',title:'Kiểm tra giao dịch mở gói',detail:'Yêu cầu trước chưa có biên nhận. Kiểm tra lại đúng giao dịch đã gửi.',
+          task:()=>this.openFixedPack(null,context),item:{templateId:Number(pendingPack.itemId)},recovery:true,operationId:pendingPack.operationId,
+          button:'Kiểm tra',success:'Đã xác minh giao dịch mở gói.',epoch:this.epoch};
+      }
+    }
     const purchaseView=[this.section,this.shopType??'',this.page??0,this.query??'',this.shopSub??''].join('\u001f');
     if(this.shopPurchaseViewSignature!==undefined&&this.shopPurchaseViewSignature!==purchaseView)
       this.shopPurchaseOpenToken=(this.shopPurchaseOpenToken||0)+1;
@@ -293,6 +316,7 @@ export class M8AccountUI {
   }
   renderInventory(body) {
     renderInventoryShell(this,body,BAG_TYPES);
+    if(this.bag!==2)this.inventoryPackActions=false;
     if([4,7].includes(this.bag))return renderCosmeticInventory(this,body,inventoryEntries(this.snapshot.meta,this.bag));
     const layout=element('div',null,'m8-account-inventory'),left=element('div',null,'m8-account-bag-wrap');
     const rows=inventoryEntries(this.snapshot.meta,this.bag),view=inventoryPage(this.snapshot.meta,this.bag,this.page);
@@ -300,7 +324,7 @@ export class M8AccountUI {
     const page=view.slots,selected=page.find(row=>row?.uuid===this.selectedUuid)||page.find(Boolean)||null;this.selectedUuid=selected?.uuid||null;
     const grid=element('div',null,'m8-account-bag-grid');
     for(let i=0;i<45;i++){
-      const item=page[i],button=this.button('',()=>{this.selectedUuid=item.uuid;this.inventoryDetails=true;this.render();},{disabled:!item,className:'m8-account-bag-slot'+(item?.uuid===selected?.uuid?' is-selected':''),testId:item?`bag-item-${item.templateId}`:''});
+      const item=page[i],button=this.button('',()=>{this.selectedUuid=item.uuid;this.inventoryPackActions=this.bag===2&&!!inventoryFixedPackGroup(item.templateId);this.inventoryDetails=!this.inventoryPackActions;this.render();},{disabled:!item,className:'m8-account-bag-slot'+(item?.uuid===selected?.uuid?' is-selected':''),testId:item?`bag-item-${item.templateId}`:''});
       button.dataset.slotNo=String(this.page*45+i);
       const background=this.ui('account.itemGrid');if(background)button.style.backgroundImage=`url("${background.url}")`;
       if(item){const definition=this.itemDefinition(item),cosmetic=this.cosmetic(item.templateId);const icon=cosmetic?this.cosmeticIcon(cosmetic):this.assets?.get?.(definition.icon);
@@ -320,8 +344,6 @@ export class M8AccountUI {
       appendNormalShopBoxAction(this,detail,selected,this.bag);
       if([8000245,2600004].includes(selected.templateId))detail.append(this.button('Sử dụng đạo cụ vòng quay',()=>this.onEvent('event_tools',selected.templateId),{disabled:!this.canMutate(),testId:'inventory-native-tool'}));
       if(EVENT_ITEMS.eggInfo[selected.templateId]||[3205528,8400008].includes(selected.templateId)||Object.values(EVENT_ITEMS.eggInfo).some(e=>e.fragmentId===selected.templateId))detail.append(this.button('Mở Vòng Quay / Túi sự kiện',()=>this.onEvent(),{testId:'inventory-event-bag'}));
-      if([2000601,2000602,2000603,2000604,2000605,2000606,2000607,2000650,2000651,2000652].includes(selected.templateId))detail.append(this.button('Mở quà điểm danh',()=>this.onEvent('signin'),{testId:'inventory-signin-packs'}));
-      if([3205525,3205526,2001513,2001515,2001517,2001519].includes(selected.templateId))detail.append(this.button('Dùng tại Lửa trại / Mở rương',()=>this.onEvent('bonfire'),{testId:'inventory-bonfire'}));
       if(this.bag===2&&selected.templateId===2600002){
         const input=this.input('renameCharacter','',{maxLength:12,placeholder:'Tên mới (1–12 ký tự)'});
         input.setAttribute('aria-label','Tên nhân vật mới');input.dataset.testid='rename-character-name';
@@ -342,6 +364,22 @@ export class M8AccountUI {
     }else detail.append(note('Ngăn này đang trống.'));
     renderNormalShopRecovery(this,detail);
     placeInventoryDetails(this,detail,selected,page);layout.append(detail);body.append(layout);
+    const packGroup=this.bag===2&&selected?inventoryFixedPackGroup(selected.templateId):'';
+    if(packGroup&&this.inventoryPackActions){
+      const pending=this.fixedPackPending(),blocked=!!pending&&Number(pending.itemId)!==Number(selected.templateId);
+      const slotIndex=page.findIndex(row=>row?.uuid===selected.uuid),geometry=inventoryFixedPackActionGeometry(slotIndex,2);
+      const actions=element('div',null,'dark-bag-actions m881-bag-actions');
+      Object.assign(actions.style,{position:'absolute',left:`${geometry.x}px`,top:`${geometry.y}px`,width:`${geometry.width}px`,height:`${geometry.height}px`});
+      const use=inventoryFixedPackUseButton(this,{...geometry.actions[0],disabled:!this.canMutate()||blocked,
+        title:blocked?'Có gói khác đang chờ xác minh.':'Xài một gói quà đã chọn.',testId:`inventory-fixed-pack-${selected.templateId}`,
+        onClick:()=>{this.inventoryPackActions=false;this.confirm('Dùng gói quà',`${nativeText(this.itemDefinition(selected).name||'Gói quà')} · Số lượng: 1`,
+          ()=>this.openFixedPack(selected,{epoch:this.epoch,generation:this.client.generation}),
+          {kind:'inventory-fixed-pack',item:selected,button:'Mở 1',success:'Đã mở 1 gói quà.'});}});
+      use.classList.add('dark-bag-button');actions.append(use);
+      const remove=inventoryFixedPackUseButton(this,{...geometry.actions[1],label:'Xóa',disabled:true,title:'Xóa: máy chủ chưa có thao tác đã xác minh.',testId:`inventory-fixed-pack-delete-${selected.templateId}`});
+      remove.classList.add('dark-bag-button');actions.append(remove);body.append(actions);
+      body.addEventListener('pointerdown',event=>{if(!actions.contains(event.target)){this.inventoryPackActions=false;actions.remove();}});
+    }
   }
   nativePager(kind,count,host) {
     this.accountPagerStates ||= {};this.accountPagerRoots ||= [];
@@ -525,6 +563,7 @@ export class M8AccountUI {
   }
   renderGuildManage(body,account) {renderGuildManagement(this,body,account);}
   renderConfirmation() {
+    if(this.confirmation?.kind==='inventory-fixed-pack')return this.renderFixedPackConfirmation(this.confirmation);
     if(['rank-guild-info','rank-team-info'].includes(this.confirmation?.kind))return renderPublicRankDetail(this,this.confirmation);
     if(this.confirmation?.kind==='guild-move')return renderGuildMove(this,this.confirmation);
     if(this.confirmation?.kind==='guild-team-info')return renderGuildTeamInfo(this,this.confirmation);
@@ -541,6 +580,38 @@ export class M8AccountUI {
       confirm:this.button(value.button,()=>{if(current())this.perform(value.task,value.success);},{disabled:!this.canMutate(),testId:'account-confirm'})};
     const ask=createCommonAsk({assets:this.assets,message:[value.title,value.detail].filter(Boolean).join('\n'),...buttons,label:value.title,onCancel:cancel});
     const overlay=element('div',null,'m8-account-modal');overlay.append(ask.root);overlay.initialFocus=ask.initialFocus;return overlay;
+  }
+  renderFixedPackConfirmation(value) {
+    const epoch=this.epoch,generation=this.client.generation,identity=this.identity;
+    const current=()=>!this.disposed&&this.confirmation===value&&value.epoch===this.epoch&&epoch===this.epoch&&generation===this.client.generation&&identity===this.identity;
+    const cancel=()=>{if(current()&&!this.pending){if(value.recovery)this.packRecoveryDismissed=value.operationId;this.confirmation=null;this.render();}};
+    const panel=createNativePanel({assets:{...(this.assets?.panels?.assets||{}),...(this.assets?.ui?.assets||{})},kind:'box1',state:'CONFIRM',
+      width:INVENTORY_FIXED_PACK_CONFIRM.width,height:INVENTORY_FIXED_PACK_CONFIRM.height,
+      close:{asset:'public.close',x:317,y:12,width:25,height:25,label:'Đóng xác nhận mở gói'},onClose:cancel});
+    panel.root.setAttribute('role','dialog');panel.root.setAttribute('aria-modal','true');panel.root.setAttribute('aria-label','Dùng gói quà');
+    for(const [key,asset] of Object.entries(INVENTORY_FIXED_PACK_ART))this.assets.resources.set('m881.pack.'+key,asset);
+    const definition=this.itemDefinition(value.item),color=['white','white','green','blue','purple','orange'][Math.max(0,Math.min(5,definition.quality||1))];
+    const owned=((this.client.snapshot?.()||this.snapshot).meta?.containers?.['2']?.items||[]).filter(item=>item.templateId===value.item.templateId).reduce((total,item)=>total+Math.max(0,Number(item.count)||0),0);
+    const icon=this.assets.get(definition.icon),border=this.assets.get('m85.tank.bg2_'+color);
+    panel.content.append(panelArt(this,INVENTORY_FIXED_PACK_ART.useTitle,140,18,74,25),
+      panelArt(this,border,55,71,50,50),
+      nativeLabel(value.recovery?'Kiểm tra lượt đã gửi':'Chọn số lượng dùng',114,67,212,25),
+      nativeLabel('Có: '+(value.recovery?owned:Number(value.item?.count||0)),114,100,206,25),
+      panelArt(this,INVENTORY_FIXED_PACK_ART.input,127,145,98,34));
+    if(icon)panel.content.append(panelArt(this,icon,56,72,48,48,{alt:nativeText(definition.name||'Gói quà')}));
+    const quantity=at(element('input'),128,146,96,32);quantity.value='1';quantity.readOnly=true;
+    quantity.setAttribute('aria-label','Số lượng dùng');quantity.dataset.testid='inventory-fixed-pack-quantity';quantity.title='Mở một gói mỗi lượt.';
+    Object.assign(quantity.style,{padding:'0',border:'0',outline:'0',background:'transparent',boxSizing:'border-box',color:'white',textAlign:'center',font:'14px Tahoma'});
+    panel.content.append(quantity);
+    for(const [key,label,x,y,w,h] of [['minus','Bớt',94,150,24,24],['plus','Thêm',235,150,24,24],['max','Tối đa',263,149,58,26]])
+      panel.content.append(nativeButton(this,{skin:'m881.pack.'+key,label,x,y,width:w,height:h,disabled:true,title:'Mở một gói mỗi lượt.'}));
+    const confirm=nativeButton(this,{skin:'zh_CN/gui_summer/controls/public/button_window_green.png',text:'OK',
+      label:'Mở một gói',x:117,y:235,width:120,height:35,disabled:!this.canMutate(),testId:'inventory-fixed-pack-confirm',
+      onClick:()=>{if(current())this.perform(value.task,value.success);}});
+    quantity.onkeydown=event=>{if(event.key==='Enter'){event.preventDefault();confirm.click();}};
+    panel.content.append(confirm);
+    panel.root.addEventListener('keydown',event=>{if(event.key==='Escape'){event.preventDefault();event.stopPropagation();cancel();}});
+    const overlay=element('div',null,'m8-account-modal');overlay.append(panel.root);overlay.initialFocus=confirm;return overlay;
   }
   dispose(){this.guildNativeDispose?.();this.guildNativeDispose=null;clearShopVisuals(this);this.shopTankPreview=null;this.economyDialog?.dispose();this.disposed=true;this.epoch++;this.confirmation=null;this.loading.clear();this.profileCompanionTooltip?.dispose();this.profileCompanionTooltip=null;this.host.replaceChildren();}
 }

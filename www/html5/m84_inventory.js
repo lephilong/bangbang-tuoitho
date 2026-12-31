@@ -2,6 +2,82 @@ import {element,nativeText} from './m8_ui_helpers.js';
 import {at,panelArt,panelAsset,nativeButton,nativeLabel,characterAsset,decorationAsset,nativeCharacterBonus,nativeServerSeconds} from './m84_character.js';
 
 const P='zh_CN/gui_summer/controls/';
+export const INVENTORY_FIXED_PACK_ART=Object.freeze({"useTitle":{"url":"/html5/assets_m881_pack_useTitle_ce3a2972e8bf.png","width":74,"height":26,"sha256":"ce3a2972e8bf68c51aa1c1def18f3c67b13cf49165d07aa3929e1b6c6b21c902","sourceFile":"E:\\WEMAKE\\BangBang\\official_rez\\zh_CN\\gui_summer\\controls\\tankbarn\\img_item_use_ask_t.png","logical":"zh_CN/gui_summer/controls/tankbarn/img_item_use_ask_t.png"},"input":{"url":"/html5/assets_m881_pack_input_d2096e913cb2.png","width":94,"height":32,"sha256":"d2096e913cb2417de711b1a2088f5b63b28f33644309dc15e91cbc343e825d10","sourceFile":"E:\\WEMAKE\\BangBang\\official_rez\\zh_CN\\gui_summer\\controls\\public\\lbinput_s_bk.png","logical":"zh_CN/gui_summer/controls/public/lbinput_s_bk.png"},"minus":{"url":"/html5/assets_m881_pack_minus_4a8df5e9cbac.png","width":25,"height":25,"sha256":"4a8df5e9cbacb685d7d96b481f5bd9b669749b9bd59e7daa03905052cc70da7c","sourceFile":"E:\\WEMAKE\\BangBang\\official_rez\\zh_CN\\gui_summer\\controls\\public\\button_num_minus.png","logical":"zh_CN/gui_summer/controls/public/button_num_minus.png"},"plus":{"url":"/html5/assets_m881_pack_plus_0bf1568db5ff.png","width":25,"height":25,"sha256":"0bf1568db5ff678026cda5a7e28139741cb53d88fc9f68310d998ff65ab8d856","sourceFile":"E:\\WEMAKE\\BangBang\\official_rez\\zh_CN\\gui_summer\\controls\\public\\button_num_plus.png","logical":"zh_CN/gui_summer/controls/public/button_num_plus.png"},"max":{"url":"/html5/assets_m881_pack_max_583097854dba.png","width":58,"height":26,"sha256":"583097854dba2c6abc3e43f8e4b8bf2960779e9722976ac4ac75647644da6de8","sourceFile":"E:\\WEMAKE\\BangBang\\official_rez\\zh_CN\\gui_summer\\controls\\public\\btn_max_t.png","logical":"zh_CN/gui_summer/controls/public/btn_max_t.png"}});
+// Local adapter for the server's reviewed fixed-present consumer. This is a
+// deliberately closed set: generic type-20 items must not become usable just
+// because the server can display their definition.
+const FIXED_PACK_GROUPS=Object.freeze({
+  signin:Object.freeze([2000601,2000602,2000603,2000604,2000605,2000606,2000607,2000650,2000651,2000652]),
+  bonfire:Object.freeze([2001513,2001515,2001517,2001519]),
+});
+export const INVENTORY_BUTTON60_ASSET=Object.freeze({url:'/html5/assets_m881_button60.png',width:62,height:32,
+  sha256:'8455e521b362f0c28b583fbf7803308c108dbd60f282e39a7fa6729783ffb4b0'});
+export function inventoryFixedPackUseButton(ui,{x=0,y=0,width=60,height=32,onClick,disabled=false,label='Xài',title='Xài một gói quà',testId='inventory-fixed-pack-use'}={}) {
+  const button=ui.button('',onClick,{disabled,title,testId,className:'m8-native-button m84-native-button m84-art-hit'});
+  button.dataset.nativeSkin='true';button.setAttribute('aria-label',title);
+  at(button,x,y,width,height);
+  button.append(panelArt(ui,INVENTORY_BUTTON60_ASSET,0,0,width,height));
+  button.append(nativeLabel(label,0,0,width,height,{size:16,align:'center'}));
+  return button;
+}
+export function inventoryFixedPackActionGeometry(slotIndex,actionCount=2) {
+  if(!Number.isInteger(slotIndex)||slotIndex<0||slotIndex>=45||!Number.isInteger(actionCount)||actionCount<1||actionCount>2)
+    throw new RangeError('Invalid native bag action slot.');
+  const height=actionCount*32+6;
+  return {x:285+(slotIndex%9)*57+18,y:113+Math.floor(slotIndex/9)*57-height+16,width:68,height,
+    actions:Array.from({length:actionCount},(_,index)=>({x:2,y:1+index*32,width:60,height:32}))};
+}
+export function inventoryFixedPackGroup(templateId) {
+  const id=Number(templateId);
+  for(const [group,ids] of Object.entries(FIXED_PACK_GROUPS))if(ids.includes(id))return group;
+  return '';
+}
+export function inventoryFixedPackCurrentItem(items,item) {
+  return (items||[]).find(row=>row?.uuid===item?.uuid&&row.slotNo===item?.slotNo&&row.templateId===item?.templateId&&
+    Number(row.count)>0&&!!inventoryFixedPackGroup(row.templateId))||null;
+}
+export function inventoryFixedPackIntent(item,profileId,operationId) {
+  if(!item||!inventoryFixedPackGroup(item.templateId)||!Number.isInteger(Number(item.count))||Number(item.count)<1||
+     typeof item.uuid!=='string'||!item.uuid||!Number.isInteger(Number(profileId))||Number(profileId)<1||
+     typeof operationId!=='string'||!operationId)throw new Error('Gói quà hoặc ô túi đã thay đổi. Hãy chọn lại.');
+  return {action:'open_pack',itemId:Number(item.templateId),operationId};
+}
+export function inventoryFixedPackReceiptMatches(data,payload,profileId) {
+  const receipt=data?.receipt,status=data?.status;
+  return Number(receipt?.profileId)===Number(profileId)&&receipt?.operationId===payload?.operationId&&
+    receipt?.intent?.action==='open_pack'&&Number(receipt?.intent?.itemId)===Number(payload?.itemId)&&
+    Number(status?.profileId)===Number(profileId);
+}
+export const INVENTORY_FIXED_PACK_CONFIRM=Object.freeze({width:354,height:288,quantity:1});
+export function inventoryFixedPackStorageKey(profileId) {return `bb-m881-fixed-pack:${Number(profileId)||0}`;}
+export function readInventoryFixedPackPending(storage,profileId) {
+  try {const value=JSON.parse(storage?.getItem(inventoryFixedPackStorageKey(profileId))||'null');
+    return value&&value.profileId===Number(profileId)&&typeof value.operationId==='string'&&inventoryFixedPackGroup(value.itemId)?value:null;
+  } catch {return null;}
+}
+export async function performInventoryFixedPack({item,profileId,fetcher=globalThis.fetch,storage,operationId=globalThis.crypto?.randomUUID?.()}={}) {
+  if(storage===undefined)try{storage=globalThis.sessionStorage;}catch{throw new Error('Không truy cập được vùng lưu giao dịch. Cho phép lưu dữ liệu phiên rồi thử lại; yêu cầu chưa được gửi.');}
+  const storageKey=inventoryFixedPackStorageKey(profileId),pending=readInventoryFixedPackPending(storage,profileId);
+  if(!Number.isInteger(Number(profileId))||Number(profileId)<1)throw new Error('Phiên tài khoản không hợp lệ.');
+  if(pending&&item&&Number(pending.itemId)!==Number(item.templateId))throw new Error('Có giao dịch mở gói chưa xác minh. Hãy kiểm tra lại đúng gói.');
+  const payload=pending?{action:'open_pack',itemId:Number(pending.itemId),operationId:pending.operationId}
+    :inventoryFixedPackIntent(item,profileId,operationId);
+  if(typeof fetcher!=='function')throw new Error('Kết nối mở gói chưa sẵn sàng.');
+  if(!pending){
+    const record=JSON.stringify({profileId:Number(profileId),itemId:payload.itemId,operationId:payload.operationId});
+    try{storage?.setItem(storageKey,record);if(storage?.getItem(storageKey)!==record)throw new Error();}
+    catch{throw new Error('Không lưu được mã giao dịch an toàn. Cho phép lưu dữ liệu phiên rồi thử lại; yêu cầu chưa được gửi.');}
+  }
+  const controller=new AbortController(),timeout=setTimeout(()=>controller.abort(new DOMException('Yêu cầu hết thời gian chờ.','TimeoutError')),15000);
+  try {
+    const response=await fetcher('/api/netzone-meta/action',{method:'POST',credentials:'same-origin',cache:'no-store',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload),signal:controller.signal});
+    let data;try{data=await response.json();}catch{throw new Error('Máy chủ chưa xác nhận kết quả. Hãy bấm Xài lại để kiểm tra đúng giao dịch.');}
+    if(!response.ok||data?.success===false){if(response.status===400&&data?.success===false)try{storage?.removeItem(storageKey);}catch{}throw new Error(data?.message||'Máy chủ chưa mở được gói quà.');}
+    if(!inventoryFixedPackReceiptMatches(data,payload,profileId))throw new Error('Biên nhận mở gói chưa khớp. Hãy bấm Xài lại để kiểm tra đúng giao dịch.');
+    try{storage?.removeItem(storageKey);}catch{}
+    return {data,payload};
+  } finally {clearTimeout(timeout);}
+}
 export const COSMETIC_BAG_GEOMETRY=Object.freeze({cards:[279,111,178,166,326],image:[14,45,180,240,.8],pager:[390,441,300,29]});
 const timeStarted=item=>(Number(item.extFlag)&4)!==0;
 export function nativeCosmeticExpired(item,nowSeconds){return timeStarted(item)&&nowSeconds!=null&&Number(item.lifeTime)<=nowSeconds;}

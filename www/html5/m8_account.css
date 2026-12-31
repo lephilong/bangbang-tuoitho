@@ -22,6 +22,10 @@
 .m8-account-guild-slots{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin-bottom:13px}.m8-account-slot{padding:9px;background:#134764;border:1px solid #6cbbd7;border-radius:4px}.m8-account-slot strong{display:block;margin-bottom:8px;font-size:12px}.m8-account-slot select{width:100%;font-size:11px}.m8-account-slot .m8-button{margin-top:7px}
 .m8-account-skill-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}.m8-account-skill{padding:10px;background:#0f4e6d;border:1px solid #62accc;border-radius:4px;min-width:0}.m8-account-skill>img{width:50px;height:50px;object-fit:contain;float:left;margin-right:9px}.m8-account-skill .m8-note{font-size:11px}.m8-account-skill .m8-button{margin-top:6px;width:100%;font-size:11px}
 .m8-account-modal{position:absolute;inset:0;z-index:40;background:#021d3dc4;display:flex;align-items:center;justify-content:center}.m8-account-dialog{background:#116995;border:3px solid #b7f1ff;border-radius:12px;padding:20px 25px;min-width:300px;max-width:480px;box-shadow:0 8px 30px #001c3cc9;text-align:center}.m8-account-dialog h3{font-size:18px}.m8-account-dialog-image{max-width:100px;max-height:135px;object-fit:contain}.m8-account-dialog .m8-account-inline{margin-top:15px}
+.dark-bag-actions{z-index:16;box-sizing:border-box;background:#e9faffed;border:2px solid white;border-radius:10px;box-shadow:3px 3px 6px #0008}
+.m8-account .dark-bag-button{padding:0;border:0;cursor:pointer;color:white;background:transparent center/100% 100% no-repeat;font:bold 16px Arial;text-shadow:0 1px 3px #004f8b}
+.m8-account .dark-bag-button:hover:enabled{filter:brightness(1.12)}
+.m8-account .dark-bag-button:disabled{opacity:.78;cursor:help}
 /* Source geometry: PlayerInfoFrame828x568 / SummerRankFrame882x532. */
 .m81-account-native .m8-account-scroll{position:absolute;inset:0;padding:0;overflow:visible}
 .m81-account-native .m8-account-status{position:absolute;left:30px;right:30px;bottom:2px;z-index:5}

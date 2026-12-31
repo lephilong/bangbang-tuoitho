@@ -1,0 +1,42 @@
+{
+  "useTitle": {
+    "url": "/html5/assets_m881_pack_useTitle_ce3a2972e8bf.png",
+    "width": 74,
+    "height": 26,
+    "sha256": "ce3a2972e8bf68c51aa1c1def18f3c67b13cf49165d07aa3929e1b6c6b21c902",
+    "sourceFile": "E:\\WEMAKE\\BangBang\\official_rez\\zh_CN\\gui_summer\\controls\\tankbarn\\img_item_use_ask_t.png",
+    "logical": "zh_CN/gui_summer/controls/tankbarn/img_item_use_ask_t.png"
+  },
+  "input": {
+    "url": "/html5/assets_m881_pack_input_d2096e913cb2.png",
+    "width": 94,
+    "height": 32,
+    "sha256": "d2096e913cb2417de711b1a2088f5b63b28f33644309dc15e91cbc343e825d10",
+    "sourceFile": "E:\\WEMAKE\\BangBang\\official_rez\\zh_CN\\gui_summer\\controls\\public\\lbinput_s_bk.png",
+    "logical": "zh_CN/gui_summer/controls/public/lbinput_s_bk.png"
+  },
+  "minus": {
+    "url": "/html5/assets_m881_pack_minus_4a8df5e9cbac.png",
+    "width": 25,
+    "height": 25,
+    "sha256": "4a8df5e9cbacb685d7d96b481f5bd9b669749b9bd59e7daa03905052cc70da7c",
+    "sourceFile": "E:\\WEMAKE\\BangBang\\official_rez\\zh_CN\\gui_summer\\controls\\public\\button_num_minus.png",
+    "logical": "zh_CN/gui_summer/controls/public/button_num_minus.png"
+  },
+  "plus": {
+    "url": "/html5/assets_m881_pack_plus_0bf1568db5ff.png",
+    "width": 25,
+    "height": 25,
+    "sha256": "0bf1568db5ff678026cda5a7e28139741cb53d88fc9f68310d998ff65ab8d856",
+    "sourceFile": "E:\\WEMAKE\\BangBang\\official_rez\\zh_CN\\gui_summer\\controls\\public\\button_num_plus.png",
+    "logical": "zh_CN/gui_summer/controls/public/button_num_plus.png"
+  },
+  "max": {
+    "url": "/html5/assets_m881_pack_max_583097854dba.png",
+    "width": 58,
+    "height": 26,
+    "sha256": "583097854dba2c6abc3e43f8e4b8bf2960779e9722976ac4ac75647644da6de8",
+    "sourceFile": "E:\\WEMAKE\\BangBang\\official_rez\\zh_CN\\gui_summer\\controls\\public\\btn_max_t.png",
+    "logical": "zh_CN/gui_summer/controls/public/btn_max_t.png"
+  }
+}
