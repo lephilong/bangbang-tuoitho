@@ -1,0 +1,360 @@
+{
+  "capturedAtUtc": "2026-12-31T05:29:21.286254+00:00",
+  "build": "bb-dark-native-commerce-m884-20261231",
+  "runtimeCommit": "ac0b5c1",
+  "website": "https://bangbang.goltong.io.vn/html5/",
+  "backup": "/srv/bb-html5/backups/before-team-m884-release-20261231052734Z",
+  "checks": {
+    "javascript": {
+      "run": 376,
+      "passed": 376
+    },
+    "pythonLinuxStage": {
+      "run": 287,
+      "passed": 287
+    },
+    "pythonWindows": {
+      "run": 287,
+      "passed": 286,
+      "skipped": 1
+    },
+    "stageRealTransactions": [
+      {
+        "step": "real_guild_donation_acknowledged",
+        "silverSpent": 100,
+        "pointsAdded": 10,
+        "invalidMultipleBlocked": true
+      },
+      {
+        "step": "real_mystery_purchase_acknowledged",
+        "price": 599,
+        "quantity": 5,
+        "receiptMatches": true,
+        "requests": 1
+      }
+    ],
+    "stageDialogViewports": [
+      {
+        "screen": "guild-donation",
+        "size": [
+          1280,
+          800
+        ],
+        "component": "mxml.clan.CorpsDonateFrame",
+        "inside": true,
+        "scrollWidth": 1280,
+        "viewportWidth": 1280,
+        "inputs": [
+          {
+            "id": "txtDonateValue",
+            "value": "0 / 1.000",
+            "readOnly": true,
+            "disabled": false
+          },
+          {
+            "id": "txtDonateCoinValue",
+            "value": "0 / 500.000.000",
+            "readOnly": true,
+            "disabled": false
+          },
+          {
+            "id": "txtBuyNum",
+            "value": "10",
+            "readOnly": false,
+            "disabled": false
+          }
+        ],
+        "placeholder": false
+      },
+      {
+        "screen": "guild-donation",
+        "size": [
+          1024,
+          768
+        ],
+        "component": "mxml.clan.CorpsDonateFrame",
+        "inside": true,
+        "scrollWidth": 1024,
+        "viewportWidth": 1024,
+        "inputs": [
+          {
+            "id": "txtDonateValue",
+            "value": "0 / 1.000",
+            "readOnly": true,
+            "disabled": false
+          },
+          {
+            "id": "txtDonateCoinValue",
+            "value": "0 / 500.000.000",
+            "readOnly": true,
+            "disabled": false
+          },
+          {
+            "id": "txtBuyNum",
+            "value": "10",
+            "readOnly": false,
+            "disabled": false
+          }
+        ],
+        "placeholder": false
+      },
+      {
+        "screen": "guild-donation",
+        "size": [
+          800,
+          600
+        ],
+        "component": "mxml.clan.CorpsDonateFrame",
+        "inside": true,
+        "scrollWidth": 800,
+        "viewportWidth": 800,
+        "inputs": [
+          {
+            "id": "txtDonateValue",
+            "value": "0 / 1.000",
+            "readOnly": true,
+            "disabled": false
+          },
+          {
+            "id": "txtDonateCoinValue",
+            "value": "0 / 500.000.000",
+            "readOnly": true,
+            "disabled": false
+          },
+          {
+            "id": "txtBuyNum",
+            "value": "10",
+            "readOnly": false,
+            "disabled": false
+          }
+        ],
+        "placeholder": false
+      },
+      {
+        "screen": "mystery-purchase",
+        "size": [
+          1280,
+          800
+        ],
+        "component": "mxml.store.StoreItemBuyAskFrame",
+        "inside": true,
+        "scrollWidth": 1280,
+        "viewportWidth": 1280,
+        "inputs": [
+          {
+            "id": "txtBuyNum",
+            "value": "1",
+            "readOnly": true,
+            "disabled": false
+          }
+        ],
+        "placeholder": false
+      },
+      {
+        "screen": "mystery-purchase",
+        "size": [
+          1024,
+          768
+        ],
+        "component": "mxml.store.StoreItemBuyAskFrame",
+        "inside": true,
+        "scrollWidth": 1024,
+        "viewportWidth": 1024,
+        "inputs": [
+          {
+            "id": "txtBuyNum",
+            "value": "1",
+            "readOnly": true,
+            "disabled": false
+          }
+        ],
+        "placeholder": false
+      },
+      {
+        "screen": "mystery-purchase",
+        "size": [
+          800,
+          600
+        ],
+        "component": "mxml.store.StoreItemBuyAskFrame",
+        "inside": true,
+        "scrollWidth": 800,
+        "viewportWidth": 800,
+        "inputs": [
+          {
+            "id": "txtBuyNum",
+            "value": "1",
+            "readOnly": true,
+            "disabled": false
+          }
+        ],
+        "placeholder": false
+      }
+    ],
+    "publicRouteScreens": 18,
+    "publicRoomScreens": 3,
+    "publicPageErrors": 0,
+    "publicBlockedTransactions": 0,
+    "publicNoPveEntryOrRewardConsumed": true,
+    "publicRoomCommands": [
+      "create",
+      "leave"
+    ],
+    "originMatched": 20,
+    "publicMatched": 20,
+    "gzipMatched": 7,
+    "dependencyMatched": 89,
+    "actualUrlVariants": 164,
+    "actualUrlVariantsMatched": 164,
+    "health": 200,
+    "newServerErrors": 0
+  },
+  "nineBitmapCorrection": {
+    "descriptorByteMatches": 9,
+    "previousDifferentRevisionDiagnosisWasIncorrect": true,
+    "cause": "Aligned PNG extraction shortened the slice by one byte rather than shifting the whole read window.",
+    "proof": "docs/M884_NINE_BITMAPS.json"
+  },
+  "components": [
+    "mxml.clan.CorpsDonateFrame",
+    "mxml.store.StoreItemBuyAskFrame",
+    "mxml.main.shop.CurrencyTypeFrame",
+    "mxml.shop.PriceLabel"
+  ],
+  "runtimeHashes": {
+    "www/html5/assets_m884/130787271e07f9d15ec91e57.png": "130787271e07f9d15ec91e5767e27e05ac618ec7246bad3388aee949998e8553",
+    "www/html5/assets_m884/1484839ac43cd861fa2c98c3.png": "1484839ac43cd861fa2c98c3ece7ce4643de2b2a7c3af53d68c7523eb88fad43",
+    "www/html5/assets_m884/9e4b9330d7ba350b85b245e0.png": "9e4b9330d7ba350b85b245e01a04fa5666eeb7bf086a951c0303451e49a21514",
+    "www/html5/assets_m884/9eaab1f0ee7fe192a649c7eb.png": "9eaab1f0ee7fe192a649c7eb7ab41ae192fafb640a73cf7be99a8e34f3cf9f76",
+    "www/html5/assets_m884/af8a49e254ccecebd6a35685.png": "af8a49e254ccecebd6a356854dbf05f02f18d398640a9a32df22523ba4d198f3",
+    "www/html5/assets_m884/b23bb7c3e41ea7549864ba5c.png": "b23bb7c3e41ea7549864ba5c407873c7aea78ea04fd0f921bbc3db74785b99c0",
+    "www/html5/assets_m884/b5e1525b981248d1bc8648e9.png": "b5e1525b981248d1bc8648e979307ee9cc47fe9a42706e8595c4a85686fa8125",
+    "www/html5/assets_m884/d195b4ba26d159b78ed68907.png": "d195b4ba26d159b78ed68907c510497f54d7b00d4507ea61e4e1e376fc25538d",
+    "www/html5/assets_m884/e33bf5db21db386fe14e1eb3.png": "e33bf5db21db386fe14e1eb370a99a25301e7e85c4111edf33fe502250d5f4a6",
+    "www/html5/assets_m884/e57ba7db9fbea1e519653ce6.png": "e57ba7db9fbea1e519653ce695633006d1e54dfc7b75c9665ce9bd9b59433911",
+    "www/html5/assets_m884/e62bff92e2da05ae3fcb8b70.png": "e62bff92e2da05ae3fcb8b70666cc6bfc0800ac0dfa11ee7a6a184d42cd8f4ee",
+    "www/html5/assets_m884/e83ed00698414c64969b15bb.png": "e83ed00698414c64969b15bbb3d07b8a064e742d440beea153712e87b43b9f68",
+    "www/html5/assets_m884/ffc8a981a3172aa5406e4b23.png": "ffc8a981a3172aa5406e4b237e64d5b87b5fbbd0b90c63e37320b8628a346c9b",
+    "www/html5/m81_guild_donation.js": "80a374d06f413131dcf18cb1bb750211ef15d1c7eb14ee25b8828d1f893a6c2f",
+    "www/html5/m831_events.js": "76c132d95837f88ec7b0ed294e947035ae4bb1439123a6d6fb65f9c10b86dbab",
+    "www/html5/m832_meta.js": "1660981c2f038ce71dbf81a8c0f0a108f8cc5288a102b17b079ca779da26ba41",
+    "www/html5/m883_pve_room_catalog.js": "3300f34a90abbcb2468dc3808ae75f47873fbd21a40ed8de5c22c53e3a8e17e6",
+    "www/html5/m884_dialog_catalog.js": "6bac9a114dc8c4e87762cb10f620e34e9514dfd95ef25cf1f29400a624264cc4",
+    "www/html5/m884_native_dialogs.js": "e3d4015670b78249e84a1baebc1bce0ad1b391ba1f74e138ceb4bc06e73378c4",
+    "www/html5/index.html": "7a0145885cc81beff33c777257eb91fdd141dbcdcf2cabc6a3160717ea98c1f2"
+  },
+  "stagingOnlySources": [
+    "tests/test_arena_events.py",
+    "tests/test_arena_map_source.py",
+    "tests/test_battle_budget.py",
+    "tests/test_boot_styles_bundle.py",
+    "tests/test_checkpoint_buffs.py",
+    "tests/test_event_conversions.py",
+    "tests/test_event_source_constants.py",
+    "tests/test_finance_fund.py",
+    "tests/test_firepower_events.py",
+    "tests/test_foundation.py",
+    "tests/test_guild_public_vip.py",
+    "tests/test_guild_team_move.py",
+    "tests/test_guild_war.py",
+    "tests/test_hall_room_wire.py",
+    "tests/test_http_error_cache_policy.py",
+    "tests/test_login_session_errors.py",
+    "tests/test_m881_signin_vip_preview.py",
+    "tests/test_native_asset_container.py",
+    "tests/test_netzone_events.py",
+    "tests/test_netzone_gifts.py",
+    "tests/test_netzone_meta.py",
+    "tests/test_netzone_quests.py",
+    "tests/test_netzone_social.py",
+    "tests/test_original_event_rules.py",
+    "tests/test_original_png_normalization.py",
+    "tests/test_private_chat.py",
+    "tests/test_pve_reward_delivery.py",
+    "tests/test_pvp_drop_events.py",
+    "tests/test_quest_progress.py",
+    "tests/test_random_room_access.py",
+    "tests/test_rank_public_vip.py",
+    "tests/test_room_directory.py",
+    "tests/test_room_rematch.py",
+    "tests/test_santa_waves.py",
+    "tests/test_skin_completion.py",
+    "tests/test_social_exact_lookup.py",
+    "tests/test_socket_disconnect.py",
+    "tests/test_source_campaigns.py",
+    "tests/test_source_extras.py",
+    "tests/test_team_competitions.py",
+    "tests/test_team_pve.py",
+    "tests/test_team_pve_lifecycle.py",
+    "tests/test_team_pve_settlement.py",
+    "tests/test_team_pve_status.py",
+    "tests/test_vip_welfare.py",
+    "tests/test_wheel_weights.py",
+    "tools/m872_native_catalog.py"
+  ],
+  "unverified": [
+    "Active current Dark consumers of every legacy Flash UI class and newer live asset revisions.",
+    "Hidden event pools/odds, stock/price/period configuration, Guild/VIP reward and payment rules.",
+    "Other generic event auxiliary dialogs and deferred Guild gifts, buyback and upkeep.",
+    "Previously missing unrelated icons/large SVIP6/diamond strip and map130/Santa source data."
+  ],
+  "qaScope": "Separate headless browsers; no physical mouse or keyboard control. Disposable accounts. Real transactions isolated to staging. Production purchase actions blocked; only empty-room create/leave allowed. No UI data overrides, media/audio blocked.",
+  "reviewImages": [
+    {
+      "file": "01-guild-donation-1280x800.png",
+      "source": "commerce-stage/guild-donation-1280x800.png",
+      "sha256": "c254b77bf733e8065268c5a5fb9f85b9595c7f7b5bd243d7c35833b45301a0a3",
+      "title": "Staging · Cống hiến Guild bằng UI gốc",
+      "caption": "CorpsDonateFrame lấy nguyên cây UI nguồn. Ảnh trước xác nhận; kiểm thử sau đó đã trừ đúng 100 Bạc và cộng 10 điểm theo luật local."
+    },
+    {
+      "file": "02-guild-donation-800x600.png",
+      "source": "commerce-stage/guild-donation-800x600.png",
+      "sha256": "44db14ca306f9d15bb68e147084dc5c8b38d2310a7d0bcbbdae9fff42abbad20",
+      "title": "Staging · Cống hiến ở 800×600",
+      "caption": "Khung và các trường tiền/giới hạn đều nằm trong cửa sổ. Hạn mức hiển thị là cấu hình máy chủ local, chưa xác nhận tương đương backend Dark."
+    },
+    {
+      "file": "03-mystery-confirm-1280x800.png",
+      "source": "routes-public/mystery-confirm-1280x800.png",
+      "sha256": "99baa582bae24c687a6827cea1bc7590bfe9c54d40d18798ea2192963535675e",
+      "title": "Website · Xác nhận mua ở Cửa hàng thần bí",
+      "caption": "StoreItemBuyAskFrame và PriceLabel gốc. Một gói có thể chứa nhiều vật phẩm; số gói giữ bằng 1 theo quota local. Chỉ mở rồi đóng trên production."
+    },
+    {
+      "file": "04-mystery-confirm-800x600.png",
+      "source": "routes-public/mystery-confirm-800x600.png",
+      "sha256": "5757d34d093a78b2b60c2e2d46f87ecbf7b4b7bc727f649cb5816bf361244fd5",
+      "title": "Website · Cửa hàng thần bí ở cửa sổ hẹp",
+      "caption": "Kiểm tra ảnh tải đủ, khung nằm gọn và không có thanh cuộn ngang. Không mua hoặc nhận thưởng trên production."
+    },
+    {
+      "file": "05-shop-1280x800.png",
+      "source": "routes-public/shop-1280x800.png",
+      "sha256": "0dd2a4a396632956dbb00a608818debd92b9f455e476bc5430895d2c46a83152",
+      "title": "Website · Cửa hàng thường",
+      "caption": "Hồi quy card và hộp mua hàng gốc hiện có; chỉ xem trước rồi đóng. Không thay bảng giá/pool chưa xác minh."
+    },
+    {
+      "file": "06-activities-800x600.png",
+      "source": "routes-public/activities-800x600.png",
+      "sha256": "6f26b17f9f26af7fda1dcdf560dd25936cc66a82e91fa93215762dd2ae5760b4",
+      "title": "Website · Trung tâm sự kiện",
+      "caption": "Kiểm tra các route local và frame gốc. Chưa tuyên bố mọi sự kiện hay luật backend đã hoàn thiện như Dark."
+    },
+    {
+      "file": "07-coop-public-1280x800.png",
+      "source": "room-public/coop-public-1280x800.png",
+      "sha256": "3e8e8073abfb01ef416c471907ad96d1ee959d66b7e8ab06f62415576958892a",
+      "title": "Website · Phòng PvE với 9 PNG đúng nguồn",
+      "caption": "Chín ảnh nay khớp byte/hash descriptor. Hình có thể trông tương tự trước vì ảnh thay thế cũ đã khớp pixel. Chỉ tạo/rời phòng QA trống, không tiêu lượt."
+    },
+    {
+      "file": "08-coop-public-800x600.png",
+      "source": "room-public/coop-public-800x600.png",
+      "sha256": "cce75e4bb34481c404a9cb17e7b8ac9f761b58c935da0c9bc14176fba57c4143",
+      "title": "Website · PvE tổ đội ở 800×600",
+      "caption": "Hồi quy bố cục phòng, nhãn và khung Guild sau khi thay nguồn ảnh."
+    }
+  ]
+}
