@@ -55,3 +55,9 @@
 - The native source preview and displayed perks are verified. Any additional
   server-side effects outside the available `vipPrivileges` catalog were not
   asserted as implemented.
+
+## Deployed public acceptance
+
+M881 is deployed. Final checks use the unchanged published UI module bodies.
+See [release results](BB_DARK_PARITY_M881_RESULTS.md) for canonical public reports,
+fixture isolation, deployment hashes, screenshots and verification limits.

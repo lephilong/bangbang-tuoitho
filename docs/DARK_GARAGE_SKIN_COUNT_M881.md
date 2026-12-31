@@ -32,3 +32,9 @@ and only the candidate garage module overridden. Both live QA ownership and
 page-local duplicate-stack/same-quality cases passed; active skin status and
 unowned equip gating remained correct, with0 page errors/blocked game writes.
 Canonical candidate report: `E:/ToolLo/KiemTien/reports/bangbang-team/m881/garage-final/garage-skin-public.json`.
+
+## Deployed public acceptance
+
+M881 is deployed. Final checks use the unchanged published UI module bodies.
+See [release results](BB_DARK_PARITY_M881_RESULTS.md) for canonical public reports,
+fixture isolation, deployment hashes, screenshots and verification limits.

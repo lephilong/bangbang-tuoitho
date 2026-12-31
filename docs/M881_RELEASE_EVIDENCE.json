@@ -1,0 +1,350 @@
+{
+  "capturedAtUtc": "2026-12-31T02:55:04.055251+00:00",
+  "build": "bb-dark-account-panels-m881-20261231",
+  "runtimeCommit": "b1efcd6b30eadec9374ed8552a58ef0965919755",
+  "website": "https://bangbang.goltong.io.vn/html5/",
+  "checks": {
+    "pythonLocal": {
+      "run": 273,
+      "passed": 272,
+      "skipped": 1
+    },
+    "pythonLinuxStage": {
+      "run": 273,
+      "passed": 273
+    },
+    "javascript": {
+      "run": 361,
+      "passed": 361
+    },
+    "publicEventScreens": 12,
+    "publicGarageViewports": 3,
+    "publicVipViewports": 3,
+    "publicVipFixtures": 4,
+    "publicUiPageErrors": 0,
+    "originRuntimeHashes": 18,
+    "publicRuntimeHashes": 16,
+    "publicDependencyHashes": 37,
+    "actualUrlIdentityAndGzip": 34,
+    "originGzipFiles": 10,
+    "healthHttpStatus": 200,
+    "newServerErrors": 0
+  },
+  "publicGarageFixtureIsolation": "Native update method paused only during the non-persistent synthetic ownership case; real-state checks use unchanged live updates and deployed rendering.",
+  "packStaging": {
+    "normalSigninPackItemId": 2000606,
+    "confirmationViewports": 3,
+    "openAttempts": 2,
+    "sameOperationId": true,
+    "committedResponseIntentionallyDropped": true,
+    "recoveredAfterLastStackDisappeared": true,
+    "duplicateGrant": false,
+    "uiModuleOverrides": [],
+    "walletDeltaMatchesOneReceipt": true
+  },
+  "runtimeFiles": {
+    "server/netzone_meta.py": "c32e75af543cbdc8b4c1cf0e348f47f63ba490c6771c170943101c57862af51e",
+    "server/netzone_quests.py": "e7509a76a7a15d37b230c3bc22a827e298c4740e29970044a033606c4d9d3949",
+    "www/html5/assets_m881_button60.png": "8455e521b362f0c28b583fbf7803308c108dbd60f282e39a7fa6729783ffb4b0",
+    "www/html5/assets_m881_pack_input_d2096e913cb2.png": "d2096e913cb2417de711b1a2088f5b63b28f33644309dc15e91cbc343e825d10",
+    "www/html5/assets_m881_pack_max_583097854dba.png": "583097854dba2c6abc3e43f8e4b8bf2960779e9722976ac4ac75647644da6de8",
+    "www/html5/assets_m881_pack_minus_4a8df5e9cbac.png": "4a8df5e9cbacb685d7d96b481f5bd9b669749b9bd59e7daa03905052cc70da7c",
+    "www/html5/assets_m881_pack_plus_0bf1568db5ff.png": "0bf1568db5ff678026cda5a7e28139741cb53d88fc9f68310d998ff65ab8d856",
+    "www/html5/assets_m881_pack_useTitle_ce3a2972e8bf.png": "ce3a2972e8bf68c51aa1c1def18f3c67b13cf49165d07aa3929e1b6c6b21c902",
+    "www/html5/m832_meta.css": "46e148bf7cb8e9e0dce428a4c214c6e79eae2ebc58bce409e4d415a09b675e14",
+    "www/html5/m832_meta.js": "ff2c38b2263e2e86d46297fef3497df6cde0e27003771b77a12d87a09f680adb",
+    "www/html5/m833_quests.js": "bf135094cb9de1bd8198fa55e7b49855fe042fde0a16c765e3ff4470de9b392a",
+    "www/html5/m84_inventory.js": "6d797f465ff53be7967ccf54a0752564073707a596bda8a7e27e641228f06dd7",
+    "www/html5/m852_boot_styles.css": "e167d64080cf778f9e9e80f8e3ee1d88fb77055ed11b1128d3caad5cb2661e21",
+    "www/html5/m881_native_scroll.js": "c1145b2da6ee551c0d910bf8f056161202620ed7e96e71923ac459ae96995fbe",
+    "www/html5/m8_account.css": "912c5a6b4641c91f66631b04cbd75757b2429037433e3fb9054fc121bb5e5c4e",
+    "www/html5/m8_account_ui.js": "44e982759eaf1257e1322affecd1c0a2d09701619b2080373234c2be958e3119",
+    "www/html5/m8_garage.js": "210477683d3f4cb74c63eacf50a0ec543dd23d1f371d5fcf0a00bd18500bb7aa",
+    "www/html5/index.html": "16f2b1d48c40f1aad76be8742793be7208b0f1d11e85a98cd075d27fc82bd6e3"
+  },
+  "actualPublicUrls": [
+    {
+      "file": "www/html5/m832_meta.js",
+      "url": "https://bangbang.goltong.io.vn/html5/m832_meta.js?v=bb-dark-account-panels-m881-20261231",
+      "acceptEncoding": "identity",
+      "contentEncoding": null,
+      "status": 200,
+      "matches": true
+    },
+    {
+      "file": "www/html5/m832_meta.js",
+      "url": "https://bangbang.goltong.io.vn/html5/m832_meta.js?v=bb-dark-account-panels-m881-20261231",
+      "acceptEncoding": "gzip",
+      "contentEncoding": "gzip",
+      "status": 200,
+      "matches": true
+    },
+    {
+      "file": "www/html5/m833_quests.js",
+      "url": "https://bangbang.goltong.io.vn/html5/m833_quests.js?v=bb-dark-account-panels-m881-20261231",
+      "acceptEncoding": "identity",
+      "contentEncoding": null,
+      "status": 200,
+      "matches": true
+    },
+    {
+      "file": "www/html5/m833_quests.js",
+      "url": "https://bangbang.goltong.io.vn/html5/m833_quests.js?v=bb-dark-account-panels-m881-20261231",
+      "acceptEncoding": "gzip",
+      "contentEncoding": "gzip",
+      "status": 200,
+      "matches": true
+    },
+    {
+      "file": "www/html5/m84_inventory.js",
+      "url": "https://bangbang.goltong.io.vn/html5/m84_inventory.js?v=bb-dark-account-panels-m881-20261231",
+      "acceptEncoding": "identity",
+      "contentEncoding": null,
+      "status": 200,
+      "matches": true
+    },
+    {
+      "file": "www/html5/m84_inventory.js",
+      "url": "https://bangbang.goltong.io.vn/html5/m84_inventory.js?v=bb-dark-account-panels-m881-20261231",
+      "acceptEncoding": "gzip",
+      "contentEncoding": "gzip",
+      "status": 200,
+      "matches": true
+    },
+    {
+      "file": "www/html5/m881_native_scroll.js",
+      "url": "https://bangbang.goltong.io.vn/html5/m881_native_scroll.js?v=bb-dark-account-panels-m881-20261231",
+      "acceptEncoding": "identity",
+      "contentEncoding": null,
+      "status": 200,
+      "matches": true
+    },
+    {
+      "file": "www/html5/m881_native_scroll.js",
+      "url": "https://bangbang.goltong.io.vn/html5/m881_native_scroll.js?v=bb-dark-account-panels-m881-20261231",
+      "acceptEncoding": "gzip",
+      "contentEncoding": "gzip",
+      "status": 200,
+      "matches": true
+    },
+    {
+      "file": "www/html5/m8_account_ui.js",
+      "url": "https://bangbang.goltong.io.vn/html5/m8_account_ui.js?v=bb-dark-account-panels-m881-20261231",
+      "acceptEncoding": "identity",
+      "contentEncoding": null,
+      "status": 200,
+      "matches": true
+    },
+    {
+      "file": "www/html5/m8_account_ui.js",
+      "url": "https://bangbang.goltong.io.vn/html5/m8_account_ui.js?v=bb-dark-account-panels-m881-20261231",
+      "acceptEncoding": "gzip",
+      "contentEncoding": "gzip",
+      "status": 200,
+      "matches": true
+    },
+    {
+      "file": "www/html5/m8_garage.js",
+      "url": "https://bangbang.goltong.io.vn/html5/m8_garage.js?v=bb-dark-account-panels-m881-20261231",
+      "acceptEncoding": "identity",
+      "contentEncoding": null,
+      "status": 200,
+      "matches": true
+    },
+    {
+      "file": "www/html5/m8_garage.js",
+      "url": "https://bangbang.goltong.io.vn/html5/m8_garage.js?v=bb-dark-account-panels-m881-20261231",
+      "acceptEncoding": "gzip",
+      "contentEncoding": "gzip",
+      "status": 200,
+      "matches": true
+    },
+    {
+      "file": "www/html5/m852_boot_styles.css",
+      "url": "https://bangbang.goltong.io.vn/html5/m852_boot_styles.css?v=bb-dark-account-panels-m881-20261231",
+      "acceptEncoding": "identity",
+      "contentEncoding": null,
+      "status": 200,
+      "matches": true
+    },
+    {
+      "file": "www/html5/m852_boot_styles.css",
+      "url": "https://bangbang.goltong.io.vn/html5/m852_boot_styles.css?v=bb-dark-account-panels-m881-20261231",
+      "acceptEncoding": "gzip",
+      "contentEncoding": "gzip",
+      "status": 200,
+      "matches": true
+    },
+    {
+      "file": "www/html5/app.js",
+      "url": "https://bangbang.goltong.io.vn/html5/app.js?v=bb-arena-20261219p",
+      "acceptEncoding": "identity",
+      "contentEncoding": null,
+      "status": 200,
+      "matches": true
+    },
+    {
+      "file": "www/html5/app.js",
+      "url": "https://bangbang.goltong.io.vn/html5/app.js?v=bb-arena-20261219p",
+      "acceptEncoding": "gzip",
+      "contentEncoding": "gzip",
+      "status": 200,
+      "matches": true
+    },
+    {
+      "file": "www/html5/assets_m881_button60.png",
+      "url": "https://bangbang.goltong.io.vn/html5/assets_m881_button60.png",
+      "acceptEncoding": "identity",
+      "contentEncoding": null,
+      "status": 200,
+      "matches": true
+    },
+    {
+      "file": "www/html5/assets_m881_button60.png",
+      "url": "https://bangbang.goltong.io.vn/html5/assets_m881_button60.png",
+      "acceptEncoding": "gzip",
+      "contentEncoding": null,
+      "status": 200,
+      "matches": true
+    },
+    {
+      "file": "www/html5/assets_m881_pack_input_d2096e913cb2.png",
+      "url": "https://bangbang.goltong.io.vn/html5/assets_m881_pack_input_d2096e913cb2.png",
+      "acceptEncoding": "identity",
+      "contentEncoding": null,
+      "status": 200,
+      "matches": true
+    },
+    {
+      "file": "www/html5/assets_m881_pack_input_d2096e913cb2.png",
+      "url": "https://bangbang.goltong.io.vn/html5/assets_m881_pack_input_d2096e913cb2.png",
+      "acceptEncoding": "gzip",
+      "contentEncoding": null,
+      "status": 200,
+      "matches": true
+    },
+    {
+      "file": "www/html5/assets_m881_pack_max_583097854dba.png",
+      "url": "https://bangbang.goltong.io.vn/html5/assets_m881_pack_max_583097854dba.png",
+      "acceptEncoding": "identity",
+      "contentEncoding": null,
+      "status": 200,
+      "matches": true
+    },
+    {
+      "file": "www/html5/assets_m881_pack_max_583097854dba.png",
+      "url": "https://bangbang.goltong.io.vn/html5/assets_m881_pack_max_583097854dba.png",
+      "acceptEncoding": "gzip",
+      "contentEncoding": null,
+      "status": 200,
+      "matches": true
+    },
+    {
+      "file": "www/html5/assets_m881_pack_minus_4a8df5e9cbac.png",
+      "url": "https://bangbang.goltong.io.vn/html5/assets_m881_pack_minus_4a8df5e9cbac.png",
+      "acceptEncoding": "identity",
+      "contentEncoding": null,
+      "status": 200,
+      "matches": true
+    },
+    {
+      "file": "www/html5/assets_m881_pack_minus_4a8df5e9cbac.png",
+      "url": "https://bangbang.goltong.io.vn/html5/assets_m881_pack_minus_4a8df5e9cbac.png",
+      "acceptEncoding": "gzip",
+      "contentEncoding": null,
+      "status": 200,
+      "matches": true
+    },
+    {
+      "file": "www/html5/assets_m881_pack_plus_0bf1568db5ff.png",
+      "url": "https://bangbang.goltong.io.vn/html5/assets_m881_pack_plus_0bf1568db5ff.png",
+      "acceptEncoding": "identity",
+      "contentEncoding": null,
+      "status": 200,
+      "matches": true
+    },
+    {
+      "file": "www/html5/assets_m881_pack_plus_0bf1568db5ff.png",
+      "url": "https://bangbang.goltong.io.vn/html5/assets_m881_pack_plus_0bf1568db5ff.png",
+      "acceptEncoding": "gzip",
+      "contentEncoding": null,
+      "status": 200,
+      "matches": true
+    },
+    {
+      "file": "www/html5/assets_m881_pack_useTitle_ce3a2972e8bf.png",
+      "url": "https://bangbang.goltong.io.vn/html5/assets_m881_pack_useTitle_ce3a2972e8bf.png",
+      "acceptEncoding": "identity",
+      "contentEncoding": null,
+      "status": 200,
+      "matches": true
+    },
+    {
+      "file": "www/html5/assets_m881_pack_useTitle_ce3a2972e8bf.png",
+      "url": "https://bangbang.goltong.io.vn/html5/assets_m881_pack_useTitle_ce3a2972e8bf.png",
+      "acceptEncoding": "gzip",
+      "contentEncoding": null,
+      "status": 200,
+      "matches": true
+    },
+    {
+      "file": "www/html5/assets_m880_room/09354f7c4696065479e7ccff.png",
+      "url": "https://bangbang.goltong.io.vn/html5/assets_m880_room/09354f7c4696065479e7ccff.png?v=09354f7c46960654",
+      "acceptEncoding": "identity",
+      "contentEncoding": null,
+      "status": 200,
+      "matches": true
+    },
+    {
+      "file": "www/html5/assets_m880_room/09354f7c4696065479e7ccff.png",
+      "url": "https://bangbang.goltong.io.vn/html5/assets_m880_room/09354f7c4696065479e7ccff.png?v=09354f7c46960654",
+      "acceptEncoding": "gzip",
+      "contentEncoding": null,
+      "status": 200,
+      "matches": true
+    },
+    {
+      "file": "www/html5/assets_m880_room/e979d288c901e97f99a98500.png",
+      "url": "https://bangbang.goltong.io.vn/html5/assets_m880_room/e979d288c901e97f99a98500.png?v=e979d288c901e97f",
+      "acceptEncoding": "identity",
+      "contentEncoding": null,
+      "status": 200,
+      "matches": true
+    },
+    {
+      "file": "www/html5/assets_m880_room/e979d288c901e97f99a98500.png",
+      "url": "https://bangbang.goltong.io.vn/html5/assets_m880_room/e979d288c901e97f99a98500.png?v=e979d288c901e97f",
+      "acceptEncoding": "gzip",
+      "contentEncoding": null,
+      "status": 200,
+      "matches": true
+    },
+    {
+      "file": "www/html5/assets_m880_room/788e61f5e3e31d67810d179f.png",
+      "url": "https://bangbang.goltong.io.vn/html5/assets_m880_room/788e61f5e3e31d67810d179f.png?v=788e61f5e3e31d67",
+      "acceptEncoding": "identity",
+      "contentEncoding": null,
+      "status": 200,
+      "matches": true
+    },
+    {
+      "file": "www/html5/assets_m880_room/788e61f5e3e31d67810d179f.png",
+      "url": "https://bangbang.goltong.io.vn/html5/assets_m880_room/788e61f5e3e31d67810d179f.png?v=788e61f5e3e31d67",
+      "acceptEncoding": "gzip",
+      "contentEncoding": null,
+      "status": 200,
+      "matches": true
+    }
+  ],
+  "unverified": [
+    "Dark hidden server rules, odds, reward settlement and server-side skill effects",
+    "Dark bonfire global daily progress; project retains prior personal cumulative milestones",
+    "VIP payment, activation and renewal",
+    "Three original small icons, large SVIP6 badge, actual Diamond PNG strip",
+    "Uncompared skill animation combinations, map130 and original Santa wave/AI behavior"
+  ],
+  "localAdapters": [
+    "wood quest 9907999: 10 ranked completions per VN day -> 10 shards3205526",
+    "fixed-pack allowlist bound to original generic item-use UI, not verified Dark bagActions mapping"
+  ]
+}

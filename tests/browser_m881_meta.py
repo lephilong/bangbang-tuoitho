@@ -79,7 +79,11 @@ async def main():
                     await page.set_viewport_size({'width': width, 'height': height})
                     await page.wait_for_function("()=>[...__bbqa.outsideUI.controller.root.querySelectorAll('img[src]')].filter(e=>e.getClientRects().length&&!e.closest('[hidden]')).every(e=>e.complete&&e.naturalWidth>0)", timeout=30000)
                     await page.evaluate("()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)))")
+                    # Capture settled public UI, including the connection banner,
+                    # rather than a transient bootstrap hall refresh.
+                    await page.wait_for_function("()=>{const q=__bbqa;return q.client.state.phase==='ready'&&!q.client.state.play.busy&&!q.client.state.play.error&&q.outsideUI.status.hidden}", timeout=45000)
                     measurement = await page.evaluate(MEASURE)
+                    measurement['connection'] = await page.evaluate("()=>({phase:__bbqa.client.state.phase,busy:__bbqa.client.state.play.busy,error:__bbqa.client.state.play.error,bannerHidden:__bbqa.outsideUI.status.hidden})")
                     report['screens'].append({'size': [width, height], **measurement})
                     await page.screenshot(path=str(OUT / f'{mode}-{width}x{height}.png'), full_page=True)
                     frame = measurement['frame']
