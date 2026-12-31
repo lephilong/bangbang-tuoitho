@@ -1,0 +1,358 @@
+{
+  "capturedAtUtc": "2026-12-31T04:43:51.650717+00:00",
+  "build": "bb-dark-coop-room-m883a-20261231",
+  "runtimeCommit": "698ef91",
+  "coreRuntimeCommit": "5ced223",
+  "website": "https://bangbang.goltong.io.vn/html5/",
+  "deployments": [
+    {
+      "commit": "5ced223",
+      "files": 18,
+      "backup": "/srv/bb-html5/backups/before-team-m883-release-20261231043631Z"
+    },
+    {
+      "commit": "698ef91",
+      "files": 2,
+      "backup": "/srv/bb-html5/backups/before-team-m883a-release-20261231044326Z"
+    }
+  ],
+  "uniqueRuntimeFiles": 19,
+  "checks": {
+    "javascriptFinal": {
+      "run": 372,
+      "passed": 372
+    },
+    "pythonUnchangedServerLinuxCore": {
+      "run": 283,
+      "passed": 283
+    },
+    "pythonUnchangedServerWindowsCore": {
+      "run": 283,
+      "passed": 282,
+      "skipped": 1
+    },
+    "coreTwoPlayerScenes": [
+      {
+        "phase": "scene",
+        "kind": "team_pve",
+        "humanCount": 2,
+        "mapId": 201
+      },
+      {
+        "phase": "scene",
+        "kind": "team_pve",
+        "humanCount": 2,
+        "mapId": 201
+      }
+    ],
+    "coreRoomSteps": [
+      {
+        "step": "real_locked_room_listed",
+        "roomTypeKept": 3
+      },
+      {
+        "step": "three_viewports_pass"
+      },
+      {
+        "step": "wrong_password_rejected_on_native_dialog",
+        "staysInLobby": true
+      },
+      {
+        "step": "updated_password_joins_same_two_player_room",
+        "sameRoom": true
+      },
+      {
+        "step": "real_online_invite_accepted_same_room",
+        "guestPasswordDisabled": true
+      }
+    ],
+    "coreWaitingViewports": [
+      {
+        "size": [
+          1280,
+          800
+        ],
+        "nativeTips": true,
+        "nativeGuild": true,
+        "customBrief": false,
+        "closed": true,
+        "tipsVisible": 1,
+        "entries": "Lượt còn: 3/3",
+        "roomType": 3,
+        "roomKind": "team_pve",
+        "inside": true,
+        "scrollWidth": 1280,
+        "viewportWidth": 1280,
+        "roles": {
+          "passwordDisabled": false,
+          "startDisabled": true
+        }
+      },
+      {
+        "size": [
+          1024,
+          768
+        ],
+        "nativeTips": true,
+        "nativeGuild": true,
+        "customBrief": false,
+        "closed": true,
+        "tipsVisible": 1,
+        "entries": "Lượt còn: 3/3",
+        "roomType": 3,
+        "roomKind": "team_pve",
+        "inside": true,
+        "scrollWidth": 1024,
+        "viewportWidth": 1024,
+        "roles": {
+          "passwordDisabled": false,
+          "startDisabled": true
+        }
+      },
+      {
+        "size": [
+          800,
+          600
+        ],
+        "nativeTips": true,
+        "nativeGuild": true,
+        "customBrief": false,
+        "closed": true,
+        "tipsVisible": 1,
+        "entries": "Lượt còn: 3/3",
+        "roomType": 3,
+        "roomKind": "team_pve",
+        "inside": true,
+        "scrollWidth": 800,
+        "viewportWidth": 800,
+        "roles": {
+          "passwordDisabled": false,
+          "startDisabled": true
+        }
+      }
+    ],
+    "soloSkinCaption": {
+      "expected": "Ma Vương (Dương Tiễn)",
+      "actual": "Ma Vương (Dương Tiễn)"
+    },
+    "guildRenderFixtureOnly": {
+      "fixtureOnly": true,
+      "geometry": "HAS_CORPS",
+      "enabled": 2,
+      "icons": 2,
+      "selected": 1,
+      "staleAccountState": "NO_CORPS",
+      "staleAccountControls": 0
+    },
+    "followupFastFirstClickStage": [
+      {
+        "size": [
+          1280,
+          800
+        ],
+        "nativeTips": true,
+        "nativeGuild": true,
+        "kind": "team_pve",
+        "humans": 1,
+        "startDisabled": true,
+        "inside": true,
+        "scrollWidth": 1280,
+        "viewportWidth": 1280
+      },
+      {
+        "size": [
+          1024,
+          768
+        ],
+        "nativeTips": true,
+        "nativeGuild": true,
+        "kind": "team_pve",
+        "humans": 1,
+        "startDisabled": true,
+        "inside": true,
+        "scrollWidth": 1024,
+        "viewportWidth": 1024
+      },
+      {
+        "size": [
+          800,
+          600
+        ],
+        "nativeTips": true,
+        "nativeGuild": true,
+        "kind": "team_pve",
+        "humans": 1,
+        "startDisabled": true,
+        "inside": true,
+        "scrollWidth": 800,
+        "viewportWidth": 800
+      }
+    ],
+    "publicRoomViewports": [
+      {
+        "size": [
+          1280,
+          800
+        ],
+        "nativeTips": true,
+        "nativeGuild": true,
+        "kind": "team_pve",
+        "humans": 1,
+        "startDisabled": true,
+        "inside": true,
+        "scrollWidth": 1280,
+        "viewportWidth": 1280
+      },
+      {
+        "size": [
+          1024,
+          768
+        ],
+        "nativeTips": true,
+        "nativeGuild": true,
+        "kind": "team_pve",
+        "humans": 1,
+        "startDisabled": true,
+        "inside": true,
+        "scrollWidth": 1024,
+        "viewportWidth": 1024
+      },
+      {
+        "size": [
+          800,
+          600
+        ],
+        "nativeTips": true,
+        "nativeGuild": true,
+        "kind": "team_pve",
+        "humans": 1,
+        "startDisabled": true,
+        "inside": true,
+        "scrollWidth": 800,
+        "viewportWidth": 800
+      }
+    ],
+    "publicNoPveEntryOrRewardConsumed": true,
+    "publicRoomCommands": [
+      "status",
+      "create",
+      "leave"
+    ],
+    "publicRouteScreens": 15,
+    "publicRoomScreens": 3,
+    "publicPageErrors": 0,
+    "publicRouteBlockedMutations": 0,
+    "originFiles": 19,
+    "originGzipFiles": 9,
+    "publicFiles": 19,
+    "publicDependencyFiles": 68,
+    "actualUrlVariants": 72,
+    "actualUrlVariantsMatched": 72,
+    "health": 200,
+    "newServerErrors": 0
+  },
+  "source": {
+    "newUnchangedOriginalPngs": 10,
+    "originalFlashBitmapRevisionVariants": 9,
+    "components": [
+      "RoomTipsFrame",
+      "CorpsSkillShortCutFrame",
+      "RoomPlayerFrame.close"
+    ],
+    "localCoop": {
+      "nativeType": 3,
+      "mapId": 201,
+      "humans": 2,
+      "sharedLives": 6,
+      "dailyEntries": 3
+    }
+  },
+  "runtimeHashes": {
+    "www/html5/assets_m883/1086ddb9406223f44fa76ee1.png": "1086ddb9406223f44fa76ee15498a9e301422921f0986bf66cd6ccec98b998b4",
+    "www/html5/assets_m883/1fea9f06e12bb63e1fc6ec89.png": "1fea9f06e12bb63e1fc6ec89658bbca2ee4bcbcc563a0d2c13bda3b7bb9385ac",
+    "www/html5/assets_m883/35ed675cc9d46e831bfa0ecf.png": "35ed675cc9d46e831bfa0ecf8618c039e9eeeb5fb7c1d3df5fdcfa3f9a4e1d56",
+    "www/html5/assets_m883/5063e2800f05490a56ef6f98.png": "5063e2800f05490a56ef6f98d35127b84dde7f72c795b463a7996f3f2797ba67",
+    "www/html5/assets_m883/64a7e95cc548b59319731dce.png": "64a7e95cc548b59319731dcecdceacc8f33298badf250db98288cc852e6a02b5",
+    "www/html5/assets_m883/730aafa65e3f88ea9bd991b4.png": "730aafa65e3f88ea9bd991b4d332cf4e758b2d77dae98ba18ef93725ebc26c1b",
+    "www/html5/assets_m883/8a7071feb14ba4d6c402e0b4.png": "8a7071feb14ba4d6c402e0b478d9d17af462dd302571e7e3f668b0eb671c3ca6",
+    "www/html5/assets_m883/a6f128c2acda8e4ec514ef54.png": "a6f128c2acda8e4ec514ef54473697b06645fe8921f8a2872ef361d657b797b6",
+    "www/html5/assets_m883/a7d3993f34d03727db0e067d.png": "a7d3993f34d03727db0e067ddfb4ba3808df6cbd94ea0c06581c55134f373b42",
+    "www/html5/assets_m883/df4ebf9acef2779f445b719a.png": "df4ebf9acef2779f445b719aacd077363dee4063b61153e2dce38d726a24b5b5",
+    "www/html5/m81327_pve_room.css": "4df26b0107e9229049c4d70df51f9b0bbca0416459e1acf0920548700f1201c2",
+    "www/html5/m81327_pve_room.js": "5c2346cfc027ddbcb3ae3688d3ac112f8388ca4c65a04509e972525846e5ddfb",
+    "www/html5/m826_room_ui.js": "ce93d186fb40bbb027da51098cd7fa7798707c16a3807ce26f760076677e55a3",
+    "www/html5/m84_flow.js": "582f6f934f084a7415a8c15008c4011b899c3d04a848bbc372c66a7105be7f04",
+    "www/html5/m883_coop_room.js": "b4a8202b6f8cf091185189a1e95d305aea8399ac75f8a560f95bbc14444319a3",
+    "www/html5/m883_pve_native.js": "40fe4dfaf31170055cdf06afcc23584fce90f6527d800a43914dddd4faf63fc7",
+    "www/html5/m883_pve_room_catalog.js": "80f12f2a7f6a1f06edac30d76974e980a3c5dc62e55a06dffe02d46c3b4d3bbe",
+    "www/html5/index.html": "1bf0446d20cd9e7ef19365c94607205d3361c6f16e699dd00099bd1f023d8306",
+    "www/html5/m81314_pve.js": "d5189c5cd8908746cbead3d7d55f78d06ee2e639d8f86ab9c7ad5b199de29e8b"
+  },
+  "unverified": [
+    "Nine original Flash bitmaps are not byte-matched to the saved Dark descriptor revision.",
+    "The active Dark consumer of every Flash Guild shortcut/tip branch is not demonstrated.",
+    "Co-op skill shortcut opens existing Guild management; no new combat equipment application claim.",
+    "Hidden Dark matching, event pools/odds/resets/settlement, shop economy and VIP payments.",
+    "The three previously missing icons, large SVIP6 and diamond PNG strip remain unresolved.",
+    "Map130 and original Santa wave/AI remain unverified where earlier reports mark them so."
+  ],
+  "qaScope": "Separate headless browser, no physical mouse/keyboard control. Disposable QA accounts. Audio/media blocked. Debug exports and request guards only; no data overrides in room acceptance. Guild-positive render is a separately labelled fixture.",
+  "reviewImages": [
+    {
+      "file": "01-coop-public-1280x800.png",
+      "source": "room-public-m883a/coop-public-1280x800.png",
+      "sha256": "76919c41d592eee33d2bd0b3466b001e29b1efb127b792349b007256ee0e4f70",
+      "title": "Website · Phòng PvE tổ đội",
+      "caption": "Bản M883a trên website thật, tài khoản QA riêng. Khung gợi ý và kỹ năng Guild gốc, một ô chờ và một ô đóng. Chưa bắt đầu trận."
+    },
+    {
+      "file": "02-coop-public-800x600.png",
+      "source": "room-public-m883a/coop-public-800x600.png",
+      "sha256": "c39b5d35781c5c769614d78277aa052732f5abecd0dc58fcb4b81ab6d055d391",
+      "title": "Website · PvE tổ đội ở 800×600",
+      "caption": "Khung phòng, bản đồ, độ khó và menu nằm gọn trong cửa sổ hẹp; lượt ngày đọc từ máy chủ."
+    },
+    {
+      "file": "03-waiting-two-players-ready.png",
+      "source": "room-stage-final/waiting-two-players-ready.png",
+      "sha256": "7de0e22d3950df5d919c2811b62e45c8d810b0181a99bda8e11dbf123a90177d",
+      "title": "Staging · Hai người cùng phòng",
+      "caption": "Đã thử mật khẩu sai, đổi mật khẩu, mời người online, nhận lời mời và sẵn sàng bằng các luồng thật. Đây là ảnh staging của core M883."
+    },
+    {
+      "file": "04-two-players-scene.png",
+      "source": "room-stage-final/two-players-scene.png",
+      "sha256": "9ed6a4ca474f3296faf3af2e2a36d8edeee113b721c0cd225697b2bf49f28aef",
+      "title": "Staging · Cả hai đã vào map201",
+      "caption": "Hai tài khoản vào scene thật. Ảnh này xác nhận luồng vào trận; không phải phép đo ping/FPS hay xác nhận luật backend Dark."
+    },
+    {
+      "file": "05-solo-1280x800.png",
+      "source": "solo-stage-final/solo-1280x800.png",
+      "sha256": "676ce5376d72e1848400297eaf18b64bec01d8175db1a6bfcab1f06ac30c7ffc",
+      "title": "Staging · Phòng PvE đơn",
+      "caption": "Cùng khung Guild và nhãn VIP bằng ảnh gốc. Tên đã theo skin Ma Vương (Dương Tiễn), không còn chỉ hiện tên tank gốc."
+    },
+    {
+      "file": "06-guild-1280x800.png",
+      "source": "routes-public-m883a/guild-1280x800.png",
+      "sha256": "2f1ab7f0ee6f463b7b884006fc65991fffb849b77153d1233a507320460e265d",
+      "title": "Website · Guild",
+      "caption": "Kiểm tra hồi quy giao diện Guild gốc. Luật Guild và kỹ năng trên máy chủ không thay đổi trong đợt này."
+    },
+    {
+      "file": "07-shop-1280x800.png",
+      "source": "routes-public-m883a/shop-1280x800.png",
+      "sha256": "79db85fdf4a83aed59eeae25aca165babae211a654e12d6993856cef97ecb54c",
+      "title": "Website · Cửa hàng",
+      "caption": "Kiểm tra các card và hộp thoại mua hàng gốc, chỉ mở/xem trước/đóng; không áp dụng giao dịch mua trên production."
+    },
+    {
+      "file": "08-activities-800x600.png",
+      "source": "routes-public-m883a/activities-800x600.png",
+      "sha256": "6f26b17f9f26af7fda1dcdf560dd25936cc66a82e91fa93215762dd2ae5760b4",
+      "title": "Website · Trung tâm sự kiện",
+      "caption": "Kiểm tra khung gốc và các route local. Chưa xác minh được đầy đủ pool, xác suất, lịch và quyết toán thưởng ẩn của Dark."
+    }
+  ]
+}
