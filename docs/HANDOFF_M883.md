@@ -7,6 +7,12 @@ account boundaries.
 
 Runtime build: `bb-dark-coop-room-m883-20261231`; baseline `cd39e3f`.
 
+Follow-up build: `bb-dark-coop-room-m883a-20261231`, based on core runtime
+`5ced223`. The PvE-team entry button now disables while `mutable` is false,
+matching `openTeamFinder()`'s existing server-readiness guard. Previously its
+enabled appearance could accept a click that the handler silently ignored
+during initial synchronization. This changes no game rule or original art.
+
 Changes: original RoomTipsFrame and CorpsSkillShortCutFrame in co-op and solo
 PvE rooms; closed third source card; source map/difficulty positions; personal
 entry status with account/room/generation/disposal guards. Original tip button

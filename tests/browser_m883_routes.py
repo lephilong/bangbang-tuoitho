@@ -6,7 +6,7 @@ from playwright.async_api import async_playwright
 
 BASE=os.getenv('BB_TEST_URL','http://127.0.0.1:13380').rstrip('/')
 OUT=Path(os.getenv('M882_ROUTES_OUT',r'E:\ToolLo\KiemTien\reports\bangbang-team\m883\routes-stage'))
-BUILD='bb-dark-coop-room-m883-20261231'
+BUILD='bb-dark-coop-room-m883a-20261231'
 QUIET="()=>window.__bbqa?.client.state.phase==='ready'&&!__bbqa.client.state.play.busy&&__bbqa.outsideUI.loaded"
 IMAGES="""()=>[...__bbqa.outsideUI.content.querySelectorAll('img[src]')].filter(e=>{for(let n=e;n;n=n.parentElement){if(n.hidden||getComputedStyle(n).display==='none'||getComputedStyle(n).visibility==='hidden')return false;}return e.getBoundingClientRect().width>0;}).every(e=>e.complete&&e.naturalWidth>0)"""
 

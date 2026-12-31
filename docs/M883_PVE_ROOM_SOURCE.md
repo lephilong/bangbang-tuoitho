@@ -1,6 +1,9 @@
 # M883: original PvE waiting-room components
 
 Build: `bb-dark-coop-room-m883-20261231`. Baseline: `cd39e3f` (M882).
+The final `bb-dark-coop-room-m883a-20261231` follow-up also aligns the existing
+PvE-team entry button's disabled state with its actual `mutable` guard, so an
+early click cannot be accepted visually while the handler refuses it.
 
 ## Verified source and changes
 

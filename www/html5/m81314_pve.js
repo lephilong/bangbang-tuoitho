@@ -530,7 +530,7 @@ export class M81314Pve {
           className: selected ? 'is-selected' : '', testId: difficulty ? 'pve-mode-hard' : 'pve-mode-normal'});
       button.setAttribute('aria-pressed', String(selected)); modes.append(button);
     }
-    if(this.inLobby)modes.append(this.button('PvE tổ đội',()=>this.openTeamFinder(),{disabled:!!this.pending,testId:'pve-team-info-open'}));
+    if(this.inLobby)modes.append(this.button('PvE tổ đội',()=>this.openTeamFinder(),{disabled:!this.mutable,testId:'pve-team-info-open'}));
     children.push(modes, this.chapterPager(-1), this.chapterPager(1));
     const stationLayer = element('div', null, 'pve-stations');
     for (const card of this.cards.filter(row => row.chapter === this.chapter)) stationLayer.append(this.renderStation(card));

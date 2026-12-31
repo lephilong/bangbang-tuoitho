@@ -11,7 +11,7 @@ from playwright.async_api import async_playwright
 
 BASE=os.getenv('BB_TEST_URL','https://bangbang.goltong.io.vn').rstrip('/')
 OUT=Path(os.getenv('M882_OUT',r'E:\ToolLo\KiemTien\reports\bangbang-team\m883\room-public'))
-BUILD='bb-dark-coop-room-m883-20261231'
+BUILD='bb-dark-coop-room-m883a-20261231'
 QUIET="()=>__bbqa.client.state.phase==='ready'&&!__bbqa.client.state.play.busy&&__bbqa.outsideUI.ready"
 VISIBLE_IMAGES="()=>[...document.querySelectorAll('[data-testid=pve-finder] img[src]')].filter(i=>{for(let n=i;n;n=n.parentElement){if(n.hidden||getComputedStyle(n).display==='none')return false;}return !!i.getClientRects().length;}).every(i=>i.complete&&i.naturalWidth>0)"
 
@@ -52,7 +52,10 @@ async def main():
                 print(json.dumps({'readyAccount':index}),flush=True)
             owner=pages[0]
             before=await (await contexts[0].request.get(BASE+'/api/team-pve/status')).json()
-            await owner.evaluate("""()=>{const c=__bbqa.client,send=c.roomCommand.bind(c);window.__publicRoomWrites=[];c.roomCommand=(action,...args)=>{if(!['status','list','directory','subscribe','create','leave'].includes(action))throw Error('Refusing match/account mutation in empty-room production review');__publicRoomWrites.push(action);return send(action,...args);};return c.createRoom({kind:'team_pve'});}""")
+            await owner.evaluate("""()=>{const c=__bbqa.client,send=c.roomCommand.bind(c);window.__publicRoomWrites=[];c.roomCommand=(action,...args)=>{if(!['status','list','directory','subscribe','create','leave'].includes(action))throw Error('Refusing match/account mutation in empty-room production review');__publicRoomWrites.push(action);return send(action,...args);};}""")
+            await owner.evaluate("()=>__bbqa.outsideUI.navigate('pve')")
+            await owner.get_by_test_id('pve-team-info-open').click(timeout=30000)
+            await owner.locator('[data-testid=pve-finder] [data-native-id=btnCreate]').click(timeout=30000)
             await owner.get_by_test_id('pve-coop-native').wait_for(timeout=30000)
             await owner.wait_for_function("()=>[...document.querySelectorAll('[data-coop-art]')].length===8&&[...document.querySelectorAll('[data-coop-art]')].every(i=>!!i.getAttribute('src')&&i.complete&&i.naturalWidth>0)",timeout=45000)
             for w,h in [(1280,800),(1024,768),(800,600)]:
