@@ -10,6 +10,7 @@ import {selectedPrimaryTank} from './m8_meta_state.js';
 import {pveRoomDifficulty} from './m81314_state.js';
 import {companionConfig, companionAttributes} from './m81314_companion_math.js';
 import {createNativePanel} from './m81_native_panel.js';
+import {NativePveTips,NativePveGuildSkills} from './m883_pve_native.js';
 import {PVE_ROOM_ART} from './m81327_pve_room_art.js';
 import {ROOM_SIDEBAR_PLAYER_LAYOUT as SIDEBAR, roomOrnamentKey, roomOrnamentRect, roomNamePresentation, styleRoomPlayerName} from './m81330_room_layout.js';
 
@@ -46,6 +47,11 @@ export function pveRoomPlayer(snapshot) {
   const tank = owned || (Number.isInteger(brief?.tankId) && Number.isInteger(brief?.tankLevel)
     ? {...brief, level: brief.tankLevel} : null);
   return {character, tank, thew: validNumber(meta?.thew) ? meta.thew : null};
+}
+
+export function pveRoomTankName(assets, tank) {
+  const skin = assets.garage?.skins?.find(row => row.tankId === tank.tankId && row.externalId === tank.externalId);
+  return nativeText(assets.garage?.items?.[skin?.itemId]?.name || assets.tankName(tank.tankId));
 }
 
 /** Currency names in the old protocol are misleading: cash is Xu vàng,
@@ -212,16 +218,11 @@ export class PveRoomView {
     this.root.append(this.chat);
   }
   buildTips() {
-    const frame = createNativePanel({assets: this.assets.panels.assets, kind: 'box3', state: '', width: 284, height: 160});
-    this.tips = at(frame.root, 509, 93, 284, 160); this.tips.classList.add('pve-room-tips');
-    const banner = this.asset('room.tipVip');
-    if (banner) frame.content.append(this.art('room.tipVip', Math.round((284 - banner.width) / 2), 17));
-    const backing = this.asset('room.buyVipBackground');
-    if (backing) frame.content.append(this.art('room.buyVipBackground', Math.round((284 - backing.width) / 2), 109));
-    const vip = this.button('public.orange100', 'Mở phúc lợi VIP', () => this.owner.onVip?.(), 92, 115,
-      {testId: 'pve-room-vip', unavailable: !this.owner.onVip});
-    vip.append(label('QUÀ VIP', 0, 4, 100, 24, 'pve-room-vip-label'));
-    frame.content.append(vip); this.root.append(this.tips);
+    this.tips = at(element('section', null, 'pve-room-tips'), ...PVE_ROOM_LAYOUT.tips);
+    this.root.append(this.tips);
+    this.nativeTips = new NativePveTips(this.tips, this.owner.onVip ? () => this.owner.onVip() : null);
+    this.nativeTips.button.dataset.roomAction = '';
+    this.nativeTips.button.dataset.unavailable = String(!this.owner.onVip);
   }
   buildSidebar() {
     this.sidebar = at(element('section', null, 'pve-room-sidebar'), ...PVE_ROOM_LAYOUT.sidebar);
@@ -277,7 +278,7 @@ export class PveRoomView {
           const image = assetImage(level, `Cấp tank ${tank.level}`, 'pve-room-tank-level');
           image.style.width = `${level.width * .75}px`; image.style.height = `${level.height * .75}px`; row.append(image);
         }
-        const name = nativeText(this.assets.tankName(tank.tankId));
+        const name = pveRoomTankName(this.assets, tank);
         row.append(element('span', name, 'pve-room-tank-caption')); row.title = `Lv.${tank.level} ${name}`; this.player.append(row);
       }
       let power = !metaCurrent || activeUuid ? null : 0;
@@ -311,32 +312,12 @@ export class PveRoomView {
     }
   }
   updateGuild() {
-    const account = this.owner.snapshot.account || {}, key = JSON.stringify([this.owner.snapshot.accountId,
-      this.owner.snapshot.meta?.character?.accountId, account.guild, account.slots, account.slotFlags, account.learned, account.research]);
-    if (key === this.guildKey) return; this.guildKey = key;
-    // The full native frame class is absent in the supplied decompile. Match
-    // the reference's shallow blue frame, not mismatched thick Box3 strips.
-    this.guild.dataset.frameGeometry = 'reference-reconstruction';
-    this.guild.replaceChildren(at(element('div', null, 'pve-room-guild-tab'), 0, 0, 84, 26),
-      at(element('div', null, 'pve-room-guild-frame'), 0, 18, 268, 74),
-      this.art('account.guildSkill', 12, 5), label('GUILD', 46, 3, 36, 20, 'pve-room-guild-caption'));
-    for (const [index, slot] of PVE_ROOM_GUILD_SLOTS.entries()) {
-      const saved = account.slots?.[slot], enabled = !!account.guild && !!(account.slotFlags & (1 << slot));
-      const options = pveRoomGuildOptions(this.owner.snapshot, this.assets.account, slot);
-      const skill = enabled && options.find(row => row.nGuildSkillId === saved?.skillId && row.nLevel === saved?.level);
-      // The native background includes the empty active grid. Passive slots
-      // exist only when the server has opened them; no assumed free skills.
-      if (slot > 1 && !enabled) continue;
-      const size = slot === 1 ? 63 : 39, x = slot === 1 ? 8 : 80 + (index - 1) * 42;
-      const button = this.button(null, skill ? `${nativeText(skill.name)} · Cấp ${skill.nLevel}` : 'Kỹ năng Guild chưa trang bị',
-        () => this.owner.openGuildSkillPicker(slot), x, slot === 1 ? 25 : 38,
-        {width: size, height: size, testId: `pve-room-guild-${slot}`, unavailable: !options.length});
-      button.append(this.art(slot === 1 ? 'room.guildMainBackground' : 'room.guildBackground'));
-      const inset = slot === 1 ? 6.5 : 2, iconSize = slot === 1 ? 50 : 35;
-      if (skill?.icon) button.append(at(assetImage(skill.icon, nativeText(skill.name), 'pve-room-art'), inset, inset, iconSize, iconSize));
-      else button.title = options.length ? 'Chọn kỹ năng Guild đã học' : account.guild ? 'Chưa có kỹ năng phù hợp đã học' : 'Chưa tham gia Guild';
-      this.guild.append(button);
+    if (!this.nativeGuild) {
+      this.guild.style.width = '269px'; this.guild.style.height = '101px';
+      this.nativeGuild = new NativePveGuildSkills(this.guild, slot => this.owner.openGuildSkillPicker(slot));
     }
+    this.nativeGuild.update(this.owner.snapshot, this.assets.account, pveRoomGuildOptions,
+      {disabled: !this.owner.mutable || !!this.owner.roomDialog});
   }
   dialogButton(text, work, testId, x, y, width = 100) {
     const node = this.owner.button(text, work, {className: 'pve-room-dialog-button', testId,
@@ -478,6 +459,7 @@ export class PveRoomView {
   }
   dispose() {
     if (this.disposed) return; this.disposed = true;
+    this.nativeTips?.dispose(); this.nativeGuild?.dispose();
     this.releaseInside(this.root); this.root.remove(); this.style.remove();
   }
 }

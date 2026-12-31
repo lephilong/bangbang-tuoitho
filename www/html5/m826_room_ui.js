@@ -10,13 +10,13 @@ export function createNetzoneRoomForm(onClose,assets){
  close.replaceChildren(assetImage(assets.get('public.close'),'Đóng'));close._native.fixedArt=true;
  return {root,content:native.root,native,query};
 }
-export function createTallRoomCard(ui,person,slot,host,seat){
+export function createTallRoomCard(ui,person,slot,host,seat,{closed=false}={}){
  const root=at(element('article',null,'m84-room-card m817-random-card m826-native-card'),20+slot*157,81,158,318),native=new M824NativeUI(root,ROOM_NATIVE_CATALOG,()=>{},{component:'RoomPlayerFrame',fixed:true});native.root.classList.add('m824-native');
  const q=id=>native.root.querySelector(`[data-native-id="${id}"]`),hide=id=>{const e=q(id);if(e)e.hidden=true;};
  root.dataset.slot=String(slot);root.dataset.camp='1';root.dataset.accountId=person?String(person.accountId):'';
  for(const id of ['btnAddFriend','btnHost','btnHand','imgHonor','imgHelper','imgRent','gridBuff1','gridBuff2','cvsBubble','frmInteract','cvsCountDown','imgUnRecallIcon','image4'])hide(id);
  let portrait=null;const mutations=[],own=person?.accountId===ui.state.accountId,master=person?.accountId===(ui.state.multiplayer?.room?.owner_id||ui.state.flow.creatorAccountId);
- if(!person){native.applyState(native.root,'waiting',false);root.setAttribute('aria-label',`Vị trí ${slot+1} · Đang chờ người chơi`);}
+ if(!person){native.applyState(native.root,closed?'close':'waiting',false);root.setAttribute('aria-label',closed?'Vị trí đóng · PvE tổ đội tối đa hai người':`Vị trí ${slot+1} · Đang chờ người chơi`);}
  else{
   root.setAttribute('aria-label',person.name);q('imgSelf').hidden=!own;
   const namePresentation=roomNamePresentation(person,ui.assets),name=styleRoomPlayerName(q('lblPlayerName'),namePresentation);name.textContent=person.name;name.title=person.name;Object.assign(name._native.description.properties,{x:namePresentation.name[0],y:namePresentation.name[1],width:namePresentation.name[2],height:namePresentation.name[3]});

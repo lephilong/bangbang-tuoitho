@@ -1,0 +1,119 @@
+{
+  "variants": [
+    {
+      "bitmap": "_embed_mxml__rez_zh_CN_gui_summer_controls_tank_skillbg_png_526456183",
+      "darkDescriptorSha256": "af8a49e254ccecebd6a356854dbf05f02f18d398640a9a32df22523ba4d198f3",
+      "originalPath": "zh_CN/gui_summer/controls/tank/skillbg.png",
+      "usedSha256": "64a7e95cc548b59319731dcecdceacc8f33298badf250db98288cc852e6a02b5",
+      "verified": "original Flash PNG; current Dark descriptor bitmap revision is not byte-matched"
+    },
+    {
+      "bitmap": "_embed_mxml__rez_zh_CN_gui_summer_controls_tank_w3_corpsSkill_t_png_868574513",
+      "darkDescriptorSha256": "9eaab1f0ee7fe192a649c7eb7ab41ae192fafb640a73cf7be99a8e34f3cf9f76",
+      "originalPath": "zh_CN/gui_summer/controls/tank/w3_corpsSkill_t.png",
+      "usedSha256": "a7d3993f34d03727db0e067ddfb4ba3808df6cbd94ea0c06581c55134f373b42",
+      "verified": "original Flash PNG; current Dark descriptor bitmap revision is not byte-matched"
+    },
+    {
+      "bitmap": "_embed_mxml__rez_zh_CN_gui_summer_controls_tank_word_no_corps_t_png_783476233",
+      "darkDescriptorSha256": "e57ba7db9fbea1e519653ce695633006d1e54dfc7b75c9665ce9bd9b59433911",
+      "originalPath": "zh_CN/gui_summer/controls/tank/word_no_corps_t.png",
+      "usedSha256": "5063e2800f05490a56ef6f98d35127b84dde7f72c795b463a7996f3f2797ba67",
+      "verified": "original Flash PNG; current Dark descriptor bitmap revision is not byte-matched"
+    },
+    {
+      "bitmap": "_embed_mxml__rez_zh_CN_gui_summer_controls_tankbarn_corps_main_skill_BG_png_25376455",
+      "darkDescriptorSha256": "d195b4ba26d159b78ed68907c510497f54d7b00d4507ea61e4e1e376fc25538d",
+      "originalPath": "zh_CN/gui_summer/controls/tankbarn/corps_main_skill_BG.png",
+      "usedSha256": "a6f128c2acda8e4ec514ef54473697b06645fe8921f8a2872ef361d657b797b6",
+      "verified": "original Flash PNG; current Dark descriptor bitmap revision is not byte-matched"
+    },
+    {
+      "bitmap": "_embed_mxml__rez_zh_CN_gui_summer_controls_tankbarn_corps_skill_BG_png_916987591",
+      "darkDescriptorSha256": "ffc8a981a3172aa5406e4b237e64d5b87b5fbbd0b90c63e37320b8628a346c9b",
+      "originalPath": "zh_CN/gui_summer/controls/tankbarn/corps_skill_BG.png",
+      "usedSha256": "8a7071feb14ba4d6c402e0b478d9d17af462dd302571e7e3f668b0eb671c3ca6",
+      "verified": "original Flash PNG; current Dark descriptor bitmap revision is not byte-matched"
+    },
+    {
+      "bitmap": "_embed_mxml__rez_zh_CN_gui_summer_controls_title_b1_buymonthcard_t_png_1634295281",
+      "darkDescriptorSha256": "e83ed00698414c64969b15bbb3d07b8a064e742d440beea153712e87b43b9f68",
+      "originalPath": "zh_CN/gui_summer/controls/title/b1_buymonthcard_t.png",
+      "usedSha256": "1086ddb9406223f44fa76ee15498a9e301422921f0986bf66cd6ccec98b998b4",
+      "verified": "original Flash PNG; current Dark descriptor bitmap revision is not byte-matched"
+    },
+    {
+      "bitmap": "_embed_mxml__rez_zh_CN_gui_summer_controls_title_b1_buyvip_t_png_1636798223",
+      "darkDescriptorSha256": "e33bf5db21db386fe14e1eb370a99a25301e7e85c4111edf33fe502250d5f4a6",
+      "originalPath": "zh_CN/gui_summer/controls/title/b1_buyvip_t.png",
+      "usedSha256": "1fea9f06e12bb63e1fc6ec89658bbca2ee4bcbcc563a0d2c13bda3b7bb9385ac",
+      "verified": "original Flash PNG; current Dark descriptor bitmap revision is not byte-matched"
+    },
+    {
+      "bitmap": "_embed_mxml__rez_zh_CN_gui_summer_controls_title_b1_gotopup_t_png_712211249",
+      "darkDescriptorSha256": "b5e1525b981248d1bc8648e979307ee9cc47fe9a42706e8595c4a85686fa8125",
+      "originalPath": "zh_CN/gui_summer/controls/title/b1_gotopup_t.png",
+      "usedSha256": "35ed675cc9d46e831bfa0ecf8618c039e9eeeb5fb7c1d3df5fdcfa3f9a4e1d56",
+      "verified": "original Flash PNG; current Dark descriptor bitmap revision is not byte-matched"
+    },
+    {
+      "bitmap": "_embed_mxml__rez_zh_CN_gui_summer_controls_title_b1_upgradedroid_t_png_1611578565",
+      "darkDescriptorSha256": "b23bb7c3e41ea7549864ba5c407873c7aea78ea04fd0f921bbc3db74785b99c0",
+      "originalPath": "zh_CN/gui_summer/controls/title/b1_upgradedroid_t.png",
+      "usedSha256": "df4ebf9acef2779f445b719aacd077363dee4063b61153e2dce38d726a24b5b5",
+      "verified": "original Flash PNG; current Dark descriptor bitmap revision is not byte-matched"
+    }
+  ],
+  "newFiles": [
+    {
+      "file": "www/html5/assets_m883/64a7e95cc548b59319731dce.png",
+      "sha256": "64a7e95cc548b59319731dcecdceacc8f33298badf250db98288cc852e6a02b5",
+      "sourceFile": "zh_CN/gui_summer/controls/tank/skillbg.png"
+    },
+    {
+      "file": "www/html5/assets_m883/a7d3993f34d03727db0e067d.png",
+      "sha256": "a7d3993f34d03727db0e067ddfb4ba3808df6cbd94ea0c06581c55134f373b42",
+      "sourceFile": "zh_CN/gui_summer/controls/tank/w3_corpsSkill_t.png"
+    },
+    {
+      "file": "www/html5/assets_m883/5063e2800f05490a56ef6f98.png",
+      "sha256": "5063e2800f05490a56ef6f98d35127b84dde7f72c795b463a7996f3f2797ba67",
+      "sourceFile": "zh_CN/gui_summer/controls/tank/word_no_corps_t.png"
+    },
+    {
+      "file": "www/html5/assets_m883/a6f128c2acda8e4ec514ef54.png",
+      "sha256": "a6f128c2acda8e4ec514ef54473697b06645fe8921f8a2872ef361d657b797b6",
+      "sourceFile": "zh_CN/gui_summer/controls/tankbarn/corps_main_skill_BG.png"
+    },
+    {
+      "file": "www/html5/assets_m883/8a7071feb14ba4d6c402e0b4.png",
+      "sha256": "8a7071feb14ba4d6c402e0b478d9d17af462dd302571e7e3f668b0eb671c3ca6",
+      "sourceFile": "zh_CN/gui_summer/controls/tankbarn/corps_skill_BG.png"
+    },
+    {
+      "file": "www/html5/assets_m883/1086ddb9406223f44fa76ee1.png",
+      "sha256": "1086ddb9406223f44fa76ee15498a9e301422921f0986bf66cd6ccec98b998b4",
+      "sourceFile": "zh_CN/gui_summer/controls/title/b1_buymonthcard_t.png"
+    },
+    {
+      "file": "www/html5/assets_m883/1fea9f06e12bb63e1fc6ec89.png",
+      "sha256": "1fea9f06e12bb63e1fc6ec89658bbca2ee4bcbcc563a0d2c13bda3b7bb9385ac",
+      "sourceFile": "zh_CN/gui_summer/controls/title/b1_buyvip_t.png"
+    },
+    {
+      "file": "www/html5/assets_m883/35ed675cc9d46e831bfa0ecf.png",
+      "sha256": "35ed675cc9d46e831bfa0ecf8618c039e9eeeb5fb7c1d3df5fdcfa3f9a4e1d56",
+      "sourceFile": "zh_CN/gui_summer/controls/title/b1_gotopup_t.png"
+    },
+    {
+      "file": "www/html5/assets_m883/df4ebf9acef2779f445b719a.png",
+      "sha256": "df4ebf9acef2779f445b719aacd077363dee4063b61153e2dce38d726a24b5b5",
+      "sourceFile": "zh_CN/gui_summer/controls/title/b1_upgradedroid_t.png"
+    },
+    {
+      "file": "www/html5/assets_m883/730aafa65e3f88ea9bd991b4.png",
+      "sha256": "730aafa65e3f88ea9bd991b4d332cf4e758b2d77dae98ba18ef93725ebc26c1b",
+      "sourceFile": "zh_cn\\gui_summer\\controls\\helper\\tankhelper_arrow.png"
+    }
+  ]
+}

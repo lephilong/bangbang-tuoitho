@@ -1,3 +1,4 @@
+import {M883CoopRoom} from './m883_coop_room.js';
 import {showRoomAccess} from './m817_room_access_ui.js';
 import {chatRoomId,SELECTION_LAYOUT} from './m818_pvp_presentation.js';
 import {createTallRoomCard} from './m826_room_ui.js';
@@ -374,7 +375,7 @@ function createRoomCard(ui,person,slot,camp,selfCamp,seat=null){
   const ping=label('',95,random?296:137,58,18,'m84-room-ping');root.append(ping);
   return {root,person,portrait,ready,owner,ping,own,master,mutations,dispose(){portrait?.dispose?.();}};
 }
-export function disposeRoomCards(ui){for(const card of ui.nativeRoomCards?.values()||[])card.dispose?.();ui.nativeRoomCards?.clear();}
+export function disposeRoomCards(ui){ui.nativeCoopRoom?.dispose();ui.nativeCoopRoom=null;for(const card of ui.nativeRoomCards?.values()||[])card.dispose?.();ui.nativeRoomCards?.clear();}
 export function buildNativeRoom(ui){
   disposeRoomCards(ui);
   ui.roomKey='';ui.nativeRoomCards=new Map();ui.content.append(ui.art('room.background',0,0));
@@ -386,11 +387,6 @@ export function buildNativeRoom(ui){
   ui.roomPolicies=createRoomPolicies(ui);ui.roomCount=label('',197,55,220,22,'m81337-room-count');
   ui.content.append(ui.roomPolicies.root,ui.roomCount);
   ui.roomCards=at(element('section',null,'m84-room-roster'),0,0,808,399);ui.roomCards.setAttribute('aria-label','Đội hình hai phe');ui.content.append(ui.roomCards);
-  ui.coopBrief=at(element('section',null,'m826-coop-brief'),374,122,408,180);
-  ui.coopBrief.hidden=true;
-  ui.coopBrief.append(element('h2','Lính đánh thuê gian ác'),element('p','2 người · 6 mạng chung · 15 phút'),
-    element('p','Mời bạn ở danh sách bên phải hoặc gửi mã phòng. Hai người cùng xác nhận tank để vào trận.'));
-  ui.content.append(ui.coopBrief);
   ui.roomMap=at(assetImage(ui.assets.m3.maps[String(ui.state?.flow?.mapId)]?.preview,mapName(ui.state?.flow?.mapId)),509,433,168,100);ui.roomMapFrame=art(ui,'startgame_background_t',498,424);ui.content.append(ui.roomMapFrame,ui.roomMap);
   ui.randomMap=at(assetImage(ROOM_ART.map,'Bản đồ ngẫu nhiên','m826-random-map'),509,433,168,100);ui.content.append(ui.randomMap);
   ui.randomCancel=button(ui,'stoppair_button_t','Hủy ghép ngẫu nhiên',()=>ui.run(()=>ui.client.cancelRandomRoom()),688,440,{testId:'room-random-cancel'});ui.content.append(ui.randomCancel);
@@ -409,13 +405,20 @@ export function updateNativeRoom(ui){
   const busy=!!s.play.busy||s.phase!=='ready',owner=(managed?.owner_id||s.flow.creatorAccountId)===s.accountId;
   const random=managed?.kind==='random',coop=managed?.kind==='team_pve',matching=!!managed?.matching;
   const readiness=roomLaunchReadiness(managed);
-  ui.coopBrief.hidden=!coop;
+  if(ui.nativeCoopRoom&&(!coop||!ui.nativeCoopRoom.matches(managed))){ui.nativeCoopRoom.dispose();ui.nativeCoopRoom=null;}
+  if(coop&&!ui.nativeCoopRoom)ui.nativeCoopRoom=new M883CoopRoom(ui,managed);
+  ui.nativeCoopRoom?.update(s);
+  ui.roomId.style.width=coop?'50px':'90px';ui.roomId.style.fontSize=coop?'10px':'';
+  ui.roomCount.hidden=coop;
+  at(ui.roomMap,509,coop?446:433,168,100);at(ui.roomMapFrame,498,coop?437:424);
+  for(const control of [ui.readyButton,ui.startButton])at(control,688,coop?453:440);
+  at(ui.roomLaunchHint,coop?509:495,coop?376:533,coop?284:296,coop?22:28);
   ui.roomCards.setAttribute('aria-label',coop?'Đội hình PvE tổ đội':'Đội hình hai phe');
   setText(ui.roomLaunchHint,readiness.reason);
   setText(ui.roomTitle,coop?'PvE tổ đội':random?'Bản đồ ngẫu nhiên':mapName(s.flow.mapId));setText(ui.roomId,String(s.play.room?.roomId||s.flow.roomId||''));
-  ui.roomPolicies?.update();ui.roomPolicies.root.hidden=coop;ui.randomMap.hidden=!random;ui.roomMap.hidden=random||coop;ui.roomMapFrame.hidden=coop;ui.randomStatus.hidden=!random;ui.randomCancel.hidden=!random||!matching||!owner;ui.randomCancel.disabled=busy;
+  ui.roomPolicies?.update();ui.roomPolicies.root.hidden=coop;ui.randomMap.hidden=!random;ui.roomMap.hidden=random;ui.roomMapFrame.hidden=false;ui.randomStatus.hidden=!random;ui.randomCancel.hidden=!random||!matching||!owner;ui.randomCancel.disabled=busy;
   setText(ui.randomStatus,matching?'Đang tìm đội đối thủ cùng số người…':'Đội ngẫu nhiên · tối đa 5 người');
-  ui.roomPassword.hidden=!managed;ui.roomPassword.disabled=busy||!owner||matching;ui.roomPassword.style.left=(random?650:545)+'px';
+  ui.roomPassword.hidden=!managed;ui.roomPassword.disabled=busy||!owner||matching;ui.roomPassword.style.left=(coop?704:random?650:545)+'px';
   ui.roomPassword.setAttribute('aria-label',managed?.locked?'Đổi hoặc bỏ mật khẩu phòng':'Đặt mật khẩu phòng');ui.roomPassword.lastChild.textContent=managed?.locked?'🔒 Mật mã':'Mật mã';setText(ui.roomCount,managed?`Sẵn sàng ${readiness.ready}/${readiness.total} · ${managed.human_count} người${coop?' / 2':random?' / 5':` · ${managed.bot_count} bot`}`:'');
   ui.roomMapFrame.src=random?ROOM_ART.frame.url:get(ui,'startgame_background_t').url;
   ui.roomSidebar?.update();ui.changeCamp.hidden=random||coop;ui.changeCamp.disabled=busy||!isPKMap(s.flow.mapId);
