@@ -1,5 +1,9 @@
 # M883 handoff
 
+Superseded in part by M884: all nine previously mismatched bitmap files are now
+descriptor-byte-exact after fixing an aligned-PNG extraction bug. See
+`M884_NATIVE_COMMERCE_SOURCE.md`; do not repeat the old revision diagnosis.
+
 User goal: original Bang Bang Dark UI and working PvE co-op, Guild, shop and
 events; update GitHub and website; record unknowns. No physical mouse/keyboard
 automation. Continue with verified source, preserve server authority and private

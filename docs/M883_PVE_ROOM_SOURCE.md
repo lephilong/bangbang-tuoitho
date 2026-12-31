@@ -1,5 +1,10 @@
 # M883: original PvE waiting-room components
 
+**M884 correction:** the nine images described below as revision variants have
+now been recovered byte-exactly. The original extraction window dropped the last
+PNG byte; the different-revision diagnosis was incorrect. Historical M883
+evidence is preserved; see [M884 source report](M884_NATIVE_COMMERCE_SOURCE.md).
+
 Build: `bb-dark-coop-room-m883-20261231`. Baseline: `cd39e3f` (M882).
 The final `bb-dark-coop-room-m883a-20261231` follow-up also aligns the existing
 PvE-team entry button's disabled state with its actual `mutable` guard, so an

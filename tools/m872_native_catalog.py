@@ -62,11 +62,17 @@ class Container:
         kind = entry[0]
         if kind == "embedded":
             _, offset, length = entry
-            blob = self.data[self.base + offset:self.base + offset + length]
+            start = self.base + offset
+            blob = self.data[start:start + length]
             # The public index stores an alignment NUL immediately before some
             # PNG payloads. It is outside the PNG signature and file digest.
             if blob.startswith(b"\x00\x89PNG\r\n\x1a\n"):
-                return blob[1:]
+                # The entry length describes the PNG, not its preceding NUL.
+                # Shift the read window; slicing blob[1:] truncates the last
+                # PNG byte and makes the descriptor checksum appear different.
+                if start + 1 + length > len(self.data):
+                    raise ValueError("truncated aligned PNG entry")
+                return self.data[start + 1:start + 1 + length]
             return blob
         return None
 

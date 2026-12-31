@@ -3,6 +3,7 @@ import {META_NATIVE_CATALOG as C} from './m832_meta_catalog.js';
 import {EVENT_ITEMS} from './m831_event_items.js';
 import {attachNativeScroll} from './m881_native_scroll.js';
 import {nativeServerSeconds} from './m84_character.js';
+import {originalDialog,nativeDialogText} from './m884_native_dialogs.js';
 
 const el=(tag,text,cls)=>Object.assign(document.createElement(tag),{className:cls||'',...(text==null?{}:{textContent:String(text)})});
 const at=(n,x,y,w,h)=>{Object.assign(n.style,{position:'absolute',left:x+'px',top:y+'px',width:w+'px',height:h+'px'});return n;};
@@ -96,7 +97,34 @@ export class M832Meta extends M831Events{
   this.countdown();
  }
  countdown(){if(!this.data?.mystery||this.disposed)return;const s=this.data.mystery,seconds=Math.max(0,s.next-s.now-Math.floor((performance.now()-this.mysteryReceived)/1000));this.t('lblTip',`Làm mới sau ${Math.floor(seconds/60)}:${String(seconds%60).padStart(2,'0')} · Hạn mua chung toàn server`);if(!seconds&&!this.loading&&!this.busy&&performance.now()>=(this.nextRefreshAttempt||0)){this.nextRefreshAttempt=performance.now()+5000;this.load(true);}}
- confirmMystery(offer){if(this.pending||this.busy)return;const panel=this.dialog('Mua tại Cửa hàng thần bí');this.image(panel,offer.item,offer.count,70);panel.append(el('p',`${offer.name} ×${fmt(offer.count)} · Giá ${fmt(offer.price)} Xu Vàng. Còn ${offer.left} lượt toàn server; mỗi tài khoản mua một lần/ô/kỳ.`));const confirm=this.button('Xác nhận mua',()=>this.perform({action:'mystery_buy',period:this.data.mystery.period,slot:offer.slot}),'meta-confirm');confirm.disabled=this.data.currency[0]<offer.price;panel.append(confirm);}
+ confirmMystery(offer){
+  if(this.pending||this.busy||!this.current())return;
+  const quote=Object.freeze({period:this.data.mystery.period,slot:offer.slot,item:offer.item,count:offer.count,price:offer.price,name:offer.name});
+  this.nativeMysteryDialog(quote,()=>{
+   if(!this.current()||this.busy||this.pending)return;
+   const current=this.data?.mystery,slot=current?.slots.find(row=>row.slot===quote.slot);
+   if(current?.period!==quote.period||!slot||slot.item!==quote.item||slot.count!==quote.count||slot.price!==quote.price||slot.bought||slot.left<1){
+    this.closeModal();this.notice('Cửa hàng đã thay đổi. Mở lại món hàng để xem giá và số lượng mới.',true);return;
+   }
+   if(this.data.currency[0]<quote.price){this.notice('Không đủ Xu Vàng để mua món hàng này.',true);return;}
+   return this.perform({action:'mystery_buy',period:quote.period,slot:quote.slot});
+  });
+ }
+ nativeMysteryDialog(quote,onConfirm){
+  this.closeModal();this.closeTools();
+  const dialog=originalDialog('StoreItemBuyAskFrame',398,400,'Mua tại Cửa hàng thần bí',this.assets,()=>this.closeModal());
+  this.modalNativeDialog=dialog;this.modal=dialog.overlay;this.modalPanel=dialog.root;
+  const {native,q}=dialog;dialog.overlay.dataset.testid='meta-mystery-confirm-native';dialog.close.dataset.testid='event-dialog-close';
+  const name=q('lblGoodsName');nativeDialogText(name,`${quote.name} ×${fmt(quote.count)}`);name.title=name.textContent;
+  Object.assign(name._native.description.properties,{width:330});Object.assign(name.style,{whiteSpace:'nowrap',overflow:'hidden',textOverflow:'ellipsis'});
+  this.image(q('imgIcon'),quote.item,quote.count,100);
+  const quantity=q('txtBuyNum');quantity.value='1';quantity.readOnly=true;quantity.setAttribute('aria-label','Một gói hàng mỗi ô mỗi kỳ');quantity.dataset.testid='meta-mystery-quantity';
+  for(const id of ['btnAddNum','btnReduceNum']){q(id).disabled=true;q(id).title='Mỗi tài khoản mua một gói tại mỗi ô trong một kỳ, theo cấu hình local.';}
+  const price=q('comPriceLabel');native.applyState(price,'CASH',false);nativeDialogText(q('lblCount',price),fmt(quote.price));dialog.currency(q('imgCurrency',price),'cash');
+  const confirm=q('btnConfirm');confirm.dataset.testid='meta-confirm';confirm.setAttribute('aria-label','Xác nhận mua');confirm.onclick=onConfirm;confirm.disabled=this.data.currency[0]<quote.price;
+  const status=dialog.status(321);status.textContent=confirm.disabled?'Không đủ Xu Vàng.':'Một gói/ô/kỳ · Máy chủ xác nhận giá và tồn kho.';
+  this.root.append(dialog.overlay);native.layout();confirm.focus({preventScroll:true});
+ }
  renderSignin(){const sign=this.data.signin;this.t('lblSigninTitle','Tháng '+sign.month);this.q('lblSigninTitle').style.color='#ffe16a';this.t('lblSignInDays',sign.count);const first=new Date(Date.UTC(sign.year,sign.month-1,1)).getUTCDay();for(let i=1;i<=42;i++){const cell=this.q('frmSign'+i),day=i-first;cell.hidden=day<1||day>sign.daysInMonth;if(cell.hidden)continue;this.t('lblDay',day,cell);this.q('imgSigned',cell).hidden=!sign.signed.includes(day);this.hide('imgDouble',cell);const marker=this.q('cimagechecklocal1',cell);const missed=day<sign.day&&!sign.signed.includes(day);marker.hidden=!missed&&day!==sign.day;if(!marker.hidden)this.native.setImage(marker,C.art['signin:'+(day===sign.day?'img_today':'img_pass_day')]);const image=this.q('imgItem',cell);image.replaceChildren();const gift=sign.calendar.find(r=>r.day===day);if(gift?.available)this.image(image,gift.itemId,1,44);this.q('imgWeeken',cell).hidden=![0,6].includes((i-1)%7);cell.title='Ngày '+day+(sign.signed.includes(day)?' · Đã điểm danh':'')+' · '+(gift?.contents||[]).map(r=>r.name+' ×'+fmt(r.quantity)).join(' · ');cell.dataset.itemId=String(gift?.itemId||'');for(const id of ['imgWeeken','imgItem'])this.q(id,cell).style.filter=missed?'grayscale(1) brightness(.8)':'';cell.setAttribute('aria-label',cell.title);cell.style.pointerEvents='auto';cell.style.cursor=day===sign.day&&sign.canSignIn?'pointer':'';cell.onclick=()=>{if(day===sign.day&&sign.canSignIn&&!this.busy&&!this.pending)this.perform({action:'signin'});};}
   const button=this.q('btnSignin');this.mutate(button,!sign.canSignIn,()=>this.perform({action:'signin'}),'meta-signin');button.setAttribute('aria-label',sign.signed.includes(sign.day)?'Đã điểm danh hôm nay':sign.canSignIn?'Điểm danh hôm nay':'Bảng gốc chưa có quà cho ngày này');
   const next=[5,12,21].find(n=>!sign.stages.includes(n));for(const target of [5,12,21]){const frame=this.q('frmCount'+target+'Day');const reward=sign.stageRewards[String(target)];const img=this.q('imgItem',frame);this.native.setImage(img,this.rewardArt(reward.rewards.find(r=>r.kind==='item')||reward.rewards[0]));frame.title=reward.contents.map(r=>r.name+' ×'+fmt(r.quantity)).join(' · ');frame.style.filter=sign.stages.includes(target)?'grayscale(1)':'';frame.style.pointerEvents='auto';frame.style.cursor=target===next&&sign.count>=target?'pointer':'default';frame.dataset.testid='meta-signin-stage-'+target;frame.setAttribute('role','button');frame.setAttribute('aria-label','Nhận mốc '+target+' ngày');frame.tabIndex=0;frame.onclick=()=>{if(target===next&&sign.count>=target&&!this.busy&&!this.pending)this.perform({action:'signin_stage',target});};frame.onkeydown=e=>{if(['Enter',' '].includes(e.key)){e.preventDefault();frame.click();}};const label=this.q('img'+target+'Day');label.hidden=false;this.native.setImage(label,{...C.art['signin:t1_signin_'+target+'_t'],width:94,height:17});}

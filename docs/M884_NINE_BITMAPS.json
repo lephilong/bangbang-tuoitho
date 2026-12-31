@@ -1,0 +1,114 @@
+{
+  "assetIndexSha256": "6ef0cef50c2e681510b7934fbc4b0c5b22fee964c56717bcfd2450c3f8b4277d",
+  "cause": "Aligned PNG read window was shortened by one byte. Different revision was an incorrect diagnosis.",
+  "records": [
+    {
+      "bitmap": "_embed_mxml__rez_zh_CN_gui_summer_controls_tank_skillbg_png_526456183",
+      "descriptorSha256": "af8a49e254ccecebd6a356854dbf05f02f18d398640a9a32df22523ba4d198f3",
+      "extractedSha256": "af8a49e254ccecebd6a356854dbf05f02f18d398640a9a32df22523ba4d198f3",
+      "bytes": 2048,
+      "entry": [
+        "embedded",
+        2040515,
+        2048
+      ],
+      "byteExact": true
+    },
+    {
+      "bitmap": "_embed_mxml__rez_zh_CN_gui_summer_controls_tank_w3_corpsSkill_t_png_868574513",
+      "descriptorSha256": "9eaab1f0ee7fe192a649c7eb7ab41ae192fafb640a73cf7be99a8e34f3cf9f76",
+      "extractedSha256": "9eaab1f0ee7fe192a649c7eb7ab41ae192fafb640a73cf7be99a8e34f3cf9f76",
+      "bytes": 1076,
+      "entry": [
+        "embedded",
+        1836054,
+        1076
+      ],
+      "byteExact": true
+    },
+    {
+      "bitmap": "_embed_mxml__rez_zh_CN_gui_summer_controls_tank_word_no_corps_t_png_783476233",
+      "descriptorSha256": "e57ba7db9fbea1e519653ce695633006d1e54dfc7b75c9665ce9bd9b59433911",
+      "extractedSha256": "e57ba7db9fbea1e519653ce695633006d1e54dfc7b75c9665ce9bd9b59433911",
+      "bytes": 1850,
+      "entry": [
+        "embedded",
+        2628388,
+        1850
+      ],
+      "byteExact": true
+    },
+    {
+      "bitmap": "_embed_mxml__rez_zh_CN_gui_summer_controls_tankbarn_corps_main_skill_BG_png_25376455",
+      "descriptorSha256": "d195b4ba26d159b78ed68907c510497f54d7b00d4507ea61e4e1e376fc25538d",
+      "extractedSha256": "d195b4ba26d159b78ed68907c510497f54d7b00d4507ea61e4e1e376fc25538d",
+      "bytes": 2689,
+      "entry": [
+        "embedded",
+        2404412,
+        2689
+      ],
+      "byteExact": true
+    },
+    {
+      "bitmap": "_embed_mxml__rez_zh_CN_gui_summer_controls_tankbarn_corps_skill_BG_png_916987591",
+      "descriptorSha256": "ffc8a981a3172aa5406e4b237e64d5b87b5fbbd0b90c63e37320b8628a346c9b",
+      "extractedSha256": "ffc8a981a3172aa5406e4b237e64d5b87b5fbbd0b90c63e37320b8628a346c9b",
+      "bytes": 1416,
+      "entry": [
+        "embedded",
+        2858935,
+        1416
+      ],
+      "byteExact": true
+    },
+    {
+      "bitmap": "_embed_mxml__rez_zh_CN_gui_summer_controls_title_b1_buymonthcard_t_png_1634295281",
+      "descriptorSha256": "e83ed00698414c64969b15bbb3d07b8a064e742d440beea153712e87b43b9f68",
+      "extractedSha256": "e83ed00698414c64969b15bbb3d07b8a064e742d440beea153712e87b43b9f68",
+      "bytes": 1119,
+      "entry": [
+        "embedded",
+        2652356,
+        1119
+      ],
+      "byteExact": true
+    },
+    {
+      "bitmap": "_embed_mxml__rez_zh_CN_gui_summer_controls_title_b1_buyvip_t_png_1636798223",
+      "descriptorSha256": "e33bf5db21db386fe14e1eb370a99a25301e7e85c4111edf33fe502250d5f4a6",
+      "extractedSha256": "e33bf5db21db386fe14e1eb370a99a25301e7e85c4111edf33fe502250d5f4a6",
+      "bytes": 1357,
+      "entry": [
+        "embedded",
+        2591566,
+        1357
+      ],
+      "byteExact": true
+    },
+    {
+      "bitmap": "_embed_mxml__rez_zh_CN_gui_summer_controls_title_b1_gotopup_t_png_712211249",
+      "descriptorSha256": "b5e1525b981248d1bc8648e979307ee9cc47fe9a42706e8595c4a85686fa8125",
+      "extractedSha256": "b5e1525b981248d1bc8648e979307ee9cc47fe9a42706e8595c4a85686fa8125",
+      "bytes": 1153,
+      "entry": [
+        "embedded",
+        2111598,
+        1153
+      ],
+      "byteExact": true
+    },
+    {
+      "bitmap": "_embed_mxml__rez_zh_CN_gui_summer_controls_title_b1_upgradedroid_t_png_1611578565",
+      "descriptorSha256": "b23bb7c3e41ea7549864ba5c407873c7aea78ea04fd0f921bbc3db74785b99c0",
+      "extractedSha256": "b23bb7c3e41ea7549864ba5c407873c7aea78ea04fd0f921bbc3db74785b99c0",
+      "bytes": 1279,
+      "entry": [
+        "embedded",
+        2072345,
+        1279
+      ],
+      "byteExact": true
+    }
+  ]
+}
