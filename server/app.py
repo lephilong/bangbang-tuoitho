@@ -246,6 +246,9 @@ class Handler(SimpleHTTPRequestHandler):
 
     def do_GET(self) -> None:
         path = urlparse(self.path).path
+        if path == '/api/team-pve/status':
+            import team_pve
+            return team_pve.handle_status(self, STORE)
         if path in ('/api/arena-events/status','/api/arena-events/action'):
             import arena_events
             return arena_events.handle(self,STORE)

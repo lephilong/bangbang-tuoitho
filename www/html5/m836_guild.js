@@ -86,8 +86,8 @@ export function renderNetzoneGuild(ui,body){
   const quick=bind('btnJoinCorps',()=>{const row=eligible();if(row)list.querySelector(`[data-testid="guild-join-${row.guild_id}"]`).click();},'guild-native-quick-join','Vào nhanh Guild');
   if(quick){
    quick.disabled=!eligible();
-   const label=element('span','Vào nhanh','m856-guild-quick-label');
-   label.setAttribute('aria-hidden','true');quick.append(label);
+   // The original button_ico_joinlegion_t bitmap already contains its caption.
+   // Another HTML caption overlays the source lettering at narrow viewports.
   }
  }
  const close=bind('btnClose',()=>ui.onClose(),'guild-close','Đóng Guild');

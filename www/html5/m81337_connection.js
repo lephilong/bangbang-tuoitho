@@ -2,7 +2,7 @@ import {M81332Connection} from './m81332_economy_connection.js';
 import {ROOMS_REQUEST,encodeRoomsRequest,createRoomsState,applyRoomsReply,roomSeat,isManagedWaitingRoom} from './m81337_rooms_protocol.js';
 
 const allPhases=['lobby','room','selecting','loading','scene'];
-const actionsPhases=action=>['status','subscribe','list'].includes(action)?allPhases
+const actionsPhases=action=>['status','subscribe','list','directory'].includes(action)?allPhases
   :['create','join','accept','rank_queue','rank_cancel'].includes(action)?['lobby']
     :action==='decline'?['lobby','room']:['room'];
 
@@ -88,7 +88,18 @@ export class M81337Connection extends M81332Connection{
   }
   async quickJoinRoom(){this.requireNoRankQueue();await this.ensureRoomSupport();return super.quickJoinRoom();}
   async joinRoom(roomId,password=''){return this.joinRoomCode(String(roomId),undefined,password);}
-  async joinRoomCode(code,camp,password=''){this.requireNoRankQueue();await this.ensureRoomSupport();return this.roomCommand('join',{code,password,...(camp==null?{}:{camp})});}
+  async joinRoomCode(code,camp,password='',kind){this.requireNoRankQueue();await this.ensureRoomSupport();return this.roomCommand('join',{code,password,...(camp==null?{}:{camp}),...(kind==null?{}:{kind})});}
+  async roomDirectory(kind='team_pve',offset=0,limit=8){
+    // Read-only polling must not set play.busy or block chat/room controls.
+    await this.ensureRoomSupport();
+    if(this.state.phase!=='ready'||this.state.play.phase!=='lobby'||!this.gate)throw new Error('Danh sách phòng chỉ mở tại sảnh.');
+    const generation=this.generation,key=JSON.stringify([generation,this.state.accountId,kind,offset,limit]);
+    this.directoryRequests??=new Map();
+    if(this.directoryRequests.has(key))return this.directoryRequests.get(key);
+    const promise=this.roomRequest(this.gate,generation,'directory',{kind,offset,limit});
+    this.directoryRequests.set(key,promise);
+    try{return await promise;}finally{if(this.directoryRequests.get(key)===promise)this.directoryRequests.delete(key);}
+  }
   setReady(ready){return isManagedWaitingRoom(this.state.multiplayer,this.state.play)?this.roomCommand('ready',{ready:!!ready}):super.setReady(ready);}
   async leaveRoom(){
     if(!isManagedWaitingRoom(this.state.multiplayer,this.state.play))return super.leaveRoom();

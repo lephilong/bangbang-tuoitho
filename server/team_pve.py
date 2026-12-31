@@ -55,6 +55,49 @@ def daily_entries(db, profile, day):
                       (profile, day)).fetchone()[0]
 
 
+def profile_status(db, profile, day):
+    """Personal read-only entry/reward preview from the existing durable runs.
+
+    No new reward rules: this exposes the same AWARDS and DAILY_LIMIT used by
+    reserve()/settle(). The HTTP owner resolves profile from its session only.
+    """
+    if type(profile) is not int or profile <= 0:
+        raise ValueError('Nhân vật không hợp lệ.')
+    entries = daily_entries(db, profile, day)
+    clears = db.execute("SELECT COUNT(*) FROM team_pve_runs WHERE profile_id=? AND day_key=? AND outcome='win'",
+                        (profile, day)).fetchone()[0]
+    pending = db.execute("SELECT COUNT(*) FROM team_pve_runs WHERE profile_id=? AND outcome='win' AND delivered=0",
+                         (profile,)).fetchone()[0]
+    remaining = max(0, DAILY_LIMIT - entries)
+    next_award = None
+    if remaining and clears < len(AWARDS):
+        silver, exp, material = AWARDS[clears]
+        next_award = dict(clearIndex=clears + 1, silver=silver, experience=exp,
+                          material=dict(itemId=MATERIAL, quantity=material))
+    reset = datetime.fromisoformat(day).replace(tzinfo=VN) + timedelta(days=1)
+    return dict(success=True, accountId=profile, day=day, resetAt=int(reset.timestamp()),
+                mapId=MAP_ID, playerCount=SIZE, sharedLives=6, dailyLimit=DAILY_LIMIT,
+                used=entries, remaining=remaining, clears=clears, pendingDelivery=pending,
+                nextAward=next_award, provenance='local team_pve durable personal rules')
+
+
+def status(username):
+    import characters
+    profile = characters.for_username(username)
+    with storage.connection() as db:
+        return profile_status(db, profile, day_key())
+
+
+def handle_status(handler, store):
+    session = store.session_from_cookie(handler._cookie())
+    if not session:
+        return handler._json(401, dict(success=False, message='Chưa đăng nhập.'))
+    try:
+        return handler._json(200, status(session['username']))
+    except ValueError as exc:
+        return handler._json(400, dict(success=False, message=str(exc)))
+
+
 def reserve(db, match_uuid, states, day):
     for profile in states:
         entries = daily_entries(db, profile, day)

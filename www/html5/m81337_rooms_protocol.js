@@ -4,7 +4,7 @@ import {Reader,Writer} from './protocol.js';
 import {encodeFrame} from './sixcube.js';
 
 export const ROOMS_REQUEST=60006,ROOMS_REPLY=60007;
-export const ROOM_ACTIONS=Object.freeze(['status','subscribe','list','create','password','random_queue','random_cancel','join','invite','accept','decline',
+export const ROOM_ACTIONS=Object.freeze(['status','subscribe','list','directory','create','password','random_queue','random_cancel','join','invite','accept','decline',
   'team','kick','remove_bot','add_bot','bot_policy','ready','leave','rank_queue','rank_cancel','result_close','team_pve_start']);
 const object=value=>value!==null&&typeof value==='object'&&!Array.isArray(value);
 const integer=(value,max=Number.MAX_SAFE_INTEGER)=>Number.isSafeInteger(value)&&value>=0&&value<=max;
@@ -25,10 +25,15 @@ export function encodeRoomsRequest(action,request_id,values={}){
     need(validRoomPassword(values.password),'Mật khẩu phòng cần 1–16 ký tự, không có khoảng trắng.');data.password=values.password;
   }
   if(action==='create'){need(['free','random','team_pve'].includes(values.kind));data.kind=values.kind;}
+  else if(action==='directory'){
+    need(['free','team_pve'].includes(values.kind)&&integer(values.offset,1000000)&&integer(values.limit,50)&&values.limit>=1);
+    Object.assign(data,{kind:values.kind,offset:values.offset,limit:values.limit});
+  }
   else if(action==='password'){need(integer(values.revision)&&typeof values.password==='string');data.revision=values.revision;}
   else if(action==='join'){
     const value=String(values.code??'').trim();need(code(value),'Nhập mã phòng gồm 6 chữ số.');data.code=value;
     if(values.camp!==undefined){need(camp(values.camp));data.camp=values.camp;}
+    if(values.kind!==undefined){need(['free','team_pve'].includes(values.kind));data.kind=values.kind;}
   }else if(action==='invite'){
     need(id(values.account_id));data.account_id=values.account_id;
     if(values.camp!==undefined){need(camp(values.camp));data.camp=values.camp;}
@@ -82,6 +87,21 @@ function validInvite(row){return object(row)&&text(row.invite_id,128)&&row.invit
   &&id(row.room_id)&&code(row.code)&&Number(row.code)===row.room_id&&id(row.from_id)
   &&text(row.from_name,128)&&camp(row.camp)&&integer(row.expires_at_ms);}
 
+export function validRoomDirectory(value){
+  if(!object(value)||!['free','team_pve'].includes(value.kind)||!integer(value.offset,1000000)
+      ||!integer(value.limit,50)||value.limit<1||!integer(value.total,1000000)
+      ||!Array.isArray(value.rows)||value.rows.length>value.limit||value.rows.length>Math.max(0,value.total-value.offset))return false;
+  const fields=['room_id','code','kind','name','map_id','room_type','mode','human_count','capacity','locked','revision','joinable'];
+  return new Set(value.rows.map(row=>row?.room_id)).size===value.rows.length&&value.rows.every(row=>object(row)
+    &&Object.keys(row).length===fields.length&&fields.every(key=>Object.hasOwn(row,key))
+    &&id(row.room_id)&&code(row.code)&&Number(row.code)===row.room_id
+    &&['free','random','team_pve'].includes(row.kind)&&(row.kind==='team_pve')===(value.kind==='team_pve')
+    &&text(row.name,128)&&id(row.map_id)&&integer(row.room_type,255)&&(integer(row.mode,255)||text(row.mode,64))
+    &&integer(row.capacity,10)&&row.capacity>=1&&integer(row.human_count,row.capacity)&&row.human_count>=1
+    &&typeof row.locked==='boolean'&&integer(row.revision)&&typeof row.joinable==='boolean'
+    &&(!row.joinable||row.human_count<row.capacity));
+}
+
 export function decodeRoomsPacket({msgId,payload}){
   if(msgId!==ROOMS_REPLY)return null;
   const reader=new Reader(payload,msgId),value=JSON.parse(reader.string());
@@ -96,16 +116,19 @@ export function decodeRoomsPacket({msgId,payload}){
     &&object(value.queue)&&typeof value.queue.active==='boolean'
     &&['idle','waiting','reserved'].includes(value.queue.status)&&integer(value.queue.wait_remaining_ms,3600000));
   if(!value.ok)need(object(value.error)&&text(value.error.code,100)&&text(value.error.message,2000));
+  if(value.directory!==undefined)need(value.action==='directory'&&value.ok&&validRoomDirectory(value.directory));
+  if(value.action==='directory'&&value.ok)need(validRoomDirectory(value.directory));
   return {msgId,type:'multiplayerRooms',rooms:value};
 }
 
 export function createRoomsState(){return {revision:0,received:false,serverTimeMs:0,clockOffset:0,receivedAt:0,
-  room:null,online:[],invites:[],queue:{active:false,status:'idle',wait_remaining_ms:0}};}
+  room:null,directory:null,online:[],invites:[],queue:{active:false,status:'idle',wait_remaining_ms:0}};}
 export function applyRoomsReply(state,value,now=Date.now()){
   const same=state.room&&value.room&&state.room.room_id===value.room.room_id;
   const room=same&&value.room.revision<state.room.revision?state.room:structuredClone(value.room);
   return {...state,revision:state.revision+1,received:true,serverTimeMs:value.server_time_ms,
     clockOffset:value.server_time_ms-now,receivedAt:now,room,
+    directory:value.action==='directory'&&value.ok?{...structuredClone(value.directory),receivedAt:now}:state.directory,
     online:structuredClone(value.online),invites:structuredClone(value.invites),queue:structuredClone(value.queue)};
 }
 export function roomSeat(state,accountId){return state?.room?.seats?.find(row=>row.kind!=='empty'&&row.account_id===accountId)||null;}

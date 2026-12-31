@@ -33,7 +33,8 @@ _CODE = re.compile(r'^[0-9]{6}$')
 _FIELDS = {
     'status': set(), 'subscribe': set(), 'online': set(), 'list': set(), 'create': {'kind', 'password'},
     'password': {'password', 'revision'}, 'random_queue': set(), 'random_cancel': set(),
-    'join': {'code', 'camp', 'password'}, 'leave': set(), 'ready': {'ready'},
+    'join': {'code', 'camp', 'password', 'kind'}, 'leave': set(), 'ready': {'ready'},
+    'directory': {'kind', 'offset', 'limit'},
     'team': {'camp', 'account_id', 'revision'},
     'kick': {'slot', 'expected_account_id', 'revision'},
     'remove_bot': {'slot', 'expected_account_id', 'revision'},
@@ -86,6 +87,12 @@ def validate_request(value):
         raise ValueError('Password and room revision are required')
     if action == 'create' and value.get('kind', 'free') not in ('free', 'random', 'team_pve'):
         raise ValueError('Unknown room kind')
+    if action == 'directory' and (value.get('kind') not in ('free', 'team_pve')
+            or not _integer(value.get('offset'), 0, 1000000)
+            or not _integer(value.get('limit'), 1, 50)):
+        raise ValueError('Invalid room directory bounds or kind')
+    if action == 'join' and 'kind' in value and value['kind'] not in ('free', 'team_pve'):
+        raise ValueError('Unknown expected room kind')
     if 'camp' in value and not _integer(value['camp'], 1, 2):
         raise ValueError('Camp must be 1 or 2')
     if 'account_id' in value and not _integer(value['account_id'], 1):
@@ -613,13 +620,16 @@ class RoomHub:
             owner = self._peer(room['owner_id'])
             return self.begin_selection(owner['profile_id'], owner['generation'])
 
-    def join(self, profile_id, generation, code, camp=None, password=''):
+    def join(self, profile_id, generation, code, camp=None, password='', *, expected_kind=None):
         with self._guard:
             peer = self._peer(profile_id, generation)
             _need(self._available(peer), 'player_busy', 'Bạn đang ở trong phòng, trận hoặc hàng chờ.')
             _need(isinstance(code, str) and _CODE.fullmatch(code), 'invalid_code', 'Mã phòng phải gồm 6 chữ số.')
             room = self._rooms.get(int(code))
             _need(room is not None and not room['ranked'], 'room_missing', 'Không tìm thấy phòng chơi thường này.')
+            if expected_kind is not None:
+                actual_kind = 'team_pve' if room['config'].get('team_pve') else 'free'
+                _need(actual_kind == expected_kind, 'invalid_kind', 'Mã phòng không thuộc chế độ bạn đang tìm.')
             self._waiting(room, casual=True)
             self._check_password(peer, room, password)
             slot = self._join_slot(room, camp)
@@ -1200,6 +1210,25 @@ class RoomHub:
             return [self._public_room(room) for _, room in sorted(self._rooms.items())
                     if room['phase'] == 'waiting' and not room['ranked'] and not (room['config'].get('guild_war_id') or room['config'].get('competition_id') or room['config'].get('firepower') or room['config'].get('arena_event')) and not room['config'].get('random_match')]
 
+    def _directory(self, kind, offset, limit):
+        """Read under the hub lock; never publish access records or rosters.
+
+        This is the project's explicit rooms-v1 adapter, not a native type-4
+        Dark hall packet. Recheck all authority in join(), never trust a row.
+        """
+        rows = []
+        for room in self.list_rooms():
+            if (room['kind'] == 'team_pve') != (kind == 'team_pve'):
+                continue
+            owner = self._peers.get(room['owner_id'])
+            if not owner or not owner['connected']:
+                continue
+            row = {k: room[k] for k in ('room_id', 'code', 'kind', 'name', 'map_id', 'room_type',
+                                       'mode', 'human_count', 'capacity', 'locked', 'revision')}
+            row['joinable'] = not room['matching'] and room['human_count'] + room['bot_count'] < room['capacity']
+            rows.append(row)
+        return dict(kind=kind, offset=offset, limit=limit, total=len(rows), rows=rows[offset:offset + limit])
+
     def _sweep(self):
         now = self._clock()
         for key, invitation in list(self._invites.items()):
@@ -1270,17 +1299,21 @@ class RoomHub:
             self._sweep()
             peer = self._peer(profile_id, generation)
             action, ident = request['action'], request['request_id']
+            def respond(ok=True, error=None):
+                result = self._snapshot(peer, ident, action, ok, error)
+                if ok and action == 'directory':
+                    result['directory'] = self._directory(request['kind'], request['offset'], request['limit'])
+                return result
             digest = hashlib.sha256(json.dumps(request, sort_keys=True, separators=(',', ':')).encode()).hexdigest()
             previous = peer['requests'].get(ident)
             if previous:
                 if previous['digest'] != digest:
-                    return self._snapshot(peer, ident, action, False,
-                                          RoomError('request_id_reused', 'Mã yêu cầu đã dùng cho thao tác khác.'))
+                    return respond(False, RoomError('request_id_reused', 'Mã yêu cầu đã dùng cho thao tác khác.'))
                 error = RoomError(previous['error']['code'], previous['error']['message']) if previous.get('error') else None
-                return self._snapshot(peer, ident, action, previous['ok'], error)
+                return respond(previous['ok'], error)
             error = None
             try:
-                if action in ('status', 'subscribe', 'online', 'list'):
+                if action in ('status', 'subscribe', 'online', 'list', 'directory'):
                     pass
                 elif action == 'create':
                     self.create(profile_id, generation, config, bots or (), kind=request.get('kind', 'free'), password=request.get('password', ''))
@@ -1289,7 +1322,7 @@ class RoomHub:
                     _need(room['config'].get('team_pve'), 'invalid_kind', 'Phòng hiện tại không phải PvE tổ đội.')
                     self.begin_selection(profile_id, generation)
                 elif action == 'join':
-                    self.join(profile_id, generation, request['code'], request.get('camp'), request.get('password', ''))
+                    self.join(profile_id, generation, request['code'], request.get('camp'), request.get('password', ''), expected_kind=request.get('kind'))
                 elif action in ('leave', 'ready', 'team', 'kick', 'remove_bot', 'add_bot', 'bot_policy', 'password'):
                     self._room_action(profile_id, request, bot=bot)
                 elif action == 'invite':
@@ -1304,7 +1337,7 @@ class RoomHub:
                     self.cancel_rank(profile_id, generation)
             except RoomError as exc:
                 error = exc
-            result = self._snapshot(peer, ident, action, error is None, error)
+            result = respond(error is None, error)
             cached = dict(digest=digest, ok=result['ok'])
             if error:
                 cached['error'] = result['error']

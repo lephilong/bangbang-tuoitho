@@ -1,0 +1,363 @@
+{
+  "variants": [
+    {
+      "bitmap": "_embed_mxml__rez_zh_CN_gui_summer_controls_gameroom_button_title_creatteam_t_png_1579653833",
+      "darkDescriptorSha256": "ec9998132b0643f67f1335c5968d66c7efb136add01808a5731b352b3c73e0fe",
+      "originalPath": "zh_CN/gui_summer/controls/gameroom/button_title_creatteam_t.png",
+      "usedSha256": "3e5a820c0074860f6f759a1993435e4e891b7d3d0fe0c9bb380a71d07578fffa",
+      "verified": "original Flash PNG; current Dark descriptor bitmap revision is not byte-matched"
+    },
+    {
+      "bitmap": "_embed_mxml__rez_zh_CN_gui_summer_controls_gameroom_button_title_findteam_t_png_463730353",
+      "darkDescriptorSha256": "dceb6dc4178486ee1fc89983910667b04802dd1504fe007b40e8487eb88e1196",
+      "originalPath": "zh_CN/gui_summer/controls/gameroom/button_title_findteam_t.png",
+      "usedSha256": "8b40d7362a489b2f0a8774b812dfac689ba0770672113e9db07eea7a076a93fb",
+      "verified": "original Flash PNG; current Dark descriptor bitmap revision is not byte-matched"
+    },
+    {
+      "bitmap": "_embed_mxml__rez_zh_CN_gui_summer_controls_gameroom_list_status_pairing_t_png_1341911561",
+      "darkDescriptorSha256": "42db9f3091c918335d514ffa7b24f8425f5c9d9b399d0cf00edbfd8ac179e720",
+      "originalPath": "zh_CN/gui_summer/controls/gameroom/list_status_pairing_t.png",
+      "usedSha256": "1bdd52861a43663d64db7e8fddc2911136746f5d637a3aeb939b62a068ef4e46",
+      "verified": "original Flash PNG; current Dark descriptor bitmap revision is not byte-matched"
+    },
+    {
+      "bitmap": "_embed_mxml__rez_zh_CN_gui_summer_controls_gameroom_list_status_running_t_png_1895000985",
+      "darkDescriptorSha256": "01811608a1aa3f0c858f63aeb40204b844519201ee82c3bce4ea33123b6dba18",
+      "originalPath": "zh_CN/gui_summer/controls/gameroom/list_status_running_t.png",
+      "usedSha256": "f9be0e4b23090b55ac4929e0901444b3d9ad90b67c2925b3677000686cb0245f",
+      "verified": "original Flash PNG; current Dark descriptor bitmap revision is not byte-matched"
+    },
+    {
+      "bitmap": "_embed_mxml__rez_zh_CN_gui_summer_controls_gameroom_list_status_waitting_disable_t_png_1041603889",
+      "darkDescriptorSha256": "1e84a41af541bda016e230ec635aafa00d9e200bb124a2dcaace0a7aa77cfdac",
+      "originalPath": "zh_CN/gui_summer/controls/gameroom/list_status_waitting_disable_t.png",
+      "usedSha256": "0932c375073afdc5fd2c62d97acc5e73e00c9f12354a7d7828ed4c4cd416e6f9",
+      "verified": "original Flash PNG; current Dark descriptor bitmap revision is not byte-matched"
+    },
+    {
+      "bitmap": "_embed_mxml__rez_zh_CN_gui_summer_controls_gameroom_list_status_waitting_t_png_1720676911",
+      "darkDescriptorSha256": "b8631b8c65a49a40011bcd6ed7f488c88b56d30cbce07aaf99314f74c7184d2f",
+      "originalPath": "zh_CN/gui_summer/controls/gameroom/list_status_waitting_t.png",
+      "usedSha256": "abf74bde280efbd5ba884a88d599b31eb9544bf48406d098e91a1fb78ce8e709",
+      "verified": "original Flash PNG; current Dark descriptor bitmap revision is not byte-matched"
+    },
+    {
+      "bitmap": "_embed_mxml__rez_zh_CN_gui_summer_controls_gameroom_quickplay_bk_4_png_18236881",
+      "darkDescriptorSha256": "a264d0878ac237f2a404e5d117ec272227e837789b4dfd49ebc6a7223aae6f6f",
+      "originalPath": "zh_CN/gui_summer/controls/gameroom/quickplay_bk_4.png",
+      "usedSha256": "a109ae07634ad7bd9d97ebd882d7984fb80624167a0d41b958615e321f9b6bc5",
+      "verified": "original Flash PNG; current Dark descriptor bitmap revision is not byte-matched"
+    },
+    {
+      "bitmap": "_embed_mxml__rez_zh_CN_gui_summer_controls_gameroom_roomlist_caption_map_t_png_1366901455",
+      "darkDescriptorSha256": "f3f9d3071338e060182dd3762da947171ebabc069734269fe2b78735bb9600c9",
+      "originalPath": "zh_CN/gui_summer/controls/gameroom/roomlist_caption_map_t.png",
+      "usedSha256": "a7977372971a752f6a6158599269c8abc247173a7fd8c793afcbe5b495dc97da",
+      "verified": "original Flash PNG; current Dark descriptor bitmap revision is not byte-matched"
+    },
+    {
+      "bitmap": "_embed_mxml__rez_zh_CN_gui_summer_controls_gameroom_roomlist_caption_name_t_png_465286321",
+      "darkDescriptorSha256": "843f25ad374bd16eedae11903a50850825293d8ece26aacde576d72b0cb4d3cf",
+      "originalPath": "zh_CN/gui_summer/controls/gameroom/roomlist_caption_name_t.png",
+      "usedSha256": "ff950519ace9face4062e239ee10a680e827b447db77649b33d6f4cd12f42c47",
+      "verified": "original Flash PNG; current Dark descriptor bitmap revision is not byte-matched"
+    },
+    {
+      "bitmap": "_embed_mxml__rez_zh_CN_gui_summer_controls_gameroom_roomlist_caption_num_t_png_1049313839",
+      "darkDescriptorSha256": "a80ba5a11e5b7bf6949d5b111a060656dc9ed654f1423b7863161a4edc389648",
+      "originalPath": "zh_CN/gui_summer/controls/gameroom/roomlist_caption_num_t.png",
+      "usedSha256": "ab7bd7a21cdf124aa036cb20960f1d04e469a6225bbf6572c31815d12a6261aa",
+      "verified": "original Flash PNG; current Dark descriptor bitmap revision is not byte-matched"
+    },
+    {
+      "bitmap": "_embed_mxml__rez_zh_CN_gui_summer_controls_gameroom_roomlist_caption_status_t_png_1591400431",
+      "darkDescriptorSha256": "5a5272a338e01b9e994a0b5feb14509a80863e206123fda1014d5489f59f1225",
+      "originalPath": "zh_CN/gui_summer/controls/gameroom/roomlist_caption_status_t.png",
+      "usedSha256": "99aafc64c8d60965762c7797b02f063e399df81c008467bb08722abc59f54e8a",
+      "verified": "original Flash PNG; current Dark descriptor bitmap revision is not byte-matched"
+    },
+    {
+      "bitmap": "_embed_mxml__rez_zh_CN_gui_summer_controls_gameroom_roomlisttitle_pairing_s_bk_png_284788273",
+      "darkDescriptorSha256": "53826d8b1e38a2ff442526dc01709b64460b3fa902f4b5dc9aae957ef7e1a05e",
+      "originalPath": "zh_CN/gui_summer/controls/gameroom/roomlisttitle_pairing_s_bk.png",
+      "usedSha256": "f7cce97b248517922cf2395dcb96c4ae5402c81f21dd2a3ff42a6ef666828c1e",
+      "verified": "original Flash PNG; current Dark descriptor bitmap revision is not byte-matched"
+    },
+    {
+      "bitmap": "_embed_mxml__rez_zh_CN_gui_summer_controls_gameroom_roomlisttitle_s_bk_png_1222988879",
+      "darkDescriptorSha256": "41e6a7940381eac7e3bdb95b5d84021635840183fca5d02dc40816f8bc9225b6",
+      "originalPath": "zh_CN/gui_summer/controls/gameroom/roomlisttitle_s_bk.png",
+      "usedSha256": "2edf28beb6665d3b2c7cf62e993e54dbf1e9306604e8c9c5fba178bb40bd39c3",
+      "verified": "original Flash PNG; current Dark descriptor bitmap revision is not byte-matched"
+    },
+    {
+      "bitmap": "_embed_mxml__rez_zh_CN_gui_summer_controls_gameroom_roomlisttitle_wait_s_bk_png_598963761",
+      "darkDescriptorSha256": "9e49d53815ee29557c0f8613daa974f49402737c3087c0c47338fa4d2b571323",
+      "originalPath": "zh_CN/gui_summer/controls/gameroom/roomlisttitle_wait_s_bk.png",
+      "usedSha256": "5c92a0075ab0cb64340bb333f71526a88ff5385c8e21aabce020004b038dd563",
+      "verified": "original Flash PNG; current Dark descriptor bitmap revision is not byte-matched"
+    },
+    {
+      "bitmap": "_embed_mxml__rez_zh_CN_gui_summer_controls_gameroom_roomstatus_filter_bk_png_275256345",
+      "darkDescriptorSha256": "af1a034185dcf979e0efa50eefcc1e105190b1ffe32d37ab93e8bbc7713f3b24",
+      "originalPath": "zh_CN/gui_summer/controls/gameroom/roomstatus_filter_bk.png",
+      "usedSha256": "4ac92d87ef584e03e31415ba7083dc7aa51ca66e5cb8e5be04b8ed1236069c10",
+      "verified": "original Flash PNG; current Dark descriptor bitmap revision is not byte-matched"
+    },
+    {
+      "bitmap": "_embed_mxml__rez_zh_CN_gui_summer_controls_gameroom_roomtip_lock_png_278003663",
+      "darkDescriptorSha256": "8aa0da2ef8af1c84fa84222c220c6738ee110116b766ba992aae9fccb0091200",
+      "originalPath": "zh_CN/gui_summer/controls/gameroom/roomtip_lock.png",
+      "usedSha256": "c34c755e032407e58fa228b7783703dceafc58daff1c90a9a0a42705176fb583",
+      "verified": "original Flash PNG; current Dark descriptor bitmap revision is not byte-matched"
+    },
+    {
+      "bitmap": "_embed_mxml__rez_zh_CN_gui_summer_controls_gameroom_word_quickplay_t_png_444832985",
+      "darkDescriptorSha256": "0ac3d693e434204924fec54b54eec6d3bcadfd871c6cb6b6858e56af92def38e",
+      "originalPath": "zh_CN/gui_summer/controls/gameroom/word_quickplay_t.png",
+      "usedSha256": "4a52f0399356624278095e64e945c2f0ccdde319dda57adcafac7387f9479d4a",
+      "verified": "original Flash PNG; current Dark descriptor bitmap revision is not byte-matched"
+    },
+    {
+      "bitmap": "_embed_mxml__rez_zh_CN_gui_summer_controls_instance_word_difficult_disabled_t_png_1428866543",
+      "darkDescriptorSha256": "02ea7f9c96a93380dd4d4eafefa54f655941c90732200c93be1b735ae7774d8f",
+      "originalPath": "zh_CN/gui_summer/controls/instance/word_difficult_disabled_t.png",
+      "usedSha256": "3cc183df7b7f218aad588dd797ebe91a63d4e0311f997a4a0bc27e2081a4cfbd",
+      "verified": "original Flash PNG; current Dark descriptor bitmap revision is not byte-matched"
+    },
+    {
+      "bitmap": "_embed_mxml__rez_zh_CN_gui_summer_controls_instance_word_difficult_selected_t_png_1495321681",
+      "darkDescriptorSha256": "93baa422c27fa69d8c8b3a5ca0f66ccdb89899894cdff8d876a68bbfdd4007d8",
+      "originalPath": "zh_CN/gui_summer/controls/instance/word_difficult_selected_t.png",
+      "usedSha256": "39fac82be0d52e8adcd03520e7cc09c395a29d242c321dff2009276a1975ecc8",
+      "verified": "original Flash PNG; current Dark descriptor bitmap revision is not byte-matched"
+    },
+    {
+      "bitmap": "_embed_mxml__rez_zh_CN_gui_summer_controls_instance_word_difficult_t_png_1761324681",
+      "darkDescriptorSha256": "e16158bc254d8abf5fe133dd9563b6362b900d07098b3a5a843bdee81e277800",
+      "originalPath": "zh_CN/gui_summer/controls/instance/word_difficult_t.png",
+      "usedSha256": "7cf665b451bd352eb8dfc2b7e4afa730301736e069d141351567bef51910436d",
+      "verified": "original Flash PNG; current Dark descriptor bitmap revision is not byte-matched"
+    },
+    {
+      "bitmap": "_embed_mxml__rez_zh_CN_gui_summer_controls_instance_word_difficulty_t_png_1253931439",
+      "darkDescriptorSha256": "a4e0f60319617f69c26802128dd5072c979d9d0788a844d880b42cdd1d7aa4a0",
+      "originalPath": "zh_CN/gui_summer/controls/instance/word_difficulty_t.png",
+      "usedSha256": "5730da18b4f3c75cc23154363991a5d1bf7bb4110b217d6e82de83c720434c54",
+      "verified": "original Flash PNG; current Dark descriptor bitmap revision is not byte-matched"
+    },
+    {
+      "bitmap": "_embed_mxml__rez_zh_CN_gui_summer_controls_instance_word_normal_selected_t_png_1593347791",
+      "darkDescriptorSha256": "1f0c03b7cdf22a8a9d69e2f90dd00d522ee20f0ab24ef9bb1714665ea7daafb2",
+      "originalPath": "zh_CN/gui_summer/controls/instance/word_normal_selected_t.png",
+      "usedSha256": "e3266d41a0c17b226bd85f5bd03ffc8dd7993aecdfd20227ba3e1ba193db25e8",
+      "verified": "original Flash PNG; current Dark descriptor bitmap revision is not byte-matched"
+    },
+    {
+      "bitmap": "_embed_mxml__rez_zh_CN_gui_summer_controls_instance_word_normal_t_png_792649657",
+      "darkDescriptorSha256": "e396a6e612fcd8077cff79efa5a4510381e29ccc8ebffeb94d948d5590b7d3ca",
+      "originalPath": "zh_CN/gui_summer/controls/instance/word_normal_t.png",
+      "usedSha256": "97a139fc7902750f41fb2e0473cf7e345a5fcb6e879ff6e82cf42787cc271c74",
+      "verified": "original Flash PNG; current Dark descriptor bitmap revision is not byte-matched"
+    },
+    {
+      "bitmap": "_embed_mxml__rez_zh_CN_gui_summer_controls_public_button_sweep_png_1105528401",
+      "darkDescriptorSha256": "275a4e6d4d83ebf530d01dd8835e47a2b9f47d33d7ef4e7c789281faaa9d8e83",
+      "originalPath": "zh_CN/gui_summer/controls/public/button_sweep.png",
+      "usedSha256": "5ddcddf1731376eb35ff57acaac80b58b390633eb7921be4ae4b4900195d4e0f",
+      "verified": "original Flash PNG; current Dark descriptor bitmap revision is not byte-matched"
+    },
+    {
+      "bitmap": "_embed_mxml__rez_zh_CN_gui_summer_controls_public_option_seleted_bk_png_162323503",
+      "darkDescriptorSha256": "e6427ab2dbe54ed34915a812f0a1c38b82b7469f903f6bf98c22a18883f66467",
+      "originalPath": "zh_CN/gui_summer/controls/public/option_seleted_bk.png",
+      "usedSha256": "a22b6d069cd06928bfc1ab33f78a74dae6cb7dd6bc9a3e8b7c803b5590b91b7d",
+      "verified": "original Flash PNG; current Dark descriptor bitmap revision is not byte-matched"
+    },
+    {
+      "bitmap": "_embed_mxml__rez_zh_CN_gui_summer_controls_title_title_sweepsolo_t_png_470368061",
+      "darkDescriptorSha256": "b49ff81519135ca4c92753cbea73b9060b0584ef3a5987de0892f181d4b1b05c",
+      "originalPath": "zh_CN/gui_summer/controls/title/title_sweepsolo_t.png",
+      "usedSha256": "995825aa06f57f1ee7a2c88b232718e72a5dc065b5f0504be06b19009beb86f8",
+      "verified": "original Flash PNG; current Dark descriptor bitmap revision is not byte-matched"
+    }
+  ],
+  "newFiles": [
+    {
+      "file": "www/html5/assets_m882/3e5a820c0074860f6f759a19.png",
+      "sha256": "3e5a820c0074860f6f759a1993435e4e891b7d3d0fe0c9bb380a71d07578fffa",
+      "sourceFile": "zh_CN/gui_summer/controls/gameroom/button_title_creatteam_t.png"
+    },
+    {
+      "file": "www/html5/assets_m882/8b40d7362a489b2f0a8774b8.png",
+      "sha256": "8b40d7362a489b2f0a8774b812dfac689ba0770672113e9db07eea7a076a93fb",
+      "sourceFile": "zh_CN/gui_summer/controls/gameroom/button_title_findteam_t.png"
+    },
+    {
+      "file": "www/html5/assets_m882/1bdd52861a43663d64db7e8f.png",
+      "sha256": "1bdd52861a43663d64db7e8fddc2911136746f5d637a3aeb939b62a068ef4e46",
+      "sourceFile": "zh_CN/gui_summer/controls/gameroom/list_status_pairing_t.png"
+    },
+    {
+      "file": "www/html5/assets_m882/f9be0e4b23090b55ac4929e0.png",
+      "sha256": "f9be0e4b23090b55ac4929e0901444b3d9ad90b67c2925b3677000686cb0245f",
+      "sourceFile": "zh_CN/gui_summer/controls/gameroom/list_status_running_t.png"
+    },
+    {
+      "file": "www/html5/assets_m882/0932c375073afdc5fd2c62d9.png",
+      "sha256": "0932c375073afdc5fd2c62d97acc5e73e00c9f12354a7d7828ed4c4cd416e6f9",
+      "sourceFile": "zh_CN/gui_summer/controls/gameroom/list_status_waitting_disable_t.png"
+    },
+    {
+      "file": "www/html5/assets_m882/abf74bde280efbd5ba884a88.png",
+      "sha256": "abf74bde280efbd5ba884a88d599b31eb9544bf48406d098e91a1fb78ce8e709",
+      "sourceFile": "zh_CN/gui_summer/controls/gameroom/list_status_waitting_t.png"
+    },
+    {
+      "file": "www/html5/assets_m882/a109ae07634ad7bd9d97ebd8.png",
+      "sha256": "a109ae07634ad7bd9d97ebd882d7984fb80624167a0d41b958615e321f9b6bc5",
+      "sourceFile": "zh_CN/gui_summer/controls/gameroom/quickplay_bk_4.png"
+    },
+    {
+      "file": "www/html5/assets_m882/a7977372971a752f6a615859.png",
+      "sha256": "a7977372971a752f6a6158599269c8abc247173a7fd8c793afcbe5b495dc97da",
+      "sourceFile": "zh_CN/gui_summer/controls/gameroom/roomlist_caption_map_t.png"
+    },
+    {
+      "file": "www/html5/assets_m882/ff950519ace9face4062e239.png",
+      "sha256": "ff950519ace9face4062e239ee10a680e827b447db77649b33d6f4cd12f42c47",
+      "sourceFile": "zh_CN/gui_summer/controls/gameroom/roomlist_caption_name_t.png"
+    },
+    {
+      "file": "www/html5/assets_m882/ab7bd7a21cdf124aa036cb20.png",
+      "sha256": "ab7bd7a21cdf124aa036cb20960f1d04e469a6225bbf6572c31815d12a6261aa",
+      "sourceFile": "zh_CN/gui_summer/controls/gameroom/roomlist_caption_num_t.png"
+    },
+    {
+      "file": "www/html5/assets_m882/99aafc64c8d60965762c7797.png",
+      "sha256": "99aafc64c8d60965762c7797b02f063e399df81c008467bb08722abc59f54e8a",
+      "sourceFile": "zh_CN/gui_summer/controls/gameroom/roomlist_caption_status_t.png"
+    },
+    {
+      "file": "www/html5/assets_m882/f7cce97b248517922cf2395d.png",
+      "sha256": "f7cce97b248517922cf2395dcb96c4ae5402c81f21dd2a3ff42a6ef666828c1e",
+      "sourceFile": "zh_CN/gui_summer/controls/gameroom/roomlisttitle_pairing_s_bk.png"
+    },
+    {
+      "file": "www/html5/assets_m882/2edf28beb6665d3b2c7cf62e.png",
+      "sha256": "2edf28beb6665d3b2c7cf62e993e54dbf1e9306604e8c9c5fba178bb40bd39c3",
+      "sourceFile": "zh_CN/gui_summer/controls/gameroom/roomlisttitle_s_bk.png"
+    },
+    {
+      "file": "www/html5/assets_m882/5c92a0075ab0cb64340bb333.png",
+      "sha256": "5c92a0075ab0cb64340bb333f71526a88ff5385c8e21aabce020004b038dd563",
+      "sourceFile": "zh_CN/gui_summer/controls/gameroom/roomlisttitle_wait_s_bk.png"
+    },
+    {
+      "file": "www/html5/assets_m882/4ac92d87ef584e03e31415ba.png",
+      "sha256": "4ac92d87ef584e03e31415ba7083dc7aa51ca66e5cb8e5be04b8ed1236069c10",
+      "sourceFile": "zh_CN/gui_summer/controls/gameroom/roomstatus_filter_bk.png"
+    },
+    {
+      "file": "www/html5/assets_m882/c34c755e032407e58fa228b7.png",
+      "sha256": "c34c755e032407e58fa228b7783703dceafc58daff1c90a9a0a42705176fb583",
+      "sourceFile": "zh_CN/gui_summer/controls/gameroom/roomtip_lock.png"
+    },
+    {
+      "file": "www/html5/assets_m882/4a52f0399356624278095e64.png",
+      "sha256": "4a52f0399356624278095e64e945c2f0ccdde319dda57adcafac7387f9479d4a",
+      "sourceFile": "zh_CN/gui_summer/controls/gameroom/word_quickplay_t.png"
+    },
+    {
+      "file": "www/html5/assets_m882/3cc183df7b7f218aad588dd7.png",
+      "sha256": "3cc183df7b7f218aad588dd797ebe91a63d4e0311f997a4a0bc27e2081a4cfbd",
+      "sourceFile": "zh_CN/gui_summer/controls/instance/word_difficult_disabled_t.png"
+    },
+    {
+      "file": "www/html5/assets_m882/39fac82be0d52e8adcd03520.png",
+      "sha256": "39fac82be0d52e8adcd03520e7cc09c395a29d242c321dff2009276a1975ecc8",
+      "sourceFile": "zh_CN/gui_summer/controls/instance/word_difficult_selected_t.png"
+    },
+    {
+      "file": "www/html5/assets_m882/7cf665b451bd352eb8dfc2b7.png",
+      "sha256": "7cf665b451bd352eb8dfc2b7e4afa730301736e069d141351567bef51910436d",
+      "sourceFile": "zh_CN/gui_summer/controls/instance/word_difficult_t.png"
+    },
+    {
+      "file": "www/html5/assets_m882/5730da18b4f3c75cc2315436.png",
+      "sha256": "5730da18b4f3c75cc23154363991a5d1bf7bb4110b217d6e82de83c720434c54",
+      "sourceFile": "zh_CN/gui_summer/controls/instance/word_difficulty_t.png"
+    },
+    {
+      "file": "www/html5/assets_m882/e3266d41a0c17b226bd85f5b.png",
+      "sha256": "e3266d41a0c17b226bd85f5bd03ffc8dd7993aecdfd20227ba3e1ba193db25e8",
+      "sourceFile": "zh_CN/gui_summer/controls/instance/word_normal_selected_t.png"
+    },
+    {
+      "file": "www/html5/assets_m882/97a139fc7902750f41fb2e04.png",
+      "sha256": "97a139fc7902750f41fb2e0473cf7e345a5fcb6e879ff6e82cf42787cc271c74",
+      "sourceFile": "zh_CN/gui_summer/controls/instance/word_normal_t.png"
+    },
+    {
+      "file": "www/html5/assets_m882/5ddcddf1731376eb35ff57ac.png",
+      "sha256": "5ddcddf1731376eb35ff57acaac80b58b390633eb7921be4ae4b4900195d4e0f",
+      "sourceFile": "zh_CN/gui_summer/controls/public/button_sweep.png"
+    },
+    {
+      "file": "www/html5/assets_m882/a22b6d069cd06928bfc1ab33.png",
+      "sha256": "a22b6d069cd06928bfc1ab33f78a74dae6cb7dd6bc9a3e8b7c803b5590b91b7d",
+      "sourceFile": "zh_CN/gui_summer/controls/public/option_seleted_bk.png"
+    },
+    {
+      "file": "www/html5/assets_m882/995825aa06f57f1ee7a2c88b.png",
+      "sha256": "995825aa06f57f1ee7a2c88b232718e72a5dc065b5f0504be06b19009beb86f8",
+      "sourceFile": "zh_CN/gui_summer/controls/title/title_sweepsolo_t.png"
+    },
+    {
+      "file": "www/html5/assets_m882/bfe66517075ff729855f1c68.png",
+      "sha256": "bfe66517075ff729855f1c68a82c2c438f5516fba80d86e09d27cf11a94bdd81",
+      "sourceFile": "zh_cn\\gui_summer\\controls\\gameroom\\list_s_bk.png"
+    },
+    {
+      "file": "www/html5/assets_m882/0625a77fe4d0ad82ba0dee17.png",
+      "sha256": "0625a77fe4d0ad82ba0dee176938cc9592237cf934f9a7860358f453bafcbcb4",
+      "sourceFile": "zh_cn\\gui_summer\\controls\\gameroom\\pvpreadyroom1000x600_shadow.png"
+    },
+    {
+      "file": "www/html5/assets_m882/8edd0cb79b02a29d28c49743.png",
+      "sha256": "8edd0cb79b02a29d28c49743d700d5d1c5075273faa39711f5dceadcdd59bac3",
+      "sourceFile": "zh_cn\\gui_summer\\controls\\gameroom\\roomlist_btn_watch_t.png"
+    },
+    {
+      "file": "www/html5/assets_m882/39b7c0dca30ff992d83ab970.png",
+      "sha256": "39b7c0dca30ff992d83ab970a242ca4d2352cf7aded53452366bb98f2cfd5790",
+      "sourceFile": "zh_cn\\gui_summer\\controls\\gameroom\\roomlist_caption_team_t.png"
+    },
+    {
+      "file": "www/html5/assets_m882/4bc98dbc333ece5f6a3ae5ef.png",
+      "sha256": "4bc98dbc333ece5f6a3ae5efbc54834af3d983e5703c8678a3f781ce6ee2dbc1",
+      "sourceFile": "zh_cn\\gui_summer\\controls\\instance\\card_bk.png"
+    },
+    {
+      "file": "www/html5/assets_m882/481bffa795065dd608f03281.png",
+      "sha256": "481bffa795065dd608f03281ad4de35645b9a408142e8dbf29953ca0c01a1375",
+      "sourceFile": "zh_cn\\gui_summer\\controls\\instance\\title_instance_t.png"
+    },
+    {
+      "file": "www/html5/assets_m882/ee946b43d22499be3eaab1a2.png",
+      "sha256": "ee946b43d22499be3eaab1a24c287e5c6dd8f3c7d093ccded0523a0baca8f499",
+      "sourceFile": "zh_cn\\gui_summer\\controls\\instance\\w3_passcore_t.png"
+    },
+    {
+      "file": "www/html5/assets_m882/7303da9d015c99af37f705dd.png",
+      "sha256": "7303da9d015c99af37f705dd0135fa4515bc2f5a3e3cafcaef612b993dd8c946",
+      "sourceFile": "zh_cn\\gui_summer\\controls\\instance\\w3_recommenddroidscore_t.png"
+    },
+    {
+      "file": "www/html5/assets_m882/0f0b27688cc9bcf5831239ab.png",
+      "sha256": "0f0b27688cc9bcf5831239ab26985d0035ff61d275ac31ece5180c4638784865",
+      "sourceFile": "zh_cn\\gui_summer\\level\\score_sss_l.png"
+    }
+  ]
+}

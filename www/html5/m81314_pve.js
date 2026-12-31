@@ -138,10 +138,10 @@ export function pveTooltipPlacement(anchor, measuredWidth = 440, measuredHeight 
 /** Solo chapters with a separate offline hard variant. Server city flags,
  * never local successful-click state, decide whether enter is available. */
 export class M81314Pve {
-  constructor({host, client, assets, catalog, run, onClose = () => {}, onCompanions = null, onNavigate = null, onVip = null, onInteractionLock = () => {}}) {
+  constructor({host, client, assets, catalog, run, onClose = () => {}, onCompanions = null, onNavigate = null, onVip = null, onInteractionLock = () => {}, onStageSize = () => {}}) {
     this.host = host; this.client = client; this.assets = assets; this.catalog = catalog || {};
     this.run = run || (work => work()); this.onClose = onClose; this.onCompanions = onCompanions;
-    this.onNavigate = onNavigate; this.onVip = onVip; this.onInteractionLock = onInteractionLock;
+    this.onNavigate = onNavigate; this.onVip = onVip; this.onInteractionLock = onInteractionLock;this.onStageSize=onStageSize;
     this.cards = pveCards(this.catalog);
     this.tipTables = pveTipTables(this.catalog); this.tipBindings = [];
     this.tip = null; this.tipAnchor = null; this.tipMode = null; this.tipReveal = null; this.tipPlacement = null;
@@ -231,7 +231,7 @@ export class M81314Pve {
   localized(value) { return nativeText(this.catalog.localizedText?.[value] || this.assets?.garage?.localizedText?.[value] || value); }
   get cities() { return this.snapshot?.pve?.cities || {}; }
   get mutable() { return !this.disposed && !this.pending && this.snapshot?.phase === 'ready' && !this.snapshot.play?.busy; }
-  get interactionLocked() { return !this.disposed && (!!this.pending || !!this.roomDialog); }
+  get interactionLocked() { return !this.disposed && (!!this.pending || !!this.roomDialog || !!this.teamFinder?.dialog || !!this.teamFinder?.pending); }
   get inLobby() { return this.snapshot?.play?.phase === 'lobby'; }
   get inPveRoom() { return this.snapshot?.play?.phase === 'room' && this.snapshot.play?.room?.roomType === 4; }
   get hardMode() {
@@ -293,7 +293,7 @@ export class M81314Pve {
       snapshot.play?.busy, snapshot.play?.room, snapshot.pve, snapshot.companions, snapshot.meta?.containers?.[5],
       snapshot.meta?.character, snapshot.meta?.tanks, snapshot.flow?.roster, snapshot.account?.revision]);
     if (key !== this.renderKey) { this.renderKey = key; this.render(); }
-    else { this.roomView?.update(); this.syncVisualState(); }
+    else { this.roomView?.update(); this.teamFinder?.update(); this.syncVisualState(); }
   }
   async perform(label, work) {
     if (!this.mutable || !this.live()) throw new Error('Đợi máy chủ đồng bộ trước khi thao tác PvE.');
@@ -419,6 +419,7 @@ export class M81314Pve {
     return this.perform('Đọc kỷ lục', () => this.client.requestPveRecord(mapId));
   }
   requestClose() {
+    if(this.teamFinder?.dialog){this.teamFinder.dialog.close();return;}
     if (this.pending || !this.live() || (this.inPveRoom && !this.mutable)) return;
     this.hideTip();
     if (this.roomDialog) { this.closeRoomDialog(); return; }
@@ -487,6 +488,14 @@ export class M81314Pve {
   render() {
     if (this.disposed) return;
     this.onInteractionLock(this.interactionLocked);
+    if(this.teamInfoOpen&&this.inLobby&&this.TeamFinderConstructor){
+      this.clearTipBindings();this.roomView?.dispose();this.roomView=null;
+      this.startGameMarker=null;this.markerMapId=null;this.markerStamp=null;this.markerElapsed=0;
+      this.content.classList.remove('is-waiting-room','is-room-map-picker');this.content.classList.add('is-team-finder');
+      if(!this.teamFinder){this.onStageSize({width:1018,height:618});this.teamFinder=new this.TeamFinderConstructor(this);}
+      this.teamFinder.update();this.syncVisualState();return;
+    }
+    if(this.teamFinder){this.teamFinder.dispose();this.teamFinder=null;this.content.classList.remove('is-team-finder');this.onStageSize({width:1000,height:600});}
     const showingRoom = this.inPveRoom && !this.roomMapPickerOpen;
     this.content.classList.toggle('is-waiting-room', showingRoom);
     this.content.classList.toggle('is-room-map-picker', this.roomMapPickerOpen);
@@ -521,12 +530,7 @@ export class M81314Pve {
           className: selected ? 'is-selected' : '', testId: difficulty ? 'pve-mode-hard' : 'pve-mode-normal'});
       button.setAttribute('aria-pressed', String(selected)); modes.append(button);
     }
-    if(this.inLobby)modes.append(this.button('PvE tổ đội',()=>{
-      this.hideTip();
-      this.notice='';
-      this.teamInfoOpen=true;
-      this.render();
-    },{disabled:!!this.pending,testId:'pve-team-info-open'}));
+    if(this.inLobby)modes.append(this.button('PvE tổ đội',()=>this.openTeamFinder(),{disabled:!!this.pending,testId:'pve-team-info-open'}));
     children.push(modes, this.chapterPager(-1), this.chapterPager(1));
     const stationLayer = element('div', null, 'pve-stations');
     for (const card of this.cards.filter(row => row.chapter === this.chapter)) stationLayer.append(this.renderStation(card));
@@ -653,6 +657,21 @@ export class M81314Pve {
     shade.append(panel);
     return shade;
   }
+  openTeamFinder(){
+    if(!this.inLobby||!this.mutable||!this.live())return;
+    const epoch=this.epoch;
+    return this.run(()=>this.perform('Mở danh sách đội',async()=>{
+      const module=await import('./m882_pve_finder.js');await this.client.ensureRoomSupport();
+      if(!this.live(epoch)||!this.inLobby)return;
+      this.TeamFinderConstructor=module.M882PveFinder;this.hideTip();this.notice='';this.teamInfoOpen=true;
+    }));
+  }
+  teamFinderPresentation(){
+    const card=this.cards.find(c=>c.mapId===201),city=this.cities[card?.cityId];
+    if(!card)return null;
+    return {info:pveTipData(this.catalog,card,this.snapshot,this.tipTables),cleared:cityCleared(city),
+      grade:cityCleared(city)?this.asset(this.catalog.ui?.pveResults?.grades?.[city.grade]):null};
+  }
   renderStation(card) {
     const city = this.cities[card.cityId], hard = this.hardMode;
     const unlocked = hard ? card.hardSupported && cityHardUnlocked(city) : cityUnlocked(city), cleared = cityCleared(city, hard);
@@ -754,7 +773,7 @@ export class M81314Pve {
     this.positionTip(); this.syncVisualState();
   }
   canShowVisuals() {
-    if (!this.live() || !this.mutable || this.dialogOpen || document.hidden || !this.windowFocused
+    if (!this.live() || !this.mutable || this.dialogOpen || this.teamInfoOpen || document.hidden || !this.windowFocused
         || !['lobby', 'room'].includes(this.snapshot?.play?.phase) || this.content.isConnected === false) return false;
     for (let node = this.content; node; node = node.parentElement)
       if (node.hidden || node.inert || node.getAttribute?.('aria-hidden') === 'true'
@@ -920,6 +939,7 @@ export class M81314Pve {
       this.disposed = true; this.epoch++; this.snapshot = null;
       this.roomDialog = null; this.pending = ''; this.onInteractionLock(false);
       this.roomView?.dispose(); this.roomView = null;
+      this.teamFinder?.dispose();this.teamFinder=null;
       this.clearTipBindings();
       if (this.motionRequest) globalThis.cancelAnimationFrame?.(this.motionRequest);
       this.motionRequest = 0; this.markerStamp = null; this.markerElapsed = 0;

@@ -1,0 +1,12 @@
+/* Original StationFrame geometry; M8UI owns viewport scale. No replacement art. */
+.m81314-pve.is-team-finder{width:1018px;height:618px;background:transparent}
+.m882-pve-finder-host{position:absolute;inset:0;width:1018px;height:618px}
+.m882-pve-finder button:disabled{opacity:1}
+.m882-pve-finder .m882-finder-row{position:relative;flex:0 0 36px;width:471px;height:36px}
+.m882-pve-finder [data-native-id="lblRoomId"]{font-size:10px!important;font-family:Consolas,monospace!important;white-space:nowrap}
+.m882-pve-finder [data-native-id="lblRoomName"],.m882-pve-finder [data-native-id="lblMapName"]{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.m882-pve-finder .m882-finder-status{margin:0;color:#fff;font:11px/14px Tahoma,Arial,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.m882-pve-finder .m882-finder-shade{z-index:40;background:#00152980}
+.m882-finder-people{overflow:auto}
+.m882-finder-people>article{position:relative;height:56px;box-sizing:border-box;padding:6px 5px;color:white}
+.m882-finder-people strong,.m882-finder-people span{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:11px}

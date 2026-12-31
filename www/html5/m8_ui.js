@@ -112,11 +112,14 @@ export class M8UI {
     const under=this.underlayStage||{width:1000,height:600};
     place(this.underlay,(layout.width-under.width)/2,(layout.height-under.height)/2,under.width,under.height);
     const chromeScreen=outsideModalScreen(this.screen)?this.underlayScreen:this.screen;
+    const teamFinder=chromeScreen==='pve'&&!!(this.controller?.teamInfoOpen||this.pvePageController?.teamInfoOpen);
+    const nativeDock=['hall','room'].includes(chromeScreen)||teamFinder;
     if(this.footer){
-      if(['hall','room'].includes(chromeScreen))place(this.footer,(layout.width-1018)/2+251,(layout.height-618)/2+561,760,46);
+      if(nativeDock)place(this.footer,(layout.width-1018)/2+251,(layout.height-618)/2+561,760,46);
       else place(this.footer,layout.menu.x,layout.menu.y,layout.menu.width,layout.menu.height);
     }
     if(this.bottomBar){
+      this.bottomBar.hidden=this.footer.hidden||!['lobby','pve'].includes(chromeScreen)||nativeDock;
       this.bottomBar.style.width=`${layout.width}px`;
       this.bottomBarMiddle.style.width=`${Math.max(0,layout.width-77)}px`;
       this.bottomBarRight.style.left=`${layout.width-39}px`;
@@ -273,7 +276,9 @@ export class M8UI {
         if(screen==='pve'&&restoreUnderlay&&this.pvePageController){
           this.controller=this.pvePageController;this.pvePageController=null;
         }else this.controller=new Constructor({host:this.content,client:this.client,assets:this.assets,
-          catalog:this.assets.pve,run:this.run,onClose:()=>this.navigate('lobby')});
+          catalog:this.assets.pve,run:this.run,onClose:()=>this.navigate('lobby'),onNavigate:route=>this.navigate(route),
+          onStageSize:size=>{if(this.screen==='pve'&&(this.dialogStage?.width!==size.width||this.dialogStage?.height!==size.height)){this.dialogStage=size;this.resize();}},
+          onInteractionLock:()=>{if(this.screen==='pve')this.footer.inert=!!this.controller?.interactionLocked;}});
       } else if(screen==='mailbox'){
         const {M834Mailbox}=await import('./m834_mailbox.js');if(this.screenToken!==token)return;
         this.controller=new M834Mailbox({host:this.content,client:this.client,assets:this.assets,onClose:()=>this.navigate('lobby'),onStageSize:size=>{this.dialogStage=size;this.resize();}});
