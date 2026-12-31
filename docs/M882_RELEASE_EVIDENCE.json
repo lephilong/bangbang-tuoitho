@@ -1,0 +1,2443 @@
+{
+  "capturedAtUtc": "2026-12-31T04:07:02.197831+00:00",
+  "build": "bb-dark-team-finder-m882-20261231",
+  "runtimeCommit": "fb474218030a1ab99ed84cd38bd9b1a068d687f1",
+  "website": "https://bangbang.goltong.io.vn/html5/",
+  "backup": "/srv/bb-html5/backups/before-team-m882-release-20261231040458Z",
+  "checks": {
+    "pythonWindows": {
+      "run": 283,
+      "passed": 282,
+      "skipped": 1
+    },
+    "pythonLinuxStage": {
+      "run": 283,
+      "passed": 283
+    },
+    "javascript": {
+      "run": 369,
+      "passed": 369
+    },
+    "publicScreens": 15,
+    "viewports": [
+      [
+        1280,
+        800
+      ],
+      [
+        1024,
+        768
+      ],
+      [
+        800,
+        600
+      ]
+    ],
+    "publicPageErrors": 0,
+    "publicBlockedMutations": 0,
+    "stageSceneAccounts": 2,
+    "originHashes": 47,
+    "publicHashes": 44,
+    "existingDependencyHashes": 37,
+    "originGzipFiles": 9,
+    "actualUrlVariants": 290,
+    "health": 200,
+    "newServerErrors": 0
+  },
+  "pveUi": {
+    "sourceComponent": "mxml.instance.StationFrame",
+    "localRoomType": 3,
+    "localMap": 201,
+    "localPlayers": 2,
+    "personalOwnerMatches": true,
+    "rewardStatusNoOverlap": true,
+    "footerInsideFrame": true,
+    "inventoryReturnRestoresFrame": true,
+    "hiddenChapterAnimationStopped": true
+  },
+  "guild": {
+    "originalQuickJoinCaptionOnly": true
+  },
+  "runtimeFiles": {
+    "server/app.py": "3457dd630f5bda81f4cbd50587f582e1765904d1e7e20dd709beefbd2655965d",
+    "server/multiplayer_rooms.py": "7897a0e3a4fe5e2e7a68c29bedf61f7cdfde2da9ea1c3c5a040b143a19421375",
+    "server/team_pve.py": "f767adf0394803278fe16d6fa772156077258460cfafeaf4e94d3181ae4fd00d",
+    "www/html5/assets_m882/0625a77fe4d0ad82ba0dee17.png": "0625a77fe4d0ad82ba0dee176938cc9592237cf934f9a7860358f453bafcbcb4",
+    "www/html5/assets_m882/0932c375073afdc5fd2c62d9.png": "0932c375073afdc5fd2c62d97acc5e73e00c9f12354a7d7828ed4c4cd416e6f9",
+    "www/html5/assets_m882/0f0b27688cc9bcf5831239ab.png": "0f0b27688cc9bcf5831239ab26985d0035ff61d275ac31ece5180c4638784865",
+    "www/html5/assets_m882/1bdd52861a43663d64db7e8f.png": "1bdd52861a43663d64db7e8fddc2911136746f5d637a3aeb939b62a068ef4e46",
+    "www/html5/assets_m882/2edf28beb6665d3b2c7cf62e.png": "2edf28beb6665d3b2c7cf62e993e54dbf1e9306604e8c9c5fba178bb40bd39c3",
+    "www/html5/assets_m882/39b7c0dca30ff992d83ab970.png": "39b7c0dca30ff992d83ab970a242ca4d2352cf7aded53452366bb98f2cfd5790",
+    "www/html5/assets_m882/39fac82be0d52e8adcd03520.png": "39fac82be0d52e8adcd03520e7cc09c395a29d242c321dff2009276a1975ecc8",
+    "www/html5/assets_m882/3cc183df7b7f218aad588dd7.png": "3cc183df7b7f218aad588dd797ebe91a63d4e0311f997a4a0bc27e2081a4cfbd",
+    "www/html5/assets_m882/3e5a820c0074860f6f759a19.png": "3e5a820c0074860f6f759a1993435e4e891b7d3d0fe0c9bb380a71d07578fffa",
+    "www/html5/assets_m882/481bffa795065dd608f03281.png": "481bffa795065dd608f03281ad4de35645b9a408142e8dbf29953ca0c01a1375",
+    "www/html5/assets_m882/4a52f0399356624278095e64.png": "4a52f0399356624278095e64e945c2f0ccdde319dda57adcafac7387f9479d4a",
+    "www/html5/assets_m882/4ac92d87ef584e03e31415ba.png": "4ac92d87ef584e03e31415ba7083dc7aa51ca66e5cb8e5be04b8ed1236069c10",
+    "www/html5/assets_m882/4bc98dbc333ece5f6a3ae5ef.png": "4bc98dbc333ece5f6a3ae5efbc54834af3d983e5703c8678a3f781ce6ee2dbc1",
+    "www/html5/assets_m882/5730da18b4f3c75cc2315436.png": "5730da18b4f3c75cc23154363991a5d1bf7bb4110b217d6e82de83c720434c54",
+    "www/html5/assets_m882/5c92a0075ab0cb64340bb333.png": "5c92a0075ab0cb64340bb333f71526a88ff5385c8e21aabce020004b038dd563",
+    "www/html5/assets_m882/5ddcddf1731376eb35ff57ac.png": "5ddcddf1731376eb35ff57acaac80b58b390633eb7921be4ae4b4900195d4e0f",
+    "www/html5/assets_m882/7303da9d015c99af37f705dd.png": "7303da9d015c99af37f705dd0135fa4515bc2f5a3e3cafcaef612b993dd8c946",
+    "www/html5/assets_m882/7cf665b451bd352eb8dfc2b7.png": "7cf665b451bd352eb8dfc2b7e4afa730301736e069d141351567bef51910436d",
+    "www/html5/assets_m882/8b40d7362a489b2f0a8774b8.png": "8b40d7362a489b2f0a8774b812dfac689ba0770672113e9db07eea7a076a93fb",
+    "www/html5/assets_m882/8edd0cb79b02a29d28c49743.png": "8edd0cb79b02a29d28c49743d700d5d1c5075273faa39711f5dceadcdd59bac3",
+    "www/html5/assets_m882/97a139fc7902750f41fb2e04.png": "97a139fc7902750f41fb2e0473cf7e345a5fcb6e879ff6e82cf42787cc271c74",
+    "www/html5/assets_m882/995825aa06f57f1ee7a2c88b.png": "995825aa06f57f1ee7a2c88b232718e72a5dc065b5f0504be06b19009beb86f8",
+    "www/html5/assets_m882/99aafc64c8d60965762c7797.png": "99aafc64c8d60965762c7797b02f063e399df81c008467bb08722abc59f54e8a",
+    "www/html5/assets_m882/a109ae07634ad7bd9d97ebd8.png": "a109ae07634ad7bd9d97ebd882d7984fb80624167a0d41b958615e321f9b6bc5",
+    "www/html5/assets_m882/a22b6d069cd06928bfc1ab33.png": "a22b6d069cd06928bfc1ab33f78a74dae6cb7dd6bc9a3e8b7c803b5590b91b7d",
+    "www/html5/assets_m882/a7977372971a752f6a615859.png": "a7977372971a752f6a6158599269c8abc247173a7fd8c793afcbe5b495dc97da",
+    "www/html5/assets_m882/ab7bd7a21cdf124aa036cb20.png": "ab7bd7a21cdf124aa036cb20960f1d04e469a6225bbf6572c31815d12a6261aa",
+    "www/html5/assets_m882/abf74bde280efbd5ba884a88.png": "abf74bde280efbd5ba884a88d599b31eb9544bf48406d098e91a1fb78ce8e709",
+    "www/html5/assets_m882/bfe66517075ff729855f1c68.png": "bfe66517075ff729855f1c68a82c2c438f5516fba80d86e09d27cf11a94bdd81",
+    "www/html5/assets_m882/c34c755e032407e58fa228b7.png": "c34c755e032407e58fa228b7783703dceafc58daff1c90a9a0a42705176fb583",
+    "www/html5/assets_m882/e3266d41a0c17b226bd85f5b.png": "e3266d41a0c17b226bd85f5bd03ffc8dd7993aecdfd20227ba3e1ba193db25e8",
+    "www/html5/assets_m882/ee946b43d22499be3eaab1a2.png": "ee946b43d22499be3eaab1a24c287e5c6dd8f3c7d093ccded0523a0baca8f499",
+    "www/html5/assets_m882/f7cce97b248517922cf2395d.png": "f7cce97b248517922cf2395dcb96c4ae5402c81f21dd2a3ff42a6ef666828c1e",
+    "www/html5/assets_m882/f9be0e4b23090b55ac4929e0.png": "f9be0e4b23090b55ac4929e0901444b3d9ad90b67c2925b3677000686cb0245f",
+    "www/html5/assets_m882/ff950519ace9face4062e239.png": "ff950519ace9face4062e239ee10a680e827b447db77649b33d6f4cd12f42c47",
+    "www/html5/m81314_pve.js": "cc499aae3c06e5f3849ebb4b90784d84b32c53d5b12a644e926fda3e7a1cb66a",
+    "www/html5/m81337_connection.js": "a392dcb333f35fbe6da730b297f738958f4185fe94f1e318a1da3ae3f3c9a853",
+    "www/html5/m81337_rooms_protocol.js": "05357593507c3bf022352c315c89a8f04f4f54c25726fa06cfb4b45e1bf5fd2d",
+    "www/html5/m836_guild.js": "5b2f9ea3c15b9d56cae12c4038df9239ac5d261c7a49fa9bfcef41e06b2b9997",
+    "www/html5/m882_pve_finder.css": "3b69accff5f88afa9c7ea379ca0a184e1217a97b3bb8c05512b84f983dad895d",
+    "www/html5/m882_pve_finder.js": "9b21e6215e32aa7b876c6600608bd4ea41d534fdc1467a5361ed75d02dd30697",
+    "www/html5/m882_pve_finder_catalog.js": "0ed4adcbed69fba5dbe70486c9c7076001a9e6cee3cce795e1dc26480bb46b0a",
+    "www/html5/m8_ui.js": "8314e803f201f957901b8c2e4f6a31f2b1be198c6278db21bc028aff836f03ff",
+    "www/html5/index.html": "1420268b8892f15cd88879caccaebf59ca9a8e769b0e642305d3fa46d4e6fbca"
+  },
+  "actualPublicUrls": [
+    {
+      "file": "www/html5/m81314_pve.js",
+      "url": "https://bangbang.goltong.io.vn/html5/m81314_pve.js?v=bb-dark-team-finder-m882-20261231",
+      "acceptEncoding": "identity",
+      "contentEncoding": null,
+      "status": 200,
+      "matches": true
+    },
+    {
+      "file": "www/html5/m81314_pve.js",
+      "url": "https://bangbang.goltong.io.vn/html5/m81314_pve.js?v=bb-dark-team-finder-m882-20261231",
+      "acceptEncoding": "gzip",
+      "contentEncoding": "gzip",
+      "status": 200,
+      "matches": true
+    },
+    {
+      "file": "www/html5/m81337_connection.js",
+      "url": "https://bangbang.goltong.io.vn/html5/m81337_connection.js?v=bb-dark-team-finder-m882-20261231",
+      "acceptEncoding": "identity",
+      "contentEncoding": null,
+      "status": 200,
+      "matches": true
+    },
+    {
+      "file": "www/html5/m81337_connection.js",
+      "url": "https://bangbang.goltong.io.vn/html5/m81337_connection.js?v=bb-dark-team-finder-m882-20261231",
+      "acceptEncoding": "gzip",
+      "contentEncoding": "gzip",
+      "status": 200,
+      "matches": true
+    },
+    {
+      "file": "www/html5/m81337_rooms_protocol.js",
+      "url": "https://bangbang.goltong.io.vn/html5/m81337_rooms_protocol.js?v=bb-dark-team-finder-m882-20261231",
+      "acceptEncoding": "identity",
+      "contentEncoding": null,
+      "status": 200,
+      "matches": true
+    },
+    {
+      "file": "www/html5/m81337_rooms_protocol.js",
+      "url": "https://bangbang.goltong.io.vn/html5/m81337_rooms_protocol.js?v=bb-dark-team-finder-m882-20261231",
+      "acceptEncoding": "gzip",
+      "contentEncoding": "gzip",
+      "status": 200,
+      "matches": true
+    },
+    {
+      "file": "www/html5/m836_guild.js",
+      "url": "https://bangbang.goltong.io.vn/html5/m836_guild.js?v=bb-dark-team-finder-m882-20261231",
+      "acceptEncoding": "identity",
+      "contentEncoding": null,
+      "status": 200,
+      "matches": true
+    },
+    {
+      "file": "www/html5/m836_guild.js",
+      "url": "https://bangbang.goltong.io.vn/html5/m836_guild.js?v=bb-dark-team-finder-m882-20261231",
+      "acceptEncoding": "gzip",
+      "contentEncoding": "gzip",
+      "status": 200,
+      "matches": true
+    },
+    {
+      "file": "www/html5/m882_pve_finder.js",
+      "url": "https://bangbang.goltong.io.vn/html5/m882_pve_finder.js?v=bb-dark-team-finder-m882-20261231",
+      "acceptEncoding": "identity",
+      "contentEncoding": null,
+      "status": 200,
+      "matches": true
+    },
+    {
+      "file": "www/html5/m882_pve_finder.js",
+      "url": "https://bangbang.goltong.io.vn/html5/m882_pve_finder.js?v=bb-dark-team-finder-m882-20261231",
+      "acceptEncoding": "gzip",
+      "contentEncoding": "gzip",
+      "status": 200,
+      "matches": true
+    },
+    {
+      "file": "www/html5/m882_pve_finder_catalog.js",
+      "url": "https://bangbang.goltong.io.vn/html5/m882_pve_finder_catalog.js?v=bb-dark-team-finder-m882-20261231",
+      "acceptEncoding": "identity",
+      "contentEncoding": null,
+      "status": 200,
+      "matches": true
+    },
+    {
+      "file": "www/html5/m882_pve_finder_catalog.js",
+      "url": "https://bangbang.goltong.io.vn/html5/m882_pve_finder_catalog.js?v=bb-dark-team-finder-m882-20261231",
+      "acceptEncoding": "gzip",
+      "contentEncoding": "gzip",
+      "status": 200,
+      "matches": true
+    },
+    {
+      "file": "www/html5/m8_ui.js",
+      "url": "https://bangbang.goltong.io.vn/html5/m8_ui.js?v=bb-dark-team-finder-m882-20261231",
+      "acceptEncoding": "identity",
+      "contentEncoding": null,
+      "status": 200,
+      "matches": true
+    },
+    {
+      "file": "www/html5/m8_ui.js",
+      "url": "https://bangbang.goltong.io.vn/html5/m8_ui.js?v=bb-dark-team-finder-m882-20261231",
+      "acceptEncoding": "gzip",
+      "contentEncoding": "gzip",
+      "status": 200,
+      "matches": true
+    },
+    {
+      "file": "www/html5/m852_boot_styles.css",
+      "url": "https://bangbang.goltong.io.vn/html5/m852_boot_styles.css?v=bb-dark-team-finder-m882-20261231",
+      "acceptEncoding": "identity",
+      "contentEncoding": null,
+      "status": 200,
+      "matches": true
+    },
+    {
+      "file": "www/html5/m852_boot_styles.css",
+      "url": "https://bangbang.goltong.io.vn/html5/m852_boot_styles.css?v=bb-dark-team-finder-m882-20261231",
+      "acceptEncoding": "gzip",
+      "contentEncoding": "gzip",
+      "status": 200,
+      "matches": true
+    },
+    {
+      "file": "www/html5/app.js",
+      "url": "https://bangbang.goltong.io.vn/html5/app.js?v=bb-arena-20261219p",
+      "acceptEncoding": "identity",
+      "contentEncoding": null,
+      "status": 200,
+      "matches": true
+    },
+    {
+      "file": "www/html5/app.js",
+      "url": "https://bangbang.goltong.io.vn/html5/app.js?v=bb-arena-20261219p",
+      "acceptEncoding": "gzip",
+      "contentEncoding": "gzip",
+      "status": 200,
+      "matches": true
+    },
+    {
+      "file": "www/html5/assets_m882/0625a77fe4d0ad82ba0dee17.png",
+      "url": "https://bangbang.goltong.io.vn/html5/assets_m882/0625a77fe4d0ad82ba0dee17.png?v=0625a77fe4d0ad82",
+      "acceptEncoding": "identity",
+      "contentEncoding": null,
+      "status": 200,
+      "matches": true
+    },
+    {
+      "file": "www/html5/assets_m882/0625a77fe4d0ad82ba0dee17.png",
+      "url": "https://bangbang.goltong.io.vn/html5/assets_m882/0625a77fe4d0ad82ba0dee17.png?v=0625a77fe4d0ad82",
+      "acceptEncoding": "gzip",
+      "contentEncoding": null,
+      "status": 200,
+      "matches": true
+    },
+    {
+      "file": "www/html5/assets_m882/0932c375073afdc5fd2c62d9.png",
+      "url": "https://bangbang.goltong.io.vn/html5/assets_m882/0932c375073afdc5fd2c62d9.png?v=0932c375073afdc5",
+      "acceptEncoding": "identity",
+      "contentEncoding": null,
+      "status": 200,
+      "matches": true
+    },
+    {
+      "file": "www/html5/assets_m882/0932c375073afdc5fd2c62d9.png",
+      "url": "https://bangbang.goltong.io.vn/html5/assets_m882/0932c375073afdc5fd2c62d9.png?v=0932c375073afdc5",
+      "acceptEncoding": "gzip",
+      "contentEncoding": null,
+      "status": 200,
+      "matches": true
+    },
+    {
+      "file": "www/html5/assets_m882/0f0b27688cc9bcf5831239ab.png",
+      "url": "https://bangbang.goltong.io.vn/html5/assets_m882/0f0b27688cc9bcf5831239ab.png?v=0f0b27688cc9bcf5",
+      "acceptEncoding": "identity",
+      "contentEncoding": null,
+      "status": 200,
+      "matches": true
+    },
+    {
+      "file": "www/html5/assets_m882/0f0b27688cc9bcf5831239ab.png",
+      "url": "https://bangbang.goltong.io.vn/html5/assets_m882/0f0b27688cc9bcf5831239ab.png?v=0f0b27688cc9bcf5",
+      "acceptEncoding": "gzip",
+      "contentEncoding": null,
+      "status": 200,
+      "matches": true
+    },
+    {
+      "file": "www/html5/assets_m882/1bdd52861a43663d64db7e8f.png",
+      "url": "https://bangbang.goltong.io.vn/html5/assets_m882/1bdd52861a43663d64db7e8f.png?v=1bdd52861a43663d",
+      "acceptEncoding": "identity",
+      "contentEncoding": null,
+      "status": 200,
+      "matches": true
+    },
+    {
+      "file": "www/html5/assets_m882/1bdd52861a43663d64db7e8f.png",
+      "url": "https://bangbang.goltong.io.vn/html5/assets_m882/1bdd52861a43663d64db7e8f.png?v=1bdd52861a43663d",
+      "acceptEncoding": "gzip",
+      "contentEncoding": null,
+      "status": 200,
+      "matches": true
+    },
+    {
+      "file": "www/html5/assets_m882/2edf28beb6665d3b2c7cf62e.png",
+      "url": "https://bangbang.goltong.io.vn/html5/assets_m882/2edf28beb6665d3b2c7cf62e.png?v=2edf28beb6665d3b",
+      "acceptEncoding": "identity",
+      "contentEncoding": null,
+      "status": 200,
+      "matches": true
+    },
+    {
+      "file": "www/html5/assets_m882/2edf28beb6665d3b2c7cf62e.png",
+      "url": "https://bangbang.goltong.io.vn/html5/assets_m882/2edf28beb6665d3b2c7cf62e.png?v=2edf28beb6665d3b",
+      "acceptEncoding": "gzip",
+      "contentEncoding": null,
+      "status": 200,
+      "matches": true
+    },
+    {
+      "file": "www/html5/assets_m882/39b7c0dca30ff992d83ab970.png",
+      "url": "https://bangbang.goltong.io.vn/html5/assets_m882/39b7c0dca30ff992d83ab970.png?v=39b7c0dca30ff992",
+      "acceptEncoding": "identity",
+      "contentEncoding": null,
+      "status": 200,
+      "matches": true
+    },
+    {
+      "file": "www/html5/assets_m882/39b7c0dca30ff992d83ab970.png",
+      "url": "https://bangbang.goltong.io.vn/html5/assets_m882/39b7c0dca30ff992d83ab970.png?v=39b7c0dca30ff992",
+      "acceptEncoding": "gzip",
+      "contentEncoding": null,
+      "status": 200,
+      "matches": true
+    },
+    {
+      "file": "www/html5/assets_m882/39fac82be0d52e8adcd03520.png",
+      "url": "https://bangbang.goltong.io.vn/html5/assets_m882/39fac82be0d52e8adcd03520.png?v=39fac82be0d52e8a",
+      "acceptEncoding": "identity",
+      "contentEncoding": null,
+      "status": 200,
+      "matches": true
+    },
+    {
+      "file": "www/html5/assets_m882/39fac82be0d52e8adcd03520.png",
+      "url": "https://bangbang.goltong.io.vn/html5/assets_m882/39fac82be0d52e8adcd03520.png?v=39fac82be0d52e8a",
+      "acceptEncoding": "gzip",
+      "contentEncoding": null,
+      "status": 200,
+      "matches": true
+    },
+    {
+      "file": "www/html5/assets_m882/3cc183df7b7f218aad588dd7.png",
+      "url": "https://bangbang.goltong.io.vn/html5/assets_m882/3cc183df7b7f218aad588dd7.png?v=3cc183df7b7f218a",
+      "acceptEncoding": "identity",
+      "contentEncoding": null,
+      "status": 200,
+      "matches": true
+    },
+    {
+      "file": "www/html5/assets_m882/3cc183df7b7f218aad588dd7.png",
+      "url": "https://bangbang.goltong.io.vn/html5/assets_m882/3cc183df7b7f218aad588dd7.png?v=3cc183df7b7f218a",
+      "acceptEncoding": "gzip",
+      "contentEncoding": null,
+      "status": 200,
+      "matches": true
+    },
+    {
+      "file": "www/html5/assets_m882/3e5a820c0074860f6f759a19.png",
+      "url": "https://bangbang.goltong.io.vn/html5/assets_m882/3e5a820c0074860f6f759a19.png?v=3e5a820c0074860f",
+      "acceptEncoding": "identity",
+      "contentEncoding": null,
+      "status": 200,
+      "matches": true
+    },
+    {
+      "file": "www/html5/assets_m882/3e5a820c0074860f6f759a19.png",
+      "url": "https://bangbang.goltong.io.vn/html5/assets_m882/3e5a820c0074860f6f759a19.png?v=3e5a820c0074860f",
+      "acceptEncoding": "gzip",
+      "contentEncoding": null,
+      "status": 200,
+      "matches": true
+    },
+    {
+      "file": "www/html5/assets_m882/481bffa795065dd608f03281.png",
+      "url": "https://bangbang.goltong.io.vn/html5/assets_m882/481bffa795065dd608f03281.png?v=481bffa795065dd6",
+      "acceptEncoding": "identity",
+      "contentEncoding": null,
+      "status": 200,
+      "matches": true
+    },
+    {
+      "file": "www/html5/assets_m882/481bffa795065dd608f03281.png",
+      "url": "https://bangbang.goltong.io.vn/html5/assets_m882/481bffa795065dd608f03281.png?v=481bffa795065dd6",
+      "acceptEncoding": "gzip",
+      "contentEncoding": null,
+      "status": 200,
+      "matches": true
+    },
+    {
+      "file": "www/html5/assets_m882/4a52f0399356624278095e64.png",
+      "url": "https://bangbang.goltong.io.vn/html5/assets_m882/4a52f0399356624278095e64.png?v=4a52f03993566242",
+      "acceptEncoding": "identity",
+      "contentEncoding": null,
+      "status": 200,
+      "matches": true
+    },
+    {
+      "file": "www/html5/assets_m882/4a52f0399356624278095e64.png",
+      "url": "https://bangbang.goltong.io.vn/html5/assets_m882/4a52f0399356624278095e64.png?v=4a52f03993566242",
+      "acceptEncoding": "gzip",
+      "contentEncoding": null,
+      "status": 200,
+      "matches": true
+    },
+    {
+      "file": "www/html5/assets_m882/4ac92d87ef584e03e31415ba.png",
+      "url": "https://bangbang.goltong.io.vn/html5/assets_m882/4ac92d87ef584e03e31415ba.png?v=4ac92d87ef584e03",
+      "acceptEncoding": "identity",
+      "contentEncoding": null,
+      "status": 200,
+      "matches": true
+    },
+    {
+      "file": "www/html5/assets_m882/4ac92d87ef584e03e31415ba.png",
+      "url": "https://bangbang.goltong.io.vn/html5/assets_m882/4ac92d87ef584e03e31415ba.png?v=4ac92d87ef584e03",
+      "acceptEncoding": "gzip",
+      "contentEncoding": null,
+      "status": 200,
+      "matches": true
+    },
+    {
+      "file": "www/html5/assets_m882/4bc98dbc333ece5f6a3ae5ef.png",
+      "url": "https://bangbang.goltong.io.vn/html5/assets_m882/4bc98dbc333ece5f6a3ae5ef.png?v=4bc98dbc333ece5f",
+      "acceptEncoding": "identity",
+      "contentEncoding": null,
+      "status": 200,
+      "matches": true
+    },
+    {
+      "file": "www/html5/assets_m882/4bc98dbc333ece5f6a3ae5ef.png",
+      "url": "https://bangbang.goltong.io.vn/html5/assets_m882/4bc98dbc333ece5f6a3ae5ef.png?v=4bc98dbc333ece5f",
+      "acceptEncoding": "gzip",
+      "contentEncoding": null,
+      "status": 200,
+      "matches": true
+    },
+    {
+      "file": "www/html5/assets_m882/5730da18b4f3c75cc2315436.png",
+      "url": "https://bangbang.goltong.io.vn/html5/assets_m882/5730da18b4f3c75cc2315436.png?v=5730da18b4f3c75c",
+      "acceptEncoding": "identity",
+      "contentEncoding": null,
+      "status": 200,
+      "matches": true
+    },
+    {
+      "file": "www/html5/assets_m882/5730da18b4f3c75cc2315436.png",
+      "url": "https://bangbang.goltong.io.vn/html5/assets_m882/5730da18b4f3c75cc2315436.png?v=5730da18b4f3c75c",
+      "acceptEncoding": "gzip",
+      "contentEncoding": null,
+      "status": 200,
+      "matches": true
+    },
+    {
+      "file": "www/html5/assets_m882/5c92a0075ab0cb64340bb333.png",
+      "url": "https://bangbang.goltong.io.vn/html5/assets_m882/5c92a0075ab0cb64340bb333.png?v=5c92a0075ab0cb64",
+      "acceptEncoding": "identity",
+      "contentEncoding": null,
+      "status": 200,
+      "matches": true
+    },
+    {
+      "file": "www/html5/assets_m882/5c92a0075ab0cb64340bb333.png",
+      "url": "https://bangbang.goltong.io.vn/html5/assets_m882/5c92a0075ab0cb64340bb333.png?v=5c92a0075ab0cb64",
+      "acceptEncoding": "gzip",
+      "contentEncoding": null,
+      "status": 200,
+      "matches": true
+    },
+    {
+      "file": "www/html5/assets_m882/5ddcddf1731376eb35ff57ac.png",
+      "url": "https://bangbang.goltong.io.vn/html5/assets_m882/5ddcddf1731376eb35ff57ac.png?v=5ddcddf1731376eb",
+      "acceptEncoding": "identity",
+      "contentEncoding": null,
+      "status": 200,
+      "matches": true
+    },
+    {
+      "file": "www/html5/assets_m882/5ddcddf1731376eb35ff57ac.png",
+      "url": "https://bangbang.goltong.io.vn/html5/assets_m882/5ddcddf1731376eb35ff57ac.png?v=5ddcddf1731376eb",
+      "acceptEncoding": "gzip",
+      "contentEncoding": null,
+      "status": 200,
+      "matches": true
+    },
+    {
+      "file": "www/html5/assets_m882/7303da9d015c99af37f705dd.png",
+      "url": "https://bangbang.goltong.io.vn/html5/assets_m882/7303da9d015c99af37f705dd.png?v=7303da9d015c99af",
+      "acceptEncoding": "identity",
+      "contentEncoding": null,
+      "status": 200,
+      "matches": true
+    },
+    {
+      "file": "www/html5/assets_m882/7303da9d015c99af37f705dd.png",
+      "url": "https://bangbang.goltong.io.vn/html5/assets_m882/7303da9d015c99af37f705dd.png?v=7303da9d015c99af",
+      "acceptEncoding": "gzip",
+      "contentEncoding": null,
+      "status": 200,
+      "matches": true
+    },
+    {
+      "file": "www/html5/assets_m882/7cf665b451bd352eb8dfc2b7.png",
+      "url": "https://bangbang.goltong.io.vn/html5/assets_m882/7cf665b451bd352eb8dfc2b7.png?v=7cf665b451bd352e",
+      "acceptEncoding": "identity",
+      "contentEncoding": null,
+      "status": 200,
+      "matches": true
+    },
+    {
+      "file": "www/html5/assets_m882/7cf665b451bd352eb8dfc2b7.png",
+      "url": "https://bangbang.goltong.io.vn/html5/assets_m882/7cf665b451bd352eb8dfc2b7.png?v=7cf665b451bd352e",
+      "acceptEncoding": "gzip",
+      "contentEncoding": null,
+      "status": 200,
+      "matches": true
+    },
+    {
+      "file": "www/html5/assets_m882/8b40d7362a489b2f0a8774b8.png",
+      "url": "https://bangbang.goltong.io.vn/html5/assets_m882/8b40d7362a489b2f0a8774b8.png?v=8b40d7362a489b2f",
+      "acceptEncoding": "identity",
+      "contentEncoding": null,
+      "status": 200,
+      "matches": true
+    },
+    {
+      "file": "www/html5/assets_m882/8b40d7362a489b2f0a8774b8.png",
+      "url": "https://bangbang.goltong.io.vn/html5/assets_m882/8b40d7362a489b2f0a8774b8.png?v=8b40d7362a489b2f",
+      "acceptEncoding": "gzip",
+      "contentEncoding": null,
+      "status": 200,
+      "matches": true
+    },
+    {
+      "file": "www/html5/assets_m882/8edd0cb79b02a29d28c49743.png",
+      "url": "https://bangbang.goltong.io.vn/html5/assets_m882/8edd0cb79b02a29d28c49743.png?v=8edd0cb79b02a29d",
+      "acceptEncoding": "identity",
+      "contentEncoding": null,
+      "status": 200,
+      "matches": true
+    },
+    {
+      "file": "www/html5/assets_m882/8edd0cb79b02a29d28c49743.png",
+      "url": "https://bangbang.goltong.io.vn/html5/assets_m882/8edd0cb79b02a29d28c49743.png?v=8edd0cb79b02a29d",
+      "acceptEncoding": "gzip",
+      "contentEncoding": null,
+      "status": 200,
+      "matches": true
+    },
+    {
+      "file": "www/html5/assets_m882/97a139fc7902750f41fb2e04.png",
+      "url": "https://bangbang.goltong.io.vn/html5/assets_m882/97a139fc7902750f41fb2e04.png?v=97a139fc7902750f",
+      "acceptEncoding": "identity",
+      "contentEncoding": null,
+      "status": 200,
+      "matches": true
+    },
+    {
+      "file": "www/html5/assets_m882/97a139fc7902750f41fb2e04.png",
+      "url": "https://bangbang.goltong.io.vn/html5/assets_m882/97a139fc7902750f41fb2e04.png?v=97a139fc7902750f",
+      "acceptEncoding": "gzip",
+      "contentEncoding": null,
+      "status": 200,
+      "matches": true
+    },
+    {
+      "file": "www/html5/assets_m882/995825aa06f57f1ee7a2c88b.png",
+      "url": "https://bangbang.goltong.io.vn/html5/assets_m882/995825aa06f57f1ee7a2c88b.png?v=995825aa06f57f1e",
+      "acceptEncoding": "identity",
+      "contentEncoding": null,
+      "status": 200,
+      "matches": true
+    },
+    {
+      "file": "www/html5/assets_m882/995825aa06f57f1ee7a2c88b.png",
+      "url": "https://bangbang.goltong.io.vn/html5/assets_m882/995825aa06f57f1ee7a2c88b.png?v=995825aa06f57f1e",
+      "acceptEncoding": "gzip",
+      "contentEncoding": null,
+      "status": 200,
+      "matches": true
+    },
+    {
+      "file": "www/html5/assets_m882/99aafc64c8d60965762c7797.png",
+      "url": "https://bangbang.goltong.io.vn/html5/assets_m882/99aafc64c8d60965762c7797.png?v=99aafc64c8d60965",
+      "acceptEncoding": "identity",
+      "contentEncoding": null,
+      "status": 200,
+      "matches": true
+    },
+    {
+      "file": "www/html5/assets_m882/99aafc64c8d60965762c7797.png",
+      "url": "https://bangbang.goltong.io.vn/html5/assets_m882/99aafc64c8d60965762c7797.png?v=99aafc64c8d60965",
+      "acceptEncoding": "gzip",
+      "contentEncoding": null,
+      "status": 200,
+      "matches": true
+    },
+    {
+      "file": "www/html5/assets_m882/a109ae07634ad7bd9d97ebd8.png",
+      "url": "https://bangbang.goltong.io.vn/html5/assets_m882/a109ae07634ad7bd9d97ebd8.png?v=a109ae07634ad7bd",
+      "acceptEncoding": "identity",
+      "contentEncoding": null,
+      "status": 200,
+      "matches": true
+    },
+    {
+      "file": "www/html5/assets_m882/a109ae07634ad7bd9d97ebd8.png",
+      "url": "https://bangbang.goltong.io.vn/html5/assets_m882/a109ae07634ad7bd9d97ebd8.png?v=a109ae07634ad7bd",
+      "acceptEncoding": "gzip",
+      "contentEncoding": null,
+      "status": 200,
+      "matches": true
+    },
+    {
+      "file": "www/html5/assets_m882/a22b6d069cd06928bfc1ab33.png",
+      "url": "https://bangbang.goltong.io.vn/html5/assets_m882/a22b6d069cd06928bfc1ab33.png?v=a22b6d069cd06928",
+      "acceptEncoding": "identity",
+      "contentEncoding": null,
+      "status": 200,
+      "matches": true
+    },
+    {
+      "file": "www/html5/assets_m882/a22b6d069cd06928bfc1ab33.png",
+      "url": "https://bangbang.goltong.io.vn/html5/assets_m882/a22b6d069cd06928bfc1ab33.png?v=a22b6d069cd06928",
+      "acceptEncoding": "gzip",
+      "contentEncoding": null,
+      "status": 200,
+      "matches": true
+    },
+    {
+      "file": "www/html5/assets_m882/a7977372971a752f6a615859.png",
+      "url": "https://bangbang.goltong.io.vn/html5/assets_m882/a7977372971a752f6a615859.png?v=a7977372971a752f",
+      "acceptEncoding": "identity",
+      "contentEncoding": null,
+      "status": 200,
+      "matches": true
+    },
+    {
+      "file": "www/html5/assets_m882/a7977372971a752f6a615859.png",
+      "url": "https://bangbang.goltong.io.vn/html5/assets_m882/a7977372971a752f6a615859.png?v=a7977372971a752f",
+      "acceptEncoding": "gzip",
+      "contentEncoding": null,
+      "status": 200,
+      "matches": true
+    },
+    {
+      "file": "www/html5/assets_m882/ab7bd7a21cdf124aa036cb20.png",
+      "url": "https://bangbang.goltong.io.vn/html5/assets_m882/ab7bd7a21cdf124aa036cb20.png?v=ab7bd7a21cdf124a",
+      "acceptEncoding": "identity",
+      "contentEncoding": null,
+      "status": 200,
+      "matches": true
+    },
+    {
+      "file": "www/html5/assets_m882/ab7bd7a21cdf124aa036cb20.png",
+      "url": "https://bangbang.goltong.io.vn/html5/assets_m882/ab7bd7a21cdf124aa036cb20.png?v=ab7bd7a21cdf124a",
+      "acceptEncoding": "gzip",
+      "contentEncoding": null,
+      "status": 200,
+      "matches": true
+    },
+    {
+      "file": "www/html5/assets_m882/abf74bde280efbd5ba884a88.png",
+      "url": "https://bangbang.goltong.io.vn/html5/assets_m882/abf74bde280efbd5ba884a88.png?v=abf74bde280efbd5",
+      "acceptEncoding": "identity",
+      "contentEncoding": null,
+      "status": 200,
+      "matches": true
+    },
+    {
+      "file": "www/html5/assets_m882/abf74bde280efbd5ba884a88.png",
+      "url": "https://bangbang.goltong.io.vn/html5/assets_m882/abf74bde280efbd5ba884a88.png?v=abf74bde280efbd5",
+      "acceptEncoding": "gzip",
+      "contentEncoding": null,
+      "status": 200,
+      "matches": true
+    },
+    {
+      "file": "www/html5/assets_m882/bfe66517075ff729855f1c68.png",
+      "url": "https://bangbang.goltong.io.vn/html5/assets_m882/bfe66517075ff729855f1c68.png?v=bfe66517075ff729",
+      "acceptEncoding": "identity",
+      "contentEncoding": null,
+      "status": 200,
+      "matches": true
+    },
+    {
+      "file": "www/html5/assets_m882/bfe66517075ff729855f1c68.png",
+      "url": "https://bangbang.goltong.io.vn/html5/assets_m882/bfe66517075ff729855f1c68.png?v=bfe66517075ff729",
+      "acceptEncoding": "gzip",
+      "contentEncoding": null,
+      "status": 200,
+      "matches": true
+    },
+    {
+      "file": "www/html5/assets_m882/c34c755e032407e58fa228b7.png",
+      "url": "https://bangbang.goltong.io.vn/html5/assets_m882/c34c755e032407e58fa228b7.png?v=c34c755e032407e5",
+      "acceptEncoding": "identity",
+      "contentEncoding": null,
+      "status": 200,
+      "matches": true
+    },
+    {
+      "file": "www/html5/assets_m882/c34c755e032407e58fa228b7.png",
+      "url": "https://bangbang.goltong.io.vn/html5/assets_m882/c34c755e032407e58fa228b7.png?v=c34c755e032407e5",
+      "acceptEncoding": "gzip",
+      "contentEncoding": null,
+      "status": 200,
+      "matches": true
+    },
+    {
+      "file": "www/html5/assets_m882/e3266d41a0c17b226bd85f5b.png",
+      "url": "https://bangbang.goltong.io.vn/html5/assets_m882/e3266d41a0c17b226bd85f5b.png?v=e3266d41a0c17b22",
+      "acceptEncoding": "identity",
+      "contentEncoding": null,
+      "status": 200,
+      "matches": true
+    },
+    {
+      "file": "www/html5/assets_m882/e3266d41a0c17b226bd85f5b.png",
+      "url": "https://bangbang.goltong.io.vn/html5/assets_m882/e3266d41a0c17b226bd85f5b.png?v=e3266d41a0c17b22",
+      "acceptEncoding": "gzip",
+      "contentEncoding": null,
+      "status": 200,
+      "matches": true
+    },
+    {
+      "file": "www/html5/assets_m882/ee946b43d22499be3eaab1a2.png",
+      "url": "https://bangbang.goltong.io.vn/html5/assets_m882/ee946b43d22499be3eaab1a2.png?v=ee946b43d22499be",
+      "acceptEncoding": "identity",
+      "contentEncoding": null,
+      "status": 200,
+      "matches": true
+    },
+    {
+      "file": "www/html5/assets_m882/ee946b43d22499be3eaab1a2.png",
+      "url": "https://bangbang.goltong.io.vn/html5/assets_m882/ee946b43d22499be3eaab1a2.png?v=ee946b43d22499be",
+      "acceptEncoding": "gzip",
+      "contentEncoding": null,
+      "status": 200,
+      "matches": true
+    },
+    {
+      "file": "www/html5/assets_m882/f7cce97b248517922cf2395d.png",
+      "url": "https://bangbang.goltong.io.vn/html5/assets_m882/f7cce97b248517922cf2395d.png?v=f7cce97b24851792",
+      "acceptEncoding": "identity",
+      "contentEncoding": null,
+      "status": 200,
+      "matches": true
+    },
+    {
+      "file": "www/html5/assets_m882/f7cce97b248517922cf2395d.png",
+      "url": "https://bangbang.goltong.io.vn/html5/assets_m882/f7cce97b248517922cf2395d.png?v=f7cce97b24851792",
+      "acceptEncoding": "gzip",
+      "contentEncoding": null,
+      "status": 200,
+      "matches": true
+    },
+    {
+      "file": "www/html5/assets_m882/f9be0e4b23090b55ac4929e0.png",
+      "url": "https://bangbang.goltong.io.vn/html5/assets_m882/f9be0e4b23090b55ac4929e0.png?v=f9be0e4b23090b55",
+      "acceptEncoding": "identity",
+      "contentEncoding": null,
+      "status": 200,
+      "matches": true
+    },
+    {
+      "file": "www/html5/assets_m882/f9be0e4b23090b55ac4929e0.png",
+      "url": "https://bangbang.goltong.io.vn/html5/assets_m882/f9be0e4b23090b55ac4929e0.png?v=f9be0e4b23090b55",
+      "acceptEncoding": "gzip",
+      "contentEncoding": null,
+      "status": 200,
+      "matches": true
+    },
+    {
+      "file": "www/html5/assets_m882/ff950519ace9face4062e239.png",
+      "url": "https://bangbang.goltong.io.vn/html5/assets_m882/ff950519ace9face4062e239.png?v=ff950519ace9face",
+      "acceptEncoding": "identity",
+      "contentEncoding": null,
+      "status": 200,
+      "matches": true
+    },
+    {
+      "file": "www/html5/assets_m882/ff950519ace9face4062e239.png",
+      "url": "https://bangbang.goltong.io.vn/html5/assets_m882/ff950519ace9face4062e239.png?v=ff950519ace9face",
+      "acceptEncoding": "gzip",
+      "contentEncoding": null,
+      "status": 200,
+      "matches": true
+    },
+    {
+      "file": "www/html5/assets_m880_room/09354f7c4696065479e7ccff.png",
+      "url": "https://bangbang.goltong.io.vn/html5/assets_m880_room/09354f7c4696065479e7ccff.png?v=09354f7c46960654",
+      "acceptEncoding": "identity",
+      "contentEncoding": null,
+      "status": 200,
+      "matches": true
+    },
+    {
+      "file": "www/html5/assets_m880_room/09354f7c4696065479e7ccff.png",
+      "url": "https://bangbang.goltong.io.vn/html5/assets_m880_room/09354f7c4696065479e7ccff.png?v=09354f7c46960654",
+      "acceptEncoding": "gzip",
+      "contentEncoding": null,
+      "status": 200,
+      "matches": true
+    },
+    {
+      "file": "www/html5/assets_m880_room/e979d288c901e97f99a98500.png",
+      "url": "https://bangbang.goltong.io.vn/html5/assets_m880_room/e979d288c901e97f99a98500.png?v=e979d288c901e97f",
+      "acceptEncoding": "identity",
+      "contentEncoding": null,
+      "status": 200,
+      "matches": true
+    },
+    {
+      "file": "www/html5/assets_m880_room/e979d288c901e97f99a98500.png",
+      "url": "https://bangbang.goltong.io.vn/html5/assets_m880_room/e979d288c901e97f99a98500.png?v=e979d288c901e97f",
+      "acceptEncoding": "gzip",
+      "contentEncoding": null,
+      "status": 200,
+      "matches": true
+    },
+    {
+      "file": "www/html5/assets_m880_room/788e61f5e3e31d67810d179f.png",
+      "url": "https://bangbang.goltong.io.vn/html5/assets_m880_room/788e61f5e3e31d67810d179f.png?v=788e61f5e3e31d67",
+      "acceptEncoding": "identity",
+      "contentEncoding": null,
+      "status": 200,
+      "matches": true
+    },
+    {
+      "file": "www/html5/assets_m880_room/788e61f5e3e31d67810d179f.png",
+      "url": "https://bangbang.goltong.io.vn/html5/assets_m880_room/788e61f5e3e31d67810d179f.png?v=788e61f5e3e31d67",
+      "acceptEncoding": "gzip",
+      "contentEncoding": null,
+      "status": 200,
+      "matches": true
+    },
+    {
+      "file": "www/html5/assets_m824/97d884d935024f1458d81af2.png",
+      "url": "https://bangbang.goltong.io.vn/html5/assets_m824/97d884d935024f1458d81af2.png?v=97d884d935024f14",
+      "acceptEncoding": "identity",
+      "contentEncoding": null,
+      "status": 200,
+      "matches": true
+    },
+    {
+      "file": "www/html5/assets_m824/97d884d935024f1458d81af2.png",
+      "url": "https://bangbang.goltong.io.vn/html5/assets_m824/97d884d935024f1458d81af2.png?v=97d884d935024f14",
+      "acceptEncoding": "gzip",
+      "contentEncoding": null,
+      "status": 200,
+      "matches": true
+    },
+    {
+      "file": "www/html5/assets_m824/2288d3e8796991d9677e5dbd.png",
+      "url": "https://bangbang.goltong.io.vn/html5/assets_m824/2288d3e8796991d9677e5dbd.png?v=2288d3e8796991d9",
+      "acceptEncoding": "identity",
+      "contentEncoding": null,
+      "status": 200,
+      "matches": true
+    },
+    {
+      "file": "www/html5/assets_m824/2288d3e8796991d9677e5dbd.png",
+      "url": "https://bangbang.goltong.io.vn/html5/assets_m824/2288d3e8796991d9677e5dbd.png?v=2288d3e8796991d9",
+      "acceptEncoding": "gzip",
+      "contentEncoding": null,
+      "status": 200,
+      "matches": true
+    },
+    {
+      "file": "www/html5/assets_m824/1ab7fb11f267b4799db85aab.png",
+      "url": "https://bangbang.goltong.io.vn/html5/assets_m824/1ab7fb11f267b4799db85aab.png?v=1ab7fb11f267b479",
+      "acceptEncoding": "identity",
+      "contentEncoding": null,
+      "status": 200,
+      "matches": true
+    },
+    {
+      "file": "www/html5/assets_m824/1ab7fb11f267b4799db85aab.png",
+      "url": "https://bangbang.goltong.io.vn/html5/assets_m824/1ab7fb11f267b4799db85aab.png?v=1ab7fb11f267b479",
+      "acceptEncoding": "gzip",
+      "contentEncoding": null,
+      "status": 200,
+      "matches": true
+    },
+    {
+      "file": "www/html5/assets_m824/57461dafec628333745ffb4b.png",
+      "url": "https://bangbang.goltong.io.vn/html5/assets_m824/57461dafec628333745ffb4b.png?v=57461dafec628333",
+      "acceptEncoding": "identity",
+      "contentEncoding": null,
+      "status": 200,
+      "matches": true
+    },
+    {
+      "file": "www/html5/assets_m824/57461dafec628333745ffb4b.png",
+      "url": "https://bangbang.goltong.io.vn/html5/assets_m824/57461dafec628333745ffb4b.png?v=57461dafec628333",
+      "acceptEncoding": "gzip",
+      "contentEncoding": null,
+      "status": 200,
+      "matches": true
+    },
+    {
+      "file": "www/html5/assets_m824/0e151fd3c2385bcb24657ef0.png",
+      "url": "https://bangbang.goltong.io.vn/html5/assets_m824/0e151fd3c2385bcb24657ef0.png?v=0e151fd3c2385bcb",
+      "acceptEncoding": "identity",
+      "contentEncoding": null,
+      "status": 200,
+      "matches": true
+    },
+    {
+      "file": "www/html5/assets_m824/0e151fd3c2385bcb24657ef0.png",
+      "url": "https://bangbang.goltong.io.vn/html5/assets_m824/0e151fd3c2385bcb24657ef0.png?v=0e151fd3c2385bcb",
+      "acceptEncoding": "gzip",
+      "contentEncoding": null,
+      "status": 200,
+      "matches": true
+    },
+    {
+      "file": "www/html5/assets_m824/1217c72b519a6afb1b467bed.png",
+      "url": "https://bangbang.goltong.io.vn/html5/assets_m824/1217c72b519a6afb1b467bed.png?v=1217c72b519a6afb",
+      "acceptEncoding": "identity",
+      "contentEncoding": null,
+      "status": 200,
+      "matches": true
+    },
+    {
+      "file": "www/html5/assets_m824/1217c72b519a6afb1b467bed.png",
+      "url": "https://bangbang.goltong.io.vn/html5/assets_m824/1217c72b519a6afb1b467bed.png?v=1217c72b519a6afb",
+      "acceptEncoding": "gzip",
+      "contentEncoding": null,
+      "status": 200,
+      "matches": true
+    },
+    {
+      "file": "www/html5/assets_m824/12f919e354cf3c63006c0910.png",
+      "url": "https://bangbang.goltong.io.vn/html5/assets_m824/12f919e354cf3c63006c0910.png?v=12f919e354cf3c63",
+      "acceptEncoding": "identity",
+      "contentEncoding": null,
+      "status": 200,
+      "matches": true
+    },
+    {
+      "file": "www/html5/assets_m824/12f919e354cf3c63006c0910.png",
+      "url": "https://bangbang.goltong.io.vn/html5/assets_m824/12f919e354cf3c63006c0910.png?v=12f919e354cf3c63",
+      "acceptEncoding": "gzip",
+      "contentEncoding": null,
+      "status": 200,
+      "matches": true
+    },
+    {
+      "file": "www/html5/assets_m824/ac4c2140ce160a03e18b2b3b.png",
+      "url": "https://bangbang.goltong.io.vn/html5/assets_m824/ac4c2140ce160a03e18b2b3b.png?v=ac4c2140ce160a03",
+      "acceptEncoding": "identity",
+      "contentEncoding": null,
+      "status": 200,
+      "matches": true
+    },
+    {
+      "file": "www/html5/assets_m824/ac4c2140ce160a03e18b2b3b.png",
+      "url": "https://bangbang.goltong.io.vn/html5/assets_m824/ac4c2140ce160a03e18b2b3b.png?v=ac4c2140ce160a03",
+      "acceptEncoding": "gzip",
+      "contentEncoding": null,
+      "status": 200,
+      "matches": true
+    },
+    {
+      "file": "www/html5/assets_m824/93d1668af8775ef42d106fad.png",
+      "url": "https://bangbang.goltong.io.vn/html5/assets_m824/93d1668af8775ef42d106fad.png?v=93d1668af8775ef4",
+      "acceptEncoding": "identity",
+      "contentEncoding": null,
+      "status": 200,
+      "matches": true
+    },
+    {
+      "file": "www/html5/assets_m824/93d1668af8775ef42d106fad.png",
+      "url": "https://bangbang.goltong.io.vn/html5/assets_m824/93d1668af8775ef42d106fad.png?v=93d1668af8775ef4",
+      "acceptEncoding": "gzip",
+      "contentEncoding": null,
+      "status": 200,
+      "matches": true
+    },
+    {
+      "file": "www/html5/assets_m824/9181275df041deafa13ea1e6.png",
+      "url": "https://bangbang.goltong.io.vn/html5/assets_m824/9181275df041deafa13ea1e6.png?v=9181275df041deaf",
+      "acceptEncoding": "identity",
+      "contentEncoding": null,
+      "status": 200,
+      "matches": true
+    },
+    {
+      "file": "www/html5/assets_m824/9181275df041deafa13ea1e6.png",
+      "url": "https://bangbang.goltong.io.vn/html5/assets_m824/9181275df041deafa13ea1e6.png?v=9181275df041deaf",
+      "acceptEncoding": "gzip",
+      "contentEncoding": null,
+      "status": 200,
+      "matches": true
+    },
+    {
+      "file": "www/html5/assets_m824/73b0537db23f32f1ae9421dd.png",
+      "url": "https://bangbang.goltong.io.vn/html5/assets_m824/73b0537db23f32f1ae9421dd.png?v=73b0537db23f32f1",
+      "acceptEncoding": "identity",
+      "contentEncoding": null,
+      "status": 200,
+      "matches": true
+    },
+    {
+      "file": "www/html5/assets_m824/73b0537db23f32f1ae9421dd.png",
+      "url": "https://bangbang.goltong.io.vn/html5/assets_m824/73b0537db23f32f1ae9421dd.png?v=73b0537db23f32f1",
+      "acceptEncoding": "gzip",
+      "contentEncoding": null,
+      "status": 200,
+      "matches": true
+    },
+    {
+      "file": "www/html5/assets_m824/d98115f75e8a9fe85473ddee.png",
+      "url": "https://bangbang.goltong.io.vn/html5/assets_m824/d98115f75e8a9fe85473ddee.png?v=d98115f75e8a9fe8",
+      "acceptEncoding": "identity",
+      "contentEncoding": null,
+      "status": 200,
+      "matches": true
+    },
+    {
+      "file": "www/html5/assets_m824/d98115f75e8a9fe85473ddee.png",
+      "url": "https://bangbang.goltong.io.vn/html5/assets_m824/d98115f75e8a9fe85473ddee.png?v=d98115f75e8a9fe8",
+      "acceptEncoding": "gzip",
+      "contentEncoding": null,
+      "status": 200,
+      "matches": true
+    },
+    {
+      "file": "www/html5/assets_m824/bf15574c2d51087e589f8f4d.png",
+      "url": "https://bangbang.goltong.io.vn/html5/assets_m824/bf15574c2d51087e589f8f4d.png?v=bf15574c2d51087e",
+      "acceptEncoding": "identity",
+      "contentEncoding": null,
+      "status": 200,
+      "matches": true
+    },
+    {
+      "file": "www/html5/assets_m824/bf15574c2d51087e589f8f4d.png",
+      "url": "https://bangbang.goltong.io.vn/html5/assets_m824/bf15574c2d51087e589f8f4d.png?v=bf15574c2d51087e",
+      "acceptEncoding": "gzip",
+      "contentEncoding": null,
+      "status": 200,
+      "matches": true
+    },
+    {
+      "file": "www/html5/assets_m824/8144d27a0b72c04e5e077cbd.png",
+      "url": "https://bangbang.goltong.io.vn/html5/assets_m824/8144d27a0b72c04e5e077cbd.png?v=8144d27a0b72c04e",
+      "acceptEncoding": "identity",
+      "contentEncoding": null,
+      "status": 200,
+      "matches": true
+    },
+    {
+      "file": "www/html5/assets_m824/8144d27a0b72c04e5e077cbd.png",
+      "url": "https://bangbang.goltong.io.vn/html5/assets_m824/8144d27a0b72c04e5e077cbd.png?v=8144d27a0b72c04e",
+      "acceptEncoding": "gzip",
+      "contentEncoding": null,
+      "status": 200,
+      "matches": true
+    },
+    {
+      "file": "www/html5/assets_m824/767282a91b2e9371bdf6ec55.png",
+      "url": "https://bangbang.goltong.io.vn/html5/assets_m824/767282a91b2e9371bdf6ec55.png?v=767282a91b2e9371",
+      "acceptEncoding": "identity",
+      "contentEncoding": null,
+      "status": 200,
+      "matches": true
+    },
+    {
+      "file": "www/html5/assets_m824/767282a91b2e9371bdf6ec55.png",
+      "url": "https://bangbang.goltong.io.vn/html5/assets_m824/767282a91b2e9371bdf6ec55.png?v=767282a91b2e9371",
+      "acceptEncoding": "gzip",
+      "contentEncoding": null,
+      "status": 200,
+      "matches": true
+    },
+    {
+      "file": "www/html5/assets_m824/c3bba963c29871fb1521a7bb.png",
+      "url": "https://bangbang.goltong.io.vn/html5/assets_m824/c3bba963c29871fb1521a7bb.png?v=c3bba963c29871fb",
+      "acceptEncoding": "identity",
+      "contentEncoding": null,
+      "status": 200,
+      "matches": true
+    },
+    {
+      "file": "www/html5/assets_m824/c3bba963c29871fb1521a7bb.png",
+      "url": "https://bangbang.goltong.io.vn/html5/assets_m824/c3bba963c29871fb1521a7bb.png?v=c3bba963c29871fb",
+      "acceptEncoding": "gzip",
+      "contentEncoding": null,
+      "status": 200,
+      "matches": true
+    },
+    {
+      "file": "www/html5/assets_m824/b58c177d36ba5fbc69400108.png",
+      "url": "https://bangbang.goltong.io.vn/html5/assets_m824/b58c177d36ba5fbc69400108.png?v=b58c177d36ba5fbc",
+      "acceptEncoding": "identity",
+      "contentEncoding": null,
+      "status": 200,
+      "matches": true
+    },
+    {
+      "file": "www/html5/assets_m824/b58c177d36ba5fbc69400108.png",
+      "url": "https://bangbang.goltong.io.vn/html5/assets_m824/b58c177d36ba5fbc69400108.png?v=b58c177d36ba5fbc",
+      "acceptEncoding": "gzip",
+      "contentEncoding": null,
+      "status": 200,
+      "matches": true
+    },
+    {
+      "file": "www/html5/assets_m824/3b91c9fe3fdc5d587bda062e.png",
+      "url": "https://bangbang.goltong.io.vn/html5/assets_m824/3b91c9fe3fdc5d587bda062e.png?v=3b91c9fe3fdc5d58",
+      "acceptEncoding": "identity",
+      "contentEncoding": null,
+      "status": 200,
+      "matches": true
+    },
+    {
+      "file": "www/html5/assets_m824/3b91c9fe3fdc5d587bda062e.png",
+      "url": "https://bangbang.goltong.io.vn/html5/assets_m824/3b91c9fe3fdc5d587bda062e.png?v=3b91c9fe3fdc5d58",
+      "acceptEncoding": "gzip",
+      "contentEncoding": null,
+      "status": 200,
+      "matches": true
+    },
+    {
+      "file": "www/html5/assets_m824/fc0141591077ffd490085685.png",
+      "url": "https://bangbang.goltong.io.vn/html5/assets_m824/fc0141591077ffd490085685.png?v=fc0141591077ffd4",
+      "acceptEncoding": "identity",
+      "contentEncoding": null,
+      "status": 200,
+      "matches": true
+    },
+    {
+      "file": "www/html5/assets_m824/fc0141591077ffd490085685.png",
+      "url": "https://bangbang.goltong.io.vn/html5/assets_m824/fc0141591077ffd490085685.png?v=fc0141591077ffd4",
+      "acceptEncoding": "gzip",
+      "contentEncoding": null,
+      "status": 200,
+      "matches": true
+    },
+    {
+      "file": "www/html5/assets_m824/c133cc9e9cd66ae95afdaf89.png",
+      "url": "https://bangbang.goltong.io.vn/html5/assets_m824/c133cc9e9cd66ae95afdaf89.png?v=c133cc9e9cd66ae9",
+      "acceptEncoding": "identity",
+      "contentEncoding": null,
+      "status": 200,
+      "matches": true
+    },
+    {
+      "file": "www/html5/assets_m824/c133cc9e9cd66ae95afdaf89.png",
+      "url": "https://bangbang.goltong.io.vn/html5/assets_m824/c133cc9e9cd66ae95afdaf89.png?v=c133cc9e9cd66ae9",
+      "acceptEncoding": "gzip",
+      "contentEncoding": null,
+      "status": 200,
+      "matches": true
+    },
+    {
+      "file": "www/html5/assets_m836/5b0f59950b96550343477bbb.png",
+      "url": "https://bangbang.goltong.io.vn/html5/assets_m836/5b0f59950b96550343477bbb.png?v=5b0f59950b965503",
+      "acceptEncoding": "identity",
+      "contentEncoding": null,
+      "status": 200,
+      "matches": true
+    },
+    {
+      "file": "www/html5/assets_m836/5b0f59950b96550343477bbb.png",
+      "url": "https://bangbang.goltong.io.vn/html5/assets_m836/5b0f59950b96550343477bbb.png?v=5b0f59950b965503",
+      "acceptEncoding": "gzip",
+      "contentEncoding": null,
+      "status": 200,
+      "matches": true
+    },
+    {
+      "file": "www/html5/assets_m836/a0ed28dac4aba4e37ee1623a.png",
+      "url": "https://bangbang.goltong.io.vn/html5/assets_m836/a0ed28dac4aba4e37ee1623a.png?v=a0ed28dac4aba4e3",
+      "acceptEncoding": "identity",
+      "contentEncoding": null,
+      "status": 200,
+      "matches": true
+    },
+    {
+      "file": "www/html5/assets_m836/a0ed28dac4aba4e37ee1623a.png",
+      "url": "https://bangbang.goltong.io.vn/html5/assets_m836/a0ed28dac4aba4e37ee1623a.png?v=a0ed28dac4aba4e3",
+      "acceptEncoding": "gzip",
+      "contentEncoding": null,
+      "status": 200,
+      "matches": true
+    },
+    {
+      "file": "www/html5/assets_m836/ebca9322ce7c102b6a73d15f.png",
+      "url": "https://bangbang.goltong.io.vn/html5/assets_m836/ebca9322ce7c102b6a73d15f.png?v=ebca9322ce7c102b",
+      "acceptEncoding": "identity",
+      "contentEncoding": null,
+      "status": 200,
+      "matches": true
+    },
+    {
+      "file": "www/html5/assets_m836/ebca9322ce7c102b6a73d15f.png",
+      "url": "https://bangbang.goltong.io.vn/html5/assets_m836/ebca9322ce7c102b6a73d15f.png?v=ebca9322ce7c102b",
+      "acceptEncoding": "gzip",
+      "contentEncoding": null,
+      "status": 200,
+      "matches": true
+    },
+    {
+      "file": "www/html5/assets_m836/26a5595bf2654853f4505bf4.png",
+      "url": "https://bangbang.goltong.io.vn/html5/assets_m836/26a5595bf2654853f4505bf4.png?v=26a5595bf2654853",
+      "acceptEncoding": "identity",
+      "contentEncoding": null,
+      "status": 200,
+      "matches": true
+    },
+    {
+      "file": "www/html5/assets_m836/26a5595bf2654853f4505bf4.png",
+      "url": "https://bangbang.goltong.io.vn/html5/assets_m836/26a5595bf2654853f4505bf4.png?v=26a5595bf2654853",
+      "acceptEncoding": "gzip",
+      "contentEncoding": null,
+      "status": 200,
+      "matches": true
+    },
+    {
+      "file": "www/html5/assets_m824/70c7b6108a0c85b3647a1218.png",
+      "url": "https://bangbang.goltong.io.vn/html5/assets_m824/70c7b6108a0c85b3647a1218.png?v=70c7b6108a0c85b3",
+      "acceptEncoding": "identity",
+      "contentEncoding": null,
+      "status": 200,
+      "matches": true
+    },
+    {
+      "file": "www/html5/assets_m824/70c7b6108a0c85b3647a1218.png",
+      "url": "https://bangbang.goltong.io.vn/html5/assets_m824/70c7b6108a0c85b3647a1218.png?v=70c7b6108a0c85b3",
+      "acceptEncoding": "gzip",
+      "contentEncoding": null,
+      "status": 200,
+      "matches": true
+    },
+    {
+      "file": "www/html5/assets_m824/c8ddef8c5d144226fe618bbe.png",
+      "url": "https://bangbang.goltong.io.vn/html5/assets_m824/c8ddef8c5d144226fe618bbe.png?v=c8ddef8c5d144226",
+      "acceptEncoding": "identity",
+      "contentEncoding": null,
+      "status": 200,
+      "matches": true
+    },
+    {
+      "file": "www/html5/assets_m824/c8ddef8c5d144226fe618bbe.png",
+      "url": "https://bangbang.goltong.io.vn/html5/assets_m824/c8ddef8c5d144226fe618bbe.png?v=c8ddef8c5d144226",
+      "acceptEncoding": "gzip",
+      "contentEncoding": null,
+      "status": 200,
+      "matches": true
+    },
+    {
+      "file": "www/html5/assets_m824/cce9b76f8ddca479019df784.png",
+      "url": "https://bangbang.goltong.io.vn/html5/assets_m824/cce9b76f8ddca479019df784.png?v=cce9b76f8ddca479",
+      "acceptEncoding": "identity",
+      "contentEncoding": null,
+      "status": 200,
+      "matches": true
+    },
+    {
+      "file": "www/html5/assets_m824/cce9b76f8ddca479019df784.png",
+      "url": "https://bangbang.goltong.io.vn/html5/assets_m824/cce9b76f8ddca479019df784.png?v=cce9b76f8ddca479",
+      "acceptEncoding": "gzip",
+      "contentEncoding": null,
+      "status": 200,
+      "matches": true
+    },
+    {
+      "file": "www/html5/assets_m824/4b4fda406dfe1bd347df682d.png",
+      "url": "https://bangbang.goltong.io.vn/html5/assets_m824/4b4fda406dfe1bd347df682d.png?v=4b4fda406dfe1bd3",
+      "acceptEncoding": "identity",
+      "contentEncoding": null,
+      "status": 200,
+      "matches": true
+    },
+    {
+      "file": "www/html5/assets_m824/4b4fda406dfe1bd347df682d.png",
+      "url": "https://bangbang.goltong.io.vn/html5/assets_m824/4b4fda406dfe1bd347df682d.png?v=4b4fda406dfe1bd3",
+      "acceptEncoding": "gzip",
+      "contentEncoding": null,
+      "status": 200,
+      "matches": true
+    },
+    {
+      "file": "www/html5/assets_m824/5c7236a6a7849afecffe6259.png",
+      "url": "https://bangbang.goltong.io.vn/html5/assets_m824/5c7236a6a7849afecffe6259.png?v=5c7236a6a7849afe",
+      "acceptEncoding": "identity",
+      "contentEncoding": null,
+      "status": 200,
+      "matches": true
+    },
+    {
+      "file": "www/html5/assets_m824/5c7236a6a7849afecffe6259.png",
+      "url": "https://bangbang.goltong.io.vn/html5/assets_m824/5c7236a6a7849afecffe6259.png?v=5c7236a6a7849afe",
+      "acceptEncoding": "gzip",
+      "contentEncoding": null,
+      "status": 200,
+      "matches": true
+    },
+    {
+      "file": "www/html5/assets_m824/b3a04b72b1bf36e52728615b.png",
+      "url": "https://bangbang.goltong.io.vn/html5/assets_m824/b3a04b72b1bf36e52728615b.png?v=b3a04b72b1bf36e5",
+      "acceptEncoding": "identity",
+      "contentEncoding": null,
+      "status": 200,
+      "matches": true
+    },
+    {
+      "file": "www/html5/assets_m824/b3a04b72b1bf36e52728615b.png",
+      "url": "https://bangbang.goltong.io.vn/html5/assets_m824/b3a04b72b1bf36e52728615b.png?v=b3a04b72b1bf36e5",
+      "acceptEncoding": "gzip",
+      "contentEncoding": null,
+      "status": 200,
+      "matches": true
+    },
+    {
+      "file": "www/html5/assets_m824/98897d846533f7d6d8b5b6da.png",
+      "url": "https://bangbang.goltong.io.vn/html5/assets_m824/98897d846533f7d6d8b5b6da.png?v=98897d846533f7d6",
+      "acceptEncoding": "identity",
+      "contentEncoding": null,
+      "status": 200,
+      "matches": true
+    },
+    {
+      "file": "www/html5/assets_m824/98897d846533f7d6d8b5b6da.png",
+      "url": "https://bangbang.goltong.io.vn/html5/assets_m824/98897d846533f7d6d8b5b6da.png?v=98897d846533f7d6",
+      "acceptEncoding": "gzip",
+      "contentEncoding": null,
+      "status": 200,
+      "matches": true
+    },
+    {
+      "file": "www/html5/assets_m824/6511c21da3cd8779ac991ebc.png",
+      "url": "https://bangbang.goltong.io.vn/html5/assets_m824/6511c21da3cd8779ac991ebc.png?v=6511c21da3cd8779",
+      "acceptEncoding": "identity",
+      "contentEncoding": null,
+      "status": 200,
+      "matches": true
+    },
+    {
+      "file": "www/html5/assets_m824/6511c21da3cd8779ac991ebc.png",
+      "url": "https://bangbang.goltong.io.vn/html5/assets_m824/6511c21da3cd8779ac991ebc.png?v=6511c21da3cd8779",
+      "acceptEncoding": "gzip",
+      "contentEncoding": null,
+      "status": 200,
+      "matches": true
+    },
+    {
+      "file": "www/html5/assets_m824/08a0f9033d33651ed2686884.png",
+      "url": "https://bangbang.goltong.io.vn/html5/assets_m824/08a0f9033d33651ed2686884.png?v=08a0f9033d33651e",
+      "acceptEncoding": "identity",
+      "contentEncoding": null,
+      "status": 200,
+      "matches": true
+    },
+    {
+      "file": "www/html5/assets_m824/08a0f9033d33651ed2686884.png",
+      "url": "https://bangbang.goltong.io.vn/html5/assets_m824/08a0f9033d33651ed2686884.png?v=08a0f9033d33651e",
+      "acceptEncoding": "gzip",
+      "contentEncoding": null,
+      "status": 200,
+      "matches": true
+    },
+    {
+      "file": "www/html5/assets_m824/ad373beabbfd39e17cb676ac.png",
+      "url": "https://bangbang.goltong.io.vn/html5/assets_m824/ad373beabbfd39e17cb676ac.png?v=ad373beabbfd39e1",
+      "acceptEncoding": "identity",
+      "contentEncoding": null,
+      "status": 200,
+      "matches": true
+    },
+    {
+      "file": "www/html5/assets_m824/ad373beabbfd39e17cb676ac.png",
+      "url": "https://bangbang.goltong.io.vn/html5/assets_m824/ad373beabbfd39e17cb676ac.png?v=ad373beabbfd39e1",
+      "acceptEncoding": "gzip",
+      "contentEncoding": null,
+      "status": 200,
+      "matches": true
+    },
+    {
+      "file": "www/html5/assets_m824/79d9dbfc07ad3ffdfa407e75.png",
+      "url": "https://bangbang.goltong.io.vn/html5/assets_m824/79d9dbfc07ad3ffdfa407e75.png?v=79d9dbfc07ad3ffd",
+      "acceptEncoding": "identity",
+      "contentEncoding": null,
+      "status": 200,
+      "matches": true
+    },
+    {
+      "file": "www/html5/assets_m824/79d9dbfc07ad3ffdfa407e75.png",
+      "url": "https://bangbang.goltong.io.vn/html5/assets_m824/79d9dbfc07ad3ffdfa407e75.png?v=79d9dbfc07ad3ffd",
+      "acceptEncoding": "gzip",
+      "contentEncoding": null,
+      "status": 200,
+      "matches": true
+    },
+    {
+      "file": "www/html5/assets_m824/31750df96ca03f00e5df51fa.png",
+      "url": "https://bangbang.goltong.io.vn/html5/assets_m824/31750df96ca03f00e5df51fa.png?v=31750df96ca03f00",
+      "acceptEncoding": "identity",
+      "contentEncoding": null,
+      "status": 200,
+      "matches": true
+    },
+    {
+      "file": "www/html5/assets_m824/31750df96ca03f00e5df51fa.png",
+      "url": "https://bangbang.goltong.io.vn/html5/assets_m824/31750df96ca03f00e5df51fa.png?v=31750df96ca03f00",
+      "acceptEncoding": "gzip",
+      "contentEncoding": null,
+      "status": 200,
+      "matches": true
+    },
+    {
+      "file": "www/html5/assets_m824/5a712cf2926169d9580198b3.png",
+      "url": "https://bangbang.goltong.io.vn/html5/assets_m824/5a712cf2926169d9580198b3.png?v=5a712cf2926169d9",
+      "acceptEncoding": "identity",
+      "contentEncoding": null,
+      "status": 200,
+      "matches": true
+    },
+    {
+      "file": "www/html5/assets_m824/5a712cf2926169d9580198b3.png",
+      "url": "https://bangbang.goltong.io.vn/html5/assets_m824/5a712cf2926169d9580198b3.png?v=5a712cf2926169d9",
+      "acceptEncoding": "gzip",
+      "contentEncoding": null,
+      "status": 200,
+      "matches": true
+    },
+    {
+      "file": "www/html5/assets_m824/e690a142d0d97ae091b7a3f2.png",
+      "url": "https://bangbang.goltong.io.vn/html5/assets_m824/e690a142d0d97ae091b7a3f2.png?v=e690a142d0d97ae0",
+      "acceptEncoding": "identity",
+      "contentEncoding": null,
+      "status": 200,
+      "matches": true
+    },
+    {
+      "file": "www/html5/assets_m824/e690a142d0d97ae091b7a3f2.png",
+      "url": "https://bangbang.goltong.io.vn/html5/assets_m824/e690a142d0d97ae091b7a3f2.png?v=e690a142d0d97ae0",
+      "acceptEncoding": "gzip",
+      "contentEncoding": null,
+      "status": 200,
+      "matches": true
+    },
+    {
+      "file": "www/html5/assets_m824/03f303a421639473f9cc6919.png",
+      "url": "https://bangbang.goltong.io.vn/html5/assets_m824/03f303a421639473f9cc6919.png?v=03f303a421639473",
+      "acceptEncoding": "identity",
+      "contentEncoding": null,
+      "status": 200,
+      "matches": true
+    },
+    {
+      "file": "www/html5/assets_m824/03f303a421639473f9cc6919.png",
+      "url": "https://bangbang.goltong.io.vn/html5/assets_m824/03f303a421639473f9cc6919.png?v=03f303a421639473",
+      "acceptEncoding": "gzip",
+      "contentEncoding": null,
+      "status": 200,
+      "matches": true
+    },
+    {
+      "file": "www/html5/assets_m824/b10823b3bb81e7f55ac90aea.png",
+      "url": "https://bangbang.goltong.io.vn/html5/assets_m824/b10823b3bb81e7f55ac90aea.png?v=b10823b3bb81e7f5",
+      "acceptEncoding": "identity",
+      "contentEncoding": null,
+      "status": 200,
+      "matches": true
+    },
+    {
+      "file": "www/html5/assets_m824/b10823b3bb81e7f55ac90aea.png",
+      "url": "https://bangbang.goltong.io.vn/html5/assets_m824/b10823b3bb81e7f55ac90aea.png?v=b10823b3bb81e7f5",
+      "acceptEncoding": "gzip",
+      "contentEncoding": null,
+      "status": 200,
+      "matches": true
+    },
+    {
+      "file": "www/html5/assets_m824/6cf06ebdf734319fbeb811df.png",
+      "url": "https://bangbang.goltong.io.vn/html5/assets_m824/6cf06ebdf734319fbeb811df.png?v=6cf06ebdf734319f",
+      "acceptEncoding": "identity",
+      "contentEncoding": null,
+      "status": 200,
+      "matches": true
+    },
+    {
+      "file": "www/html5/assets_m824/6cf06ebdf734319fbeb811df.png",
+      "url": "https://bangbang.goltong.io.vn/html5/assets_m824/6cf06ebdf734319fbeb811df.png?v=6cf06ebdf734319f",
+      "acceptEncoding": "gzip",
+      "contentEncoding": null,
+      "status": 200,
+      "matches": true
+    },
+    {
+      "file": "www/html5/assets_m824/0a5e2be18c19db7aadf12f90.png",
+      "url": "https://bangbang.goltong.io.vn/html5/assets_m824/0a5e2be18c19db7aadf12f90.png?v=0a5e2be18c19db7a",
+      "acceptEncoding": "identity",
+      "contentEncoding": null,
+      "status": 200,
+      "matches": true
+    },
+    {
+      "file": "www/html5/assets_m824/0a5e2be18c19db7aadf12f90.png",
+      "url": "https://bangbang.goltong.io.vn/html5/assets_m824/0a5e2be18c19db7aadf12f90.png?v=0a5e2be18c19db7a",
+      "acceptEncoding": "gzip",
+      "contentEncoding": null,
+      "status": 200,
+      "matches": true
+    },
+    {
+      "file": "www/html5/assets_m824/77762cb7e9dcb33cf4791ba8.png",
+      "url": "https://bangbang.goltong.io.vn/html5/assets_m824/77762cb7e9dcb33cf4791ba8.png?v=77762cb7e9dcb33c",
+      "acceptEncoding": "identity",
+      "contentEncoding": null,
+      "status": 200,
+      "matches": true
+    },
+    {
+      "file": "www/html5/assets_m824/77762cb7e9dcb33cf4791ba8.png",
+      "url": "https://bangbang.goltong.io.vn/html5/assets_m824/77762cb7e9dcb33cf4791ba8.png?v=77762cb7e9dcb33c",
+      "acceptEncoding": "gzip",
+      "contentEncoding": null,
+      "status": 200,
+      "matches": true
+    },
+    {
+      "file": "www/html5/assets_m824/b64dd0fdeefd2f37acbb072e.png",
+      "url": "https://bangbang.goltong.io.vn/html5/assets_m824/b64dd0fdeefd2f37acbb072e.png?v=b64dd0fdeefd2f37",
+      "acceptEncoding": "identity",
+      "contentEncoding": null,
+      "status": 200,
+      "matches": true
+    },
+    {
+      "file": "www/html5/assets_m824/b64dd0fdeefd2f37acbb072e.png",
+      "url": "https://bangbang.goltong.io.vn/html5/assets_m824/b64dd0fdeefd2f37acbb072e.png?v=b64dd0fdeefd2f37",
+      "acceptEncoding": "gzip",
+      "contentEncoding": null,
+      "status": 200,
+      "matches": true
+    },
+    {
+      "file": "www/html5/assets_m824/2ff7e29c5c208cfabf3d0ba6.png",
+      "url": "https://bangbang.goltong.io.vn/html5/assets_m824/2ff7e29c5c208cfabf3d0ba6.png?v=2ff7e29c5c208cfa",
+      "acceptEncoding": "identity",
+      "contentEncoding": null,
+      "status": 200,
+      "matches": true
+    },
+    {
+      "file": "www/html5/assets_m824/2ff7e29c5c208cfabf3d0ba6.png",
+      "url": "https://bangbang.goltong.io.vn/html5/assets_m824/2ff7e29c5c208cfabf3d0ba6.png?v=2ff7e29c5c208cfa",
+      "acceptEncoding": "gzip",
+      "contentEncoding": null,
+      "status": 200,
+      "matches": true
+    },
+    {
+      "file": "www/html5/assets_m824/acbb4d3d17bc4ae622f0573c.png",
+      "url": "https://bangbang.goltong.io.vn/html5/assets_m824/acbb4d3d17bc4ae622f0573c.png?v=acbb4d3d17bc4ae6",
+      "acceptEncoding": "identity",
+      "contentEncoding": null,
+      "status": 200,
+      "matches": true
+    },
+    {
+      "file": "www/html5/assets_m824/acbb4d3d17bc4ae622f0573c.png",
+      "url": "https://bangbang.goltong.io.vn/html5/assets_m824/acbb4d3d17bc4ae622f0573c.png?v=acbb4d3d17bc4ae6",
+      "acceptEncoding": "gzip",
+      "contentEncoding": null,
+      "status": 200,
+      "matches": true
+    },
+    {
+      "file": "www/html5/assets_m824/4d6eba061781a2b36b34c52e.png",
+      "url": "https://bangbang.goltong.io.vn/html5/assets_m824/4d6eba061781a2b36b34c52e.png?v=4d6eba061781a2b3",
+      "acceptEncoding": "identity",
+      "contentEncoding": null,
+      "status": 200,
+      "matches": true
+    },
+    {
+      "file": "www/html5/assets_m824/4d6eba061781a2b36b34c52e.png",
+      "url": "https://bangbang.goltong.io.vn/html5/assets_m824/4d6eba061781a2b36b34c52e.png?v=4d6eba061781a2b3",
+      "acceptEncoding": "gzip",
+      "contentEncoding": null,
+      "status": 200,
+      "matches": true
+    },
+    {
+      "file": "www/html5/assets_m824/cfbe1a5f9fdff0820b2e03a2.png",
+      "url": "https://bangbang.goltong.io.vn/html5/assets_m824/cfbe1a5f9fdff0820b2e03a2.png?v=cfbe1a5f9fdff082",
+      "acceptEncoding": "identity",
+      "contentEncoding": null,
+      "status": 200,
+      "matches": true
+    },
+    {
+      "file": "www/html5/assets_m824/cfbe1a5f9fdff0820b2e03a2.png",
+      "url": "https://bangbang.goltong.io.vn/html5/assets_m824/cfbe1a5f9fdff0820b2e03a2.png?v=cfbe1a5f9fdff082",
+      "acceptEncoding": "gzip",
+      "contentEncoding": null,
+      "status": 200,
+      "matches": true
+    },
+    {
+      "file": "www/html5/assets_m824/10e0838057865367475e8497.png",
+      "url": "https://bangbang.goltong.io.vn/html5/assets_m824/10e0838057865367475e8497.png?v=10e0838057865367",
+      "acceptEncoding": "identity",
+      "contentEncoding": null,
+      "status": 200,
+      "matches": true
+    },
+    {
+      "file": "www/html5/assets_m824/10e0838057865367475e8497.png",
+      "url": "https://bangbang.goltong.io.vn/html5/assets_m824/10e0838057865367475e8497.png?v=10e0838057865367",
+      "acceptEncoding": "gzip",
+      "contentEncoding": null,
+      "status": 200,
+      "matches": true
+    },
+    {
+      "file": "www/html5/assets_m824/e04d918988e3933c1e0fcb2e.png",
+      "url": "https://bangbang.goltong.io.vn/html5/assets_m824/e04d918988e3933c1e0fcb2e.png?v=e04d918988e3933c",
+      "acceptEncoding": "identity",
+      "contentEncoding": null,
+      "status": 200,
+      "matches": true
+    },
+    {
+      "file": "www/html5/assets_m824/e04d918988e3933c1e0fcb2e.png",
+      "url": "https://bangbang.goltong.io.vn/html5/assets_m824/e04d918988e3933c1e0fcb2e.png?v=e04d918988e3933c",
+      "acceptEncoding": "gzip",
+      "contentEncoding": null,
+      "status": 200,
+      "matches": true
+    },
+    {
+      "file": "www/html5/assets_m824/633e045563865f641fd6999a.png",
+      "url": "https://bangbang.goltong.io.vn/html5/assets_m824/633e045563865f641fd6999a.png?v=633e045563865f64",
+      "acceptEncoding": "identity",
+      "contentEncoding": null,
+      "status": 200,
+      "matches": true
+    },
+    {
+      "file": "www/html5/assets_m824/633e045563865f641fd6999a.png",
+      "url": "https://bangbang.goltong.io.vn/html5/assets_m824/633e045563865f641fd6999a.png?v=633e045563865f64",
+      "acceptEncoding": "gzip",
+      "contentEncoding": null,
+      "status": 200,
+      "matches": true
+    },
+    {
+      "file": "www/html5/assets_m824/82589fa18f39190ce24ee357.png",
+      "url": "https://bangbang.goltong.io.vn/html5/assets_m824/82589fa18f39190ce24ee357.png?v=82589fa18f39190c",
+      "acceptEncoding": "identity",
+      "contentEncoding": null,
+      "status": 200,
+      "matches": true
+    },
+    {
+      "file": "www/html5/assets_m824/82589fa18f39190ce24ee357.png",
+      "url": "https://bangbang.goltong.io.vn/html5/assets_m824/82589fa18f39190ce24ee357.png?v=82589fa18f39190c",
+      "acceptEncoding": "gzip",
+      "contentEncoding": null,
+      "status": 200,
+      "matches": true
+    },
+    {
+      "file": "www/html5/assets_m824/f1137678a919b0355dea8c18.png",
+      "url": "https://bangbang.goltong.io.vn/html5/assets_m824/f1137678a919b0355dea8c18.png?v=f1137678a919b035",
+      "acceptEncoding": "identity",
+      "contentEncoding": null,
+      "status": 200,
+      "matches": true
+    },
+    {
+      "file": "www/html5/assets_m824/f1137678a919b0355dea8c18.png",
+      "url": "https://bangbang.goltong.io.vn/html5/assets_m824/f1137678a919b0355dea8c18.png?v=f1137678a919b035",
+      "acceptEncoding": "gzip",
+      "contentEncoding": null,
+      "status": 200,
+      "matches": true
+    },
+    {
+      "file": "www/html5/assets_m836/2d91426b116469f73338bb6a.png",
+      "url": "https://bangbang.goltong.io.vn/html5/assets_m836/2d91426b116469f73338bb6a.png?v=2d91426b116469f7",
+      "acceptEncoding": "identity",
+      "contentEncoding": null,
+      "status": 200,
+      "matches": true
+    },
+    {
+      "file": "www/html5/assets_m836/2d91426b116469f73338bb6a.png",
+      "url": "https://bangbang.goltong.io.vn/html5/assets_m836/2d91426b116469f73338bb6a.png?v=2d91426b116469f7",
+      "acceptEncoding": "gzip",
+      "contentEncoding": null,
+      "status": 200,
+      "matches": true
+    },
+    {
+      "file": "www/html5/assets_m836/43830ed24fcdc3dffd5701b7.png",
+      "url": "https://bangbang.goltong.io.vn/html5/assets_m836/43830ed24fcdc3dffd5701b7.png?v=43830ed24fcdc3df",
+      "acceptEncoding": "identity",
+      "contentEncoding": null,
+      "status": 200,
+      "matches": true
+    },
+    {
+      "file": "www/html5/assets_m836/43830ed24fcdc3dffd5701b7.png",
+      "url": "https://bangbang.goltong.io.vn/html5/assets_m836/43830ed24fcdc3dffd5701b7.png?v=43830ed24fcdc3df",
+      "acceptEncoding": "gzip",
+      "contentEncoding": null,
+      "status": 200,
+      "matches": true
+    },
+    {
+      "file": "www/html5/assets_m836/befc0ad8e237132e2e610ff4.png",
+      "url": "https://bangbang.goltong.io.vn/html5/assets_m836/befc0ad8e237132e2e610ff4.png?v=befc0ad8e237132e",
+      "acceptEncoding": "identity",
+      "contentEncoding": null,
+      "status": 200,
+      "matches": true
+    },
+    {
+      "file": "www/html5/assets_m836/befc0ad8e237132e2e610ff4.png",
+      "url": "https://bangbang.goltong.io.vn/html5/assets_m836/befc0ad8e237132e2e610ff4.png?v=befc0ad8e237132e",
+      "acceptEncoding": "gzip",
+      "contentEncoding": null,
+      "status": 200,
+      "matches": true
+    },
+    {
+      "file": "www/html5/assets_m836/d1f1476df1ddccf7653a7b55.png",
+      "url": "https://bangbang.goltong.io.vn/html5/assets_m836/d1f1476df1ddccf7653a7b55.png?v=d1f1476df1ddccf7",
+      "acceptEncoding": "identity",
+      "contentEncoding": null,
+      "status": 200,
+      "matches": true
+    },
+    {
+      "file": "www/html5/assets_m836/d1f1476df1ddccf7653a7b55.png",
+      "url": "https://bangbang.goltong.io.vn/html5/assets_m836/d1f1476df1ddccf7653a7b55.png?v=d1f1476df1ddccf7",
+      "acceptEncoding": "gzip",
+      "contentEncoding": null,
+      "status": 200,
+      "matches": true
+    },
+    {
+      "file": "www/html5/assets_m836/f0a3ba5a0b0b28a2b8c12c69.png",
+      "url": "https://bangbang.goltong.io.vn/html5/assets_m836/f0a3ba5a0b0b28a2b8c12c69.png?v=f0a3ba5a0b0b28a2",
+      "acceptEncoding": "identity",
+      "contentEncoding": null,
+      "status": 200,
+      "matches": true
+    },
+    {
+      "file": "www/html5/assets_m836/f0a3ba5a0b0b28a2b8c12c69.png",
+      "url": "https://bangbang.goltong.io.vn/html5/assets_m836/f0a3ba5a0b0b28a2b8c12c69.png?v=f0a3ba5a0b0b28a2",
+      "acceptEncoding": "gzip",
+      "contentEncoding": null,
+      "status": 200,
+      "matches": true
+    },
+    {
+      "file": "www/html5/assets_m836/a482fac7596410de3cb36590.png",
+      "url": "https://bangbang.goltong.io.vn/html5/assets_m836/a482fac7596410de3cb36590.png?v=a482fac7596410de",
+      "acceptEncoding": "identity",
+      "contentEncoding": null,
+      "status": 200,
+      "matches": true
+    },
+    {
+      "file": "www/html5/assets_m836/a482fac7596410de3cb36590.png",
+      "url": "https://bangbang.goltong.io.vn/html5/assets_m836/a482fac7596410de3cb36590.png?v=a482fac7596410de",
+      "acceptEncoding": "gzip",
+      "contentEncoding": null,
+      "status": 200,
+      "matches": true
+    },
+    {
+      "file": "www/html5/assets_m836/ac43476df26096ff163fde0f.png",
+      "url": "https://bangbang.goltong.io.vn/html5/assets_m836/ac43476df26096ff163fde0f.png?v=ac43476df26096ff",
+      "acceptEncoding": "identity",
+      "contentEncoding": null,
+      "status": 200,
+      "matches": true
+    },
+    {
+      "file": "www/html5/assets_m836/ac43476df26096ff163fde0f.png",
+      "url": "https://bangbang.goltong.io.vn/html5/assets_m836/ac43476df26096ff163fde0f.png?v=ac43476df26096ff",
+      "acceptEncoding": "gzip",
+      "contentEncoding": null,
+      "status": 200,
+      "matches": true
+    },
+    {
+      "file": "www/html5/assets_m824/597c1a5a1a8e14554048c784.png",
+      "url": "https://bangbang.goltong.io.vn/html5/assets_m824/597c1a5a1a8e14554048c784.png?v=597c1a5a1a8e1455",
+      "acceptEncoding": "identity",
+      "contentEncoding": null,
+      "status": 200,
+      "matches": true
+    },
+    {
+      "file": "www/html5/assets_m824/597c1a5a1a8e14554048c784.png",
+      "url": "https://bangbang.goltong.io.vn/html5/assets_m824/597c1a5a1a8e14554048c784.png?v=597c1a5a1a8e1455",
+      "acceptEncoding": "gzip",
+      "contentEncoding": null,
+      "status": 200,
+      "matches": true
+    },
+    {
+      "file": "www/html5/assets_m824/6d9b182cdafdb3c357343d73.png",
+      "url": "https://bangbang.goltong.io.vn/html5/assets_m824/6d9b182cdafdb3c357343d73.png?v=6d9b182cdafdb3c3",
+      "acceptEncoding": "identity",
+      "contentEncoding": null,
+      "status": 200,
+      "matches": true
+    },
+    {
+      "file": "www/html5/assets_m824/6d9b182cdafdb3c357343d73.png",
+      "url": "https://bangbang.goltong.io.vn/html5/assets_m824/6d9b182cdafdb3c357343d73.png?v=6d9b182cdafdb3c3",
+      "acceptEncoding": "gzip",
+      "contentEncoding": null,
+      "status": 200,
+      "matches": true
+    },
+    {
+      "file": "www/html5/assets_m824/8e8290aa5023ad37b9bb23dd.png",
+      "url": "https://bangbang.goltong.io.vn/html5/assets_m824/8e8290aa5023ad37b9bb23dd.png?v=8e8290aa5023ad37",
+      "acceptEncoding": "identity",
+      "contentEncoding": null,
+      "status": 200,
+      "matches": true
+    },
+    {
+      "file": "www/html5/assets_m824/8e8290aa5023ad37b9bb23dd.png",
+      "url": "https://bangbang.goltong.io.vn/html5/assets_m824/8e8290aa5023ad37b9bb23dd.png?v=8e8290aa5023ad37",
+      "acceptEncoding": "gzip",
+      "contentEncoding": null,
+      "status": 200,
+      "matches": true
+    },
+    {
+      "file": "www/html5/assets_m824/ac61a80aaeff20f84b9eca98.png",
+      "url": "https://bangbang.goltong.io.vn/html5/assets_m824/ac61a80aaeff20f84b9eca98.png?v=ac61a80aaeff20f8",
+      "acceptEncoding": "identity",
+      "contentEncoding": null,
+      "status": 200,
+      "matches": true
+    },
+    {
+      "file": "www/html5/assets_m824/ac61a80aaeff20f84b9eca98.png",
+      "url": "https://bangbang.goltong.io.vn/html5/assets_m824/ac61a80aaeff20f84b9eca98.png?v=ac61a80aaeff20f8",
+      "acceptEncoding": "gzip",
+      "contentEncoding": null,
+      "status": 200,
+      "matches": true
+    },
+    {
+      "file": "www/html5/assets_m824/8cf8f004d566da713b6a7bfd.png",
+      "url": "https://bangbang.goltong.io.vn/html5/assets_m824/8cf8f004d566da713b6a7bfd.png?v=8cf8f004d566da71",
+      "acceptEncoding": "identity",
+      "contentEncoding": null,
+      "status": 200,
+      "matches": true
+    },
+    {
+      "file": "www/html5/assets_m824/8cf8f004d566da713b6a7bfd.png",
+      "url": "https://bangbang.goltong.io.vn/html5/assets_m824/8cf8f004d566da713b6a7bfd.png?v=8cf8f004d566da71",
+      "acceptEncoding": "gzip",
+      "contentEncoding": null,
+      "status": 200,
+      "matches": true
+    },
+    {
+      "file": "www/html5/assets_m824/4da22f1a624c20341c9c1a98.png",
+      "url": "https://bangbang.goltong.io.vn/html5/assets_m824/4da22f1a624c20341c9c1a98.png?v=4da22f1a624c2034",
+      "acceptEncoding": "identity",
+      "contentEncoding": null,
+      "status": 200,
+      "matches": true
+    },
+    {
+      "file": "www/html5/assets_m824/4da22f1a624c20341c9c1a98.png",
+      "url": "https://bangbang.goltong.io.vn/html5/assets_m824/4da22f1a624c20341c9c1a98.png?v=4da22f1a624c2034",
+      "acceptEncoding": "gzip",
+      "contentEncoding": null,
+      "status": 200,
+      "matches": true
+    },
+    {
+      "file": "www/html5/assets_m824/4f2c86e6e5ee3b725d5e064d.png",
+      "url": "https://bangbang.goltong.io.vn/html5/assets_m824/4f2c86e6e5ee3b725d5e064d.png?v=4f2c86e6e5ee3b72",
+      "acceptEncoding": "identity",
+      "contentEncoding": null,
+      "status": 200,
+      "matches": true
+    },
+    {
+      "file": "www/html5/assets_m824/4f2c86e6e5ee3b725d5e064d.png",
+      "url": "https://bangbang.goltong.io.vn/html5/assets_m824/4f2c86e6e5ee3b725d5e064d.png?v=4f2c86e6e5ee3b72",
+      "acceptEncoding": "gzip",
+      "contentEncoding": null,
+      "status": 200,
+      "matches": true
+    },
+    {
+      "file": "www/html5/assets_m824/d290c34cb7234b0a6db7b397.png",
+      "url": "https://bangbang.goltong.io.vn/html5/assets_m824/d290c34cb7234b0a6db7b397.png?v=d290c34cb7234b0a",
+      "acceptEncoding": "identity",
+      "contentEncoding": null,
+      "status": 200,
+      "matches": true
+    },
+    {
+      "file": "www/html5/assets_m824/d290c34cb7234b0a6db7b397.png",
+      "url": "https://bangbang.goltong.io.vn/html5/assets_m824/d290c34cb7234b0a6db7b397.png?v=d290c34cb7234b0a",
+      "acceptEncoding": "gzip",
+      "contentEncoding": null,
+      "status": 200,
+      "matches": true
+    },
+    {
+      "file": "www/html5/assets_m824/74be8f6ef73c5176dd9d8b35.png",
+      "url": "https://bangbang.goltong.io.vn/html5/assets_m824/74be8f6ef73c5176dd9d8b35.png?v=74be8f6ef73c5176",
+      "acceptEncoding": "identity",
+      "contentEncoding": null,
+      "status": 200,
+      "matches": true
+    },
+    {
+      "file": "www/html5/assets_m824/74be8f6ef73c5176dd9d8b35.png",
+      "url": "https://bangbang.goltong.io.vn/html5/assets_m824/74be8f6ef73c5176dd9d8b35.png?v=74be8f6ef73c5176",
+      "acceptEncoding": "gzip",
+      "contentEncoding": null,
+      "status": 200,
+      "matches": true
+    },
+    {
+      "file": "www/html5/assets_m824/716656c64042c0ec6bbf5499.png",
+      "url": "https://bangbang.goltong.io.vn/html5/assets_m824/716656c64042c0ec6bbf5499.png?v=716656c64042c0ec",
+      "acceptEncoding": "identity",
+      "contentEncoding": null,
+      "status": 200,
+      "matches": true
+    },
+    {
+      "file": "www/html5/assets_m824/716656c64042c0ec6bbf5499.png",
+      "url": "https://bangbang.goltong.io.vn/html5/assets_m824/716656c64042c0ec6bbf5499.png?v=716656c64042c0ec",
+      "acceptEncoding": "gzip",
+      "contentEncoding": null,
+      "status": 200,
+      "matches": true
+    },
+    {
+      "file": "www/html5/assets_m824/3085af43ef2a8d882c6879f2.png",
+      "url": "https://bangbang.goltong.io.vn/html5/assets_m824/3085af43ef2a8d882c6879f2.png?v=3085af43ef2a8d88",
+      "acceptEncoding": "identity",
+      "contentEncoding": null,
+      "status": 200,
+      "matches": true
+    },
+    {
+      "file": "www/html5/assets_m824/3085af43ef2a8d882c6879f2.png",
+      "url": "https://bangbang.goltong.io.vn/html5/assets_m824/3085af43ef2a8d882c6879f2.png?v=3085af43ef2a8d88",
+      "acceptEncoding": "gzip",
+      "contentEncoding": null,
+      "status": 200,
+      "matches": true
+    },
+    {
+      "file": "www/html5/assets_m824/dbaeccf12831ac23e002b760.png",
+      "url": "https://bangbang.goltong.io.vn/html5/assets_m824/dbaeccf12831ac23e002b760.png?v=dbaeccf12831ac23",
+      "acceptEncoding": "identity",
+      "contentEncoding": null,
+      "status": 200,
+      "matches": true
+    },
+    {
+      "file": "www/html5/assets_m824/dbaeccf12831ac23e002b760.png",
+      "url": "https://bangbang.goltong.io.vn/html5/assets_m824/dbaeccf12831ac23e002b760.png?v=dbaeccf12831ac23",
+      "acceptEncoding": "gzip",
+      "contentEncoding": null,
+      "status": 200,
+      "matches": true
+    },
+    {
+      "file": "www/html5/assets_m824/ab076ead8281fc42da70a80d.png",
+      "url": "https://bangbang.goltong.io.vn/html5/assets_m824/ab076ead8281fc42da70a80d.png?v=ab076ead8281fc42",
+      "acceptEncoding": "identity",
+      "contentEncoding": null,
+      "status": 200,
+      "matches": true
+    },
+    {
+      "file": "www/html5/assets_m824/ab076ead8281fc42da70a80d.png",
+      "url": "https://bangbang.goltong.io.vn/html5/assets_m824/ab076ead8281fc42da70a80d.png?v=ab076ead8281fc42",
+      "acceptEncoding": "gzip",
+      "contentEncoding": null,
+      "status": 200,
+      "matches": true
+    },
+    {
+      "file": "www/html5/assets_m824/4d0ecadbbd89265a604edf94.png",
+      "url": "https://bangbang.goltong.io.vn/html5/assets_m824/4d0ecadbbd89265a604edf94.png?v=4d0ecadbbd89265a",
+      "acceptEncoding": "identity",
+      "contentEncoding": null,
+      "status": 200,
+      "matches": true
+    },
+    {
+      "file": "www/html5/assets_m824/4d0ecadbbd89265a604edf94.png",
+      "url": "https://bangbang.goltong.io.vn/html5/assets_m824/4d0ecadbbd89265a604edf94.png?v=4d0ecadbbd89265a",
+      "acceptEncoding": "gzip",
+      "contentEncoding": null,
+      "status": 200,
+      "matches": true
+    },
+    {
+      "file": "www/html5/assets_m824/c01e4130836573b08bb788de.png",
+      "url": "https://bangbang.goltong.io.vn/html5/assets_m824/c01e4130836573b08bb788de.png?v=c01e4130836573b0",
+      "acceptEncoding": "identity",
+      "contentEncoding": null,
+      "status": 200,
+      "matches": true
+    },
+    {
+      "file": "www/html5/assets_m824/c01e4130836573b08bb788de.png",
+      "url": "https://bangbang.goltong.io.vn/html5/assets_m824/c01e4130836573b08bb788de.png?v=c01e4130836573b0",
+      "acceptEncoding": "gzip",
+      "contentEncoding": null,
+      "status": 200,
+      "matches": true
+    },
+    {
+      "file": "www/html5/assets_m824/c668c8bd61cec49743681a26.png",
+      "url": "https://bangbang.goltong.io.vn/html5/assets_m824/c668c8bd61cec49743681a26.png?v=c668c8bd61cec497",
+      "acceptEncoding": "identity",
+      "contentEncoding": null,
+      "status": 200,
+      "matches": true
+    },
+    {
+      "file": "www/html5/assets_m824/c668c8bd61cec49743681a26.png",
+      "url": "https://bangbang.goltong.io.vn/html5/assets_m824/c668c8bd61cec49743681a26.png?v=c668c8bd61cec497",
+      "acceptEncoding": "gzip",
+      "contentEncoding": null,
+      "status": 200,
+      "matches": true
+    },
+    {
+      "file": "www/html5/assets_m824/b418335550c10f52cfd1e0a1.png",
+      "url": "https://bangbang.goltong.io.vn/html5/assets_m824/b418335550c10f52cfd1e0a1.png?v=b418335550c10f52",
+      "acceptEncoding": "identity",
+      "contentEncoding": null,
+      "status": 200,
+      "matches": true
+    },
+    {
+      "file": "www/html5/assets_m824/b418335550c10f52cfd1e0a1.png",
+      "url": "https://bangbang.goltong.io.vn/html5/assets_m824/b418335550c10f52cfd1e0a1.png?v=b418335550c10f52",
+      "acceptEncoding": "gzip",
+      "contentEncoding": null,
+      "status": 200,
+      "matches": true
+    },
+    {
+      "file": "www/html5/assets_m824/c3087446afe87c5da27035fd.png",
+      "url": "https://bangbang.goltong.io.vn/html5/assets_m824/c3087446afe87c5da27035fd.png?v=c3087446afe87c5d",
+      "acceptEncoding": "identity",
+      "contentEncoding": null,
+      "status": 200,
+      "matches": true
+    },
+    {
+      "file": "www/html5/assets_m824/c3087446afe87c5da27035fd.png",
+      "url": "https://bangbang.goltong.io.vn/html5/assets_m824/c3087446afe87c5da27035fd.png?v=c3087446afe87c5d",
+      "acceptEncoding": "gzip",
+      "contentEncoding": null,
+      "status": 200,
+      "matches": true
+    },
+    {
+      "file": "www/html5/assets_m831/f46db848b5931c48a9dedcbc.png",
+      "url": "https://bangbang.goltong.io.vn/html5/assets_m831/f46db848b5931c48a9dedcbc.png?v=f46db848b5931c48",
+      "acceptEncoding": "identity",
+      "contentEncoding": null,
+      "status": 200,
+      "matches": true
+    },
+    {
+      "file": "www/html5/assets_m831/f46db848b5931c48a9dedcbc.png",
+      "url": "https://bangbang.goltong.io.vn/html5/assets_m831/f46db848b5931c48a9dedcbc.png?v=f46db848b5931c48",
+      "acceptEncoding": "gzip",
+      "contentEncoding": null,
+      "status": 200,
+      "matches": true
+    },
+    {
+      "file": "www/html5/assets_m831/58ac9798a3c058bd01945983.png",
+      "url": "https://bangbang.goltong.io.vn/html5/assets_m831/58ac9798a3c058bd01945983.png?v=58ac9798a3c058bd",
+      "acceptEncoding": "identity",
+      "contentEncoding": null,
+      "status": 200,
+      "matches": true
+    },
+    {
+      "file": "www/html5/assets_m831/58ac9798a3c058bd01945983.png",
+      "url": "https://bangbang.goltong.io.vn/html5/assets_m831/58ac9798a3c058bd01945983.png?v=58ac9798a3c058bd",
+      "acceptEncoding": "gzip",
+      "contentEncoding": null,
+      "status": 200,
+      "matches": true
+    },
+    {
+      "file": "www/html5/assets_m824/cdfefe9d8f44e9f3c8c6f3e5.png",
+      "url": "https://bangbang.goltong.io.vn/html5/assets_m824/cdfefe9d8f44e9f3c8c6f3e5.png?v=cdfefe9d8f44e9f3",
+      "acceptEncoding": "identity",
+      "contentEncoding": null,
+      "status": 200,
+      "matches": true
+    },
+    {
+      "file": "www/html5/assets_m824/cdfefe9d8f44e9f3c8c6f3e5.png",
+      "url": "https://bangbang.goltong.io.vn/html5/assets_m824/cdfefe9d8f44e9f3c8c6f3e5.png?v=cdfefe9d8f44e9f3",
+      "acceptEncoding": "gzip",
+      "contentEncoding": null,
+      "status": 200,
+      "matches": true
+    },
+    {
+      "file": "www/html5/assets_m824/17e656fe1f6c2fc061ae2e3f.png",
+      "url": "https://bangbang.goltong.io.vn/html5/assets_m824/17e656fe1f6c2fc061ae2e3f.png?v=17e656fe1f6c2fc0",
+      "acceptEncoding": "identity",
+      "contentEncoding": null,
+      "status": 200,
+      "matches": true
+    },
+    {
+      "file": "www/html5/assets_m824/17e656fe1f6c2fc061ae2e3f.png",
+      "url": "https://bangbang.goltong.io.vn/html5/assets_m824/17e656fe1f6c2fc061ae2e3f.png?v=17e656fe1f6c2fc0",
+      "acceptEncoding": "gzip",
+      "contentEncoding": null,
+      "status": 200,
+      "matches": true
+    },
+    {
+      "file": "www/html5/assets_m831/87ca37218b466d0622341995.png",
+      "url": "https://bangbang.goltong.io.vn/html5/assets_m831/87ca37218b466d0622341995.png?v=87ca37218b466d06",
+      "acceptEncoding": "identity",
+      "contentEncoding": null,
+      "status": 200,
+      "matches": true
+    },
+    {
+      "file": "www/html5/assets_m831/87ca37218b466d0622341995.png",
+      "url": "https://bangbang.goltong.io.vn/html5/assets_m831/87ca37218b466d0622341995.png?v=87ca37218b466d06",
+      "acceptEncoding": "gzip",
+      "contentEncoding": null,
+      "status": 200,
+      "matches": true
+    },
+    {
+      "file": "www/html5/assets_m833/4d08f64667c1732d612f0012.png",
+      "url": "https://bangbang.goltong.io.vn/html5/assets_m833/4d08f64667c1732d612f0012.png?v=4d08f64667c1732d",
+      "acceptEncoding": "identity",
+      "contentEncoding": null,
+      "status": 200,
+      "matches": true
+    },
+    {
+      "file": "www/html5/assets_m833/4d08f64667c1732d612f0012.png",
+      "url": "https://bangbang.goltong.io.vn/html5/assets_m833/4d08f64667c1732d612f0012.png?v=4d08f64667c1732d",
+      "acceptEncoding": "gzip",
+      "contentEncoding": null,
+      "status": 200,
+      "matches": true
+    },
+    {
+      "file": "www/html5/assets_m824/3729cfab810336c30e1a5d87.png",
+      "url": "https://bangbang.goltong.io.vn/html5/assets_m824/3729cfab810336c30e1a5d87.png?v=3729cfab810336c3",
+      "acceptEncoding": "identity",
+      "contentEncoding": null,
+      "status": 200,
+      "matches": true
+    },
+    {
+      "file": "www/html5/assets_m824/3729cfab810336c30e1a5d87.png",
+      "url": "https://bangbang.goltong.io.vn/html5/assets_m824/3729cfab810336c30e1a5d87.png?v=3729cfab810336c3",
+      "acceptEncoding": "gzip",
+      "contentEncoding": null,
+      "status": 200,
+      "matches": true
+    },
+    {
+      "file": "www/html5/assets_m824/f81267520124acf6bb750304.png",
+      "url": "https://bangbang.goltong.io.vn/html5/assets_m824/f81267520124acf6bb750304.png?v=f81267520124acf6",
+      "acceptEncoding": "identity",
+      "contentEncoding": null,
+      "status": 200,
+      "matches": true
+    },
+    {
+      "file": "www/html5/assets_m824/f81267520124acf6bb750304.png",
+      "url": "https://bangbang.goltong.io.vn/html5/assets_m824/f81267520124acf6bb750304.png?v=f81267520124acf6",
+      "acceptEncoding": "gzip",
+      "contentEncoding": null,
+      "status": 200,
+      "matches": true
+    },
+    {
+      "file": "www/html5/assets_m824/db2fdd64fcb56abe2f9bcf67.png",
+      "url": "https://bangbang.goltong.io.vn/html5/assets_m824/db2fdd64fcb56abe2f9bcf67.png?v=db2fdd64fcb56abe",
+      "acceptEncoding": "identity",
+      "contentEncoding": null,
+      "status": 200,
+      "matches": true
+    },
+    {
+      "file": "www/html5/assets_m824/db2fdd64fcb56abe2f9bcf67.png",
+      "url": "https://bangbang.goltong.io.vn/html5/assets_m824/db2fdd64fcb56abe2f9bcf67.png?v=db2fdd64fcb56abe",
+      "acceptEncoding": "gzip",
+      "contentEncoding": null,
+      "status": 200,
+      "matches": true
+    },
+    {
+      "file": "www/html5/assets_m824/e45dfa1e7e813a27ded41332.png",
+      "url": "https://bangbang.goltong.io.vn/html5/assets_m824/e45dfa1e7e813a27ded41332.png?v=e45dfa1e7e813a27",
+      "acceptEncoding": "identity",
+      "contentEncoding": null,
+      "status": 200,
+      "matches": true
+    },
+    {
+      "file": "www/html5/assets_m824/e45dfa1e7e813a27ded41332.png",
+      "url": "https://bangbang.goltong.io.vn/html5/assets_m824/e45dfa1e7e813a27ded41332.png?v=e45dfa1e7e813a27",
+      "acceptEncoding": "gzip",
+      "contentEncoding": null,
+      "status": 200,
+      "matches": true
+    },
+    {
+      "file": "www/html5/assets_m824/01cf5a5ebfeae3b3b796fc24.png",
+      "url": "https://bangbang.goltong.io.vn/html5/assets_m824/01cf5a5ebfeae3b3b796fc24.png?v=01cf5a5ebfeae3b3",
+      "acceptEncoding": "identity",
+      "contentEncoding": null,
+      "status": 200,
+      "matches": true
+    },
+    {
+      "file": "www/html5/assets_m824/01cf5a5ebfeae3b3b796fc24.png",
+      "url": "https://bangbang.goltong.io.vn/html5/assets_m824/01cf5a5ebfeae3b3b796fc24.png?v=01cf5a5ebfeae3b3",
+      "acceptEncoding": "gzip",
+      "contentEncoding": null,
+      "status": 200,
+      "matches": true
+    },
+    {
+      "file": "www/html5/assets_m824/c96dee20ba9e5849df1f14b6.png",
+      "url": "https://bangbang.goltong.io.vn/html5/assets_m824/c96dee20ba9e5849df1f14b6.png?v=c96dee20ba9e5849",
+      "acceptEncoding": "identity",
+      "contentEncoding": null,
+      "status": 200,
+      "matches": true
+    },
+    {
+      "file": "www/html5/assets_m824/c96dee20ba9e5849df1f14b6.png",
+      "url": "https://bangbang.goltong.io.vn/html5/assets_m824/c96dee20ba9e5849df1f14b6.png?v=c96dee20ba9e5849",
+      "acceptEncoding": "gzip",
+      "contentEncoding": null,
+      "status": 200,
+      "matches": true
+    },
+    {
+      "file": "www/html5/assets_m836/809253e7038c26597ec713e8.png",
+      "url": "https://bangbang.goltong.io.vn/html5/assets_m836/809253e7038c26597ec713e8.png?v=809253e7038c2659",
+      "acceptEncoding": "identity",
+      "contentEncoding": null,
+      "status": 200,
+      "matches": true
+    },
+    {
+      "file": "www/html5/assets_m836/809253e7038c26597ec713e8.png",
+      "url": "https://bangbang.goltong.io.vn/html5/assets_m836/809253e7038c26597ec713e8.png?v=809253e7038c2659",
+      "acceptEncoding": "gzip",
+      "contentEncoding": null,
+      "status": 200,
+      "matches": true
+    },
+    {
+      "file": "www/html5/assets_m824/8119c58c15bbc8c89c8b8740.png",
+      "url": "https://bangbang.goltong.io.vn/html5/assets_m824/8119c58c15bbc8c89c8b8740.png?v=8119c58c15bbc8c8",
+      "acceptEncoding": "identity",
+      "contentEncoding": null,
+      "status": 200,
+      "matches": true
+    },
+    {
+      "file": "www/html5/assets_m824/8119c58c15bbc8c89c8b8740.png",
+      "url": "https://bangbang.goltong.io.vn/html5/assets_m824/8119c58c15bbc8c89c8b8740.png?v=8119c58c15bbc8c8",
+      "acceptEncoding": "gzip",
+      "contentEncoding": null,
+      "status": 200,
+      "matches": true
+    },
+    {
+      "file": "www/html5/assets_m824/7fa7604cbf8b6e1cc29bc9e0.png",
+      "url": "https://bangbang.goltong.io.vn/html5/assets_m824/7fa7604cbf8b6e1cc29bc9e0.png?v=7fa7604cbf8b6e1c",
+      "acceptEncoding": "identity",
+      "contentEncoding": null,
+      "status": 200,
+      "matches": true
+    },
+    {
+      "file": "www/html5/assets_m824/7fa7604cbf8b6e1cc29bc9e0.png",
+      "url": "https://bangbang.goltong.io.vn/html5/assets_m824/7fa7604cbf8b6e1cc29bc9e0.png?v=7fa7604cbf8b6e1c",
+      "acceptEncoding": "gzip",
+      "contentEncoding": null,
+      "status": 200,
+      "matches": true
+    },
+    {
+      "file": "www/html5/assets_m824/44390e18aa97ada5c0ca5350.png",
+      "url": "https://bangbang.goltong.io.vn/html5/assets_m824/44390e18aa97ada5c0ca5350.png?v=44390e18aa97ada5",
+      "acceptEncoding": "identity",
+      "contentEncoding": null,
+      "status": 200,
+      "matches": true
+    },
+    {
+      "file": "www/html5/assets_m824/44390e18aa97ada5c0ca5350.png",
+      "url": "https://bangbang.goltong.io.vn/html5/assets_m824/44390e18aa97ada5c0ca5350.png?v=44390e18aa97ada5",
+      "acceptEncoding": "gzip",
+      "contentEncoding": null,
+      "status": 200,
+      "matches": true
+    },
+    {
+      "file": "www/html5/assets_m832/45bebc89c3d3b8cde90edafe.png",
+      "url": "https://bangbang.goltong.io.vn/html5/assets_m832/45bebc89c3d3b8cde90edafe.png?v=45bebc89c3d3b8cd",
+      "acceptEncoding": "identity",
+      "contentEncoding": null,
+      "status": 200,
+      "matches": true
+    },
+    {
+      "file": "www/html5/assets_m832/45bebc89c3d3b8cde90edafe.png",
+      "url": "https://bangbang.goltong.io.vn/html5/assets_m832/45bebc89c3d3b8cde90edafe.png?v=45bebc89c3d3b8cd",
+      "acceptEncoding": "gzip",
+      "contentEncoding": null,
+      "status": 200,
+      "matches": true
+    },
+    {
+      "file": "www/html5/assets_m831/f64407d38f7a09d552845b5c.png",
+      "url": "https://bangbang.goltong.io.vn/html5/assets_m831/f64407d38f7a09d552845b5c.png?v=f64407d38f7a09d5",
+      "acceptEncoding": "identity",
+      "contentEncoding": null,
+      "status": 200,
+      "matches": true
+    },
+    {
+      "file": "www/html5/assets_m831/f64407d38f7a09d552845b5c.png",
+      "url": "https://bangbang.goltong.io.vn/html5/assets_m831/f64407d38f7a09d552845b5c.png?v=f64407d38f7a09d5",
+      "acceptEncoding": "gzip",
+      "contentEncoding": null,
+      "status": 200,
+      "matches": true
+    },
+    {
+      "file": "www/html5/assets_m831/903d174903eb7b7f1b199229.png",
+      "url": "https://bangbang.goltong.io.vn/html5/assets_m831/903d174903eb7b7f1b199229.png?v=903d174903eb7b7f",
+      "acceptEncoding": "identity",
+      "contentEncoding": null,
+      "status": 200,
+      "matches": true
+    },
+    {
+      "file": "www/html5/assets_m831/903d174903eb7b7f1b199229.png",
+      "url": "https://bangbang.goltong.io.vn/html5/assets_m831/903d174903eb7b7f1b199229.png?v=903d174903eb7b7f",
+      "acceptEncoding": "gzip",
+      "contentEncoding": null,
+      "status": 200,
+      "matches": true
+    },
+    {
+      "file": "www/html5/m882_pve_finder.css",
+      "url": "https://bangbang.goltong.io.vn/html5/m882_pve_finder.css?v=bb-dark-team-finder-m882-20261231",
+      "acceptEncoding": "identity",
+      "contentEncoding": null,
+      "status": 200,
+      "matches": true
+    },
+    {
+      "file": "www/html5/m882_pve_finder.css",
+      "url": "https://bangbang.goltong.io.vn/html5/m882_pve_finder.css?v=bb-dark-team-finder-m882-20261231",
+      "acceptEncoding": "gzip",
+      "contentEncoding": "gzip",
+      "status": 200,
+      "matches": true
+    }
+  ],
+  "unverified": [
+    "Hidden Dark server matching, reward odds/pools/resets/settlement and economy",
+    "Dark PvE native roomType4 / three-player or arbitrary map / hard / sweep / observer contracts",
+    "26 original Flash bitmap bindings do not byte-match the saved Dark descriptor revision",
+    "VIP payment/activation/renewal, three small original icons, large SVIP6, real Diamond PNG strip",
+    "map130, original Santa wave/AI behavior, uncompared skill effects; production 10-human PvP network/performance"
+  ],
+  "localRules": [
+    "team_pve map201/type3/two players/shared6 lives/daily3 entries and existing AWARDS unchanged",
+    "Bonfire still retains pre-existing personal cumulative milestones; not Dark global-daily parity"
+  ]
+}
